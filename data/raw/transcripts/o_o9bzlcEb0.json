@@ -1,0 +1,1632 @@
+{
+  "video_id": "o_o9bzlcEb0",
+  "title": "Simplify Path - Leetcode 71 - Java",
+  "uploader": "Mastering Programming",
+  "url": "https://www.youtube.com/watch?v=o_o9bzlcEb0",
+  "duration": 526.0,
+  "transcript": "in this video we'll be going over in this video we'll be going over simplified paths so given a string path simplified paths so given a string path simplified paths so given a string path which is an which is an which is an absolute path starting with a slash to a absolute path starting with a slash to a absolute path starting with a slash to a file or directory in a unix style file file or directory in a unix style file file or directory in a unix style file system converted to a simplified system converted to a simplified system converted to a simplified canonical path canonical path canonical path in a unix file system a period refers to in a unix file system a period refers to in a unix file system a period refers to the current directory a double period the current directory a double period the current directory a double period refers to a directory upper level refers to a directory upper level refers to a directory upper level and any other consecutive slashes slash and any other consecutive slashes slash and any other consecutive slashes slash slash which basically empty string in slash which basically empty string in slash which basically empty string in the middle are treated as a single slash the middle are treated as a single slash the middle are treated as a single slash for this problem any other formats such for this problem any other formats such for this problem any other formats such as as as peer peer period are treated as as a peer peer period are treated as as a peer peer period are treated as as a file file file or directory name so you know for or directory name so you know for or directory name so you know for example we're trying to simplify the example we're trying to simplify the example we're trying to simplify the canonical path we only have a home and canonical path we only have a home and canonical path we only have a home and as you can see here we do not need the as you can see here we do not need the as you can see here we do not need the last one because after this slash we last one because after this slash we last one because after this slash we have an have an have an empty string here so we only need a empty string here so we only need a empty string here so we only need a slash home slash home slash home in this case we have a slash and then in this case we have a slash and then in this case we have a slash and then we have a two period which means going we have a two period which means going we have a two period which means going up a directory since we do not have a up a directory since we do not have a up a directory since we do not have a parent directory so it does nothing so parent directory so it does nothing so parent directory so it does nothing so we only have we only need an empty we only have we only need an empty we only have we only need an empty empty slash here actually we have a empty slash here actually we have a empty slash here actually we have a slash here slash here slash here so in this case we have an empty string so in this case we have an empty string so in this case we have an empty string here which represents here which represents here which represents nothing so it only gets converted to a nothing so it only gets converted to a nothing so it only gets converted to a single slash so we have single slash so we have single slash so we have slash home slash full so let's go over slash home slash full so let's go over slash home slash full so let's go over the dot process the dot process the dot process we will first need to split the input we will first need to split the input we will first need to split the input string string string by slashes this will allow us to get all by slashes this will allow us to get all by slashes this will allow us to get all of the directories of the directories of the directories then we can process all of the then we can process all of the then we can process all of the directories directories directories inside a stack uh why do we need a stack because we uh why do we need a stack because we have a double period have a double period have a double period this means basically means popping in this means basically means popping in this means basically means popping in elements elements elements popping a directory from the stack popping a directory from the stack popping a directory from the stack and each of the period means we do and each of the period means we do and each of the period means we do nothing in the stack and everything else nothing in the stack and everything else nothing in the stack and everything else we will just push the element into the we will just push the element into the we will just push the element into the stack when we when we see when we when we see a double period we will pop a double period we will pop a double period we will pop an element from the stack an element from the stack an element from the stack when we see a period we will do nothing when we see a period we will do nothing when we see a period we will do nothing when we see an empty or empty string we when we see an empty or empty string we when we see an empty or empty string we will also do nothing will also do nothing will also do nothing and any other elements now let's go over the pseudocode so now let's go over the pseudocode so we're going to create a stack we're going to create a stack we're going to create a stack to process all our directories then to process all our directories then to process all our directories then we're going to split we're going to split we're going to split the input string path into directories into an array of directories into an array of directories because if we split by slash it will because if we split by slash it will because if we split by slash it will give us an array give us an array give us an array and when it iterates to the directories which we will call dir which we will call dir if dir is empty or is equal to a period then we don't or is equal to a period then we don't want to do anything so we just want to want to do anything so we just want to want to do anything so we just want to continue to continue to continue to next directory or continue the next next directory or continue the next next directory or continue the next iteration iteration iteration then if dir is equal to then if dir is equal to then if dir is equal to a double period if stack is not empty we a double period if stack is not empty we a double period if stack is not empty we want to move upper directory want to move upper directory want to move upper directory so if stack is not empty pop in elements so if stack is not empty pop in elements so if stack is not empty pop in elements from the stack and then for any other elements we're and then for any other elements we're going to push going to push going to push dir into stack dir into stack dir into stack this means is a is a regular file or this means is a is a regular file or this means is a is a regular file or directory directory directory now we want to convert our stack into a now we want to convert our stack into a now we want to convert our stack into a resulting list resulting list resulting list so we're going to create a string so we're going to create a string so we're going to create a string builder builder builder results then we're going to say while results then we're going to say while results then we're going to say while stack is not empty stack is not empty stack is not empty this means there are still elements or this means there are still elements or this means there are still elements or directories inside the stack directories inside the stack directories inside the stack we want to append stack dot remove last this means stack dot remove last this means the elements or the directory that's on the elements or the directory that's on the elements or the directory that's on the upper opposite side of pop the upper opposite side of pop the upper opposite side of pop for example if we're popping from the for example if we're popping from the for example if we're popping from the right side we want to get the elements right side we want to get the elements right side we want to get the elements from the left side instead from the left from the left side instead from the left from the left side instead from the left most sign stats because we were most sign stats because we were most sign stats because we were processing our directories processing our directories processing our directories from left to right so we want our from left to right so we want our from left to right so we want our elements elements elements to come in from left to right too to to come in from left to right too to to come in from left to right too to results results results then if results is empty we want to then if results is empty we want to then if results is empty we want to append append append a slash to results a slash to results a slash to results else we can just return a string else we can just return a string else we can just return a string representation of result oh if of result oh if this is this is fine so if the result is empty then we just so if the result is empty then we just want to append want to append want to append a slash to a result then we just return a slash to a result then we just return a slash to a result then we just return a string representation of result a string representation of result a string representation of result now let's go over the time and space now let's go over the time and space now let's go over the time and space complexity so the first time complexity complexity so the first time complexity complexity so the first time complexity is is is so we get we have we have splits and so we get we have we have splits and so we get we have we have splits and then we iterate do and then we have then we iterate do and then we have then we iterate do and then we have another while loop so it's 3 to the n another while loop so it's 3 to the n another while loop so it's 3 to the n or 3 times n which get of n or 3 times n which get of n or 3 times n which get of n where n is the length of the input where n is the length of the input where n is the length of the input string so we have splits plus so we have splits plus iterates and the plus while iterates and the plus while iterates and the plus while space complexity is also of three times space complexity is also of three times space complexity is also of three times n n n this is because of um directories array from the splits and um directories array from the splits and our stack our stack our stack and also our resulting string builder and also our resulting string builder and also our resulting string builder now let's go over the code so we're first going to create our stack so we're first going to create our stack first to process all the directories first to process all the directories first to process all the directories then we're going to split the path into then we're going to split the path into then we're going to split the path into an array of directories if our current directory is empty if our current directory is empty or directory is equal to or directory is equal to or directory is equal to but a period then we do not want to but a period then we do not want to but a period then we do not want to process this directory so we can process this directory so we can process this directory so we can continue to next continue to next continue to next iteration and if directory is equal to a double period this means we will need a double period this means we will need to pop in elements to pop in elements to pop in elements from a from our stack but before that from a from our stack but before that from a from our stack but before that was to check was to check was to check if stack is empty or not so if stack is if stack is empty or not so if stack is if stack is empty or not so if stack is not empty not empty not empty then we can pop an element else for any other elements or any other else for any other elements or any other directory we can just push into our directory we can just push into our directory we can just push into our stack then while stack is not empty which then while stack is not empty which means means means there are still elements to process there are still elements to process there are still elements to process we're going to say results.pen we're going to say results.pen we're going to say results.pen oh this one more thing we need to keep oh this one more thing we need to keep oh this one more thing we need to keep track of every time we append track of every time we append track of every time we append we want to append we want to append we want to append a slash first before we want to append a slash first before we want to append a slash first before we want to append the directory the directory the directory so this is one thing we missed so we're going to append the slash first so we're going to append the slash first and then and then and then the append dot directory then if result is empty then if result is empty or result.length is equal to zero then or result.length is equal to zero then or result.length is equal to zero then we want to append we want to append we want to append a slash to it then we can return a a slash to it then we can return a a slash to it then we can return a string representation string representation string representation of our simplified path let me know if any questions in the let me know if any questions in the comment section below like and subscribe comment section below like and subscribe comment section below like and subscribe for more videos that will help you pass for more videos that will help you pass for more videos that will help you pass the technical interview the technical interview the technical interview i upload videos every day and if there i upload videos every day and if there i upload videos every day and if there are any topics you want to cover are any topics you want to cover are any topics you want to cover let me know in the comment section below",
+  "segments": [
+    {
+      "start": 1.67,
+      "duration": 0,
+      "text": "in this video we'll be going over"
+    },
+    {
+      "start": 1.68,
+      "duration": 0,
+      "text": "in this video we'll be going over simplified paths so given a string path"
+    },
+    {
+      "start": 3.51,
+      "duration": 0,
+      "text": "simplified paths so given a string path"
+    },
+    {
+      "start": 3.52,
+      "duration": 0,
+      "text": "simplified paths so given a string path which is an"
+    },
+    {
+      "start": 4.15,
+      "duration": 0,
+      "text": "which is an"
+    },
+    {
+      "start": 4.16,
+      "duration": 0,
+      "text": "which is an absolute path starting with a slash to a"
+    },
+    {
+      "start": 6.47,
+      "duration": 0,
+      "text": "absolute path starting with a slash to a"
+    },
+    {
+      "start": 6.48,
+      "duration": 0,
+      "text": "absolute path starting with a slash to a file or directory in a unix style file"
+    },
+    {
+      "start": 8.549,
+      "duration": 0,
+      "text": "file or directory in a unix style file"
+    },
+    {
+      "start": 8.559,
+      "duration": 0,
+      "text": "file or directory in a unix style file system converted to a simplified"
+    },
+    {
+      "start": 10.15,
+      "duration": 0,
+      "text": "system converted to a simplified"
+    },
+    {
+      "start": 10.16,
+      "duration": 0,
+      "text": "system converted to a simplified canonical path"
+    },
+    {
+      "start": 11.509,
+      "duration": 0,
+      "text": "canonical path"
+    },
+    {
+      "start": 11.519,
+      "duration": 0,
+      "text": "canonical path in a unix file system a period refers to"
+    },
+    {
+      "start": 13.83,
+      "duration": 0,
+      "text": "in a unix file system a period refers to"
+    },
+    {
+      "start": 13.84,
+      "duration": 0,
+      "text": "in a unix file system a period refers to the current directory a double period"
+    },
+    {
+      "start": 15.589,
+      "duration": 0,
+      "text": "the current directory a double period"
+    },
+    {
+      "start": 15.599,
+      "duration": 0,
+      "text": "the current directory a double period refers to a directory upper level"
+    },
+    {
+      "start": 17.59,
+      "duration": 0,
+      "text": "refers to a directory upper level"
+    },
+    {
+      "start": 17.6,
+      "duration": 0,
+      "text": "refers to a directory upper level and any other consecutive slashes slash"
+    },
+    {
+      "start": 20.31,
+      "duration": 0,
+      "text": "and any other consecutive slashes slash"
+    },
+    {
+      "start": 20.32,
+      "duration": 0,
+      "text": "and any other consecutive slashes slash slash which basically empty string in"
+    },
+    {
+      "start": 21.91,
+      "duration": 0,
+      "text": "slash which basically empty string in"
+    },
+    {
+      "start": 21.92,
+      "duration": 0,
+      "text": "slash which basically empty string in the middle are treated as a single slash"
+    },
+    {
+      "start": 24.39,
+      "duration": 0,
+      "text": "the middle are treated as a single slash"
+    },
+    {
+      "start": 24.4,
+      "duration": 0,
+      "text": "the middle are treated as a single slash for this problem any other formats such"
+    },
+    {
+      "start": 27.029,
+      "duration": 0,
+      "text": "for this problem any other formats such"
+    },
+    {
+      "start": 27.039,
+      "duration": 0,
+      "text": "for this problem any other formats such as"
+    },
+    {
+      "start": 27.429,
+      "duration": 0,
+      "text": "as"
+    },
+    {
+      "start": 27.439,
+      "duration": 0,
+      "text": "as peer peer period are treated as as a"
+    },
+    {
+      "start": 29.99,
+      "duration": 0,
+      "text": "peer peer period are treated as as a"
+    },
+    {
+      "start": 30.0,
+      "duration": 0,
+      "text": "peer peer period are treated as as a file"
+    },
+    {
+      "start": 30.47,
+      "duration": 0,
+      "text": "file"
+    },
+    {
+      "start": 30.48,
+      "duration": 0,
+      "text": "file or directory name so you know for"
+    },
+    {
+      "start": 32.95,
+      "duration": 0,
+      "text": "or directory name so you know for"
+    },
+    {
+      "start": 32.96,
+      "duration": 0,
+      "text": "or directory name so you know for example we're trying to simplify the"
+    },
+    {
+      "start": 34.87,
+      "duration": 0,
+      "text": "example we're trying to simplify the"
+    },
+    {
+      "start": 34.88,
+      "duration": 0,
+      "text": "example we're trying to simplify the canonical path we only have a home and"
+    },
+    {
+      "start": 38.15,
+      "duration": 0,
+      "text": "canonical path we only have a home and"
+    },
+    {
+      "start": 38.16,
+      "duration": 0,
+      "text": "canonical path we only have a home and as you can see here we do not need the"
+    },
+    {
+      "start": 39.83,
+      "duration": 0,
+      "text": "as you can see here we do not need the"
+    },
+    {
+      "start": 39.84,
+      "duration": 0,
+      "text": "as you can see here we do not need the last one because after this slash we"
+    },
+    {
+      "start": 41.59,
+      "duration": 0,
+      "text": "last one because after this slash we"
+    },
+    {
+      "start": 41.6,
+      "duration": 0,
+      "text": "last one because after this slash we have an"
+    },
+    {
+      "start": 41.99,
+      "duration": 0,
+      "text": "have an"
+    },
+    {
+      "start": 42.0,
+      "duration": 0,
+      "text": "have an empty string here so we only need a"
+    },
+    {
+      "start": 43.67,
+      "duration": 0,
+      "text": "empty string here so we only need a"
+    },
+    {
+      "start": 43.68,
+      "duration": 0,
+      "text": "empty string here so we only need a slash home"
+    },
+    {
+      "start": 45.11,
+      "duration": 0,
+      "text": "slash home"
+    },
+    {
+      "start": 45.12,
+      "duration": 0,
+      "text": "slash home in this case we have a slash and then"
+    },
+    {
+      "start": 48.229,
+      "duration": 0,
+      "text": "in this case we have a slash and then"
+    },
+    {
+      "start": 48.239,
+      "duration": 0,
+      "text": "in this case we have a slash and then we have a two period which means going"
+    },
+    {
+      "start": 50.229,
+      "duration": 0,
+      "text": "we have a two period which means going"
+    },
+    {
+      "start": 50.239,
+      "duration": 0,
+      "text": "we have a two period which means going up a directory since we do not have a"
+    },
+    {
+      "start": 52.47,
+      "duration": 0,
+      "text": "up a directory since we do not have a"
+    },
+    {
+      "start": 52.48,
+      "duration": 0,
+      "text": "up a directory since we do not have a parent directory so it does nothing so"
+    },
+    {
+      "start": 54.549,
+      "duration": 0,
+      "text": "parent directory so it does nothing so"
+    },
+    {
+      "start": 54.559,
+      "duration": 0,
+      "text": "parent directory so it does nothing so we only have we only need an empty"
+    },
+    {
+      "start": 56.95,
+      "duration": 0,
+      "text": "we only have we only need an empty"
+    },
+    {
+      "start": 56.96,
+      "duration": 0,
+      "text": "we only have we only need an empty empty slash here actually we have a"
+    },
+    {
+      "start": 59.67,
+      "duration": 0,
+      "text": "empty slash here actually we have a"
+    },
+    {
+      "start": 59.68,
+      "duration": 0,
+      "text": "empty slash here actually we have a slash here"
+    },
+    {
+      "start": 60.95,
+      "duration": 0,
+      "text": "slash here"
+    },
+    {
+      "start": 60.96,
+      "duration": 0,
+      "text": "slash here so in this case we have an empty string"
+    },
+    {
+      "start": 62.95,
+      "duration": 0,
+      "text": "so in this case we have an empty string"
+    },
+    {
+      "start": 62.96,
+      "duration": 0,
+      "text": "so in this case we have an empty string here which represents"
+    },
+    {
+      "start": 64.39,
+      "duration": 0,
+      "text": "here which represents"
+    },
+    {
+      "start": 64.4,
+      "duration": 0,
+      "text": "here which represents nothing so it only gets converted to a"
+    },
+    {
+      "start": 66.23,
+      "duration": 0,
+      "text": "nothing so it only gets converted to a"
+    },
+    {
+      "start": 66.24,
+      "duration": 0,
+      "text": "nothing so it only gets converted to a single slash so we have"
+    },
+    {
+      "start": 67.51,
+      "duration": 0,
+      "text": "single slash so we have"
+    },
+    {
+      "start": 67.52,
+      "duration": 0,
+      "text": "single slash so we have slash home slash full so let's go over"
+    },
+    {
+      "start": 70.55,
+      "duration": 0,
+      "text": "slash home slash full so let's go over"
+    },
+    {
+      "start": 70.56,
+      "duration": 0,
+      "text": "slash home slash full so let's go over the dot process"
+    },
+    {
+      "start": 73.03,
+      "duration": 0,
+      "text": "the dot process"
+    },
+    {
+      "start": 73.03999999999999,
+      "duration": 0,
+      "text": "the dot process we will first need to split the input"
+    },
+    {
+      "start": 76.55,
+      "duration": 0,
+      "text": "we will first need to split the input"
+    },
+    {
+      "start": 76.56,
+      "duration": 0,
+      "text": "we will first need to split the input string"
+    },
+    {
+      "start": 77.429,
+      "duration": 0,
+      "text": "string"
+    },
+    {
+      "start": 77.439,
+      "duration": 0,
+      "text": "string by slashes this will allow us to get all"
+    },
+    {
+      "start": 79.91,
+      "duration": 0,
+      "text": "by slashes this will allow us to get all"
+    },
+    {
+      "start": 79.92,
+      "duration": 0,
+      "text": "by slashes this will allow us to get all of the directories"
+    },
+    {
+      "start": 86.149,
+      "duration": 0,
+      "text": "of the directories"
+    },
+    {
+      "start": 86.15899999999999,
+      "duration": 0,
+      "text": "of the directories then we can process all of the"
+    },
+    {
+      "start": 88.63,
+      "duration": 0,
+      "text": "then we can process all of the"
+    },
+    {
+      "start": 88.64,
+      "duration": 0,
+      "text": "then we can process all of the directories"
+    },
+    {
+      "start": 90.469,
+      "duration": 0,
+      "text": "directories"
+    },
+    {
+      "start": 90.479,
+      "duration": 0,
+      "text": "directories inside a stack"
+    },
+    {
+      "start": 96.069,
+      "duration": 0,
+      "text": "uh why do we need a stack because we"
+    },
+    {
+      "start": 96.07900000000001,
+      "duration": 0,
+      "text": "uh why do we need a stack because we have a double period"
+    },
+    {
+      "start": 98.39,
+      "duration": 0,
+      "text": "have a double period"
+    },
+    {
+      "start": 98.4,
+      "duration": 0,
+      "text": "have a double period this means basically means popping in"
+    },
+    {
+      "start": 100.71000000000001,
+      "duration": 0,
+      "text": "this means basically means popping in"
+    },
+    {
+      "start": 100.72,
+      "duration": 0,
+      "text": "this means basically means popping in elements"
+    },
+    {
+      "start": 101.50999999999999,
+      "duration": 0,
+      "text": "elements"
+    },
+    {
+      "start": 101.52000000000001,
+      "duration": 0,
+      "text": "elements popping a directory from the stack"
+    },
+    {
+      "start": 104.55,
+      "duration": 0,
+      "text": "popping a directory from the stack"
+    },
+    {
+      "start": 104.56,
+      "duration": 0,
+      "text": "popping a directory from the stack and each of the period means we do"
+    },
+    {
+      "start": 106.469,
+      "duration": 0,
+      "text": "and each of the period means we do"
+    },
+    {
+      "start": 106.479,
+      "duration": 0,
+      "text": "and each of the period means we do nothing in the stack and everything else"
+    },
+    {
+      "start": 108.55,
+      "duration": 0,
+      "text": "nothing in the stack and everything else"
+    },
+    {
+      "start": 108.56,
+      "duration": 0,
+      "text": "nothing in the stack and everything else we will just push the element into the"
+    },
+    {
+      "start": 110.22999999999999,
+      "duration": 0,
+      "text": "we will just push the element into the"
+    },
+    {
+      "start": 110.24000000000001,
+      "duration": 0,
+      "text": "we will just push the element into the stack"
+    },
+    {
+      "start": 116.069,
+      "duration": 0,
+      "text": "when we when we see"
+    },
+    {
+      "start": 116.07900000000001,
+      "duration": 0,
+      "text": "when we when we see a double period we will pop"
+    },
+    {
+      "start": 119.10900000000001,
+      "duration": 0,
+      "text": "a double period we will pop"
+    },
+    {
+      "start": 119.119,
+      "duration": 0,
+      "text": "a double period we will pop an element from the stack"
+    },
+    {
+      "start": 122.389,
+      "duration": 0,
+      "text": "an element from the stack"
+    },
+    {
+      "start": 122.399,
+      "duration": 0,
+      "text": "an element from the stack when we see a period we will do nothing"
+    },
+    {
+      "start": 127.99,
+      "duration": 0,
+      "text": "when we see a period we will do nothing"
+    },
+    {
+      "start": 128.0,
+      "duration": 0,
+      "text": "when we see a period we will do nothing when we see an empty or empty string we"
+    },
+    {
+      "start": 131.11,
+      "duration": 0,
+      "text": "when we see an empty or empty string we"
+    },
+    {
+      "start": 131.12,
+      "duration": 0,
+      "text": "when we see an empty or empty string we will also do nothing"
+    },
+    {
+      "start": 133.27,
+      "duration": 0,
+      "text": "will also do nothing"
+    },
+    {
+      "start": 133.28,
+      "duration": 0,
+      "text": "will also do nothing and any other elements"
+    },
+    {
+      "start": 147.19,
+      "duration": 0,
+      "text": "now let's go over the pseudocode so"
+    },
+    {
+      "start": 147.2,
+      "duration": 0,
+      "text": "now let's go over the pseudocode so we're going to create a stack"
+    },
+    {
+      "start": 148.79,
+      "duration": 0,
+      "text": "we're going to create a stack"
+    },
+    {
+      "start": 148.8,
+      "duration": 0,
+      "text": "we're going to create a stack to process all our directories then"
+    },
+    {
+      "start": 150.949,
+      "duration": 0,
+      "text": "to process all our directories then"
+    },
+    {
+      "start": 150.959,
+      "duration": 0,
+      "text": "to process all our directories then we're going to split"
+    },
+    {
+      "start": 151.82999999999998,
+      "duration": 0,
+      "text": "we're going to split"
+    },
+    {
+      "start": 151.84,
+      "duration": 0,
+      "text": "we're going to split the input string path into directories"
+    },
+    {
+      "start": 162.07,
+      "duration": 0,
+      "text": "into an array of directories"
+    },
+    {
+      "start": 162.07999999999998,
+      "duration": 0,
+      "text": "into an array of directories because if we split by slash it will"
+    },
+    {
+      "start": 165.27,
+      "duration": 0,
+      "text": "because if we split by slash it will"
+    },
+    {
+      "start": 165.28,
+      "duration": 0,
+      "text": "because if we split by slash it will give us an array"
+    },
+    {
+      "start": 166.869,
+      "duration": 0,
+      "text": "give us an array"
+    },
+    {
+      "start": 166.879,
+      "duration": 0,
+      "text": "give us an array and when it iterates to the directories"
+    },
+    {
+      "start": 176.07,
+      "duration": 0,
+      "text": "which we will call dir"
+    },
+    {
+      "start": 176.07999999999998,
+      "duration": 0,
+      "text": "which we will call dir if dir is empty"
+    },
+    {
+      "start": 183.589,
+      "duration": 0,
+      "text": "or is equal to a period then we don't"
+    },
+    {
+      "start": 183.599,
+      "duration": 0,
+      "text": "or is equal to a period then we don't want to do anything so we just want to"
+    },
+    {
+      "start": 185.11,
+      "duration": 0,
+      "text": "want to do anything so we just want to"
+    },
+    {
+      "start": 185.12,
+      "duration": 0,
+      "text": "want to do anything so we just want to continue to"
+    },
+    {
+      "start": 186.07,
+      "duration": 0,
+      "text": "continue to"
+    },
+    {
+      "start": 186.08,
+      "duration": 0,
+      "text": "continue to next directory or continue the next"
+    },
+    {
+      "start": 187.99,
+      "duration": 0,
+      "text": "next directory or continue the next"
+    },
+    {
+      "start": 188.0,
+      "duration": 0,
+      "text": "next directory or continue the next iteration"
+    },
+    {
+      "start": 189.67,
+      "duration": 0,
+      "text": "iteration"
+    },
+    {
+      "start": 189.68,
+      "duration": 0,
+      "text": "iteration then if dir is equal to"
+    },
+    {
+      "start": 193.03,
+      "duration": 0,
+      "text": "then if dir is equal to"
+    },
+    {
+      "start": 193.04,
+      "duration": 0,
+      "text": "then if dir is equal to a double period if stack is not empty we"
+    },
+    {
+      "start": 196.22899999999998,
+      "duration": 0,
+      "text": "a double period if stack is not empty we"
+    },
+    {
+      "start": 196.239,
+      "duration": 0,
+      "text": "a double period if stack is not empty we want to move upper directory"
+    },
+    {
+      "start": 197.99,
+      "duration": 0,
+      "text": "want to move upper directory"
+    },
+    {
+      "start": 198.0,
+      "duration": 0,
+      "text": "want to move upper directory so if stack is not empty pop in elements"
+    },
+    {
+      "start": 201.03,
+      "duration": 0,
+      "text": "so if stack is not empty pop in elements"
+    },
+    {
+      "start": 201.04,
+      "duration": 0,
+      "text": "so if stack is not empty pop in elements from the stack"
+    },
+    {
+      "start": 207.19,
+      "duration": 0,
+      "text": "and then for any other elements we're"
+    },
+    {
+      "start": 207.2,
+      "duration": 0,
+      "text": "and then for any other elements we're going to push"
+    },
+    {
+      "start": 208.22899999999998,
+      "duration": 0,
+      "text": "going to push"
+    },
+    {
+      "start": 208.239,
+      "duration": 0,
+      "text": "going to push dir into stack"
+    },
+    {
+      "start": 211.43,
+      "duration": 0,
+      "text": "dir into stack"
+    },
+    {
+      "start": 211.44,
+      "duration": 0,
+      "text": "dir into stack this means is a is a regular file or"
+    },
+    {
+      "start": 214.22899999999998,
+      "duration": 0,
+      "text": "this means is a is a regular file or"
+    },
+    {
+      "start": 214.239,
+      "duration": 0,
+      "text": "this means is a is a regular file or directory"
+    },
+    {
+      "start": 215.35,
+      "duration": 0,
+      "text": "directory"
+    },
+    {
+      "start": 215.36,
+      "duration": 0,
+      "text": "directory now we want to convert our stack into a"
+    },
+    {
+      "start": 217.75,
+      "duration": 0,
+      "text": "now we want to convert our stack into a"
+    },
+    {
+      "start": 217.76,
+      "duration": 0,
+      "text": "now we want to convert our stack into a resulting list"
+    },
+    {
+      "start": 219.35,
+      "duration": 0,
+      "text": "resulting list"
+    },
+    {
+      "start": 219.36,
+      "duration": 0,
+      "text": "resulting list so we're going to create a string"
+    },
+    {
+      "start": 221.19,
+      "duration": 0,
+      "text": "so we're going to create a string"
+    },
+    {
+      "start": 221.2,
+      "duration": 0,
+      "text": "so we're going to create a string builder"
+    },
+    {
+      "start": 223.27,
+      "duration": 0,
+      "text": "builder"
+    },
+    {
+      "start": 223.28,
+      "duration": 0,
+      "text": "builder results then we're going to say while"
+    },
+    {
+      "start": 226.22899999999998,
+      "duration": 0,
+      "text": "results then we're going to say while"
+    },
+    {
+      "start": 226.239,
+      "duration": 0,
+      "text": "results then we're going to say while stack is not empty"
+    },
+    {
+      "start": 228.309,
+      "duration": 0,
+      "text": "stack is not empty"
+    },
+    {
+      "start": 228.31900000000002,
+      "duration": 0,
+      "text": "stack is not empty this means there are still elements or"
+    },
+    {
+      "start": 230.22899999999998,
+      "duration": 0,
+      "text": "this means there are still elements or"
+    },
+    {
+      "start": 230.239,
+      "duration": 0,
+      "text": "this means there are still elements or directories inside the stack"
+    },
+    {
+      "start": 232.63,
+      "duration": 0,
+      "text": "directories inside the stack"
+    },
+    {
+      "start": 232.64,
+      "duration": 0,
+      "text": "directories inside the stack we want to append"
+    },
+    {
+      "start": 241.27,
+      "duration": 0,
+      "text": "stack dot remove last this means"
+    },
+    {
+      "start": 241.28,
+      "duration": 0,
+      "text": "stack dot remove last this means the elements or the directory that's on"
+    },
+    {
+      "start": 243.67,
+      "duration": 0,
+      "text": "the elements or the directory that's on"
+    },
+    {
+      "start": 243.68,
+      "duration": 0,
+      "text": "the elements or the directory that's on the upper opposite side of pop"
+    },
+    {
+      "start": 245.91,
+      "duration": 0,
+      "text": "the upper opposite side of pop"
+    },
+    {
+      "start": 245.92,
+      "duration": 0,
+      "text": "the upper opposite side of pop for example if we're popping from the"
+    },
+    {
+      "start": 247.11,
+      "duration": 0,
+      "text": "for example if we're popping from the"
+    },
+    {
+      "start": 247.12,
+      "duration": 0,
+      "text": "for example if we're popping from the right side we want to get the elements"
+    },
+    {
+      "start": 249.50900000000001,
+      "duration": 0,
+      "text": "right side we want to get the elements"
+    },
+    {
+      "start": 249.519,
+      "duration": 0,
+      "text": "right side we want to get the elements from the left side instead from the left"
+    },
+    {
+      "start": 250.869,
+      "duration": 0,
+      "text": "from the left side instead from the left"
+    },
+    {
+      "start": 250.879,
+      "duration": 0,
+      "text": "from the left side instead from the left most sign stats because we were"
+    },
+    {
+      "start": 252.39,
+      "duration": 0,
+      "text": "most sign stats because we were"
+    },
+    {
+      "start": 252.4,
+      "duration": 0,
+      "text": "most sign stats because we were processing our directories"
+    },
+    {
+      "start": 254.07,
+      "duration": 0,
+      "text": "processing our directories"
+    },
+    {
+      "start": 254.08,
+      "duration": 0,
+      "text": "processing our directories from left to right so we want our"
+    },
+    {
+      "start": 257.11,
+      "duration": 0,
+      "text": "from left to right so we want our"
+    },
+    {
+      "start": 257.12,
+      "duration": 0,
+      "text": "from left to right so we want our elements"
+    },
+    {
+      "start": 257.749,
+      "duration": 0,
+      "text": "elements"
+    },
+    {
+      "start": 257.759,
+      "duration": 0,
+      "text": "elements to come in from left to right too to"
+    },
+    {
+      "start": 260.629,
+      "duration": 0,
+      "text": "to come in from left to right too to"
+    },
+    {
+      "start": 260.639,
+      "duration": 0,
+      "text": "to come in from left to right too to results"
+    },
+    {
+      "start": 262.069,
+      "duration": 0,
+      "text": "results"
+    },
+    {
+      "start": 262.079,
+      "duration": 0,
+      "text": "results then if results is empty we want to"
+    },
+    {
+      "start": 266.83,
+      "duration": 0,
+      "text": "then if results is empty we want to"
+    },
+    {
+      "start": 266.84,
+      "duration": 0,
+      "text": "then if results is empty we want to append"
+    },
+    {
+      "start": 267.99,
+      "duration": 0,
+      "text": "append"
+    },
+    {
+      "start": 268.0,
+      "duration": 0,
+      "text": "append a slash to results"
+    },
+    {
+      "start": 271.35,
+      "duration": 0,
+      "text": "a slash to results"
+    },
+    {
+      "start": 271.36,
+      "duration": 0,
+      "text": "a slash to results else we can just return a string"
+    },
+    {
+      "start": 273.35,
+      "duration": 0,
+      "text": "else we can just return a string"
+    },
+    {
+      "start": 273.36,
+      "duration": 0,
+      "text": "else we can just return a string representation"
+    },
+    {
+      "start": 280.79,
+      "duration": 0,
+      "text": "of result oh if"
+    },
+    {
+      "start": 280.8,
+      "duration": 0,
+      "text": "of result oh if this is this is fine"
+    },
+    {
+      "start": 287.03,
+      "duration": 0,
+      "text": "so if the result is empty then we just"
+    },
+    {
+      "start": 287.04,
+      "duration": 0,
+      "text": "so if the result is empty then we just want to append"
+    },
+    {
+      "start": 287.83,
+      "duration": 0,
+      "text": "want to append"
+    },
+    {
+      "start": 287.84000000000003,
+      "duration": 0,
+      "text": "want to append a slash to a result then we just return"
+    },
+    {
+      "start": 290.55,
+      "duration": 0,
+      "text": "a slash to a result then we just return"
+    },
+    {
+      "start": 290.56,
+      "duration": 0,
+      "text": "a slash to a result then we just return a string representation of result"
+    },
+    {
+      "start": 293.11,
+      "duration": 0,
+      "text": "a string representation of result"
+    },
+    {
+      "start": 293.12,
+      "duration": 0,
+      "text": "a string representation of result now let's go over the time and space"
+    },
+    {
+      "start": 294.31,
+      "duration": 0,
+      "text": "now let's go over the time and space"
+    },
+    {
+      "start": 294.32,
+      "duration": 0,
+      "text": "now let's go over the time and space complexity so the first time complexity"
+    },
+    {
+      "start": 297.11,
+      "duration": 0,
+      "text": "complexity so the first time complexity"
+    },
+    {
+      "start": 297.12,
+      "duration": 0,
+      "text": "complexity so the first time complexity is"
+    },
+    {
+      "start": 298.469,
+      "duration": 0,
+      "text": "is"
+    },
+    {
+      "start": 298.479,
+      "duration": 0,
+      "text": "is so we get we have we have splits and"
+    },
+    {
+      "start": 300.469,
+      "duration": 0,
+      "text": "so we get we have we have splits and"
+    },
+    {
+      "start": 300.479,
+      "duration": 0,
+      "text": "so we get we have we have splits and then we iterate do and then we have"
+    },
+    {
+      "start": 301.99,
+      "duration": 0,
+      "text": "then we iterate do and then we have"
+    },
+    {
+      "start": 302.0,
+      "duration": 0,
+      "text": "then we iterate do and then we have another while loop so it's 3 to the n"
+    },
+    {
+      "start": 304.15,
+      "duration": 0,
+      "text": "another while loop so it's 3 to the n"
+    },
+    {
+      "start": 304.16,
+      "duration": 0,
+      "text": "another while loop so it's 3 to the n or 3 times n which get of n"
+    },
+    {
+      "start": 307.35,
+      "duration": 0,
+      "text": "or 3 times n which get of n"
+    },
+    {
+      "start": 307.36,
+      "duration": 0,
+      "text": "or 3 times n which get of n where n is the length of the input"
+    },
+    {
+      "start": 310.07,
+      "duration": 0,
+      "text": "where n is the length of the input"
+    },
+    {
+      "start": 310.08,
+      "duration": 0,
+      "text": "where n is the length of the input string"
+    },
+    {
+      "start": 319.59,
+      "duration": 0,
+      "text": "so we have splits plus"
+    },
+    {
+      "start": 319.6,
+      "duration": 0,
+      "text": "so we have splits plus iterates and the plus while"
+    },
+    {
+      "start": 325.27,
+      "duration": 0,
+      "text": "iterates and the plus while"
+    },
+    {
+      "start": 325.28,
+      "duration": 0,
+      "text": "iterates and the plus while space complexity is also of three times"
+    },
+    {
+      "start": 328.23,
+      "duration": 0,
+      "text": "space complexity is also of three times"
+    },
+    {
+      "start": 328.24,
+      "duration": 0,
+      "text": "space complexity is also of three times n"
+    },
+    {
+      "start": 329.909,
+      "duration": 0,
+      "text": "n"
+    },
+    {
+      "start": 329.919,
+      "duration": 0,
+      "text": "n this is because of"
+    },
+    {
+      "start": 336.469,
+      "duration": 0,
+      "text": "um directories array from the splits and"
+    },
+    {
+      "start": 336.479,
+      "duration": 0,
+      "text": "um directories array from the splits and our stack"
+    },
+    {
+      "start": 337.43,
+      "duration": 0,
+      "text": "our stack"
+    },
+    {
+      "start": 337.44,
+      "duration": 0,
+      "text": "our stack and also our resulting string builder"
+    },
+    {
+      "start": 340.469,
+      "duration": 0,
+      "text": "and also our resulting string builder"
+    },
+    {
+      "start": 340.479,
+      "duration": 0,
+      "text": "and also our resulting string builder now let's go over the code"
+    },
+    {
+      "start": 345.67,
+      "duration": 0,
+      "text": "so we're first going to create our stack"
+    },
+    {
+      "start": 345.68,
+      "duration": 0,
+      "text": "so we're first going to create our stack first to process all the directories"
+    },
+    {
+      "start": 352.55,
+      "duration": 0,
+      "text": "first to process all the directories"
+    },
+    {
+      "start": 352.56,
+      "duration": 0,
+      "text": "first to process all the directories then we're going to split the path into"
+    },
+    {
+      "start": 355.59000000000003,
+      "duration": 0,
+      "text": "then we're going to split the path into"
+    },
+    {
+      "start": 355.6,
+      "duration": 0,
+      "text": "then we're going to split the path into an array of directories"
+    },
+    {
+      "start": 374.55,
+      "duration": 0,
+      "text": "if our current directory is empty"
+    },
+    {
+      "start": 374.56,
+      "duration": 0,
+      "text": "if our current directory is empty or directory is equal to"
+    },
+    {
+      "start": 379.35,
+      "duration": 0,
+      "text": "or directory is equal to"
+    },
+    {
+      "start": 379.36,
+      "duration": 0,
+      "text": "or directory is equal to but a period then we do not want to"
+    },
+    {
+      "start": 382.15,
+      "duration": 0,
+      "text": "but a period then we do not want to"
+    },
+    {
+      "start": 382.16,
+      "duration": 0,
+      "text": "but a period then we do not want to process this directory so we can"
+    },
+    {
+      "start": 383.59,
+      "duration": 0,
+      "text": "process this directory so we can"
+    },
+    {
+      "start": 383.6,
+      "duration": 0,
+      "text": "process this directory so we can continue to next"
+    },
+    {
+      "start": 384.629,
+      "duration": 0,
+      "text": "continue to next"
+    },
+    {
+      "start": 384.639,
+      "duration": 0,
+      "text": "continue to next iteration and if directory is equal to"
+    },
+    {
+      "start": 392.71,
+      "duration": 0,
+      "text": "a double period this means we will need"
+    },
+    {
+      "start": 392.72,
+      "duration": 0,
+      "text": "a double period this means we will need to pop in elements"
+    },
+    {
+      "start": 394.07,
+      "duration": 0,
+      "text": "to pop in elements"
+    },
+    {
+      "start": 394.08,
+      "duration": 0,
+      "text": "to pop in elements from a from our stack but before that"
+    },
+    {
+      "start": 397.43,
+      "duration": 0,
+      "text": "from a from our stack but before that"
+    },
+    {
+      "start": 397.44,
+      "duration": 0,
+      "text": "from a from our stack but before that was to check"
+    },
+    {
+      "start": 398.39,
+      "duration": 0,
+      "text": "was to check"
+    },
+    {
+      "start": 398.4,
+      "duration": 0,
+      "text": "was to check if stack is empty or not so if stack is"
+    },
+    {
+      "start": 400.71,
+      "duration": 0,
+      "text": "if stack is empty or not so if stack is"
+    },
+    {
+      "start": 400.72,
+      "duration": 0,
+      "text": "if stack is empty or not so if stack is not empty"
+    },
+    {
+      "start": 402.79,
+      "duration": 0,
+      "text": "not empty"
+    },
+    {
+      "start": 402.8,
+      "duration": 0,
+      "text": "not empty then we can pop an element"
+    },
+    {
+      "start": 408.79,
+      "duration": 0,
+      "text": "else for any other elements or any other"
+    },
+    {
+      "start": 408.8,
+      "duration": 0,
+      "text": "else for any other elements or any other directory we can just push into our"
+    },
+    {
+      "start": 410.15,
+      "duration": 0,
+      "text": "directory we can just push into our"
+    },
+    {
+      "start": 410.15999999999997,
+      "duration": 0,
+      "text": "directory we can just push into our stack"
+    },
+    {
+      "start": 443.029,
+      "duration": 0,
+      "text": "then while stack is not empty which"
+    },
+    {
+      "start": 443.039,
+      "duration": 0,
+      "text": "then while stack is not empty which means"
+    },
+    {
+      "start": 443.99,
+      "duration": 0,
+      "text": "means"
+    },
+    {
+      "start": 444.0,
+      "duration": 0,
+      "text": "means there are still elements to process"
+    },
+    {
+      "start": 446.55,
+      "duration": 0,
+      "text": "there are still elements to process"
+    },
+    {
+      "start": 446.56,
+      "duration": 0,
+      "text": "there are still elements to process we're going to say results.pen"
+    },
+    {
+      "start": 448.309,
+      "duration": 0,
+      "text": "we're going to say results.pen"
+    },
+    {
+      "start": 448.319,
+      "duration": 0,
+      "text": "we're going to say results.pen oh this one more thing we need to keep"
+    },
+    {
+      "start": 449.749,
+      "duration": 0,
+      "text": "oh this one more thing we need to keep"
+    },
+    {
+      "start": 449.759,
+      "duration": 0,
+      "text": "oh this one more thing we need to keep track of every time we append"
+    },
+    {
+      "start": 452.30899999999997,
+      "duration": 0,
+      "text": "track of every time we append"
+    },
+    {
+      "start": 452.319,
+      "duration": 0,
+      "text": "track of every time we append we want to append"
+    },
+    {
+      "start": 455.67,
+      "duration": 0,
+      "text": "we want to append"
+    },
+    {
+      "start": 455.68,
+      "duration": 0,
+      "text": "we want to append a slash first before we want to append"
+    },
+    {
+      "start": 458.07,
+      "duration": 0,
+      "text": "a slash first before we want to append"
+    },
+    {
+      "start": 458.08,
+      "duration": 0,
+      "text": "a slash first before we want to append the directory"
+    },
+    {
+      "start": 459.11,
+      "duration": 0,
+      "text": "the directory"
+    },
+    {
+      "start": 459.12,
+      "duration": 0,
+      "text": "the directory so this is one thing we missed"
+    },
+    {
+      "start": 466.469,
+      "duration": 0,
+      "text": "so we're going to append the slash first"
+    },
+    {
+      "start": 466.479,
+      "duration": 0,
+      "text": "so we're going to append the slash first and then"
+    },
+    {
+      "start": 467.11,
+      "duration": 0,
+      "text": "and then"
+    },
+    {
+      "start": 467.12,
+      "duration": 0,
+      "text": "and then the append dot directory"
+    },
+    {
+      "start": 478.23,
+      "duration": 0,
+      "text": "then if result is empty"
+    },
+    {
+      "start": 478.24,
+      "duration": 0,
+      "text": "then if result is empty or result.length is equal to zero then"
+    },
+    {
+      "start": 480.95,
+      "duration": 0,
+      "text": "or result.length is equal to zero then"
+    },
+    {
+      "start": 480.96,
+      "duration": 0,
+      "text": "or result.length is equal to zero then we want to append"
+    },
+    {
+      "start": 482.15,
+      "duration": 0,
+      "text": "we want to append"
+    },
+    {
+      "start": 482.16,
+      "duration": 0,
+      "text": "we want to append a slash to it then we can return a"
+    },
+    {
+      "start": 485.35,
+      "duration": 0,
+      "text": "a slash to it then we can return a"
+    },
+    {
+      "start": 485.36,
+      "duration": 0,
+      "text": "a slash to it then we can return a string representation"
+    },
+    {
+      "start": 487.029,
+      "duration": 0,
+      "text": "string representation"
+    },
+    {
+      "start": 487.039,
+      "duration": 0,
+      "text": "string representation of our simplified path"
+    },
+    {
+      "start": 509.51,
+      "duration": 0,
+      "text": "let me know if any questions in the"
+    },
+    {
+      "start": 509.52,
+      "duration": 0,
+      "text": "let me know if any questions in the comment section below like and subscribe"
+    },
+    {
+      "start": 511.51,
+      "duration": 0,
+      "text": "comment section below like and subscribe"
+    },
+    {
+      "start": 511.52,
+      "duration": 0,
+      "text": "comment section below like and subscribe for more videos that will help you pass"
+    },
+    {
+      "start": 512.949,
+      "duration": 0,
+      "text": "for more videos that will help you pass"
+    },
+    {
+      "start": 512.9590000000001,
+      "duration": 0,
+      "text": "for more videos that will help you pass the technical interview"
+    },
+    {
+      "start": 514.469,
+      "duration": 0,
+      "text": "the technical interview"
+    },
+    {
+      "start": 514.479,
+      "duration": 0,
+      "text": "the technical interview i upload videos every day and if there"
+    },
+    {
+      "start": 516.389,
+      "duration": 0,
+      "text": "i upload videos every day and if there"
+    },
+    {
+      "start": 516.399,
+      "duration": 0,
+      "text": "i upload videos every day and if there are any topics you want to cover"
+    },
+    {
+      "start": 517.829,
+      "duration": 0,
+      "text": "are any topics you want to cover"
+    },
+    {
+      "start": 517.8389999999999,
+      "duration": 0,
+      "text": "are any topics you want to cover let me know in the comment section below"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:16.083725",
+  "transcript_source": "yt-dlp-auto"
+}

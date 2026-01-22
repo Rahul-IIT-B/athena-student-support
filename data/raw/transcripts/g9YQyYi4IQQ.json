@@ -1,0 +1,3502 @@
+{
+  "video_id": "g9YQyYi4IQQ",
+  "title": "Pow(x, n) - X to the power of N - Leetcode 50 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=g9YQyYi4IQQ",
+  "duration": 757.0,
+  "transcript": "Hey everyone, welcome back and let's Hey everyone, welcome back and let's write some more neat code today. So write some more neat code today. So write some more neat code today. So today, let's solve power of x to the today, let's solve power of x to the today, let's solve power of x to the power of n or however you want to, you power of n or however you want to, you power of n or however you want to, you know, say this title. And before we know, say this title. And before we know, say this title. And before we solve this, I just want to mention so solve this, I just want to mention so solve this, I just want to mention so there's a ton of dislikes on this, but there's a ton of dislikes on this, but there's a ton of dislikes on this, but to be honest, I do feel that this is a to be honest, I do feel that this is a to be honest, I do feel that this is a pretty fair question. I think this is pretty fair question. I think this is pretty fair question. I think this is actually one of those rare medium actually one of those rare medium actually one of those rare medium problems that you can solve. Even if you problems that you can solve. Even if you problems that you can solve. Even if you haven't seen the problem before, you can haven't seen the problem before, you can haven't seen the problem before, you can mostly solve this problem. It's a little mostly solve this problem. It's a little mostly solve this problem. It's a little bit more tricky. I guess if you want to bit more tricky. I guess if you want to bit more tricky. I guess if you want to you know x to the^ of n well we could you know x to the^ of n well we could you know x to the^ of n well we could have 2 ^ of 10 or we could have 2 ^ of - have 2 ^ of 10 or we could have 2 ^ of - have 2 ^ of 10 or we could have 2 ^ of - 10 because actually in this case n can 10 because actually in this case n can 10 because actually in this case n can be negative even x can be negative and be negative even x can be negative and be negative even x can be negative and actually x can even be a decimal but actually x can even be a decimal but actually x can even be a decimal but that doesn't really change the problem that doesn't really change the problem that doesn't really change the problem actually like you know 0.5 to the power actually like you know 0.5 to the power actually like you know 0.5 to the power of 10 it doesn't really change the of 10 it doesn't really change the of 10 it doesn't really change the problem because the math works out the problem because the math works out the problem because the math works out the same the power itself can't be a decimal same the power itself can't be a decimal same the power itself can't be a decimal right we can't have 10.5 right we can't have 10.5 right we can't have 10.5 that would make this problem a little that would make this problem a little that would make this problem a little bit more difficult but we actually don't bit more difficult but we actually don't bit more difficult but we actually don't have to deal with that case so I do feel have to deal with that case so I do feel have to deal with that case so I do feel that this problem is mostly doable it that this problem is mostly doable it that this problem is mostly doable it definitely does need a little bit of definitely does need a little bit of definitely does need a little bit of math background so if you don't like math background so if you don't like math background so if you don't like math yeah you might not like this math yeah you might not like this math yeah you might not like this problem but let's just refresh ourselves problem but let's just refresh ourselves problem but let's just refresh ourselves so let's take a look at this first so let's take a look at this first so let's take a look at this first example 2 to the^ of 10 right so what example 2 to the^ of 10 right so what example 2 to the^ of 10 right so what exactly does that mean again do you exactly does that mean again do you exactly does that mean again do you remember from your high school middle remember from your high school middle remember from your high school middle school college math or whatever well 2 school college math or whatever well 2 school college math or whatever well 2 to the^ of 10 is just basically a short to the^ of 10 is just basically a short to the^ of 10 is just basically a short way of writing 2 * 2 * 2 you know all way of writing 2 * 2 * 2 you know all way of writing 2 * 2 * 2 you know all the the the uh 10 times basically, right? We'll uh 10 times basically, right? We'll uh 10 times basically, right? We'll multiply two 10 times. So when you think multiply two 10 times. So when you think multiply two 10 times. So when you think about it, this problem sounds pretty about it, this problem sounds pretty about it, this problem sounds pretty dang easy, right? You know, we could dang easy, right? You know, we could dang easy, right? You know, we could apply the same logic to the second apply the same logic to the second apply the same logic to the second example. 2.1 * 2.1 * 2.1, right? Three example. 2.1 * 2.1 * 2.1, right? Three example. 2.1 * 2.1 * 2.1, right? Three times. Okay, but what about negative times. Okay, but what about negative times. Okay, but what about negative exponents? You might not remember from exponents? You might not remember from exponents? You might not remember from your math class, but negative exponent your math class, but negative exponent your math class, but negative exponent basically means, you know, the same basically means, you know, the same basically means, you know, the same thing. So in this case 2 ^ of -2 is thing. So in this case 2 ^ of -2 is thing. So in this case 2 ^ of -2 is still 2 * 2 right two times you do you still 2 * 2 right two times you do you still 2 * 2 right two times you do you still do it the same number of times still do it the same number of times still do it the same number of times it's negative -2 so we'll do it two it's negative -2 so we'll do it two it's negative -2 so we'll do it two times uh only difference is you actually times uh only difference is you actually times uh only difference is you actually take this number and then put it in the take this number and then put it in the take this number and then put it in the denominator and you take one divided by denominator and you take one divided by denominator and you take one divided by that number right so that's literally that number right so that's literally that number right so that's literally just it negative exponents are literally just it negative exponents are literally just it negative exponents are literally just taking that big number that we take just taking that big number that we take just taking that big number that we take putting it in the denominator one putting it in the denominator one putting it in the denominator one divided by whatever that number we divided by whatever that number we divided by whatever that number we calculate. So now that you know the math calculate. So now that you know the math calculate. So now that you know the math behind this problem, uh it's pretty easy behind this problem, uh it's pretty easy behind this problem, uh it's pretty easy to solve this problem in linear time, to solve this problem in linear time, to solve this problem in linear time, right? Can you see why? Because we can right? Can you see why? Because we can right? Can you see why? Because we can just do a while loop, a for loop, just do a while loop, a for loop, just do a while loop, a for loop, whatever you want to do, uh n times, whatever you want to do, uh n times, whatever you want to do, uh n times, right? So time complexity is going to be right? So time complexity is going to be right? So time complexity is going to be n. We just take x, multiply it n times. n. We just take x, multiply it n times. n. We just take x, multiply it n times. Now the problem is, and I'm guessing Now the problem is, and I'm guessing Now the problem is, and I'm guessing maybe this is why this problem got so maybe this is why this problem got so maybe this is why this problem got so many dislikes. I don't think this many dislikes. I don't think this many dislikes. I don't think this actually passes the test cases. Why actually passes the test cases. Why actually passes the test cases. Why doesn't it? Because there's a better doesn't it? Because there's a better doesn't it? Because there's a better solution. It's not a common sense solution. It's not a common sense solution. It's not a common sense solution, but it is something that you solution, but it is something that you solution, but it is something that you can logically figure out. So, if we're can logically figure out. So, if we're can logically figure out. So, if we're taking a number x or two, whatever you taking a number x or two, whatever you taking a number x or two, whatever you want to call it, multiplying it out 10 want to call it, multiplying it out 10 want to call it, multiplying it out 10 times, is there a shorter way to do times, is there a shorter way to do times, is there a shorter way to do that? Is there a I don't want to, you that? Is there a I don't want to, you that? Is there a I don't want to, you know, ruin the problem. So, if you want know, ruin the problem. So, if you want know, ruin the problem. So, if you want to try to figure it out on your own, go to try to figure it out on your own, go to try to figure it out on your own, go ahead. But I'm going to mention the key ahead. But I'm going to mention the key ahead. But I'm going to mention the key word right now. Is there a divide and word right now. Is there a divide and word right now. Is there a divide and conquer way that we could solve this conquer way that we could solve this conquer way that we could solve this problem? So here we have 2 * 2 written problem? So here we have 2 * 2 written problem? So here we have 2 * 2 written out I think 10 times right. So is there out I think 10 times right. So is there out I think 10 times right. So is there any repeated work you're noticing? Well any repeated work you're noticing? Well any repeated work you're noticing? Well when the way math works out when the way math works out when the way math works out multiplication isn't it true that we multiplication isn't it true that we multiplication isn't it true that we don't have to do this 10 times. We could don't have to do this 10 times. We could don't have to do this 10 times. We could just do it five times. Right? Five times just do it five times. Right? Five times just do it five times. Right? Five times half of it right? Just do half the work. half of it right? Just do half the work. half of it right? Just do half the work. And then you know once we calculate this And then you know once we calculate this And then you know once we calculate this number which in reality is 2 ^ of 5 number which in reality is 2 ^ of 5 number which in reality is 2 ^ of 5 can't we just then say okay we have that can't we just then say okay we have that can't we just then say okay we have that number 2 ^ of 5 and then just multiply number 2 ^ of 5 and then just multiply number 2 ^ of 5 and then just multiply it by itself in that case we're it by itself in that case we're it by itself in that case we're eliminating half the work. Yeah we can eliminating half the work. Yeah we can eliminating half the work. Yeah we can do that but why stop there? Can't we do that but why stop there? Can't we do that but why stop there? Can't we also further break this down as well? also further break this down as well? also further break this down as well? Well we can't divide it by two. So it's Well we can't divide it by two. So it's Well we can't divide it by two. So it's going to be a little bit more annoying, going to be a little bit more annoying, going to be a little bit more annoying, but we can say that and actually let me but we can say that and actually let me but we can say that and actually let me rewrite this to say okay this equals 2 ^ rewrite this to say okay this equals 2 ^ rewrite this to say okay this equals 2 ^ of 10, right? That's the result we're of 10, right? That's the result we're of 10, right? That's the result we're looking for. Okay, so then how do we get looking for. Okay, so then how do we get looking for. Okay, so then how do we get 2 ^ of five? Well, you can say uh you 2 ^ of five? Well, you can say uh you 2 ^ of five? Well, you can say uh you know take the exponent and divide it by know take the exponent and divide it by know take the exponent and divide it by two. Well, we get two be if we round two. Well, we get two be if we round two. Well, we get two be if we round down, right? We're going to do integer down, right? We're going to do integer down, right? We're going to do integer division. 5 / two, what's that going to division. 5 / two, what's that going to division. 5 / two, what's that going to be? That's going to be two, right? So be? That's going to be two, right? So be? That's going to be two, right? So what's the equivalent way to write this what's the equivalent way to write this what's the equivalent way to write this by kind of eliminating half the work? by kind of eliminating half the work? by kind of eliminating half the work? Well, we could say 2 to the^ of two, Well, we could say 2 to the^ of two, Well, we could say 2 to the^ of two, right? We could calculate this value, right? We could calculate this value, right? We could calculate this value, multiply it by itself, right? But this multiply it by itself, right? But this multiply it by itself, right? But this is just 2 ^ of 4. So we're going to need is just 2 ^ of 4. So we're going to need is just 2 ^ of 4. So we're going to need one last two value here, right? So we one last two value here, right? So we one last two value here, right? So we still did eliminate half the work. Then still did eliminate half the work. Then still did eliminate half the work. Then we just had a constant value here, we just had a constant value here, we just had a constant value here, right? This is a this is a constant right? This is a this is a constant right? This is a this is a constant value, isn't it? There's no exponent value, isn't it? There's no exponent value, isn't it? There's no exponent over here. So this is going to be easy. over here. So this is going to be easy. over here. So this is going to be easy. Uh and then here, you know, cutting the Uh and then here, you know, cutting the Uh and then here, you know, cutting the work in half. And we can keep doing work in half. And we can keep doing work in half. And we can keep doing this, right? 2 the^ of 2 is just 2 ^ of this, right? 2 the^ of 2 is just 2 ^ of this, right? 2 the^ of 2 is just 2 ^ of 1 * 2 ^ of 1. And yeah, that is pretty 1 * 2 ^ of 1. And yeah, that is pretty 1 * 2 ^ of 1. And yeah, that is pretty much the entire logic of this problem. much the entire logic of this problem. much the entire logic of this problem. It's not too complicated, is it? The one It's not too complicated, is it? The one It's not too complicated, is it? The one thing to keep in mind though is what is thing to keep in mind though is what is thing to keep in mind though is what is it going to be the time complexity? Is it going to be the time complexity? Is it going to be the time complexity? Is it still going to be linear? No. Cuz it still going to be linear? No. Cuz it still going to be linear? No. Cuz suppose we had a exponent n and how many suppose we had a exponent n and how many suppose we had a exponent n and how many times can we divide this value by two times can we divide this value by two times can we divide this value by two until it finally equals 1. Well, you until it finally equals 1. Well, you until it finally equals 1. Well, you know, if you're familiar with what know, if you're familiar with what know, if you're familiar with what logarithms mean, that's basically the logarithms mean, that's basically the logarithms mean, that's basically the definition of a logarithm, right? How definition of a logarithm, right? How definition of a logarithm, right? How many times can we divide a number n or many times can we divide a number n or many times can we divide a number n or let's say x, right? How many times can let's say x, right? How many times can let's say x, right? How many times can we divide a number n by two? That's the we divide a number n by two? That's the we divide a number n by two? That's the base of the logarithm. How many times base of the logarithm. How many times base of the logarithm. How many times can we divide it by two? Well, this is can we divide it by two? Well, this is can we divide it by two? Well, this is the time complexity, right? This is what the time complexity, right? This is what the time complexity, right? This is what that value is going to be. Overall, this that value is going to be. Overall, this that value is going to be. Overall, this is the big O time complexity. If you're is the big O time complexity. If you're is the big O time complexity. If you're familiar with logarithms, you are familiar with logarithms, you are familiar with logarithms, you are probably able to recognize that probably able to recognize that probably able to recognize that immediately. If not, hopefully you can immediately. If not, hopefully you can immediately. If not, hopefully you can see it sort of right now. And the last see it sort of right now. And the last see it sort of right now. And the last thing is so since we are doing this with thing is so since we are doing this with thing is so since we are doing this with a divide and conquer approach, it's a divide and conquer approach, it's a divide and conquer approach, it's going to lend itself to recursion, going to lend itself to recursion, going to lend itself to recursion, right? Because when we're trying to right? Because when we're trying to right? Because when we're trying to solve this problem 2 ^ of 10, we can't solve this problem 2 ^ of 10, we can't solve this problem 2 ^ of 10, we can't solve it, right? We have no idea what it solve it, right? We have no idea what it solve it, right? We have no idea what it is. So, we're going to solve that sub is. So, we're going to solve that sub is. So, we're going to solve that sub problem, right? 2 ^ of 5 first. Once we problem, right? 2 ^ of 5 first. Once we problem, right? 2 ^ of 5 first. Once we solve this, then it's easy to calculate solve this, then it's easy to calculate solve this, then it's easy to calculate 2 ^ of 10, right? Because we can just 2 ^ of 10, right? Because we can just 2 ^ of 10, right? Because we can just take this value and multiply it by take this value and multiply it by take this value and multiply it by itself and then we'll get the result itself and then we'll get the result itself and then we'll get the result we're looking for. Right? So, this is we're looking for. Right? So, this is we're looking for. Right? So, this is going to be like a recursive chain. It's going to be like a recursive chain. It's going to be like a recursive chain. It's not like a a double tree, right? It's not like a a double tree, right? It's not like a a double tree, right? It's not going two ways. It's literally just not going two ways. It's literally just not going two ways. It's literally just a single chain of recursion. And then a single chain of recursion. And then a single chain of recursion. And then finally when we get to our base case finally when we get to our base case finally when we get to our base case suppose you know we had a base case down suppose you know we had a base case down suppose you know we had a base case down here somewhere then we're going to be here somewhere then we're going to be here somewhere then we're going to be done. Then we're going to start popping done. Then we're going to start popping done. Then we're going to start popping back up each uh layer of that recurs back up each uh layer of that recurs back up each uh layer of that recurs recursive uh you know whatever tree or recursive uh you know whatever tree or recursive uh you know whatever tree or whatever you want to call it. So that's whatever you want to call it. So that's whatever you want to call it. So that's the main logic. But one thing with the main logic. But one thing with the main logic. But one thing with recursion you don't want to forget is recursion you don't want to forget is recursion you don't want to forget is the base case. You don't want it to run the base case. You don't want it to run the base case. You don't want it to run forever. So what's the base case with forever. So what's the base case with forever. So what's the base case with exponents? If you ever raise a number, exponents? If you ever raise a number, exponents? If you ever raise a number, you know, five, let's say, to the power you know, five, let's say, to the power you know, five, let's say, to the power of zero, any number raised to the power of zero, any number raised to the power of zero, any number raised to the power of zero is always going to be one. So, of zero is always going to be one. So, of zero is always going to be one. So, one base case for us is going to be if n one base case for us is going to be if n one base case for us is going to be if n equals 0, then return 1. Okay, so that's equals 0, then return 1. Okay, so that's equals 0, then return 1. Okay, so that's a good base case. Now, this isn't really a good base case. Now, this isn't really a good base case. Now, this isn't really a base case because x is never going to a base case because x is never going to a base case because x is never going to be modified, right? We're going to be be modified, right? We're going to be be modified, right? We're going to be dividing n by two, but x is always going dividing n by two, but x is always going dividing n by two, but x is always going to stay the same. But if we ever got an to stay the same. But if we ever got an to stay the same. But if we ever got an input such that x was zero, can we raise input such that x was zero, can we raise input such that x was zero, can we raise the value 0 to any exponent? What the value 0 to any exponent? What the value 0 to any exponent? What happens if we raise 0 to an exponent? happens if we raise 0 to an exponent? happens if we raise 0 to an exponent? It's just going to equal zero no matter It's just going to equal zero no matter It's just going to equal zero no matter what. So that's a base case. We can what. So that's a base case. We can what. So that's a base case. We can return zero, right? If we got an input return zero, right? If we got an input return zero, right? If we got an input such as 0 to the^ of 10, we don't even such as 0 to the^ of 10, we don't even such as 0 to the^ of 10, we don't even need to do recursion. We don't even need need to do recursion. We don't even need need to do recursion. We don't even need to do, you know, waste our time doing a to do, you know, waste our time doing a to do, you know, waste our time doing a solution. We can immediately return solution. We can immediately return solution. We can immediately return zero. So why waste our time? This is zero. So why waste our time? This is zero. So why waste our time? This is another base case. So these are the two another base case. So these are the two another base case. So these are the two base cases that you have to worry about. base cases that you have to worry about. base cases that you have to worry about. That's pretty much it. So let's go hop That's pretty much it. So let's go hop That's pretty much it. So let's go hop our way into the code now. The code now our way into the code now. The code now our way into the code now. The code now and one thing I just realized is I and one thing I just realized is I and one thing I just realized is I didn't really mention how we were going didn't really mention how we were going didn't really mention how we were going to handle negative exponents. But like I to handle negative exponents. But like I to handle negative exponents. But like I mentioned at the beginning, you know, x mentioned at the beginning, you know, x mentioned at the beginning, you know, x to the power of n is basically or you to the power of n is basically or you to the power of n is basically or you know to the power of negative n or if know to the power of negative n or if know to the power of negative n or if it's a negative value is just equal to 1 it's a negative value is just equal to 1 it's a negative value is just equal to 1 / x to the power of positive n. Right? / x to the power of positive n. Right? / x to the power of positive n. Right? So the way I'm going to handle the So the way I'm going to handle the So the way I'm going to handle the negative exponent case is I'm not even negative exponent case is I'm not even negative exponent case is I'm not even going to worry about negative exponents going to worry about negative exponents going to worry about negative exponents until the end. So regardless of what n until the end. So regardless of what n until the end. So regardless of what n is, I'm going to take the absolute value is, I'm going to take the absolute value is, I'm going to take the absolute value of it. If n is a negative number, we're of it. If n is a negative number, we're of it. If n is a negative number, we're not going to calculate negative numbers. not going to calculate negative numbers. not going to calculate negative numbers. We're going to calculate x to the power We're going to calculate x to the power We're going to calculate x to the power of positive n no matter what. And then of positive n no matter what. And then of positive n no matter what. And then at the end, we're just going to take at the end, we're just going to take at the end, we're just going to take that value that we calculate and then that value that we calculate and then that value that we calculate and then say 1 divided by that. That's the say 1 divided by that. That's the say 1 divided by that. That's the easiest way that I can think of to easiest way that I can think of to easiest way that I can think of to handle it. You can do it differently if handle it. You can do it differently if handle it. You can do it differently if you want, but I'm going to show you how you want, but I'm going to show you how you want, but I'm going to show you how to do that now. So since we are going to to do that now. So since we are going to to do that now. So since we are going to handle it in that case, we're actually handle it in that case, we're actually handle it in that case, we're actually going to need to do like a wrapper. So going to need to do like a wrapper. So going to need to do like a wrapper. So this helper function is just kind of a this helper function is just kind of a this helper function is just kind of a wrapper so that we don't ever pass a wrapper so that we don't ever pass a wrapper so that we don't ever pass a negative exponent into it. So we're negative exponent into it. So we're negative exponent into it. So we're going to pass the exact same variables x going to pass the exact same variables x going to pass the exact same variables x and n. And then once we're done, so let and n. And then once we're done, so let and n. And then once we're done, so let me just show you how I'm going to me just show you how I'm going to me just show you how I'm going to actually call this function. So we're actually call this function. So we're actually call this function. So we're going to call our helper function, going to call our helper function, going to call our helper function, right? We're going to pass in x. x can right? We're going to pass in x. x can right? We're going to pass in x. x can be whatever it wants, but n is the be whatever it wants, but n is the be whatever it wants, but n is the exponent. We never want to pass in a exponent. We never want to pass in a exponent. We never want to pass in a negative exponent. So I'm just going to negative exponent. So I'm just going to negative exponent. So I'm just going to take absolute value of n and then get take absolute value of n and then get take absolute value of n and then get the result of whatever it was. Right? the result of whatever it was. Right? the result of whatever it was. Right? But now before we actually return the But now before we actually return the But now before we actually return the result, what if n was negative? Well, result, what if n was negative? Well, result, what if n was negative? Well, first of all, if n was positive, then we first of all, if n was positive, then we first of all, if n was positive, then we can just go ahead and return the result, can just go ahead and return the result, can just go ahead and return the result, right? So if n is greater than or equal right? So if n is greater than or equal right? So if n is greater than or equal to zero, uh then we're going to go ahead to zero, uh then we're going to go ahead to zero, uh then we're going to go ahead and return the result. Uh otherwise, if and return the result. Uh otherwise, if and return the result. Uh otherwise, if it's negative, if the exponent was it's negative, if the exponent was it's negative, if the exponent was negative, then we want to say 1 divided negative, then we want to say 1 divided negative, then we want to say 1 divided by the result. Right? That's the main by the result. Right? That's the main by the result. Right? That's the main just the math behind it. Right? And now just the math behind it. Right? And now just the math behind it. Right? And now we can get into the recursive function. we can get into the recursive function. we can get into the recursive function. What did I mention a couple minutes ago? What did I mention a couple minutes ago? What did I mention a couple minutes ago? It was the base case, right? Remember, It was the base case, right? Remember, It was the base case, right? Remember, if x is zero, then we are going to be if x is zero, then we are going to be if x is zero, then we are going to be returning zero, right? Because it's returning zero, right? Because it's returning zero, right? Because it's going to no matter what exponent we have going to no matter what exponent we have going to no matter what exponent we have x, you know, the the expression is going x, you know, the the expression is going x, you know, the the expression is going to be zero. The other base case was if n to be zero. The other base case was if n to be zero. The other base case was if n is equal to zero, meaning the exponent is equal to zero, meaning the exponent is equal to zero, meaning the exponent is equal to zero. If that's the case, we is equal to zero. If that's the case, we is equal to zero. If that's the case, we are going to return one no matter what, are going to return one no matter what, are going to return one no matter what, right? Any value raised to an exponent right? Any value raised to an exponent right? Any value raised to an exponent of zero is always going to be one. Uh, of zero is always going to be one. Uh, of zero is always going to be one. Uh, so now we can actually get into the so now we can actually get into the so now we can actually get into the logic. So we're going to say we're going logic. So we're going to say we're going logic. So we're going to say we're going to call our our recursive function. So to call our our recursive function. So to call our our recursive function. So we're going to call the helper and we're we're going to call the helper and we're we're going to call the helper and we're going to pass in x. X is always going to going to pass in x. X is always going to going to pass in x. X is always going to stay the same. But remember the n uh the stay the same. But remember the n uh the stay the same. But remember the n uh the exponent is going to be divided by two. exponent is going to be divided by two. exponent is going to be divided by two. So integer division, right? So you're So integer division, right? So you're So integer division, right? So you're probably thinking, okay, if we had n is probably thinking, okay, if we had n is probably thinking, okay, if we had n is four, right? So it's an even number. four, right? So it's an even number. four, right? So it's an even number. Then we divide it by two, then n is Then we divide it by two, then n is Then we divide it by two, then n is going to be equal to two, right? But going to be equal to two, right? But going to be equal to two, right? But what if we had a odd number, right? What what if we had a odd number, right? What what if we had a odd number, right? What if we had n= 5? Then if we divide it by if we had n= 5? Then if we divide it by if we had n= 5? Then if we divide it by two, n is going to end up equaling uh 2 two, n is going to end up equaling uh 2 two, n is going to end up equaling uh 2 in this case, right? So we have to in this case, right? So we have to in this case, right? So we have to handle that because if we uh you know if handle that because if we uh you know if handle that because if we uh you know if it's an odd number, we have to handle it it's an odd number, we have to handle it it's an odd number, we have to handle it slightly differently, right? If it's an slightly differently, right? If it's an slightly differently, right? If it's an odd number, we have to multiply it by x odd number, we have to multiply it by x odd number, we have to multiply it by x one more time, right? because x * x ^ of one more time, right? because x * x ^ of one more time, right? because x * x ^ of 2 * x ^ of 2 is going to be equal to x ^ 2 * x ^ of 2 is going to be equal to x ^ 2 * x ^ of 2 is going to be equal to x ^ of 5, right? Because the helper is of 5, right? Because the helper is of 5, right? Because the helper is what's going to calculate x ^ of two and what's going to calculate x ^ of two and what's going to calculate x ^ of two and then we're going to multiply these two. then we're going to multiply these two. then we're going to multiply these two. We're going to multiply the value by We're going to multiply the value by We're going to multiply the value by itself and then we're going to have one itself and then we're going to have one itself and then we're going to have one more x at the end. Let me show you uh more x at the end. Let me show you uh more x at the end. Let me show you uh without actually you know I might as without actually you know I might as without actually you know I might as well show you what we're talking about. well show you what we're talking about. well show you what we're talking about. So we're going to get the result from So we're going to get the result from So we're going to get the result from our helper helper. We're going to take our helper helper. We're going to take our helper helper. We're going to take result and multiply it by itself. And result and multiply it by itself. And result and multiply it by itself. And then before we return the result, we're then before we return the result, we're then before we return the result, we're going to say don't just return the going to say don't just return the going to say don't just return the result, return x multiplied by the result, return x multiplied by the result, return x multiplied by the result if the exponent was odd. How do result if the exponent was odd. How do result if the exponent was odd. How do we know if the exponent was odd? Well, we know if the exponent was odd? Well, we know if the exponent was odd? Well, we can say if n moded by two is uh you we can say if n moded by two is uh you we can say if n moded by two is uh you know non zero. So if this is the case, know non zero. So if this is the case, know non zero. So if this is the case, we can return x times the result. If we can return x times the result. If we can return x times the result. If it's not the case, that means we had an it's not the case, that means we had an it's not the case, that means we had an even exponent. That means we can just even exponent. That means we can just even exponent. That means we can just directly return the result, right? We directly return the result, right? We directly return the result, right? We just take we took the the result of just take we took the the result of just take we took the the result of this, right? and then we multiplied it this, right? and then we multiplied it this, right? and then we multiplied it by itself and then we can return that. by itself and then we can return that. by itself and then we can return that. Right? That's the entire problem. That's Right? That's the entire problem. That's Right? That's the entire problem. That's all the logic. Let's submit it. Make all the logic. Let's submit it. Make all the logic. Let's submit it. Make sure that it works. And as you can see sure that it works. And as you can see sure that it works. And as you can see on the left, yeah, it's pretty on the left, yeah, it's pretty on the left, yeah, it's pretty efficient. It's about as efficient as efficient. It's about as efficient as efficient. It's about as efficient as you can get. There's one little trick I you can get. There's one little trick I you can get. There's one little trick I guess I'll show you. Probably most guess I'll show you. Probably most guess I'll show you. Probably most people won't care about it, but you can people won't care about it, but you can people won't care about it, but you can get rid of this line. If you remember get rid of this line. If you remember get rid of this line. If you remember from algebra, you know how exponent from algebra, you know how exponent from algebra, you know how exponent multiplication works and stuff like multiplication works and stuff like multiplication works and stuff like that. Uh instead of passing x here, we that. Uh instead of passing x here, we that. Uh instead of passing x here, we can actually pass x multiplied by x. And can actually pass x multiplied by x. And can actually pass x multiplied by x. And then we won't need that line of code then we won't need that line of code then we won't need that line of code that I had below. So this will basically that I had below. So this will basically that I had below. So this will basically return, you know, x ^ of n / 2 return, you know, x ^ of n / 2 return, you know, x ^ of n / 2 multiplied by itself. The wording might multiplied by itself. The wording might multiplied by itself. The wording might be confusing, but the math is uh be confusing, but the math is uh be confusing, but the math is uh consistent, right? The math does work consistent, right? The math does work consistent, right? The math does work out. I'll run it to show you that it out. I'll run it to show you that it out. I'll run it to show you that it works. As you can see on the left, yes, works. As you can see on the left, yes, works. As you can see on the left, yes, it does work, and it's slightly more it does work, and it's slightly more it does work, and it's slightly more efficient, but I don't think that's efficient, but I don't think that's efficient, but I don't think that's really necessary. That's just if you really necessary. That's just if you really necessary. That's just if you kind of like algebra and, you know, want kind of like algebra and, you know, want kind of like algebra and, you know, want to do something fun. Hopefully this to do something fun. Hopefully this to do something fun. Hopefully this video was helpful. Uh if it was, please video was helpful. Uh if it was, please video was helpful. Uh if it was, please like and subscribe. It supports the like and subscribe. It supports the like and subscribe. It supports the channel a lot. And hopefully I'll see channel a lot. And hopefully I'll see channel a lot. And hopefully I'll see you pretty soon.",
+  "segments": [
+    {
+      "start": 1.91,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's"
+    },
+    {
+      "start": 1.92,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's write some more neat code today. So"
+    },
+    {
+      "start": 3.75,
+      "duration": 0,
+      "text": "write some more neat code today. So"
+    },
+    {
+      "start": 3.76,
+      "duration": 0,
+      "text": "write some more neat code today. So today, let's solve power of x to the"
+    },
+    {
+      "start": 6.47,
+      "duration": 0,
+      "text": "today, let's solve power of x to the"
+    },
+    {
+      "start": 6.48,
+      "duration": 0,
+      "text": "today, let's solve power of x to the power of n or however you want to, you"
+    },
+    {
+      "start": 9.03,
+      "duration": 0,
+      "text": "power of n or however you want to, you"
+    },
+    {
+      "start": 9.04,
+      "duration": 0,
+      "text": "power of n or however you want to, you know, say this title. And before we"
+    },
+    {
+      "start": 11.509,
+      "duration": 0,
+      "text": "know, say this title. And before we"
+    },
+    {
+      "start": 11.519,
+      "duration": 0,
+      "text": "know, say this title. And before we solve this, I just want to mention so"
+    },
+    {
+      "start": 13.27,
+      "duration": 0,
+      "text": "solve this, I just want to mention so"
+    },
+    {
+      "start": 13.28,
+      "duration": 0,
+      "text": "solve this, I just want to mention so there's a ton of dislikes on this, but"
+    },
+    {
+      "start": 15.27,
+      "duration": 0,
+      "text": "there's a ton of dislikes on this, but"
+    },
+    {
+      "start": 15.28,
+      "duration": 0,
+      "text": "there's a ton of dislikes on this, but to be honest, I do feel that this is a"
+    },
+    {
+      "start": 18.15,
+      "duration": 0,
+      "text": "to be honest, I do feel that this is a"
+    },
+    {
+      "start": 18.16,
+      "duration": 0,
+      "text": "to be honest, I do feel that this is a pretty fair question. I think this is"
+    },
+    {
+      "start": 20.23,
+      "duration": 0,
+      "text": "pretty fair question. I think this is"
+    },
+    {
+      "start": 20.24,
+      "duration": 0,
+      "text": "pretty fair question. I think this is actually one of those rare medium"
+    },
+    {
+      "start": 21.91,
+      "duration": 0,
+      "text": "actually one of those rare medium"
+    },
+    {
+      "start": 21.92,
+      "duration": 0,
+      "text": "actually one of those rare medium problems that you can solve. Even if you"
+    },
+    {
+      "start": 24.39,
+      "duration": 0,
+      "text": "problems that you can solve. Even if you"
+    },
+    {
+      "start": 24.4,
+      "duration": 0,
+      "text": "problems that you can solve. Even if you haven't seen the problem before, you can"
+    },
+    {
+      "start": 26.79,
+      "duration": 0,
+      "text": "haven't seen the problem before, you can"
+    },
+    {
+      "start": 26.8,
+      "duration": 0,
+      "text": "haven't seen the problem before, you can mostly solve this problem. It's a little"
+    },
+    {
+      "start": 28.79,
+      "duration": 0,
+      "text": "mostly solve this problem. It's a little"
+    },
+    {
+      "start": 28.8,
+      "duration": 0,
+      "text": "mostly solve this problem. It's a little bit more tricky. I guess if you want to"
+    },
+    {
+      "start": 31.189,
+      "duration": 0,
+      "text": "bit more tricky. I guess if you want to"
+    },
+    {
+      "start": 31.199,
+      "duration": 0,
+      "text": "bit more tricky. I guess if you want to you know x to the^ of n well we could"
+    },
+    {
+      "start": 33.51,
+      "duration": 0,
+      "text": "you know x to the^ of n well we could"
+    },
+    {
+      "start": 33.52,
+      "duration": 0,
+      "text": "you know x to the^ of n well we could have 2 ^ of 10 or we could have 2 ^ of -"
+    },
+    {
+      "start": 37.03,
+      "duration": 0,
+      "text": "have 2 ^ of 10 or we could have 2 ^ of -"
+    },
+    {
+      "start": 37.04,
+      "duration": 0,
+      "text": "have 2 ^ of 10 or we could have 2 ^ of - 10 because actually in this case n can"
+    },
+    {
+      "start": 39.19,
+      "duration": 0,
+      "text": "10 because actually in this case n can"
+    },
+    {
+      "start": 39.2,
+      "duration": 0,
+      "text": "10 because actually in this case n can be negative even x can be negative and"
+    },
+    {
+      "start": 42.229,
+      "duration": 0,
+      "text": "be negative even x can be negative and"
+    },
+    {
+      "start": 42.239,
+      "duration": 0,
+      "text": "be negative even x can be negative and actually x can even be a decimal but"
+    },
+    {
+      "start": 44.549,
+      "duration": 0,
+      "text": "actually x can even be a decimal but"
+    },
+    {
+      "start": 44.559,
+      "duration": 0,
+      "text": "actually x can even be a decimal but that doesn't really change the problem"
+    },
+    {
+      "start": 46.31,
+      "duration": 0,
+      "text": "that doesn't really change the problem"
+    },
+    {
+      "start": 46.32,
+      "duration": 0,
+      "text": "that doesn't really change the problem actually like you know 0.5 to the power"
+    },
+    {
+      "start": 48.95,
+      "duration": 0,
+      "text": "actually like you know 0.5 to the power"
+    },
+    {
+      "start": 48.96,
+      "duration": 0,
+      "text": "actually like you know 0.5 to the power of 10 it doesn't really change the"
+    },
+    {
+      "start": 50.95,
+      "duration": 0,
+      "text": "of 10 it doesn't really change the"
+    },
+    {
+      "start": 50.96,
+      "duration": 0,
+      "text": "of 10 it doesn't really change the problem because the math works out the"
+    },
+    {
+      "start": 53.43,
+      "duration": 0,
+      "text": "problem because the math works out the"
+    },
+    {
+      "start": 53.44,
+      "duration": 0,
+      "text": "problem because the math works out the same the power itself can't be a decimal"
+    },
+    {
+      "start": 56.15,
+      "duration": 0,
+      "text": "same the power itself can't be a decimal"
+    },
+    {
+      "start": 56.16,
+      "duration": 0,
+      "text": "same the power itself can't be a decimal right we can't have 10.5"
+    },
+    {
+      "start": 58.549,
+      "duration": 0,
+      "text": "right we can't have 10.5"
+    },
+    {
+      "start": 58.559,
+      "duration": 0,
+      "text": "right we can't have 10.5 that would make this problem a little"
+    },
+    {
+      "start": 59.83,
+      "duration": 0,
+      "text": "that would make this problem a little"
+    },
+    {
+      "start": 59.84,
+      "duration": 0,
+      "text": "that would make this problem a little bit more difficult but we actually don't"
+    },
+    {
+      "start": 61.27,
+      "duration": 0,
+      "text": "bit more difficult but we actually don't"
+    },
+    {
+      "start": 61.28,
+      "duration": 0,
+      "text": "bit more difficult but we actually don't have to deal with that case so I do feel"
+    },
+    {
+      "start": 63.028999999999996,
+      "duration": 0,
+      "text": "have to deal with that case so I do feel"
+    },
+    {
+      "start": 63.039,
+      "duration": 0,
+      "text": "have to deal with that case so I do feel that this problem is mostly doable it"
+    },
+    {
+      "start": 65.59,
+      "duration": 0,
+      "text": "that this problem is mostly doable it"
+    },
+    {
+      "start": 65.6,
+      "duration": 0,
+      "text": "that this problem is mostly doable it definitely does need a little bit of"
+    },
+    {
+      "start": 66.789,
+      "duration": 0,
+      "text": "definitely does need a little bit of"
+    },
+    {
+      "start": 66.799,
+      "duration": 0,
+      "text": "definitely does need a little bit of math background so if you don't like"
+    },
+    {
+      "start": 68.39,
+      "duration": 0,
+      "text": "math background so if you don't like"
+    },
+    {
+      "start": 68.4,
+      "duration": 0,
+      "text": "math background so if you don't like math yeah you might not like this"
+    },
+    {
+      "start": 69.91,
+      "duration": 0,
+      "text": "math yeah you might not like this"
+    },
+    {
+      "start": 69.92,
+      "duration": 0,
+      "text": "math yeah you might not like this problem but let's just refresh ourselves"
+    },
+    {
+      "start": 72.07,
+      "duration": 0,
+      "text": "problem but let's just refresh ourselves"
+    },
+    {
+      "start": 72.08,
+      "duration": 0,
+      "text": "problem but let's just refresh ourselves so let's take a look at this first"
+    },
+    {
+      "start": 73.35,
+      "duration": 0,
+      "text": "so let's take a look at this first"
+    },
+    {
+      "start": 73.36,
+      "duration": 0,
+      "text": "so let's take a look at this first example 2 to the^ of 10 right so what"
+    },
+    {
+      "start": 75.75,
+      "duration": 0,
+      "text": "example 2 to the^ of 10 right so what"
+    },
+    {
+      "start": 75.76,
+      "duration": 0,
+      "text": "example 2 to the^ of 10 right so what exactly does that mean again do you"
+    },
+    {
+      "start": 77.67,
+      "duration": 0,
+      "text": "exactly does that mean again do you"
+    },
+    {
+      "start": 77.68,
+      "duration": 0,
+      "text": "exactly does that mean again do you remember from your high school middle"
+    },
+    {
+      "start": 79.51,
+      "duration": 0,
+      "text": "remember from your high school middle"
+    },
+    {
+      "start": 79.52,
+      "duration": 0,
+      "text": "remember from your high school middle school college math or whatever well 2"
+    },
+    {
+      "start": 81.35,
+      "duration": 0,
+      "text": "school college math or whatever well 2"
+    },
+    {
+      "start": 81.36,
+      "duration": 0,
+      "text": "school college math or whatever well 2 to the^ of 10 is just basically a short"
+    },
+    {
+      "start": 83.51,
+      "duration": 0,
+      "text": "to the^ of 10 is just basically a short"
+    },
+    {
+      "start": 83.52,
+      "duration": 0,
+      "text": "to the^ of 10 is just basically a short way of writing 2 * 2 * 2 you know all"
+    },
+    {
+      "start": 87.91,
+      "duration": 0,
+      "text": "way of writing 2 * 2 * 2 you know all"
+    },
+    {
+      "start": 87.92,
+      "duration": 0,
+      "text": "way of writing 2 * 2 * 2 you know all the"
+    },
+    {
+      "start": 89.03,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 89.03999999999999,
+      "duration": 0,
+      "text": "the uh 10 times basically, right? We'll"
+    },
+    {
+      "start": 90.95,
+      "duration": 0,
+      "text": "uh 10 times basically, right? We'll"
+    },
+    {
+      "start": 90.96000000000001,
+      "duration": 0,
+      "text": "uh 10 times basically, right? We'll multiply two 10 times. So when you think"
+    },
+    {
+      "start": 93.50999999999999,
+      "duration": 0,
+      "text": "multiply two 10 times. So when you think"
+    },
+    {
+      "start": 93.52000000000001,
+      "duration": 0,
+      "text": "multiply two 10 times. So when you think about it, this problem sounds pretty"
+    },
+    {
+      "start": 95.749,
+      "duration": 0,
+      "text": "about it, this problem sounds pretty"
+    },
+    {
+      "start": 95.759,
+      "duration": 0,
+      "text": "about it, this problem sounds pretty dang easy, right? You know, we could"
+    },
+    {
+      "start": 97.59,
+      "duration": 0,
+      "text": "dang easy, right? You know, we could"
+    },
+    {
+      "start": 97.6,
+      "duration": 0,
+      "text": "dang easy, right? You know, we could apply the same logic to the second"
+    },
+    {
+      "start": 99.35,
+      "duration": 0,
+      "text": "apply the same logic to the second"
+    },
+    {
+      "start": 99.36,
+      "duration": 0,
+      "text": "apply the same logic to the second example. 2.1 * 2.1 * 2.1, right? Three"
+    },
+    {
+      "start": 102.95,
+      "duration": 0,
+      "text": "example. 2.1 * 2.1 * 2.1, right? Three"
+    },
+    {
+      "start": 102.96000000000001,
+      "duration": 0,
+      "text": "example. 2.1 * 2.1 * 2.1, right? Three times. Okay, but what about negative"
+    },
+    {
+      "start": 105.59,
+      "duration": 0,
+      "text": "times. Okay, but what about negative"
+    },
+    {
+      "start": 105.6,
+      "duration": 0,
+      "text": "times. Okay, but what about negative exponents? You might not remember from"
+    },
+    {
+      "start": 107.35,
+      "duration": 0,
+      "text": "exponents? You might not remember from"
+    },
+    {
+      "start": 107.36,
+      "duration": 0,
+      "text": "exponents? You might not remember from your math class, but negative exponent"
+    },
+    {
+      "start": 109.83,
+      "duration": 0,
+      "text": "your math class, but negative exponent"
+    },
+    {
+      "start": 109.84,
+      "duration": 0,
+      "text": "your math class, but negative exponent basically means, you know, the same"
+    },
+    {
+      "start": 111.749,
+      "duration": 0,
+      "text": "basically means, you know, the same"
+    },
+    {
+      "start": 111.759,
+      "duration": 0,
+      "text": "basically means, you know, the same thing. So in this case 2 ^ of -2 is"
+    },
+    {
+      "start": 115.749,
+      "duration": 0,
+      "text": "thing. So in this case 2 ^ of -2 is"
+    },
+    {
+      "start": 115.759,
+      "duration": 0,
+      "text": "thing. So in this case 2 ^ of -2 is still 2 * 2 right two times you do you"
+    },
+    {
+      "start": 119.19,
+      "duration": 0,
+      "text": "still 2 * 2 right two times you do you"
+    },
+    {
+      "start": 119.2,
+      "duration": 0,
+      "text": "still 2 * 2 right two times you do you still do it the same number of times"
+    },
+    {
+      "start": 120.709,
+      "duration": 0,
+      "text": "still do it the same number of times"
+    },
+    {
+      "start": 120.719,
+      "duration": 0,
+      "text": "still do it the same number of times it's negative -2 so we'll do it two"
+    },
+    {
+      "start": 122.23,
+      "duration": 0,
+      "text": "it's negative -2 so we'll do it two"
+    },
+    {
+      "start": 122.24,
+      "duration": 0,
+      "text": "it's negative -2 so we'll do it two times uh only difference is you actually"
+    },
+    {
+      "start": 124.87,
+      "duration": 0,
+      "text": "times uh only difference is you actually"
+    },
+    {
+      "start": 124.88,
+      "duration": 0,
+      "text": "times uh only difference is you actually take this number and then put it in the"
+    },
+    {
+      "start": 126.55,
+      "duration": 0,
+      "text": "take this number and then put it in the"
+    },
+    {
+      "start": 126.56,
+      "duration": 0,
+      "text": "take this number and then put it in the denominator and you take one divided by"
+    },
+    {
+      "start": 129.029,
+      "duration": 0,
+      "text": "denominator and you take one divided by"
+    },
+    {
+      "start": 129.039,
+      "duration": 0,
+      "text": "denominator and you take one divided by that number right so that's literally"
+    },
+    {
+      "start": 130.79,
+      "duration": 0,
+      "text": "that number right so that's literally"
+    },
+    {
+      "start": 130.8,
+      "duration": 0,
+      "text": "that number right so that's literally just it negative exponents are literally"
+    },
+    {
+      "start": 132.71,
+      "duration": 0,
+      "text": "just it negative exponents are literally"
+    },
+    {
+      "start": 132.72,
+      "duration": 0,
+      "text": "just it negative exponents are literally just taking that big number that we take"
+    },
+    {
+      "start": 134.949,
+      "duration": 0,
+      "text": "just taking that big number that we take"
+    },
+    {
+      "start": 134.959,
+      "duration": 0,
+      "text": "just taking that big number that we take putting it in the denominator one"
+    },
+    {
+      "start": 136.79,
+      "duration": 0,
+      "text": "putting it in the denominator one"
+    },
+    {
+      "start": 136.8,
+      "duration": 0,
+      "text": "putting it in the denominator one divided by whatever that number we"
+    },
+    {
+      "start": 138.55,
+      "duration": 0,
+      "text": "divided by whatever that number we"
+    },
+    {
+      "start": 138.56,
+      "duration": 0,
+      "text": "divided by whatever that number we calculate. So now that you know the math"
+    },
+    {
+      "start": 140.55,
+      "duration": 0,
+      "text": "calculate. So now that you know the math"
+    },
+    {
+      "start": 140.56,
+      "duration": 0,
+      "text": "calculate. So now that you know the math behind this problem, uh it's pretty easy"
+    },
+    {
+      "start": 142.869,
+      "duration": 0,
+      "text": "behind this problem, uh it's pretty easy"
+    },
+    {
+      "start": 142.879,
+      "duration": 0,
+      "text": "behind this problem, uh it's pretty easy to solve this problem in linear time,"
+    },
+    {
+      "start": 145.19,
+      "duration": 0,
+      "text": "to solve this problem in linear time,"
+    },
+    {
+      "start": 145.2,
+      "duration": 0,
+      "text": "to solve this problem in linear time, right? Can you see why? Because we can"
+    },
+    {
+      "start": 146.869,
+      "duration": 0,
+      "text": "right? Can you see why? Because we can"
+    },
+    {
+      "start": 146.879,
+      "duration": 0,
+      "text": "right? Can you see why? Because we can just do a while loop, a for loop,"
+    },
+    {
+      "start": 148.869,
+      "duration": 0,
+      "text": "just do a while loop, a for loop,"
+    },
+    {
+      "start": 148.879,
+      "duration": 0,
+      "text": "just do a while loop, a for loop, whatever you want to do, uh n times,"
+    },
+    {
+      "start": 151.03,
+      "duration": 0,
+      "text": "whatever you want to do, uh n times,"
+    },
+    {
+      "start": 151.04,
+      "duration": 0,
+      "text": "whatever you want to do, uh n times, right? So time complexity is going to be"
+    },
+    {
+      "start": 153.03,
+      "duration": 0,
+      "text": "right? So time complexity is going to be"
+    },
+    {
+      "start": 153.04,
+      "duration": 0,
+      "text": "right? So time complexity is going to be n. We just take x, multiply it n times."
+    },
+    {
+      "start": 156.63,
+      "duration": 0,
+      "text": "n. We just take x, multiply it n times."
+    },
+    {
+      "start": 156.64,
+      "duration": 0,
+      "text": "n. We just take x, multiply it n times. Now the problem is, and I'm guessing"
+    },
+    {
+      "start": 158.22899999999998,
+      "duration": 0,
+      "text": "Now the problem is, and I'm guessing"
+    },
+    {
+      "start": 158.239,
+      "duration": 0,
+      "text": "Now the problem is, and I'm guessing maybe this is why this problem got so"
+    },
+    {
+      "start": 159.91,
+      "duration": 0,
+      "text": "maybe this is why this problem got so"
+    },
+    {
+      "start": 159.92000000000002,
+      "duration": 0,
+      "text": "maybe this is why this problem got so many dislikes. I don't think this"
+    },
+    {
+      "start": 161.27,
+      "duration": 0,
+      "text": "many dislikes. I don't think this"
+    },
+    {
+      "start": 161.28,
+      "duration": 0,
+      "text": "many dislikes. I don't think this actually passes the test cases. Why"
+    },
+    {
+      "start": 163.75,
+      "duration": 0,
+      "text": "actually passes the test cases. Why"
+    },
+    {
+      "start": 163.76,
+      "duration": 0,
+      "text": "actually passes the test cases. Why doesn't it? Because there's a better"
+    },
+    {
+      "start": 165.03,
+      "duration": 0,
+      "text": "doesn't it? Because there's a better"
+    },
+    {
+      "start": 165.04,
+      "duration": 0,
+      "text": "doesn't it? Because there's a better solution. It's not a common sense"
+    },
+    {
+      "start": 167.589,
+      "duration": 0,
+      "text": "solution. It's not a common sense"
+    },
+    {
+      "start": 167.599,
+      "duration": 0,
+      "text": "solution. It's not a common sense solution, but it is something that you"
+    },
+    {
+      "start": 169.589,
+      "duration": 0,
+      "text": "solution, but it is something that you"
+    },
+    {
+      "start": 169.599,
+      "duration": 0,
+      "text": "solution, but it is something that you can logically figure out. So, if we're"
+    },
+    {
+      "start": 172.39,
+      "duration": 0,
+      "text": "can logically figure out. So, if we're"
+    },
+    {
+      "start": 172.4,
+      "duration": 0,
+      "text": "can logically figure out. So, if we're taking a number x or two, whatever you"
+    },
+    {
+      "start": 175.03,
+      "duration": 0,
+      "text": "taking a number x or two, whatever you"
+    },
+    {
+      "start": 175.04,
+      "duration": 0,
+      "text": "taking a number x or two, whatever you want to call it, multiplying it out 10"
+    },
+    {
+      "start": 177.27,
+      "duration": 0,
+      "text": "want to call it, multiplying it out 10"
+    },
+    {
+      "start": 177.28,
+      "duration": 0,
+      "text": "want to call it, multiplying it out 10 times, is there a shorter way to do"
+    },
+    {
+      "start": 179.67000000000002,
+      "duration": 0,
+      "text": "times, is there a shorter way to do"
+    },
+    {
+      "start": 179.68,
+      "duration": 0,
+      "text": "times, is there a shorter way to do that? Is there a I don't want to, you"
+    },
+    {
+      "start": 182.47,
+      "duration": 0,
+      "text": "that? Is there a I don't want to, you"
+    },
+    {
+      "start": 182.48,
+      "duration": 0,
+      "text": "that? Is there a I don't want to, you know, ruin the problem. So, if you want"
+    },
+    {
+      "start": 184.63,
+      "duration": 0,
+      "text": "know, ruin the problem. So, if you want"
+    },
+    {
+      "start": 184.64,
+      "duration": 0,
+      "text": "know, ruin the problem. So, if you want to try to figure it out on your own, go"
+    },
+    {
+      "start": 186.47,
+      "duration": 0,
+      "text": "to try to figure it out on your own, go"
+    },
+    {
+      "start": 186.48,
+      "duration": 0,
+      "text": "to try to figure it out on your own, go ahead. But I'm going to mention the key"
+    },
+    {
+      "start": 188.149,
+      "duration": 0,
+      "text": "ahead. But I'm going to mention the key"
+    },
+    {
+      "start": 188.159,
+      "duration": 0,
+      "text": "ahead. But I'm going to mention the key word right now. Is there a divide and"
+    },
+    {
+      "start": 190.949,
+      "duration": 0,
+      "text": "word right now. Is there a divide and"
+    },
+    {
+      "start": 190.959,
+      "duration": 0,
+      "text": "word right now. Is there a divide and conquer way that we could solve this"
+    },
+    {
+      "start": 192.63,
+      "duration": 0,
+      "text": "conquer way that we could solve this"
+    },
+    {
+      "start": 192.64,
+      "duration": 0,
+      "text": "conquer way that we could solve this problem? So here we have 2 * 2 written"
+    },
+    {
+      "start": 196.39,
+      "duration": 0,
+      "text": "problem? So here we have 2 * 2 written"
+    },
+    {
+      "start": 196.4,
+      "duration": 0,
+      "text": "problem? So here we have 2 * 2 written out I think 10 times right. So is there"
+    },
+    {
+      "start": 199.99,
+      "duration": 0,
+      "text": "out I think 10 times right. So is there"
+    },
+    {
+      "start": 200.0,
+      "duration": 0,
+      "text": "out I think 10 times right. So is there any repeated work you're noticing? Well"
+    },
+    {
+      "start": 203.19,
+      "duration": 0,
+      "text": "any repeated work you're noticing? Well"
+    },
+    {
+      "start": 203.2,
+      "duration": 0,
+      "text": "any repeated work you're noticing? Well when the way math works out"
+    },
+    {
+      "start": 205.43,
+      "duration": 0,
+      "text": "when the way math works out"
+    },
+    {
+      "start": 205.44,
+      "duration": 0,
+      "text": "when the way math works out multiplication isn't it true that we"
+    },
+    {
+      "start": 208.71,
+      "duration": 0,
+      "text": "multiplication isn't it true that we"
+    },
+    {
+      "start": 208.72,
+      "duration": 0,
+      "text": "multiplication isn't it true that we don't have to do this 10 times. We could"
+    },
+    {
+      "start": 211.50900000000001,
+      "duration": 0,
+      "text": "don't have to do this 10 times. We could"
+    },
+    {
+      "start": 211.519,
+      "duration": 0,
+      "text": "don't have to do this 10 times. We could just do it five times. Right? Five times"
+    },
+    {
+      "start": 215.27,
+      "duration": 0,
+      "text": "just do it five times. Right? Five times"
+    },
+    {
+      "start": 215.28,
+      "duration": 0,
+      "text": "just do it five times. Right? Five times half of it right? Just do half the work."
+    },
+    {
+      "start": 217.75,
+      "duration": 0,
+      "text": "half of it right? Just do half the work."
+    },
+    {
+      "start": 217.76,
+      "duration": 0,
+      "text": "half of it right? Just do half the work. And then you know once we calculate this"
+    },
+    {
+      "start": 219.82999999999998,
+      "duration": 0,
+      "text": "And then you know once we calculate this"
+    },
+    {
+      "start": 219.84,
+      "duration": 0,
+      "text": "And then you know once we calculate this number which in reality is 2 ^ of 5"
+    },
+    {
+      "start": 223.03,
+      "duration": 0,
+      "text": "number which in reality is 2 ^ of 5"
+    },
+    {
+      "start": 223.04,
+      "duration": 0,
+      "text": "number which in reality is 2 ^ of 5 can't we just then say okay we have that"
+    },
+    {
+      "start": 225.589,
+      "duration": 0,
+      "text": "can't we just then say okay we have that"
+    },
+    {
+      "start": 225.599,
+      "duration": 0,
+      "text": "can't we just then say okay we have that number 2 ^ of 5 and then just multiply"
+    },
+    {
+      "start": 228.07,
+      "duration": 0,
+      "text": "number 2 ^ of 5 and then just multiply"
+    },
+    {
+      "start": 228.07999999999998,
+      "duration": 0,
+      "text": "number 2 ^ of 5 and then just multiply it by itself in that case we're"
+    },
+    {
+      "start": 230.47,
+      "duration": 0,
+      "text": "it by itself in that case we're"
+    },
+    {
+      "start": 230.48,
+      "duration": 0,
+      "text": "it by itself in that case we're eliminating half the work. Yeah we can"
+    },
+    {
+      "start": 232.789,
+      "duration": 0,
+      "text": "eliminating half the work. Yeah we can"
+    },
+    {
+      "start": 232.799,
+      "duration": 0,
+      "text": "eliminating half the work. Yeah we can do that but why stop there? Can't we"
+    },
+    {
+      "start": 235.50900000000001,
+      "duration": 0,
+      "text": "do that but why stop there? Can't we"
+    },
+    {
+      "start": 235.519,
+      "duration": 0,
+      "text": "do that but why stop there? Can't we also further break this down as well?"
+    },
+    {
+      "start": 238.63,
+      "duration": 0,
+      "text": "also further break this down as well?"
+    },
+    {
+      "start": 238.64,
+      "duration": 0,
+      "text": "also further break this down as well? Well we can't divide it by two. So it's"
+    },
+    {
+      "start": 240.71,
+      "duration": 0,
+      "text": "Well we can't divide it by two. So it's"
+    },
+    {
+      "start": 240.72,
+      "duration": 0,
+      "text": "Well we can't divide it by two. So it's going to be a little bit more annoying,"
+    },
+    {
+      "start": 242.229,
+      "duration": 0,
+      "text": "going to be a little bit more annoying,"
+    },
+    {
+      "start": 242.239,
+      "duration": 0,
+      "text": "going to be a little bit more annoying, but we can say that and actually let me"
+    },
+    {
+      "start": 244.39,
+      "duration": 0,
+      "text": "but we can say that and actually let me"
+    },
+    {
+      "start": 244.4,
+      "duration": 0,
+      "text": "but we can say that and actually let me rewrite this to say okay this equals 2 ^"
+    },
+    {
+      "start": 247.11,
+      "duration": 0,
+      "text": "rewrite this to say okay this equals 2 ^"
+    },
+    {
+      "start": 247.12,
+      "duration": 0,
+      "text": "rewrite this to say okay this equals 2 ^ of 10, right? That's the result we're"
+    },
+    {
+      "start": 248.47,
+      "duration": 0,
+      "text": "of 10, right? That's the result we're"
+    },
+    {
+      "start": 248.48,
+      "duration": 0,
+      "text": "of 10, right? That's the result we're looking for. Okay, so then how do we get"
+    },
+    {
+      "start": 250.39,
+      "duration": 0,
+      "text": "looking for. Okay, so then how do we get"
+    },
+    {
+      "start": 250.4,
+      "duration": 0,
+      "text": "looking for. Okay, so then how do we get 2 ^ of five? Well, you can say uh you"
+    },
+    {
+      "start": 254.47,
+      "duration": 0,
+      "text": "2 ^ of five? Well, you can say uh you"
+    },
+    {
+      "start": 254.48,
+      "duration": 0,
+      "text": "2 ^ of five? Well, you can say uh you know take the exponent and divide it by"
+    },
+    {
+      "start": 256.469,
+      "duration": 0,
+      "text": "know take the exponent and divide it by"
+    },
+    {
+      "start": 256.479,
+      "duration": 0,
+      "text": "know take the exponent and divide it by two. Well, we get two be if we round"
+    },
+    {
+      "start": 258.87,
+      "duration": 0,
+      "text": "two. Well, we get two be if we round"
+    },
+    {
+      "start": 258.88,
+      "duration": 0,
+      "text": "two. Well, we get two be if we round down, right? We're going to do integer"
+    },
+    {
+      "start": 260.31,
+      "duration": 0,
+      "text": "down, right? We're going to do integer"
+    },
+    {
+      "start": 260.32,
+      "duration": 0,
+      "text": "down, right? We're going to do integer division. 5 / two, what's that going to"
+    },
+    {
+      "start": 262.23,
+      "duration": 0,
+      "text": "division. 5 / two, what's that going to"
+    },
+    {
+      "start": 262.24,
+      "duration": 0,
+      "text": "division. 5 / two, what's that going to be? That's going to be two, right? So"
+    },
+    {
+      "start": 263.83,
+      "duration": 0,
+      "text": "be? That's going to be two, right? So"
+    },
+    {
+      "start": 263.84,
+      "duration": 0,
+      "text": "be? That's going to be two, right? So what's the equivalent way to write this"
+    },
+    {
+      "start": 266.07,
+      "duration": 0,
+      "text": "what's the equivalent way to write this"
+    },
+    {
+      "start": 266.08,
+      "duration": 0,
+      "text": "what's the equivalent way to write this by kind of eliminating half the work?"
+    },
+    {
+      "start": 267.83,
+      "duration": 0,
+      "text": "by kind of eliminating half the work?"
+    },
+    {
+      "start": 267.84,
+      "duration": 0,
+      "text": "by kind of eliminating half the work? Well, we could say 2 to the^ of two,"
+    },
+    {
+      "start": 269.749,
+      "duration": 0,
+      "text": "Well, we could say 2 to the^ of two,"
+    },
+    {
+      "start": 269.759,
+      "duration": 0,
+      "text": "Well, we could say 2 to the^ of two, right? We could calculate this value,"
+    },
+    {
+      "start": 271.51,
+      "duration": 0,
+      "text": "right? We could calculate this value,"
+    },
+    {
+      "start": 271.52,
+      "duration": 0,
+      "text": "right? We could calculate this value, multiply it by itself, right? But this"
+    },
+    {
+      "start": 274.469,
+      "duration": 0,
+      "text": "multiply it by itself, right? But this"
+    },
+    {
+      "start": 274.479,
+      "duration": 0,
+      "text": "multiply it by itself, right? But this is just 2 ^ of 4. So we're going to need"
+    },
+    {
+      "start": 276.71,
+      "duration": 0,
+      "text": "is just 2 ^ of 4. So we're going to need"
+    },
+    {
+      "start": 276.72,
+      "duration": 0,
+      "text": "is just 2 ^ of 4. So we're going to need one last two value here, right? So we"
+    },
+    {
+      "start": 280.87,
+      "duration": 0,
+      "text": "one last two value here, right? So we"
+    },
+    {
+      "start": 280.88,
+      "duration": 0,
+      "text": "one last two value here, right? So we still did eliminate half the work. Then"
+    },
+    {
+      "start": 282.55,
+      "duration": 0,
+      "text": "still did eliminate half the work. Then"
+    },
+    {
+      "start": 282.56,
+      "duration": 0,
+      "text": "still did eliminate half the work. Then we just had a constant value here,"
+    },
+    {
+      "start": 284.39,
+      "duration": 0,
+      "text": "we just had a constant value here,"
+    },
+    {
+      "start": 284.4,
+      "duration": 0,
+      "text": "we just had a constant value here, right? This is a this is a constant"
+    },
+    {
+      "start": 285.83,
+      "duration": 0,
+      "text": "right? This is a this is a constant"
+    },
+    {
+      "start": 285.84000000000003,
+      "duration": 0,
+      "text": "right? This is a this is a constant value, isn't it? There's no exponent"
+    },
+    {
+      "start": 287.67,
+      "duration": 0,
+      "text": "value, isn't it? There's no exponent"
+    },
+    {
+      "start": 287.68,
+      "duration": 0,
+      "text": "value, isn't it? There's no exponent over here. So this is going to be easy."
+    },
+    {
+      "start": 289.67,
+      "duration": 0,
+      "text": "over here. So this is going to be easy."
+    },
+    {
+      "start": 289.68,
+      "duration": 0,
+      "text": "over here. So this is going to be easy. Uh and then here, you know, cutting the"
+    },
+    {
+      "start": 291.35,
+      "duration": 0,
+      "text": "Uh and then here, you know, cutting the"
+    },
+    {
+      "start": 291.36,
+      "duration": 0,
+      "text": "Uh and then here, you know, cutting the work in half. And we can keep doing"
+    },
+    {
+      "start": 293.11,
+      "duration": 0,
+      "text": "work in half. And we can keep doing"
+    },
+    {
+      "start": 293.12,
+      "duration": 0,
+      "text": "work in half. And we can keep doing this, right? 2 the^ of 2 is just 2 ^ of"
+    },
+    {
+      "start": 296.71,
+      "duration": 0,
+      "text": "this, right? 2 the^ of 2 is just 2 ^ of"
+    },
+    {
+      "start": 296.72,
+      "duration": 0,
+      "text": "this, right? 2 the^ of 2 is just 2 ^ of 1 * 2 ^ of 1. And yeah, that is pretty"
+    },
+    {
+      "start": 300.469,
+      "duration": 0,
+      "text": "1 * 2 ^ of 1. And yeah, that is pretty"
+    },
+    {
+      "start": 300.479,
+      "duration": 0,
+      "text": "1 * 2 ^ of 1. And yeah, that is pretty much the entire logic of this problem."
+    },
+    {
+      "start": 302.31,
+      "duration": 0,
+      "text": "much the entire logic of this problem."
+    },
+    {
+      "start": 302.32,
+      "duration": 0,
+      "text": "much the entire logic of this problem. It's not too complicated, is it? The one"
+    },
+    {
+      "start": 304.79,
+      "duration": 0,
+      "text": "It's not too complicated, is it? The one"
+    },
+    {
+      "start": 304.8,
+      "duration": 0,
+      "text": "It's not too complicated, is it? The one thing to keep in mind though is what is"
+    },
+    {
+      "start": 306.629,
+      "duration": 0,
+      "text": "thing to keep in mind though is what is"
+    },
+    {
+      "start": 306.639,
+      "duration": 0,
+      "text": "thing to keep in mind though is what is it going to be the time complexity? Is"
+    },
+    {
+      "start": 307.83,
+      "duration": 0,
+      "text": "it going to be the time complexity? Is"
+    },
+    {
+      "start": 307.84,
+      "duration": 0,
+      "text": "it going to be the time complexity? Is it still going to be linear? No. Cuz"
+    },
+    {
+      "start": 309.749,
+      "duration": 0,
+      "text": "it still going to be linear? No. Cuz"
+    },
+    {
+      "start": 309.759,
+      "duration": 0,
+      "text": "it still going to be linear? No. Cuz suppose we had a exponent n and how many"
+    },
+    {
+      "start": 312.71,
+      "duration": 0,
+      "text": "suppose we had a exponent n and how many"
+    },
+    {
+      "start": 312.72,
+      "duration": 0,
+      "text": "suppose we had a exponent n and how many times can we divide this value by two"
+    },
+    {
+      "start": 316.23,
+      "duration": 0,
+      "text": "times can we divide this value by two"
+    },
+    {
+      "start": 316.24,
+      "duration": 0,
+      "text": "times can we divide this value by two until it finally equals 1. Well, you"
+    },
+    {
+      "start": 319.35,
+      "duration": 0,
+      "text": "until it finally equals 1. Well, you"
+    },
+    {
+      "start": 319.36,
+      "duration": 0,
+      "text": "until it finally equals 1. Well, you know, if you're familiar with what"
+    },
+    {
+      "start": 320.629,
+      "duration": 0,
+      "text": "know, if you're familiar with what"
+    },
+    {
+      "start": 320.639,
+      "duration": 0,
+      "text": "know, if you're familiar with what logarithms mean, that's basically the"
+    },
+    {
+      "start": 322.629,
+      "duration": 0,
+      "text": "logarithms mean, that's basically the"
+    },
+    {
+      "start": 322.639,
+      "duration": 0,
+      "text": "logarithms mean, that's basically the definition of a logarithm, right? How"
+    },
+    {
+      "start": 324.15,
+      "duration": 0,
+      "text": "definition of a logarithm, right? How"
+    },
+    {
+      "start": 324.16,
+      "duration": 0,
+      "text": "definition of a logarithm, right? How many times can we divide a number n or"
+    },
+    {
+      "start": 327.11,
+      "duration": 0,
+      "text": "many times can we divide a number n or"
+    },
+    {
+      "start": 327.12,
+      "duration": 0,
+      "text": "many times can we divide a number n or let's say x, right? How many times can"
+    },
+    {
+      "start": 329.11,
+      "duration": 0,
+      "text": "let's say x, right? How many times can"
+    },
+    {
+      "start": 329.12,
+      "duration": 0,
+      "text": "let's say x, right? How many times can we divide a number n by two? That's the"
+    },
+    {
+      "start": 331.749,
+      "duration": 0,
+      "text": "we divide a number n by two? That's the"
+    },
+    {
+      "start": 331.759,
+      "duration": 0,
+      "text": "we divide a number n by two? That's the base of the logarithm. How many times"
+    },
+    {
+      "start": 333.35,
+      "duration": 0,
+      "text": "base of the logarithm. How many times"
+    },
+    {
+      "start": 333.36,
+      "duration": 0,
+      "text": "base of the logarithm. How many times can we divide it by two? Well, this is"
+    },
+    {
+      "start": 335.43,
+      "duration": 0,
+      "text": "can we divide it by two? Well, this is"
+    },
+    {
+      "start": 335.44,
+      "duration": 0,
+      "text": "can we divide it by two? Well, this is the time complexity, right? This is what"
+    },
+    {
+      "start": 337.43,
+      "duration": 0,
+      "text": "the time complexity, right? This is what"
+    },
+    {
+      "start": 337.44,
+      "duration": 0,
+      "text": "the time complexity, right? This is what that value is going to be. Overall, this"
+    },
+    {
+      "start": 339.51,
+      "duration": 0,
+      "text": "that value is going to be. Overall, this"
+    },
+    {
+      "start": 339.52,
+      "duration": 0,
+      "text": "that value is going to be. Overall, this is the big O time complexity. If you're"
+    },
+    {
+      "start": 341.11,
+      "duration": 0,
+      "text": "is the big O time complexity. If you're"
+    },
+    {
+      "start": 341.12,
+      "duration": 0,
+      "text": "is the big O time complexity. If you're familiar with logarithms, you are"
+    },
+    {
+      "start": 342.39,
+      "duration": 0,
+      "text": "familiar with logarithms, you are"
+    },
+    {
+      "start": 342.4,
+      "duration": 0,
+      "text": "familiar with logarithms, you are probably able to recognize that"
+    },
+    {
+      "start": 343.749,
+      "duration": 0,
+      "text": "probably able to recognize that"
+    },
+    {
+      "start": 343.759,
+      "duration": 0,
+      "text": "probably able to recognize that immediately. If not, hopefully you can"
+    },
+    {
+      "start": 346.15,
+      "duration": 0,
+      "text": "immediately. If not, hopefully you can"
+    },
+    {
+      "start": 346.15999999999997,
+      "duration": 0,
+      "text": "immediately. If not, hopefully you can see it sort of right now. And the last"
+    },
+    {
+      "start": 349.029,
+      "duration": 0,
+      "text": "see it sort of right now. And the last"
+    },
+    {
+      "start": 349.039,
+      "duration": 0,
+      "text": "see it sort of right now. And the last thing is so since we are doing this with"
+    },
+    {
+      "start": 351.43,
+      "duration": 0,
+      "text": "thing is so since we are doing this with"
+    },
+    {
+      "start": 351.44,
+      "duration": 0,
+      "text": "thing is so since we are doing this with a divide and conquer approach, it's"
+    },
+    {
+      "start": 353.27,
+      "duration": 0,
+      "text": "a divide and conquer approach, it's"
+    },
+    {
+      "start": 353.28,
+      "duration": 0,
+      "text": "a divide and conquer approach, it's going to lend itself to recursion,"
+    },
+    {
+      "start": 356.23,
+      "duration": 0,
+      "text": "going to lend itself to recursion,"
+    },
+    {
+      "start": 356.24,
+      "duration": 0,
+      "text": "going to lend itself to recursion, right? Because when we're trying to"
+    },
+    {
+      "start": 357.749,
+      "duration": 0,
+      "text": "right? Because when we're trying to"
+    },
+    {
+      "start": 357.759,
+      "duration": 0,
+      "text": "right? Because when we're trying to solve this problem 2 ^ of 10, we can't"
+    },
+    {
+      "start": 359.909,
+      "duration": 0,
+      "text": "solve this problem 2 ^ of 10, we can't"
+    },
+    {
+      "start": 359.919,
+      "duration": 0,
+      "text": "solve this problem 2 ^ of 10, we can't solve it, right? We have no idea what it"
+    },
+    {
+      "start": 361.43,
+      "duration": 0,
+      "text": "solve it, right? We have no idea what it"
+    },
+    {
+      "start": 361.44,
+      "duration": 0,
+      "text": "solve it, right? We have no idea what it is. So, we're going to solve that sub"
+    },
+    {
+      "start": 363.189,
+      "duration": 0,
+      "text": "is. So, we're going to solve that sub"
+    },
+    {
+      "start": 363.199,
+      "duration": 0,
+      "text": "is. So, we're going to solve that sub problem, right? 2 ^ of 5 first. Once we"
+    },
+    {
+      "start": 366.15,
+      "duration": 0,
+      "text": "problem, right? 2 ^ of 5 first. Once we"
+    },
+    {
+      "start": 366.16,
+      "duration": 0,
+      "text": "problem, right? 2 ^ of 5 first. Once we solve this, then it's easy to calculate"
+    },
+    {
+      "start": 368.39,
+      "duration": 0,
+      "text": "solve this, then it's easy to calculate"
+    },
+    {
+      "start": 368.4,
+      "duration": 0,
+      "text": "solve this, then it's easy to calculate 2 ^ of 10, right? Because we can just"
+    },
+    {
+      "start": 370.23,
+      "duration": 0,
+      "text": "2 ^ of 10, right? Because we can just"
+    },
+    {
+      "start": 370.24,
+      "duration": 0,
+      "text": "2 ^ of 10, right? Because we can just take this value and multiply it by"
+    },
+    {
+      "start": 372.55,
+      "duration": 0,
+      "text": "take this value and multiply it by"
+    },
+    {
+      "start": 372.56,
+      "duration": 0,
+      "text": "take this value and multiply it by itself and then we'll get the result"
+    },
+    {
+      "start": 374.07,
+      "duration": 0,
+      "text": "itself and then we'll get the result"
+    },
+    {
+      "start": 374.08,
+      "duration": 0,
+      "text": "itself and then we'll get the result we're looking for. Right? So, this is"
+    },
+    {
+      "start": 375.27,
+      "duration": 0,
+      "text": "we're looking for. Right? So, this is"
+    },
+    {
+      "start": 375.28,
+      "duration": 0,
+      "text": "we're looking for. Right? So, this is going to be like a recursive chain. It's"
+    },
+    {
+      "start": 377.27,
+      "duration": 0,
+      "text": "going to be like a recursive chain. It's"
+    },
+    {
+      "start": 377.28,
+      "duration": 0,
+      "text": "going to be like a recursive chain. It's not like a a double tree, right? It's"
+    },
+    {
+      "start": 379.35,
+      "duration": 0,
+      "text": "not like a a double tree, right? It's"
+    },
+    {
+      "start": 379.36,
+      "duration": 0,
+      "text": "not like a a double tree, right? It's not going two ways. It's literally just"
+    },
+    {
+      "start": 380.87,
+      "duration": 0,
+      "text": "not going two ways. It's literally just"
+    },
+    {
+      "start": 380.88,
+      "duration": 0,
+      "text": "not going two ways. It's literally just a single chain of recursion. And then"
+    },
+    {
+      "start": 383.749,
+      "duration": 0,
+      "text": "a single chain of recursion. And then"
+    },
+    {
+      "start": 383.759,
+      "duration": 0,
+      "text": "a single chain of recursion. And then finally when we get to our base case"
+    },
+    {
+      "start": 385.59,
+      "duration": 0,
+      "text": "finally when we get to our base case"
+    },
+    {
+      "start": 385.6,
+      "duration": 0,
+      "text": "finally when we get to our base case suppose you know we had a base case down"
+    },
+    {
+      "start": 387.189,
+      "duration": 0,
+      "text": "suppose you know we had a base case down"
+    },
+    {
+      "start": 387.199,
+      "duration": 0,
+      "text": "suppose you know we had a base case down here somewhere then we're going to be"
+    },
+    {
+      "start": 388.55,
+      "duration": 0,
+      "text": "here somewhere then we're going to be"
+    },
+    {
+      "start": 388.56,
+      "duration": 0,
+      "text": "here somewhere then we're going to be done. Then we're going to start popping"
+    },
+    {
+      "start": 390.07,
+      "duration": 0,
+      "text": "done. Then we're going to start popping"
+    },
+    {
+      "start": 390.08,
+      "duration": 0,
+      "text": "done. Then we're going to start popping back up each uh layer of that recurs"
+    },
+    {
+      "start": 393.27,
+      "duration": 0,
+      "text": "back up each uh layer of that recurs"
+    },
+    {
+      "start": 393.28,
+      "duration": 0,
+      "text": "back up each uh layer of that recurs recursive uh you know whatever tree or"
+    },
+    {
+      "start": 395.27,
+      "duration": 0,
+      "text": "recursive uh you know whatever tree or"
+    },
+    {
+      "start": 395.28,
+      "duration": 0,
+      "text": "recursive uh you know whatever tree or whatever you want to call it. So that's"
+    },
+    {
+      "start": 396.71,
+      "duration": 0,
+      "text": "whatever you want to call it. So that's"
+    },
+    {
+      "start": 396.72,
+      "duration": 0,
+      "text": "whatever you want to call it. So that's the main logic. But one thing with"
+    },
+    {
+      "start": 398.39,
+      "duration": 0,
+      "text": "the main logic. But one thing with"
+    },
+    {
+      "start": 398.4,
+      "duration": 0,
+      "text": "the main logic. But one thing with recursion you don't want to forget is"
+    },
+    {
+      "start": 400.39,
+      "duration": 0,
+      "text": "recursion you don't want to forget is"
+    },
+    {
+      "start": 400.4,
+      "duration": 0,
+      "text": "recursion you don't want to forget is the base case. You don't want it to run"
+    },
+    {
+      "start": 401.909,
+      "duration": 0,
+      "text": "the base case. You don't want it to run"
+    },
+    {
+      "start": 401.919,
+      "duration": 0,
+      "text": "the base case. You don't want it to run forever. So what's the base case with"
+    },
+    {
+      "start": 403.83,
+      "duration": 0,
+      "text": "forever. So what's the base case with"
+    },
+    {
+      "start": 403.84000000000003,
+      "duration": 0,
+      "text": "forever. So what's the base case with exponents? If you ever raise a number,"
+    },
+    {
+      "start": 407.189,
+      "duration": 0,
+      "text": "exponents? If you ever raise a number,"
+    },
+    {
+      "start": 407.199,
+      "duration": 0,
+      "text": "exponents? If you ever raise a number, you know, five, let's say, to the power"
+    },
+    {
+      "start": 409.11,
+      "duration": 0,
+      "text": "you know, five, let's say, to the power"
+    },
+    {
+      "start": 409.12,
+      "duration": 0,
+      "text": "you know, five, let's say, to the power of zero, any number raised to the power"
+    },
+    {
+      "start": 411.27,
+      "duration": 0,
+      "text": "of zero, any number raised to the power"
+    },
+    {
+      "start": 411.28,
+      "duration": 0,
+      "text": "of zero, any number raised to the power of zero is always going to be one. So,"
+    },
+    {
+      "start": 413.99,
+      "duration": 0,
+      "text": "of zero is always going to be one. So,"
+    },
+    {
+      "start": 414.0,
+      "duration": 0,
+      "text": "of zero is always going to be one. So, one base case for us is going to be if n"
+    },
+    {
+      "start": 416.15,
+      "duration": 0,
+      "text": "one base case for us is going to be if n"
+    },
+    {
+      "start": 416.15999999999997,
+      "duration": 0,
+      "text": "one base case for us is going to be if n equals 0, then return 1. Okay, so that's"
+    },
+    {
+      "start": 420.23,
+      "duration": 0,
+      "text": "equals 0, then return 1. Okay, so that's"
+    },
+    {
+      "start": 420.24,
+      "duration": 0,
+      "text": "equals 0, then return 1. Okay, so that's a good base case. Now, this isn't really"
+    },
+    {
+      "start": 422.469,
+      "duration": 0,
+      "text": "a good base case. Now, this isn't really"
+    },
+    {
+      "start": 422.479,
+      "duration": 0,
+      "text": "a good base case. Now, this isn't really a base case because x is never going to"
+    },
+    {
+      "start": 424.87,
+      "duration": 0,
+      "text": "a base case because x is never going to"
+    },
+    {
+      "start": 424.88,
+      "duration": 0,
+      "text": "a base case because x is never going to be modified, right? We're going to be"
+    },
+    {
+      "start": 426.15,
+      "duration": 0,
+      "text": "be modified, right? We're going to be"
+    },
+    {
+      "start": 426.16,
+      "duration": 0,
+      "text": "be modified, right? We're going to be dividing n by two, but x is always going"
+    },
+    {
+      "start": 428.15,
+      "duration": 0,
+      "text": "dividing n by two, but x is always going"
+    },
+    {
+      "start": 428.16,
+      "duration": 0,
+      "text": "dividing n by two, but x is always going to stay the same. But if we ever got an"
+    },
+    {
+      "start": 430.469,
+      "duration": 0,
+      "text": "to stay the same. But if we ever got an"
+    },
+    {
+      "start": 430.479,
+      "duration": 0,
+      "text": "to stay the same. But if we ever got an input such that x was zero, can we raise"
+    },
+    {
+      "start": 434.07,
+      "duration": 0,
+      "text": "input such that x was zero, can we raise"
+    },
+    {
+      "start": 434.08,
+      "duration": 0,
+      "text": "input such that x was zero, can we raise the value 0 to any exponent? What"
+    },
+    {
+      "start": 436.79,
+      "duration": 0,
+      "text": "the value 0 to any exponent? What"
+    },
+    {
+      "start": 436.8,
+      "duration": 0,
+      "text": "the value 0 to any exponent? What happens if we raise 0 to an exponent?"
+    },
+    {
+      "start": 438.71,
+      "duration": 0,
+      "text": "happens if we raise 0 to an exponent?"
+    },
+    {
+      "start": 438.72,
+      "duration": 0,
+      "text": "happens if we raise 0 to an exponent? It's just going to equal zero no matter"
+    },
+    {
+      "start": 440.15,
+      "duration": 0,
+      "text": "It's just going to equal zero no matter"
+    },
+    {
+      "start": 440.16,
+      "duration": 0,
+      "text": "It's just going to equal zero no matter what. So that's a base case. We can"
+    },
+    {
+      "start": 442.07,
+      "duration": 0,
+      "text": "what. So that's a base case. We can"
+    },
+    {
+      "start": 442.08,
+      "duration": 0,
+      "text": "what. So that's a base case. We can return zero, right? If we got an input"
+    },
+    {
+      "start": 444.15,
+      "duration": 0,
+      "text": "return zero, right? If we got an input"
+    },
+    {
+      "start": 444.16,
+      "duration": 0,
+      "text": "return zero, right? If we got an input such as 0 to the^ of 10, we don't even"
+    },
+    {
+      "start": 446.309,
+      "duration": 0,
+      "text": "such as 0 to the^ of 10, we don't even"
+    },
+    {
+      "start": 446.319,
+      "duration": 0,
+      "text": "such as 0 to the^ of 10, we don't even need to do recursion. We don't even need"
+    },
+    {
+      "start": 447.749,
+      "duration": 0,
+      "text": "need to do recursion. We don't even need"
+    },
+    {
+      "start": 447.759,
+      "duration": 0,
+      "text": "need to do recursion. We don't even need to do, you know, waste our time doing a"
+    },
+    {
+      "start": 449.909,
+      "duration": 0,
+      "text": "to do, you know, waste our time doing a"
+    },
+    {
+      "start": 449.919,
+      "duration": 0,
+      "text": "to do, you know, waste our time doing a solution. We can immediately return"
+    },
+    {
+      "start": 451.43,
+      "duration": 0,
+      "text": "solution. We can immediately return"
+    },
+    {
+      "start": 451.44,
+      "duration": 0,
+      "text": "solution. We can immediately return zero. So why waste our time? This is"
+    },
+    {
+      "start": 453.27,
+      "duration": 0,
+      "text": "zero. So why waste our time? This is"
+    },
+    {
+      "start": 453.28,
+      "duration": 0,
+      "text": "zero. So why waste our time? This is another base case. So these are the two"
+    },
+    {
+      "start": 455.029,
+      "duration": 0,
+      "text": "another base case. So these are the two"
+    },
+    {
+      "start": 455.039,
+      "duration": 0,
+      "text": "another base case. So these are the two base cases that you have to worry about."
+    },
+    {
+      "start": 456.87,
+      "duration": 0,
+      "text": "base cases that you have to worry about."
+    },
+    {
+      "start": 456.88,
+      "duration": 0,
+      "text": "base cases that you have to worry about. That's pretty much it. So let's go hop"
+    },
+    {
+      "start": 459.189,
+      "duration": 0,
+      "text": "That's pretty much it. So let's go hop"
+    },
+    {
+      "start": 459.199,
+      "duration": 0,
+      "text": "That's pretty much it. So let's go hop our way into the code now. The code now"
+    },
+    {
+      "start": 461.589,
+      "duration": 0,
+      "text": "our way into the code now. The code now"
+    },
+    {
+      "start": 461.599,
+      "duration": 0,
+      "text": "our way into the code now. The code now and one thing I just realized is I"
+    },
+    {
+      "start": 463.51,
+      "duration": 0,
+      "text": "and one thing I just realized is I"
+    },
+    {
+      "start": 463.52,
+      "duration": 0,
+      "text": "and one thing I just realized is I didn't really mention how we were going"
+    },
+    {
+      "start": 464.71,
+      "duration": 0,
+      "text": "didn't really mention how we were going"
+    },
+    {
+      "start": 464.72,
+      "duration": 0,
+      "text": "didn't really mention how we were going to handle negative exponents. But like I"
+    },
+    {
+      "start": 466.95,
+      "duration": 0,
+      "text": "to handle negative exponents. But like I"
+    },
+    {
+      "start": 466.96,
+      "duration": 0,
+      "text": "to handle negative exponents. But like I mentioned at the beginning, you know, x"
+    },
+    {
+      "start": 468.71,
+      "duration": 0,
+      "text": "mentioned at the beginning, you know, x"
+    },
+    {
+      "start": 468.72,
+      "duration": 0,
+      "text": "mentioned at the beginning, you know, x to the power of n is basically or you"
+    },
+    {
+      "start": 472.07,
+      "duration": 0,
+      "text": "to the power of n is basically or you"
+    },
+    {
+      "start": 472.08,
+      "duration": 0,
+      "text": "to the power of n is basically or you know to the power of negative n or if"
+    },
+    {
+      "start": 473.67,
+      "duration": 0,
+      "text": "know to the power of negative n or if"
+    },
+    {
+      "start": 473.68,
+      "duration": 0,
+      "text": "know to the power of negative n or if it's a negative value is just equal to 1"
+    },
+    {
+      "start": 476.30899999999997,
+      "duration": 0,
+      "text": "it's a negative value is just equal to 1"
+    },
+    {
+      "start": 476.319,
+      "duration": 0,
+      "text": "it's a negative value is just equal to 1 / x to the power of positive n. Right?"
+    },
+    {
+      "start": 479.35,
+      "duration": 0,
+      "text": "/ x to the power of positive n. Right?"
+    },
+    {
+      "start": 479.36,
+      "duration": 0,
+      "text": "/ x to the power of positive n. Right? So the way I'm going to handle the"
+    },
+    {
+      "start": 481.35,
+      "duration": 0,
+      "text": "So the way I'm going to handle the"
+    },
+    {
+      "start": 481.36,
+      "duration": 0,
+      "text": "So the way I'm going to handle the negative exponent case is I'm not even"
+    },
+    {
+      "start": 483.43,
+      "duration": 0,
+      "text": "negative exponent case is I'm not even"
+    },
+    {
+      "start": 483.44,
+      "duration": 0,
+      "text": "negative exponent case is I'm not even going to worry about negative exponents"
+    },
+    {
+      "start": 485.189,
+      "duration": 0,
+      "text": "going to worry about negative exponents"
+    },
+    {
+      "start": 485.199,
+      "duration": 0,
+      "text": "going to worry about negative exponents until the end. So regardless of what n"
+    },
+    {
+      "start": 487.99,
+      "duration": 0,
+      "text": "until the end. So regardless of what n"
+    },
+    {
+      "start": 488.0,
+      "duration": 0,
+      "text": "until the end. So regardless of what n is, I'm going to take the absolute value"
+    },
+    {
+      "start": 489.83,
+      "duration": 0,
+      "text": "is, I'm going to take the absolute value"
+    },
+    {
+      "start": 489.84,
+      "duration": 0,
+      "text": "is, I'm going to take the absolute value of it. If n is a negative number, we're"
+    },
+    {
+      "start": 491.909,
+      "duration": 0,
+      "text": "of it. If n is a negative number, we're"
+    },
+    {
+      "start": 491.919,
+      "duration": 0,
+      "text": "of it. If n is a negative number, we're not going to calculate negative numbers."
+    },
+    {
+      "start": 493.35,
+      "duration": 0,
+      "text": "not going to calculate negative numbers."
+    },
+    {
+      "start": 493.36,
+      "duration": 0,
+      "text": "not going to calculate negative numbers. We're going to calculate x to the power"
+    },
+    {
+      "start": 494.869,
+      "duration": 0,
+      "text": "We're going to calculate x to the power"
+    },
+    {
+      "start": 494.879,
+      "duration": 0,
+      "text": "We're going to calculate x to the power of positive n no matter what. And then"
+    },
+    {
+      "start": 497.11,
+      "duration": 0,
+      "text": "of positive n no matter what. And then"
+    },
+    {
+      "start": 497.12,
+      "duration": 0,
+      "text": "of positive n no matter what. And then at the end, we're just going to take"
+    },
+    {
+      "start": 498.469,
+      "duration": 0,
+      "text": "at the end, we're just going to take"
+    },
+    {
+      "start": 498.479,
+      "duration": 0,
+      "text": "at the end, we're just going to take that value that we calculate and then"
+    },
+    {
+      "start": 499.909,
+      "duration": 0,
+      "text": "that value that we calculate and then"
+    },
+    {
+      "start": 499.919,
+      "duration": 0,
+      "text": "that value that we calculate and then say 1 divided by that. That's the"
+    },
+    {
+      "start": 501.51,
+      "duration": 0,
+      "text": "say 1 divided by that. That's the"
+    },
+    {
+      "start": 501.52,
+      "duration": 0,
+      "text": "say 1 divided by that. That's the easiest way that I can think of to"
+    },
+    {
+      "start": 502.95,
+      "duration": 0,
+      "text": "easiest way that I can think of to"
+    },
+    {
+      "start": 502.96,
+      "duration": 0,
+      "text": "easiest way that I can think of to handle it. You can do it differently if"
+    },
+    {
+      "start": 504.55,
+      "duration": 0,
+      "text": "handle it. You can do it differently if"
+    },
+    {
+      "start": 504.56,
+      "duration": 0,
+      "text": "handle it. You can do it differently if you want, but I'm going to show you how"
+    },
+    {
+      "start": 506.55,
+      "duration": 0,
+      "text": "you want, but I'm going to show you how"
+    },
+    {
+      "start": 506.56,
+      "duration": 0,
+      "text": "you want, but I'm going to show you how to do that now. So since we are going to"
+    },
+    {
+      "start": 508.71,
+      "duration": 0,
+      "text": "to do that now. So since we are going to"
+    },
+    {
+      "start": 508.72,
+      "duration": 0,
+      "text": "to do that now. So since we are going to handle it in that case, we're actually"
+    },
+    {
+      "start": 510.71,
+      "duration": 0,
+      "text": "handle it in that case, we're actually"
+    },
+    {
+      "start": 510.72,
+      "duration": 0,
+      "text": "handle it in that case, we're actually going to need to do like a wrapper. So"
+    },
+    {
+      "start": 512.7090000000001,
+      "duration": 0,
+      "text": "going to need to do like a wrapper. So"
+    },
+    {
+      "start": 512.719,
+      "duration": 0,
+      "text": "going to need to do like a wrapper. So this helper function is just kind of a"
+    },
+    {
+      "start": 514.149,
+      "duration": 0,
+      "text": "this helper function is just kind of a"
+    },
+    {
+      "start": 514.159,
+      "duration": 0,
+      "text": "this helper function is just kind of a wrapper so that we don't ever pass a"
+    },
+    {
+      "start": 516.63,
+      "duration": 0,
+      "text": "wrapper so that we don't ever pass a"
+    },
+    {
+      "start": 516.64,
+      "duration": 0,
+      "text": "wrapper so that we don't ever pass a negative exponent into it. So we're"
+    },
+    {
+      "start": 518.31,
+      "duration": 0,
+      "text": "negative exponent into it. So we're"
+    },
+    {
+      "start": 518.32,
+      "duration": 0,
+      "text": "negative exponent into it. So we're going to pass the exact same variables x"
+    },
+    {
+      "start": 520.31,
+      "duration": 0,
+      "text": "going to pass the exact same variables x"
+    },
+    {
+      "start": 520.32,
+      "duration": 0,
+      "text": "going to pass the exact same variables x and n. And then once we're done, so let"
+    },
+    {
+      "start": 522.949,
+      "duration": 0,
+      "text": "and n. And then once we're done, so let"
+    },
+    {
+      "start": 522.9590000000001,
+      "duration": 0,
+      "text": "and n. And then once we're done, so let me just show you how I'm going to"
+    },
+    {
+      "start": 523.829,
+      "duration": 0,
+      "text": "me just show you how I'm going to"
+    },
+    {
+      "start": 523.8389999999999,
+      "duration": 0,
+      "text": "me just show you how I'm going to actually call this function. So we're"
+    },
+    {
+      "start": 525.19,
+      "duration": 0,
+      "text": "actually call this function. So we're"
+    },
+    {
+      "start": 525.2,
+      "duration": 0,
+      "text": "actually call this function. So we're going to call our helper function,"
+    },
+    {
+      "start": 526.63,
+      "duration": 0,
+      "text": "going to call our helper function,"
+    },
+    {
+      "start": 526.64,
+      "duration": 0,
+      "text": "going to call our helper function, right? We're going to pass in x. x can"
+    },
+    {
+      "start": 528.87,
+      "duration": 0,
+      "text": "right? We're going to pass in x. x can"
+    },
+    {
+      "start": 528.88,
+      "duration": 0,
+      "text": "right? We're going to pass in x. x can be whatever it wants, but n is the"
+    },
+    {
+      "start": 530.47,
+      "duration": 0,
+      "text": "be whatever it wants, but n is the"
+    },
+    {
+      "start": 530.48,
+      "duration": 0,
+      "text": "be whatever it wants, but n is the exponent. We never want to pass in a"
+    },
+    {
+      "start": 531.91,
+      "duration": 0,
+      "text": "exponent. We never want to pass in a"
+    },
+    {
+      "start": 531.92,
+      "duration": 0,
+      "text": "exponent. We never want to pass in a negative exponent. So I'm just going to"
+    },
+    {
+      "start": 533.11,
+      "duration": 0,
+      "text": "negative exponent. So I'm just going to"
+    },
+    {
+      "start": 533.12,
+      "duration": 0,
+      "text": "negative exponent. So I'm just going to take absolute value of n and then get"
+    },
+    {
+      "start": 535.829,
+      "duration": 0,
+      "text": "take absolute value of n and then get"
+    },
+    {
+      "start": 535.8389999999999,
+      "duration": 0,
+      "text": "take absolute value of n and then get the result of whatever it was. Right?"
+    },
+    {
+      "start": 537.67,
+      "duration": 0,
+      "text": "the result of whatever it was. Right?"
+    },
+    {
+      "start": 537.68,
+      "duration": 0,
+      "text": "the result of whatever it was. Right? But now before we actually return the"
+    },
+    {
+      "start": 539.67,
+      "duration": 0,
+      "text": "But now before we actually return the"
+    },
+    {
+      "start": 539.68,
+      "duration": 0,
+      "text": "But now before we actually return the result, what if n was negative? Well,"
+    },
+    {
+      "start": 542.55,
+      "duration": 0,
+      "text": "result, what if n was negative? Well,"
+    },
+    {
+      "start": 542.56,
+      "duration": 0,
+      "text": "result, what if n was negative? Well, first of all, if n was positive, then we"
+    },
+    {
+      "start": 545.19,
+      "duration": 0,
+      "text": "first of all, if n was positive, then we"
+    },
+    {
+      "start": 545.2,
+      "duration": 0,
+      "text": "first of all, if n was positive, then we can just go ahead and return the result,"
+    },
+    {
+      "start": 546.79,
+      "duration": 0,
+      "text": "can just go ahead and return the result,"
+    },
+    {
+      "start": 546.8,
+      "duration": 0,
+      "text": "can just go ahead and return the result, right? So if n is greater than or equal"
+    },
+    {
+      "start": 549.59,
+      "duration": 0,
+      "text": "right? So if n is greater than or equal"
+    },
+    {
+      "start": 549.6,
+      "duration": 0,
+      "text": "right? So if n is greater than or equal to zero, uh then we're going to go ahead"
+    },
+    {
+      "start": 551.509,
+      "duration": 0,
+      "text": "to zero, uh then we're going to go ahead"
+    },
+    {
+      "start": 551.519,
+      "duration": 0,
+      "text": "to zero, uh then we're going to go ahead and return the result. Uh otherwise, if"
+    },
+    {
+      "start": 554.15,
+      "duration": 0,
+      "text": "and return the result. Uh otherwise, if"
+    },
+    {
+      "start": 554.16,
+      "duration": 0,
+      "text": "and return the result. Uh otherwise, if it's negative, if the exponent was"
+    },
+    {
+      "start": 555.99,
+      "duration": 0,
+      "text": "it's negative, if the exponent was"
+    },
+    {
+      "start": 556.0,
+      "duration": 0,
+      "text": "it's negative, if the exponent was negative, then we want to say 1 divided"
+    },
+    {
+      "start": 558.389,
+      "duration": 0,
+      "text": "negative, then we want to say 1 divided"
+    },
+    {
+      "start": 558.399,
+      "duration": 0,
+      "text": "negative, then we want to say 1 divided by the result. Right? That's the main"
+    },
+    {
+      "start": 561.11,
+      "duration": 0,
+      "text": "by the result. Right? That's the main"
+    },
+    {
+      "start": 561.12,
+      "duration": 0,
+      "text": "by the result. Right? That's the main just the math behind it. Right? And now"
+    },
+    {
+      "start": 563.35,
+      "duration": 0,
+      "text": "just the math behind it. Right? And now"
+    },
+    {
+      "start": 563.36,
+      "duration": 0,
+      "text": "just the math behind it. Right? And now we can get into the recursive function."
+    },
+    {
+      "start": 565.03,
+      "duration": 0,
+      "text": "we can get into the recursive function."
+    },
+    {
+      "start": 565.04,
+      "duration": 0,
+      "text": "we can get into the recursive function. What did I mention a couple minutes ago?"
+    },
+    {
+      "start": 567.59,
+      "duration": 0,
+      "text": "What did I mention a couple minutes ago?"
+    },
+    {
+      "start": 567.6,
+      "duration": 0,
+      "text": "What did I mention a couple minutes ago? It was the base case, right? Remember,"
+    },
+    {
+      "start": 569.43,
+      "duration": 0,
+      "text": "It was the base case, right? Remember,"
+    },
+    {
+      "start": 569.44,
+      "duration": 0,
+      "text": "It was the base case, right? Remember, if x is zero, then we are going to be"
+    },
+    {
+      "start": 573.509,
+      "duration": 0,
+      "text": "if x is zero, then we are going to be"
+    },
+    {
+      "start": 573.519,
+      "duration": 0,
+      "text": "if x is zero, then we are going to be returning zero, right? Because it's"
+    },
+    {
+      "start": 576.55,
+      "duration": 0,
+      "text": "returning zero, right? Because it's"
+    },
+    {
+      "start": 576.56,
+      "duration": 0,
+      "text": "returning zero, right? Because it's going to no matter what exponent we have"
+    },
+    {
+      "start": 578.55,
+      "duration": 0,
+      "text": "going to no matter what exponent we have"
+    },
+    {
+      "start": 578.56,
+      "duration": 0,
+      "text": "going to no matter what exponent we have x, you know, the the expression is going"
+    },
+    {
+      "start": 580.63,
+      "duration": 0,
+      "text": "x, you know, the the expression is going"
+    },
+    {
+      "start": 580.64,
+      "duration": 0,
+      "text": "x, you know, the the expression is going to be zero. The other base case was if n"
+    },
+    {
+      "start": 583.67,
+      "duration": 0,
+      "text": "to be zero. The other base case was if n"
+    },
+    {
+      "start": 583.68,
+      "duration": 0,
+      "text": "to be zero. The other base case was if n is equal to zero, meaning the exponent"
+    },
+    {
+      "start": 585.43,
+      "duration": 0,
+      "text": "is equal to zero, meaning the exponent"
+    },
+    {
+      "start": 585.44,
+      "duration": 0,
+      "text": "is equal to zero, meaning the exponent is equal to zero. If that's the case, we"
+    },
+    {
+      "start": 587.99,
+      "duration": 0,
+      "text": "is equal to zero. If that's the case, we"
+    },
+    {
+      "start": 588.0,
+      "duration": 0,
+      "text": "is equal to zero. If that's the case, we are going to return one no matter what,"
+    },
+    {
+      "start": 590.07,
+      "duration": 0,
+      "text": "are going to return one no matter what,"
+    },
+    {
+      "start": 590.08,
+      "duration": 0,
+      "text": "are going to return one no matter what, right? Any value raised to an exponent"
+    },
+    {
+      "start": 591.99,
+      "duration": 0,
+      "text": "right? Any value raised to an exponent"
+    },
+    {
+      "start": 592.0,
+      "duration": 0,
+      "text": "right? Any value raised to an exponent of zero is always going to be one. Uh,"
+    },
+    {
+      "start": 594.389,
+      "duration": 0,
+      "text": "of zero is always going to be one. Uh,"
+    },
+    {
+      "start": 594.399,
+      "duration": 0,
+      "text": "of zero is always going to be one. Uh, so now we can actually get into the"
+    },
+    {
+      "start": 596.15,
+      "duration": 0,
+      "text": "so now we can actually get into the"
+    },
+    {
+      "start": 596.16,
+      "duration": 0,
+      "text": "so now we can actually get into the logic. So we're going to say we're going"
+    },
+    {
+      "start": 598.949,
+      "duration": 0,
+      "text": "logic. So we're going to say we're going"
+    },
+    {
+      "start": 598.9590000000001,
+      "duration": 0,
+      "text": "logic. So we're going to say we're going to call our our recursive function. So"
+    },
+    {
+      "start": 602.15,
+      "duration": 0,
+      "text": "to call our our recursive function. So"
+    },
+    {
+      "start": 602.16,
+      "duration": 0,
+      "text": "to call our our recursive function. So we're going to call the helper and we're"
+    },
+    {
+      "start": 604.47,
+      "duration": 0,
+      "text": "we're going to call the helper and we're"
+    },
+    {
+      "start": 604.48,
+      "duration": 0,
+      "text": "we're going to call the helper and we're going to pass in x. X is always going to"
+    },
+    {
+      "start": 606.71,
+      "duration": 0,
+      "text": "going to pass in x. X is always going to"
+    },
+    {
+      "start": 606.72,
+      "duration": 0,
+      "text": "going to pass in x. X is always going to stay the same. But remember the n uh the"
+    },
+    {
+      "start": 609.35,
+      "duration": 0,
+      "text": "stay the same. But remember the n uh the"
+    },
+    {
+      "start": 609.36,
+      "duration": 0,
+      "text": "stay the same. But remember the n uh the exponent is going to be divided by two."
+    },
+    {
+      "start": 611.19,
+      "duration": 0,
+      "text": "exponent is going to be divided by two."
+    },
+    {
+      "start": 611.2,
+      "duration": 0,
+      "text": "exponent is going to be divided by two. So integer division, right? So you're"
+    },
+    {
+      "start": 612.949,
+      "duration": 0,
+      "text": "So integer division, right? So you're"
+    },
+    {
+      "start": 612.959,
+      "duration": 0,
+      "text": "So integer division, right? So you're probably thinking, okay, if we had n is"
+    },
+    {
+      "start": 615.75,
+      "duration": 0,
+      "text": "probably thinking, okay, if we had n is"
+    },
+    {
+      "start": 615.76,
+      "duration": 0,
+      "text": "probably thinking, okay, if we had n is four, right? So it's an even number."
+    },
+    {
+      "start": 617.67,
+      "duration": 0,
+      "text": "four, right? So it's an even number."
+    },
+    {
+      "start": 617.68,
+      "duration": 0,
+      "text": "four, right? So it's an even number. Then we divide it by two, then n is"
+    },
+    {
+      "start": 619.509,
+      "duration": 0,
+      "text": "Then we divide it by two, then n is"
+    },
+    {
+      "start": 619.519,
+      "duration": 0,
+      "text": "Then we divide it by two, then n is going to be equal to two, right? But"
+    },
+    {
+      "start": 621.03,
+      "duration": 0,
+      "text": "going to be equal to two, right? But"
+    },
+    {
+      "start": 621.04,
+      "duration": 0,
+      "text": "going to be equal to two, right? But what if we had a odd number, right? What"
+    },
+    {
+      "start": 624.55,
+      "duration": 0,
+      "text": "what if we had a odd number, right? What"
+    },
+    {
+      "start": 624.56,
+      "duration": 0,
+      "text": "what if we had a odd number, right? What if we had n= 5? Then if we divide it by"
+    },
+    {
+      "start": 627.59,
+      "duration": 0,
+      "text": "if we had n= 5? Then if we divide it by"
+    },
+    {
+      "start": 627.6,
+      "duration": 0,
+      "text": "if we had n= 5? Then if we divide it by two, n is going to end up equaling uh 2"
+    },
+    {
+      "start": 630.71,
+      "duration": 0,
+      "text": "two, n is going to end up equaling uh 2"
+    },
+    {
+      "start": 630.72,
+      "duration": 0,
+      "text": "two, n is going to end up equaling uh 2 in this case, right? So we have to"
+    },
+    {
+      "start": 633.11,
+      "duration": 0,
+      "text": "in this case, right? So we have to"
+    },
+    {
+      "start": 633.12,
+      "duration": 0,
+      "text": "in this case, right? So we have to handle that because if we uh you know if"
+    },
+    {
+      "start": 636.069,
+      "duration": 0,
+      "text": "handle that because if we uh you know if"
+    },
+    {
+      "start": 636.079,
+      "duration": 0,
+      "text": "handle that because if we uh you know if it's an odd number, we have to handle it"
+    },
+    {
+      "start": 637.75,
+      "duration": 0,
+      "text": "it's an odd number, we have to handle it"
+    },
+    {
+      "start": 637.76,
+      "duration": 0,
+      "text": "it's an odd number, we have to handle it slightly differently, right? If it's an"
+    },
+    {
+      "start": 639.03,
+      "duration": 0,
+      "text": "slightly differently, right? If it's an"
+    },
+    {
+      "start": 639.04,
+      "duration": 0,
+      "text": "slightly differently, right? If it's an odd number, we have to multiply it by x"
+    },
+    {
+      "start": 641.11,
+      "duration": 0,
+      "text": "odd number, we have to multiply it by x"
+    },
+    {
+      "start": 641.12,
+      "duration": 0,
+      "text": "odd number, we have to multiply it by x one more time, right? because x * x ^ of"
+    },
+    {
+      "start": 645.11,
+      "duration": 0,
+      "text": "one more time, right? because x * x ^ of"
+    },
+    {
+      "start": 645.12,
+      "duration": 0,
+      "text": "one more time, right? because x * x ^ of 2 * x ^ of 2 is going to be equal to x ^"
+    },
+    {
+      "start": 649.91,
+      "duration": 0,
+      "text": "2 * x ^ of 2 is going to be equal to x ^"
+    },
+    {
+      "start": 649.92,
+      "duration": 0,
+      "text": "2 * x ^ of 2 is going to be equal to x ^ of 5, right? Because the helper is"
+    },
+    {
+      "start": 653.11,
+      "duration": 0,
+      "text": "of 5, right? Because the helper is"
+    },
+    {
+      "start": 653.12,
+      "duration": 0,
+      "text": "of 5, right? Because the helper is what's going to calculate x ^ of two and"
+    },
+    {
+      "start": 655.269,
+      "duration": 0,
+      "text": "what's going to calculate x ^ of two and"
+    },
+    {
+      "start": 655.279,
+      "duration": 0,
+      "text": "what's going to calculate x ^ of two and then we're going to multiply these two."
+    },
+    {
+      "start": 656.63,
+      "duration": 0,
+      "text": "then we're going to multiply these two."
+    },
+    {
+      "start": 656.64,
+      "duration": 0,
+      "text": "then we're going to multiply these two. We're going to multiply the value by"
+    },
+    {
+      "start": 657.91,
+      "duration": 0,
+      "text": "We're going to multiply the value by"
+    },
+    {
+      "start": 657.92,
+      "duration": 0,
+      "text": "We're going to multiply the value by itself and then we're going to have one"
+    },
+    {
+      "start": 659.11,
+      "duration": 0,
+      "text": "itself and then we're going to have one"
+    },
+    {
+      "start": 659.12,
+      "duration": 0,
+      "text": "itself and then we're going to have one more x at the end. Let me show you uh"
+    },
+    {
+      "start": 661.269,
+      "duration": 0,
+      "text": "more x at the end. Let me show you uh"
+    },
+    {
+      "start": 661.279,
+      "duration": 0,
+      "text": "more x at the end. Let me show you uh without actually you know I might as"
+    },
+    {
+      "start": 662.79,
+      "duration": 0,
+      "text": "without actually you know I might as"
+    },
+    {
+      "start": 662.8,
+      "duration": 0,
+      "text": "without actually you know I might as well show you what we're talking about."
+    },
+    {
+      "start": 664.31,
+      "duration": 0,
+      "text": "well show you what we're talking about."
+    },
+    {
+      "start": 664.32,
+      "duration": 0,
+      "text": "well show you what we're talking about. So we're going to get the result from"
+    },
+    {
+      "start": 665.67,
+      "duration": 0,
+      "text": "So we're going to get the result from"
+    },
+    {
+      "start": 665.68,
+      "duration": 0,
+      "text": "So we're going to get the result from our helper helper. We're going to take"
+    },
+    {
+      "start": 667.509,
+      "duration": 0,
+      "text": "our helper helper. We're going to take"
+    },
+    {
+      "start": 667.519,
+      "duration": 0,
+      "text": "our helper helper. We're going to take result and multiply it by itself. And"
+    },
+    {
+      "start": 670.069,
+      "duration": 0,
+      "text": "result and multiply it by itself. And"
+    },
+    {
+      "start": 670.079,
+      "duration": 0,
+      "text": "result and multiply it by itself. And then before we return the result, we're"
+    },
+    {
+      "start": 672.63,
+      "duration": 0,
+      "text": "then before we return the result, we're"
+    },
+    {
+      "start": 672.64,
+      "duration": 0,
+      "text": "then before we return the result, we're going to say don't just return the"
+    },
+    {
+      "start": 674.31,
+      "duration": 0,
+      "text": "going to say don't just return the"
+    },
+    {
+      "start": 674.32,
+      "duration": 0,
+      "text": "going to say don't just return the result, return x multiplied by the"
+    },
+    {
+      "start": 677.269,
+      "duration": 0,
+      "text": "result, return x multiplied by the"
+    },
+    {
+      "start": 677.279,
+      "duration": 0,
+      "text": "result, return x multiplied by the result if the exponent was odd. How do"
+    },
+    {
+      "start": 680.31,
+      "duration": 0,
+      "text": "result if the exponent was odd. How do"
+    },
+    {
+      "start": 680.32,
+      "duration": 0,
+      "text": "result if the exponent was odd. How do we know if the exponent was odd? Well,"
+    },
+    {
+      "start": 681.67,
+      "duration": 0,
+      "text": "we know if the exponent was odd? Well,"
+    },
+    {
+      "start": 681.68,
+      "duration": 0,
+      "text": "we know if the exponent was odd? Well, we can say if n moded by two is uh you"
+    },
+    {
+      "start": 685.35,
+      "duration": 0,
+      "text": "we can say if n moded by two is uh you"
+    },
+    {
+      "start": 685.36,
+      "duration": 0,
+      "text": "we can say if n moded by two is uh you know non zero. So if this is the case,"
+    },
+    {
+      "start": 687.509,
+      "duration": 0,
+      "text": "know non zero. So if this is the case,"
+    },
+    {
+      "start": 687.519,
+      "duration": 0,
+      "text": "know non zero. So if this is the case, we can return x times the result. If"
+    },
+    {
+      "start": 689.75,
+      "duration": 0,
+      "text": "we can return x times the result. If"
+    },
+    {
+      "start": 689.76,
+      "duration": 0,
+      "text": "we can return x times the result. If it's not the case, that means we had an"
+    },
+    {
+      "start": 691.509,
+      "duration": 0,
+      "text": "it's not the case, that means we had an"
+    },
+    {
+      "start": 691.519,
+      "duration": 0,
+      "text": "it's not the case, that means we had an even exponent. That means we can just"
+    },
+    {
+      "start": 692.949,
+      "duration": 0,
+      "text": "even exponent. That means we can just"
+    },
+    {
+      "start": 692.9590000000001,
+      "duration": 0,
+      "text": "even exponent. That means we can just directly return the result, right? We"
+    },
+    {
+      "start": 695.11,
+      "duration": 0,
+      "text": "directly return the result, right? We"
+    },
+    {
+      "start": 695.12,
+      "duration": 0,
+      "text": "directly return the result, right? We just take we took the the result of"
+    },
+    {
+      "start": 697.03,
+      "duration": 0,
+      "text": "just take we took the the result of"
+    },
+    {
+      "start": 697.04,
+      "duration": 0,
+      "text": "just take we took the the result of this, right? and then we multiplied it"
+    },
+    {
+      "start": 698.79,
+      "duration": 0,
+      "text": "this, right? and then we multiplied it"
+    },
+    {
+      "start": 698.8,
+      "duration": 0,
+      "text": "this, right? and then we multiplied it by itself and then we can return that."
+    },
+    {
+      "start": 701.03,
+      "duration": 0,
+      "text": "by itself and then we can return that."
+    },
+    {
+      "start": 701.04,
+      "duration": 0,
+      "text": "by itself and then we can return that. Right? That's the entire problem. That's"
+    },
+    {
+      "start": 702.63,
+      "duration": 0,
+      "text": "Right? That's the entire problem. That's"
+    },
+    {
+      "start": 702.64,
+      "duration": 0,
+      "text": "Right? That's the entire problem. That's all the logic. Let's submit it. Make"
+    },
+    {
+      "start": 704.47,
+      "duration": 0,
+      "text": "all the logic. Let's submit it. Make"
+    },
+    {
+      "start": 704.48,
+      "duration": 0,
+      "text": "all the logic. Let's submit it. Make sure that it works. And as you can see"
+    },
+    {
+      "start": 706.23,
+      "duration": 0,
+      "text": "sure that it works. And as you can see"
+    },
+    {
+      "start": 706.24,
+      "duration": 0,
+      "text": "sure that it works. And as you can see on the left, yeah, it's pretty"
+    },
+    {
+      "start": 707.91,
+      "duration": 0,
+      "text": "on the left, yeah, it's pretty"
+    },
+    {
+      "start": 707.92,
+      "duration": 0,
+      "text": "on the left, yeah, it's pretty efficient. It's about as efficient as"
+    },
+    {
+      "start": 709.43,
+      "duration": 0,
+      "text": "efficient. It's about as efficient as"
+    },
+    {
+      "start": 709.44,
+      "duration": 0,
+      "text": "efficient. It's about as efficient as you can get. There's one little trick I"
+    },
+    {
+      "start": 711.509,
+      "duration": 0,
+      "text": "you can get. There's one little trick I"
+    },
+    {
+      "start": 711.519,
+      "duration": 0,
+      "text": "you can get. There's one little trick I guess I'll show you. Probably most"
+    },
+    {
+      "start": 713.11,
+      "duration": 0,
+      "text": "guess I'll show you. Probably most"
+    },
+    {
+      "start": 713.12,
+      "duration": 0,
+      "text": "guess I'll show you. Probably most people won't care about it, but you can"
+    },
+    {
+      "start": 714.47,
+      "duration": 0,
+      "text": "people won't care about it, but you can"
+    },
+    {
+      "start": 714.48,
+      "duration": 0,
+      "text": "people won't care about it, but you can get rid of this line. If you remember"
+    },
+    {
+      "start": 716.55,
+      "duration": 0,
+      "text": "get rid of this line. If you remember"
+    },
+    {
+      "start": 716.56,
+      "duration": 0,
+      "text": "get rid of this line. If you remember from algebra, you know how exponent"
+    },
+    {
+      "start": 718.63,
+      "duration": 0,
+      "text": "from algebra, you know how exponent"
+    },
+    {
+      "start": 718.64,
+      "duration": 0,
+      "text": "from algebra, you know how exponent multiplication works and stuff like"
+    },
+    {
+      "start": 720.15,
+      "duration": 0,
+      "text": "multiplication works and stuff like"
+    },
+    {
+      "start": 720.16,
+      "duration": 0,
+      "text": "multiplication works and stuff like that. Uh instead of passing x here, we"
+    },
+    {
+      "start": 723.03,
+      "duration": 0,
+      "text": "that. Uh instead of passing x here, we"
+    },
+    {
+      "start": 723.04,
+      "duration": 0,
+      "text": "that. Uh instead of passing x here, we can actually pass x multiplied by x. And"
+    },
+    {
+      "start": 725.67,
+      "duration": 0,
+      "text": "can actually pass x multiplied by x. And"
+    },
+    {
+      "start": 725.68,
+      "duration": 0,
+      "text": "can actually pass x multiplied by x. And then we won't need that line of code"
+    },
+    {
+      "start": 727.03,
+      "duration": 0,
+      "text": "then we won't need that line of code"
+    },
+    {
+      "start": 727.04,
+      "duration": 0,
+      "text": "then we won't need that line of code that I had below. So this will basically"
+    },
+    {
+      "start": 729.509,
+      "duration": 0,
+      "text": "that I had below. So this will basically"
+    },
+    {
+      "start": 729.519,
+      "duration": 0,
+      "text": "that I had below. So this will basically return, you know, x ^ of n / 2"
+    },
+    {
+      "start": 731.99,
+      "duration": 0,
+      "text": "return, you know, x ^ of n / 2"
+    },
+    {
+      "start": 732.0,
+      "duration": 0,
+      "text": "return, you know, x ^ of n / 2 multiplied by itself. The wording might"
+    },
+    {
+      "start": 734.31,
+      "duration": 0,
+      "text": "multiplied by itself. The wording might"
+    },
+    {
+      "start": 734.32,
+      "duration": 0,
+      "text": "multiplied by itself. The wording might be confusing, but the math is uh"
+    },
+    {
+      "start": 737.11,
+      "duration": 0,
+      "text": "be confusing, but the math is uh"
+    },
+    {
+      "start": 737.12,
+      "duration": 0,
+      "text": "be confusing, but the math is uh consistent, right? The math does work"
+    },
+    {
+      "start": 738.629,
+      "duration": 0,
+      "text": "consistent, right? The math does work"
+    },
+    {
+      "start": 738.639,
+      "duration": 0,
+      "text": "consistent, right? The math does work out. I'll run it to show you that it"
+    },
+    {
+      "start": 740.15,
+      "duration": 0,
+      "text": "out. I'll run it to show you that it"
+    },
+    {
+      "start": 740.16,
+      "duration": 0,
+      "text": "out. I'll run it to show you that it works. As you can see on the left, yes,"
+    },
+    {
+      "start": 741.75,
+      "duration": 0,
+      "text": "works. As you can see on the left, yes,"
+    },
+    {
+      "start": 741.76,
+      "duration": 0,
+      "text": "works. As you can see on the left, yes, it does work, and it's slightly more"
+    },
+    {
+      "start": 743.19,
+      "duration": 0,
+      "text": "it does work, and it's slightly more"
+    },
+    {
+      "start": 743.2,
+      "duration": 0,
+      "text": "it does work, and it's slightly more efficient, but I don't think that's"
+    },
+    {
+      "start": 744.47,
+      "duration": 0,
+      "text": "efficient, but I don't think that's"
+    },
+    {
+      "start": 744.48,
+      "duration": 0,
+      "text": "efficient, but I don't think that's really necessary. That's just if you"
+    },
+    {
+      "start": 745.91,
+      "duration": 0,
+      "text": "really necessary. That's just if you"
+    },
+    {
+      "start": 745.92,
+      "duration": 0,
+      "text": "really necessary. That's just if you kind of like algebra and, you know, want"
+    },
+    {
+      "start": 747.99,
+      "duration": 0,
+      "text": "kind of like algebra and, you know, want"
+    },
+    {
+      "start": 748.0,
+      "duration": 0,
+      "text": "kind of like algebra and, you know, want to do something fun. Hopefully this"
+    },
+    {
+      "start": 749.509,
+      "duration": 0,
+      "text": "to do something fun. Hopefully this"
+    },
+    {
+      "start": 749.519,
+      "duration": 0,
+      "text": "to do something fun. Hopefully this video was helpful. Uh if it was, please"
+    },
+    {
+      "start": 751.829,
+      "duration": 0,
+      "text": "video was helpful. Uh if it was, please"
+    },
+    {
+      "start": 751.8389999999999,
+      "duration": 0,
+      "text": "video was helpful. Uh if it was, please like and subscribe. It supports the"
+    },
+    {
+      "start": 753.35,
+      "duration": 0,
+      "text": "like and subscribe. It supports the"
+    },
+    {
+      "start": 753.36,
+      "duration": 0,
+      "text": "like and subscribe. It supports the channel a lot. And hopefully I'll see"
+    },
+    {
+      "start": 755.19,
+      "duration": 0,
+      "text": "channel a lot. And hopefully I'll see"
+    },
+    {
+      "start": 755.2,
+      "duration": 0,
+      "text": "channel a lot. And hopefully I'll see you pretty soon."
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:34.696807",
+  "transcript_source": "yt-dlp-auto"
+}

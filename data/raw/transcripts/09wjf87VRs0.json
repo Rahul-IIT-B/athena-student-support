@@ -1,0 +1,2122 @@
+{
+  "video_id": "09wjf87VRs0",
+  "title": "LeetCode 197: Rising Temperature [SQL]",
+  "uploader": "Frederik Müller",
+  "url": "https://www.youtube.com/watch?v=09wjf87VRs0",
+  "duration": 500.0,
+  "transcript": "what's up youtube we're going to take a what's up youtube we're going to take a look at lead code problem number 197 look at lead code problem number 197 look at lead code problem number 197 rising temperature another database and rising temperature another database and rising temperature another database and sql sql sql problem so let's go through the problem problem so let's go through the problem problem so let's go through the problem statement we have one table called statement we have one table called statement we have one table called weather which contains an weather which contains an weather which contains an id for each entry a record date and id for each entry a record date and id for each entry a record date and temperature so basically you have the temperature so basically you have the temperature so basically you have the temperature temperature temperature for every given date just one entry per for every given date just one entry per for every given date just one entry per day as we can see from the day as we can see from the day as we can see from the example input below and our task is to example input below and our task is to example input below and our task is to write a sql query to find all dates write a sql query to find all dates write a sql query to find all dates id with higher temperature compared to id with higher temperature compared to id with higher temperature compared to its previous its previous its previous dates yesterday so we're going to look dates yesterday so we're going to look dates yesterday so we're going to look at the current day the day before at the current day the day before at the current day the day before so yesterday and if we have a higher so yesterday and if we have a higher so yesterday and if we have a higher temperature today temperature today temperature today than we had yesterday we want to output than we had yesterday we want to output than we had yesterday we want to output that row but not the entire row that row but not the entire row that row but not the entire row but just the id of that row in the end but just the id of that row in the end but just the id of that row in the end so we only have one table as an input so we only have one table as an input so we only have one table as an input and the example output for the example and the example output for the example and the example output for the example input input input would just be the id number two and four would just be the id number two and four would just be the id number two and four because because because for row number two and i d number two we for row number two and i d number two we for row number two and i d number two we have a temperature of 25 have a temperature of 25 have a temperature of 25 and a temperature of 10 the day before and a temperature of 10 the day before and a temperature of 10 the day before so so so 25 is greater than 10 we put out id2 25 is greater than 10 we put out id2 25 is greater than 10 we put out id2 for id number four we have a temperature for id number four we have a temperature for id number four we have a temperature of 30 of 30 of 30 the day before it was 20 so we put out the day before it was 20 so we put out the day before it was 20 so we put out id4 another example would be id3 has a id4 another example would be id3 has a id4 another example would be id3 has a temperature of 20 the day before was 25 temperature of 20 the day before was 25 temperature of 20 the day before was 25 so we don't output so we don't output so we don't output id number three if we had the same id number three if we had the same id number three if we had the same temperature it wouldn't be a rising temperature it wouldn't be a rising temperature it wouldn't be a rising temperature so we wouldn't temperature so we wouldn't temperature so we wouldn't give that out either so how do we give that out either so how do we give that out either so how do we approach this problem approach this problem approach this problem usually if you get this kind of question usually if you get this kind of question usually if you get this kind of question where you need to compare where you need to compare where you need to compare something to something else which isn't something to something else which isn't something to something else which isn't contained in the table yet contained in the table yet contained in the table yet you want to do a self join there would you want to do a self join there would you want to do a self join there would be another way to solve this be another way to solve this be another way to solve this but that is a bit more complicated so but that is a bit more complicated so but that is a bit more complicated so usually if you see something like that usually if you see something like that usually if you see something like that we had a similar question we had a similar question we had a similar question of employees earning more than their of employees earning more than their of employees earning more than their managers on that channel managers on that channel managers on that channel before we want to kind of get that before we want to kind of get that before we want to kind of get that information from a different role into information from a different role into information from a different role into the same row the same row the same row so we're able to compare that in that so we're able to compare that in that so we're able to compare that in that case we wanted to compare case we wanted to compare case we wanted to compare the employee's salary to the manager's the employee's salary to the manager's the employee's salary to the manager's salary which was in another row salary which was in another row salary which was in another row and in this case we want to compare the and in this case we want to compare the and in this case we want to compare the previous day's temperature to the previous day's temperature to the previous day's temperature to the current day's temperatures current day's temperatures current day's temperatures these are in separate rows so the row these are in separate rows so the row these are in separate rows so the row below below below that initial row and in order to get that initial row and in order to get that initial row and in order to get that together that together that together into a single row we want to use a self into a single row we want to use a self into a single row we want to use a self join and then if we have all that join and then if we have all that join and then if we have all that information in the same row information in the same row information in the same row we can just use a wear condition to we can just use a wear condition to we can just use a wear condition to filter that filter that filter that and in the end use that condition to and in the end use that condition to and in the end use that condition to filter out filter out filter out our final results so maybe we should our final results so maybe we should our final results so maybe we should just start out by writing some code we just start out by writing some code we just start out by writing some code we want to select want to select want to select everything from our two everything from our two everything from our two tables weather w1 tables weather w1 tables weather w1 and weather w2 so we're going to use the and weather w2 so we're going to use the and weather w2 so we're going to use the same table twice same table twice same table twice to a self join call them w1 w2 as a to a self join call them w1 w2 as a to a self join call them w1 w2 as a naming convention for naming convention for naming convention for weather 1 and weather 2. keep in mind weather 1 and weather 2. keep in mind weather 1 and weather 2. keep in mind these are the same tables we want to use these are the same tables we want to use these are the same tables we want to use them to join them against itself them to join them against itself them to join them against itself based on a condition in this case we based on a condition in this case we based on a condition in this case we want to introduce the condition want to introduce the condition want to introduce the condition of dates so we want to somehow get of dates so we want to somehow get of dates so we want to somehow get the information of the previous day into the information of the previous day into the information of the previous day into the same row as the current day the same row as the current day the same row as the current day so in order to do that we want to use so in order to do that we want to use so in order to do that we want to use the record date as our condition the record date as our condition the record date as our condition because yeah that's what keeps the date because yeah that's what keeps the date because yeah that's what keeps the date and the time information and the time information and the time information and in order to to compare dates and in order to to compare dates and in order to to compare dates you could in some cases just use simple you could in some cases just use simple you could in some cases just use simple arithmetic expressions like arithmetic expressions like arithmetic expressions like minus plus but minus plus but minus plus but in most dialects you're going to need a in most dialects you're going to need a in most dialects you're going to need a certain function like certain function like certain function like date diff date sub date add it depends a date diff date sub date add it depends a date diff date sub date add it depends a bit on your sql dialect so in this case bit on your sql dialect so in this case bit on your sql dialect so in this case it could be a bit different for you but it could be a bit different for you but it could be a bit different for you but the logic the logic the logic is the same in this case i'm using mysql is the same in this case i'm using mysql is the same in this case i'm using mysql and we want to compare and we want to compare and we want to compare the dates so this function allows you to the dates so this function allows you to the dates so this function allows you to find the difference between find the difference between find the difference between two dates for example if you use the two dates for example if you use the two dates for example if you use the second of january 2015 second of january 2015 second of january 2015 as first import and then the first of as first import and then the first of as first import and then the first of january january january 2015 as your second input is gonna 2015 as your second input is gonna 2015 as your second input is gonna output output output one so the first date you entered is one one so the first date you entered is one one so the first date you entered is one day bigger than day bigger than day bigger than the second date you entered and in this the second date you entered and in this the second date you entered and in this case we're going to enter case we're going to enter case we're going to enter the dates of our table weather the dates of our table weather the dates of our table weather and we want that difference to be -1 in this case so the first -1 in this case so the first date we want to look at should be one date we want to look at should be one date we want to look at should be one day smaller than the second date day smaller than the second date day smaller than the second date and in this way we can create and in this way we can create and in this way we can create that expression of yesterday so that expression of yesterday so that expression of yesterday so the second record day the second row the second record day the second row the second record day the second row should be should be should be one higher than the first row and since one higher than the first row and since one higher than the first row and since we used we used we used the first row first in the function and the first row first in the function and the first row first in the function and second date second we want to use second date second we want to use second date second we want to use -1 the first stage should be one day -1 the first stage should be one day -1 the first stage should be one day smaller than the second day smaller than the second day smaller than the second day so maybe this will be clearer if i just so maybe this will be clearer if i just so maybe this will be clearer if i just run that run that run that and we're gonna get for as an example and we're gonna get for as an example and we're gonna get for as an example the first row the first row the first row of id number one temperature 10 which is of id number one temperature 10 which is of id number one temperature 10 which is in our example table right here in our example table right here in our example table right here and then the second entry would be and then the second entry would be and then the second entry would be row number two with id2 and a row number two with id2 and a row number two with id2 and a temperature of 25. so we were able to temperature of 25. so we were able to temperature of 25. so we were able to successfully create that timely successfully create that timely successfully create that timely difference and now we have difference and now we have difference and now we have both temperatures the temperature both temperatures the temperature both temperatures the temperature yesterday and the temperature today yesterday and the temperature today yesterday and the temperature today in the table as w1 dot in the table as w1 dot in the table as w1 dot temperature as yesterday's temperature temperature as yesterday's temperature temperature as yesterday's temperature and w2 and w2 and w2 dot temperature is today's temperature dot temperature is today's temperature dot temperature is today's temperature and now we can just use that to compare and now we can just use that to compare and now we can just use that to compare them them them either in a wet condition so use that as either in a wet condition so use that as either in a wet condition so use that as a filter a filter a filter and say w2 dot temperature and say w2 dot temperature and say w2 dot temperature so today's temperature should be so today's temperature should be so today's temperature should be higher than yesterday's temperature sorry guys my camera just ran out of sorry guys my camera just ran out of battery but if we run this query battery but if we run this query battery but if we run this query we get only the rows we get only the rows we get only the rows with the id we're requiring at the end with the id we're requiring at the end with the id we're requiring at the end we just need to filter our result to we just need to filter our result to we just need to filter our result to id only in order to turn off fields and id only in order to turn off fields and id only in order to turn off fields and we see that we have we see that we have we see that we have the rising temperatures here and we just the rising temperatures here and we just the rising temperatures here and we just need to need to need to as i said as i said filter that as i said as i said filter that as i said as i said filter that to today's date and that id to today's date and that id to today's date and that id because we created w2 as because we created w2 as because we created w2 as today so that would be the result we today so that would be the result we today so that would be the result we could also could also could also use and here and just make that part of use and here and just make that part of use and here and just make that part of the joint condition the joint condition the joint condition and filter on that when we join so that and filter on that when we join so that and filter on that when we join so that could be a bit more could be a bit more could be a bit more performant but it doesn't make a performant but it doesn't make a performant but it doesn't make a difference difference difference in the result yeah but for the explanation i gave yeah but for the explanation i gave i think it makes sense to use that i think it makes sense to use that i think it makes sense to use that solution solution solution as i said it's going to be different if as i said it's going to be different if as i said it's going to be different if you're using a different sql dialect you're using a different sql dialect you're using a different sql dialect for the date comparison you can't just for the date comparison you can't just for the date comparison you can't just do something like a direct comparison using minus a direct comparison using minus or plus because that is not always or plus because that is not always or plus because that is not always supported for date supported for date supported for date types so in this case it should be -1 types so in this case it should be -1 types so in this case it should be -1 as well anyways the solution you see on as well anyways the solution you see on as well anyways the solution you see on screen would be my preferred solution screen would be my preferred solution screen would be my preferred solution there is another way of solving this there is another way of solving this there is another way of solving this using window functions where you could using window functions where you could using window functions where you could use lag use lag use lag and lead to get the previous day's and lead to get the previous day's and lead to get the previous day's information information information or the following days information but or the following days information but or the following days information but i think for an easy question that would i think for an easy question that would i think for an easy question that would be be be the appropriate way to solve it of the appropriate way to solve it of the appropriate way to solve it of course you can always impress people by course you can always impress people by course you can always impress people by using window functions but that's going using window functions but that's going using window functions but that's going to be something for another video to be something for another video to be something for another video anyways that's been it for this video i anyways that's been it for this video i anyways that's been it for this video i hope you learned something about hope you learned something about hope you learned something about comparing dates in sql and how to look comparing dates in sql and how to look comparing dates in sql and how to look at information from at information from at information from other roles using self john i'm gonna go other roles using self john i'm gonna go other roles using self john i'm gonna go through all lead code database problems through all lead code database problems through all lead code database problems on this channel so if you wanna on this channel so if you wanna on this channel so if you wanna study along with me be sure to subscribe study along with me be sure to subscribe study along with me be sure to subscribe and i'll see you and i'll see you and i'll see you in one of the following videos",
+  "segments": [
+    {
+      "start": 1.27,
+      "duration": 0,
+      "text": "what's up youtube we're going to take a"
+    },
+    {
+      "start": 1.28,
+      "duration": 0,
+      "text": "what's up youtube we're going to take a look at lead code problem number 197"
+    },
+    {
+      "start": 4.87,
+      "duration": 0,
+      "text": "look at lead code problem number 197"
+    },
+    {
+      "start": 4.88,
+      "duration": 0,
+      "text": "look at lead code problem number 197 rising temperature another database and"
+    },
+    {
+      "start": 7.11,
+      "duration": 0,
+      "text": "rising temperature another database and"
+    },
+    {
+      "start": 7.12,
+      "duration": 0,
+      "text": "rising temperature another database and sql"
+    },
+    {
+      "start": 8.47,
+      "duration": 0,
+      "text": "sql"
+    },
+    {
+      "start": 8.48,
+      "duration": 0,
+      "text": "sql problem so let's go through the problem"
+    },
+    {
+      "start": 10.39,
+      "duration": 0,
+      "text": "problem so let's go through the problem"
+    },
+    {
+      "start": 10.4,
+      "duration": 0,
+      "text": "problem so let's go through the problem statement we have one table called"
+    },
+    {
+      "start": 11.83,
+      "duration": 0,
+      "text": "statement we have one table called"
+    },
+    {
+      "start": 11.84,
+      "duration": 0,
+      "text": "statement we have one table called weather which contains an"
+    },
+    {
+      "start": 13.35,
+      "duration": 0,
+      "text": "weather which contains an"
+    },
+    {
+      "start": 13.36,
+      "duration": 0,
+      "text": "weather which contains an id for each entry a record date and"
+    },
+    {
+      "start": 16.39,
+      "duration": 0,
+      "text": "id for each entry a record date and"
+    },
+    {
+      "start": 16.4,
+      "duration": 0,
+      "text": "id for each entry a record date and temperature so basically you have the"
+    },
+    {
+      "start": 18.15,
+      "duration": 0,
+      "text": "temperature so basically you have the"
+    },
+    {
+      "start": 18.16,
+      "duration": 0,
+      "text": "temperature so basically you have the temperature"
+    },
+    {
+      "start": 19.429,
+      "duration": 0,
+      "text": "temperature"
+    },
+    {
+      "start": 19.439,
+      "duration": 0,
+      "text": "temperature for every given date just one entry per"
+    },
+    {
+      "start": 23.59,
+      "duration": 0,
+      "text": "for every given date just one entry per"
+    },
+    {
+      "start": 23.6,
+      "duration": 0,
+      "text": "for every given date just one entry per day as we can see from the"
+    },
+    {
+      "start": 27.189,
+      "duration": 0,
+      "text": "day as we can see from the"
+    },
+    {
+      "start": 27.199,
+      "duration": 0,
+      "text": "day as we can see from the example input below and our task is to"
+    },
+    {
+      "start": 30.79,
+      "duration": 0,
+      "text": "example input below and our task is to"
+    },
+    {
+      "start": 30.8,
+      "duration": 0,
+      "text": "example input below and our task is to write a sql query to find all dates"
+    },
+    {
+      "start": 33.19,
+      "duration": 0,
+      "text": "write a sql query to find all dates"
+    },
+    {
+      "start": 33.2,
+      "duration": 0,
+      "text": "write a sql query to find all dates id with higher temperature compared to"
+    },
+    {
+      "start": 35.51,
+      "duration": 0,
+      "text": "id with higher temperature compared to"
+    },
+    {
+      "start": 35.52,
+      "duration": 0,
+      "text": "id with higher temperature compared to its previous"
+    },
+    {
+      "start": 36.549,
+      "duration": 0,
+      "text": "its previous"
+    },
+    {
+      "start": 36.559,
+      "duration": 0,
+      "text": "its previous dates yesterday so we're going to look"
+    },
+    {
+      "start": 40.47,
+      "duration": 0,
+      "text": "dates yesterday so we're going to look"
+    },
+    {
+      "start": 40.48,
+      "duration": 0,
+      "text": "dates yesterday so we're going to look at the current day the day before"
+    },
+    {
+      "start": 43.99,
+      "duration": 0,
+      "text": "at the current day the day before"
+    },
+    {
+      "start": 44.0,
+      "duration": 0,
+      "text": "at the current day the day before so yesterday and if we have a higher"
+    },
+    {
+      "start": 47.11,
+      "duration": 0,
+      "text": "so yesterday and if we have a higher"
+    },
+    {
+      "start": 47.12,
+      "duration": 0,
+      "text": "so yesterday and if we have a higher temperature today"
+    },
+    {
+      "start": 48.389,
+      "duration": 0,
+      "text": "temperature today"
+    },
+    {
+      "start": 48.399,
+      "duration": 0,
+      "text": "temperature today than we had yesterday we want to output"
+    },
+    {
+      "start": 51.189,
+      "duration": 0,
+      "text": "than we had yesterday we want to output"
+    },
+    {
+      "start": 51.199,
+      "duration": 0,
+      "text": "than we had yesterday we want to output that row but not the entire row"
+    },
+    {
+      "start": 53.43,
+      "duration": 0,
+      "text": "that row but not the entire row"
+    },
+    {
+      "start": 53.44,
+      "duration": 0,
+      "text": "that row but not the entire row but just the id of that row in the end"
+    },
+    {
+      "start": 56.389,
+      "duration": 0,
+      "text": "but just the id of that row in the end"
+    },
+    {
+      "start": 56.399,
+      "duration": 0,
+      "text": "but just the id of that row in the end so we only have one table as an input"
+    },
+    {
+      "start": 58.549,
+      "duration": 0,
+      "text": "so we only have one table as an input"
+    },
+    {
+      "start": 58.559,
+      "duration": 0,
+      "text": "so we only have one table as an input and the example output for the example"
+    },
+    {
+      "start": 61.75,
+      "duration": 0,
+      "text": "and the example output for the example"
+    },
+    {
+      "start": 61.76,
+      "duration": 0,
+      "text": "and the example output for the example input"
+    },
+    {
+      "start": 62.549,
+      "duration": 0,
+      "text": "input"
+    },
+    {
+      "start": 62.559,
+      "duration": 0,
+      "text": "input would just be the id number two and four"
+    },
+    {
+      "start": 65.109,
+      "duration": 0,
+      "text": "would just be the id number two and four"
+    },
+    {
+      "start": 65.119,
+      "duration": 0,
+      "text": "would just be the id number two and four because"
+    },
+    {
+      "start": 65.75,
+      "duration": 0,
+      "text": "because"
+    },
+    {
+      "start": 65.76,
+      "duration": 0,
+      "text": "because for row number two and i d number two we"
+    },
+    {
+      "start": 69.109,
+      "duration": 0,
+      "text": "for row number two and i d number two we"
+    },
+    {
+      "start": 69.119,
+      "duration": 0,
+      "text": "for row number two and i d number two we have a temperature of 25"
+    },
+    {
+      "start": 71.429,
+      "duration": 0,
+      "text": "have a temperature of 25"
+    },
+    {
+      "start": 71.439,
+      "duration": 0,
+      "text": "have a temperature of 25 and a temperature of 10 the day before"
+    },
+    {
+      "start": 74.07,
+      "duration": 0,
+      "text": "and a temperature of 10 the day before"
+    },
+    {
+      "start": 74.08,
+      "duration": 0,
+      "text": "and a temperature of 10 the day before so"
+    },
+    {
+      "start": 75.109,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 75.119,
+      "duration": 0,
+      "text": "so 25 is greater than 10 we put out id2"
+    },
+    {
+      "start": 78.469,
+      "duration": 0,
+      "text": "25 is greater than 10 we put out id2"
+    },
+    {
+      "start": 78.479,
+      "duration": 0,
+      "text": "25 is greater than 10 we put out id2 for id number four we have a temperature"
+    },
+    {
+      "start": 80.55,
+      "duration": 0,
+      "text": "for id number four we have a temperature"
+    },
+    {
+      "start": 80.56,
+      "duration": 0,
+      "text": "for id number four we have a temperature of 30"
+    },
+    {
+      "start": 81.51,
+      "duration": 0,
+      "text": "of 30"
+    },
+    {
+      "start": 81.52,
+      "duration": 0,
+      "text": "of 30 the day before it was 20 so we put out"
+    },
+    {
+      "start": 85.19,
+      "duration": 0,
+      "text": "the day before it was 20 so we put out"
+    },
+    {
+      "start": 85.2,
+      "duration": 0,
+      "text": "the day before it was 20 so we put out id4 another example would be id3 has a"
+    },
+    {
+      "start": 88.789,
+      "duration": 0,
+      "text": "id4 another example would be id3 has a"
+    },
+    {
+      "start": 88.799,
+      "duration": 0,
+      "text": "id4 another example would be id3 has a temperature of 20 the day before was 25"
+    },
+    {
+      "start": 91.03,
+      "duration": 0,
+      "text": "temperature of 20 the day before was 25"
+    },
+    {
+      "start": 91.03999999999999,
+      "duration": 0,
+      "text": "temperature of 20 the day before was 25 so we don't output"
+    },
+    {
+      "start": 92.71000000000001,
+      "duration": 0,
+      "text": "so we don't output"
+    },
+    {
+      "start": 92.72,
+      "duration": 0,
+      "text": "so we don't output id number three if we had the same"
+    },
+    {
+      "start": 94.469,
+      "duration": 0,
+      "text": "id number three if we had the same"
+    },
+    {
+      "start": 94.479,
+      "duration": 0,
+      "text": "id number three if we had the same temperature it wouldn't be a rising"
+    },
+    {
+      "start": 95.99000000000001,
+      "duration": 0,
+      "text": "temperature it wouldn't be a rising"
+    },
+    {
+      "start": 96.0,
+      "duration": 0,
+      "text": "temperature it wouldn't be a rising temperature so we wouldn't"
+    },
+    {
+      "start": 97.67,
+      "duration": 0,
+      "text": "temperature so we wouldn't"
+    },
+    {
+      "start": 97.68,
+      "duration": 0,
+      "text": "temperature so we wouldn't give that out either so how do we"
+    },
+    {
+      "start": 99.749,
+      "duration": 0,
+      "text": "give that out either so how do we"
+    },
+    {
+      "start": 99.759,
+      "duration": 0,
+      "text": "give that out either so how do we approach this problem"
+    },
+    {
+      "start": 101.03,
+      "duration": 0,
+      "text": "approach this problem"
+    },
+    {
+      "start": 101.03999999999999,
+      "duration": 0,
+      "text": "approach this problem usually if you get this kind of question"
+    },
+    {
+      "start": 103.429,
+      "duration": 0,
+      "text": "usually if you get this kind of question"
+    },
+    {
+      "start": 103.439,
+      "duration": 0,
+      "text": "usually if you get this kind of question where you need to compare"
+    },
+    {
+      "start": 104.469,
+      "duration": 0,
+      "text": "where you need to compare"
+    },
+    {
+      "start": 104.479,
+      "duration": 0,
+      "text": "where you need to compare something to something else which isn't"
+    },
+    {
+      "start": 106.22999999999999,
+      "duration": 0,
+      "text": "something to something else which isn't"
+    },
+    {
+      "start": 106.24000000000001,
+      "duration": 0,
+      "text": "something to something else which isn't contained in the table yet"
+    },
+    {
+      "start": 107.749,
+      "duration": 0,
+      "text": "contained in the table yet"
+    },
+    {
+      "start": 107.759,
+      "duration": 0,
+      "text": "contained in the table yet you want to do a self join there would"
+    },
+    {
+      "start": 109.67,
+      "duration": 0,
+      "text": "you want to do a self join there would"
+    },
+    {
+      "start": 109.68,
+      "duration": 0,
+      "text": "you want to do a self join there would be another way to solve this"
+    },
+    {
+      "start": 111.10900000000001,
+      "duration": 0,
+      "text": "be another way to solve this"
+    },
+    {
+      "start": 111.119,
+      "duration": 0,
+      "text": "be another way to solve this but that is a bit more complicated so"
+    },
+    {
+      "start": 114.069,
+      "duration": 0,
+      "text": "but that is a bit more complicated so"
+    },
+    {
+      "start": 114.07900000000001,
+      "duration": 0,
+      "text": "but that is a bit more complicated so usually if you see something like that"
+    },
+    {
+      "start": 115.59,
+      "duration": 0,
+      "text": "usually if you see something like that"
+    },
+    {
+      "start": 115.6,
+      "duration": 0,
+      "text": "usually if you see something like that we had a similar question"
+    },
+    {
+      "start": 117.91,
+      "duration": 0,
+      "text": "we had a similar question"
+    },
+    {
+      "start": 117.92,
+      "duration": 0,
+      "text": "we had a similar question of employees earning more than their"
+    },
+    {
+      "start": 119.67,
+      "duration": 0,
+      "text": "of employees earning more than their"
+    },
+    {
+      "start": 119.68,
+      "duration": 0,
+      "text": "of employees earning more than their managers on that channel"
+    },
+    {
+      "start": 121.27,
+      "duration": 0,
+      "text": "managers on that channel"
+    },
+    {
+      "start": 121.28,
+      "duration": 0,
+      "text": "managers on that channel before we want to kind of get that"
+    },
+    {
+      "start": 123.83,
+      "duration": 0,
+      "text": "before we want to kind of get that"
+    },
+    {
+      "start": 123.84,
+      "duration": 0,
+      "text": "before we want to kind of get that information from a different role into"
+    },
+    {
+      "start": 125.749,
+      "duration": 0,
+      "text": "information from a different role into"
+    },
+    {
+      "start": 125.759,
+      "duration": 0,
+      "text": "information from a different role into the same row"
+    },
+    {
+      "start": 127.109,
+      "duration": 0,
+      "text": "the same row"
+    },
+    {
+      "start": 127.119,
+      "duration": 0,
+      "text": "the same row so we're able to compare that in that"
+    },
+    {
+      "start": 129.35,
+      "duration": 0,
+      "text": "so we're able to compare that in that"
+    },
+    {
+      "start": 129.36,
+      "duration": 0,
+      "text": "so we're able to compare that in that case we wanted to compare"
+    },
+    {
+      "start": 130.71,
+      "duration": 0,
+      "text": "case we wanted to compare"
+    },
+    {
+      "start": 130.72,
+      "duration": 0,
+      "text": "case we wanted to compare the employee's salary to the manager's"
+    },
+    {
+      "start": 132.71,
+      "duration": 0,
+      "text": "the employee's salary to the manager's"
+    },
+    {
+      "start": 132.72,
+      "duration": 0,
+      "text": "the employee's salary to the manager's salary which was in another row"
+    },
+    {
+      "start": 134.39,
+      "duration": 0,
+      "text": "salary which was in another row"
+    },
+    {
+      "start": 134.4,
+      "duration": 0,
+      "text": "salary which was in another row and in this case we want to compare the"
+    },
+    {
+      "start": 136.22899999999998,
+      "duration": 0,
+      "text": "and in this case we want to compare the"
+    },
+    {
+      "start": 136.239,
+      "duration": 0,
+      "text": "and in this case we want to compare the previous day's temperature to the"
+    },
+    {
+      "start": 138.309,
+      "duration": 0,
+      "text": "previous day's temperature to the"
+    },
+    {
+      "start": 138.319,
+      "duration": 0,
+      "text": "previous day's temperature to the current day's temperatures"
+    },
+    {
+      "start": 139.91,
+      "duration": 0,
+      "text": "current day's temperatures"
+    },
+    {
+      "start": 139.92000000000002,
+      "duration": 0,
+      "text": "current day's temperatures these are in separate rows so the row"
+    },
+    {
+      "start": 142.71,
+      "duration": 0,
+      "text": "these are in separate rows so the row"
+    },
+    {
+      "start": 142.72,
+      "duration": 0,
+      "text": "these are in separate rows so the row below"
+    },
+    {
+      "start": 143.99,
+      "duration": 0,
+      "text": "below"
+    },
+    {
+      "start": 144.0,
+      "duration": 0,
+      "text": "below that initial row and in order to get"
+    },
+    {
+      "start": 146.79,
+      "duration": 0,
+      "text": "that initial row and in order to get"
+    },
+    {
+      "start": 146.8,
+      "duration": 0,
+      "text": "that initial row and in order to get that together"
+    },
+    {
+      "start": 147.82999999999998,
+      "duration": 0,
+      "text": "that together"
+    },
+    {
+      "start": 147.84,
+      "duration": 0,
+      "text": "that together into a single row we want to use a self"
+    },
+    {
+      "start": 151.03,
+      "duration": 0,
+      "text": "into a single row we want to use a self"
+    },
+    {
+      "start": 151.04,
+      "duration": 0,
+      "text": "into a single row we want to use a self join and then if we have all that"
+    },
+    {
+      "start": 152.39,
+      "duration": 0,
+      "text": "join and then if we have all that"
+    },
+    {
+      "start": 152.4,
+      "duration": 0,
+      "text": "join and then if we have all that information in the same row"
+    },
+    {
+      "start": 154.07,
+      "duration": 0,
+      "text": "information in the same row"
+    },
+    {
+      "start": 154.07999999999998,
+      "duration": 0,
+      "text": "information in the same row we can just use a wear condition to"
+    },
+    {
+      "start": 156.79,
+      "duration": 0,
+      "text": "we can just use a wear condition to"
+    },
+    {
+      "start": 156.8,
+      "duration": 0,
+      "text": "we can just use a wear condition to filter that"
+    },
+    {
+      "start": 158.15,
+      "duration": 0,
+      "text": "filter that"
+    },
+    {
+      "start": 158.16,
+      "duration": 0,
+      "text": "filter that and in the end use that condition to"
+    },
+    {
+      "start": 161.35,
+      "duration": 0,
+      "text": "and in the end use that condition to"
+    },
+    {
+      "start": 161.36,
+      "duration": 0,
+      "text": "and in the end use that condition to filter out"
+    },
+    {
+      "start": 162.22899999999998,
+      "duration": 0,
+      "text": "filter out"
+    },
+    {
+      "start": 162.239,
+      "duration": 0,
+      "text": "filter out our final results so maybe we should"
+    },
+    {
+      "start": 163.589,
+      "duration": 0,
+      "text": "our final results so maybe we should"
+    },
+    {
+      "start": 163.599,
+      "duration": 0,
+      "text": "our final results so maybe we should just start out by writing some code we"
+    },
+    {
+      "start": 165.43,
+      "duration": 0,
+      "text": "just start out by writing some code we"
+    },
+    {
+      "start": 165.44,
+      "duration": 0,
+      "text": "just start out by writing some code we want to select"
+    },
+    {
+      "start": 167.67000000000002,
+      "duration": 0,
+      "text": "want to select"
+    },
+    {
+      "start": 167.68,
+      "duration": 0,
+      "text": "want to select everything from our two"
+    },
+    {
+      "start": 170.949,
+      "duration": 0,
+      "text": "everything from our two"
+    },
+    {
+      "start": 170.959,
+      "duration": 0,
+      "text": "everything from our two tables weather w1"
+    },
+    {
+      "start": 174.869,
+      "duration": 0,
+      "text": "tables weather w1"
+    },
+    {
+      "start": 174.879,
+      "duration": 0,
+      "text": "tables weather w1 and weather w2 so we're going to use the"
+    },
+    {
+      "start": 177.27,
+      "duration": 0,
+      "text": "and weather w2 so we're going to use the"
+    },
+    {
+      "start": 177.28,
+      "duration": 0,
+      "text": "and weather w2 so we're going to use the same table twice"
+    },
+    {
+      "start": 178.63,
+      "duration": 0,
+      "text": "same table twice"
+    },
+    {
+      "start": 178.64,
+      "duration": 0,
+      "text": "same table twice to a self join call them w1 w2 as a"
+    },
+    {
+      "start": 181.509,
+      "duration": 0,
+      "text": "to a self join call them w1 w2 as a"
+    },
+    {
+      "start": 181.519,
+      "duration": 0,
+      "text": "to a self join call them w1 w2 as a naming convention for"
+    },
+    {
+      "start": 183.43,
+      "duration": 0,
+      "text": "naming convention for"
+    },
+    {
+      "start": 183.44,
+      "duration": 0,
+      "text": "naming convention for weather 1 and weather 2. keep in mind"
+    },
+    {
+      "start": 186.229,
+      "duration": 0,
+      "text": "weather 1 and weather 2. keep in mind"
+    },
+    {
+      "start": 186.239,
+      "duration": 0,
+      "text": "weather 1 and weather 2. keep in mind these are the same tables we want to use"
+    },
+    {
+      "start": 188.149,
+      "duration": 0,
+      "text": "these are the same tables we want to use"
+    },
+    {
+      "start": 188.159,
+      "duration": 0,
+      "text": "these are the same tables we want to use them to join them against itself"
+    },
+    {
+      "start": 190.55,
+      "duration": 0,
+      "text": "them to join them against itself"
+    },
+    {
+      "start": 190.56,
+      "duration": 0,
+      "text": "them to join them against itself based on a condition in this case we"
+    },
+    {
+      "start": 193.589,
+      "duration": 0,
+      "text": "based on a condition in this case we"
+    },
+    {
+      "start": 193.599,
+      "duration": 0,
+      "text": "based on a condition in this case we want to introduce the condition"
+    },
+    {
+      "start": 195.11,
+      "duration": 0,
+      "text": "want to introduce the condition"
+    },
+    {
+      "start": 195.12,
+      "duration": 0,
+      "text": "want to introduce the condition of dates so we want to somehow get"
+    },
+    {
+      "start": 199.19,
+      "duration": 0,
+      "text": "of dates so we want to somehow get"
+    },
+    {
+      "start": 199.2,
+      "duration": 0,
+      "text": "of dates so we want to somehow get the information of the previous day into"
+    },
+    {
+      "start": 201.67000000000002,
+      "duration": 0,
+      "text": "the information of the previous day into"
+    },
+    {
+      "start": 201.68,
+      "duration": 0,
+      "text": "the information of the previous day into the same row as the current day"
+    },
+    {
+      "start": 204.149,
+      "duration": 0,
+      "text": "the same row as the current day"
+    },
+    {
+      "start": 204.159,
+      "duration": 0,
+      "text": "the same row as the current day so in order to do that we want to use"
+    },
+    {
+      "start": 207.75,
+      "duration": 0,
+      "text": "so in order to do that we want to use"
+    },
+    {
+      "start": 207.76,
+      "duration": 0,
+      "text": "so in order to do that we want to use the record date as our condition"
+    },
+    {
+      "start": 209.82999999999998,
+      "duration": 0,
+      "text": "the record date as our condition"
+    },
+    {
+      "start": 209.84,
+      "duration": 0,
+      "text": "the record date as our condition because yeah that's what keeps the date"
+    },
+    {
+      "start": 212.47,
+      "duration": 0,
+      "text": "because yeah that's what keeps the date"
+    },
+    {
+      "start": 212.48,
+      "duration": 0,
+      "text": "because yeah that's what keeps the date and the time information"
+    },
+    {
+      "start": 214.149,
+      "duration": 0,
+      "text": "and the time information"
+    },
+    {
+      "start": 214.159,
+      "duration": 0,
+      "text": "and the time information and in order to to compare dates"
+    },
+    {
+      "start": 217.19,
+      "duration": 0,
+      "text": "and in order to to compare dates"
+    },
+    {
+      "start": 217.2,
+      "duration": 0,
+      "text": "and in order to to compare dates you could in some cases just use simple"
+    },
+    {
+      "start": 219.589,
+      "duration": 0,
+      "text": "you could in some cases just use simple"
+    },
+    {
+      "start": 219.599,
+      "duration": 0,
+      "text": "you could in some cases just use simple arithmetic expressions like"
+    },
+    {
+      "start": 221.75,
+      "duration": 0,
+      "text": "arithmetic expressions like"
+    },
+    {
+      "start": 221.76,
+      "duration": 0,
+      "text": "arithmetic expressions like minus plus but"
+    },
+    {
+      "start": 224.789,
+      "duration": 0,
+      "text": "minus plus but"
+    },
+    {
+      "start": 224.799,
+      "duration": 0,
+      "text": "minus plus but in most dialects you're going to need a"
+    },
+    {
+      "start": 227.91,
+      "duration": 0,
+      "text": "in most dialects you're going to need a"
+    },
+    {
+      "start": 227.92000000000002,
+      "duration": 0,
+      "text": "in most dialects you're going to need a certain function like"
+    },
+    {
+      "start": 229.35,
+      "duration": 0,
+      "text": "certain function like"
+    },
+    {
+      "start": 229.36,
+      "duration": 0,
+      "text": "certain function like date diff date sub date add it depends a"
+    },
+    {
+      "start": 232.309,
+      "duration": 0,
+      "text": "date diff date sub date add it depends a"
+    },
+    {
+      "start": 232.31900000000002,
+      "duration": 0,
+      "text": "date diff date sub date add it depends a bit on your sql dialect so in this case"
+    },
+    {
+      "start": 234.309,
+      "duration": 0,
+      "text": "bit on your sql dialect so in this case"
+    },
+    {
+      "start": 234.31900000000002,
+      "duration": 0,
+      "text": "bit on your sql dialect so in this case it could be a bit different for you but"
+    },
+    {
+      "start": 235.91,
+      "duration": 0,
+      "text": "it could be a bit different for you but"
+    },
+    {
+      "start": 235.92000000000002,
+      "duration": 0,
+      "text": "it could be a bit different for you but the logic"
+    },
+    {
+      "start": 237.03,
+      "duration": 0,
+      "text": "the logic"
+    },
+    {
+      "start": 237.04,
+      "duration": 0,
+      "text": "the logic is the same in this case i'm using mysql"
+    },
+    {
+      "start": 240.229,
+      "duration": 0,
+      "text": "is the same in this case i'm using mysql"
+    },
+    {
+      "start": 240.239,
+      "duration": 0,
+      "text": "is the same in this case i'm using mysql and we want to compare"
+    },
+    {
+      "start": 245.03,
+      "duration": 0,
+      "text": "and we want to compare"
+    },
+    {
+      "start": 245.04,
+      "duration": 0,
+      "text": "and we want to compare the dates so this function allows you to"
+    },
+    {
+      "start": 246.789,
+      "duration": 0,
+      "text": "the dates so this function allows you to"
+    },
+    {
+      "start": 246.799,
+      "duration": 0,
+      "text": "the dates so this function allows you to find the difference between"
+    },
+    {
+      "start": 248.39,
+      "duration": 0,
+      "text": "find the difference between"
+    },
+    {
+      "start": 248.4,
+      "duration": 0,
+      "text": "find the difference between two dates for example if you use the"
+    },
+    {
+      "start": 250.949,
+      "duration": 0,
+      "text": "two dates for example if you use the"
+    },
+    {
+      "start": 250.959,
+      "duration": 0,
+      "text": "two dates for example if you use the second of january 2015"
+    },
+    {
+      "start": 253.50900000000001,
+      "duration": 0,
+      "text": "second of january 2015"
+    },
+    {
+      "start": 253.519,
+      "duration": 0,
+      "text": "second of january 2015 as first import and then the first of"
+    },
+    {
+      "start": 256.949,
+      "duration": 0,
+      "text": "as first import and then the first of"
+    },
+    {
+      "start": 256.959,
+      "duration": 0,
+      "text": "as first import and then the first of january"
+    },
+    {
+      "start": 257.99,
+      "duration": 0,
+      "text": "january"
+    },
+    {
+      "start": 258.0,
+      "duration": 0,
+      "text": "january 2015 as your second input is gonna"
+    },
+    {
+      "start": 259.909,
+      "duration": 0,
+      "text": "2015 as your second input is gonna"
+    },
+    {
+      "start": 259.919,
+      "duration": 0,
+      "text": "2015 as your second input is gonna output"
+    },
+    {
+      "start": 261.03,
+      "duration": 0,
+      "text": "output"
+    },
+    {
+      "start": 261.04,
+      "duration": 0,
+      "text": "output one so the first date you entered is one"
+    },
+    {
+      "start": 263.749,
+      "duration": 0,
+      "text": "one so the first date you entered is one"
+    },
+    {
+      "start": 263.759,
+      "duration": 0,
+      "text": "one so the first date you entered is one day bigger than"
+    },
+    {
+      "start": 264.71,
+      "duration": 0,
+      "text": "day bigger than"
+    },
+    {
+      "start": 264.72,
+      "duration": 0,
+      "text": "day bigger than the second date you entered and in this"
+    },
+    {
+      "start": 267.35,
+      "duration": 0,
+      "text": "the second date you entered and in this"
+    },
+    {
+      "start": 267.36,
+      "duration": 0,
+      "text": "the second date you entered and in this case we're going to enter"
+    },
+    {
+      "start": 269.67,
+      "duration": 0,
+      "text": "case we're going to enter"
+    },
+    {
+      "start": 269.68,
+      "duration": 0,
+      "text": "case we're going to enter the dates of our table weather"
+    },
+    {
+      "start": 273.35,
+      "duration": 0,
+      "text": "the dates of our table weather"
+    },
+    {
+      "start": 273.36,
+      "duration": 0,
+      "text": "the dates of our table weather and we want that difference to be"
+    },
+    {
+      "start": 281.27,
+      "duration": 0,
+      "text": "-1 in this case so the first"
+    },
+    {
+      "start": 281.28,
+      "duration": 0,
+      "text": "-1 in this case so the first date we want to look at should be one"
+    },
+    {
+      "start": 283.35,
+      "duration": 0,
+      "text": "date we want to look at should be one"
+    },
+    {
+      "start": 283.36,
+      "duration": 0,
+      "text": "date we want to look at should be one day smaller than the second date"
+    },
+    {
+      "start": 285.35,
+      "duration": 0,
+      "text": "day smaller than the second date"
+    },
+    {
+      "start": 285.36,
+      "duration": 0,
+      "text": "day smaller than the second date and in this way we can create"
+    },
+    {
+      "start": 289.51,
+      "duration": 0,
+      "text": "and in this way we can create"
+    },
+    {
+      "start": 289.52,
+      "duration": 0,
+      "text": "and in this way we can create that expression of yesterday so"
+    },
+    {
+      "start": 294.23,
+      "duration": 0,
+      "text": "that expression of yesterday so"
+    },
+    {
+      "start": 294.24,
+      "duration": 0,
+      "text": "that expression of yesterday so the second record day the second row"
+    },
+    {
+      "start": 296.87,
+      "duration": 0,
+      "text": "the second record day the second row"
+    },
+    {
+      "start": 296.88,
+      "duration": 0,
+      "text": "the second record day the second row should be"
+    },
+    {
+      "start": 298.31,
+      "duration": 0,
+      "text": "should be"
+    },
+    {
+      "start": 298.32,
+      "duration": 0,
+      "text": "should be one higher than the first row and since"
+    },
+    {
+      "start": 301.67,
+      "duration": 0,
+      "text": "one higher than the first row and since"
+    },
+    {
+      "start": 301.68,
+      "duration": 0,
+      "text": "one higher than the first row and since we used"
+    },
+    {
+      "start": 302.39,
+      "duration": 0,
+      "text": "we used"
+    },
+    {
+      "start": 302.4,
+      "duration": 0,
+      "text": "we used the first row first in the function and"
+    },
+    {
+      "start": 305.99,
+      "duration": 0,
+      "text": "the first row first in the function and"
+    },
+    {
+      "start": 306.0,
+      "duration": 0,
+      "text": "the first row first in the function and second date second we want to use"
+    },
+    {
+      "start": 309.59,
+      "duration": 0,
+      "text": "second date second we want to use"
+    },
+    {
+      "start": 309.6,
+      "duration": 0,
+      "text": "second date second we want to use -1 the first stage should be one day"
+    },
+    {
+      "start": 311.909,
+      "duration": 0,
+      "text": "-1 the first stage should be one day"
+    },
+    {
+      "start": 311.919,
+      "duration": 0,
+      "text": "-1 the first stage should be one day smaller than the second day"
+    },
+    {
+      "start": 314.07,
+      "duration": 0,
+      "text": "smaller than the second day"
+    },
+    {
+      "start": 314.08,
+      "duration": 0,
+      "text": "smaller than the second day so maybe this will be clearer if i just"
+    },
+    {
+      "start": 316.55,
+      "duration": 0,
+      "text": "so maybe this will be clearer if i just"
+    },
+    {
+      "start": 316.56,
+      "duration": 0,
+      "text": "so maybe this will be clearer if i just run that"
+    },
+    {
+      "start": 318.07,
+      "duration": 0,
+      "text": "run that"
+    },
+    {
+      "start": 318.08,
+      "duration": 0,
+      "text": "run that and we're gonna get for as an example"
+    },
+    {
+      "start": 320.469,
+      "duration": 0,
+      "text": "and we're gonna get for as an example"
+    },
+    {
+      "start": 320.479,
+      "duration": 0,
+      "text": "and we're gonna get for as an example the first row"
+    },
+    {
+      "start": 321.43,
+      "duration": 0,
+      "text": "the first row"
+    },
+    {
+      "start": 321.44,
+      "duration": 0,
+      "text": "the first row of id number one temperature 10 which is"
+    },
+    {
+      "start": 325.35,
+      "duration": 0,
+      "text": "of id number one temperature 10 which is"
+    },
+    {
+      "start": 325.36,
+      "duration": 0,
+      "text": "of id number one temperature 10 which is in our example table right here"
+    },
+    {
+      "start": 327.11,
+      "duration": 0,
+      "text": "in our example table right here"
+    },
+    {
+      "start": 327.12,
+      "duration": 0,
+      "text": "in our example table right here and then the second entry would be"
+    },
+    {
+      "start": 331.909,
+      "duration": 0,
+      "text": "and then the second entry would be"
+    },
+    {
+      "start": 331.919,
+      "duration": 0,
+      "text": "and then the second entry would be row number two with id2 and a"
+    },
+    {
+      "start": 334.629,
+      "duration": 0,
+      "text": "row number two with id2 and a"
+    },
+    {
+      "start": 334.639,
+      "duration": 0,
+      "text": "row number two with id2 and a temperature of 25. so we were able to"
+    },
+    {
+      "start": 336.31,
+      "duration": 0,
+      "text": "temperature of 25. so we were able to"
+    },
+    {
+      "start": 336.32,
+      "duration": 0,
+      "text": "temperature of 25. so we were able to successfully create that timely"
+    },
+    {
+      "start": 338.07,
+      "duration": 0,
+      "text": "successfully create that timely"
+    },
+    {
+      "start": 338.08,
+      "duration": 0,
+      "text": "successfully create that timely difference and now we have"
+    },
+    {
+      "start": 339.51,
+      "duration": 0,
+      "text": "difference and now we have"
+    },
+    {
+      "start": 339.52,
+      "duration": 0,
+      "text": "difference and now we have both temperatures the temperature"
+    },
+    {
+      "start": 341.909,
+      "duration": 0,
+      "text": "both temperatures the temperature"
+    },
+    {
+      "start": 341.919,
+      "duration": 0,
+      "text": "both temperatures the temperature yesterday and the temperature today"
+    },
+    {
+      "start": 343.909,
+      "duration": 0,
+      "text": "yesterday and the temperature today"
+    },
+    {
+      "start": 343.919,
+      "duration": 0,
+      "text": "yesterday and the temperature today in the table as w1 dot"
+    },
+    {
+      "start": 347.35,
+      "duration": 0,
+      "text": "in the table as w1 dot"
+    },
+    {
+      "start": 347.36,
+      "duration": 0,
+      "text": "in the table as w1 dot temperature as yesterday's temperature"
+    },
+    {
+      "start": 349.189,
+      "duration": 0,
+      "text": "temperature as yesterday's temperature"
+    },
+    {
+      "start": 349.199,
+      "duration": 0,
+      "text": "temperature as yesterday's temperature and w2"
+    },
+    {
+      "start": 350.469,
+      "duration": 0,
+      "text": "and w2"
+    },
+    {
+      "start": 350.479,
+      "duration": 0,
+      "text": "and w2 dot temperature is today's temperature"
+    },
+    {
+      "start": 352.15,
+      "duration": 0,
+      "text": "dot temperature is today's temperature"
+    },
+    {
+      "start": 352.15999999999997,
+      "duration": 0,
+      "text": "dot temperature is today's temperature and now we can just use that to compare"
+    },
+    {
+      "start": 353.99,
+      "duration": 0,
+      "text": "and now we can just use that to compare"
+    },
+    {
+      "start": 354.0,
+      "duration": 0,
+      "text": "and now we can just use that to compare them"
+    },
+    {
+      "start": 355.51,
+      "duration": 0,
+      "text": "them"
+    },
+    {
+      "start": 355.52,
+      "duration": 0,
+      "text": "them either in a wet condition so use that as"
+    },
+    {
+      "start": 357.909,
+      "duration": 0,
+      "text": "either in a wet condition so use that as"
+    },
+    {
+      "start": 357.919,
+      "duration": 0,
+      "text": "either in a wet condition so use that as a filter"
+    },
+    {
+      "start": 359.59000000000003,
+      "duration": 0,
+      "text": "a filter"
+    },
+    {
+      "start": 359.6,
+      "duration": 0,
+      "text": "a filter and say w2 dot temperature"
+    },
+    {
+      "start": 362.95,
+      "duration": 0,
+      "text": "and say w2 dot temperature"
+    },
+    {
+      "start": 362.96,
+      "duration": 0,
+      "text": "and say w2 dot temperature so today's temperature should be"
+    },
+    {
+      "start": 366.79,
+      "duration": 0,
+      "text": "so today's temperature should be"
+    },
+    {
+      "start": 366.8,
+      "duration": 0,
+      "text": "so today's temperature should be higher than yesterday's temperature"
+    },
+    {
+      "start": 373.59,
+      "duration": 0,
+      "text": "sorry guys my camera just ran out of"
+    },
+    {
+      "start": 373.6,
+      "duration": 0,
+      "text": "sorry guys my camera just ran out of battery but if we run this query"
+    },
+    {
+      "start": 376.15,
+      "duration": 0,
+      "text": "battery but if we run this query"
+    },
+    {
+      "start": 376.16,
+      "duration": 0,
+      "text": "battery but if we run this query we get only the rows"
+    },
+    {
+      "start": 379.43,
+      "duration": 0,
+      "text": "we get only the rows"
+    },
+    {
+      "start": 379.44,
+      "duration": 0,
+      "text": "we get only the rows with the id we're requiring at the end"
+    },
+    {
+      "start": 381.43,
+      "duration": 0,
+      "text": "with the id we're requiring at the end"
+    },
+    {
+      "start": 381.44,
+      "duration": 0,
+      "text": "with the id we're requiring at the end we just need to filter our result to"
+    },
+    {
+      "start": 383.909,
+      "duration": 0,
+      "text": "we just need to filter our result to"
+    },
+    {
+      "start": 383.919,
+      "duration": 0,
+      "text": "we just need to filter our result to id only in order to turn off fields and"
+    },
+    {
+      "start": 387.11,
+      "duration": 0,
+      "text": "id only in order to turn off fields and"
+    },
+    {
+      "start": 387.12,
+      "duration": 0,
+      "text": "id only in order to turn off fields and we see that we have"
+    },
+    {
+      "start": 388.39,
+      "duration": 0,
+      "text": "we see that we have"
+    },
+    {
+      "start": 388.4,
+      "duration": 0,
+      "text": "we see that we have the rising temperatures here and we just"
+    },
+    {
+      "start": 391.909,
+      "duration": 0,
+      "text": "the rising temperatures here and we just"
+    },
+    {
+      "start": 391.919,
+      "duration": 0,
+      "text": "the rising temperatures here and we just need to"
+    },
+    {
+      "start": 392.71,
+      "duration": 0,
+      "text": "need to"
+    },
+    {
+      "start": 392.72,
+      "duration": 0,
+      "text": "need to as i said as i said filter that"
+    },
+    {
+      "start": 395.749,
+      "duration": 0,
+      "text": "as i said as i said filter that"
+    },
+    {
+      "start": 395.759,
+      "duration": 0,
+      "text": "as i said as i said filter that to today's date and that id"
+    },
+    {
+      "start": 399.35,
+      "duration": 0,
+      "text": "to today's date and that id"
+    },
+    {
+      "start": 399.36,
+      "duration": 0,
+      "text": "to today's date and that id because we created w2 as"
+    },
+    {
+      "start": 402.87,
+      "duration": 0,
+      "text": "because we created w2 as"
+    },
+    {
+      "start": 402.88,
+      "duration": 0,
+      "text": "because we created w2 as today so that would be the result we"
+    },
+    {
+      "start": 406.15,
+      "duration": 0,
+      "text": "today so that would be the result we"
+    },
+    {
+      "start": 406.15999999999997,
+      "duration": 0,
+      "text": "today so that would be the result we could also"
+    },
+    {
+      "start": 408.15,
+      "duration": 0,
+      "text": "could also"
+    },
+    {
+      "start": 408.15999999999997,
+      "duration": 0,
+      "text": "could also use and here and just make that part of"
+    },
+    {
+      "start": 411.43,
+      "duration": 0,
+      "text": "use and here and just make that part of"
+    },
+    {
+      "start": 411.44,
+      "duration": 0,
+      "text": "use and here and just make that part of the joint condition"
+    },
+    {
+      "start": 412.87,
+      "duration": 0,
+      "text": "the joint condition"
+    },
+    {
+      "start": 412.88,
+      "duration": 0,
+      "text": "the joint condition and filter on that when we join so that"
+    },
+    {
+      "start": 415.83,
+      "duration": 0,
+      "text": "and filter on that when we join so that"
+    },
+    {
+      "start": 415.84000000000003,
+      "duration": 0,
+      "text": "and filter on that when we join so that could be a bit more"
+    },
+    {
+      "start": 417.189,
+      "duration": 0,
+      "text": "could be a bit more"
+    },
+    {
+      "start": 417.199,
+      "duration": 0,
+      "text": "could be a bit more performant but it doesn't make a"
+    },
+    {
+      "start": 420.15,
+      "duration": 0,
+      "text": "performant but it doesn't make a"
+    },
+    {
+      "start": 420.16,
+      "duration": 0,
+      "text": "performant but it doesn't make a difference"
+    },
+    {
+      "start": 420.87,
+      "duration": 0,
+      "text": "difference"
+    },
+    {
+      "start": 420.88,
+      "duration": 0,
+      "text": "difference in the result"
+    },
+    {
+      "start": 427.029,
+      "duration": 0,
+      "text": "yeah but for the explanation i gave"
+    },
+    {
+      "start": 427.039,
+      "duration": 0,
+      "text": "yeah but for the explanation i gave i think it makes sense to use that"
+    },
+    {
+      "start": 429.189,
+      "duration": 0,
+      "text": "i think it makes sense to use that"
+    },
+    {
+      "start": 429.199,
+      "duration": 0,
+      "text": "i think it makes sense to use that solution"
+    },
+    {
+      "start": 430.15,
+      "duration": 0,
+      "text": "solution"
+    },
+    {
+      "start": 430.16,
+      "duration": 0,
+      "text": "solution as i said it's going to be different if"
+    },
+    {
+      "start": 431.83,
+      "duration": 0,
+      "text": "as i said it's going to be different if"
+    },
+    {
+      "start": 431.84,
+      "duration": 0,
+      "text": "as i said it's going to be different if you're using a different sql dialect"
+    },
+    {
+      "start": 433.749,
+      "duration": 0,
+      "text": "you're using a different sql dialect"
+    },
+    {
+      "start": 433.759,
+      "duration": 0,
+      "text": "you're using a different sql dialect for the date comparison you can't just"
+    },
+    {
+      "start": 437.99,
+      "duration": 0,
+      "text": "for the date comparison you can't just"
+    },
+    {
+      "start": 438.0,
+      "duration": 0,
+      "text": "for the date comparison you can't just do something like"
+    },
+    {
+      "start": 446.15,
+      "duration": 0,
+      "text": "a direct comparison using minus"
+    },
+    {
+      "start": 446.16,
+      "duration": 0,
+      "text": "a direct comparison using minus or plus because that is not always"
+    },
+    {
+      "start": 450.07,
+      "duration": 0,
+      "text": "or plus because that is not always"
+    },
+    {
+      "start": 450.08,
+      "duration": 0,
+      "text": "or plus because that is not always supported for date"
+    },
+    {
+      "start": 452.23,
+      "duration": 0,
+      "text": "supported for date"
+    },
+    {
+      "start": 452.24,
+      "duration": 0,
+      "text": "supported for date types so in this case it should be -1"
+    },
+    {
+      "start": 456.79,
+      "duration": 0,
+      "text": "types so in this case it should be -1"
+    },
+    {
+      "start": 456.8,
+      "duration": 0,
+      "text": "types so in this case it should be -1 as well anyways the solution you see on"
+    },
+    {
+      "start": 458.71,
+      "duration": 0,
+      "text": "as well anyways the solution you see on"
+    },
+    {
+      "start": 458.72,
+      "duration": 0,
+      "text": "as well anyways the solution you see on screen would be my preferred solution"
+    },
+    {
+      "start": 461.11,
+      "duration": 0,
+      "text": "screen would be my preferred solution"
+    },
+    {
+      "start": 461.12,
+      "duration": 0,
+      "text": "screen would be my preferred solution there is another way of solving this"
+    },
+    {
+      "start": 462.629,
+      "duration": 0,
+      "text": "there is another way of solving this"
+    },
+    {
+      "start": 462.639,
+      "duration": 0,
+      "text": "there is another way of solving this using window functions where you could"
+    },
+    {
+      "start": 464.15,
+      "duration": 0,
+      "text": "using window functions where you could"
+    },
+    {
+      "start": 464.15999999999997,
+      "duration": 0,
+      "text": "using window functions where you could use lag"
+    },
+    {
+      "start": 464.869,
+      "duration": 0,
+      "text": "use lag"
+    },
+    {
+      "start": 464.879,
+      "duration": 0,
+      "text": "use lag and lead to get the previous day's"
+    },
+    {
+      "start": 467.43,
+      "duration": 0,
+      "text": "and lead to get the previous day's"
+    },
+    {
+      "start": 467.44,
+      "duration": 0,
+      "text": "and lead to get the previous day's information"
+    },
+    {
+      "start": 468.71,
+      "duration": 0,
+      "text": "information"
+    },
+    {
+      "start": 468.72,
+      "duration": 0,
+      "text": "information or the following days information but"
+    },
+    {
+      "start": 472.23,
+      "duration": 0,
+      "text": "or the following days information but"
+    },
+    {
+      "start": 472.24,
+      "duration": 0,
+      "text": "or the following days information but i think for an easy question that would"
+    },
+    {
+      "start": 474.79,
+      "duration": 0,
+      "text": "i think for an easy question that would"
+    },
+    {
+      "start": 474.8,
+      "duration": 0,
+      "text": "i think for an easy question that would be"
+    },
+    {
+      "start": 475.909,
+      "duration": 0,
+      "text": "be"
+    },
+    {
+      "start": 475.919,
+      "duration": 0,
+      "text": "be the appropriate way to solve it of"
+    },
+    {
+      "start": 478.15,
+      "duration": 0,
+      "text": "the appropriate way to solve it of"
+    },
+    {
+      "start": 478.15999999999997,
+      "duration": 0,
+      "text": "the appropriate way to solve it of course you can always impress people by"
+    },
+    {
+      "start": 479.67,
+      "duration": 0,
+      "text": "course you can always impress people by"
+    },
+    {
+      "start": 479.68,
+      "duration": 0,
+      "text": "course you can always impress people by using window functions but that's going"
+    },
+    {
+      "start": 481.51,
+      "duration": 0,
+      "text": "using window functions but that's going"
+    },
+    {
+      "start": 481.52,
+      "duration": 0,
+      "text": "using window functions but that's going to be something for another video"
+    },
+    {
+      "start": 483.029,
+      "duration": 0,
+      "text": "to be something for another video"
+    },
+    {
+      "start": 483.039,
+      "duration": 0,
+      "text": "to be something for another video anyways that's been it for this video i"
+    },
+    {
+      "start": 484.309,
+      "duration": 0,
+      "text": "anyways that's been it for this video i"
+    },
+    {
+      "start": 484.319,
+      "duration": 0,
+      "text": "anyways that's been it for this video i hope you learned something about"
+    },
+    {
+      "start": 485.35,
+      "duration": 0,
+      "text": "hope you learned something about"
+    },
+    {
+      "start": 485.36,
+      "duration": 0,
+      "text": "hope you learned something about comparing dates in sql and how to look"
+    },
+    {
+      "start": 487.35,
+      "duration": 0,
+      "text": "comparing dates in sql and how to look"
+    },
+    {
+      "start": 487.36,
+      "duration": 0,
+      "text": "comparing dates in sql and how to look at information from"
+    },
+    {
+      "start": 488.55,
+      "duration": 0,
+      "text": "at information from"
+    },
+    {
+      "start": 488.56,
+      "duration": 0,
+      "text": "at information from other roles using self john i'm gonna go"
+    },
+    {
+      "start": 491.589,
+      "duration": 0,
+      "text": "other roles using self john i'm gonna go"
+    },
+    {
+      "start": 491.599,
+      "duration": 0,
+      "text": "other roles using self john i'm gonna go through all lead code database problems"
+    },
+    {
+      "start": 493.189,
+      "duration": 0,
+      "text": "through all lead code database problems"
+    },
+    {
+      "start": 493.199,
+      "duration": 0,
+      "text": "through all lead code database problems on this channel so if you wanna"
+    },
+    {
+      "start": 494.79,
+      "duration": 0,
+      "text": "on this channel so if you wanna"
+    },
+    {
+      "start": 494.8,
+      "duration": 0,
+      "text": "on this channel so if you wanna study along with me be sure to subscribe"
+    },
+    {
+      "start": 497.029,
+      "duration": 0,
+      "text": "study along with me be sure to subscribe"
+    },
+    {
+      "start": 497.039,
+      "duration": 0,
+      "text": "study along with me be sure to subscribe and i'll see you"
+    },
+    {
+      "start": 497.83,
+      "duration": 0,
+      "text": "and i'll see you"
+    },
+    {
+      "start": 497.84,
+      "duration": 0,
+      "text": "and i'll see you in one of the following videos"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:36.414633",
+  "transcript_source": "yt-dlp-auto"
+}

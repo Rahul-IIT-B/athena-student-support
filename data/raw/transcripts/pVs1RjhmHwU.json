@@ -1,0 +1,4522 @@
+{
+  "video_id": "pVs1RjhmHwU",
+  "title": "8. Longest Palindromic Substring | Leetcode 5 | Strings | Odd and even length approach",
+  "uploader": "Ayushi Sharma",
+  "url": "https://www.youtube.com/watch?v=pVs1RjhmHwU",
+  "duration": 987.0,
+  "transcript": "hello everyone welcome back to my hello everyone welcome back to my channel so today we are going to solve channel so today we are going to solve channel so today we are going to solve another problem problem is longest another problem problem is longest another problem problem is longest palindromic substring palindromic substring palindromic substring so in this problem we'll be given a so in this problem we'll be given a so in this problem we'll be given a string and we need to return the longest string and we need to return the longest string and we need to return the longest palindromic substrate palindromic substrate palindromic substrate let's see what this uh this mean let's see what this uh this mean let's see what this uh this mean so this string is given babad so this string is given babad so this string is given babad so the longest palindromic substring so the longest palindromic substring so the longest palindromic substring is bab so if if you see is bab so if if you see is bab so if if you see bab bab bab or you can take aba both are answer or you can take aba both are answer or you can take aba both are answer because we need to find longest and because we need to find longest and because we need to find longest and this has length three baby and aba is this has length three baby and aba is this has length three baby and aba is length three so you can return either of length three so you can return either of length three so you can return either of these either you can take bab as answer these either you can take bab as answer these either you can take bab as answer or you can take aba as answer both are or you can take aba as answer both are or you can take aba as answer both are palindrome palindrome palindrome after successfully conducting after successfully conducting after successfully conducting scholarship tests in last few months scholarship tests in last few months scholarship tests in last few months coding ninjas is back again with its coding ninjas is back again with its coding ninjas is back again with its scholarship test where students and scholarship test where students and scholarship test where students and professionals can get up to 100 professionals can get up to 100 professionals can get up to 100 scholarship on any course of coding scholarship on any course of coding scholarship on any course of coding ninja test dates are 21st and 22nd ninja test dates are 21st and 22nd ninja test dates are 21st and 22nd november 2021 at 9 00 pm november 2021 at 9 00 pm november 2021 at 9 00 pm in case a student is not able to give in case a student is not able to give in case a student is not able to give the test on 21st of november due to any the test on 21st of november due to any the test on 21st of november due to any reasons they cannot feel for the same on reasons they cannot feel for the same on reasons they cannot feel for the same on 22nd of november at the same time 22nd of november at the same time 22nd of november at the same time the scholarship will test a student's the scholarship will test a student's the scholarship will test a student's aptitude skills registration fees is 99 aptitude skills registration fees is 99 aptitude skills registration fees is 99 rupees use the code in the description rupees use the code in the description rupees use the code in the description to get 50 percent discount on the to get 50 percent discount on the to get 50 percent discount on the registration fees so registration fees so registration fees so if you don't know what belindrome is if you don't know what belindrome is if you don't know what belindrome is so palindrome so palindrome so palindrome is a like a string is palindrome if it is a like a string is palindrome if it is a like a string is palindrome if it is same from left to right is same from left to right is same from left to right and it is same from right to left and it is same from right to left and it is same from right to left for example if we take a b a for example if we take a b a for example if we take a b a so if you read it from left to right so if you read it from left to right so if you read it from left to right it's a b a and if you read it from right it's a b a and if you read it from right it's a b a and if you read it from right to left it's also a b so it is a to left it's also a b so it is a to left it's also a b so it is a palindrome palindrome palindrome so we need to find so we need to find so we need to find in this question in this question in this question we need to find longest palindromic we need to find longest palindromic we need to find longest palindromic substring that means we have we have two substring that means we have we have two substring that means we have we have two things which which we need to take care things which which we need to take care things which which we need to take care of it should be longest of it should be longest of it should be longest and it should be palindromic so so let's see how we can let's see how we can let's see how we can approach it approach it approach it so for that we need to see a few more so for that we need to see a few more so for that we need to see a few more test cases let's see the other test test cases let's see the other test test cases let's see the other test cases also cases also cases also so if you see this test case so if you see this test case so if you see this test case in this we have bb in this we have bb in this we have bb as palindrome as palindrome as palindrome so it's it is a maximum palindrome so so it's it is a maximum palindrome so so it's it is a maximum palindrome so for example if we have this uh like for example if we have this uh like for example if we have this uh like let's check this test case if we have a let's check this test case if we have a let's check this test case if we have a c c c d d d e e e so if there is no palindrome in a string so if there is no palindrome in a string so if there is no palindrome in a string right like right like right like here there is no palindrome then the here there is no palindrome then the here there is no palindrome then the single character is considered as single character is considered as single character is considered as palindrome in itself palindrome in itself palindrome in itself so in this the answer will be you can so in this the answer will be you can so in this the answer will be you can print either c or you can print d or you print either c or you can print d or you print either c or you can print d or you can print e any single correct can print e any single correct can print e any single correct so this is one test case this is one so this is one test case this is one so this is one test case this is one disease and this one which we saw is disease and this one which we saw is disease and this one which we saw is another test case another test case another test case so in this bb so in this bb so in this bb is the palindrome which is the output is the palindrome which is the output is the palindrome which is the output and if you see a and if you see a and if you see a so we saw this test case that if there so we saw this test case that if there so we saw this test case that if there is a single like no palindrome the is a single like no palindrome the is a single like no palindrome the single character is considered itself as single character is considered itself as single character is considered itself as a palindrome so this is a a palindrome so this is a a palindrome so this is a another test is ac so same either you another test is ac so same either you another test is ac so same either you can print a or you can print c can print a or you can print c can print a or you can print c so now so now so now one observation one observation one observation just pause the video and view all these just pause the video and view all these just pause the video and view all these test cases and see if you can observe test cases and see if you can observe test cases and see if you can observe something from the output something from the output something from the output like all these outputs like all these outputs like all these outputs what do you s do you see any pattern in what do you s do you see any pattern in what do you s do you see any pattern in these these these so i hope you have guessed it so uh the so i hope you have guessed it so uh the so i hope you have guessed it so uh the pattern you see like sometimes the pattern you see like sometimes the pattern you see like sometimes the palindrome is odd length and sometimes palindrome is odd length and sometimes palindrome is odd length and sometimes the palindrome is even length see over the palindrome is even length see over the palindrome is even length see over here it was bab this is even length here it was bab this is even length here it was bab this is even length a odd length and if you see over here a odd length and if you see over here a odd length and if you see over here it the palindrome was bb so it is it the palindrome was bb so it is it the palindrome was bb so it is even length similarly here it is odd but even length similarly here it is odd but even length similarly here it is odd but here it is odd here it is odd here it is odd so we need to we will have two cases two so we need to we will have two cases two so we need to we will have two cases two cases could be that answer could be even cases could be that answer could be even cases could be that answer could be even sometimes even length or answer could be sometimes even length or answer could be sometimes even length or answer could be even length or answer could be odd even length or answer could be odd even length or answer could be odd length length length right so right so right so let's see how we'll approach it so so we will be taking this test case so let's uh for this output so let's uh for this output let's take output as aba let's take output as aba let's take output as aba both are correct abs also correct bab is both are correct abs also correct bab is both are correct abs also correct bab is also correct anything you can uh print also correct anything you can uh print also correct anything you can uh print so let's take aba so let's take aba so let's take aba aba so this is our output aba so this is our output aba so this is our output now now now see like if we are at b see like if we are at b see like if we are at b right we are at b right we are at b right we are at b it will be palindrome if to the left it will be palindrome if to the left it will be palindrome if to the left character of b character of b character of b and to the right and to the right and to the right the character the character the character uh of b is are same so c a is same uh of b is are same so c a is same uh of b is are same so c a is same right right right so so so till now our till now our till now our palindromic palindromic palindromic substring length is 3 substring length is 3 substring length is 3 now we should check whether this b is now we should check whether this b is now we should check whether this b is same as this same as this same as this but no they are not same here it is b but no they are not same here it is b but no they are not same here it is b and here it is d and here it is d and here it is d so here are palindromic substring ends so here are palindromic substring ends so here are palindromic substring ends right right right if if suppose this test case could be if if suppose this test case could be if if suppose this test case could be like this like b like this like b like this like b a b a b a b a a a b b b like this like this like this so we will be here in the middle so we will be here in the middle so we will be here in the middle and and and we will check we will check we will check if if if to the to the to the left correct uh of b this character is left correct uh of b this character is left correct uh of b this character is similar to this similar to this similar to this yes then you will see this is similar to yes then you will see this is similar to yes then you will see this is similar to this this this yes yes yes so our total length is one two three so our total length is one two three so our total length is one two three four five four five four five so output will be five and the uh output so output will be five and the uh output so output will be five and the uh output uh will be baba b like this whole string uh will be baba b like this whole string uh will be baba b like this whole string now i now i now i i think you have got the approach so i think you have got the approach so i think you have got the approach so basically the approach is basically the approach is basically the approach is that we will be that we will be that we will be choosing like we will take a fix one choosing like we will take a fix one choosing like we will take a fix one character character character like like this we fixed here character like like this we fixed here character like like this we fixed here character and we will check to the left and to the and we will check to the left and to the and we will check to the left and to the right right right now the question arises the question is now the question arises the question is now the question arises the question is which character we will fix which which character we will fix which which character we will fix which character character character which character which character which character now you will say that okay we will fix now you will say that okay we will fix now you will say that okay we will fix the middle one the middle one the middle one because here also we are checking the because here also we are checking the because here also we are checking the middle middle middle so for that let's take another test case so for that let's take another test case so for that let's take another test case you will understand you will understand you will understand so so so let's take this test case like we have let's take this test case like we have let's take this test case like we have a a a a a a b b b like this like this like this and then we have something like d c e and then we have something like d c e and then we have something like d c e f f f g h g h g h so yeah let's take this test case so yeah let's take this test case so yeah let's take this test case now now now if you say that we will divide from if you say that we will divide from if you say that we will divide from middle and we will check to the left and middle and we will check to the left and middle and we will check to the left and to the right to the right to the right so middle is c so middle is c so middle is c we will check left one is same as right we will check left one is same as right we will check left one is same as right it's not same so here we will stop like it's not same so here we will stop like it's not same so here we will stop like we will stop as we we were doing here we will stop as we we were doing here we will stop as we we were doing here also that the same thing that when we uh also that the same thing that when we uh also that the same thing that when we uh in the when we sit in the middle and we in the when we sit in the middle and we in the when we sit in the middle and we will check to the left and to the right will check to the left and to the right will check to the left and to the right if the characters are not same we will if the characters are not same we will if the characters are not same we will stop like here stop like here stop like here we stopped right we stopped right we stopped right so ha but the answer so ha but the answer so ha but the answer ideal answer ideal answer ideal answer should be this b a b should be this b a b should be this b a b b a a b b a a b b a a b so the conclusion just just pause the so the conclusion just just pause the so the conclusion just just pause the video and think now what is the solution video and think now what is the solution video and think now what is the solution for this for this for this always we should not always we should not always we should not like compare from the middle like compare from the middle like compare from the middle we should compare for every character we should compare for every character we should compare for every character right for suppose we are comparing right right for suppose we are comparing right right for suppose we are comparing right now for c now for c now for c then then then we should compare for this b also that we should compare for this b also that we should compare for this b also that if we take this b if we take this b if we take this b compare from this the left one and the compare from this the left one and the compare from this the left one and the right right right then then then go here compare from the left and right go here compare from the left and right go here compare from the left and right then go here compare left then go here compare left then go here compare left right so if we do it this way right so if we do it this way right so if we do it this way then when we will then when we will then when we will come here we can find our we can find our solution now solution now solution now the problem here is that this palindrome the problem here is that this palindrome the problem here is that this palindrome is even length is even length is even length because since it is even length over because since it is even length over because since it is even length over here here here over here this was odd length right b a over here this was odd length right b a over here this was odd length right b a b a b it was odd length b a b it was odd length b a b it was odd length so we got a middle character so we got a middle character so we got a middle character and we can find we can like compare to and we can find we can like compare to and we can find we can like compare to the left and right like left because the left and right like left because the left and right like left because this is odd or length right so it will this is odd or length right so it will this is odd or length right so it will have one extra character this middle one have one extra character this middle one have one extra character this middle one will be the separating character like will be the separating character like will be the separating character like separate left partition left part from separate left partition left part from separate left partition left part from right part right part right part but here but here but here here here here it is even length it is even length it is even length so in even length so in even length so in even length there will be no like a there will be no like a there will be no like a separating character separating character separating character we need to we need to we need to like if this is i and this is i plus 1 like if this is i and this is i plus 1 like if this is i and this is i plus 1 index then we need to compare i index then we need to compare i index then we need to compare i with i plus 1 with i plus 1 with i plus 1 right if i and i plus 1 are same or not right if i and i plus 1 are same or not right if i and i plus 1 are same or not then we will compare i minus 1 then we will compare i minus 1 then we will compare i minus 1 with i plus 2. with i plus 2. with i plus 2. so i i think it's a bit confusing let's so i i think it's a bit confusing let's so i i think it's a bit confusing let's see it again see it again see it again so two cases comes now i hope you're so two cases comes now i hope you're so two cases comes now i hope you're getting what we are doing step by step getting what we are doing step by step getting what we are doing step by step i'm trying to explain so i'm trying to explain so i'm trying to explain so let's take two test cases let's take two test cases let's take two test cases so suppose so suppose so suppose first of all first of all first of all let's take uh let's take uh let's take uh this this is the odd character so b this this is the odd character so b this this is the odd character so b a a a b b b a d this is odd length and over here it will be even length so let's take it will be even length so let's take b c b c b c c c c a a a right right right now now now we analyzed two things right we analyzed two things right we analyzed two things right we analyzed we analyzed we analyzed two things two things two things first one is first one is first one is that that that we have to have two cases odd and even we have to have two cases odd and even we have to have two cases odd and even then we analyze that at every character then we analyze that at every character then we analyze that at every character we need to we need to we need to check the left and right characters so check the left and right characters so check the left and right characters so that like for every character we need to that like for every character we need to that like for every character we need to check click for every character check click for every character check click for every character right right right so let's see how we'll so let's see how we'll so let's see how we'll do for this do for this do for this so so so first of all for this first of all for this first of all for this since it we will be since it we will be since it we will be doing two things we will be checking for doing two things we will be checking for doing two things we will be checking for order length palindrome also and we will order length palindrome also and we will order length palindrome also and we will be checking for even length whether it be checking for even length whether it be checking for even length whether it has odd length or even length we don't has odd length or even length we don't has odd length or even length we don't know initially right so what we will do know initially right so what we will do know initially right so what we will do is we will have i is we will have i is we will have i and i plus 1 index and i plus 1 index and i plus 1 index this will be this will be this will be for even length for even length for even length and we will have i plus 1 and i minus 1 and we will have i plus 1 and i minus 1 and we will have i plus 1 and i minus 1 this will be for odd now you will say this will be for odd now you will say this will be for odd now you will say why this is for odd see if we why this is for odd see if we why this is for odd see if we for odd length this will be fixed for odd length this will be fixed for odd length this will be fixed so we will be comparing suppose if this so we will be comparing suppose if this so we will be comparing suppose if this is i is i is i we will be comparing i minus 1 index we will be comparing i minus 1 index we will be comparing i minus 1 index this one this one this one with i plus 1 index with i plus 1 index with i plus 1 index for odd for odd for odd for odd for odd for odd and for even and for even and for even for even for even for even see if if this is even case see if if this is even case see if if this is even case for e1 for e1 for e1 there will be no separating character so there will be no separating character so there will be no separating character so if this is i if this is i if this is i this is i index we will be comparing this is i index we will be comparing this is i index we will be comparing this c this c this c with this one with this one with this one so this will be i plus 1 so this will be i plus 1 so this will be i plus 1 so so so i and i plus 1 i plus 1 and i minus 1 i and i plus 1 i plus 1 and i minus 1 i and i plus 1 i plus 1 and i minus 1 this is for odd this is for odd this is for odd and this is for even and this is for even and this is for even so i hope you understood this now let's so i hope you understood this now let's so i hope you understood this now let's see see see how we will dry run how we will dry run how we will dry run so so so let's try right now have b have b a a a b b b a d a d a d so first of all we will check for even so first of all we will check for even so first of all we will check for even palindromes palindromes palindromes uh let's let's do for odd palindrome uh let's let's do for odd palindrome uh let's let's do for odd palindrome because this has odd palindrome so let's because this has odd palindrome so let's because this has odd palindrome so let's check for that only but even also the check for that only but even also the check for that only but even also the procedure is same once you understood procedure is same once you understood procedure is same once you understood the odd one you will get to know the the odd one you will get to know the the odd one you will get to know the even one also even one also even one also so for the even uh for the odd one let's so for the even uh for the odd one let's so for the even uh for the odd one let's check first check first check first every so that i i will uh move from this every so that i i will uh move from this every so that i i will uh move from this 0 1 2 3 4 0 index till 4 0 1 2 3 4 0 index till 4 0 1 2 3 4 0 index till 4 0 to 4 0 to 4 0 to 4 right right right and what we will do is and what we will do is and what we will do is uh uh uh first of all first of all first of all i is at 0 i is at 0 i is at 0 so we will compare so we will compare so we will compare 0 plus 1 i plus 1 index with 0 plus 1 i plus 1 index with 0 plus 1 i plus 1 index with 0 0 0 minus 1. so this is not a valid case minus 1. so this is not a valid case minus 1. so this is not a valid case because minus 1 is not an index so we because minus 1 is not an index so we because minus 1 is not an index so we will start from 1 1 so the iteration should start from 1 so the iteration should start from 1 so the iteration should start from 1 index index index so that it does not go out of the so that it does not go out of the so that it does not go out of the in the out of bounds in the out of bounds in the out of bounds right so right so right so what we will do is we will start from what we will do is we will start from what we will do is we will start from zero or one index zero or one index zero or one index we started from one index we started from one index we started from one index right so right so right so ah ah ah i plus 1 will be 2 and i minus 1 will be i plus 1 will be 2 and i minus 1 will be i plus 1 will be 2 and i minus 1 will be 0 we will be comparing these two indexes 0 we will be comparing these two indexes 0 we will be comparing these two indexes so at 0 index is b so at 0 index is b so at 0 index is b and it's and at 2 index and it's and at 2 index and it's and at 2 index it's b also it's b also it's b also right so these we are see we this is our right so these we are see we this is our right so these we are see we this is our partition partition partition this i1 is this is our main separating this i1 is this is our main separating this i1 is this is our main separating character and this is our character and this is our character and this is our zero index this is two index so they are zero index this is two index so they are zero index this is two index so they are equal means equal means equal means up till now we got this much up till now we got this much up till now we got this much palindromic substring palindromic substring palindromic substring right right right so what we will do is we will store this so what we will do is we will store this so what we will do is we will store this length somewhere length somewhere length somewhere this length will be the this length will be the this length will be the left this is the this is the right index left this is the this is the right index left this is the this is the right index and this is the left index and this is the left index and this is the left index so the length will be right index minus so the length will be right index minus so the length will be right index minus left index left index left index plus 1 so this will be 2 minus 1 plus 1 plus 1 so this will be 2 minus 1 plus 1 plus 1 so this will be 2 minus 1 plus 1 it will be 3 it will be 3 it will be 3 so maximum length is 3 c 1 2 3 so maximum length is 3 c 1 2 3 so maximum length is 3 c 1 2 3 now since we got these b and b same so now since we got these b and b same so now since we got these b and b same so we will try to expand this palindrome we will try to expand this palindrome we will try to expand this palindrome right right right so what we will do is right index we so what we will do is right index we so what we will do is right index we will try to increase will try to increase will try to increase so that it expands and left index we so that it expands and left index we so that it expands and left index we will try to decrease will try to decrease will try to decrease so that it expands see to write we have so that it expands see to write we have so that it expands see to write we have to increase and to left we have to to increase and to left we have to to increase and to left we have to decrease so that this decrease so that this decrease so that this this thing becomes like it expands right this thing becomes like it expands right this thing becomes like it expands right so this becomes 3 and this becomes so this becomes 3 and this becomes so this becomes 3 and this becomes minus 1 so this could not be possible minus 1 so this could not be possible minus 1 so this could not be possible this is not possible so we will stop our this is not possible so we will stop our this is not possible so we will stop our loop here loop here loop here and and and i1 is completed iteration for i is equal i1 is completed iteration for i is equal i1 is completed iteration for i is equal to 1 is completed now we'll go for i is to 1 is completed now we'll go for i is to 1 is completed now we'll go for i is equal to 2 equal to 2 equal to 2 right same thing now our this is the right same thing now our this is the right same thing now our this is the this is our partitioning character now this is our partitioning character now this is our partitioning character now and we will compare it this index i u and we will compare it this index i u and we will compare it this index i u minus 1 index with this i plus 1 index minus 1 index with this i plus 1 index minus 1 index with this i plus 1 index so similarly we will uh so similarly we will uh so similarly we will uh do iterations for all i is equal to 1 do iterations for all i is equal to 1 do iterations for all i is equal to 1 till i is equal to 4 till i is equal to 4 till i is equal to 4 ideally we should go till i is equal to ideally we should go till i is equal to ideally we should go till i is equal to 3 because then we have to do i plus 1 3 because then we have to do i plus 1 3 because then we have to do i plus 1 so it will come 4. so it will come 4. so it will come 4. so i hope you understood the approach so i hope you understood the approach so i hope you understood the approach this is the way we are doing we are this is the way we are doing we are this is the way we are doing we are trying f we are trying f we are trying f we are trying for every uh index and we are trying for every uh index and we are trying for every uh index and we are just expanding just expanding just expanding and checking the characters on the left and checking the characters on the left and checking the characters on the left and the right part left index and the and the right part left index and the and the right part left index and the right index and the for the even right index and the for the even right index and the for the even even even even even palindromic case you just need to even palindromic case you just need to even palindromic case you just need to compare i index with i plus one compare i index with i plus one compare i index with i plus one so let's see the code i hope you so let's see the code i hope you so let's see the code i hope you understood the approach and iron it's understood the approach and iron it's understood the approach and iron it's very simple very simple very simple so the code is in python and it's very so the code is in python and it's very so the code is in python and it's very easy to convert into c plus plus easy to convert into c plus plus easy to convert into c plus plus and java so and java so and java so let's start let's start let's start so first of all we have to print this so first of all we have to print this so first of all we have to print this palindromic substring so we are taking palindromic substring so we are taking palindromic substring so we are taking start index start index start index whatever will be the start index of the whatever will be the start index of the whatever will be the start index of the this palindrome this palindrome this palindrome and the max length and the max length and the max length right initially we have taken max length right initially we have taken max length right initially we have taken max length as one because obviously one uh length as one because obviously one uh length as one because obviously one uh length will be always further will be always further will be always further because see one length will always be because see one length will always be because see one length will always be right right right so first of all uh we are starting uh so first of all uh we are starting uh so first of all uh we are starting uh for i in range for i in range for i in range 1 till n of s 1 till n of s 1 till n of s and what we are doing is this is our o c and what we are doing is this is our o c and what we are doing is this is our o c this is this is this is uh uh uh i minus 1 i i minus 1 i i minus 1 i so it's so it's so it's your choice right you can take i and i your choice right you can take i and i your choice right you can take i and i plus 1 also",
+  "segments": [
+    {
+      "start": 1.51,
+      "duration": 0,
+      "text": "hello everyone welcome back to my"
+    },
+    {
+      "start": 1.52,
+      "duration": 0,
+      "text": "hello everyone welcome back to my channel so today we are going to solve"
+    },
+    {
+      "start": 3.59,
+      "duration": 0,
+      "text": "channel so today we are going to solve"
+    },
+    {
+      "start": 3.6,
+      "duration": 0,
+      "text": "channel so today we are going to solve another problem problem is longest"
+    },
+    {
+      "start": 6.07,
+      "duration": 0,
+      "text": "another problem problem is longest"
+    },
+    {
+      "start": 6.08,
+      "duration": 0,
+      "text": "another problem problem is longest palindromic substring"
+    },
+    {
+      "start": 8.23,
+      "duration": 0,
+      "text": "palindromic substring"
+    },
+    {
+      "start": 8.24,
+      "duration": 0,
+      "text": "palindromic substring so in this problem we'll be given a"
+    },
+    {
+      "start": 10.23,
+      "duration": 0,
+      "text": "so in this problem we'll be given a"
+    },
+    {
+      "start": 10.24,
+      "duration": 0,
+      "text": "so in this problem we'll be given a string and we need to return the longest"
+    },
+    {
+      "start": 12.31,
+      "duration": 0,
+      "text": "string and we need to return the longest"
+    },
+    {
+      "start": 12.32,
+      "duration": 0,
+      "text": "string and we need to return the longest palindromic substrate"
+    },
+    {
+      "start": 14.39,
+      "duration": 0,
+      "text": "palindromic substrate"
+    },
+    {
+      "start": 14.4,
+      "duration": 0,
+      "text": "palindromic substrate let's see what this uh this mean"
+    },
+    {
+      "start": 17.269,
+      "duration": 0,
+      "text": "let's see what this uh this mean"
+    },
+    {
+      "start": 17.279,
+      "duration": 0,
+      "text": "let's see what this uh this mean so this string is given babad"
+    },
+    {
+      "start": 20.31,
+      "duration": 0,
+      "text": "so this string is given babad"
+    },
+    {
+      "start": 20.32,
+      "duration": 0,
+      "text": "so this string is given babad so the longest palindromic substring"
+    },
+    {
+      "start": 24.15,
+      "duration": 0,
+      "text": "so the longest palindromic substring"
+    },
+    {
+      "start": 24.16,
+      "duration": 0,
+      "text": "so the longest palindromic substring is bab so if if you see"
+    },
+    {
+      "start": 27.109,
+      "duration": 0,
+      "text": "is bab so if if you see"
+    },
+    {
+      "start": 27.119,
+      "duration": 0,
+      "text": "is bab so if if you see bab"
+    },
+    {
+      "start": 28.47,
+      "duration": 0,
+      "text": "bab"
+    },
+    {
+      "start": 28.48,
+      "duration": 0,
+      "text": "bab or you can take aba both are answer"
+    },
+    {
+      "start": 31.509,
+      "duration": 0,
+      "text": "or you can take aba both are answer"
+    },
+    {
+      "start": 31.519,
+      "duration": 0,
+      "text": "or you can take aba both are answer because we need to find longest and"
+    },
+    {
+      "start": 34.069,
+      "duration": 0,
+      "text": "because we need to find longest and"
+    },
+    {
+      "start": 34.079,
+      "duration": 0,
+      "text": "because we need to find longest and this has length three baby and aba is"
+    },
+    {
+      "start": 37.67,
+      "duration": 0,
+      "text": "this has length three baby and aba is"
+    },
+    {
+      "start": 37.68,
+      "duration": 0,
+      "text": "this has length three baby and aba is length three so you can return either of"
+    },
+    {
+      "start": 40.229,
+      "duration": 0,
+      "text": "length three so you can return either of"
+    },
+    {
+      "start": 40.239,
+      "duration": 0,
+      "text": "length three so you can return either of these either you can take bab as answer"
+    },
+    {
+      "start": 43.11,
+      "duration": 0,
+      "text": "these either you can take bab as answer"
+    },
+    {
+      "start": 43.12,
+      "duration": 0,
+      "text": "these either you can take bab as answer or you can take aba as answer both are"
+    },
+    {
+      "start": 45.19,
+      "duration": 0,
+      "text": "or you can take aba as answer both are"
+    },
+    {
+      "start": 45.2,
+      "duration": 0,
+      "text": "or you can take aba as answer both are palindrome"
+    },
+    {
+      "start": 46.549,
+      "duration": 0,
+      "text": "palindrome"
+    },
+    {
+      "start": 46.559,
+      "duration": 0,
+      "text": "palindrome after successfully conducting"
+    },
+    {
+      "start": 48.069,
+      "duration": 0,
+      "text": "after successfully conducting"
+    },
+    {
+      "start": 48.079,
+      "duration": 0,
+      "text": "after successfully conducting scholarship tests in last few months"
+    },
+    {
+      "start": 50.069,
+      "duration": 0,
+      "text": "scholarship tests in last few months"
+    },
+    {
+      "start": 50.079,
+      "duration": 0,
+      "text": "scholarship tests in last few months coding ninjas is back again with its"
+    },
+    {
+      "start": 51.99,
+      "duration": 0,
+      "text": "coding ninjas is back again with its"
+    },
+    {
+      "start": 52.0,
+      "duration": 0,
+      "text": "coding ninjas is back again with its scholarship test where students and"
+    },
+    {
+      "start": 54.15,
+      "duration": 0,
+      "text": "scholarship test where students and"
+    },
+    {
+      "start": 54.16,
+      "duration": 0,
+      "text": "scholarship test where students and professionals can get up to 100"
+    },
+    {
+      "start": 56.15,
+      "duration": 0,
+      "text": "professionals can get up to 100"
+    },
+    {
+      "start": 56.16,
+      "duration": 0,
+      "text": "professionals can get up to 100 scholarship on any course of coding"
+    },
+    {
+      "start": 58.069,
+      "duration": 0,
+      "text": "scholarship on any course of coding"
+    },
+    {
+      "start": 58.079,
+      "duration": 0,
+      "text": "scholarship on any course of coding ninja test dates are 21st and 22nd"
+    },
+    {
+      "start": 60.95,
+      "duration": 0,
+      "text": "ninja test dates are 21st and 22nd"
+    },
+    {
+      "start": 60.96,
+      "duration": 0,
+      "text": "ninja test dates are 21st and 22nd november 2021 at 9 00 pm"
+    },
+    {
+      "start": 63.99,
+      "duration": 0,
+      "text": "november 2021 at 9 00 pm"
+    },
+    {
+      "start": 64.0,
+      "duration": 0,
+      "text": "november 2021 at 9 00 pm in case a student is not able to give"
+    },
+    {
+      "start": 65.83,
+      "duration": 0,
+      "text": "in case a student is not able to give"
+    },
+    {
+      "start": 65.84,
+      "duration": 0,
+      "text": "in case a student is not able to give the test on 21st of november due to any"
+    },
+    {
+      "start": 68.31,
+      "duration": 0,
+      "text": "the test on 21st of november due to any"
+    },
+    {
+      "start": 68.32,
+      "duration": 0,
+      "text": "the test on 21st of november due to any reasons they cannot feel for the same on"
+    },
+    {
+      "start": 70.31,
+      "duration": 0,
+      "text": "reasons they cannot feel for the same on"
+    },
+    {
+      "start": 70.32,
+      "duration": 0,
+      "text": "reasons they cannot feel for the same on 22nd of november at the same time"
+    },
+    {
+      "start": 72.95,
+      "duration": 0,
+      "text": "22nd of november at the same time"
+    },
+    {
+      "start": 72.96000000000001,
+      "duration": 0,
+      "text": "22nd of november at the same time the scholarship will test a student's"
+    },
+    {
+      "start": 74.789,
+      "duration": 0,
+      "text": "the scholarship will test a student's"
+    },
+    {
+      "start": 74.799,
+      "duration": 0,
+      "text": "the scholarship will test a student's aptitude skills registration fees is 99"
+    },
+    {
+      "start": 77.83,
+      "duration": 0,
+      "text": "aptitude skills registration fees is 99"
+    },
+    {
+      "start": 77.84,
+      "duration": 0,
+      "text": "aptitude skills registration fees is 99 rupees use the code in the description"
+    },
+    {
+      "start": 79.749,
+      "duration": 0,
+      "text": "rupees use the code in the description"
+    },
+    {
+      "start": 79.759,
+      "duration": 0,
+      "text": "rupees use the code in the description to get 50 percent discount on the"
+    },
+    {
+      "start": 81.27,
+      "duration": 0,
+      "text": "to get 50 percent discount on the"
+    },
+    {
+      "start": 81.28,
+      "duration": 0,
+      "text": "to get 50 percent discount on the registration fees so"
+    },
+    {
+      "start": 83.429,
+      "duration": 0,
+      "text": "registration fees so"
+    },
+    {
+      "start": 83.439,
+      "duration": 0,
+      "text": "registration fees so if you don't know what belindrome is"
+    },
+    {
+      "start": 85.59,
+      "duration": 0,
+      "text": "if you don't know what belindrome is"
+    },
+    {
+      "start": 85.6,
+      "duration": 0,
+      "text": "if you don't know what belindrome is so palindrome"
+    },
+    {
+      "start": 87.27,
+      "duration": 0,
+      "text": "so palindrome"
+    },
+    {
+      "start": 87.28,
+      "duration": 0,
+      "text": "so palindrome is a like a string is palindrome if it"
+    },
+    {
+      "start": 91.03,
+      "duration": 0,
+      "text": "is a like a string is palindrome if it"
+    },
+    {
+      "start": 91.03999999999999,
+      "duration": 0,
+      "text": "is a like a string is palindrome if it is same from left to right"
+    },
+    {
+      "start": 93.10900000000001,
+      "duration": 0,
+      "text": "is same from left to right"
+    },
+    {
+      "start": 93.119,
+      "duration": 0,
+      "text": "is same from left to right and it is same from right to left"
+    },
+    {
+      "start": 95.429,
+      "duration": 0,
+      "text": "and it is same from right to left"
+    },
+    {
+      "start": 95.439,
+      "duration": 0,
+      "text": "and it is same from right to left for example if we take a b a"
+    },
+    {
+      "start": 98.469,
+      "duration": 0,
+      "text": "for example if we take a b a"
+    },
+    {
+      "start": 98.479,
+      "duration": 0,
+      "text": "for example if we take a b a so if you read it from left to right"
+    },
+    {
+      "start": 100.469,
+      "duration": 0,
+      "text": "so if you read it from left to right"
+    },
+    {
+      "start": 100.479,
+      "duration": 0,
+      "text": "so if you read it from left to right it's a b a and if you read it from right"
+    },
+    {
+      "start": 102.31,
+      "duration": 0,
+      "text": "it's a b a and if you read it from right"
+    },
+    {
+      "start": 102.32,
+      "duration": 0,
+      "text": "it's a b a and if you read it from right to left it's also a b so it is a"
+    },
+    {
+      "start": 104.63,
+      "duration": 0,
+      "text": "to left it's also a b so it is a"
+    },
+    {
+      "start": 104.64,
+      "duration": 0,
+      "text": "to left it's also a b so it is a palindrome"
+    },
+    {
+      "start": 106.63,
+      "duration": 0,
+      "text": "palindrome"
+    },
+    {
+      "start": 106.64,
+      "duration": 0,
+      "text": "palindrome so we need to find"
+    },
+    {
+      "start": 108.22999999999999,
+      "duration": 0,
+      "text": "so we need to find"
+    },
+    {
+      "start": 108.24000000000001,
+      "duration": 0,
+      "text": "so we need to find in this question"
+    },
+    {
+      "start": 109.429,
+      "duration": 0,
+      "text": "in this question"
+    },
+    {
+      "start": 109.439,
+      "duration": 0,
+      "text": "in this question we need to find longest palindromic"
+    },
+    {
+      "start": 111.27000000000001,
+      "duration": 0,
+      "text": "we need to find longest palindromic"
+    },
+    {
+      "start": 111.28,
+      "duration": 0,
+      "text": "we need to find longest palindromic substring that means we have we have two"
+    },
+    {
+      "start": 114.469,
+      "duration": 0,
+      "text": "substring that means we have we have two"
+    },
+    {
+      "start": 114.479,
+      "duration": 0,
+      "text": "substring that means we have we have two things which which we need to take care"
+    },
+    {
+      "start": 116.069,
+      "duration": 0,
+      "text": "things which which we need to take care"
+    },
+    {
+      "start": 116.07900000000001,
+      "duration": 0,
+      "text": "things which which we need to take care of it should be longest"
+    },
+    {
+      "start": 119.27000000000001,
+      "duration": 0,
+      "text": "of it should be longest"
+    },
+    {
+      "start": 119.28,
+      "duration": 0,
+      "text": "of it should be longest and it should be palindromic"
+    },
+    {
+      "start": 126.95,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 126.96,
+      "duration": 0,
+      "text": "so let's see how we can"
+    },
+    {
+      "start": 128.389,
+      "duration": 0,
+      "text": "let's see how we can"
+    },
+    {
+      "start": 128.399,
+      "duration": 0,
+      "text": "let's see how we can approach it"
+    },
+    {
+      "start": 129.83,
+      "duration": 0,
+      "text": "approach it"
+    },
+    {
+      "start": 129.84,
+      "duration": 0,
+      "text": "approach it so for that we need to see a few more"
+    },
+    {
+      "start": 131.51,
+      "duration": 0,
+      "text": "so for that we need to see a few more"
+    },
+    {
+      "start": 131.52,
+      "duration": 0,
+      "text": "so for that we need to see a few more test cases let's see the other test"
+    },
+    {
+      "start": 133.35,
+      "duration": 0,
+      "text": "test cases let's see the other test"
+    },
+    {
+      "start": 133.36,
+      "duration": 0,
+      "text": "test cases let's see the other test cases also"
+    },
+    {
+      "start": 134.79,
+      "duration": 0,
+      "text": "cases also"
+    },
+    {
+      "start": 134.8,
+      "duration": 0,
+      "text": "cases also so if you see this test case"
+    },
+    {
+      "start": 137.35,
+      "duration": 0,
+      "text": "so if you see this test case"
+    },
+    {
+      "start": 137.36,
+      "duration": 0,
+      "text": "so if you see this test case in this we have bb"
+    },
+    {
+      "start": 139.27,
+      "duration": 0,
+      "text": "in this we have bb"
+    },
+    {
+      "start": 139.28,
+      "duration": 0,
+      "text": "in this we have bb as palindrome"
+    },
+    {
+      "start": 140.82999999999998,
+      "duration": 0,
+      "text": "as palindrome"
+    },
+    {
+      "start": 140.84,
+      "duration": 0,
+      "text": "as palindrome so it's it is a maximum palindrome so"
+    },
+    {
+      "start": 144.869,
+      "duration": 0,
+      "text": "so it's it is a maximum palindrome so"
+    },
+    {
+      "start": 144.879,
+      "duration": 0,
+      "text": "so it's it is a maximum palindrome so for example if we have this uh like"
+    },
+    {
+      "start": 147.27,
+      "duration": 0,
+      "text": "for example if we have this uh like"
+    },
+    {
+      "start": 147.28,
+      "duration": 0,
+      "text": "for example if we have this uh like let's check this test case if we have a"
+    },
+    {
+      "start": 149.67000000000002,
+      "duration": 0,
+      "text": "let's check this test case if we have a"
+    },
+    {
+      "start": 149.68,
+      "duration": 0,
+      "text": "let's check this test case if we have a c"
+    },
+    {
+      "start": 150.55,
+      "duration": 0,
+      "text": "c"
+    },
+    {
+      "start": 150.56,
+      "duration": 0,
+      "text": "c d"
+    },
+    {
+      "start": 151.35,
+      "duration": 0,
+      "text": "d"
+    },
+    {
+      "start": 151.36,
+      "duration": 0,
+      "text": "d e"
+    },
+    {
+      "start": 152.22899999999998,
+      "duration": 0,
+      "text": "e"
+    },
+    {
+      "start": 152.239,
+      "duration": 0,
+      "text": "e so if there is no palindrome in a string"
+    },
+    {
+      "start": 154.79,
+      "duration": 0,
+      "text": "so if there is no palindrome in a string"
+    },
+    {
+      "start": 154.8,
+      "duration": 0,
+      "text": "so if there is no palindrome in a string right like"
+    },
+    {
+      "start": 156.39,
+      "duration": 0,
+      "text": "right like"
+    },
+    {
+      "start": 156.4,
+      "duration": 0,
+      "text": "right like here there is no palindrome then the"
+    },
+    {
+      "start": 157.82999999999998,
+      "duration": 0,
+      "text": "here there is no palindrome then the"
+    },
+    {
+      "start": 157.84,
+      "duration": 0,
+      "text": "here there is no palindrome then the single character is considered as"
+    },
+    {
+      "start": 159.27,
+      "duration": 0,
+      "text": "single character is considered as"
+    },
+    {
+      "start": 159.28,
+      "duration": 0,
+      "text": "single character is considered as palindrome in itself"
+    },
+    {
+      "start": 160.869,
+      "duration": 0,
+      "text": "palindrome in itself"
+    },
+    {
+      "start": 160.879,
+      "duration": 0,
+      "text": "palindrome in itself so in this the answer will be you can"
+    },
+    {
+      "start": 162.79,
+      "duration": 0,
+      "text": "so in this the answer will be you can"
+    },
+    {
+      "start": 162.8,
+      "duration": 0,
+      "text": "so in this the answer will be you can print either c or you can print d or you"
+    },
+    {
+      "start": 164.869,
+      "duration": 0,
+      "text": "print either c or you can print d or you"
+    },
+    {
+      "start": 164.879,
+      "duration": 0,
+      "text": "print either c or you can print d or you can print e any single correct"
+    },
+    {
+      "start": 167.27,
+      "duration": 0,
+      "text": "can print e any single correct"
+    },
+    {
+      "start": 167.28,
+      "duration": 0,
+      "text": "can print e any single correct so this is one test case this is one"
+    },
+    {
+      "start": 168.949,
+      "duration": 0,
+      "text": "so this is one test case this is one"
+    },
+    {
+      "start": 168.959,
+      "duration": 0,
+      "text": "so this is one test case this is one disease and this one which we saw is"
+    },
+    {
+      "start": 172.22899999999998,
+      "duration": 0,
+      "text": "disease and this one which we saw is"
+    },
+    {
+      "start": 172.239,
+      "duration": 0,
+      "text": "disease and this one which we saw is another test case"
+    },
+    {
+      "start": 173.67000000000002,
+      "duration": 0,
+      "text": "another test case"
+    },
+    {
+      "start": 173.68,
+      "duration": 0,
+      "text": "another test case so in this bb"
+    },
+    {
+      "start": 175.19,
+      "duration": 0,
+      "text": "so in this bb"
+    },
+    {
+      "start": 175.2,
+      "duration": 0,
+      "text": "so in this bb is the palindrome which is the output"
+    },
+    {
+      "start": 177.99,
+      "duration": 0,
+      "text": "is the palindrome which is the output"
+    },
+    {
+      "start": 178.0,
+      "duration": 0,
+      "text": "is the palindrome which is the output and if you see a"
+    },
+    {
+      "start": 179.67000000000002,
+      "duration": 0,
+      "text": "and if you see a"
+    },
+    {
+      "start": 179.68,
+      "duration": 0,
+      "text": "and if you see a so we saw this test case that if there"
+    },
+    {
+      "start": 181.43,
+      "duration": 0,
+      "text": "so we saw this test case that if there"
+    },
+    {
+      "start": 181.44,
+      "duration": 0,
+      "text": "so we saw this test case that if there is a single like no palindrome the"
+    },
+    {
+      "start": 183.99,
+      "duration": 0,
+      "text": "is a single like no palindrome the"
+    },
+    {
+      "start": 184.0,
+      "duration": 0,
+      "text": "is a single like no palindrome the single character is considered itself as"
+    },
+    {
+      "start": 185.75,
+      "duration": 0,
+      "text": "single character is considered itself as"
+    },
+    {
+      "start": 185.76,
+      "duration": 0,
+      "text": "single character is considered itself as a palindrome so this is a"
+    },
+    {
+      "start": 188.869,
+      "duration": 0,
+      "text": "a palindrome so this is a"
+    },
+    {
+      "start": 188.879,
+      "duration": 0,
+      "text": "a palindrome so this is a another test is ac so same either you"
+    },
+    {
+      "start": 192.47,
+      "duration": 0,
+      "text": "another test is ac so same either you"
+    },
+    {
+      "start": 192.48,
+      "duration": 0,
+      "text": "another test is ac so same either you can print a or you can print c"
+    },
+    {
+      "start": 195.35,
+      "duration": 0,
+      "text": "can print a or you can print c"
+    },
+    {
+      "start": 195.36,
+      "duration": 0,
+      "text": "can print a or you can print c so now"
+    },
+    {
+      "start": 196.71,
+      "duration": 0,
+      "text": "so now"
+    },
+    {
+      "start": 196.72,
+      "duration": 0,
+      "text": "so now one observation"
+    },
+    {
+      "start": 198.55,
+      "duration": 0,
+      "text": "one observation"
+    },
+    {
+      "start": 198.56,
+      "duration": 0,
+      "text": "one observation just pause the video and view all these"
+    },
+    {
+      "start": 200.71,
+      "duration": 0,
+      "text": "just pause the video and view all these"
+    },
+    {
+      "start": 200.72,
+      "duration": 0,
+      "text": "just pause the video and view all these test cases and see if you can observe"
+    },
+    {
+      "start": 202.63,
+      "duration": 0,
+      "text": "test cases and see if you can observe"
+    },
+    {
+      "start": 202.64,
+      "duration": 0,
+      "text": "test cases and see if you can observe something from the output"
+    },
+    {
+      "start": 204.309,
+      "duration": 0,
+      "text": "something from the output"
+    },
+    {
+      "start": 204.319,
+      "duration": 0,
+      "text": "something from the output like all these outputs"
+    },
+    {
+      "start": 206.71,
+      "duration": 0,
+      "text": "like all these outputs"
+    },
+    {
+      "start": 206.72,
+      "duration": 0,
+      "text": "like all these outputs what do you s do you see any pattern in"
+    },
+    {
+      "start": 208.789,
+      "duration": 0,
+      "text": "what do you s do you see any pattern in"
+    },
+    {
+      "start": 208.799,
+      "duration": 0,
+      "text": "what do you s do you see any pattern in these"
+    },
+    {
+      "start": 210.55,
+      "duration": 0,
+      "text": "these"
+    },
+    {
+      "start": 210.56,
+      "duration": 0,
+      "text": "these so i hope you have guessed it so uh the"
+    },
+    {
+      "start": 213.27,
+      "duration": 0,
+      "text": "so i hope you have guessed it so uh the"
+    },
+    {
+      "start": 213.28,
+      "duration": 0,
+      "text": "so i hope you have guessed it so uh the pattern you see like sometimes the"
+    },
+    {
+      "start": 215.27,
+      "duration": 0,
+      "text": "pattern you see like sometimes the"
+    },
+    {
+      "start": 215.28,
+      "duration": 0,
+      "text": "pattern you see like sometimes the palindrome is odd length and sometimes"
+    },
+    {
+      "start": 217.75,
+      "duration": 0,
+      "text": "palindrome is odd length and sometimes"
+    },
+    {
+      "start": 217.76,
+      "duration": 0,
+      "text": "palindrome is odd length and sometimes the palindrome is even length see over"
+    },
+    {
+      "start": 220.39,
+      "duration": 0,
+      "text": "the palindrome is even length see over"
+    },
+    {
+      "start": 220.4,
+      "duration": 0,
+      "text": "the palindrome is even length see over here it was bab this is even length"
+    },
+    {
+      "start": 224.39,
+      "duration": 0,
+      "text": "here it was bab this is even length"
+    },
+    {
+      "start": 224.4,
+      "duration": 0,
+      "text": "here it was bab this is even length a odd length and if you see over here"
+    },
+    {
+      "start": 227.27,
+      "duration": 0,
+      "text": "a odd length and if you see over here"
+    },
+    {
+      "start": 227.28,
+      "duration": 0,
+      "text": "a odd length and if you see over here it the palindrome was bb so it is"
+    },
+    {
+      "start": 230.07,
+      "duration": 0,
+      "text": "it the palindrome was bb so it is"
+    },
+    {
+      "start": 230.07999999999998,
+      "duration": 0,
+      "text": "it the palindrome was bb so it is even length similarly here it is odd but"
+    },
+    {
+      "start": 232.63,
+      "duration": 0,
+      "text": "even length similarly here it is odd but"
+    },
+    {
+      "start": 232.64,
+      "duration": 0,
+      "text": "even length similarly here it is odd but here it is odd"
+    },
+    {
+      "start": 234.07,
+      "duration": 0,
+      "text": "here it is odd"
+    },
+    {
+      "start": 234.07999999999998,
+      "duration": 0,
+      "text": "here it is odd so we need to we will have two cases two"
+    },
+    {
+      "start": 237.35,
+      "duration": 0,
+      "text": "so we need to we will have two cases two"
+    },
+    {
+      "start": 237.36,
+      "duration": 0,
+      "text": "so we need to we will have two cases two cases could be that answer could be even"
+    },
+    {
+      "start": 240.07,
+      "duration": 0,
+      "text": "cases could be that answer could be even"
+    },
+    {
+      "start": 240.08,
+      "duration": 0,
+      "text": "cases could be that answer could be even sometimes even length or answer could be"
+    },
+    {
+      "start": 243.509,
+      "duration": 0,
+      "text": "sometimes even length or answer could be"
+    },
+    {
+      "start": 243.519,
+      "duration": 0,
+      "text": "sometimes even length or answer could be even length or answer could be odd"
+    },
+    {
+      "start": 245.11,
+      "duration": 0,
+      "text": "even length or answer could be odd"
+    },
+    {
+      "start": 245.12,
+      "duration": 0,
+      "text": "even length or answer could be odd length"
+    },
+    {
+      "start": 246.39,
+      "duration": 0,
+      "text": "length"
+    },
+    {
+      "start": 246.4,
+      "duration": 0,
+      "text": "length right so"
+    },
+    {
+      "start": 247.91,
+      "duration": 0,
+      "text": "right so"
+    },
+    {
+      "start": 247.92,
+      "duration": 0,
+      "text": "right so let's see how we'll approach it"
+    },
+    {
+      "start": 252.63,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 252.64,
+      "duration": 0,
+      "text": "so we will be taking this test case"
+    },
+    {
+      "start": 263.03,
+      "duration": 0,
+      "text": "so let's uh for this output"
+    },
+    {
+      "start": 263.04,
+      "duration": 0,
+      "text": "so let's uh for this output let's take output as aba"
+    },
+    {
+      "start": 265.03,
+      "duration": 0,
+      "text": "let's take output as aba"
+    },
+    {
+      "start": 265.04,
+      "duration": 0,
+      "text": "let's take output as aba both are correct abs also correct bab is"
+    },
+    {
+      "start": 267.35,
+      "duration": 0,
+      "text": "both are correct abs also correct bab is"
+    },
+    {
+      "start": 267.36,
+      "duration": 0,
+      "text": "both are correct abs also correct bab is also correct anything you can uh print"
+    },
+    {
+      "start": 270.23,
+      "duration": 0,
+      "text": "also correct anything you can uh print"
+    },
+    {
+      "start": 270.24,
+      "duration": 0,
+      "text": "also correct anything you can uh print so let's take aba"
+    },
+    {
+      "start": 271.909,
+      "duration": 0,
+      "text": "so let's take aba"
+    },
+    {
+      "start": 271.919,
+      "duration": 0,
+      "text": "so let's take aba aba so this is our output"
+    },
+    {
+      "start": 275.11,
+      "duration": 0,
+      "text": "aba so this is our output"
+    },
+    {
+      "start": 275.12,
+      "duration": 0,
+      "text": "aba so this is our output now"
+    },
+    {
+      "start": 276.15,
+      "duration": 0,
+      "text": "now"
+    },
+    {
+      "start": 276.15999999999997,
+      "duration": 0,
+      "text": "now see like if we are at b"
+    },
+    {
+      "start": 279.189,
+      "duration": 0,
+      "text": "see like if we are at b"
+    },
+    {
+      "start": 279.199,
+      "duration": 0,
+      "text": "see like if we are at b right we are at b"
+    },
+    {
+      "start": 281.43,
+      "duration": 0,
+      "text": "right we are at b"
+    },
+    {
+      "start": 281.44,
+      "duration": 0,
+      "text": "right we are at b it will be palindrome if to the left"
+    },
+    {
+      "start": 283.749,
+      "duration": 0,
+      "text": "it will be palindrome if to the left"
+    },
+    {
+      "start": 283.759,
+      "duration": 0,
+      "text": "it will be palindrome if to the left character of b"
+    },
+    {
+      "start": 285.67,
+      "duration": 0,
+      "text": "character of b"
+    },
+    {
+      "start": 285.68,
+      "duration": 0,
+      "text": "character of b and to the right"
+    },
+    {
+      "start": 287.59000000000003,
+      "duration": 0,
+      "text": "and to the right"
+    },
+    {
+      "start": 287.6,
+      "duration": 0,
+      "text": "and to the right the character"
+    },
+    {
+      "start": 288.87,
+      "duration": 0,
+      "text": "the character"
+    },
+    {
+      "start": 288.88,
+      "duration": 0,
+      "text": "the character uh of b is are same so c a is same"
+    },
+    {
+      "start": 292.55,
+      "duration": 0,
+      "text": "uh of b is are same so c a is same"
+    },
+    {
+      "start": 292.56,
+      "duration": 0,
+      "text": "uh of b is are same so c a is same right"
+    },
+    {
+      "start": 293.35,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 293.36,
+      "duration": 0,
+      "text": "right so"
+    },
+    {
+      "start": 294.07,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 294.08,
+      "duration": 0,
+      "text": "so till now our"
+    },
+    {
+      "start": 295.59000000000003,
+      "duration": 0,
+      "text": "till now our"
+    },
+    {
+      "start": 295.6,
+      "duration": 0,
+      "text": "till now our palindromic"
+    },
+    {
+      "start": 297.35,
+      "duration": 0,
+      "text": "palindromic"
+    },
+    {
+      "start": 297.36,
+      "duration": 0,
+      "text": "palindromic substring length is 3"
+    },
+    {
+      "start": 299.59000000000003,
+      "duration": 0,
+      "text": "substring length is 3"
+    },
+    {
+      "start": 299.6,
+      "duration": 0,
+      "text": "substring length is 3 now we should check whether this b is"
+    },
+    {
+      "start": 302.469,
+      "duration": 0,
+      "text": "now we should check whether this b is"
+    },
+    {
+      "start": 302.479,
+      "duration": 0,
+      "text": "now we should check whether this b is same as this"
+    },
+    {
+      "start": 304.629,
+      "duration": 0,
+      "text": "same as this"
+    },
+    {
+      "start": 304.639,
+      "duration": 0,
+      "text": "same as this but no they are not same here it is b"
+    },
+    {
+      "start": 307.029,
+      "duration": 0,
+      "text": "but no they are not same here it is b"
+    },
+    {
+      "start": 307.039,
+      "duration": 0,
+      "text": "but no they are not same here it is b and here it is d"
+    },
+    {
+      "start": 308.71,
+      "duration": 0,
+      "text": "and here it is d"
+    },
+    {
+      "start": 308.72,
+      "duration": 0,
+      "text": "and here it is d so here are palindromic substring ends"
+    },
+    {
+      "start": 312.39,
+      "duration": 0,
+      "text": "so here are palindromic substring ends"
+    },
+    {
+      "start": 312.4,
+      "duration": 0,
+      "text": "so here are palindromic substring ends right"
+    },
+    {
+      "start": 313.67,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 313.68,
+      "duration": 0,
+      "text": "right if if suppose this test case could be"
+    },
+    {
+      "start": 316.23,
+      "duration": 0,
+      "text": "if if suppose this test case could be"
+    },
+    {
+      "start": 316.24,
+      "duration": 0,
+      "text": "if if suppose this test case could be like this like b"
+    },
+    {
+      "start": 317.909,
+      "duration": 0,
+      "text": "like this like b"
+    },
+    {
+      "start": 317.919,
+      "duration": 0,
+      "text": "like this like b a b"
+    },
+    {
+      "start": 319.51,
+      "duration": 0,
+      "text": "a b"
+    },
+    {
+      "start": 319.52,
+      "duration": 0,
+      "text": "a b a"
+    },
+    {
+      "start": 321.27,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 321.28,
+      "duration": 0,
+      "text": "a b"
+    },
+    {
+      "start": 321.99,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 322.0,
+      "duration": 0,
+      "text": "b like this"
+    },
+    {
+      "start": 323.59,
+      "duration": 0,
+      "text": "like this"
+    },
+    {
+      "start": 323.6,
+      "duration": 0,
+      "text": "like this so we will be here in the middle"
+    },
+    {
+      "start": 326.629,
+      "duration": 0,
+      "text": "so we will be here in the middle"
+    },
+    {
+      "start": 326.639,
+      "duration": 0,
+      "text": "so we will be here in the middle and"
+    },
+    {
+      "start": 327.67,
+      "duration": 0,
+      "text": "and"
+    },
+    {
+      "start": 327.68,
+      "duration": 0,
+      "text": "and we will check"
+    },
+    {
+      "start": 329.029,
+      "duration": 0,
+      "text": "we will check"
+    },
+    {
+      "start": 329.039,
+      "duration": 0,
+      "text": "we will check if"
+    },
+    {
+      "start": 329.909,
+      "duration": 0,
+      "text": "if"
+    },
+    {
+      "start": 329.919,
+      "duration": 0,
+      "text": "if to the"
+    },
+    {
+      "start": 330.87,
+      "duration": 0,
+      "text": "to the"
+    },
+    {
+      "start": 330.88,
+      "duration": 0,
+      "text": "to the left correct uh of b this character is"
+    },
+    {
+      "start": 333.59000000000003,
+      "duration": 0,
+      "text": "left correct uh of b this character is"
+    },
+    {
+      "start": 333.6,
+      "duration": 0,
+      "text": "left correct uh of b this character is similar to this"
+    },
+    {
+      "start": 334.95,
+      "duration": 0,
+      "text": "similar to this"
+    },
+    {
+      "start": 334.96,
+      "duration": 0,
+      "text": "similar to this yes then you will see this is similar to"
+    },
+    {
+      "start": 338.07,
+      "duration": 0,
+      "text": "yes then you will see this is similar to"
+    },
+    {
+      "start": 338.08,
+      "duration": 0,
+      "text": "yes then you will see this is similar to this"
+    },
+    {
+      "start": 338.87,
+      "duration": 0,
+      "text": "this"
+    },
+    {
+      "start": 338.88,
+      "duration": 0,
+      "text": "this yes"
+    },
+    {
+      "start": 339.83,
+      "duration": 0,
+      "text": "yes"
+    },
+    {
+      "start": 339.84000000000003,
+      "duration": 0,
+      "text": "yes so our total length is one two three"
+    },
+    {
+      "start": 342.87,
+      "duration": 0,
+      "text": "so our total length is one two three"
+    },
+    {
+      "start": 342.88,
+      "duration": 0,
+      "text": "so our total length is one two three four five"
+    },
+    {
+      "start": 343.909,
+      "duration": 0,
+      "text": "four five"
+    },
+    {
+      "start": 343.919,
+      "duration": 0,
+      "text": "four five so output will be five and the uh output"
+    },
+    {
+      "start": 346.71,
+      "duration": 0,
+      "text": "so output will be five and the uh output"
+    },
+    {
+      "start": 346.72,
+      "duration": 0,
+      "text": "so output will be five and the uh output uh will be baba b like this whole string"
+    },
+    {
+      "start": 351.029,
+      "duration": 0,
+      "text": "uh will be baba b like this whole string"
+    },
+    {
+      "start": 351.039,
+      "duration": 0,
+      "text": "uh will be baba b like this whole string now i"
+    },
+    {
+      "start": 352.39,
+      "duration": 0,
+      "text": "now i"
+    },
+    {
+      "start": 352.4,
+      "duration": 0,
+      "text": "now i i think you have got the approach so"
+    },
+    {
+      "start": 353.83,
+      "duration": 0,
+      "text": "i think you have got the approach so"
+    },
+    {
+      "start": 353.84000000000003,
+      "duration": 0,
+      "text": "i think you have got the approach so basically the approach is"
+    },
+    {
+      "start": 355.909,
+      "duration": 0,
+      "text": "basically the approach is"
+    },
+    {
+      "start": 355.919,
+      "duration": 0,
+      "text": "basically the approach is that we will be"
+    },
+    {
+      "start": 357.43,
+      "duration": 0,
+      "text": "that we will be"
+    },
+    {
+      "start": 357.44,
+      "duration": 0,
+      "text": "that we will be choosing like we will take a fix one"
+    },
+    {
+      "start": 359.51,
+      "duration": 0,
+      "text": "choosing like we will take a fix one"
+    },
+    {
+      "start": 359.52,
+      "duration": 0,
+      "text": "choosing like we will take a fix one character"
+    },
+    {
+      "start": 360.55,
+      "duration": 0,
+      "text": "character"
+    },
+    {
+      "start": 360.56,
+      "duration": 0,
+      "text": "character like like this we fixed here character"
+    },
+    {
+      "start": 362.55,
+      "duration": 0,
+      "text": "like like this we fixed here character"
+    },
+    {
+      "start": 362.56,
+      "duration": 0,
+      "text": "like like this we fixed here character and we will check to the left and to the"
+    },
+    {
+      "start": 364.469,
+      "duration": 0,
+      "text": "and we will check to the left and to the"
+    },
+    {
+      "start": 364.479,
+      "duration": 0,
+      "text": "and we will check to the left and to the right"
+    },
+    {
+      "start": 366.07,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 366.08,
+      "duration": 0,
+      "text": "right now the question arises the question is"
+    },
+    {
+      "start": 369.51,
+      "duration": 0,
+      "text": "now the question arises the question is"
+    },
+    {
+      "start": 369.52,
+      "duration": 0,
+      "text": "now the question arises the question is which character we will fix which"
+    },
+    {
+      "start": 371.35,
+      "duration": 0,
+      "text": "which character we will fix which"
+    },
+    {
+      "start": 371.36,
+      "duration": 0,
+      "text": "which character we will fix which character"
+    },
+    {
+      "start": 373.029,
+      "duration": 0,
+      "text": "character"
+    },
+    {
+      "start": 373.039,
+      "duration": 0,
+      "text": "character which character"
+    },
+    {
+      "start": 374.39,
+      "duration": 0,
+      "text": "which character"
+    },
+    {
+      "start": 374.4,
+      "duration": 0,
+      "text": "which character now you will say that okay we will fix"
+    },
+    {
+      "start": 376.39,
+      "duration": 0,
+      "text": "now you will say that okay we will fix"
+    },
+    {
+      "start": 376.4,
+      "duration": 0,
+      "text": "now you will say that okay we will fix the middle one"
+    },
+    {
+      "start": 377.51,
+      "duration": 0,
+      "text": "the middle one"
+    },
+    {
+      "start": 377.52,
+      "duration": 0,
+      "text": "the middle one because here also we are checking the"
+    },
+    {
+      "start": 379.029,
+      "duration": 0,
+      "text": "because here also we are checking the"
+    },
+    {
+      "start": 379.039,
+      "duration": 0,
+      "text": "because here also we are checking the middle"
+    },
+    {
+      "start": 380.39,
+      "duration": 0,
+      "text": "middle"
+    },
+    {
+      "start": 380.4,
+      "duration": 0,
+      "text": "middle so for that let's take another test case"
+    },
+    {
+      "start": 382.55,
+      "duration": 0,
+      "text": "so for that let's take another test case"
+    },
+    {
+      "start": 382.56,
+      "duration": 0,
+      "text": "so for that let's take another test case you will understand"
+    },
+    {
+      "start": 384.309,
+      "duration": 0,
+      "text": "you will understand"
+    },
+    {
+      "start": 384.319,
+      "duration": 0,
+      "text": "you will understand so"
+    },
+    {
+      "start": 385.029,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 385.039,
+      "duration": 0,
+      "text": "so let's take this test case like we have"
+    },
+    {
+      "start": 387.43,
+      "duration": 0,
+      "text": "let's take this test case like we have"
+    },
+    {
+      "start": 387.44,
+      "duration": 0,
+      "text": "let's take this test case like we have a"
+    },
+    {
+      "start": 388.55,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 388.56,
+      "duration": 0,
+      "text": "a a"
+    },
+    {
+      "start": 390.309,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 390.319,
+      "duration": 0,
+      "text": "a b"
+    },
+    {
+      "start": 391.59,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 391.6,
+      "duration": 0,
+      "text": "b like this"
+    },
+    {
+      "start": 393.67,
+      "duration": 0,
+      "text": "like this"
+    },
+    {
+      "start": 393.68,
+      "duration": 0,
+      "text": "like this and then we have something like d c e"
+    },
+    {
+      "start": 397.189,
+      "duration": 0,
+      "text": "and then we have something like d c e"
+    },
+    {
+      "start": 397.199,
+      "duration": 0,
+      "text": "and then we have something like d c e f"
+    },
+    {
+      "start": 398.07,
+      "duration": 0,
+      "text": "f"
+    },
+    {
+      "start": 398.08,
+      "duration": 0,
+      "text": "f g h"
+    },
+    {
+      "start": 400.469,
+      "duration": 0,
+      "text": "g h"
+    },
+    {
+      "start": 400.479,
+      "duration": 0,
+      "text": "g h so yeah let's take this test case"
+    },
+    {
+      "start": 403.59000000000003,
+      "duration": 0,
+      "text": "so yeah let's take this test case"
+    },
+    {
+      "start": 403.6,
+      "duration": 0,
+      "text": "so yeah let's take this test case now"
+    },
+    {
+      "start": 405.029,
+      "duration": 0,
+      "text": "now"
+    },
+    {
+      "start": 405.039,
+      "duration": 0,
+      "text": "now if you say that we will divide from"
+    },
+    {
+      "start": 407.59000000000003,
+      "duration": 0,
+      "text": "if you say that we will divide from"
+    },
+    {
+      "start": 407.6,
+      "duration": 0,
+      "text": "if you say that we will divide from middle and we will check to the left and"
+    },
+    {
+      "start": 410.55,
+      "duration": 0,
+      "text": "middle and we will check to the left and"
+    },
+    {
+      "start": 410.56,
+      "duration": 0,
+      "text": "middle and we will check to the left and to the right"
+    },
+    {
+      "start": 412.15,
+      "duration": 0,
+      "text": "to the right"
+    },
+    {
+      "start": 412.15999999999997,
+      "duration": 0,
+      "text": "to the right so middle is c"
+    },
+    {
+      "start": 414.39,
+      "duration": 0,
+      "text": "so middle is c"
+    },
+    {
+      "start": 414.4,
+      "duration": 0,
+      "text": "so middle is c we will check left one is same as right"
+    },
+    {
+      "start": 417.51,
+      "duration": 0,
+      "text": "we will check left one is same as right"
+    },
+    {
+      "start": 417.52,
+      "duration": 0,
+      "text": "we will check left one is same as right it's not same so here we will stop like"
+    },
+    {
+      "start": 420.469,
+      "duration": 0,
+      "text": "it's not same so here we will stop like"
+    },
+    {
+      "start": 420.479,
+      "duration": 0,
+      "text": "it's not same so here we will stop like we will stop as we we were doing here"
+    },
+    {
+      "start": 423.189,
+      "duration": 0,
+      "text": "we will stop as we we were doing here"
+    },
+    {
+      "start": 423.199,
+      "duration": 0,
+      "text": "we will stop as we we were doing here also that the same thing that when we uh"
+    },
+    {
+      "start": 425.43,
+      "duration": 0,
+      "text": "also that the same thing that when we uh"
+    },
+    {
+      "start": 425.44,
+      "duration": 0,
+      "text": "also that the same thing that when we uh in the when we sit in the middle and we"
+    },
+    {
+      "start": 427.35,
+      "duration": 0,
+      "text": "in the when we sit in the middle and we"
+    },
+    {
+      "start": 427.36,
+      "duration": 0,
+      "text": "in the when we sit in the middle and we will check to the left and to the right"
+    },
+    {
+      "start": 429.67,
+      "duration": 0,
+      "text": "will check to the left and to the right"
+    },
+    {
+      "start": 429.68,
+      "duration": 0,
+      "text": "will check to the left and to the right if the characters are not same we will"
+    },
+    {
+      "start": 431.67,
+      "duration": 0,
+      "text": "if the characters are not same we will"
+    },
+    {
+      "start": 431.68,
+      "duration": 0,
+      "text": "if the characters are not same we will stop like here"
+    },
+    {
+      "start": 433.029,
+      "duration": 0,
+      "text": "stop like here"
+    },
+    {
+      "start": 433.039,
+      "duration": 0,
+      "text": "stop like here we stopped right"
+    },
+    {
+      "start": 435.189,
+      "duration": 0,
+      "text": "we stopped right"
+    },
+    {
+      "start": 435.199,
+      "duration": 0,
+      "text": "we stopped right so ha but the answer"
+    },
+    {
+      "start": 437.749,
+      "duration": 0,
+      "text": "so ha but the answer"
+    },
+    {
+      "start": 437.759,
+      "duration": 0,
+      "text": "so ha but the answer ideal answer"
+    },
+    {
+      "start": 439.749,
+      "duration": 0,
+      "text": "ideal answer"
+    },
+    {
+      "start": 439.759,
+      "duration": 0,
+      "text": "ideal answer should be this b a b"
+    },
+    {
+      "start": 441.67,
+      "duration": 0,
+      "text": "should be this b a b"
+    },
+    {
+      "start": 441.68,
+      "duration": 0,
+      "text": "should be this b a b b a a b"
+    },
+    {
+      "start": 444.07,
+      "duration": 0,
+      "text": "b a a b"
+    },
+    {
+      "start": 444.08,
+      "duration": 0,
+      "text": "b a a b so the conclusion just just pause the"
+    },
+    {
+      "start": 446.55,
+      "duration": 0,
+      "text": "so the conclusion just just pause the"
+    },
+    {
+      "start": 446.56,
+      "duration": 0,
+      "text": "so the conclusion just just pause the video and think now what is the solution"
+    },
+    {
+      "start": 448.55,
+      "duration": 0,
+      "text": "video and think now what is the solution"
+    },
+    {
+      "start": 448.56,
+      "duration": 0,
+      "text": "video and think now what is the solution for this"
+    },
+    {
+      "start": 449.51,
+      "duration": 0,
+      "text": "for this"
+    },
+    {
+      "start": 449.52,
+      "duration": 0,
+      "text": "for this always we should not"
+    },
+    {
+      "start": 451.189,
+      "duration": 0,
+      "text": "always we should not"
+    },
+    {
+      "start": 451.199,
+      "duration": 0,
+      "text": "always we should not like compare from the middle"
+    },
+    {
+      "start": 453.99,
+      "duration": 0,
+      "text": "like compare from the middle"
+    },
+    {
+      "start": 454.0,
+      "duration": 0,
+      "text": "like compare from the middle we should compare for every character"
+    },
+    {
+      "start": 456.469,
+      "duration": 0,
+      "text": "we should compare for every character"
+    },
+    {
+      "start": 456.479,
+      "duration": 0,
+      "text": "we should compare for every character right for suppose we are comparing right"
+    },
+    {
+      "start": 458.95,
+      "duration": 0,
+      "text": "right for suppose we are comparing right"
+    },
+    {
+      "start": 458.96,
+      "duration": 0,
+      "text": "right for suppose we are comparing right now for c"
+    },
+    {
+      "start": 460.95,
+      "duration": 0,
+      "text": "now for c"
+    },
+    {
+      "start": 460.96,
+      "duration": 0,
+      "text": "now for c then"
+    },
+    {
+      "start": 461.83,
+      "duration": 0,
+      "text": "then"
+    },
+    {
+      "start": 461.84000000000003,
+      "duration": 0,
+      "text": "then we should compare for this b also that"
+    },
+    {
+      "start": 464.07,
+      "duration": 0,
+      "text": "we should compare for this b also that"
+    },
+    {
+      "start": 464.08,
+      "duration": 0,
+      "text": "we should compare for this b also that if we take this b"
+    },
+    {
+      "start": 465.909,
+      "duration": 0,
+      "text": "if we take this b"
+    },
+    {
+      "start": 465.919,
+      "duration": 0,
+      "text": "if we take this b compare from this the left one and the"
+    },
+    {
+      "start": 468.39,
+      "duration": 0,
+      "text": "compare from this the left one and the"
+    },
+    {
+      "start": 468.4,
+      "duration": 0,
+      "text": "compare from this the left one and the right"
+    },
+    {
+      "start": 469.99,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 470.0,
+      "duration": 0,
+      "text": "right then"
+    },
+    {
+      "start": 470.79,
+      "duration": 0,
+      "text": "then"
+    },
+    {
+      "start": 470.8,
+      "duration": 0,
+      "text": "then go here compare from the left and right"
+    },
+    {
+      "start": 474.629,
+      "duration": 0,
+      "text": "go here compare from the left and right"
+    },
+    {
+      "start": 474.639,
+      "duration": 0,
+      "text": "go here compare from the left and right then go here compare left"
+    },
+    {
+      "start": 476.83,
+      "duration": 0,
+      "text": "then go here compare left"
+    },
+    {
+      "start": 476.84000000000003,
+      "duration": 0,
+      "text": "then go here compare left right so if we do it this way"
+    },
+    {
+      "start": 480.55,
+      "duration": 0,
+      "text": "right so if we do it this way"
+    },
+    {
+      "start": 480.56,
+      "duration": 0,
+      "text": "right so if we do it this way then when we will"
+    },
+    {
+      "start": 482.469,
+      "duration": 0,
+      "text": "then when we will"
+    },
+    {
+      "start": 482.479,
+      "duration": 0,
+      "text": "then when we will come here"
+    },
+    {
+      "start": 487.189,
+      "duration": 0,
+      "text": "we can find our"
+    },
+    {
+      "start": 487.199,
+      "duration": 0,
+      "text": "we can find our solution now"
+    },
+    {
+      "start": 488.469,
+      "duration": 0,
+      "text": "solution now"
+    },
+    {
+      "start": 488.479,
+      "duration": 0,
+      "text": "solution now the problem here is that this palindrome"
+    },
+    {
+      "start": 491.43,
+      "duration": 0,
+      "text": "the problem here is that this palindrome"
+    },
+    {
+      "start": 491.44,
+      "duration": 0,
+      "text": "the problem here is that this palindrome is even length"
+    },
+    {
+      "start": 494.15,
+      "duration": 0,
+      "text": "is even length"
+    },
+    {
+      "start": 494.16,
+      "duration": 0,
+      "text": "is even length because since it is even length over"
+    },
+    {
+      "start": 496.55,
+      "duration": 0,
+      "text": "because since it is even length over"
+    },
+    {
+      "start": 496.56,
+      "duration": 0,
+      "text": "because since it is even length over here"
+    },
+    {
+      "start": 497.35,
+      "duration": 0,
+      "text": "here"
+    },
+    {
+      "start": 497.36,
+      "duration": 0,
+      "text": "here over here this was odd length right b a"
+    },
+    {
+      "start": 499.589,
+      "duration": 0,
+      "text": "over here this was odd length right b a"
+    },
+    {
+      "start": 499.599,
+      "duration": 0,
+      "text": "over here this was odd length right b a b a b it was odd length"
+    },
+    {
+      "start": 502.07,
+      "duration": 0,
+      "text": "b a b it was odd length"
+    },
+    {
+      "start": 502.08,
+      "duration": 0,
+      "text": "b a b it was odd length so we got a middle character"
+    },
+    {
+      "start": 504.23,
+      "duration": 0,
+      "text": "so we got a middle character"
+    },
+    {
+      "start": 504.24,
+      "duration": 0,
+      "text": "so we got a middle character and we can find we can like compare to"
+    },
+    {
+      "start": 506.39,
+      "duration": 0,
+      "text": "and we can find we can like compare to"
+    },
+    {
+      "start": 506.4,
+      "duration": 0,
+      "text": "and we can find we can like compare to the left and right like left because"
+    },
+    {
+      "start": 509.189,
+      "duration": 0,
+      "text": "the left and right like left because"
+    },
+    {
+      "start": 509.199,
+      "duration": 0,
+      "text": "the left and right like left because this is odd or length right so it will"
+    },
+    {
+      "start": 511.27,
+      "duration": 0,
+      "text": "this is odd or length right so it will"
+    },
+    {
+      "start": 511.28,
+      "duration": 0,
+      "text": "this is odd or length right so it will have one extra character this middle one"
+    },
+    {
+      "start": 513.829,
+      "duration": 0,
+      "text": "have one extra character this middle one"
+    },
+    {
+      "start": 513.8389999999999,
+      "duration": 0,
+      "text": "have one extra character this middle one will be the separating character like"
+    },
+    {
+      "start": 516.389,
+      "duration": 0,
+      "text": "will be the separating character like"
+    },
+    {
+      "start": 516.399,
+      "duration": 0,
+      "text": "will be the separating character like separate left partition left part from"
+    },
+    {
+      "start": 518.23,
+      "duration": 0,
+      "text": "separate left partition left part from"
+    },
+    {
+      "start": 518.24,
+      "duration": 0,
+      "text": "separate left partition left part from right part"
+    },
+    {
+      "start": 519.269,
+      "duration": 0,
+      "text": "right part"
+    },
+    {
+      "start": 519.279,
+      "duration": 0,
+      "text": "right part but here"
+    },
+    {
+      "start": 521.11,
+      "duration": 0,
+      "text": "but here"
+    },
+    {
+      "start": 521.12,
+      "duration": 0,
+      "text": "but here here"
+    },
+    {
+      "start": 522.23,
+      "duration": 0,
+      "text": "here"
+    },
+    {
+      "start": 522.24,
+      "duration": 0,
+      "text": "here it is even length"
+    },
+    {
+      "start": 523.909,
+      "duration": 0,
+      "text": "it is even length"
+    },
+    {
+      "start": 523.919,
+      "duration": 0,
+      "text": "it is even length so in even length"
+    },
+    {
+      "start": 525.59,
+      "duration": 0,
+      "text": "so in even length"
+    },
+    {
+      "start": 525.6,
+      "duration": 0,
+      "text": "so in even length there will be no like a"
+    },
+    {
+      "start": 527.75,
+      "duration": 0,
+      "text": "there will be no like a"
+    },
+    {
+      "start": 527.76,
+      "duration": 0,
+      "text": "there will be no like a separating character"
+    },
+    {
+      "start": 529.75,
+      "duration": 0,
+      "text": "separating character"
+    },
+    {
+      "start": 529.76,
+      "duration": 0,
+      "text": "separating character we need to"
+    },
+    {
+      "start": 531.67,
+      "duration": 0,
+      "text": "we need to"
+    },
+    {
+      "start": 531.68,
+      "duration": 0,
+      "text": "we need to like if this is i and this is i plus 1"
+    },
+    {
+      "start": 535.43,
+      "duration": 0,
+      "text": "like if this is i and this is i plus 1"
+    },
+    {
+      "start": 535.44,
+      "duration": 0,
+      "text": "like if this is i and this is i plus 1 index then we need to compare i"
+    },
+    {
+      "start": 537.99,
+      "duration": 0,
+      "text": "index then we need to compare i"
+    },
+    {
+      "start": 538.0,
+      "duration": 0,
+      "text": "index then we need to compare i with i plus 1"
+    },
+    {
+      "start": 540.389,
+      "duration": 0,
+      "text": "with i plus 1"
+    },
+    {
+      "start": 540.399,
+      "duration": 0,
+      "text": "with i plus 1 right if i and i plus 1 are same or not"
+    },
+    {
+      "start": 543.67,
+      "duration": 0,
+      "text": "right if i and i plus 1 are same or not"
+    },
+    {
+      "start": 543.68,
+      "duration": 0,
+      "text": "right if i and i plus 1 are same or not then we will compare i minus 1"
+    },
+    {
+      "start": 546.23,
+      "duration": 0,
+      "text": "then we will compare i minus 1"
+    },
+    {
+      "start": 546.24,
+      "duration": 0,
+      "text": "then we will compare i minus 1 with i plus 2."
+    },
+    {
+      "start": 548.55,
+      "duration": 0,
+      "text": "with i plus 2."
+    },
+    {
+      "start": 548.56,
+      "duration": 0,
+      "text": "with i plus 2. so i i think it's a bit confusing let's"
+    },
+    {
+      "start": 551.35,
+      "duration": 0,
+      "text": "so i i think it's a bit confusing let's"
+    },
+    {
+      "start": 551.36,
+      "duration": 0,
+      "text": "so i i think it's a bit confusing let's see it again"
+    },
+    {
+      "start": 552.79,
+      "duration": 0,
+      "text": "see it again"
+    },
+    {
+      "start": 552.8,
+      "duration": 0,
+      "text": "see it again so two cases comes now i hope you're"
+    },
+    {
+      "start": 554.71,
+      "duration": 0,
+      "text": "so two cases comes now i hope you're"
+    },
+    {
+      "start": 554.72,
+      "duration": 0,
+      "text": "so two cases comes now i hope you're getting what we are doing step by step"
+    },
+    {
+      "start": 557.35,
+      "duration": 0,
+      "text": "getting what we are doing step by step"
+    },
+    {
+      "start": 557.36,
+      "duration": 0,
+      "text": "getting what we are doing step by step i'm trying to explain so"
+    },
+    {
+      "start": 559.59,
+      "duration": 0,
+      "text": "i'm trying to explain so"
+    },
+    {
+      "start": 559.6,
+      "duration": 0,
+      "text": "i'm trying to explain so let's take two test cases"
+    },
+    {
+      "start": 563.19,
+      "duration": 0,
+      "text": "let's take two test cases"
+    },
+    {
+      "start": 563.2,
+      "duration": 0,
+      "text": "let's take two test cases so suppose"
+    },
+    {
+      "start": 564.71,
+      "duration": 0,
+      "text": "so suppose"
+    },
+    {
+      "start": 564.72,
+      "duration": 0,
+      "text": "so suppose first of all"
+    },
+    {
+      "start": 565.91,
+      "duration": 0,
+      "text": "first of all"
+    },
+    {
+      "start": 565.92,
+      "duration": 0,
+      "text": "first of all let's take uh"
+    },
+    {
+      "start": 567.35,
+      "duration": 0,
+      "text": "let's take uh"
+    },
+    {
+      "start": 567.36,
+      "duration": 0,
+      "text": "let's take uh this this is the odd character so b"
+    },
+    {
+      "start": 570.949,
+      "duration": 0,
+      "text": "this this is the odd character so b"
+    },
+    {
+      "start": 570.959,
+      "duration": 0,
+      "text": "this this is the odd character so b a"
+    },
+    {
+      "start": 571.829,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 571.8389999999999,
+      "duration": 0,
+      "text": "a b"
+    },
+    {
+      "start": 572.71,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 572.72,
+      "duration": 0,
+      "text": "b a d this is odd length and over here"
+    },
+    {
+      "start": 581.829,
+      "duration": 0,
+      "text": "it will be even length so let's take"
+    },
+    {
+      "start": 581.8389999999999,
+      "duration": 0,
+      "text": "it will be even length so let's take b c"
+    },
+    {
+      "start": 584.389,
+      "duration": 0,
+      "text": "b c"
+    },
+    {
+      "start": 584.399,
+      "duration": 0,
+      "text": "b c c"
+    },
+    {
+      "start": 585.11,
+      "duration": 0,
+      "text": "c"
+    },
+    {
+      "start": 585.12,
+      "duration": 0,
+      "text": "c a"
+    },
+    {
+      "start": 586.79,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 586.8,
+      "duration": 0,
+      "text": "a right"
+    },
+    {
+      "start": 587.75,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 587.76,
+      "duration": 0,
+      "text": "right now"
+    },
+    {
+      "start": 589.03,
+      "duration": 0,
+      "text": "now"
+    },
+    {
+      "start": 589.04,
+      "duration": 0,
+      "text": "now we analyzed two things right"
+    },
+    {
+      "start": 592.31,
+      "duration": 0,
+      "text": "we analyzed two things right"
+    },
+    {
+      "start": 592.32,
+      "duration": 0,
+      "text": "we analyzed two things right we analyzed"
+    },
+    {
+      "start": 593.75,
+      "duration": 0,
+      "text": "we analyzed"
+    },
+    {
+      "start": 593.76,
+      "duration": 0,
+      "text": "we analyzed two things"
+    },
+    {
+      "start": 595.35,
+      "duration": 0,
+      "text": "two things"
+    },
+    {
+      "start": 595.36,
+      "duration": 0,
+      "text": "two things first one is"
+    },
+    {
+      "start": 596.949,
+      "duration": 0,
+      "text": "first one is"
+    },
+    {
+      "start": 596.9590000000001,
+      "duration": 0,
+      "text": "first one is that"
+    },
+    {
+      "start": 597.75,
+      "duration": 0,
+      "text": "that"
+    },
+    {
+      "start": 597.76,
+      "duration": 0,
+      "text": "that we have to have two cases odd and even"
+    },
+    {
+      "start": 601.59,
+      "duration": 0,
+      "text": "we have to have two cases odd and even"
+    },
+    {
+      "start": 601.6,
+      "duration": 0,
+      "text": "we have to have two cases odd and even then we analyze that at every character"
+    },
+    {
+      "start": 604.389,
+      "duration": 0,
+      "text": "then we analyze that at every character"
+    },
+    {
+      "start": 604.399,
+      "duration": 0,
+      "text": "then we analyze that at every character we need to"
+    },
+    {
+      "start": 605.59,
+      "duration": 0,
+      "text": "we need to"
+    },
+    {
+      "start": 605.6,
+      "duration": 0,
+      "text": "we need to check the left and right characters so"
+    },
+    {
+      "start": 607.67,
+      "duration": 0,
+      "text": "check the left and right characters so"
+    },
+    {
+      "start": 607.68,
+      "duration": 0,
+      "text": "check the left and right characters so that like for every character we need to"
+    },
+    {
+      "start": 609.59,
+      "duration": 0,
+      "text": "that like for every character we need to"
+    },
+    {
+      "start": 609.6,
+      "duration": 0,
+      "text": "that like for every character we need to check click for every character"
+    },
+    {
+      "start": 611.67,
+      "duration": 0,
+      "text": "check click for every character"
+    },
+    {
+      "start": 611.68,
+      "duration": 0,
+      "text": "check click for every character right"
+    },
+    {
+      "start": 612.949,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 612.959,
+      "duration": 0,
+      "text": "right so let's see how we'll"
+    },
+    {
+      "start": 614.87,
+      "duration": 0,
+      "text": "so let's see how we'll"
+    },
+    {
+      "start": 614.88,
+      "duration": 0,
+      "text": "so let's see how we'll do for this"
+    },
+    {
+      "start": 616.87,
+      "duration": 0,
+      "text": "do for this"
+    },
+    {
+      "start": 616.88,
+      "duration": 0,
+      "text": "do for this so"
+    },
+    {
+      "start": 617.67,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 617.68,
+      "duration": 0,
+      "text": "so first of all for this"
+    },
+    {
+      "start": 619.829,
+      "duration": 0,
+      "text": "first of all for this"
+    },
+    {
+      "start": 619.8389999999999,
+      "duration": 0,
+      "text": "first of all for this since it we will be"
+    },
+    {
+      "start": 622.069,
+      "duration": 0,
+      "text": "since it we will be"
+    },
+    {
+      "start": 622.079,
+      "duration": 0,
+      "text": "since it we will be doing two things we will be checking for"
+    },
+    {
+      "start": 625.43,
+      "duration": 0,
+      "text": "doing two things we will be checking for"
+    },
+    {
+      "start": 625.44,
+      "duration": 0,
+      "text": "doing two things we will be checking for order length palindrome also and we will"
+    },
+    {
+      "start": 627.269,
+      "duration": 0,
+      "text": "order length palindrome also and we will"
+    },
+    {
+      "start": 627.279,
+      "duration": 0,
+      "text": "order length palindrome also and we will be checking for even length whether it"
+    },
+    {
+      "start": 628.87,
+      "duration": 0,
+      "text": "be checking for even length whether it"
+    },
+    {
+      "start": 628.88,
+      "duration": 0,
+      "text": "be checking for even length whether it has odd length or even length we don't"
+    },
+    {
+      "start": 630.63,
+      "duration": 0,
+      "text": "has odd length or even length we don't"
+    },
+    {
+      "start": 630.64,
+      "duration": 0,
+      "text": "has odd length or even length we don't know initially right so what we will do"
+    },
+    {
+      "start": 633.269,
+      "duration": 0,
+      "text": "know initially right so what we will do"
+    },
+    {
+      "start": 633.279,
+      "duration": 0,
+      "text": "know initially right so what we will do is we will have i"
+    },
+    {
+      "start": 635.75,
+      "duration": 0,
+      "text": "is we will have i"
+    },
+    {
+      "start": 635.76,
+      "duration": 0,
+      "text": "is we will have i and i plus 1 index"
+    },
+    {
+      "start": 638.15,
+      "duration": 0,
+      "text": "and i plus 1 index"
+    },
+    {
+      "start": 638.16,
+      "duration": 0,
+      "text": "and i plus 1 index this will be"
+    },
+    {
+      "start": 640.15,
+      "duration": 0,
+      "text": "this will be"
+    },
+    {
+      "start": 640.16,
+      "duration": 0,
+      "text": "this will be for even length"
+    },
+    {
+      "start": 642.31,
+      "duration": 0,
+      "text": "for even length"
+    },
+    {
+      "start": 642.32,
+      "duration": 0,
+      "text": "for even length and we will have i plus 1 and i minus 1"
+    },
+    {
+      "start": 647.75,
+      "duration": 0,
+      "text": "and we will have i plus 1 and i minus 1"
+    },
+    {
+      "start": 647.76,
+      "duration": 0,
+      "text": "and we will have i plus 1 and i minus 1 this will be for odd now you will say"
+    },
+    {
+      "start": 650.069,
+      "duration": 0,
+      "text": "this will be for odd now you will say"
+    },
+    {
+      "start": 650.079,
+      "duration": 0,
+      "text": "this will be for odd now you will say why this is for odd see if we"
+    },
+    {
+      "start": 652.87,
+      "duration": 0,
+      "text": "why this is for odd see if we"
+    },
+    {
+      "start": 652.88,
+      "duration": 0,
+      "text": "why this is for odd see if we for odd length this will be fixed"
+    },
+    {
+      "start": 655.91,
+      "duration": 0,
+      "text": "for odd length this will be fixed"
+    },
+    {
+      "start": 655.92,
+      "duration": 0,
+      "text": "for odd length this will be fixed so we will be comparing suppose if this"
+    },
+    {
+      "start": 658.31,
+      "duration": 0,
+      "text": "so we will be comparing suppose if this"
+    },
+    {
+      "start": 658.32,
+      "duration": 0,
+      "text": "so we will be comparing suppose if this is i"
+    },
+    {
+      "start": 659.99,
+      "duration": 0,
+      "text": "is i"
+    },
+    {
+      "start": 660.0,
+      "duration": 0,
+      "text": "is i we will be comparing i minus 1 index"
+    },
+    {
+      "start": 662.71,
+      "duration": 0,
+      "text": "we will be comparing i minus 1 index"
+    },
+    {
+      "start": 662.72,
+      "duration": 0,
+      "text": "we will be comparing i minus 1 index this one"
+    },
+    {
+      "start": 663.99,
+      "duration": 0,
+      "text": "this one"
+    },
+    {
+      "start": 664.0,
+      "duration": 0,
+      "text": "this one with i plus 1 index"
+    },
+    {
+      "start": 666.79,
+      "duration": 0,
+      "text": "with i plus 1 index"
+    },
+    {
+      "start": 666.8,
+      "duration": 0,
+      "text": "with i plus 1 index for odd for odd"
+    },
+    {
+      "start": 669.59,
+      "duration": 0,
+      "text": "for odd for odd"
+    },
+    {
+      "start": 669.6,
+      "duration": 0,
+      "text": "for odd for odd and for even"
+    },
+    {
+      "start": 671.509,
+      "duration": 0,
+      "text": "and for even"
+    },
+    {
+      "start": 671.519,
+      "duration": 0,
+      "text": "and for even for even"
+    },
+    {
+      "start": 672.79,
+      "duration": 0,
+      "text": "for even"
+    },
+    {
+      "start": 672.8,
+      "duration": 0,
+      "text": "for even see if if this is even case"
+    },
+    {
+      "start": 675.59,
+      "duration": 0,
+      "text": "see if if this is even case"
+    },
+    {
+      "start": 675.6,
+      "duration": 0,
+      "text": "see if if this is even case for e1"
+    },
+    {
+      "start": 676.71,
+      "duration": 0,
+      "text": "for e1"
+    },
+    {
+      "start": 676.72,
+      "duration": 0,
+      "text": "for e1 there will be no separating character so"
+    },
+    {
+      "start": 678.71,
+      "duration": 0,
+      "text": "there will be no separating character so"
+    },
+    {
+      "start": 678.72,
+      "duration": 0,
+      "text": "there will be no separating character so if this is i"
+    },
+    {
+      "start": 680.71,
+      "duration": 0,
+      "text": "if this is i"
+    },
+    {
+      "start": 680.72,
+      "duration": 0,
+      "text": "if this is i this is i index we will be comparing"
+    },
+    {
+      "start": 683.19,
+      "duration": 0,
+      "text": "this is i index we will be comparing"
+    },
+    {
+      "start": 683.2,
+      "duration": 0,
+      "text": "this is i index we will be comparing this c"
+    },
+    {
+      "start": 684.31,
+      "duration": 0,
+      "text": "this c"
+    },
+    {
+      "start": 684.32,
+      "duration": 0,
+      "text": "this c with this one"
+    },
+    {
+      "start": 685.91,
+      "duration": 0,
+      "text": "with this one"
+    },
+    {
+      "start": 685.92,
+      "duration": 0,
+      "text": "with this one so this will be i plus 1"
+    },
+    {
+      "start": 688.949,
+      "duration": 0,
+      "text": "so this will be i plus 1"
+    },
+    {
+      "start": 688.959,
+      "duration": 0,
+      "text": "so this will be i plus 1 so"
+    },
+    {
+      "start": 690.55,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 690.56,
+      "duration": 0,
+      "text": "so i and i plus 1 i plus 1 and i minus 1"
+    },
+    {
+      "start": 694.23,
+      "duration": 0,
+      "text": "i and i plus 1 i plus 1 and i minus 1"
+    },
+    {
+      "start": 694.24,
+      "duration": 0,
+      "text": "i and i plus 1 i plus 1 and i minus 1 this is for odd"
+    },
+    {
+      "start": 695.67,
+      "duration": 0,
+      "text": "this is for odd"
+    },
+    {
+      "start": 695.68,
+      "duration": 0,
+      "text": "this is for odd and this is for even"
+    },
+    {
+      "start": 698.389,
+      "duration": 0,
+      "text": "and this is for even"
+    },
+    {
+      "start": 698.399,
+      "duration": 0,
+      "text": "and this is for even so i hope you understood this now let's"
+    },
+    {
+      "start": 700.47,
+      "duration": 0,
+      "text": "so i hope you understood this now let's"
+    },
+    {
+      "start": 700.48,
+      "duration": 0,
+      "text": "so i hope you understood this now let's see"
+    },
+    {
+      "start": 701.35,
+      "duration": 0,
+      "text": "see"
+    },
+    {
+      "start": 701.36,
+      "duration": 0,
+      "text": "see how we will dry run"
+    },
+    {
+      "start": 703.19,
+      "duration": 0,
+      "text": "how we will dry run"
+    },
+    {
+      "start": 703.2,
+      "duration": 0,
+      "text": "how we will dry run so"
+    },
+    {
+      "start": 705.269,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 705.279,
+      "duration": 0,
+      "text": "so let's try right now"
+    },
+    {
+      "start": 713.829,
+      "duration": 0,
+      "text": "have b"
+    },
+    {
+      "start": 713.8389999999999,
+      "duration": 0,
+      "text": "have b a"
+    },
+    {
+      "start": 714.55,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 714.56,
+      "duration": 0,
+      "text": "a b"
+    },
+    {
+      "start": 715.269,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 715.279,
+      "duration": 0,
+      "text": "b a d"
+    },
+    {
+      "start": 717.11,
+      "duration": 0,
+      "text": "a d"
+    },
+    {
+      "start": 717.12,
+      "duration": 0,
+      "text": "a d so first of all we will check for even"
+    },
+    {
+      "start": 719.03,
+      "duration": 0,
+      "text": "so first of all we will check for even"
+    },
+    {
+      "start": 719.04,
+      "duration": 0,
+      "text": "so first of all we will check for even palindromes"
+    },
+    {
+      "start": 721.19,
+      "duration": 0,
+      "text": "palindromes"
+    },
+    {
+      "start": 721.2,
+      "duration": 0,
+      "text": "palindromes uh let's let's do for odd palindrome"
+    },
+    {
+      "start": 723.19,
+      "duration": 0,
+      "text": "uh let's let's do for odd palindrome"
+    },
+    {
+      "start": 723.2,
+      "duration": 0,
+      "text": "uh let's let's do for odd palindrome because this has odd palindrome so let's"
+    },
+    {
+      "start": 725.269,
+      "duration": 0,
+      "text": "because this has odd palindrome so let's"
+    },
+    {
+      "start": 725.279,
+      "duration": 0,
+      "text": "because this has odd palindrome so let's check for that only but even also the"
+    },
+    {
+      "start": 727.19,
+      "duration": 0,
+      "text": "check for that only but even also the"
+    },
+    {
+      "start": 727.2,
+      "duration": 0,
+      "text": "check for that only but even also the procedure is same once you understood"
+    },
+    {
+      "start": 728.87,
+      "duration": 0,
+      "text": "procedure is same once you understood"
+    },
+    {
+      "start": 728.88,
+      "duration": 0,
+      "text": "procedure is same once you understood the odd one you will get to know the"
+    },
+    {
+      "start": 730.389,
+      "duration": 0,
+      "text": "the odd one you will get to know the"
+    },
+    {
+      "start": 730.399,
+      "duration": 0,
+      "text": "the odd one you will get to know the even one also"
+    },
+    {
+      "start": 731.67,
+      "duration": 0,
+      "text": "even one also"
+    },
+    {
+      "start": 731.68,
+      "duration": 0,
+      "text": "even one also so for the even uh for the odd one let's"
+    },
+    {
+      "start": 733.99,
+      "duration": 0,
+      "text": "so for the even uh for the odd one let's"
+    },
+    {
+      "start": 734.0,
+      "duration": 0,
+      "text": "so for the even uh for the odd one let's check first"
+    },
+    {
+      "start": 735.269,
+      "duration": 0,
+      "text": "check first"
+    },
+    {
+      "start": 735.279,
+      "duration": 0,
+      "text": "check first every so that i i will uh move from this"
+    },
+    {
+      "start": 738.949,
+      "duration": 0,
+      "text": "every so that i i will uh move from this"
+    },
+    {
+      "start": 738.959,
+      "duration": 0,
+      "text": "every so that i i will uh move from this 0 1 2 3 4 0 index till 4"
+    },
+    {
+      "start": 743.43,
+      "duration": 0,
+      "text": "0 1 2 3 4 0 index till 4"
+    },
+    {
+      "start": 743.44,
+      "duration": 0,
+      "text": "0 1 2 3 4 0 index till 4 0 to 4"
+    },
+    {
+      "start": 745.509,
+      "duration": 0,
+      "text": "0 to 4"
+    },
+    {
+      "start": 745.519,
+      "duration": 0,
+      "text": "0 to 4 right"
+    },
+    {
+      "start": 746.31,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 746.32,
+      "duration": 0,
+      "text": "right and what we will do is"
+    },
+    {
+      "start": 748.87,
+      "duration": 0,
+      "text": "and what we will do is"
+    },
+    {
+      "start": 748.88,
+      "duration": 0,
+      "text": "and what we will do is uh"
+    },
+    {
+      "start": 749.59,
+      "duration": 0,
+      "text": "uh"
+    },
+    {
+      "start": 749.6,
+      "duration": 0,
+      "text": "uh first of all"
+    },
+    {
+      "start": 750.79,
+      "duration": 0,
+      "text": "first of all"
+    },
+    {
+      "start": 750.8,
+      "duration": 0,
+      "text": "first of all i is at 0"
+    },
+    {
+      "start": 753.03,
+      "duration": 0,
+      "text": "i is at 0"
+    },
+    {
+      "start": 753.04,
+      "duration": 0,
+      "text": "i is at 0 so we will compare"
+    },
+    {
+      "start": 754.949,
+      "duration": 0,
+      "text": "so we will compare"
+    },
+    {
+      "start": 754.9590000000001,
+      "duration": 0,
+      "text": "so we will compare 0 plus 1 i plus 1 index with"
+    },
+    {
+      "start": 758.389,
+      "duration": 0,
+      "text": "0 plus 1 i plus 1 index with"
+    },
+    {
+      "start": 758.399,
+      "duration": 0,
+      "text": "0 plus 1 i plus 1 index with 0"
+    },
+    {
+      "start": 759.35,
+      "duration": 0,
+      "text": "0"
+    },
+    {
+      "start": 759.36,
+      "duration": 0,
+      "text": "0 minus 1. so this is not a valid case"
+    },
+    {
+      "start": 761.99,
+      "duration": 0,
+      "text": "minus 1. so this is not a valid case"
+    },
+    {
+      "start": 762.0,
+      "duration": 0,
+      "text": "minus 1. so this is not a valid case because minus 1 is not an index so we"
+    },
+    {
+      "start": 764.55,
+      "duration": 0,
+      "text": "because minus 1 is not an index so we"
+    },
+    {
+      "start": 764.56,
+      "duration": 0,
+      "text": "because minus 1 is not an index so we will start from"
+    },
+    {
+      "start": 768.71,
+      "duration": 0,
+      "text": "1"
+    },
+    {
+      "start": 768.72,
+      "duration": 0,
+      "text": "1 so the iteration should start from 1"
+    },
+    {
+      "start": 770.389,
+      "duration": 0,
+      "text": "so the iteration should start from 1"
+    },
+    {
+      "start": 770.399,
+      "duration": 0,
+      "text": "so the iteration should start from 1 index"
+    },
+    {
+      "start": 771.509,
+      "duration": 0,
+      "text": "index"
+    },
+    {
+      "start": 771.519,
+      "duration": 0,
+      "text": "index so that it does not go out of the"
+    },
+    {
+      "start": 773.91,
+      "duration": 0,
+      "text": "so that it does not go out of the"
+    },
+    {
+      "start": 773.92,
+      "duration": 0,
+      "text": "so that it does not go out of the in the out of bounds"
+    },
+    {
+      "start": 775.829,
+      "duration": 0,
+      "text": "in the out of bounds"
+    },
+    {
+      "start": 775.8389999999999,
+      "duration": 0,
+      "text": "in the out of bounds right so"
+    },
+    {
+      "start": 777.43,
+      "duration": 0,
+      "text": "right so"
+    },
+    {
+      "start": 777.44,
+      "duration": 0,
+      "text": "right so what we will do is we will start from"
+    },
+    {
+      "start": 779.03,
+      "duration": 0,
+      "text": "what we will do is we will start from"
+    },
+    {
+      "start": 779.04,
+      "duration": 0,
+      "text": "what we will do is we will start from zero or one index"
+    },
+    {
+      "start": 781.67,
+      "duration": 0,
+      "text": "zero or one index"
+    },
+    {
+      "start": 781.68,
+      "duration": 0,
+      "text": "zero or one index we started from one index"
+    },
+    {
+      "start": 783.829,
+      "duration": 0,
+      "text": "we started from one index"
+    },
+    {
+      "start": 783.839,
+      "duration": 0,
+      "text": "we started from one index right so"
+    },
+    {
+      "start": 785.509,
+      "duration": 0,
+      "text": "right so"
+    },
+    {
+      "start": 785.519,
+      "duration": 0,
+      "text": "right so ah"
+    },
+    {
+      "start": 786.389,
+      "duration": 0,
+      "text": "ah"
+    },
+    {
+      "start": 786.399,
+      "duration": 0,
+      "text": "ah i plus 1 will be 2 and i minus 1 will be"
+    },
+    {
+      "start": 788.71,
+      "duration": 0,
+      "text": "i plus 1 will be 2 and i minus 1 will be"
+    },
+    {
+      "start": 788.72,
+      "duration": 0,
+      "text": "i plus 1 will be 2 and i minus 1 will be 0 we will be comparing these two indexes"
+    },
+    {
+      "start": 791.829,
+      "duration": 0,
+      "text": "0 we will be comparing these two indexes"
+    },
+    {
+      "start": 791.839,
+      "duration": 0,
+      "text": "0 we will be comparing these two indexes so at 0 index is b"
+    },
+    {
+      "start": 794.23,
+      "duration": 0,
+      "text": "so at 0 index is b"
+    },
+    {
+      "start": 794.24,
+      "duration": 0,
+      "text": "so at 0 index is b and it's and at 2 index"
+    },
+    {
+      "start": 797.829,
+      "duration": 0,
+      "text": "and it's and at 2 index"
+    },
+    {
+      "start": 797.8389999999999,
+      "duration": 0,
+      "text": "and it's and at 2 index it's b also"
+    },
+    {
+      "start": 799.59,
+      "duration": 0,
+      "text": "it's b also"
+    },
+    {
+      "start": 799.6,
+      "duration": 0,
+      "text": "it's b also right so these we are see we this is our"
+    },
+    {
+      "start": 802.31,
+      "duration": 0,
+      "text": "right so these we are see we this is our"
+    },
+    {
+      "start": 802.32,
+      "duration": 0,
+      "text": "right so these we are see we this is our partition"
+    },
+    {
+      "start": 803.59,
+      "duration": 0,
+      "text": "partition"
+    },
+    {
+      "start": 803.6,
+      "duration": 0,
+      "text": "partition this i1 is this is our main separating"
+    },
+    {
+      "start": 806.069,
+      "duration": 0,
+      "text": "this i1 is this is our main separating"
+    },
+    {
+      "start": 806.079,
+      "duration": 0,
+      "text": "this i1 is this is our main separating character and this is our"
+    },
+    {
+      "start": 808.87,
+      "duration": 0,
+      "text": "character and this is our"
+    },
+    {
+      "start": 808.88,
+      "duration": 0,
+      "text": "character and this is our zero index this is two index so they are"
+    },
+    {
+      "start": 810.71,
+      "duration": 0,
+      "text": "zero index this is two index so they are"
+    },
+    {
+      "start": 810.72,
+      "duration": 0,
+      "text": "zero index this is two index so they are equal means"
+    },
+    {
+      "start": 812.23,
+      "duration": 0,
+      "text": "equal means"
+    },
+    {
+      "start": 812.24,
+      "duration": 0,
+      "text": "equal means up till now we got this much"
+    },
+    {
+      "start": 815.19,
+      "duration": 0,
+      "text": "up till now we got this much"
+    },
+    {
+      "start": 815.2,
+      "duration": 0,
+      "text": "up till now we got this much palindromic substring"
+    },
+    {
+      "start": 817.269,
+      "duration": 0,
+      "text": "palindromic substring"
+    },
+    {
+      "start": 817.279,
+      "duration": 0,
+      "text": "palindromic substring right"
+    },
+    {
+      "start": 818.31,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 818.32,
+      "duration": 0,
+      "text": "right so what we will do is we will store this"
+    },
+    {
+      "start": 820.069,
+      "duration": 0,
+      "text": "so what we will do is we will store this"
+    },
+    {
+      "start": 820.079,
+      "duration": 0,
+      "text": "so what we will do is we will store this length somewhere"
+    },
+    {
+      "start": 821.59,
+      "duration": 0,
+      "text": "length somewhere"
+    },
+    {
+      "start": 821.6,
+      "duration": 0,
+      "text": "length somewhere this length will be the"
+    },
+    {
+      "start": 823.67,
+      "duration": 0,
+      "text": "this length will be the"
+    },
+    {
+      "start": 823.68,
+      "duration": 0,
+      "text": "this length will be the left this is the this is the right index"
+    },
+    {
+      "start": 826.55,
+      "duration": 0,
+      "text": "left this is the this is the right index"
+    },
+    {
+      "start": 826.56,
+      "duration": 0,
+      "text": "left this is the this is the right index and this is the left index"
+    },
+    {
+      "start": 828.629,
+      "duration": 0,
+      "text": "and this is the left index"
+    },
+    {
+      "start": 828.639,
+      "duration": 0,
+      "text": "and this is the left index so the length will be right index minus"
+    },
+    {
+      "start": 831.03,
+      "duration": 0,
+      "text": "so the length will be right index minus"
+    },
+    {
+      "start": 831.04,
+      "duration": 0,
+      "text": "so the length will be right index minus left index"
+    },
+    {
+      "start": 832.389,
+      "duration": 0,
+      "text": "left index"
+    },
+    {
+      "start": 832.399,
+      "duration": 0,
+      "text": "left index plus 1 so this will be 2 minus 1 plus 1"
+    },
+    {
+      "start": 835.59,
+      "duration": 0,
+      "text": "plus 1 so this will be 2 minus 1 plus 1"
+    },
+    {
+      "start": 835.6,
+      "duration": 0,
+      "text": "plus 1 so this will be 2 minus 1 plus 1 it will be 3"
+    },
+    {
+      "start": 836.87,
+      "duration": 0,
+      "text": "it will be 3"
+    },
+    {
+      "start": 836.88,
+      "duration": 0,
+      "text": "it will be 3 so maximum length is 3 c 1 2 3"
+    },
+    {
+      "start": 839.99,
+      "duration": 0,
+      "text": "so maximum length is 3 c 1 2 3"
+    },
+    {
+      "start": 840.0,
+      "duration": 0,
+      "text": "so maximum length is 3 c 1 2 3 now since we got these b and b same so"
+    },
+    {
+      "start": 842.55,
+      "duration": 0,
+      "text": "now since we got these b and b same so"
+    },
+    {
+      "start": 842.56,
+      "duration": 0,
+      "text": "now since we got these b and b same so we will try to expand this palindrome"
+    },
+    {
+      "start": 845.67,
+      "duration": 0,
+      "text": "we will try to expand this palindrome"
+    },
+    {
+      "start": 845.68,
+      "duration": 0,
+      "text": "we will try to expand this palindrome right"
+    },
+    {
+      "start": 846.55,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 846.56,
+      "duration": 0,
+      "text": "right so what we will do is right index we"
+    },
+    {
+      "start": 848.949,
+      "duration": 0,
+      "text": "so what we will do is right index we"
+    },
+    {
+      "start": 848.959,
+      "duration": 0,
+      "text": "so what we will do is right index we will try to increase"
+    },
+    {
+      "start": 850.47,
+      "duration": 0,
+      "text": "will try to increase"
+    },
+    {
+      "start": 850.48,
+      "duration": 0,
+      "text": "will try to increase so that it expands and left index we"
+    },
+    {
+      "start": 853.269,
+      "duration": 0,
+      "text": "so that it expands and left index we"
+    },
+    {
+      "start": 853.279,
+      "duration": 0,
+      "text": "so that it expands and left index we will try to decrease"
+    },
+    {
+      "start": 854.949,
+      "duration": 0,
+      "text": "will try to decrease"
+    },
+    {
+      "start": 854.959,
+      "duration": 0,
+      "text": "will try to decrease so that it expands see to write we have"
+    },
+    {
+      "start": 857.59,
+      "duration": 0,
+      "text": "so that it expands see to write we have"
+    },
+    {
+      "start": 857.6,
+      "duration": 0,
+      "text": "so that it expands see to write we have to increase and to left we have to"
+    },
+    {
+      "start": 860.069,
+      "duration": 0,
+      "text": "to increase and to left we have to"
+    },
+    {
+      "start": 860.079,
+      "duration": 0,
+      "text": "to increase and to left we have to decrease so that this"
+    },
+    {
+      "start": 861.829,
+      "duration": 0,
+      "text": "decrease so that this"
+    },
+    {
+      "start": 861.8389999999999,
+      "duration": 0,
+      "text": "decrease so that this this thing becomes like it expands right"
+    },
+    {
+      "start": 864.949,
+      "duration": 0,
+      "text": "this thing becomes like it expands right"
+    },
+    {
+      "start": 864.959,
+      "duration": 0,
+      "text": "this thing becomes like it expands right so this becomes 3 and this becomes"
+    },
+    {
+      "start": 868.71,
+      "duration": 0,
+      "text": "so this becomes 3 and this becomes"
+    },
+    {
+      "start": 868.72,
+      "duration": 0,
+      "text": "so this becomes 3 and this becomes minus 1 so this could not be possible"
+    },
+    {
+      "start": 871.67,
+      "duration": 0,
+      "text": "minus 1 so this could not be possible"
+    },
+    {
+      "start": 871.68,
+      "duration": 0,
+      "text": "minus 1 so this could not be possible this is not possible so we will stop our"
+    },
+    {
+      "start": 874.389,
+      "duration": 0,
+      "text": "this is not possible so we will stop our"
+    },
+    {
+      "start": 874.399,
+      "duration": 0,
+      "text": "this is not possible so we will stop our loop here"
+    },
+    {
+      "start": 875.59,
+      "duration": 0,
+      "text": "loop here"
+    },
+    {
+      "start": 875.6,
+      "duration": 0,
+      "text": "loop here and"
+    },
+    {
+      "start": 876.389,
+      "duration": 0,
+      "text": "and"
+    },
+    {
+      "start": 876.399,
+      "duration": 0,
+      "text": "and i1 is completed iteration for i is equal"
+    },
+    {
+      "start": 878.629,
+      "duration": 0,
+      "text": "i1 is completed iteration for i is equal"
+    },
+    {
+      "start": 878.639,
+      "duration": 0,
+      "text": "i1 is completed iteration for i is equal to 1 is completed now we'll go for i is"
+    },
+    {
+      "start": 880.629,
+      "duration": 0,
+      "text": "to 1 is completed now we'll go for i is"
+    },
+    {
+      "start": 880.639,
+      "duration": 0,
+      "text": "to 1 is completed now we'll go for i is equal to 2"
+    },
+    {
+      "start": 882.629,
+      "duration": 0,
+      "text": "equal to 2"
+    },
+    {
+      "start": 882.639,
+      "duration": 0,
+      "text": "equal to 2 right same thing now our this is the"
+    },
+    {
+      "start": 885.509,
+      "duration": 0,
+      "text": "right same thing now our this is the"
+    },
+    {
+      "start": 885.519,
+      "duration": 0,
+      "text": "right same thing now our this is the this is our partitioning character now"
+    },
+    {
+      "start": 887.59,
+      "duration": 0,
+      "text": "this is our partitioning character now"
+    },
+    {
+      "start": 887.6,
+      "duration": 0,
+      "text": "this is our partitioning character now and we will compare it this index i u"
+    },
+    {
+      "start": 890.23,
+      "duration": 0,
+      "text": "and we will compare it this index i u"
+    },
+    {
+      "start": 890.24,
+      "duration": 0,
+      "text": "and we will compare it this index i u minus 1 index with this i plus 1 index"
+    },
+    {
+      "start": 893.11,
+      "duration": 0,
+      "text": "minus 1 index with this i plus 1 index"
+    },
+    {
+      "start": 893.12,
+      "duration": 0,
+      "text": "minus 1 index with this i plus 1 index so similarly we will uh"
+    },
+    {
+      "start": 895.75,
+      "duration": 0,
+      "text": "so similarly we will uh"
+    },
+    {
+      "start": 895.76,
+      "duration": 0,
+      "text": "so similarly we will uh do iterations for all i is equal to 1"
+    },
+    {
+      "start": 898.31,
+      "duration": 0,
+      "text": "do iterations for all i is equal to 1"
+    },
+    {
+      "start": 898.32,
+      "duration": 0,
+      "text": "do iterations for all i is equal to 1 till i is equal to 4"
+    },
+    {
+      "start": 900.949,
+      "duration": 0,
+      "text": "till i is equal to 4"
+    },
+    {
+      "start": 900.959,
+      "duration": 0,
+      "text": "till i is equal to 4 ideally we should go till i is equal to"
+    },
+    {
+      "start": 902.71,
+      "duration": 0,
+      "text": "ideally we should go till i is equal to"
+    },
+    {
+      "start": 902.72,
+      "duration": 0,
+      "text": "ideally we should go till i is equal to 3 because then we have to do i plus 1"
+    },
+    {
+      "start": 906.87,
+      "duration": 0,
+      "text": "3 because then we have to do i plus 1"
+    },
+    {
+      "start": 906.88,
+      "duration": 0,
+      "text": "3 because then we have to do i plus 1 so it will come 4."
+    },
+    {
+      "start": 908.629,
+      "duration": 0,
+      "text": "so it will come 4."
+    },
+    {
+      "start": 908.639,
+      "duration": 0,
+      "text": "so it will come 4. so i hope you understood the approach"
+    },
+    {
+      "start": 910.949,
+      "duration": 0,
+      "text": "so i hope you understood the approach"
+    },
+    {
+      "start": 910.959,
+      "duration": 0,
+      "text": "so i hope you understood the approach this is the way we are doing we are"
+    },
+    {
+      "start": 912.389,
+      "duration": 0,
+      "text": "this is the way we are doing we are"
+    },
+    {
+      "start": 912.399,
+      "duration": 0,
+      "text": "this is the way we are doing we are trying f we are"
+    },
+    {
+      "start": 914.15,
+      "duration": 0,
+      "text": "trying f we are"
+    },
+    {
+      "start": 914.16,
+      "duration": 0,
+      "text": "trying f we are trying for every uh index and we are"
+    },
+    {
+      "start": 916.47,
+      "duration": 0,
+      "text": "trying for every uh index and we are"
+    },
+    {
+      "start": 916.48,
+      "duration": 0,
+      "text": "trying for every uh index and we are just expanding"
+    },
+    {
+      "start": 917.91,
+      "duration": 0,
+      "text": "just expanding"
+    },
+    {
+      "start": 917.92,
+      "duration": 0,
+      "text": "just expanding and checking the characters on the left"
+    },
+    {
+      "start": 919.67,
+      "duration": 0,
+      "text": "and checking the characters on the left"
+    },
+    {
+      "start": 919.68,
+      "duration": 0,
+      "text": "and checking the characters on the left and the right part left index and the"
+    },
+    {
+      "start": 921.43,
+      "duration": 0,
+      "text": "and the right part left index and the"
+    },
+    {
+      "start": 921.44,
+      "duration": 0,
+      "text": "and the right part left index and the right index and the for the even"
+    },
+    {
+      "start": 924.47,
+      "duration": 0,
+      "text": "right index and the for the even"
+    },
+    {
+      "start": 924.48,
+      "duration": 0,
+      "text": "right index and the for the even even"
+    },
+    {
+      "start": 925.67,
+      "duration": 0,
+      "text": "even"
+    },
+    {
+      "start": 925.68,
+      "duration": 0,
+      "text": "even even palindromic case you just need to"
+    },
+    {
+      "start": 927.99,
+      "duration": 0,
+      "text": "even palindromic case you just need to"
+    },
+    {
+      "start": 928.0,
+      "duration": 0,
+      "text": "even palindromic case you just need to compare i index with i plus one"
+    },
+    {
+      "start": 931.03,
+      "duration": 0,
+      "text": "compare i index with i plus one"
+    },
+    {
+      "start": 931.04,
+      "duration": 0,
+      "text": "compare i index with i plus one so let's see the code i hope you"
+    },
+    {
+      "start": 932.389,
+      "duration": 0,
+      "text": "so let's see the code i hope you"
+    },
+    {
+      "start": 932.399,
+      "duration": 0,
+      "text": "so let's see the code i hope you understood the approach and iron it's"
+    },
+    {
+      "start": 934.23,
+      "duration": 0,
+      "text": "understood the approach and iron it's"
+    },
+    {
+      "start": 934.24,
+      "duration": 0,
+      "text": "understood the approach and iron it's very simple"
+    },
+    {
+      "start": 935.99,
+      "duration": 0,
+      "text": "very simple"
+    },
+    {
+      "start": 936.0,
+      "duration": 0,
+      "text": "very simple so the code is in python and it's very"
+    },
+    {
+      "start": 938.31,
+      "duration": 0,
+      "text": "so the code is in python and it's very"
+    },
+    {
+      "start": 938.32,
+      "duration": 0,
+      "text": "so the code is in python and it's very easy to convert into c plus plus"
+    },
+    {
+      "start": 940.389,
+      "duration": 0,
+      "text": "easy to convert into c plus plus"
+    },
+    {
+      "start": 940.399,
+      "duration": 0,
+      "text": "easy to convert into c plus plus and java so"
+    },
+    {
+      "start": 943.189,
+      "duration": 0,
+      "text": "and java so"
+    },
+    {
+      "start": 943.199,
+      "duration": 0,
+      "text": "and java so let's start"
+    },
+    {
+      "start": 944.949,
+      "duration": 0,
+      "text": "let's start"
+    },
+    {
+      "start": 944.9590000000001,
+      "duration": 0,
+      "text": "let's start so first of all we have to print this"
+    },
+    {
+      "start": 947.509,
+      "duration": 0,
+      "text": "so first of all we have to print this"
+    },
+    {
+      "start": 947.519,
+      "duration": 0,
+      "text": "so first of all we have to print this palindromic substring so we are taking"
+    },
+    {
+      "start": 949.67,
+      "duration": 0,
+      "text": "palindromic substring so we are taking"
+    },
+    {
+      "start": 949.68,
+      "duration": 0,
+      "text": "palindromic substring so we are taking start index"
+    },
+    {
+      "start": 951.03,
+      "duration": 0,
+      "text": "start index"
+    },
+    {
+      "start": 951.04,
+      "duration": 0,
+      "text": "start index whatever will be the start index of the"
+    },
+    {
+      "start": 953.269,
+      "duration": 0,
+      "text": "whatever will be the start index of the"
+    },
+    {
+      "start": 953.279,
+      "duration": 0,
+      "text": "whatever will be the start index of the this palindrome"
+    },
+    {
+      "start": 954.87,
+      "duration": 0,
+      "text": "this palindrome"
+    },
+    {
+      "start": 954.88,
+      "duration": 0,
+      "text": "this palindrome and the max length"
+    },
+    {
+      "start": 957.11,
+      "duration": 0,
+      "text": "and the max length"
+    },
+    {
+      "start": 957.12,
+      "duration": 0,
+      "text": "and the max length right initially we have taken max length"
+    },
+    {
+      "start": 958.87,
+      "duration": 0,
+      "text": "right initially we have taken max length"
+    },
+    {
+      "start": 958.88,
+      "duration": 0,
+      "text": "right initially we have taken max length as one because obviously one uh length"
+    },
+    {
+      "start": 961.99,
+      "duration": 0,
+      "text": "as one because obviously one uh length"
+    },
+    {
+      "start": 962.0,
+      "duration": 0,
+      "text": "as one because obviously one uh length will be always further"
+    },
+    {
+      "start": 963.749,
+      "duration": 0,
+      "text": "will be always further"
+    },
+    {
+      "start": 963.759,
+      "duration": 0,
+      "text": "will be always further because see one length will always be"
+    },
+    {
+      "start": 965.99,
+      "duration": 0,
+      "text": "because see one length will always be"
+    },
+    {
+      "start": 966.0,
+      "duration": 0,
+      "text": "because see one length will always be right"
+    },
+    {
+      "start": 966.949,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 966.959,
+      "duration": 0,
+      "text": "right so first of all uh we are starting uh"
+    },
+    {
+      "start": 971.11,
+      "duration": 0,
+      "text": "so first of all uh we are starting uh"
+    },
+    {
+      "start": 971.12,
+      "duration": 0,
+      "text": "so first of all uh we are starting uh for i in range"
+    },
+    {
+      "start": 972.629,
+      "duration": 0,
+      "text": "for i in range"
+    },
+    {
+      "start": 972.639,
+      "duration": 0,
+      "text": "for i in range 1 till n of s"
+    },
+    {
+      "start": 974.87,
+      "duration": 0,
+      "text": "1 till n of s"
+    },
+    {
+      "start": 974.88,
+      "duration": 0,
+      "text": "1 till n of s and what we are doing is this is our o c"
+    },
+    {
+      "start": 977.509,
+      "duration": 0,
+      "text": "and what we are doing is this is our o c"
+    },
+    {
+      "start": 977.519,
+      "duration": 0,
+      "text": "and what we are doing is this is our o c this is"
+    },
+    {
+      "start": 978.71,
+      "duration": 0,
+      "text": "this is"
+    },
+    {
+      "start": 978.72,
+      "duration": 0,
+      "text": "this is uh"
+    },
+    {
+      "start": 979.509,
+      "duration": 0,
+      "text": "uh"
+    },
+    {
+      "start": 979.519,
+      "duration": 0,
+      "text": "uh i minus 1 i"
+    },
+    {
+      "start": 981.269,
+      "duration": 0,
+      "text": "i minus 1 i"
+    },
+    {
+      "start": 981.279,
+      "duration": 0,
+      "text": "i minus 1 i so it's"
+    },
+    {
+      "start": 982.79,
+      "duration": 0,
+      "text": "so it's"
+    },
+    {
+      "start": 982.8,
+      "duration": 0,
+      "text": "so it's your choice right you can take i and i"
+    },
+    {
+      "start": 984.79,
+      "duration": 0,
+      "text": "your choice right you can take i and i"
+    },
+    {
+      "start": 984.8,
+      "duration": 0,
+      "text": "your choice right you can take i and i plus 1 also"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:54.379104",
+  "transcript_source": "yt-dlp-auto"
+}

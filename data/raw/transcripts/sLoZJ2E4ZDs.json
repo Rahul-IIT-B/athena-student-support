@@ -1,0 +1,4412 @@
+{
+  "video_id": "sLoZJ2E4ZDs",
+  "title": "Validate Binary Search Tree (LeetCode 98) | Full solution with animations and visuals",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=sLoZJ2E4ZDs",
+  "duration": 995.0,
+  "transcript": "I have often seen people getting I have often seen people getting confused between binary trees and binary confused between binary trees and binary confused between binary trees and binary search trees well they are same where search trees well they are same where search trees well they are same where each node can have a maximum of two each node can have a maximum of two each node can have a maximum of two children but there is a primary children but there is a primary children but there is a primary difference between them difference between them difference between them in a binary first tree all of the nodes in a binary first tree all of the nodes in a binary first tree all of the nodes on the left sub child will be smaller on the left sub child will be smaller on the left sub child will be smaller than the root and all of the nodes on than the root and all of the nodes on than the root and all of the nodes on the right subtree will be greater than the right subtree will be greater than the right subtree will be greater than the root So based upon this idea there the root So based upon this idea there the root So based upon this idea there is a problem available on lead code is a problem available on lead code is a problem available on lead code where you are given a binary tree and where you are given a binary tree and where you are given a binary tree and you have to determine if this is you have to determine if this is you have to determine if this is actually a binary first tree or not so actually a binary first tree or not so actually a binary first tree or not so let us see what we can do about it Hello let us see what we can do about it Hello let us see what we can do about it Hello friends welcome back to my Channel first friends welcome back to my Channel first friends welcome back to my Channel first I will explain you the problem statement I will explain you the problem statement I will explain you the problem statement and we will look at some summative cases and we will look at some summative cases and we will look at some summative cases next we are gonna see why a conventional next we are gonna see why a conventional next we are gonna see why a conventional approach will not work for this question approach will not work for this question approach will not work for this question and how do you need to take into account and how do you need to take into account and how do you need to take into account different kind of tree traverses to different kind of tree traverses to different kind of tree traverses to arrive at an efficient solution and then arrive at an efficient solution and then arrive at an efficient solution and then as usual we will also do a dry run of as usual we will also do a dry run of as usual we will also do a dry run of the code so that you can understand and the code so that you can understand and the code so that you can understand and visualize how all of this actually works visualize how all of this actually works visualize how all of this actually works in action without further Ado let's get in action without further Ado let's get in action without further Ado let's get started so first of all let's make sure that we so first of all let's make sure that we are understanding this problem statement are understanding this problem statement are understanding this problem statement correctly in this problem you are given correctly in this problem you are given correctly in this problem you are given a binary tree and you have to determine a binary tree and you have to determine a binary tree and you have to determine if it is a binary search tree or not if it is a binary search tree or not if it is a binary search tree or not okay so what is the primary difference okay so what is the primary difference okay so what is the primary difference between a binary tree and a binary between a binary tree and a binary between a binary tree and a binary search tree search tree search tree well the common factor is that each node well the common factor is that each node well the common factor is that each node can have a maximum of two children right can have a maximum of two children right can have a maximum of two children right and hence the name binary but in a and hence the name binary but in a and hence the name binary but in a binary search tree all of the nodes on binary search tree all of the nodes on binary search tree all of the nodes on the left tree will be smaller and all of the left tree will be smaller and all of the left tree will be smaller and all of the nodes on the right Factory they will the nodes on the right Factory they will the nodes on the right Factory they will be larger than the root node correct and be larger than the root node correct and be larger than the root node correct and that condition is true for each and that condition is true for each and that condition is true for each and every node in the binary tree right so every node in the binary tree right so every node in the binary tree right so technically you can say that every technically you can say that every technically you can say that every binary search tree is a binary tree but binary search tree is a binary tree but binary search tree is a binary tree but not the other way around so let us not the other way around so let us not the other way around so let us understand this with two example test understand this with two example test understand this with two example test cases for example in a test case number cases for example in a test case number cases for example in a test case number one if you look at some of these nodes one if you look at some of these nodes one if you look at some of these nodes for example when I look at node number for example when I look at node number for example when I look at node number five then on the left I have a smaller five then on the left I have a smaller five then on the left I have a smaller node that is one and on the right I have node that is one and on the right I have node that is one and on the right I have a larger node that is 4. so this node is a larger node that is 4. so this node is a larger node that is 4. so this node is satisfying the criteria of a binary satisfying the criteria of a binary satisfying the criteria of a binary search tree correct but for this search tree correct but for this search tree correct but for this complete tree to be a binary first tree complete tree to be a binary first tree complete tree to be a binary first tree each of these nodes should satisfy this each of these nodes should satisfy this each of these nodes should satisfy this criteria criteria criteria if you look at this node with the value if you look at this node with the value if you look at this node with the value 3 3 3 on the left I have a larger value right on the left I have a larger value right on the left I have a larger value right and that is 5 and on the right I have a and that is 5 and on the right I have a and that is 5 and on the right I have a smaller value and that is 2. so this smaller value and that is 2. so this smaller value and that is 2. so this means that this tree is not a binary means that this tree is not a binary means that this tree is not a binary first tree and in this scenario you have first tree and in this scenario you have first tree and in this scenario you have to return no as your answer correct to return no as your answer correct to return no as your answer correct in a second test case you can see that in a second test case you can see that in a second test case you can see that in all of our nodes wherever we go on in all of our nodes wherever we go on in all of our nodes wherever we go on the left I have a smaller element and on the left I have a smaller element and on the left I have a smaller element and on the right I have a larger element even the right I have a larger element even the right I have a larger element even if you look at this node number nine if you look at this node number nine if you look at this node number nine then all of these nodes they are smaller then all of these nodes they are smaller then all of these nodes they are smaller than 9 correct and if you look at node than 9 correct and if you look at node than 9 correct and if you look at node number 11 all the nodes in the left tree number 11 all the nodes in the left tree number 11 all the nodes in the left tree are smaller than 11 and all the nodes in are smaller than 11 and all the nodes in are smaller than 11 and all the nodes in the right tree are larger than 11. so the right tree are larger than 11. so the right tree are larger than 11. so you can see that this property is true you can see that this property is true you can see that this property is true for each and every node in this binary for each and every node in this binary for each and every node in this binary tree when such a condition is true you tree when such a condition is true you tree when such a condition is true you can say that okay this binary tree is can say that okay this binary tree is can say that okay this binary tree is indeed a binary search tree indeed a binary search tree indeed a binary search tree so for this particular test case you so for this particular test case you so for this particular test case you will return yes as your answer correct will return yes as your answer correct will return yes as your answer correct so now if you feel that you have so now if you feel that you have so now if you feel that you have understood the problem statement even understood the problem statement even understood the problem statement even better stop the video right over here better stop the video right over here better stop the video right over here and try out the problem on your own and try out the problem on your own and try out the problem on your own first otherwise let us type into the first otherwise let us type into the first otherwise let us type into the solution solution solution if you're familiar with some of the tree if you're familiar with some of the tree if you're familiar with some of the tree traverses and some of the problems that traverses and some of the problems that traverses and some of the problems that I have been solving on trees I always I have been solving on trees I always I have been solving on trees I always recommend that a level order traversal recommend that a level order traversal recommend that a level order traversal technique is always your friend because technique is always your friend because technique is always your friend because that helps you to iterate your tree that helps you to iterate your tree that helps you to iterate your tree iteratively right one step at a time but iteratively right one step at a time but iteratively right one step at a time but in such a scenario this level of a in such a scenario this level of a in such a scenario this level of a traversal technique might not be very traversal technique might not be very traversal technique might not be very handy why is that so for one moment you handy why is that so for one moment you handy why is that so for one moment you can feel that okay what I can do is I can feel that okay what I can do is I can feel that okay what I can do is I can start doing one level at a time and can start doing one level at a time and can start doing one level at a time and then for every node that I encounter I then for every node that I encounter I then for every node that I encounter I can check if the left node is smaller can check if the left node is smaller can check if the left node is smaller and the right node is larger correct and and the right node is larger correct and and the right node is larger correct and if this is true for every node it should if this is true for every node it should if this is true for every node it should be a binary first tree correct so what be a binary first tree correct so what be a binary first tree correct so what you will do is okay you can say that you will do is okay you can say that you will do is okay you can say that okay you start traversing you see the okay you start traversing you see the okay you start traversing you see the value 11 and then you see okay 9 is on value 11 and then you see okay 9 is on value 11 and then you see okay 9 is on the left and that is smaller 15 is on the left and that is smaller 15 is on the left and that is smaller 15 is on the right and that is larger so this the right and that is larger so this the right and that is larger so this satisfies your criteria right now what satisfies your criteria right now what satisfies your criteria right now what you're going to do is you will move on you're going to do is you will move on you're going to do is you will move on to the second level in the second level to the second level in the second level to the second level in the second level you see the node 9 and then on the left you see the node 9 and then on the left you see the node 9 and then on the left you see node 3 which is smaller on the you see node 3 which is smaller on the you see node 3 which is smaller on the right you don't have anything so that's right you don't have anything so that's right you don't have anything so that's fine then you see node 15 on the left fine then you see node 15 on the left fine then you see node 15 on the left you don't have anything and on the right you don't have anything and on the right you don't have anything and on the right you have 17 and that is larger okay fine you have 17 and that is larger okay fine you have 17 and that is larger okay fine so what you're going to do is you will so what you're going to do is you will so what you're going to do is you will do this for the next level and then the do this for the next level and then the do this for the next level and then the next level and you can say that okay next level and you can say that okay next level and you can say that okay looks good with a level Auto transfer looks good with a level Auto transfer looks good with a level Auto transfer technique I was able to say that hey technique I was able to say that hey technique I was able to say that hey this tree was a binary first tree but this tree was a binary first tree but this tree was a binary first tree but wait a minute what happens if I add one wait a minute what happens if I add one wait a minute what happens if I add one node in this binary tree that looks node in this binary tree that looks node in this binary tree that looks something like this something like this something like this now what do you do if you start doing now what do you do if you start doing now what do you do if you start doing your level of rehearsal technique again your level of rehearsal technique again your level of rehearsal technique again when you look at node 11. on the left when you look at node 11. on the left when you look at node 11. on the left you have a smaller node 9 and on the you have a smaller node 9 and on the you have a smaller node 9 and on the right you have a greater node 15. so far right you have a greater node 15. so far right you have a greater node 15. so far so good so good so good the nine also your condition will be the nine also your condition will be the nine also your condition will be satisfied satisfied satisfied and when you come at 15 and you look at and when you come at 15 and you look at and when you come at 15 and you look at the left notes and the right node of 15. the left notes and the right node of 15. the left notes and the right node of 15. the left node is 10 that is smaller than the left node is 10 that is smaller than the left node is 10 that is smaller than 15 so that is good and the right node is 15 so that is good and the right node is 15 so that is good and the right node is 17 and that is greater than 15. so this 17 and that is greater than 15. so this 17 and that is greater than 15. so this node kind of satisfy the criteria that node kind of satisfy the criteria that node kind of satisfy the criteria that the left child is smaller and the right the left child is smaller and the right the left child is smaller and the right child is greater child is greater child is greater but when you look at this entire tree in but when you look at this entire tree in but when you look at this entire tree in general then all of these nodes they general then all of these nodes they general then all of these nodes they should be greater than 11 right but you should be greater than 11 right but you should be greater than 11 right but you can see that 10 is smaller than 11. so can see that 10 is smaller than 11. so can see that 10 is smaller than 11. so this particular tree this will not be a this particular tree this will not be a this particular tree this will not be a binary first tree anymore right binary first tree anymore right binary first tree anymore right so now what do you do you may feel that so now what do you do you may feel that so now what do you do you may feel that okay you have to keep a track of the okay you have to keep a track of the okay you have to keep a track of the maximum element and the minimum element maximum element and the minimum element maximum element and the minimum element and then somehow you can see that the and then somehow you can see that the and then somehow you can see that the solution is getting very very complex so solution is getting very very complex so solution is getting very very complex so that is why a traditional technique of that is why a traditional technique of that is why a traditional technique of doing level order traversals will not doing level order traversals will not doing level order traversals will not work in the scenario we have to think work in the scenario we have to think work in the scenario we have to think something else something else something else other than the level of traversal other than the level of traversal other than the level of traversal techniques what other techniques do we techniques what other techniques do we techniques what other techniques do we know about know about know about let us do a quick recap about them so let us do a quick recap about them so let us do a quick recap about them so let us say I have this generic tree in let us say I have this generic tree in let us say I have this generic tree in front of me where I have a root and on front of me where I have a root and on front of me where I have a root and on the left I will have its entire left the left I will have its entire left the left I will have its entire left subtree and on the right I will have its subtree and on the right I will have its subtree and on the right I will have its entire right subtree entire right subtree entire right subtree so this is a complete Tree in general so this is a complete Tree in general so this is a complete Tree in general but right now I have just represented it but right now I have just represented it but right now I have just represented it with small annotations correct now what with small annotations correct now what with small annotations correct now what are the three techniques that we know are the three techniques that we know are the three techniques that we know about we know about a pre-order about we know about a pre-order about we know about a pre-order traversal in order traversal and a post traversal in order traversal and a post traversal in order traversal and a post auditor rifle and if you quickly try to auditor rifle and if you quickly try to auditor rifle and if you quickly try to remember how do those work in a remember how do those work in a remember how do those work in a pre-order traversal we have root first pre-order traversal we have root first pre-order traversal we have root first then the left subtree and then the right then the left subtree and then the right then the left subtree and then the right subtree correct so this is a pre-order subtree correct so this is a pre-order subtree correct so this is a pre-order traversal because root came free that is traversal because root came free that is traversal because root came free that is how I remember things how I remember things how I remember things next you have an inaudit reversal that next you have an inaudit reversal that next you have an inaudit reversal that means first the left subtree then your means first the left subtree then your means first the left subtree then your root and then the right subtree that is root and then the right subtree that is root and then the right subtree that is in order about how you are going right in order about how you are going right in order about how you are going right that is how I remember things again I that is how I remember things again I that is how I remember things again I say that say that say that and then you have a post auditor vessel and then you have a post auditor vessel and then you have a post auditor vessel that means the root will come at the that means the root will come at the that means the root will come at the very end very end very end so then you have a left subtree the so then you have a left subtree the so then you have a left subtree the right subtree and then ultimately the right subtree and then ultimately the right subtree and then ultimately the root so this is how all of these three root so this is how all of these three root so this is how all of these three techniques look like correct techniques look like correct techniques look like correct now what I want you to focus on is that now what I want you to focus on is that now what I want you to focus on is that I want you to focus on the inaudit I want you to focus on the inaudit I want you to focus on the inaudit reversal reversal reversal Jeff try and observe what is happening Jeff try and observe what is happening Jeff try and observe what is happening over here over here over here first of all we get the left subtree first of all we get the left subtree first of all we get the left subtree then we get the root and then we get the then we get the root and then we get the then we get the root and then we get the right subtree right subtree right subtree so what is this telling you in a binary so what is this telling you in a binary so what is this telling you in a binary search tree the left node is smaller search tree the left node is smaller search tree the left node is smaller then you have the root node and then you then you have the root node and then you then you have the root node and then you have the right subtree correct that is have the right subtree correct that is have the right subtree correct that is how the binary first tree works right how the binary first tree works right how the binary first tree works right so if I do a in order traversal of a so if I do a in order traversal of a so if I do a in order traversal of a tree tree tree and then I get a sorted sequence and then I get a sorted sequence and then I get a sorted sequence that means I have just done in order that means I have just done in order that means I have just done in order traversal of a binary search tree traversal of a binary search tree traversal of a binary search tree so just try to think like this suppose I so just try to think like this suppose I so just try to think like this suppose I have a tree like three have a tree like three have a tree like three then one and then five right now what then one and then five right now what then one and then five right now what will be a pre-order reversal of it the will be a pre-order reversal of it the will be a pre-order reversal of it the pre-order will be root then the left and pre-order will be root then the left and pre-order will be root then the left and then the right correct then the right correct then the right correct next what will be the inert reversal in next what will be the inert reversal in next what will be the inert reversal in order will be 1 and then three and then order will be 1 and then three and then order will be 1 and then three and then a five right and what will be the post a five right and what will be the post a five right and what will be the post dot inter result the post order dot inter result the post order dot inter result the post order traversal will be left traversal will be left traversal will be left then the right then the right then the right and then the root and then the root and then the root for now you can see that for now you can see that for now you can see that when this tree was a binary first tree when this tree was a binary first tree when this tree was a binary first tree then doing an in order traversal gave then doing an in order traversal gave then doing an in order traversal gave you a sorted sequence so we can say the you a sorted sequence so we can say the you a sorted sequence so we can say the opposite thing as well right that if on opposite thing as well right that if on opposite thing as well right that if on doing an inorder traversal I get a doing an inorder traversal I get a doing an inorder traversal I get a sorted sequence then the tree will be a sorted sequence then the tree will be a sorted sequence then the tree will be a binary first tree binary first tree binary first tree I believe this is making some sense now I believe this is making some sense now I believe this is making some sense now correct because when you are doing an in correct because when you are doing an in correct because when you are doing an in order traversal then tree being a order traversal then tree being a order traversal then tree being a recursive property all of this left recursive property all of this left recursive property all of this left subtree this will also become in a subtree this will also become in a subtree this will also become in a sorted fashion sorted fashion sorted fashion then you have the root and then you have then you have the root and then you have then you have the root and then you have all the elements greater than the root all the elements greater than the root all the elements greater than the root again in a sorted fashion and that will again in a sorted fashion and that will again in a sorted fashion and that will be only possible when your tree is a be only possible when your tree is a be only possible when your tree is a binary search tree just look at one more binary search tree just look at one more binary search tree just look at one more example suppose I have this tree example suppose I have this tree example suppose I have this tree now you can clearly see that this is not now you can clearly see that this is not now you can clearly see that this is not a binary first tree if I try to do an a binary first tree if I try to do an a binary first tree if I try to do an inorder traversal of this tree what will inorder traversal of this tree what will inorder traversal of this tree what will I get I will get 7 and then 3 and then I get I will get 7 and then 3 and then I get I will get 7 and then 3 and then 2. this is not sorted in the offending 2. this is not sorted in the offending 2. this is not sorted in the offending order correct so we can clearly see that order correct so we can clearly see that order correct so we can clearly see that this was not a binary search tree So this was not a binary search tree So this was not a binary search tree So based on this concept just form a basic based on this concept just form a basic based on this concept just form a basic idea that if on doing a in order idea that if on doing a in order idea that if on doing a in order traversal of trees you get a completely traversal of trees you get a completely traversal of trees you get a completely sorted sequence then your tree was a sorted sequence then your tree was a sorted sequence then your tree was a binary search tree otherwise that can binary search tree otherwise that can binary search tree otherwise that can never be possible right and if you want never be possible right and if you want never be possible right and if you want to do a quick recap about how these to do a quick recap about how these to do a quick recap about how these pre-order in order and post order pre-order in order and post order pre-order in order and post order traversals work I am including a link in traversals work I am including a link in traversals work I am including a link in the description below and feel free to the description below and feel free to the description below and feel free to check those out first check those out first check those out first now let us try to verify our idea and now let us try to verify our idea and now let us try to verify our idea and see if we can use this to arrive at a see if we can use this to arrive at a see if we can use this to arrive at a solution solution solution so once again I have these original two so once again I have these original two so once again I have these original two examples of tree in front of me and let examples of tree in front of me and let examples of tree in front of me and let us try to perform an inaudible on them us try to perform an inaudible on them us try to perform an inaudible on them for an in order traversal you know that for an in order traversal you know that for an in order traversal you know that we have to do the left subtree first we have to do the left subtree first we have to do the left subtree first then the root and then the right subtree then the root and then the right subtree then the root and then the right subtree so in our first example this is my left so in our first example this is my left so in our first example this is my left subtree and then this is my right subtree and then this is my right subtree and then this is my right subtree right so what I'm going to do is subtree right so what I'm going to do is subtree right so what I'm going to do is first I will do the left subtree then I first I will do the left subtree then I first I will do the left subtree then I have the root and then I have the right have the root and then I have the right have the root and then I have the right subtree correct subtree correct subtree correct now going recursively I will look at my now going recursively I will look at my now going recursively I will look at my left subtree now correct in my left left subtree now correct in my left left subtree now correct in my left subtree I will apply the same concept so subtree I will apply the same concept so subtree I will apply the same concept so the left subtree then the root and then the left subtree then the root and then the left subtree then the root and then the right subtree the right subtree the right subtree so populating these values I have my so populating these values I have my so populating these values I have my left subtree then the root and then the left subtree then the root and then the left subtree then the root and then the right subtree correct once again I feed right subtree correct once again I feed right subtree correct once again I feed this left subtree has another child tree this left subtree has another child tree this left subtree has another child tree and I will apply the same concept in and I will apply the same concept in and I will apply the same concept in this that is the left subtree then the this that is the left subtree then the this that is the left subtree then the root and then the right Factory root and then the right Factory root and then the right Factory so I will finally get 1 3 so I will finally get 1 3 so I will finally get 1 3 5 and then a 9 and then I do not have 5 and then a 9 and then I do not have 5 and then a 9 and then I do not have any right subtree over here so this will any right subtree over here so this will any right subtree over here so this will remain blank I am done with my root and remain blank I am done with my root and remain blank I am done with my root and now I am left with my right subtree and now I am left with my right subtree and now I am left with my right subtree and applying the recursion on this I have my applying the recursion on this I have my applying the recursion on this I have my left Factory fmt then I have a root of left Factory fmt then I have a root of left Factory fmt then I have a root of 15 and the right subtree is 17. so 15 and the right subtree is 17. so 15 and the right subtree is 17. so populating all of these values I get a populating all of these values I get a populating all of these values I get a 15 over here and then a 17 over here 15 over here and then a 17 over here 15 over here and then a 17 over here so this is how my in order traversal so this is how my in order traversal so this is how my in order traversal looks like looks like looks like and if you notice closely this is sorted and if you notice closely this is sorted and if you notice closely this is sorted in an ascending order correct in an ascending order correct in an ascending order correct since this is in ascending order you can since this is in ascending order you can since this is in ascending order you can safely say that this tree is a binary safely say that this tree is a binary safely say that this tree is a binary search tree and you can simply return search tree and you can simply return search tree and you can simply return Yes of your answer Yes of your answer Yes of your answer now to verify that this solution also now to verify that this solution also now to verify that this solution also works when the tree is not a binary works when the tree is not a binary works when the tree is not a binary first tree let us take up our original first tree let us take up our original first tree let us take up our original second example once again what we're second example once again what we're second example once again what we're going to do is we will apply the inorder going to do is we will apply the inorder going to do is we will apply the inorder traversal so the left subtree then the traversal so the left subtree then the traversal so the left subtree then the root and then the right subtree so I root and then the right subtree so I root and then the right subtree so I have three parts the left subtree then have three parts the left subtree then have three parts the left subtree then the root and then the right sub tree the root and then the right sub tree the root and then the right sub tree correct now recursively apply the correct now recursively apply the correct now recursively apply the inorder technique on the left subtree inorder technique on the left subtree inorder technique on the left subtree you have left subtree root and then the you have left subtree root and then the you have left subtree root and then the right subtree so one five and four right subtree so one five and four right subtree so one five and four and then applying the same technique on and then applying the same technique on and then applying the same technique on the right subtree you have the left the right subtree you have the left the right subtree you have the left Factory that is empty then two and then Factory that is empty then two and then Factory that is empty then two and then a fix a fix a fix so I will get 2 and then a 6 over here so I will get 2 and then a 6 over here so I will get 2 and then a 6 over here now if you notice this inorder traversal now if you notice this inorder traversal now if you notice this inorder traversal this is not in an ascending order and this is not in an ascending order and this is not in an ascending order and hence you can safely say that this tree hence you can safely say that this tree hence you can safely say that this tree was not a binary search tree and simply was not a binary search tree and simply was not a binary search tree and simply written no as your answer so based upon written no as your answer so based upon written no as your answer so based upon this idea let us now quickly do a trial this idea let us now quickly do a trial this idea let us now quickly do a trial of the code and see how it works in of the code and see how it works in of the code and see how it works in action on the left side of your screen action on the left side of your screen action on the left side of your screen you have the actual code to implement you have the actual code to implement you have the actual code to implement the solution and on the right I have the the solution and on the right I have the the solution and on the right I have the sample tree with me that is passed in as sample tree with me that is passed in as sample tree with me that is passed in as an input parameter to the function check an input parameter to the function check an input parameter to the function check bft bft bft oh and by the way this complete code and oh and by the way this complete code and oh and by the way this complete code and its test cases are also available in my its test cases are also available in my its test cases are also available in my GitHub profile you can find the link in GitHub profile you can find the link in GitHub profile you can find the link in the description below the description below the description below moving on to the drive-in the first moving on to the drive-in the first moving on to the drive-in the first thing that we do is we create a list thing that we do is we create a list thing that we do is we create a list that will store my in order traversal of that will store my in order traversal of that will store my in order traversal of this tree this tree this tree so I have this list with me where I'm so I have this list with me where I'm so I have this list with me where I'm gonna store all of my numbers now what gonna store all of my numbers now what gonna store all of my numbers now what you need to do is you need to populate you need to do is you need to populate you need to do is you need to populate this lift right so to do an in order this lift right so to do an in order this lift right so to do an in order traversal we take the help of a helper traversal we take the help of a helper traversal we take the help of a helper function function function this helper function is nothing but this helper function is nothing but this helper function is nothing but doing a in order traversal on this tree doing a in order traversal on this tree doing a in order traversal on this tree once again if you want to revive how the once again if you want to revive how the once again if you want to revive how the in order traversal works there is a link in order traversal works there is a link in order traversal works there is a link in the description below in this method in the description below in this method in the description below in this method what I simply do is instead of printing what I simply do is instead of printing what I simply do is instead of printing out the value out the value out the value add the value of the node to my left add the value of the node to my left add the value of the node to my left and then when this method ends this list and then when this method ends this list and then when this method ends this list this will be populated with a in order this will be populated with a in order this will be populated with a in order traversal of the actual tree so in this traversal of the actual tree so in this traversal of the actual tree so in this scenario it gets populated like this scenario it gets populated like this scenario it gets populated like this so most of the part is done now all that so most of the part is done now all that so most of the part is done now all that is remaining is you need to run a for is remaining is you need to run a for is remaining is you need to run a for Loop and in this for Loop you just need Loop and in this for Loop you just need Loop and in this for Loop you just need to check if this list is actually sorted to check if this list is actually sorted to check if this list is actually sorted so you take up the previous element in a so you take up the previous element in a so you take up the previous element in a in a variable and then run a loop from in a variable and then run a loop from in a variable and then run a loop from the second element all the way up to the the second element all the way up to the the second element all the way up to the end end end at every element you will compare if at every element you will compare if at every element you will compare if this element is larger than the previous this element is larger than the previous this element is larger than the previous value if yes you are going ahead in the value if yes you are going ahead in the value if yes you are going ahead in the correct direction and it is a sorted correct direction and it is a sorted correct direction and it is a sorted lift otherwise at any given moment you lift otherwise at any given moment you lift otherwise at any given moment you change the value of if binary first tree change the value of if binary first tree change the value of if binary first tree to false that means it is not a binary to false that means it is not a binary to false that means it is not a binary first tree and then you will return this first tree and then you will return this first tree and then you will return this value as your answer value as your answer value as your answer there is also one special case in this there is also one special case in this there is also one special case in this problem and that is of duplicate nodes problem and that is of duplicate nodes problem and that is of duplicate nodes what I mean is that you can also have a what I mean is that you can also have a what I mean is that you can also have a test case where you have your tree test case where you have your tree test case where you have your tree something like this something like this something like this so you can see that this value is a so you can see that this value is a so you can see that this value is a duplicate right and when it is a duplicate right and when it is a duplicate right and when it is a duplicate this is once again not a duplicate this is once again not a duplicate this is once again not a binary first tree and to handle this binary first tree and to handle this binary first tree and to handle this scenario I have done a less than or scenario I have done a less than or scenario I have done a less than or equal to sign so even if you find an equal to sign so even if you find an equal to sign so even if you find an equal value then it is not a binary equal value then it is not a binary equal value then it is not a binary first tree right first tree right first tree right so summarizing all of this the time so summarizing all of this the time so summarizing all of this the time complexity of the solution will be order complexity of the solution will be order complexity of the solution will be order of n because you are traversing through of n because you are traversing through of n because you are traversing through the entire tree and the space complexity the entire tree and the space complexity the entire tree and the space complexity of this solution will also be order of n of this solution will also be order of n of this solution will also be order of n because first of all you need a because first of all you need a because first of all you need a recursive stack to iterate through your recursive stack to iterate through your recursive stack to iterate through your entire tree and then you need some space entire tree and then you need some space entire tree and then you need some space to store your list to store your list to store your list I hope I will be able to simplify the I hope I will be able to simplify the I hope I will be able to simplify the problem and its solution for you after problem and its solution for you after problem and its solution for you after my final thoughts I just want to say my final thoughts I just want to say my final thoughts I just want to say that this is one of those problems where that this is one of those problems where that this is one of those problems where different kind of tree traverses different kind of tree traverses different kind of tree traverses actually come in handy you must have actually come in handy you must have actually come in handy you must have wondered why studying in order pre-order wondered why studying in order pre-order wondered why studying in order pre-order post order like where do you actually post order like where do you actually post order like where do you actually eat them eat them eat them so in this so in this so in this in the binary first trade similarly there could be other problems similarly there could be other problems where a pre-order traversal or a post where a pre-order traversal or a post where a pre-order traversal or a post order traversal comes in handy I'll give order traversal comes in handy I'll give order traversal comes in handy I'll give you a hint this is really helpful when you a hint this is really helpful when you a hint this is really helpful when you're solving mathematical expressions you're solving mathematical expressions you're solving mathematical expressions so have you found some problems that so have you found some problems that so have you found some problems that work upon the same idea it's just a hint work upon the same idea it's just a hint work upon the same idea it's just a hint so try to figure it out anyways while so try to figure it out anyways while so try to figure it out anyways while going through this entire video did you going through this entire video did you going through this entire video did you face any problems or have you seen any face any problems or have you seen any face any problems or have you seen any other problems which cannot be solved other problems which cannot be solved other problems which cannot be solved using the level of traversal technique using the level of traversal technique using the level of traversal technique tell me everything in the comment tell me everything in the comment tell me everything in the comment section below and I would love to section below and I would love to section below and I would love to discuss all of them with you discuss all of them with you discuss all of them with you as a reminder if you found this video as a reminder if you found this video as a reminder if you found this video helpful please helpful please helpful please consider subscribing to my channel and consider subscribing to my channel and consider subscribing to my channel and share this video with your friends this share this video with your friends this share this video with your friends this motivates me to make more and more such motivates me to make more and more such motivates me to make more and more such videos where I can simplify programming videos where I can simplify programming videos where I can simplify programming for you also let me know what problems for you also let me know what problems for you also let me know what problems do you want me to follow next until then do you want me to follow next until then do you want me to follow next until then see ya",
+  "segments": [
+    {
+      "start": 2.21,
+      "duration": 0,
+      "text": "I have often seen people getting"
+    },
+    {
+      "start": 2.22,
+      "duration": 0,
+      "text": "I have often seen people getting confused between binary trees and binary"
+    },
+    {
+      "start": 4.49,
+      "duration": 0,
+      "text": "confused between binary trees and binary"
+    },
+    {
+      "start": 4.5,
+      "duration": 0,
+      "text": "confused between binary trees and binary search trees well they are same where"
+    },
+    {
+      "start": 7.309,
+      "duration": 0,
+      "text": "search trees well they are same where"
+    },
+    {
+      "start": 7.319,
+      "duration": 0,
+      "text": "search trees well they are same where each node can have a maximum of two"
+    },
+    {
+      "start": 8.99,
+      "duration": 0,
+      "text": "each node can have a maximum of two"
+    },
+    {
+      "start": 9.0,
+      "duration": 0,
+      "text": "each node can have a maximum of two children but there is a primary"
+    },
+    {
+      "start": 11.03,
+      "duration": 0,
+      "text": "children but there is a primary"
+    },
+    {
+      "start": 11.04,
+      "duration": 0,
+      "text": "children but there is a primary difference between them"
+    },
+    {
+      "start": 12.47,
+      "duration": 0,
+      "text": "difference between them"
+    },
+    {
+      "start": 12.48,
+      "duration": 0,
+      "text": "difference between them in a binary first tree all of the nodes"
+    },
+    {
+      "start": 15.11,
+      "duration": 0,
+      "text": "in a binary first tree all of the nodes"
+    },
+    {
+      "start": 15.12,
+      "duration": 0,
+      "text": "in a binary first tree all of the nodes on the left sub child will be smaller"
+    },
+    {
+      "start": 17.21,
+      "duration": 0,
+      "text": "on the left sub child will be smaller"
+    },
+    {
+      "start": 17.22,
+      "duration": 0,
+      "text": "on the left sub child will be smaller than the root and all of the nodes on"
+    },
+    {
+      "start": 19.609,
+      "duration": 0,
+      "text": "than the root and all of the nodes on"
+    },
+    {
+      "start": 19.619,
+      "duration": 0,
+      "text": "than the root and all of the nodes on the right subtree will be greater than"
+    },
+    {
+      "start": 21.29,
+      "duration": 0,
+      "text": "the right subtree will be greater than"
+    },
+    {
+      "start": 21.3,
+      "duration": 0,
+      "text": "the right subtree will be greater than the root So based upon this idea there"
+    },
+    {
+      "start": 24.71,
+      "duration": 0,
+      "text": "the root So based upon this idea there"
+    },
+    {
+      "start": 24.72,
+      "duration": 0,
+      "text": "the root So based upon this idea there is a problem available on lead code"
+    },
+    {
+      "start": 26.509,
+      "duration": 0,
+      "text": "is a problem available on lead code"
+    },
+    {
+      "start": 26.519,
+      "duration": 0,
+      "text": "is a problem available on lead code where you are given a binary tree and"
+    },
+    {
+      "start": 29.15,
+      "duration": 0,
+      "text": "where you are given a binary tree and"
+    },
+    {
+      "start": 29.16,
+      "duration": 0,
+      "text": "where you are given a binary tree and you have to determine if this is"
+    },
+    {
+      "start": 31.13,
+      "duration": 0,
+      "text": "you have to determine if this is"
+    },
+    {
+      "start": 31.14,
+      "duration": 0,
+      "text": "you have to determine if this is actually a binary first tree or not so"
+    },
+    {
+      "start": 33.41,
+      "duration": 0,
+      "text": "actually a binary first tree or not so"
+    },
+    {
+      "start": 33.42,
+      "duration": 0,
+      "text": "actually a binary first tree or not so let us see what we can do about it Hello"
+    },
+    {
+      "start": 35.09,
+      "duration": 0,
+      "text": "let us see what we can do about it Hello"
+    },
+    {
+      "start": 35.1,
+      "duration": 0,
+      "text": "let us see what we can do about it Hello friends welcome back to my Channel first"
+    },
+    {
+      "start": 37.25,
+      "duration": 0,
+      "text": "friends welcome back to my Channel first"
+    },
+    {
+      "start": 37.26,
+      "duration": 0,
+      "text": "friends welcome back to my Channel first I will explain you the problem statement"
+    },
+    {
+      "start": 38.81,
+      "duration": 0,
+      "text": "I will explain you the problem statement"
+    },
+    {
+      "start": 38.82,
+      "duration": 0,
+      "text": "I will explain you the problem statement and we will look at some summative cases"
+    },
+    {
+      "start": 40.43,
+      "duration": 0,
+      "text": "and we will look at some summative cases"
+    },
+    {
+      "start": 40.44,
+      "duration": 0,
+      "text": "and we will look at some summative cases next we are gonna see why a conventional"
+    },
+    {
+      "start": 43.43,
+      "duration": 0,
+      "text": "next we are gonna see why a conventional"
+    },
+    {
+      "start": 43.44,
+      "duration": 0,
+      "text": "next we are gonna see why a conventional approach will not work for this question"
+    },
+    {
+      "start": 45.11,
+      "duration": 0,
+      "text": "approach will not work for this question"
+    },
+    {
+      "start": 45.12,
+      "duration": 0,
+      "text": "approach will not work for this question and how do you need to take into account"
+    },
+    {
+      "start": 47.45,
+      "duration": 0,
+      "text": "and how do you need to take into account"
+    },
+    {
+      "start": 47.46,
+      "duration": 0,
+      "text": "and how do you need to take into account different kind of tree traverses to"
+    },
+    {
+      "start": 49.91,
+      "duration": 0,
+      "text": "different kind of tree traverses to"
+    },
+    {
+      "start": 49.92,
+      "duration": 0,
+      "text": "different kind of tree traverses to arrive at an efficient solution and then"
+    },
+    {
+      "start": 52.25,
+      "duration": 0,
+      "text": "arrive at an efficient solution and then"
+    },
+    {
+      "start": 52.26,
+      "duration": 0,
+      "text": "arrive at an efficient solution and then as usual we will also do a dry run of"
+    },
+    {
+      "start": 54.41,
+      "duration": 0,
+      "text": "as usual we will also do a dry run of"
+    },
+    {
+      "start": 54.42,
+      "duration": 0,
+      "text": "as usual we will also do a dry run of the code so that you can understand and"
+    },
+    {
+      "start": 55.79,
+      "duration": 0,
+      "text": "the code so that you can understand and"
+    },
+    {
+      "start": 55.8,
+      "duration": 0,
+      "text": "the code so that you can understand and visualize how all of this actually works"
+    },
+    {
+      "start": 57.35,
+      "duration": 0,
+      "text": "visualize how all of this actually works"
+    },
+    {
+      "start": 57.36,
+      "duration": 0,
+      "text": "visualize how all of this actually works in action without further Ado let's get"
+    },
+    {
+      "start": 59.689,
+      "duration": 0,
+      "text": "in action without further Ado let's get"
+    },
+    {
+      "start": 59.699,
+      "duration": 0,
+      "text": "in action without further Ado let's get started"
+    },
+    {
+      "start": 65.45,
+      "duration": 0,
+      "text": "so first of all let's make sure that we"
+    },
+    {
+      "start": 65.46,
+      "duration": 0,
+      "text": "so first of all let's make sure that we are understanding this problem statement"
+    },
+    {
+      "start": 66.71,
+      "duration": 0,
+      "text": "are understanding this problem statement"
+    },
+    {
+      "start": 66.72,
+      "duration": 0,
+      "text": "are understanding this problem statement correctly in this problem you are given"
+    },
+    {
+      "start": 68.99,
+      "duration": 0,
+      "text": "correctly in this problem you are given"
+    },
+    {
+      "start": 69.0,
+      "duration": 0,
+      "text": "correctly in this problem you are given a binary tree and you have to determine"
+    },
+    {
+      "start": 71.57,
+      "duration": 0,
+      "text": "a binary tree and you have to determine"
+    },
+    {
+      "start": 71.58,
+      "duration": 0,
+      "text": "a binary tree and you have to determine if it is a binary search tree or not"
+    },
+    {
+      "start": 73.85,
+      "duration": 0,
+      "text": "if it is a binary search tree or not"
+    },
+    {
+      "start": 73.86,
+      "duration": 0,
+      "text": "if it is a binary search tree or not okay so what is the primary difference"
+    },
+    {
+      "start": 76.67,
+      "duration": 0,
+      "text": "okay so what is the primary difference"
+    },
+    {
+      "start": 76.68,
+      "duration": 0,
+      "text": "okay so what is the primary difference between a binary tree and a binary"
+    },
+    {
+      "start": 78.469,
+      "duration": 0,
+      "text": "between a binary tree and a binary"
+    },
+    {
+      "start": 78.479,
+      "duration": 0,
+      "text": "between a binary tree and a binary search tree"
+    },
+    {
+      "start": 79.55,
+      "duration": 0,
+      "text": "search tree"
+    },
+    {
+      "start": 79.56,
+      "duration": 0,
+      "text": "search tree well the common factor is that each node"
+    },
+    {
+      "start": 82.60900000000001,
+      "duration": 0,
+      "text": "well the common factor is that each node"
+    },
+    {
+      "start": 82.619,
+      "duration": 0,
+      "text": "well the common factor is that each node can have a maximum of two children right"
+    },
+    {
+      "start": 84.77,
+      "duration": 0,
+      "text": "can have a maximum of two children right"
+    },
+    {
+      "start": 84.78,
+      "duration": 0,
+      "text": "can have a maximum of two children right and hence the name binary but in a"
+    },
+    {
+      "start": 87.649,
+      "duration": 0,
+      "text": "and hence the name binary but in a"
+    },
+    {
+      "start": 87.65899999999999,
+      "duration": 0,
+      "text": "and hence the name binary but in a binary search tree all of the nodes on"
+    },
+    {
+      "start": 90.17,
+      "duration": 0,
+      "text": "binary search tree all of the nodes on"
+    },
+    {
+      "start": 90.18,
+      "duration": 0,
+      "text": "binary search tree all of the nodes on the left tree will be smaller and all of"
+    },
+    {
+      "start": 92.63,
+      "duration": 0,
+      "text": "the left tree will be smaller and all of"
+    },
+    {
+      "start": 92.64,
+      "duration": 0,
+      "text": "the left tree will be smaller and all of the nodes on the right Factory they will"
+    },
+    {
+      "start": 94.91,
+      "duration": 0,
+      "text": "the nodes on the right Factory they will"
+    },
+    {
+      "start": 94.92,
+      "duration": 0,
+      "text": "the nodes on the right Factory they will be larger than the root node correct and"
+    },
+    {
+      "start": 97.789,
+      "duration": 0,
+      "text": "be larger than the root node correct and"
+    },
+    {
+      "start": 97.799,
+      "duration": 0,
+      "text": "be larger than the root node correct and that condition is true for each and"
+    },
+    {
+      "start": 100.37,
+      "duration": 0,
+      "text": "that condition is true for each and"
+    },
+    {
+      "start": 100.38,
+      "duration": 0,
+      "text": "that condition is true for each and every node in the binary tree right so"
+    },
+    {
+      "start": 103.429,
+      "duration": 0,
+      "text": "every node in the binary tree right so"
+    },
+    {
+      "start": 103.439,
+      "duration": 0,
+      "text": "every node in the binary tree right so technically you can say that every"
+    },
+    {
+      "start": 105.649,
+      "duration": 0,
+      "text": "technically you can say that every"
+    },
+    {
+      "start": 105.65899999999999,
+      "duration": 0,
+      "text": "technically you can say that every binary search tree is a binary tree but"
+    },
+    {
+      "start": 108.22999999999999,
+      "duration": 0,
+      "text": "binary search tree is a binary tree but"
+    },
+    {
+      "start": 108.24000000000001,
+      "duration": 0,
+      "text": "binary search tree is a binary tree but not the other way around so let us"
+    },
+    {
+      "start": 110.45,
+      "duration": 0,
+      "text": "not the other way around so let us"
+    },
+    {
+      "start": 110.46000000000001,
+      "duration": 0,
+      "text": "not the other way around so let us understand this with two example test"
+    },
+    {
+      "start": 112.429,
+      "duration": 0,
+      "text": "understand this with two example test"
+    },
+    {
+      "start": 112.439,
+      "duration": 0,
+      "text": "understand this with two example test cases for example in a test case number"
+    },
+    {
+      "start": 114.88900000000001,
+      "duration": 0,
+      "text": "cases for example in a test case number"
+    },
+    {
+      "start": 114.899,
+      "duration": 0,
+      "text": "cases for example in a test case number one if you look at some of these nodes"
+    },
+    {
+      "start": 116.81,
+      "duration": 0,
+      "text": "one if you look at some of these nodes"
+    },
+    {
+      "start": 116.82,
+      "duration": 0,
+      "text": "one if you look at some of these nodes for example when I look at node number"
+    },
+    {
+      "start": 118.72999999999999,
+      "duration": 0,
+      "text": "for example when I look at node number"
+    },
+    {
+      "start": 118.74000000000001,
+      "duration": 0,
+      "text": "for example when I look at node number five then on the left I have a smaller"
+    },
+    {
+      "start": 121.49,
+      "duration": 0,
+      "text": "five then on the left I have a smaller"
+    },
+    {
+      "start": 121.5,
+      "duration": 0,
+      "text": "five then on the left I have a smaller node that is one and on the right I have"
+    },
+    {
+      "start": 123.77,
+      "duration": 0,
+      "text": "node that is one and on the right I have"
+    },
+    {
+      "start": 123.78,
+      "duration": 0,
+      "text": "node that is one and on the right I have a larger node that is 4. so this node is"
+    },
+    {
+      "start": 127.069,
+      "duration": 0,
+      "text": "a larger node that is 4. so this node is"
+    },
+    {
+      "start": 127.079,
+      "duration": 0,
+      "text": "a larger node that is 4. so this node is satisfying the criteria of a binary"
+    },
+    {
+      "start": 128.63,
+      "duration": 0,
+      "text": "satisfying the criteria of a binary"
+    },
+    {
+      "start": 128.64,
+      "duration": 0,
+      "text": "satisfying the criteria of a binary search tree correct but for this"
+    },
+    {
+      "start": 131.69,
+      "duration": 0,
+      "text": "search tree correct but for this"
+    },
+    {
+      "start": 131.7,
+      "duration": 0,
+      "text": "search tree correct but for this complete tree to be a binary first tree"
+    },
+    {
+      "start": 133.79,
+      "duration": 0,
+      "text": "complete tree to be a binary first tree"
+    },
+    {
+      "start": 133.8,
+      "duration": 0,
+      "text": "complete tree to be a binary first tree each of these nodes should satisfy this"
+    },
+    {
+      "start": 136.43,
+      "duration": 0,
+      "text": "each of these nodes should satisfy this"
+    },
+    {
+      "start": 136.44,
+      "duration": 0,
+      "text": "each of these nodes should satisfy this criteria"
+    },
+    {
+      "start": 137.449,
+      "duration": 0,
+      "text": "criteria"
+    },
+    {
+      "start": 137.459,
+      "duration": 0,
+      "text": "criteria if you look at this node with the value"
+    },
+    {
+      "start": 139.67000000000002,
+      "duration": 0,
+      "text": "if you look at this node with the value"
+    },
+    {
+      "start": 139.68,
+      "duration": 0,
+      "text": "if you look at this node with the value 3"
+    },
+    {
+      "start": 140.51,
+      "duration": 0,
+      "text": "3"
+    },
+    {
+      "start": 140.52,
+      "duration": 0,
+      "text": "3 on the left I have a larger value right"
+    },
+    {
+      "start": 142.67000000000002,
+      "duration": 0,
+      "text": "on the left I have a larger value right"
+    },
+    {
+      "start": 142.68,
+      "duration": 0,
+      "text": "on the left I have a larger value right and that is 5 and on the right I have a"
+    },
+    {
+      "start": 145.25,
+      "duration": 0,
+      "text": "and that is 5 and on the right I have a"
+    },
+    {
+      "start": 145.26,
+      "duration": 0,
+      "text": "and that is 5 and on the right I have a smaller value and that is 2. so this"
+    },
+    {
+      "start": 148.01,
+      "duration": 0,
+      "text": "smaller value and that is 2. so this"
+    },
+    {
+      "start": 148.02,
+      "duration": 0,
+      "text": "smaller value and that is 2. so this means that this tree is not a binary"
+    },
+    {
+      "start": 150.29,
+      "duration": 0,
+      "text": "means that this tree is not a binary"
+    },
+    {
+      "start": 150.3,
+      "duration": 0,
+      "text": "means that this tree is not a binary first tree and in this scenario you have"
+    },
+    {
+      "start": 153.05,
+      "duration": 0,
+      "text": "first tree and in this scenario you have"
+    },
+    {
+      "start": 153.06,
+      "duration": 0,
+      "text": "first tree and in this scenario you have to return no as your answer correct"
+    },
+    {
+      "start": 156.29,
+      "duration": 0,
+      "text": "to return no as your answer correct"
+    },
+    {
+      "start": 156.3,
+      "duration": 0,
+      "text": "to return no as your answer correct in a second test case you can see that"
+    },
+    {
+      "start": 158.449,
+      "duration": 0,
+      "text": "in a second test case you can see that"
+    },
+    {
+      "start": 158.459,
+      "duration": 0,
+      "text": "in a second test case you can see that in all of our nodes wherever we go on"
+    },
+    {
+      "start": 161.57,
+      "duration": 0,
+      "text": "in all of our nodes wherever we go on"
+    },
+    {
+      "start": 161.57999999999998,
+      "duration": 0,
+      "text": "in all of our nodes wherever we go on the left I have a smaller element and on"
+    },
+    {
+      "start": 163.97,
+      "duration": 0,
+      "text": "the left I have a smaller element and on"
+    },
+    {
+      "start": 163.98,
+      "duration": 0,
+      "text": "the left I have a smaller element and on the right I have a larger element even"
+    },
+    {
+      "start": 166.19,
+      "duration": 0,
+      "text": "the right I have a larger element even"
+    },
+    {
+      "start": 166.2,
+      "duration": 0,
+      "text": "the right I have a larger element even if you look at this node number nine"
+    },
+    {
+      "start": 168.05,
+      "duration": 0,
+      "text": "if you look at this node number nine"
+    },
+    {
+      "start": 168.06,
+      "duration": 0,
+      "text": "if you look at this node number nine then all of these nodes they are smaller"
+    },
+    {
+      "start": 171.11,
+      "duration": 0,
+      "text": "then all of these nodes they are smaller"
+    },
+    {
+      "start": 171.12,
+      "duration": 0,
+      "text": "then all of these nodes they are smaller than 9 correct and if you look at node"
+    },
+    {
+      "start": 173.50900000000001,
+      "duration": 0,
+      "text": "than 9 correct and if you look at node"
+    },
+    {
+      "start": 173.519,
+      "duration": 0,
+      "text": "than 9 correct and if you look at node number 11 all the nodes in the left tree"
+    },
+    {
+      "start": 176.15,
+      "duration": 0,
+      "text": "number 11 all the nodes in the left tree"
+    },
+    {
+      "start": 176.16,
+      "duration": 0,
+      "text": "number 11 all the nodes in the left tree are smaller than 11 and all the nodes in"
+    },
+    {
+      "start": 178.85,
+      "duration": 0,
+      "text": "are smaller than 11 and all the nodes in"
+    },
+    {
+      "start": 178.86,
+      "duration": 0,
+      "text": "are smaller than 11 and all the nodes in the right tree are larger than 11. so"
+    },
+    {
+      "start": 181.67,
+      "duration": 0,
+      "text": "the right tree are larger than 11. so"
+    },
+    {
+      "start": 181.68,
+      "duration": 0,
+      "text": "the right tree are larger than 11. so you can see that this property is true"
+    },
+    {
+      "start": 184.00900000000001,
+      "duration": 0,
+      "text": "you can see that this property is true"
+    },
+    {
+      "start": 184.019,
+      "duration": 0,
+      "text": "you can see that this property is true for each and every node in this binary"
+    },
+    {
+      "start": 186.41,
+      "duration": 0,
+      "text": "for each and every node in this binary"
+    },
+    {
+      "start": 186.42,
+      "duration": 0,
+      "text": "for each and every node in this binary tree when such a condition is true you"
+    },
+    {
+      "start": 189.35,
+      "duration": 0,
+      "text": "tree when such a condition is true you"
+    },
+    {
+      "start": 189.36,
+      "duration": 0,
+      "text": "tree when such a condition is true you can say that okay this binary tree is"
+    },
+    {
+      "start": 191.809,
+      "duration": 0,
+      "text": "can say that okay this binary tree is"
+    },
+    {
+      "start": 191.819,
+      "duration": 0,
+      "text": "can say that okay this binary tree is indeed a binary search tree"
+    },
+    {
+      "start": 193.91,
+      "duration": 0,
+      "text": "indeed a binary search tree"
+    },
+    {
+      "start": 193.92,
+      "duration": 0,
+      "text": "indeed a binary search tree so for this particular test case you"
+    },
+    {
+      "start": 196.13,
+      "duration": 0,
+      "text": "so for this particular test case you"
+    },
+    {
+      "start": 196.14,
+      "duration": 0,
+      "text": "so for this particular test case you will return yes as your answer correct"
+    },
+    {
+      "start": 199.13,
+      "duration": 0,
+      "text": "will return yes as your answer correct"
+    },
+    {
+      "start": 199.14,
+      "duration": 0,
+      "text": "will return yes as your answer correct so now if you feel that you have"
+    },
+    {
+      "start": 200.869,
+      "duration": 0,
+      "text": "so now if you feel that you have"
+    },
+    {
+      "start": 200.879,
+      "duration": 0,
+      "text": "so now if you feel that you have understood the problem statement even"
+    },
+    {
+      "start": 202.25,
+      "duration": 0,
+      "text": "understood the problem statement even"
+    },
+    {
+      "start": 202.26,
+      "duration": 0,
+      "text": "understood the problem statement even better stop the video right over here"
+    },
+    {
+      "start": 204.35,
+      "duration": 0,
+      "text": "better stop the video right over here"
+    },
+    {
+      "start": 204.36,
+      "duration": 0,
+      "text": "better stop the video right over here and try out the problem on your own"
+    },
+    {
+      "start": 206.03,
+      "duration": 0,
+      "text": "and try out the problem on your own"
+    },
+    {
+      "start": 206.04,
+      "duration": 0,
+      "text": "and try out the problem on your own first otherwise let us type into the"
+    },
+    {
+      "start": 208.369,
+      "duration": 0,
+      "text": "first otherwise let us type into the"
+    },
+    {
+      "start": 208.379,
+      "duration": 0,
+      "text": "first otherwise let us type into the solution"
+    },
+    {
+      "start": 209.39,
+      "duration": 0,
+      "text": "solution"
+    },
+    {
+      "start": 209.4,
+      "duration": 0,
+      "text": "solution if you're familiar with some of the tree"
+    },
+    {
+      "start": 211.19,
+      "duration": 0,
+      "text": "if you're familiar with some of the tree"
+    },
+    {
+      "start": 211.2,
+      "duration": 0,
+      "text": "if you're familiar with some of the tree traverses and some of the problems that"
+    },
+    {
+      "start": 213.17000000000002,
+      "duration": 0,
+      "text": "traverses and some of the problems that"
+    },
+    {
+      "start": 213.18,
+      "duration": 0,
+      "text": "traverses and some of the problems that I have been solving on trees I always"
+    },
+    {
+      "start": 215.27,
+      "duration": 0,
+      "text": "I have been solving on trees I always"
+    },
+    {
+      "start": 215.28,
+      "duration": 0,
+      "text": "I have been solving on trees I always recommend that a level order traversal"
+    },
+    {
+      "start": 217.07,
+      "duration": 0,
+      "text": "recommend that a level order traversal"
+    },
+    {
+      "start": 217.07999999999998,
+      "duration": 0,
+      "text": "recommend that a level order traversal technique is always your friend because"
+    },
+    {
+      "start": 219.11,
+      "duration": 0,
+      "text": "technique is always your friend because"
+    },
+    {
+      "start": 219.12,
+      "duration": 0,
+      "text": "technique is always your friend because that helps you to iterate your tree"
+    },
+    {
+      "start": 221.57,
+      "duration": 0,
+      "text": "that helps you to iterate your tree"
+    },
+    {
+      "start": 221.57999999999998,
+      "duration": 0,
+      "text": "that helps you to iterate your tree iteratively right one step at a time but"
+    },
+    {
+      "start": 224.39,
+      "duration": 0,
+      "text": "iteratively right one step at a time but"
+    },
+    {
+      "start": 224.4,
+      "duration": 0,
+      "text": "iteratively right one step at a time but in such a scenario this level of a"
+    },
+    {
+      "start": 226.97,
+      "duration": 0,
+      "text": "in such a scenario this level of a"
+    },
+    {
+      "start": 226.98,
+      "duration": 0,
+      "text": "in such a scenario this level of a traversal technique might not be very"
+    },
+    {
+      "start": 228.47,
+      "duration": 0,
+      "text": "traversal technique might not be very"
+    },
+    {
+      "start": 228.48,
+      "duration": 0,
+      "text": "traversal technique might not be very handy why is that so for one moment you"
+    },
+    {
+      "start": 231.35,
+      "duration": 0,
+      "text": "handy why is that so for one moment you"
+    },
+    {
+      "start": 231.36,
+      "duration": 0,
+      "text": "handy why is that so for one moment you can feel that okay what I can do is I"
+    },
+    {
+      "start": 233.27,
+      "duration": 0,
+      "text": "can feel that okay what I can do is I"
+    },
+    {
+      "start": 233.28,
+      "duration": 0,
+      "text": "can feel that okay what I can do is I can start doing one level at a time and"
+    },
+    {
+      "start": 236.089,
+      "duration": 0,
+      "text": "can start doing one level at a time and"
+    },
+    {
+      "start": 236.099,
+      "duration": 0,
+      "text": "can start doing one level at a time and then for every node that I encounter I"
+    },
+    {
+      "start": 238.61,
+      "duration": 0,
+      "text": "then for every node that I encounter I"
+    },
+    {
+      "start": 238.62,
+      "duration": 0,
+      "text": "then for every node that I encounter I can check if the left node is smaller"
+    },
+    {
+      "start": 240.53,
+      "duration": 0,
+      "text": "can check if the left node is smaller"
+    },
+    {
+      "start": 240.54,
+      "duration": 0,
+      "text": "can check if the left node is smaller and the right node is larger correct and"
+    },
+    {
+      "start": 243.289,
+      "duration": 0,
+      "text": "and the right node is larger correct and"
+    },
+    {
+      "start": 243.299,
+      "duration": 0,
+      "text": "and the right node is larger correct and if this is true for every node it should"
+    },
+    {
+      "start": 245.449,
+      "duration": 0,
+      "text": "if this is true for every node it should"
+    },
+    {
+      "start": 245.459,
+      "duration": 0,
+      "text": "if this is true for every node it should be a binary first tree correct so what"
+    },
+    {
+      "start": 248.27,
+      "duration": 0,
+      "text": "be a binary first tree correct so what"
+    },
+    {
+      "start": 248.28,
+      "duration": 0,
+      "text": "be a binary first tree correct so what you will do is okay you can say that"
+    },
+    {
+      "start": 249.77,
+      "duration": 0,
+      "text": "you will do is okay you can say that"
+    },
+    {
+      "start": 249.78,
+      "duration": 0,
+      "text": "you will do is okay you can say that okay you start traversing you see the"
+    },
+    {
+      "start": 251.449,
+      "duration": 0,
+      "text": "okay you start traversing you see the"
+    },
+    {
+      "start": 251.459,
+      "duration": 0,
+      "text": "okay you start traversing you see the value 11 and then you see okay 9 is on"
+    },
+    {
+      "start": 254.03,
+      "duration": 0,
+      "text": "value 11 and then you see okay 9 is on"
+    },
+    {
+      "start": 254.04,
+      "duration": 0,
+      "text": "value 11 and then you see okay 9 is on the left and that is smaller 15 is on"
+    },
+    {
+      "start": 255.89,
+      "duration": 0,
+      "text": "the left and that is smaller 15 is on"
+    },
+    {
+      "start": 255.9,
+      "duration": 0,
+      "text": "the left and that is smaller 15 is on the right and that is larger so this"
+    },
+    {
+      "start": 258.17,
+      "duration": 0,
+      "text": "the right and that is larger so this"
+    },
+    {
+      "start": 258.18,
+      "duration": 0,
+      "text": "the right and that is larger so this satisfies your criteria right now what"
+    },
+    {
+      "start": 260.87,
+      "duration": 0,
+      "text": "satisfies your criteria right now what"
+    },
+    {
+      "start": 260.88,
+      "duration": 0,
+      "text": "satisfies your criteria right now what you're going to do is you will move on"
+    },
+    {
+      "start": 262.069,
+      "duration": 0,
+      "text": "you're going to do is you will move on"
+    },
+    {
+      "start": 262.079,
+      "duration": 0,
+      "text": "you're going to do is you will move on to the second level in the second level"
+    },
+    {
+      "start": 264.23,
+      "duration": 0,
+      "text": "to the second level in the second level"
+    },
+    {
+      "start": 264.24,
+      "duration": 0,
+      "text": "to the second level in the second level you see the node 9 and then on the left"
+    },
+    {
+      "start": 266.81,
+      "duration": 0,
+      "text": "you see the node 9 and then on the left"
+    },
+    {
+      "start": 266.82,
+      "duration": 0,
+      "text": "you see the node 9 and then on the left you see node 3 which is smaller on the"
+    },
+    {
+      "start": 269.51,
+      "duration": 0,
+      "text": "you see node 3 which is smaller on the"
+    },
+    {
+      "start": 269.52,
+      "duration": 0,
+      "text": "you see node 3 which is smaller on the right you don't have anything so that's"
+    },
+    {
+      "start": 271.07,
+      "duration": 0,
+      "text": "right you don't have anything so that's"
+    },
+    {
+      "start": 271.08,
+      "duration": 0,
+      "text": "right you don't have anything so that's fine then you see node 15 on the left"
+    },
+    {
+      "start": 273.95,
+      "duration": 0,
+      "text": "fine then you see node 15 on the left"
+    },
+    {
+      "start": 273.96,
+      "duration": 0,
+      "text": "fine then you see node 15 on the left you don't have anything and on the right"
+    },
+    {
+      "start": 275.689,
+      "duration": 0,
+      "text": "you don't have anything and on the right"
+    },
+    {
+      "start": 275.699,
+      "duration": 0,
+      "text": "you don't have anything and on the right you have 17 and that is larger okay fine"
+    },
+    {
+      "start": 278.21,
+      "duration": 0,
+      "text": "you have 17 and that is larger okay fine"
+    },
+    {
+      "start": 278.22,
+      "duration": 0,
+      "text": "you have 17 and that is larger okay fine so what you're going to do is you will"
+    },
+    {
+      "start": 279.65,
+      "duration": 0,
+      "text": "so what you're going to do is you will"
+    },
+    {
+      "start": 279.65999999999997,
+      "duration": 0,
+      "text": "so what you're going to do is you will do this for the next level and then the"
+    },
+    {
+      "start": 280.969,
+      "duration": 0,
+      "text": "do this for the next level and then the"
+    },
+    {
+      "start": 280.979,
+      "duration": 0,
+      "text": "do this for the next level and then the next level and you can say that okay"
+    },
+    {
+      "start": 282.83,
+      "duration": 0,
+      "text": "next level and you can say that okay"
+    },
+    {
+      "start": 282.84000000000003,
+      "duration": 0,
+      "text": "next level and you can say that okay looks good with a level Auto transfer"
+    },
+    {
+      "start": 285.05,
+      "duration": 0,
+      "text": "looks good with a level Auto transfer"
+    },
+    {
+      "start": 285.06,
+      "duration": 0,
+      "text": "looks good with a level Auto transfer technique I was able to say that hey"
+    },
+    {
+      "start": 286.73,
+      "duration": 0,
+      "text": "technique I was able to say that hey"
+    },
+    {
+      "start": 286.74,
+      "duration": 0,
+      "text": "technique I was able to say that hey this tree was a binary first tree but"
+    },
+    {
+      "start": 289.07,
+      "duration": 0,
+      "text": "this tree was a binary first tree but"
+    },
+    {
+      "start": 289.08,
+      "duration": 0,
+      "text": "this tree was a binary first tree but wait a minute what happens if I add one"
+    },
+    {
+      "start": 291.89,
+      "duration": 0,
+      "text": "wait a minute what happens if I add one"
+    },
+    {
+      "start": 291.9,
+      "duration": 0,
+      "text": "wait a minute what happens if I add one node in this binary tree that looks"
+    },
+    {
+      "start": 293.99,
+      "duration": 0,
+      "text": "node in this binary tree that looks"
+    },
+    {
+      "start": 294.0,
+      "duration": 0,
+      "text": "node in this binary tree that looks something like this"
+    },
+    {
+      "start": 295.249,
+      "duration": 0,
+      "text": "something like this"
+    },
+    {
+      "start": 295.259,
+      "duration": 0,
+      "text": "something like this now what do you do if you start doing"
+    },
+    {
+      "start": 297.65,
+      "duration": 0,
+      "text": "now what do you do if you start doing"
+    },
+    {
+      "start": 297.65999999999997,
+      "duration": 0,
+      "text": "now what do you do if you start doing your level of rehearsal technique again"
+    },
+    {
+      "start": 299.09000000000003,
+      "duration": 0,
+      "text": "your level of rehearsal technique again"
+    },
+    {
+      "start": 299.1,
+      "duration": 0,
+      "text": "your level of rehearsal technique again when you look at node 11. on the left"
+    },
+    {
+      "start": 301.73,
+      "duration": 0,
+      "text": "when you look at node 11. on the left"
+    },
+    {
+      "start": 301.74,
+      "duration": 0,
+      "text": "when you look at node 11. on the left you have a smaller node 9 and on the"
+    },
+    {
+      "start": 303.83,
+      "duration": 0,
+      "text": "you have a smaller node 9 and on the"
+    },
+    {
+      "start": 303.84,
+      "duration": 0,
+      "text": "you have a smaller node 9 and on the right you have a greater node 15. so far"
+    },
+    {
+      "start": 305.57,
+      "duration": 0,
+      "text": "right you have a greater node 15. so far"
+    },
+    {
+      "start": 305.58,
+      "duration": 0,
+      "text": "right you have a greater node 15. so far so good"
+    },
+    {
+      "start": 306.59,
+      "duration": 0,
+      "text": "so good"
+    },
+    {
+      "start": 306.6,
+      "duration": 0,
+      "text": "so good the nine also your condition will be"
+    },
+    {
+      "start": 308.27,
+      "duration": 0,
+      "text": "the nine also your condition will be"
+    },
+    {
+      "start": 308.28,
+      "duration": 0,
+      "text": "the nine also your condition will be satisfied"
+    },
+    {
+      "start": 309.29,
+      "duration": 0,
+      "text": "satisfied"
+    },
+    {
+      "start": 309.3,
+      "duration": 0,
+      "text": "satisfied and when you come at 15 and you look at"
+    },
+    {
+      "start": 311.749,
+      "duration": 0,
+      "text": "and when you come at 15 and you look at"
+    },
+    {
+      "start": 311.759,
+      "duration": 0,
+      "text": "and when you come at 15 and you look at the left notes and the right node of 15."
+    },
+    {
+      "start": 314.33,
+      "duration": 0,
+      "text": "the left notes and the right node of 15."
+    },
+    {
+      "start": 314.34,
+      "duration": 0,
+      "text": "the left notes and the right node of 15. the left node is 10 that is smaller than"
+    },
+    {
+      "start": 316.49,
+      "duration": 0,
+      "text": "the left node is 10 that is smaller than"
+    },
+    {
+      "start": 316.5,
+      "duration": 0,
+      "text": "the left node is 10 that is smaller than 15 so that is good and the right node is"
+    },
+    {
+      "start": 318.95,
+      "duration": 0,
+      "text": "15 so that is good and the right node is"
+    },
+    {
+      "start": 318.96,
+      "duration": 0,
+      "text": "15 so that is good and the right node is 17 and that is greater than 15. so this"
+    },
+    {
+      "start": 322.01,
+      "duration": 0,
+      "text": "17 and that is greater than 15. so this"
+    },
+    {
+      "start": 322.02,
+      "duration": 0,
+      "text": "17 and that is greater than 15. so this node kind of satisfy the criteria that"
+    },
+    {
+      "start": 324.05,
+      "duration": 0,
+      "text": "node kind of satisfy the criteria that"
+    },
+    {
+      "start": 324.06,
+      "duration": 0,
+      "text": "node kind of satisfy the criteria that the left child is smaller and the right"
+    },
+    {
+      "start": 325.49,
+      "duration": 0,
+      "text": "the left child is smaller and the right"
+    },
+    {
+      "start": 325.5,
+      "duration": 0,
+      "text": "the left child is smaller and the right child is greater"
+    },
+    {
+      "start": 326.81,
+      "duration": 0,
+      "text": "child is greater"
+    },
+    {
+      "start": 326.82,
+      "duration": 0,
+      "text": "child is greater but when you look at this entire tree in"
+    },
+    {
+      "start": 329.33,
+      "duration": 0,
+      "text": "but when you look at this entire tree in"
+    },
+    {
+      "start": 329.34,
+      "duration": 0,
+      "text": "but when you look at this entire tree in general then all of these nodes they"
+    },
+    {
+      "start": 332.99,
+      "duration": 0,
+      "text": "general then all of these nodes they"
+    },
+    {
+      "start": 333.0,
+      "duration": 0,
+      "text": "general then all of these nodes they should be greater than 11 right but you"
+    },
+    {
+      "start": 335.39,
+      "duration": 0,
+      "text": "should be greater than 11 right but you"
+    },
+    {
+      "start": 335.4,
+      "duration": 0,
+      "text": "should be greater than 11 right but you can see that 10 is smaller than 11. so"
+    },
+    {
+      "start": 338.39,
+      "duration": 0,
+      "text": "can see that 10 is smaller than 11. so"
+    },
+    {
+      "start": 338.4,
+      "duration": 0,
+      "text": "can see that 10 is smaller than 11. so this particular tree this will not be a"
+    },
+    {
+      "start": 341.029,
+      "duration": 0,
+      "text": "this particular tree this will not be a"
+    },
+    {
+      "start": 341.039,
+      "duration": 0,
+      "text": "this particular tree this will not be a binary first tree anymore right"
+    },
+    {
+      "start": 343.55,
+      "duration": 0,
+      "text": "binary first tree anymore right"
+    },
+    {
+      "start": 343.56,
+      "duration": 0,
+      "text": "binary first tree anymore right so now what do you do you may feel that"
+    },
+    {
+      "start": 345.71,
+      "duration": 0,
+      "text": "so now what do you do you may feel that"
+    },
+    {
+      "start": 345.72,
+      "duration": 0,
+      "text": "so now what do you do you may feel that okay you have to keep a track of the"
+    },
+    {
+      "start": 347.45,
+      "duration": 0,
+      "text": "okay you have to keep a track of the"
+    },
+    {
+      "start": 347.46,
+      "duration": 0,
+      "text": "okay you have to keep a track of the maximum element and the minimum element"
+    },
+    {
+      "start": 349.01,
+      "duration": 0,
+      "text": "maximum element and the minimum element"
+    },
+    {
+      "start": 349.02,
+      "duration": 0,
+      "text": "maximum element and the minimum element and then somehow you can see that the"
+    },
+    {
+      "start": 351.17,
+      "duration": 0,
+      "text": "and then somehow you can see that the"
+    },
+    {
+      "start": 351.18,
+      "duration": 0,
+      "text": "and then somehow you can see that the solution is getting very very complex so"
+    },
+    {
+      "start": 353.629,
+      "duration": 0,
+      "text": "solution is getting very very complex so"
+    },
+    {
+      "start": 353.639,
+      "duration": 0,
+      "text": "solution is getting very very complex so that is why a traditional technique of"
+    },
+    {
+      "start": 356.09000000000003,
+      "duration": 0,
+      "text": "that is why a traditional technique of"
+    },
+    {
+      "start": 356.1,
+      "duration": 0,
+      "text": "that is why a traditional technique of doing level order traversals will not"
+    },
+    {
+      "start": 358.189,
+      "duration": 0,
+      "text": "doing level order traversals will not"
+    },
+    {
+      "start": 358.199,
+      "duration": 0,
+      "text": "doing level order traversals will not work in the scenario we have to think"
+    },
+    {
+      "start": 360.23,
+      "duration": 0,
+      "text": "work in the scenario we have to think"
+    },
+    {
+      "start": 360.24,
+      "duration": 0,
+      "text": "work in the scenario we have to think something else"
+    },
+    {
+      "start": 361.49,
+      "duration": 0,
+      "text": "something else"
+    },
+    {
+      "start": 361.5,
+      "duration": 0,
+      "text": "something else other than the level of traversal"
+    },
+    {
+      "start": 362.93,
+      "duration": 0,
+      "text": "other than the level of traversal"
+    },
+    {
+      "start": 362.94,
+      "duration": 0,
+      "text": "other than the level of traversal techniques what other techniques do we"
+    },
+    {
+      "start": 364.73,
+      "duration": 0,
+      "text": "techniques what other techniques do we"
+    },
+    {
+      "start": 364.74,
+      "duration": 0,
+      "text": "techniques what other techniques do we know about"
+    },
+    {
+      "start": 366.05,
+      "duration": 0,
+      "text": "know about"
+    },
+    {
+      "start": 366.06,
+      "duration": 0,
+      "text": "know about let us do a quick recap about them so"
+    },
+    {
+      "start": 368.749,
+      "duration": 0,
+      "text": "let us do a quick recap about them so"
+    },
+    {
+      "start": 368.759,
+      "duration": 0,
+      "text": "let us do a quick recap about them so let us say I have this generic tree in"
+    },
+    {
+      "start": 370.969,
+      "duration": 0,
+      "text": "let us say I have this generic tree in"
+    },
+    {
+      "start": 370.979,
+      "duration": 0,
+      "text": "let us say I have this generic tree in front of me where I have a root and on"
+    },
+    {
+      "start": 374.45,
+      "duration": 0,
+      "text": "front of me where I have a root and on"
+    },
+    {
+      "start": 374.46,
+      "duration": 0,
+      "text": "front of me where I have a root and on the left I will have its entire left"
+    },
+    {
+      "start": 376.31,
+      "duration": 0,
+      "text": "the left I will have its entire left"
+    },
+    {
+      "start": 376.32,
+      "duration": 0,
+      "text": "the left I will have its entire left subtree and on the right I will have its"
+    },
+    {
+      "start": 379.37,
+      "duration": 0,
+      "text": "subtree and on the right I will have its"
+    },
+    {
+      "start": 379.38,
+      "duration": 0,
+      "text": "subtree and on the right I will have its entire right subtree"
+    },
+    {
+      "start": 380.749,
+      "duration": 0,
+      "text": "entire right subtree"
+    },
+    {
+      "start": 380.759,
+      "duration": 0,
+      "text": "entire right subtree so this is a complete Tree in general"
+    },
+    {
+      "start": 382.85,
+      "duration": 0,
+      "text": "so this is a complete Tree in general"
+    },
+    {
+      "start": 382.86,
+      "duration": 0,
+      "text": "so this is a complete Tree in general but right now I have just represented it"
+    },
+    {
+      "start": 385.189,
+      "duration": 0,
+      "text": "but right now I have just represented it"
+    },
+    {
+      "start": 385.199,
+      "duration": 0,
+      "text": "but right now I have just represented it with small annotations correct now what"
+    },
+    {
+      "start": 388.969,
+      "duration": 0,
+      "text": "with small annotations correct now what"
+    },
+    {
+      "start": 388.979,
+      "duration": 0,
+      "text": "with small annotations correct now what are the three techniques that we know"
+    },
+    {
+      "start": 390.35,
+      "duration": 0,
+      "text": "are the three techniques that we know"
+    },
+    {
+      "start": 390.36,
+      "duration": 0,
+      "text": "are the three techniques that we know about we know about a pre-order"
+    },
+    {
+      "start": 392.39,
+      "duration": 0,
+      "text": "about we know about a pre-order"
+    },
+    {
+      "start": 392.4,
+      "duration": 0,
+      "text": "about we know about a pre-order traversal in order traversal and a post"
+    },
+    {
+      "start": 394.07,
+      "duration": 0,
+      "text": "traversal in order traversal and a post"
+    },
+    {
+      "start": 394.08,
+      "duration": 0,
+      "text": "traversal in order traversal and a post auditor rifle and if you quickly try to"
+    },
+    {
+      "start": 396.83,
+      "duration": 0,
+      "text": "auditor rifle and if you quickly try to"
+    },
+    {
+      "start": 396.84000000000003,
+      "duration": 0,
+      "text": "auditor rifle and if you quickly try to remember how do those work in a"
+    },
+    {
+      "start": 399.409,
+      "duration": 0,
+      "text": "remember how do those work in a"
+    },
+    {
+      "start": 399.419,
+      "duration": 0,
+      "text": "remember how do those work in a pre-order traversal we have root first"
+    },
+    {
+      "start": 402.35,
+      "duration": 0,
+      "text": "pre-order traversal we have root first"
+    },
+    {
+      "start": 402.36,
+      "duration": 0,
+      "text": "pre-order traversal we have root first then the left subtree and then the right"
+    },
+    {
+      "start": 404.80899999999997,
+      "duration": 0,
+      "text": "then the left subtree and then the right"
+    },
+    {
+      "start": 404.819,
+      "duration": 0,
+      "text": "then the left subtree and then the right subtree correct so this is a pre-order"
+    },
+    {
+      "start": 407.15,
+      "duration": 0,
+      "text": "subtree correct so this is a pre-order"
+    },
+    {
+      "start": 407.15999999999997,
+      "duration": 0,
+      "text": "subtree correct so this is a pre-order traversal because root came free that is"
+    },
+    {
+      "start": 409.969,
+      "duration": 0,
+      "text": "traversal because root came free that is"
+    },
+    {
+      "start": 409.979,
+      "duration": 0,
+      "text": "traversal because root came free that is how I remember things"
+    },
+    {
+      "start": 411.469,
+      "duration": 0,
+      "text": "how I remember things"
+    },
+    {
+      "start": 411.479,
+      "duration": 0,
+      "text": "how I remember things next you have an inaudit reversal that"
+    },
+    {
+      "start": 414.23,
+      "duration": 0,
+      "text": "next you have an inaudit reversal that"
+    },
+    {
+      "start": 414.24,
+      "duration": 0,
+      "text": "next you have an inaudit reversal that means first the left subtree then your"
+    },
+    {
+      "start": 416.689,
+      "duration": 0,
+      "text": "means first the left subtree then your"
+    },
+    {
+      "start": 416.699,
+      "duration": 0,
+      "text": "means first the left subtree then your root and then the right subtree that is"
+    },
+    {
+      "start": 419.51,
+      "duration": 0,
+      "text": "root and then the right subtree that is"
+    },
+    {
+      "start": 419.52,
+      "duration": 0,
+      "text": "root and then the right subtree that is in order about how you are going right"
+    },
+    {
+      "start": 421.85,
+      "duration": 0,
+      "text": "in order about how you are going right"
+    },
+    {
+      "start": 421.86,
+      "duration": 0,
+      "text": "in order about how you are going right that is how I remember things again I"
+    },
+    {
+      "start": 423.83,
+      "duration": 0,
+      "text": "that is how I remember things again I"
+    },
+    {
+      "start": 423.84,
+      "duration": 0,
+      "text": "that is how I remember things again I say that"
+    },
+    {
+      "start": 424.79,
+      "duration": 0,
+      "text": "say that"
+    },
+    {
+      "start": 424.8,
+      "duration": 0,
+      "text": "say that and then you have a post auditor vessel"
+    },
+    {
+      "start": 426.77,
+      "duration": 0,
+      "text": "and then you have a post auditor vessel"
+    },
+    {
+      "start": 426.78,
+      "duration": 0,
+      "text": "and then you have a post auditor vessel that means the root will come at the"
+    },
+    {
+      "start": 428.99,
+      "duration": 0,
+      "text": "that means the root will come at the"
+    },
+    {
+      "start": 429.0,
+      "duration": 0,
+      "text": "that means the root will come at the very end"
+    },
+    {
+      "start": 429.83,
+      "duration": 0,
+      "text": "very end"
+    },
+    {
+      "start": 429.84,
+      "duration": 0,
+      "text": "very end so then you have a left subtree the"
+    },
+    {
+      "start": 432.05,
+      "duration": 0,
+      "text": "so then you have a left subtree the"
+    },
+    {
+      "start": 432.06,
+      "duration": 0,
+      "text": "so then you have a left subtree the right subtree and then ultimately the"
+    },
+    {
+      "start": 433.969,
+      "duration": 0,
+      "text": "right subtree and then ultimately the"
+    },
+    {
+      "start": 433.979,
+      "duration": 0,
+      "text": "right subtree and then ultimately the root so this is how all of these three"
+    },
+    {
+      "start": 437.39,
+      "duration": 0,
+      "text": "root so this is how all of these three"
+    },
+    {
+      "start": 437.4,
+      "duration": 0,
+      "text": "root so this is how all of these three techniques look like correct"
+    },
+    {
+      "start": 439.79,
+      "duration": 0,
+      "text": "techniques look like correct"
+    },
+    {
+      "start": 439.8,
+      "duration": 0,
+      "text": "techniques look like correct now what I want you to focus on is that"
+    },
+    {
+      "start": 442.49,
+      "duration": 0,
+      "text": "now what I want you to focus on is that"
+    },
+    {
+      "start": 442.5,
+      "duration": 0,
+      "text": "now what I want you to focus on is that I want you to focus on the inaudit"
+    },
+    {
+      "start": 445.01,
+      "duration": 0,
+      "text": "I want you to focus on the inaudit"
+    },
+    {
+      "start": 445.02,
+      "duration": 0,
+      "text": "I want you to focus on the inaudit reversal"
+    },
+    {
+      "start": 446.15,
+      "duration": 0,
+      "text": "reversal"
+    },
+    {
+      "start": 446.16,
+      "duration": 0,
+      "text": "reversal Jeff try and observe what is happening"
+    },
+    {
+      "start": 448.55,
+      "duration": 0,
+      "text": "Jeff try and observe what is happening"
+    },
+    {
+      "start": 448.56,
+      "duration": 0,
+      "text": "Jeff try and observe what is happening over here"
+    },
+    {
+      "start": 449.57,
+      "duration": 0,
+      "text": "over here"
+    },
+    {
+      "start": 449.58,
+      "duration": 0,
+      "text": "over here first of all we get the left subtree"
+    },
+    {
+      "start": 451.61,
+      "duration": 0,
+      "text": "first of all we get the left subtree"
+    },
+    {
+      "start": 451.62,
+      "duration": 0,
+      "text": "first of all we get the left subtree then we get the root and then we get the"
+    },
+    {
+      "start": 455.029,
+      "duration": 0,
+      "text": "then we get the root and then we get the"
+    },
+    {
+      "start": 455.039,
+      "duration": 0,
+      "text": "then we get the root and then we get the right subtree"
+    },
+    {
+      "start": 456.35,
+      "duration": 0,
+      "text": "right subtree"
+    },
+    {
+      "start": 456.36,
+      "duration": 0,
+      "text": "right subtree so what is this telling you in a binary"
+    },
+    {
+      "start": 458.93,
+      "duration": 0,
+      "text": "so what is this telling you in a binary"
+    },
+    {
+      "start": 458.94,
+      "duration": 0,
+      "text": "so what is this telling you in a binary search tree the left node is smaller"
+    },
+    {
+      "start": 461.57,
+      "duration": 0,
+      "text": "search tree the left node is smaller"
+    },
+    {
+      "start": 461.58,
+      "duration": 0,
+      "text": "search tree the left node is smaller then you have the root node and then you"
+    },
+    {
+      "start": 464.27,
+      "duration": 0,
+      "text": "then you have the root node and then you"
+    },
+    {
+      "start": 464.28,
+      "duration": 0,
+      "text": "then you have the root node and then you have the right subtree correct that is"
+    },
+    {
+      "start": 467.15,
+      "duration": 0,
+      "text": "have the right subtree correct that is"
+    },
+    {
+      "start": 467.15999999999997,
+      "duration": 0,
+      "text": "have the right subtree correct that is how the binary first tree works right"
+    },
+    {
+      "start": 469.49,
+      "duration": 0,
+      "text": "how the binary first tree works right"
+    },
+    {
+      "start": 469.5,
+      "duration": 0,
+      "text": "how the binary first tree works right so if I do a in order traversal of a"
+    },
+    {
+      "start": 472.49,
+      "duration": 0,
+      "text": "so if I do a in order traversal of a"
+    },
+    {
+      "start": 472.5,
+      "duration": 0,
+      "text": "so if I do a in order traversal of a tree"
+    },
+    {
+      "start": 473.45,
+      "duration": 0,
+      "text": "tree"
+    },
+    {
+      "start": 473.46,
+      "duration": 0,
+      "text": "tree and then I get a sorted sequence"
+    },
+    {
+      "start": 476.80899999999997,
+      "duration": 0,
+      "text": "and then I get a sorted sequence"
+    },
+    {
+      "start": 476.819,
+      "duration": 0,
+      "text": "and then I get a sorted sequence that means I have just done in order"
+    },
+    {
+      "start": 479.689,
+      "duration": 0,
+      "text": "that means I have just done in order"
+    },
+    {
+      "start": 479.699,
+      "duration": 0,
+      "text": "that means I have just done in order traversal of a binary search tree"
+    },
+    {
+      "start": 482.029,
+      "duration": 0,
+      "text": "traversal of a binary search tree"
+    },
+    {
+      "start": 482.039,
+      "duration": 0,
+      "text": "traversal of a binary search tree so just try to think like this suppose I"
+    },
+    {
+      "start": 484.37,
+      "duration": 0,
+      "text": "so just try to think like this suppose I"
+    },
+    {
+      "start": 484.38,
+      "duration": 0,
+      "text": "so just try to think like this suppose I have a tree like three"
+    },
+    {
+      "start": 485.87,
+      "duration": 0,
+      "text": "have a tree like three"
+    },
+    {
+      "start": 485.88,
+      "duration": 0,
+      "text": "have a tree like three then one and then five right now what"
+    },
+    {
+      "start": 490.129,
+      "duration": 0,
+      "text": "then one and then five right now what"
+    },
+    {
+      "start": 490.139,
+      "duration": 0,
+      "text": "then one and then five right now what will be a pre-order reversal of it the"
+    },
+    {
+      "start": 491.87,
+      "duration": 0,
+      "text": "will be a pre-order reversal of it the"
+    },
+    {
+      "start": 491.88,
+      "duration": 0,
+      "text": "will be a pre-order reversal of it the pre-order will be root then the left and"
+    },
+    {
+      "start": 495.05,
+      "duration": 0,
+      "text": "pre-order will be root then the left and"
+    },
+    {
+      "start": 495.06,
+      "duration": 0,
+      "text": "pre-order will be root then the left and then the right correct"
+    },
+    {
+      "start": 497.39,
+      "duration": 0,
+      "text": "then the right correct"
+    },
+    {
+      "start": 497.4,
+      "duration": 0,
+      "text": "then the right correct next what will be the inert reversal in"
+    },
+    {
+      "start": 499.67,
+      "duration": 0,
+      "text": "next what will be the inert reversal in"
+    },
+    {
+      "start": 499.68,
+      "duration": 0,
+      "text": "next what will be the inert reversal in order will be 1 and then three and then"
+    },
+    {
+      "start": 502.249,
+      "duration": 0,
+      "text": "order will be 1 and then three and then"
+    },
+    {
+      "start": 502.259,
+      "duration": 0,
+      "text": "order will be 1 and then three and then a five right and what will be the post"
+    },
+    {
+      "start": 504.77,
+      "duration": 0,
+      "text": "a five right and what will be the post"
+    },
+    {
+      "start": 504.78,
+      "duration": 0,
+      "text": "a five right and what will be the post dot inter result the post order"
+    },
+    {
+      "start": 506.689,
+      "duration": 0,
+      "text": "dot inter result the post order"
+    },
+    {
+      "start": 506.699,
+      "duration": 0,
+      "text": "dot inter result the post order traversal will be left"
+    },
+    {
+      "start": 508.79,
+      "duration": 0,
+      "text": "traversal will be left"
+    },
+    {
+      "start": 508.8,
+      "duration": 0,
+      "text": "traversal will be left then the right"
+    },
+    {
+      "start": 510.29,
+      "duration": 0,
+      "text": "then the right"
+    },
+    {
+      "start": 510.3,
+      "duration": 0,
+      "text": "then the right and then the root"
+    },
+    {
+      "start": 511.85,
+      "duration": 0,
+      "text": "and then the root"
+    },
+    {
+      "start": 511.86,
+      "duration": 0,
+      "text": "and then the root for now you can see that"
+    },
+    {
+      "start": 514.25,
+      "duration": 0,
+      "text": "for now you can see that"
+    },
+    {
+      "start": 514.26,
+      "duration": 0,
+      "text": "for now you can see that when this tree was a binary first tree"
+    },
+    {
+      "start": 516.829,
+      "duration": 0,
+      "text": "when this tree was a binary first tree"
+    },
+    {
+      "start": 516.8389999999999,
+      "duration": 0,
+      "text": "when this tree was a binary first tree then doing an in order traversal gave"
+    },
+    {
+      "start": 519.769,
+      "duration": 0,
+      "text": "then doing an in order traversal gave"
+    },
+    {
+      "start": 519.779,
+      "duration": 0,
+      "text": "then doing an in order traversal gave you a sorted sequence so we can say the"
+    },
+    {
+      "start": 522.409,
+      "duration": 0,
+      "text": "you a sorted sequence so we can say the"
+    },
+    {
+      "start": 522.419,
+      "duration": 0,
+      "text": "you a sorted sequence so we can say the opposite thing as well right that if on"
+    },
+    {
+      "start": 525.59,
+      "duration": 0,
+      "text": "opposite thing as well right that if on"
+    },
+    {
+      "start": 525.6,
+      "duration": 0,
+      "text": "opposite thing as well right that if on doing an inorder traversal I get a"
+    },
+    {
+      "start": 527.63,
+      "duration": 0,
+      "text": "doing an inorder traversal I get a"
+    },
+    {
+      "start": 527.64,
+      "duration": 0,
+      "text": "doing an inorder traversal I get a sorted sequence then the tree will be a"
+    },
+    {
+      "start": 530.63,
+      "duration": 0,
+      "text": "sorted sequence then the tree will be a"
+    },
+    {
+      "start": 530.64,
+      "duration": 0,
+      "text": "sorted sequence then the tree will be a binary first tree"
+    },
+    {
+      "start": 532.07,
+      "duration": 0,
+      "text": "binary first tree"
+    },
+    {
+      "start": 532.08,
+      "duration": 0,
+      "text": "binary first tree I believe this is making some sense now"
+    },
+    {
+      "start": 533.81,
+      "duration": 0,
+      "text": "I believe this is making some sense now"
+    },
+    {
+      "start": 533.82,
+      "duration": 0,
+      "text": "I believe this is making some sense now correct because when you are doing an in"
+    },
+    {
+      "start": 535.85,
+      "duration": 0,
+      "text": "correct because when you are doing an in"
+    },
+    {
+      "start": 535.86,
+      "duration": 0,
+      "text": "correct because when you are doing an in order traversal then tree being a"
+    },
+    {
+      "start": 538.31,
+      "duration": 0,
+      "text": "order traversal then tree being a"
+    },
+    {
+      "start": 538.32,
+      "duration": 0,
+      "text": "order traversal then tree being a recursive property all of this left"
+    },
+    {
+      "start": 540.35,
+      "duration": 0,
+      "text": "recursive property all of this left"
+    },
+    {
+      "start": 540.36,
+      "duration": 0,
+      "text": "recursive property all of this left subtree this will also become in a"
+    },
+    {
+      "start": 542.389,
+      "duration": 0,
+      "text": "subtree this will also become in a"
+    },
+    {
+      "start": 542.399,
+      "duration": 0,
+      "text": "subtree this will also become in a sorted fashion"
+    },
+    {
+      "start": 543.65,
+      "duration": 0,
+      "text": "sorted fashion"
+    },
+    {
+      "start": 543.66,
+      "duration": 0,
+      "text": "sorted fashion then you have the root and then you have"
+    },
+    {
+      "start": 546.23,
+      "duration": 0,
+      "text": "then you have the root and then you have"
+    },
+    {
+      "start": 546.24,
+      "duration": 0,
+      "text": "then you have the root and then you have all the elements greater than the root"
+    },
+    {
+      "start": 548.389,
+      "duration": 0,
+      "text": "all the elements greater than the root"
+    },
+    {
+      "start": 548.399,
+      "duration": 0,
+      "text": "all the elements greater than the root again in a sorted fashion and that will"
+    },
+    {
+      "start": 551.269,
+      "duration": 0,
+      "text": "again in a sorted fashion and that will"
+    },
+    {
+      "start": 551.279,
+      "duration": 0,
+      "text": "again in a sorted fashion and that will be only possible when your tree is a"
+    },
+    {
+      "start": 554.15,
+      "duration": 0,
+      "text": "be only possible when your tree is a"
+    },
+    {
+      "start": 554.16,
+      "duration": 0,
+      "text": "be only possible when your tree is a binary search tree just look at one more"
+    },
+    {
+      "start": 556.31,
+      "duration": 0,
+      "text": "binary search tree just look at one more"
+    },
+    {
+      "start": 556.32,
+      "duration": 0,
+      "text": "binary search tree just look at one more example suppose I have this tree"
+    },
+    {
+      "start": 559.25,
+      "duration": 0,
+      "text": "example suppose I have this tree"
+    },
+    {
+      "start": 559.26,
+      "duration": 0,
+      "text": "example suppose I have this tree now you can clearly see that this is not"
+    },
+    {
+      "start": 561.35,
+      "duration": 0,
+      "text": "now you can clearly see that this is not"
+    },
+    {
+      "start": 561.36,
+      "duration": 0,
+      "text": "now you can clearly see that this is not a binary first tree if I try to do an"
+    },
+    {
+      "start": 563.69,
+      "duration": 0,
+      "text": "a binary first tree if I try to do an"
+    },
+    {
+      "start": 563.7,
+      "duration": 0,
+      "text": "a binary first tree if I try to do an inorder traversal of this tree what will"
+    },
+    {
+      "start": 565.79,
+      "duration": 0,
+      "text": "inorder traversal of this tree what will"
+    },
+    {
+      "start": 565.8,
+      "duration": 0,
+      "text": "inorder traversal of this tree what will I get I will get 7 and then 3 and then"
+    },
+    {
+      "start": 568.49,
+      "duration": 0,
+      "text": "I get I will get 7 and then 3 and then"
+    },
+    {
+      "start": 568.5,
+      "duration": 0,
+      "text": "I get I will get 7 and then 3 and then 2. this is not sorted in the offending"
+    },
+    {
+      "start": 571.37,
+      "duration": 0,
+      "text": "2. this is not sorted in the offending"
+    },
+    {
+      "start": 571.38,
+      "duration": 0,
+      "text": "2. this is not sorted in the offending order correct so we can clearly see that"
+    },
+    {
+      "start": 573.949,
+      "duration": 0,
+      "text": "order correct so we can clearly see that"
+    },
+    {
+      "start": 573.9590000000001,
+      "duration": 0,
+      "text": "order correct so we can clearly see that this was not a binary search tree So"
+    },
+    {
+      "start": 576.949,
+      "duration": 0,
+      "text": "this was not a binary search tree So"
+    },
+    {
+      "start": 576.9590000000001,
+      "duration": 0,
+      "text": "this was not a binary search tree So based on this concept just form a basic"
+    },
+    {
+      "start": 579.53,
+      "duration": 0,
+      "text": "based on this concept just form a basic"
+    },
+    {
+      "start": 579.54,
+      "duration": 0,
+      "text": "based on this concept just form a basic idea that if on doing a in order"
+    },
+    {
+      "start": 581.93,
+      "duration": 0,
+      "text": "idea that if on doing a in order"
+    },
+    {
+      "start": 581.94,
+      "duration": 0,
+      "text": "idea that if on doing a in order traversal of trees you get a completely"
+    },
+    {
+      "start": 584.69,
+      "duration": 0,
+      "text": "traversal of trees you get a completely"
+    },
+    {
+      "start": 584.7,
+      "duration": 0,
+      "text": "traversal of trees you get a completely sorted sequence then your tree was a"
+    },
+    {
+      "start": 587.449,
+      "duration": 0,
+      "text": "sorted sequence then your tree was a"
+    },
+    {
+      "start": 587.4590000000001,
+      "duration": 0,
+      "text": "sorted sequence then your tree was a binary search tree otherwise that can"
+    },
+    {
+      "start": 589.67,
+      "duration": 0,
+      "text": "binary search tree otherwise that can"
+    },
+    {
+      "start": 589.68,
+      "duration": 0,
+      "text": "binary search tree otherwise that can never be possible right and if you want"
+    },
+    {
+      "start": 592.31,
+      "duration": 0,
+      "text": "never be possible right and if you want"
+    },
+    {
+      "start": 592.32,
+      "duration": 0,
+      "text": "never be possible right and if you want to do a quick recap about how these"
+    },
+    {
+      "start": 594.35,
+      "duration": 0,
+      "text": "to do a quick recap about how these"
+    },
+    {
+      "start": 594.36,
+      "duration": 0,
+      "text": "to do a quick recap about how these pre-order in order and post order"
+    },
+    {
+      "start": 595.85,
+      "duration": 0,
+      "text": "pre-order in order and post order"
+    },
+    {
+      "start": 595.86,
+      "duration": 0,
+      "text": "pre-order in order and post order traversals work I am including a link in"
+    },
+    {
+      "start": 598.07,
+      "duration": 0,
+      "text": "traversals work I am including a link in"
+    },
+    {
+      "start": 598.08,
+      "duration": 0,
+      "text": "traversals work I am including a link in the description below and feel free to"
+    },
+    {
+      "start": 599.75,
+      "duration": 0,
+      "text": "the description below and feel free to"
+    },
+    {
+      "start": 599.76,
+      "duration": 0,
+      "text": "the description below and feel free to check those out first"
+    },
+    {
+      "start": 601.07,
+      "duration": 0,
+      "text": "check those out first"
+    },
+    {
+      "start": 601.08,
+      "duration": 0,
+      "text": "check those out first now let us try to verify our idea and"
+    },
+    {
+      "start": 604.55,
+      "duration": 0,
+      "text": "now let us try to verify our idea and"
+    },
+    {
+      "start": 604.56,
+      "duration": 0,
+      "text": "now let us try to verify our idea and see if we can use this to arrive at a"
+    },
+    {
+      "start": 606.71,
+      "duration": 0,
+      "text": "see if we can use this to arrive at a"
+    },
+    {
+      "start": 606.72,
+      "duration": 0,
+      "text": "see if we can use this to arrive at a solution"
+    },
+    {
+      "start": 607.73,
+      "duration": 0,
+      "text": "solution"
+    },
+    {
+      "start": 607.74,
+      "duration": 0,
+      "text": "solution so once again I have these original two"
+    },
+    {
+      "start": 610.49,
+      "duration": 0,
+      "text": "so once again I have these original two"
+    },
+    {
+      "start": 610.5,
+      "duration": 0,
+      "text": "so once again I have these original two examples of tree in front of me and let"
+    },
+    {
+      "start": 612.769,
+      "duration": 0,
+      "text": "examples of tree in front of me and let"
+    },
+    {
+      "start": 612.779,
+      "duration": 0,
+      "text": "examples of tree in front of me and let us try to perform an inaudible on them"
+    },
+    {
+      "start": 615.23,
+      "duration": 0,
+      "text": "us try to perform an inaudible on them"
+    },
+    {
+      "start": 615.24,
+      "duration": 0,
+      "text": "us try to perform an inaudible on them for an in order traversal you know that"
+    },
+    {
+      "start": 616.85,
+      "duration": 0,
+      "text": "for an in order traversal you know that"
+    },
+    {
+      "start": 616.86,
+      "duration": 0,
+      "text": "for an in order traversal you know that we have to do the left subtree first"
+    },
+    {
+      "start": 618.29,
+      "duration": 0,
+      "text": "we have to do the left subtree first"
+    },
+    {
+      "start": 618.3,
+      "duration": 0,
+      "text": "we have to do the left subtree first then the root and then the right subtree"
+    },
+    {
+      "start": 620.81,
+      "duration": 0,
+      "text": "then the root and then the right subtree"
+    },
+    {
+      "start": 620.82,
+      "duration": 0,
+      "text": "then the root and then the right subtree so in our first example this is my left"
+    },
+    {
+      "start": 623.329,
+      "duration": 0,
+      "text": "so in our first example this is my left"
+    },
+    {
+      "start": 623.3389999999999,
+      "duration": 0,
+      "text": "so in our first example this is my left subtree and then this is my right"
+    },
+    {
+      "start": 625.73,
+      "duration": 0,
+      "text": "subtree and then this is my right"
+    },
+    {
+      "start": 625.74,
+      "duration": 0,
+      "text": "subtree and then this is my right subtree right so what I'm going to do is"
+    },
+    {
+      "start": 628.61,
+      "duration": 0,
+      "text": "subtree right so what I'm going to do is"
+    },
+    {
+      "start": 628.62,
+      "duration": 0,
+      "text": "subtree right so what I'm going to do is first I will do the left subtree then I"
+    },
+    {
+      "start": 631.31,
+      "duration": 0,
+      "text": "first I will do the left subtree then I"
+    },
+    {
+      "start": 631.32,
+      "duration": 0,
+      "text": "first I will do the left subtree then I have the root and then I have the right"
+    },
+    {
+      "start": 633.29,
+      "duration": 0,
+      "text": "have the root and then I have the right"
+    },
+    {
+      "start": 633.3,
+      "duration": 0,
+      "text": "have the root and then I have the right subtree correct"
+    },
+    {
+      "start": 634.91,
+      "duration": 0,
+      "text": "subtree correct"
+    },
+    {
+      "start": 634.92,
+      "duration": 0,
+      "text": "subtree correct now going recursively I will look at my"
+    },
+    {
+      "start": 637.55,
+      "duration": 0,
+      "text": "now going recursively I will look at my"
+    },
+    {
+      "start": 637.56,
+      "duration": 0,
+      "text": "now going recursively I will look at my left subtree now correct in my left"
+    },
+    {
+      "start": 640.13,
+      "duration": 0,
+      "text": "left subtree now correct in my left"
+    },
+    {
+      "start": 640.14,
+      "duration": 0,
+      "text": "left subtree now correct in my left subtree I will apply the same concept so"
+    },
+    {
+      "start": 642.59,
+      "duration": 0,
+      "text": "subtree I will apply the same concept so"
+    },
+    {
+      "start": 642.6,
+      "duration": 0,
+      "text": "subtree I will apply the same concept so the left subtree then the root and then"
+    },
+    {
+      "start": 645.71,
+      "duration": 0,
+      "text": "the left subtree then the root and then"
+    },
+    {
+      "start": 645.72,
+      "duration": 0,
+      "text": "the left subtree then the root and then the right subtree"
+    },
+    {
+      "start": 647.03,
+      "duration": 0,
+      "text": "the right subtree"
+    },
+    {
+      "start": 647.04,
+      "duration": 0,
+      "text": "the right subtree so populating these values I have my"
+    },
+    {
+      "start": 649.67,
+      "duration": 0,
+      "text": "so populating these values I have my"
+    },
+    {
+      "start": 649.68,
+      "duration": 0,
+      "text": "so populating these values I have my left subtree then the root and then the"
+    },
+    {
+      "start": 653.21,
+      "duration": 0,
+      "text": "left subtree then the root and then the"
+    },
+    {
+      "start": 653.22,
+      "duration": 0,
+      "text": "left subtree then the root and then the right subtree correct once again I feed"
+    },
+    {
+      "start": 656.269,
+      "duration": 0,
+      "text": "right subtree correct once again I feed"
+    },
+    {
+      "start": 656.279,
+      "duration": 0,
+      "text": "right subtree correct once again I feed this left subtree has another child tree"
+    },
+    {
+      "start": 658.97,
+      "duration": 0,
+      "text": "this left subtree has another child tree"
+    },
+    {
+      "start": 658.98,
+      "duration": 0,
+      "text": "this left subtree has another child tree and I will apply the same concept in"
+    },
+    {
+      "start": 660.949,
+      "duration": 0,
+      "text": "and I will apply the same concept in"
+    },
+    {
+      "start": 660.959,
+      "duration": 0,
+      "text": "and I will apply the same concept in this that is the left subtree then the"
+    },
+    {
+      "start": 662.99,
+      "duration": 0,
+      "text": "this that is the left subtree then the"
+    },
+    {
+      "start": 663.0,
+      "duration": 0,
+      "text": "this that is the left subtree then the root and then the right Factory"
+    },
+    {
+      "start": 664.91,
+      "duration": 0,
+      "text": "root and then the right Factory"
+    },
+    {
+      "start": 664.92,
+      "duration": 0,
+      "text": "root and then the right Factory so I will finally get 1 3"
+    },
+    {
+      "start": 668.09,
+      "duration": 0,
+      "text": "so I will finally get 1 3"
+    },
+    {
+      "start": 668.1,
+      "duration": 0,
+      "text": "so I will finally get 1 3 5 and then a 9 and then I do not have"
+    },
+    {
+      "start": 671.569,
+      "duration": 0,
+      "text": "5 and then a 9 and then I do not have"
+    },
+    {
+      "start": 671.579,
+      "duration": 0,
+      "text": "5 and then a 9 and then I do not have any right subtree over here so this will"
+    },
+    {
+      "start": 673.73,
+      "duration": 0,
+      "text": "any right subtree over here so this will"
+    },
+    {
+      "start": 673.74,
+      "duration": 0,
+      "text": "any right subtree over here so this will remain blank I am done with my root and"
+    },
+    {
+      "start": 676.37,
+      "duration": 0,
+      "text": "remain blank I am done with my root and"
+    },
+    {
+      "start": 676.38,
+      "duration": 0,
+      "text": "remain blank I am done with my root and now I am left with my right subtree and"
+    },
+    {
+      "start": 679.19,
+      "duration": 0,
+      "text": "now I am left with my right subtree and"
+    },
+    {
+      "start": 679.2,
+      "duration": 0,
+      "text": "now I am left with my right subtree and applying the recursion on this I have my"
+    },
+    {
+      "start": 681.889,
+      "duration": 0,
+      "text": "applying the recursion on this I have my"
+    },
+    {
+      "start": 681.899,
+      "duration": 0,
+      "text": "applying the recursion on this I have my left Factory fmt then I have a root of"
+    },
+    {
+      "start": 684.23,
+      "duration": 0,
+      "text": "left Factory fmt then I have a root of"
+    },
+    {
+      "start": 684.24,
+      "duration": 0,
+      "text": "left Factory fmt then I have a root of 15 and the right subtree is 17. so"
+    },
+    {
+      "start": 687.17,
+      "duration": 0,
+      "text": "15 and the right subtree is 17. so"
+    },
+    {
+      "start": 687.18,
+      "duration": 0,
+      "text": "15 and the right subtree is 17. so populating all of these values I get a"
+    },
+    {
+      "start": 689.09,
+      "duration": 0,
+      "text": "populating all of these values I get a"
+    },
+    {
+      "start": 689.1,
+      "duration": 0,
+      "text": "populating all of these values I get a 15 over here and then a 17 over here"
+    },
+    {
+      "start": 692.449,
+      "duration": 0,
+      "text": "15 over here and then a 17 over here"
+    },
+    {
+      "start": 692.4590000000001,
+      "duration": 0,
+      "text": "15 over here and then a 17 over here so this is how my in order traversal"
+    },
+    {
+      "start": 694.91,
+      "duration": 0,
+      "text": "so this is how my in order traversal"
+    },
+    {
+      "start": 694.92,
+      "duration": 0,
+      "text": "so this is how my in order traversal looks like"
+    },
+    {
+      "start": 696.889,
+      "duration": 0,
+      "text": "looks like"
+    },
+    {
+      "start": 696.899,
+      "duration": 0,
+      "text": "looks like and if you notice closely this is sorted"
+    },
+    {
+      "start": 699.949,
+      "duration": 0,
+      "text": "and if you notice closely this is sorted"
+    },
+    {
+      "start": 699.9590000000001,
+      "duration": 0,
+      "text": "and if you notice closely this is sorted in an ascending order correct"
+    },
+    {
+      "start": 702.05,
+      "duration": 0,
+      "text": "in an ascending order correct"
+    },
+    {
+      "start": 702.06,
+      "duration": 0,
+      "text": "in an ascending order correct since this is in ascending order you can"
+    },
+    {
+      "start": 704.15,
+      "duration": 0,
+      "text": "since this is in ascending order you can"
+    },
+    {
+      "start": 704.16,
+      "duration": 0,
+      "text": "since this is in ascending order you can safely say that this tree is a binary"
+    },
+    {
+      "start": 706.73,
+      "duration": 0,
+      "text": "safely say that this tree is a binary"
+    },
+    {
+      "start": 706.74,
+      "duration": 0,
+      "text": "safely say that this tree is a binary search tree and you can simply return"
+    },
+    {
+      "start": 708.53,
+      "duration": 0,
+      "text": "search tree and you can simply return"
+    },
+    {
+      "start": 708.54,
+      "duration": 0,
+      "text": "search tree and you can simply return Yes of your answer"
+    },
+    {
+      "start": 710.329,
+      "duration": 0,
+      "text": "Yes of your answer"
+    },
+    {
+      "start": 710.3389999999999,
+      "duration": 0,
+      "text": "Yes of your answer now to verify that this solution also"
+    },
+    {
+      "start": 713.09,
+      "duration": 0,
+      "text": "now to verify that this solution also"
+    },
+    {
+      "start": 713.1,
+      "duration": 0,
+      "text": "now to verify that this solution also works when the tree is not a binary"
+    },
+    {
+      "start": 715.19,
+      "duration": 0,
+      "text": "works when the tree is not a binary"
+    },
+    {
+      "start": 715.2,
+      "duration": 0,
+      "text": "works when the tree is not a binary first tree let us take up our original"
+    },
+    {
+      "start": 717.17,
+      "duration": 0,
+      "text": "first tree let us take up our original"
+    },
+    {
+      "start": 717.18,
+      "duration": 0,
+      "text": "first tree let us take up our original second example once again what we're"
+    },
+    {
+      "start": 719.509,
+      "duration": 0,
+      "text": "second example once again what we're"
+    },
+    {
+      "start": 719.519,
+      "duration": 0,
+      "text": "second example once again what we're going to do is we will apply the inorder"
+    },
+    {
+      "start": 721.43,
+      "duration": 0,
+      "text": "going to do is we will apply the inorder"
+    },
+    {
+      "start": 721.44,
+      "duration": 0,
+      "text": "going to do is we will apply the inorder traversal so the left subtree then the"
+    },
+    {
+      "start": 724.25,
+      "duration": 0,
+      "text": "traversal so the left subtree then the"
+    },
+    {
+      "start": 724.26,
+      "duration": 0,
+      "text": "traversal so the left subtree then the root and then the right subtree so I"
+    },
+    {
+      "start": 726.769,
+      "duration": 0,
+      "text": "root and then the right subtree so I"
+    },
+    {
+      "start": 726.779,
+      "duration": 0,
+      "text": "root and then the right subtree so I have three parts the left subtree then"
+    },
+    {
+      "start": 729.35,
+      "duration": 0,
+      "text": "have three parts the left subtree then"
+    },
+    {
+      "start": 729.36,
+      "duration": 0,
+      "text": "have three parts the left subtree then the root and then the right sub tree"
+    },
+    {
+      "start": 731.449,
+      "duration": 0,
+      "text": "the root and then the right sub tree"
+    },
+    {
+      "start": 731.459,
+      "duration": 0,
+      "text": "the root and then the right sub tree correct now recursively apply the"
+    },
+    {
+      "start": 734.69,
+      "duration": 0,
+      "text": "correct now recursively apply the"
+    },
+    {
+      "start": 734.7,
+      "duration": 0,
+      "text": "correct now recursively apply the inorder technique on the left subtree"
+    },
+    {
+      "start": 736.25,
+      "duration": 0,
+      "text": "inorder technique on the left subtree"
+    },
+    {
+      "start": 736.26,
+      "duration": 0,
+      "text": "inorder technique on the left subtree you have left subtree root and then the"
+    },
+    {
+      "start": 739.19,
+      "duration": 0,
+      "text": "you have left subtree root and then the"
+    },
+    {
+      "start": 739.2,
+      "duration": 0,
+      "text": "you have left subtree root and then the right subtree so one five and four"
+    },
+    {
+      "start": 741.769,
+      "duration": 0,
+      "text": "right subtree so one five and four"
+    },
+    {
+      "start": 741.779,
+      "duration": 0,
+      "text": "right subtree so one five and four and then applying the same technique on"
+    },
+    {
+      "start": 743.69,
+      "duration": 0,
+      "text": "and then applying the same technique on"
+    },
+    {
+      "start": 743.7,
+      "duration": 0,
+      "text": "and then applying the same technique on the right subtree you have the left"
+    },
+    {
+      "start": 745.67,
+      "duration": 0,
+      "text": "the right subtree you have the left"
+    },
+    {
+      "start": 745.68,
+      "duration": 0,
+      "text": "the right subtree you have the left Factory that is empty then two and then"
+    },
+    {
+      "start": 747.65,
+      "duration": 0,
+      "text": "Factory that is empty then two and then"
+    },
+    {
+      "start": 747.66,
+      "duration": 0,
+      "text": "Factory that is empty then two and then a fix"
+    },
+    {
+      "start": 748.49,
+      "duration": 0,
+      "text": "a fix"
+    },
+    {
+      "start": 748.5,
+      "duration": 0,
+      "text": "a fix so I will get 2 and then a 6 over here"
+    },
+    {
+      "start": 751.37,
+      "duration": 0,
+      "text": "so I will get 2 and then a 6 over here"
+    },
+    {
+      "start": 751.38,
+      "duration": 0,
+      "text": "so I will get 2 and then a 6 over here now if you notice this inorder traversal"
+    },
+    {
+      "start": 754.97,
+      "duration": 0,
+      "text": "now if you notice this inorder traversal"
+    },
+    {
+      "start": 754.98,
+      "duration": 0,
+      "text": "now if you notice this inorder traversal this is not in an ascending order and"
+    },
+    {
+      "start": 757.67,
+      "duration": 0,
+      "text": "this is not in an ascending order and"
+    },
+    {
+      "start": 757.68,
+      "duration": 0,
+      "text": "this is not in an ascending order and hence you can safely say that this tree"
+    },
+    {
+      "start": 759.949,
+      "duration": 0,
+      "text": "hence you can safely say that this tree"
+    },
+    {
+      "start": 759.9590000000001,
+      "duration": 0,
+      "text": "hence you can safely say that this tree was not a binary search tree and simply"
+    },
+    {
+      "start": 762.65,
+      "duration": 0,
+      "text": "was not a binary search tree and simply"
+    },
+    {
+      "start": 762.66,
+      "duration": 0,
+      "text": "was not a binary search tree and simply written no as your answer so based upon"
+    },
+    {
+      "start": 765.47,
+      "duration": 0,
+      "text": "written no as your answer so based upon"
+    },
+    {
+      "start": 765.48,
+      "duration": 0,
+      "text": "written no as your answer so based upon this idea let us now quickly do a trial"
+    },
+    {
+      "start": 767.389,
+      "duration": 0,
+      "text": "this idea let us now quickly do a trial"
+    },
+    {
+      "start": 767.399,
+      "duration": 0,
+      "text": "this idea let us now quickly do a trial of the code and see how it works in"
+    },
+    {
+      "start": 768.889,
+      "duration": 0,
+      "text": "of the code and see how it works in"
+    },
+    {
+      "start": 768.899,
+      "duration": 0,
+      "text": "of the code and see how it works in action on the left side of your screen"
+    },
+    {
+      "start": 770.99,
+      "duration": 0,
+      "text": "action on the left side of your screen"
+    },
+    {
+      "start": 771.0,
+      "duration": 0,
+      "text": "action on the left side of your screen you have the actual code to implement"
+    },
+    {
+      "start": 772.49,
+      "duration": 0,
+      "text": "you have the actual code to implement"
+    },
+    {
+      "start": 772.5,
+      "duration": 0,
+      "text": "you have the actual code to implement the solution and on the right I have the"
+    },
+    {
+      "start": 775.129,
+      "duration": 0,
+      "text": "the solution and on the right I have the"
+    },
+    {
+      "start": 775.139,
+      "duration": 0,
+      "text": "the solution and on the right I have the sample tree with me that is passed in as"
+    },
+    {
+      "start": 777.11,
+      "duration": 0,
+      "text": "sample tree with me that is passed in as"
+    },
+    {
+      "start": 777.12,
+      "duration": 0,
+      "text": "sample tree with me that is passed in as an input parameter to the function check"
+    },
+    {
+      "start": 778.55,
+      "duration": 0,
+      "text": "an input parameter to the function check"
+    },
+    {
+      "start": 778.56,
+      "duration": 0,
+      "text": "an input parameter to the function check bft"
+    },
+    {
+      "start": 779.629,
+      "duration": 0,
+      "text": "bft"
+    },
+    {
+      "start": 779.639,
+      "duration": 0,
+      "text": "bft oh and by the way this complete code and"
+    },
+    {
+      "start": 782.21,
+      "duration": 0,
+      "text": "oh and by the way this complete code and"
+    },
+    {
+      "start": 782.22,
+      "duration": 0,
+      "text": "oh and by the way this complete code and its test cases are also available in my"
+    },
+    {
+      "start": 783.889,
+      "duration": 0,
+      "text": "its test cases are also available in my"
+    },
+    {
+      "start": 783.899,
+      "duration": 0,
+      "text": "its test cases are also available in my GitHub profile you can find the link in"
+    },
+    {
+      "start": 785.509,
+      "duration": 0,
+      "text": "GitHub profile you can find the link in"
+    },
+    {
+      "start": 785.519,
+      "duration": 0,
+      "text": "GitHub profile you can find the link in the description below"
+    },
+    {
+      "start": 786.71,
+      "duration": 0,
+      "text": "the description below"
+    },
+    {
+      "start": 786.72,
+      "duration": 0,
+      "text": "the description below moving on to the drive-in the first"
+    },
+    {
+      "start": 788.87,
+      "duration": 0,
+      "text": "moving on to the drive-in the first"
+    },
+    {
+      "start": 788.88,
+      "duration": 0,
+      "text": "moving on to the drive-in the first thing that we do is we create a list"
+    },
+    {
+      "start": 790.91,
+      "duration": 0,
+      "text": "thing that we do is we create a list"
+    },
+    {
+      "start": 790.92,
+      "duration": 0,
+      "text": "thing that we do is we create a list that will store my in order traversal of"
+    },
+    {
+      "start": 793.37,
+      "duration": 0,
+      "text": "that will store my in order traversal of"
+    },
+    {
+      "start": 793.38,
+      "duration": 0,
+      "text": "that will store my in order traversal of this tree"
+    },
+    {
+      "start": 794.389,
+      "duration": 0,
+      "text": "this tree"
+    },
+    {
+      "start": 794.399,
+      "duration": 0,
+      "text": "this tree so I have this list with me where I'm"
+    },
+    {
+      "start": 796.73,
+      "duration": 0,
+      "text": "so I have this list with me where I'm"
+    },
+    {
+      "start": 796.74,
+      "duration": 0,
+      "text": "so I have this list with me where I'm gonna store all of my numbers now what"
+    },
+    {
+      "start": 800.09,
+      "duration": 0,
+      "text": "gonna store all of my numbers now what"
+    },
+    {
+      "start": 800.1,
+      "duration": 0,
+      "text": "gonna store all of my numbers now what you need to do is you need to populate"
+    },
+    {
+      "start": 801.769,
+      "duration": 0,
+      "text": "you need to do is you need to populate"
+    },
+    {
+      "start": 801.779,
+      "duration": 0,
+      "text": "you need to do is you need to populate this lift right so to do an in order"
+    },
+    {
+      "start": 804.29,
+      "duration": 0,
+      "text": "this lift right so to do an in order"
+    },
+    {
+      "start": 804.3,
+      "duration": 0,
+      "text": "this lift right so to do an in order traversal we take the help of a helper"
+    },
+    {
+      "start": 806.569,
+      "duration": 0,
+      "text": "traversal we take the help of a helper"
+    },
+    {
+      "start": 806.579,
+      "duration": 0,
+      "text": "traversal we take the help of a helper function"
+    },
+    {
+      "start": 807.47,
+      "duration": 0,
+      "text": "function"
+    },
+    {
+      "start": 807.48,
+      "duration": 0,
+      "text": "function this helper function is nothing but"
+    },
+    {
+      "start": 809.509,
+      "duration": 0,
+      "text": "this helper function is nothing but"
+    },
+    {
+      "start": 809.519,
+      "duration": 0,
+      "text": "this helper function is nothing but doing a in order traversal on this tree"
+    },
+    {
+      "start": 812.21,
+      "duration": 0,
+      "text": "doing a in order traversal on this tree"
+    },
+    {
+      "start": 812.22,
+      "duration": 0,
+      "text": "doing a in order traversal on this tree once again if you want to revive how the"
+    },
+    {
+      "start": 814.61,
+      "duration": 0,
+      "text": "once again if you want to revive how the"
+    },
+    {
+      "start": 814.62,
+      "duration": 0,
+      "text": "once again if you want to revive how the in order traversal works there is a link"
+    },
+    {
+      "start": 816.23,
+      "duration": 0,
+      "text": "in order traversal works there is a link"
+    },
+    {
+      "start": 816.24,
+      "duration": 0,
+      "text": "in order traversal works there is a link in the description below in this method"
+    },
+    {
+      "start": 818.21,
+      "duration": 0,
+      "text": "in the description below in this method"
+    },
+    {
+      "start": 818.22,
+      "duration": 0,
+      "text": "in the description below in this method what I simply do is instead of printing"
+    },
+    {
+      "start": 820.49,
+      "duration": 0,
+      "text": "what I simply do is instead of printing"
+    },
+    {
+      "start": 820.5,
+      "duration": 0,
+      "text": "what I simply do is instead of printing out the value"
+    },
+    {
+      "start": 821.87,
+      "duration": 0,
+      "text": "out the value"
+    },
+    {
+      "start": 821.88,
+      "duration": 0,
+      "text": "out the value add the value of the node to my left"
+    },
+    {
+      "start": 824.81,
+      "duration": 0,
+      "text": "add the value of the node to my left"
+    },
+    {
+      "start": 824.82,
+      "duration": 0,
+      "text": "add the value of the node to my left and then when this method ends this list"
+    },
+    {
+      "start": 828.17,
+      "duration": 0,
+      "text": "and then when this method ends this list"
+    },
+    {
+      "start": 828.18,
+      "duration": 0,
+      "text": "and then when this method ends this list this will be populated with a in order"
+    },
+    {
+      "start": 830.69,
+      "duration": 0,
+      "text": "this will be populated with a in order"
+    },
+    {
+      "start": 830.7,
+      "duration": 0,
+      "text": "this will be populated with a in order traversal of the actual tree so in this"
+    },
+    {
+      "start": 833.81,
+      "duration": 0,
+      "text": "traversal of the actual tree so in this"
+    },
+    {
+      "start": 833.82,
+      "duration": 0,
+      "text": "traversal of the actual tree so in this scenario it gets populated like this"
+    },
+    {
+      "start": 837.23,
+      "duration": 0,
+      "text": "scenario it gets populated like this"
+    },
+    {
+      "start": 837.24,
+      "duration": 0,
+      "text": "scenario it gets populated like this so most of the part is done now all that"
+    },
+    {
+      "start": 840.11,
+      "duration": 0,
+      "text": "so most of the part is done now all that"
+    },
+    {
+      "start": 840.12,
+      "duration": 0,
+      "text": "so most of the part is done now all that is remaining is you need to run a for"
+    },
+    {
+      "start": 842.09,
+      "duration": 0,
+      "text": "is remaining is you need to run a for"
+    },
+    {
+      "start": 842.1,
+      "duration": 0,
+      "text": "is remaining is you need to run a for Loop and in this for Loop you just need"
+    },
+    {
+      "start": 844.67,
+      "duration": 0,
+      "text": "Loop and in this for Loop you just need"
+    },
+    {
+      "start": 844.68,
+      "duration": 0,
+      "text": "Loop and in this for Loop you just need to check if this list is actually sorted"
+    },
+    {
+      "start": 847.009,
+      "duration": 0,
+      "text": "to check if this list is actually sorted"
+    },
+    {
+      "start": 847.019,
+      "duration": 0,
+      "text": "to check if this list is actually sorted so you take up the previous element in a"
+    },
+    {
+      "start": 849.949,
+      "duration": 0,
+      "text": "so you take up the previous element in a"
+    },
+    {
+      "start": 849.959,
+      "duration": 0,
+      "text": "so you take up the previous element in a in a variable and then run a loop from"
+    },
+    {
+      "start": 852.35,
+      "duration": 0,
+      "text": "in a variable and then run a loop from"
+    },
+    {
+      "start": 852.36,
+      "duration": 0,
+      "text": "in a variable and then run a loop from the second element all the way up to the"
+    },
+    {
+      "start": 854.09,
+      "duration": 0,
+      "text": "the second element all the way up to the"
+    },
+    {
+      "start": 854.1,
+      "duration": 0,
+      "text": "the second element all the way up to the end"
+    },
+    {
+      "start": 854.87,
+      "duration": 0,
+      "text": "end"
+    },
+    {
+      "start": 854.88,
+      "duration": 0,
+      "text": "end at every element you will compare if"
+    },
+    {
+      "start": 858.17,
+      "duration": 0,
+      "text": "at every element you will compare if"
+    },
+    {
+      "start": 858.18,
+      "duration": 0,
+      "text": "at every element you will compare if this element is larger than the previous"
+    },
+    {
+      "start": 860.15,
+      "duration": 0,
+      "text": "this element is larger than the previous"
+    },
+    {
+      "start": 860.16,
+      "duration": 0,
+      "text": "this element is larger than the previous value if yes you are going ahead in the"
+    },
+    {
+      "start": 862.97,
+      "duration": 0,
+      "text": "value if yes you are going ahead in the"
+    },
+    {
+      "start": 862.98,
+      "duration": 0,
+      "text": "value if yes you are going ahead in the correct direction and it is a sorted"
+    },
+    {
+      "start": 864.65,
+      "duration": 0,
+      "text": "correct direction and it is a sorted"
+    },
+    {
+      "start": 864.66,
+      "duration": 0,
+      "text": "correct direction and it is a sorted lift otherwise at any given moment you"
+    },
+    {
+      "start": 867.829,
+      "duration": 0,
+      "text": "lift otherwise at any given moment you"
+    },
+    {
+      "start": 867.8389999999999,
+      "duration": 0,
+      "text": "lift otherwise at any given moment you change the value of if binary first tree"
+    },
+    {
+      "start": 869.87,
+      "duration": 0,
+      "text": "change the value of if binary first tree"
+    },
+    {
+      "start": 869.88,
+      "duration": 0,
+      "text": "change the value of if binary first tree to false that means it is not a binary"
+    },
+    {
+      "start": 871.85,
+      "duration": 0,
+      "text": "to false that means it is not a binary"
+    },
+    {
+      "start": 871.86,
+      "duration": 0,
+      "text": "to false that means it is not a binary first tree and then you will return this"
+    },
+    {
+      "start": 874.31,
+      "duration": 0,
+      "text": "first tree and then you will return this"
+    },
+    {
+      "start": 874.32,
+      "duration": 0,
+      "text": "first tree and then you will return this value as your answer"
+    },
+    {
+      "start": 876.11,
+      "duration": 0,
+      "text": "value as your answer"
+    },
+    {
+      "start": 876.12,
+      "duration": 0,
+      "text": "value as your answer there is also one special case in this"
+    },
+    {
+      "start": 878.15,
+      "duration": 0,
+      "text": "there is also one special case in this"
+    },
+    {
+      "start": 878.16,
+      "duration": 0,
+      "text": "there is also one special case in this problem and that is of duplicate nodes"
+    },
+    {
+      "start": 880.25,
+      "duration": 0,
+      "text": "problem and that is of duplicate nodes"
+    },
+    {
+      "start": 880.26,
+      "duration": 0,
+      "text": "problem and that is of duplicate nodes what I mean is that you can also have a"
+    },
+    {
+      "start": 882.769,
+      "duration": 0,
+      "text": "what I mean is that you can also have a"
+    },
+    {
+      "start": 882.779,
+      "duration": 0,
+      "text": "what I mean is that you can also have a test case where you have your tree"
+    },
+    {
+      "start": 884.99,
+      "duration": 0,
+      "text": "test case where you have your tree"
+    },
+    {
+      "start": 885.0,
+      "duration": 0,
+      "text": "test case where you have your tree something like this"
+    },
+    {
+      "start": 886.189,
+      "duration": 0,
+      "text": "something like this"
+    },
+    {
+      "start": 886.199,
+      "duration": 0,
+      "text": "something like this so you can see that this value is a"
+    },
+    {
+      "start": 888.59,
+      "duration": 0,
+      "text": "so you can see that this value is a"
+    },
+    {
+      "start": 888.6,
+      "duration": 0,
+      "text": "so you can see that this value is a duplicate right and when it is a"
+    },
+    {
+      "start": 891.11,
+      "duration": 0,
+      "text": "duplicate right and when it is a"
+    },
+    {
+      "start": 891.12,
+      "duration": 0,
+      "text": "duplicate right and when it is a duplicate this is once again not a"
+    },
+    {
+      "start": 893.329,
+      "duration": 0,
+      "text": "duplicate this is once again not a"
+    },
+    {
+      "start": 893.3389999999999,
+      "duration": 0,
+      "text": "duplicate this is once again not a binary first tree and to handle this"
+    },
+    {
+      "start": 896.03,
+      "duration": 0,
+      "text": "binary first tree and to handle this"
+    },
+    {
+      "start": 896.04,
+      "duration": 0,
+      "text": "binary first tree and to handle this scenario I have done a less than or"
+    },
+    {
+      "start": 898.91,
+      "duration": 0,
+      "text": "scenario I have done a less than or"
+    },
+    {
+      "start": 898.92,
+      "duration": 0,
+      "text": "scenario I have done a less than or equal to sign so even if you find an"
+    },
+    {
+      "start": 901.55,
+      "duration": 0,
+      "text": "equal to sign so even if you find an"
+    },
+    {
+      "start": 901.56,
+      "duration": 0,
+      "text": "equal to sign so even if you find an equal value then it is not a binary"
+    },
+    {
+      "start": 904.009,
+      "duration": 0,
+      "text": "equal value then it is not a binary"
+    },
+    {
+      "start": 904.019,
+      "duration": 0,
+      "text": "equal value then it is not a binary first tree right"
+    },
+    {
+      "start": 905.689,
+      "duration": 0,
+      "text": "first tree right"
+    },
+    {
+      "start": 905.699,
+      "duration": 0,
+      "text": "first tree right so summarizing all of this the time"
+    },
+    {
+      "start": 907.97,
+      "duration": 0,
+      "text": "so summarizing all of this the time"
+    },
+    {
+      "start": 907.98,
+      "duration": 0,
+      "text": "so summarizing all of this the time complexity of the solution will be order"
+    },
+    {
+      "start": 909.769,
+      "duration": 0,
+      "text": "complexity of the solution will be order"
+    },
+    {
+      "start": 909.779,
+      "duration": 0,
+      "text": "complexity of the solution will be order of n because you are traversing through"
+    },
+    {
+      "start": 911.93,
+      "duration": 0,
+      "text": "of n because you are traversing through"
+    },
+    {
+      "start": 911.94,
+      "duration": 0,
+      "text": "of n because you are traversing through the entire tree and the space complexity"
+    },
+    {
+      "start": 914.509,
+      "duration": 0,
+      "text": "the entire tree and the space complexity"
+    },
+    {
+      "start": 914.519,
+      "duration": 0,
+      "text": "the entire tree and the space complexity of this solution will also be order of n"
+    },
+    {
+      "start": 916.37,
+      "duration": 0,
+      "text": "of this solution will also be order of n"
+    },
+    {
+      "start": 916.38,
+      "duration": 0,
+      "text": "of this solution will also be order of n because first of all you need a"
+    },
+    {
+      "start": 918.41,
+      "duration": 0,
+      "text": "because first of all you need a"
+    },
+    {
+      "start": 918.42,
+      "duration": 0,
+      "text": "because first of all you need a recursive stack to iterate through your"
+    },
+    {
+      "start": 920.389,
+      "duration": 0,
+      "text": "recursive stack to iterate through your"
+    },
+    {
+      "start": 920.399,
+      "duration": 0,
+      "text": "recursive stack to iterate through your entire tree and then you need some space"
+    },
+    {
+      "start": 922.73,
+      "duration": 0,
+      "text": "entire tree and then you need some space"
+    },
+    {
+      "start": 922.74,
+      "duration": 0,
+      "text": "entire tree and then you need some space to store your list"
+    },
+    {
+      "start": 924.53,
+      "duration": 0,
+      "text": "to store your list"
+    },
+    {
+      "start": 924.54,
+      "duration": 0,
+      "text": "to store your list I hope I will be able to simplify the"
+    },
+    {
+      "start": 926.629,
+      "duration": 0,
+      "text": "I hope I will be able to simplify the"
+    },
+    {
+      "start": 926.639,
+      "duration": 0,
+      "text": "I hope I will be able to simplify the problem and its solution for you after"
+    },
+    {
+      "start": 928.73,
+      "duration": 0,
+      "text": "problem and its solution for you after"
+    },
+    {
+      "start": 928.74,
+      "duration": 0,
+      "text": "problem and its solution for you after my final thoughts I just want to say"
+    },
+    {
+      "start": 930.59,
+      "duration": 0,
+      "text": "my final thoughts I just want to say"
+    },
+    {
+      "start": 930.6,
+      "duration": 0,
+      "text": "my final thoughts I just want to say that this is one of those problems where"
+    },
+    {
+      "start": 932.81,
+      "duration": 0,
+      "text": "that this is one of those problems where"
+    },
+    {
+      "start": 932.82,
+      "duration": 0,
+      "text": "that this is one of those problems where different kind of tree traverses"
+    },
+    {
+      "start": 934.37,
+      "duration": 0,
+      "text": "different kind of tree traverses"
+    },
+    {
+      "start": 934.38,
+      "duration": 0,
+      "text": "different kind of tree traverses actually come in handy you must have"
+    },
+    {
+      "start": 936.59,
+      "duration": 0,
+      "text": "actually come in handy you must have"
+    },
+    {
+      "start": 936.6,
+      "duration": 0,
+      "text": "actually come in handy you must have wondered why studying in order pre-order"
+    },
+    {
+      "start": 938.87,
+      "duration": 0,
+      "text": "wondered why studying in order pre-order"
+    },
+    {
+      "start": 938.88,
+      "duration": 0,
+      "text": "wondered why studying in order pre-order post order like where do you actually"
+    },
+    {
+      "start": 941.269,
+      "duration": 0,
+      "text": "post order like where do you actually"
+    },
+    {
+      "start": 941.279,
+      "duration": 0,
+      "text": "post order like where do you actually eat them"
+    },
+    {
+      "start": 942.29,
+      "duration": 0,
+      "text": "eat them"
+    },
+    {
+      "start": 942.3,
+      "duration": 0,
+      "text": "eat them so in this"
+    },
+    {
+      "start": 945.11,
+      "duration": 0,
+      "text": "so in this"
+    },
+    {
+      "start": 945.12,
+      "duration": 0,
+      "text": "so in this in the binary first trade"
+    },
+    {
+      "start": 952.009,
+      "duration": 0,
+      "text": "similarly there could be other problems"
+    },
+    {
+      "start": 952.019,
+      "duration": 0,
+      "text": "similarly there could be other problems where a pre-order traversal or a post"
+    },
+    {
+      "start": 954.41,
+      "duration": 0,
+      "text": "where a pre-order traversal or a post"
+    },
+    {
+      "start": 954.42,
+      "duration": 0,
+      "text": "where a pre-order traversal or a post order traversal comes in handy I'll give"
+    },
+    {
+      "start": 956.569,
+      "duration": 0,
+      "text": "order traversal comes in handy I'll give"
+    },
+    {
+      "start": 956.579,
+      "duration": 0,
+      "text": "order traversal comes in handy I'll give you a hint this is really helpful when"
+    },
+    {
+      "start": 959.21,
+      "duration": 0,
+      "text": "you a hint this is really helpful when"
+    },
+    {
+      "start": 959.22,
+      "duration": 0,
+      "text": "you a hint this is really helpful when you're solving mathematical expressions"
+    },
+    {
+      "start": 961.129,
+      "duration": 0,
+      "text": "you're solving mathematical expressions"
+    },
+    {
+      "start": 961.139,
+      "duration": 0,
+      "text": "you're solving mathematical expressions so have you found some problems that"
+    },
+    {
+      "start": 963.41,
+      "duration": 0,
+      "text": "so have you found some problems that"
+    },
+    {
+      "start": 963.42,
+      "duration": 0,
+      "text": "so have you found some problems that work upon the same idea it's just a hint"
+    },
+    {
+      "start": 965.689,
+      "duration": 0,
+      "text": "work upon the same idea it's just a hint"
+    },
+    {
+      "start": 965.699,
+      "duration": 0,
+      "text": "work upon the same idea it's just a hint so try to figure it out anyways while"
+    },
+    {
+      "start": 968.629,
+      "duration": 0,
+      "text": "so try to figure it out anyways while"
+    },
+    {
+      "start": 968.639,
+      "duration": 0,
+      "text": "so try to figure it out anyways while going through this entire video did you"
+    },
+    {
+      "start": 970.25,
+      "duration": 0,
+      "text": "going through this entire video did you"
+    },
+    {
+      "start": 970.26,
+      "duration": 0,
+      "text": "going through this entire video did you face any problems or have you seen any"
+    },
+    {
+      "start": 972.35,
+      "duration": 0,
+      "text": "face any problems or have you seen any"
+    },
+    {
+      "start": 972.36,
+      "duration": 0,
+      "text": "face any problems or have you seen any other problems which cannot be solved"
+    },
+    {
+      "start": 974.569,
+      "duration": 0,
+      "text": "other problems which cannot be solved"
+    },
+    {
+      "start": 974.579,
+      "duration": 0,
+      "text": "other problems which cannot be solved using the level of traversal technique"
+    },
+    {
+      "start": 976.129,
+      "duration": 0,
+      "text": "using the level of traversal technique"
+    },
+    {
+      "start": 976.139,
+      "duration": 0,
+      "text": "using the level of traversal technique tell me everything in the comment"
+    },
+    {
+      "start": 977.75,
+      "duration": 0,
+      "text": "tell me everything in the comment"
+    },
+    {
+      "start": 977.76,
+      "duration": 0,
+      "text": "tell me everything in the comment section below and I would love to"
+    },
+    {
+      "start": 978.949,
+      "duration": 0,
+      "text": "section below and I would love to"
+    },
+    {
+      "start": 978.959,
+      "duration": 0,
+      "text": "section below and I would love to discuss all of them with you"
+    },
+    {
+      "start": 980.269,
+      "duration": 0,
+      "text": "discuss all of them with you"
+    },
+    {
+      "start": 980.279,
+      "duration": 0,
+      "text": "discuss all of them with you as a reminder if you found this video"
+    },
+    {
+      "start": 982.009,
+      "duration": 0,
+      "text": "as a reminder if you found this video"
+    },
+    {
+      "start": 982.019,
+      "duration": 0,
+      "text": "as a reminder if you found this video helpful please"
+    },
+    {
+      "start": 982.97,
+      "duration": 0,
+      "text": "helpful please"
+    },
+    {
+      "start": 982.98,
+      "duration": 0,
+      "text": "helpful please consider subscribing to my channel and"
+    },
+    {
+      "start": 984.59,
+      "duration": 0,
+      "text": "consider subscribing to my channel and"
+    },
+    {
+      "start": 984.6,
+      "duration": 0,
+      "text": "consider subscribing to my channel and share this video with your friends this"
+    },
+    {
+      "start": 986.329,
+      "duration": 0,
+      "text": "share this video with your friends this"
+    },
+    {
+      "start": 986.3389999999999,
+      "duration": 0,
+      "text": "share this video with your friends this motivates me to make more and more such"
+    },
+    {
+      "start": 987.889,
+      "duration": 0,
+      "text": "motivates me to make more and more such"
+    },
+    {
+      "start": 987.899,
+      "duration": 0,
+      "text": "motivates me to make more and more such videos where I can simplify programming"
+    },
+    {
+      "start": 989.509,
+      "duration": 0,
+      "text": "videos where I can simplify programming"
+    },
+    {
+      "start": 989.519,
+      "duration": 0,
+      "text": "videos where I can simplify programming for you also let me know what problems"
+    },
+    {
+      "start": 991.43,
+      "duration": 0,
+      "text": "for you also let me know what problems"
+    },
+    {
+      "start": 991.44,
+      "duration": 0,
+      "text": "for you also let me know what problems do you want me to follow next until then"
+    },
+    {
+      "start": 993.17,
+      "duration": 0,
+      "text": "do you want me to follow next until then"
+    },
+    {
+      "start": 993.18,
+      "duration": 0,
+      "text": "do you want me to follow next until then see ya"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:27.960301",
+  "transcript_source": "yt-dlp-auto"
+}

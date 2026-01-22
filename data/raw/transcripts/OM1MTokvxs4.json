@@ -1,0 +1,3962 @@
+{
+  "video_id": "OM1MTokvxs4",
+  "title": "Triangle - Dynamic Programming made Easy - Leetcode 120",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=OM1MTokvxs4",
+  "duration": 906.0,
+  "transcript": "hey everyone welcome back and let's hey everyone welcome back and let's write some more neat code today so let's write some more neat code today so let's write some more neat code today so let's solve this question triangle pretty solve this question triangle pretty solve this question triangle pretty simple simple simple but you definitely need an iq of at but you definitely need an iq of at but you definitely need an iq of at least least least 130 if you want to be able to solve this 130 if you want to be able to solve this 130 if you want to be able to solve this problem problem problem just kidding with enough practice an iq just kidding with enough practice an iq just kidding with enough practice an iq of 90 is more than enough and don't of 90 is more than enough and don't of 90 is more than enough and don't forget to like the video it supports the forget to like the video it supports the forget to like the video it supports the channel a lot channel a lot channel a lot so this is presented as a pretty simple so this is presented as a pretty simple so this is presented as a pretty simple problem we're given problem we're given problem we're given a triangle array and we want to return a triangle array and we want to return a triangle array and we want to return the minimum the minimum the minimum path sum from the top path sum from the top path sum from the top to the bottom so what is a triangle to the bottom so what is a triangle to the bottom so what is a triangle array array array it's a nested array right so we have one it's a nested array right so we have one it's a nested array right so we have one array array array a second array a third array and a a second array a third array and a a second array a third array and a fourth array fourth array fourth array and they tell us that the minimum path and they tell us that the minimum path and they tell us that the minimum path sum from sum from sum from top to bottom is 11. we have top to bottom is 11. we have top to bottom is 11. we have a two as the first one a a two as the first one a a two as the first one a three from the second one a five three from the second one a five three from the second one a five from the third one and a one from the third one and a one from the third one and a one from the last one so that's the minimum from the last one so that's the minimum from the last one so that's the minimum path sum path sum path sum when we're going from the top to the when we're going from the top to the when we're going from the top to the bottom but bottom but bottom but this is a nested array how do we even this is a nested array how do we even this is a nested array how do we even visualize that so this visualize that so this visualize that so this is what we're given right we're get i'm is what we're given right we're get i'm is what we're given right we're get i'm i rewrote this right so it's a little i rewrote this right so it's a little i rewrote this right so it's a little easier to visualize we're given a list easier to visualize we're given a list easier to visualize we're given a list of arrays where the first of arrays where the first of arrays where the first array is dimension one this one has two array is dimension one this one has two array is dimension one this one has two elements it has three elements and this elements it has three elements and this elements it has three elements and this has has has four elements but even this we can four elements but even this we can four elements but even this we can redraw this to make it a lot easier to redraw this to make it a lot easier to redraw this to make it a lot easier to understand understand understand since we're looking for the minimum path since we're looking for the minimum path since we're looking for the minimum path sum sum sum why not draw this similar to a why not draw this similar to a why not draw this similar to a tree so i redrew this as tree so i redrew this as tree so i redrew this as a tree of some kind right like we can a tree of some kind right like we can a tree of some kind right like we can see see see that for two it has a pointer to that for two it has a pointer to that for two it has a pointer to both of these children right like both both of these children right like both both of these children right like both of the nodes of the nodes of the nodes at the that the lower level but it's not at the that the lower level but it's not at the that the lower level but it's not a a a true like binary search tree right like true like binary search tree right like true like binary search tree right like look look look three has access to six and five three has access to six and five three has access to six and five but four also has access to the five but four also has access to the five but four also has access to the five why did we do it like this why did i why did we do it like this why did i why did we do it like this why did i draw it like this draw it like this draw it like this well when you look in the instructions well when you look in the instructions well when you look in the instructions they say they say they say for each step right we're trying to get for each step right we're trying to get for each step right we're trying to get the minimum path sum from the minimum path sum from the minimum path sum from top to bottom and they say for each step top to bottom and they say for each step top to bottom and they say for each step we take we take we take you can only move to an adjacent number you can only move to an adjacent number you can only move to an adjacent number on the row on the row on the row below so any adjacent number below so any adjacent number below so any adjacent number so while this is similar to a tree so while this is similar to a tree so while this is similar to a tree it's not exactly equal to a binary it's not exactly equal to a binary it's not exactly equal to a binary search tree but it's search tree but it's search tree but it's similar enough that we can use that to similar enough that we can use that to similar enough that we can use that to our advantage our advantage our advantage so we know from the example that from so we know from the example that from so we know from the example that from starting here starting here starting here that this is the minimum that this is the minimum that this is the minimum path sum from top to bottom path sum from top to bottom path sum from top to bottom and the sum happens to be 11. but how and the sum happens to be 11. but how and the sum happens to be 11. but how can we can we can we find it well one way is recursively find it well one way is recursively find it well one way is recursively right we right we right we know we have to include two but am i know we have to include two but am i know we have to include two but am i gonna go gonna go gonna go left or am i gonna go right even though left or am i gonna go right even though left or am i gonna go right even though three is smaller it's not necessarily three is smaller it's not necessarily three is smaller it's not necessarily true true true that this is gonna guarantee the that this is gonna guarantee the that this is gonna guarantee the smallest path smallest path smallest path because what if we have a four here but because what if we have a four here but because what if we have a four here but what if what if what if this was a zero and this was a zero in this was a zero and this was a zero in this was a zero and this was a zero in that case that case that case we would have this as the minimum path we would have this as the minimum path we would have this as the minimum path so one way to do this is recursively so one way to do this is recursively so one way to do this is recursively right like right like right like depth first search first find the depth first search first find the depth first search first find the minimum path sum from here minimum path sum from here minimum path sum from here and the minimum path sum from here right and the minimum path sum from here right and the minimum path sum from here right sub sub sub problem territory we know for three problem territory we know for three problem territory we know for three we can more easily do that sub problem we can more easily do that sub problem we can more easily do that sub problem right like right like right like so now from three we're gonna do the so now from three we're gonna do the so now from three we're gonna do the exact same exact same exact same thing recursively we're gonna do a thing recursively we're gonna do a thing recursively we're gonna do a sub problem right so now i wanna know sub problem right so now i wanna know sub problem right so now i wanna know what's the minimum path sum containing what's the minimum path sum containing what's the minimum path sum containing the the the six and the minimum path sum containing six and the minimum path sum containing six and the minimum path sum containing the the the five and so we can repeat that five and so we can repeat that five and so we can repeat that recursively continue recursively continue recursively continue to do sub problems until we get to the to do sub problems until we get to the to do sub problems until we get to the base case so base case so base case so for three i wanna know what's the for three i wanna know what's the for three i wanna know what's the minimum path sum minimum path sum minimum path sum i can get for each of its children so i can get for each of its children so i can get for each of its children so for for for six and five what's the minimum path sum six and five what's the minimum path sum six and five what's the minimum path sum we can get and we see that six is not we can get and we see that six is not we can get and we see that six is not done yet done yet done yet it has a couple children of its own so it has a couple children of its own so it has a couple children of its own so we gotta we gotta we gotta repeat that process what's the minimum repeat that process what's the minimum repeat that process what's the minimum path sum path sum path sum for four and for one now finally for four and for one now finally for four and for one now finally we get to the base case it has no we get to the base case it has no we get to the base case it has no children right so so we can consider its children right so so we can consider its children right so so we can consider its children children children to essentially be zero so then to essentially be zero so then to essentially be zero so then what's the minimum path sum for four what's the minimum path sum for four what's the minimum path sum for four it's it's it's just four this is the base case so i'm just going to mark that right so i'm just going to mark that right here so we know the minimum path sum here so we know the minimum path sum here so we know the minimum path sum for this is 4. now we can repeat the for this is 4. now we can repeat the for this is 4. now we can repeat the same thing for this same thing for this same thing for this it's also a base case these are zero so it's also a base case these are zero so it's also a base case these are zero so i'm just going to put i'm just going to put i'm just going to put a little one here though it's probably a little one here though it's probably a little one here though it's probably not necessary because not necessary because not necessary because we see these values anyway so now since we see these values anyway so now since we see these values anyway so now since we did this recursively we did this recursively we did this recursively we gotta go back up to our parent we gotta go back up to our parent we gotta go back up to our parent which is six so for this which is six so for this which is six so for this six i want the minimum path sum so six i want the minimum path sum so six i want the minimum path sum so am i gonna do six plus am i gonna do six plus am i gonna do six plus one or am i gonna do one or am i gonna do one or am i gonna do six plus four clearly six plus four clearly six plus four clearly this one is smaller so we're gonna say this one is smaller so we're gonna say this one is smaller so we're gonna say the minimum path sum the minimum path sum the minimum path sum 4 6 is 7. 4 6 is 7. 4 6 is 7. so i'm gonna mark that right here we so i'm gonna mark that right here we so i'm gonna mark that right here we know that the minimum path sum know that the minimum path sum know that the minimum path sum for this 6 is 7. and for this 6 is 7. and for this 6 is 7. and we're going to repeat we're going to go we're going to repeat we're going to go we're going to repeat we're going to go back up to our parent back up to our parent back up to our parent three now for three we know that the three now for three we know that the three now for three we know that the left path is gonna be three plus left path is gonna be three plus left path is gonna be three plus seven but what about the right path over seven but what about the right path over seven but what about the right path over here here here well we didn't compute it yet because well we didn't compute it yet because well we didn't compute it yet because we never looked over here we never we never looked over here we never we never looked over here we never looked at this eight we already visited looked at this eight we already visited looked at this eight we already visited the one over here the one over here the one over here so that's repeated work we don't have to so that's repeated work we don't have to so that's repeated work we don't have to do that but this eight we know it do that but this eight we know it do that but this eight we know it doesn't have any children doesn't have any children doesn't have any children right so we're done with it right so we're done with it right so we're done with it we can mark it as an eight it's a base we can mark it as an eight it's a base we can mark it as an eight it's a base case case case and then when we go back up to this five and then when we go back up to this five and then when we go back up to this five we can see clearly that the minimum path we can see clearly that the minimum path we can see clearly that the minimum path is is is five plus one not five plus eight five plus one not five plus eight five plus one not five plus eight so next to this i'm gonna mark the so next to this i'm gonna mark the so next to this i'm gonna mark the minimum path minimum path minimum path as six so it's getting a little messy as six so it's getting a little messy as six so it's getting a little messy but i hope it's still but i hope it's still but i hope it's still a little bit readable so remember what a little bit readable so remember what a little bit readable so remember what we were trying to do right this three we were trying to do right this three we were trying to do right this three plus seven plus seven plus seven comes from here that's one of our comes from here that's one of our comes from here that's one of our choices the other choice we have is choices the other choice we have is choices the other choice we have is clearly clearly clearly a three plus six now right a three plus six now right a three plus six now right so which of these is smaller so which of these is smaller so which of these is smaller clearly the bottom clearly this one clearly the bottom clearly this one clearly the bottom clearly this one right right right three plus six is nine so three plus six is nine so three plus six is nine so next to our three we can mark the next to our three we can mark the next to our three we can mark the minimum path sum as being minimum path sum as being minimum path sum as being nine now we can finally go back nine now we can finally go back nine now we can finally go back up to our root node we can go up up to our root node we can go up up to our root node we can go up to the two and now we wanna know what's to the two and now we wanna know what's to the two and now we wanna know what's the minimum path sum the minimum path sum the minimum path sum of this starting at this two because of this starting at this two because of this starting at this two because that's what we were trying to get that's what we were trying to get that's what we were trying to get originally right so we have one choice originally right so we have one choice originally right so we have one choice if we go left the minimum path sum if we go left the minimum path sum if we go left the minimum path sum is going to be 2 plus is going to be 2 plus is going to be 2 plus 9. but what about the right choice 9. but what about the right choice 9. but what about the right choice now i can show you how to now i can show you how to now i can show you how to you know we can repeat the process that you know we can repeat the process that you know we can repeat the process that we just did over here we just did over here we just did over here but we know that the solution is on the but we know that the solution is on the but we know that the solution is on the left side left side left side but you know just for visual purposes but you know just for visual purposes but you know just for visual purposes it's obvious it's obvious it's obvious looking at the picture the minimum path looking at the picture the minimum path looking at the picture the minimum path sum from sum from sum from this 4 would be going down here this 4 would be going down here this 4 would be going down here to five and six which is going to be 10. to five and six which is going to be 10. to five and six which is going to be 10. so our choice is so our choice is so our choice is 2 plus 9 or 2 plus 10 2 plus 9 or 2 plus 10 2 plus 9 or 2 plus 10 we know 2 plus 9 is 11 which is smaller we know 2 plus 9 is 11 which is smaller we know 2 plus 9 is 11 which is smaller so this is our minimum path sum so this is our minimum path sum so this is our minimum path sum so we just did it recursively but is so we just did it recursively but is so we just did it recursively but is there an there an there an easier way to do it we know that the easier way to do it we know that the easier way to do it we know that the base case for base case for base case for all of these is they have children as all of these is they have children as all of these is they have children as zero basically right so let's actually zero basically right so let's actually zero basically right so let's actually do the dynamic programming solution do the dynamic programming solution do the dynamic programming solution let's start at the bottom and work our let's start at the bottom and work our let's start at the bottom and work our way way way up so for four i know the minimum path up so for four i know the minimum path up so for four i know the minimum path sum sum sum is four for one it's one for eight is four for one it's one for eight is four for one it's one for eight it's eight for three it's three now it's eight for three it's three now it's eight for three it's three now let's work our way let's work our way let's work our way up so at six all i have to do is take up so at six all i have to do is take up so at six all i have to do is take the minimum the minimum the minimum of my two children right so compare of my two children right so compare of my two children right so compare four and one i know that four four and one i know that four four and one i know that four is greater than one right four is is greater than one right four is is greater than one right four is greater than one greater than one greater than one so we want the smaller element so we do so we want the smaller element so we do so we want the smaller element so we do six plus one six plus one six plus one is seven let's repeat that for five so i is seven let's repeat that for five so i is seven let's repeat that for five so i have two children have two children have two children one and eight i know that eight is one and eight i know that eight is one and eight i know that eight is greater than one greater than one greater than one so i'm going to do five plus one which so i'm going to do five plus one which so i'm going to do five plus one which is six is six is six and last but not least in this row we're and last but not least in this row we're and last but not least in this row we're going to look at four going to look at four going to look at four we know eight is greater than three so we know eight is greater than three so we know eight is greater than three so we're going to do we're going to do we're going to do four plus three which is seven so now four plus three which is seven so now four plus three which is seven so now let's work our way let's work our way let's work our way up to the next row we wanna look at up to the next row we wanna look at up to the next row we wanna look at three what's the minimum path sum with three what's the minimum path sum with three what's the minimum path sum with three three three well seven is greater than well seven is greater than well seven is greater than six right so we want six six right so we want six six right so we want six we're going to do three plus six is nine we're going to do three plus six is nine we're going to do three plus six is nine repeat that for four we see that repeat that for four we see that repeat that for four we see that seven we have a seven on the right we seven we have a seven on the right we seven we have a seven on the right we have a six on the left have a six on the left have a six on the left six is smaller we're gonna do four plus six is smaller we're gonna do four plus six is smaller we're gonna do four plus six which six which six which is ten and now we get to two is ten and now we get to two is ten and now we get to two the left is nine right is ten we're the left is nine right is ten we're the left is nine right is ten we're going to do two plus nine going to do two plus nine going to do two plus nine is eleven so our solution is is eleven so our solution is is eleven so our solution is 11. so that's the dynamic programming 11. so that's the dynamic programming 11. so that's the dynamic programming algorithm algorithm algorithm the main thing to notice about the the main thing to notice about the the main thing to notice about the dynamic programming solution dynamic programming solution dynamic programming solution is that for this row we only need is that for this row we only need is that for this row we only need the bottom row which is only zeros right the bottom row which is only zeros right the bottom row which is only zeros right and for this row we and for this row we and for this row we only need to use this row so if we want only need to use this row so if we want only need to use this row so if we want to compute to compute to compute this row we only need the bottom this row we only need the bottom this row we only need the bottom row similarly if we want to compute row similarly if we want to compute row similarly if we want to compute the second row we only need to use the second row we only need to use the second row we only need to use this row and then to compute the last this row and then to compute the last this row and then to compute the last one we only need one we only need one we only need this row so we only need to save this row so we only need to save this row so we only need to save one row at a time so that tells us that one row at a time so that tells us that one row at a time so that tells us that the memory complexity the memory complexity the memory complexity is going to be big o of n is going to be big o of n is going to be big o of n where n is the number of rows where n is the number of rows where n is the number of rows that we have in our input now the time that we have in our input now the time that we have in our input now the time complexity i think complexity i think complexity i think is roughly o n squared because that's is roughly o n squared because that's is roughly o n squared because that's roughly the number of elements that we roughly the number of elements that we roughly the number of elements that we have have have in our input so the code is actually in our input so the code is actually in our input so the code is actually even simpler than you might expect even simpler than you might expect even simpler than you might expect because we're doing the dynamic because we're doing the dynamic because we're doing the dynamic programming solution so programming solution so programming solution so i'm gonna have dp this is like the i'm gonna have dp this is like the i'm gonna have dp this is like the bottom bottom bottom row that we're gonna keep track of row that we're gonna keep track of row that we're gonna keep track of remember we only need to keep track of remember we only need to keep track of remember we only need to keep track of one row and we're gonna fill it with one row and we're gonna fill it with one row and we're gonna fill it with zeros zeros zeros now how long is it gonna be it's gonna now how long is it gonna be it's gonna now how long is it gonna be it's gonna be the length be the length be the length of the bottom row plus of the bottom row plus of the bottom row plus one and the reason is because we one and the reason is because we one and the reason is because we know that every row is get every row know that every row is get every row know that every row is get every row below below below increases by one now we want to iterate increases by one now we want to iterate increases by one now we want to iterate through each through each through each row in the input and we want to do that row in the input and we want to do that row in the input and we want to do that in reverse order so in python we can do in reverse order so in python we can do in reverse order so in python we can do it like this so we just want to reverse it like this so we just want to reverse it like this so we just want to reverse triangle and then triangle and then triangle and then iterate through it now i want to go iterate through it now i want to go iterate through it now i want to go through every single through every single through every single value in this row in python i'm gonna do value in this row in python i'm gonna do value in this row in python i'm gonna do it like this so it like this so it like this so i'm gonna get i'm gonna enumerate this i'm gonna get i'm gonna enumerate this i'm gonna get i'm gonna enumerate this enumerate this row so we can access the enumerate this row so we can access the enumerate this row so we can access the index and the value at the same time index and the value at the same time index and the value at the same time so remember how dp contains the row so remember how dp contains the row so remember how dp contains the row below below below so we want the minimum of the two so we want the minimum of the two so we want the minimum of the two children of i we can get that with dp children of i we can get that with dp children of i we can get that with dp of i and dp of i of i and dp of i of i and dp of i plus 1 and then just take the minimum plus 1 and then just take the minimum plus 1 and then just take the minimum of it so we want to take the minimum of it so we want to take the minimum of it so we want to take the minimum of the children and then add that to n of the children and then add that to n of the children and then add that to n which is the value that we're looking at which is the value that we're looking at which is the value that we're looking at right now and we also want to right now and we also want to right now and we also want to put this in the next row so we can put this in the next row so we can put this in the next row so we can we can actually overwrite dp of we can actually overwrite dp of we can actually overwrite dp of i because we're doing it in such an i because we're doing it in such an i because we're doing it in such an order that we'll never order that we'll never order that we'll never need to use this value this original need to use this value this original need to use this value this original value value value again so all we're doing here is getting again so all we're doing here is getting again so all we're doing here is getting the minimum path sum the minimum path sum the minimum path sum from this value which is at this from this value which is at this from this value which is at this index in this row we're looping through index in this row we're looping through index in this row we're looping through every row every value getting the every row every value getting the every row every value getting the minimum path sum minimum path sum minimum path sum so literally that's it we're done what so literally that's it we're done what so literally that's it we're done what can we return can we return can we return well we want the minimum path sum from well we want the minimum path sum from well we want the minimum path sum from the root so the root so the root so by the time this is done executing we by the time this is done executing we by the time this is done executing we will have the minimum path sum will have the minimum path sum will have the minimum path sum stored in the first index stored in the first index stored in the first index of this row so just to visualize it i'm of this row so just to visualize it i'm of this row so just to visualize it i'm just going to show you really quickly just going to show you really quickly just going to show you really quickly what the algorithm is going to do what the algorithm is going to do what the algorithm is going to do so and remember initially we're going to so and remember initially we're going to so and remember initially we're going to have all zeros have all zeros have all zeros and notice how we have five of them and notice how we have five of them and notice how we have five of them because that's because that's because that's because in the bottom row we have four because in the bottom row we have four because in the bottom row we have four values and we're just gonna add one values and we're just gonna add one values and we're just gonna add one so next for four we're gonna take the so next for four we're gonna take the so next for four we're gonna take the minimum of these two minimum of these two minimum of these two add it to four so next we would replace add it to four so next we would replace add it to four so next we would replace this zero this zero this zero with a four we would replace this one with a four we would replace this one with a four we would replace this one this zero with a one we would replace this zero with a one we would replace this zero with a one we would replace this with an this with an this with an eight replace this with a three eight replace this with a three eight replace this with a three and then we don't have to look at this and then we don't have to look at this and then we don't have to look at this row ever again row ever again row ever again next we would replace this four next we would replace this four next we would replace this four with a 7 we would replace this with a 7 we would replace this with a 7 we would replace this 1 with a 6 we will replace 1 with a 6 we will replace 1 with a 6 we will replace this 8 with a 12 and then we're done this 8 with a 12 and then we're done this 8 with a 12 and then we're done with this row we don't have to look at with this row we don't have to look at with this row we don't have to look at it it it again 3 values here we have three values again 3 values here we have three values again 3 values here we have three values here so next we would replace this here so next we would replace this here so next we would replace this seven with a nine seven with a nine seven with a nine we're going to replace this six with we're going to replace this six with we're going to replace this six with a ten and now we took these two values a ten and now we took these two values a ten and now we took these two values and now we have them here we don't even and now we have them here we don't even and now we have them here we don't even need this anymore but it's going to be need this anymore but it's going to be need this anymore but it's going to be stored in the array regardless we don't stored in the array regardless we don't stored in the array regardless we don't even care about it even care about it even care about it we never have to look at these again we we never have to look at these again we we never have to look at these again we just have one just have one just have one left and since this 9 is the smallest left and since this 9 is the smallest left and since this 9 is the smallest we are going to end up with an 11 we are going to end up with an 11 we are going to end up with an 11 over here and that's over here and that's over here and that's what we're going to end up returning what we're going to end up returning what we're going to end up returning that's why we return the value at the that's why we return the value at the that's why we return the value at the zeroth zeroth zeroth index so i hope this was helpful index so i hope this was helpful index so i hope this was helpful please like and subscribe if you enjoyed please like and subscribe if you enjoyed please like and subscribe if you enjoyed it supports the channel a lot it supports the channel a lot it supports the channel a lot and i'll hopefully see you pretty soon",
+  "segments": [
+    {
+      "start": 1.51,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's"
+    },
+    {
+      "start": 1.52,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's write some more neat code today so let's"
+    },
+    {
+      "start": 3.59,
+      "duration": 0,
+      "text": "write some more neat code today so let's"
+    },
+    {
+      "start": 3.6,
+      "duration": 0,
+      "text": "write some more neat code today so let's solve this question triangle pretty"
+    },
+    {
+      "start": 6.23,
+      "duration": 0,
+      "text": "solve this question triangle pretty"
+    },
+    {
+      "start": 6.24,
+      "duration": 0,
+      "text": "solve this question triangle pretty simple"
+    },
+    {
+      "start": 6.95,
+      "duration": 0,
+      "text": "simple"
+    },
+    {
+      "start": 6.96,
+      "duration": 0,
+      "text": "simple but you definitely need an iq of at"
+    },
+    {
+      "start": 9.99,
+      "duration": 0,
+      "text": "but you definitely need an iq of at"
+    },
+    {
+      "start": 10.0,
+      "duration": 0,
+      "text": "but you definitely need an iq of at least"
+    },
+    {
+      "start": 10.749,
+      "duration": 0,
+      "text": "least"
+    },
+    {
+      "start": 10.759,
+      "duration": 0,
+      "text": "least 130 if you want to be able to solve this"
+    },
+    {
+      "start": 13.509,
+      "duration": 0,
+      "text": "130 if you want to be able to solve this"
+    },
+    {
+      "start": 13.519,
+      "duration": 0,
+      "text": "130 if you want to be able to solve this problem"
+    },
+    {
+      "start": 13.99,
+      "duration": 0,
+      "text": "problem"
+    },
+    {
+      "start": 14.0,
+      "duration": 0,
+      "text": "problem just kidding with enough practice an iq"
+    },
+    {
+      "start": 17.43,
+      "duration": 0,
+      "text": "just kidding with enough practice an iq"
+    },
+    {
+      "start": 17.44,
+      "duration": 0,
+      "text": "just kidding with enough practice an iq of 90 is more than enough and don't"
+    },
+    {
+      "start": 20.39,
+      "duration": 0,
+      "text": "of 90 is more than enough and don't"
+    },
+    {
+      "start": 20.4,
+      "duration": 0,
+      "text": "of 90 is more than enough and don't forget to like the video it supports the"
+    },
+    {
+      "start": 22.07,
+      "duration": 0,
+      "text": "forget to like the video it supports the"
+    },
+    {
+      "start": 22.08,
+      "duration": 0,
+      "text": "forget to like the video it supports the channel a lot"
+    },
+    {
+      "start": 23.109,
+      "duration": 0,
+      "text": "channel a lot"
+    },
+    {
+      "start": 23.119,
+      "duration": 0,
+      "text": "channel a lot so this is presented as a pretty simple"
+    },
+    {
+      "start": 25.109,
+      "duration": 0,
+      "text": "so this is presented as a pretty simple"
+    },
+    {
+      "start": 25.119,
+      "duration": 0,
+      "text": "so this is presented as a pretty simple problem we're given"
+    },
+    {
+      "start": 26.23,
+      "duration": 0,
+      "text": "problem we're given"
+    },
+    {
+      "start": 26.24,
+      "duration": 0,
+      "text": "problem we're given a triangle array and we want to return"
+    },
+    {
+      "start": 29.269,
+      "duration": 0,
+      "text": "a triangle array and we want to return"
+    },
+    {
+      "start": 29.279,
+      "duration": 0,
+      "text": "a triangle array and we want to return the minimum"
+    },
+    {
+      "start": 30.23,
+      "duration": 0,
+      "text": "the minimum"
+    },
+    {
+      "start": 30.24,
+      "duration": 0,
+      "text": "the minimum path sum from the top"
+    },
+    {
+      "start": 33.59,
+      "duration": 0,
+      "text": "path sum from the top"
+    },
+    {
+      "start": 33.6,
+      "duration": 0,
+      "text": "path sum from the top to the bottom so what is a triangle"
+    },
+    {
+      "start": 36.389,
+      "duration": 0,
+      "text": "to the bottom so what is a triangle"
+    },
+    {
+      "start": 36.399,
+      "duration": 0,
+      "text": "to the bottom so what is a triangle array"
+    },
+    {
+      "start": 37.11,
+      "duration": 0,
+      "text": "array"
+    },
+    {
+      "start": 37.12,
+      "duration": 0,
+      "text": "array it's a nested array right so we have one"
+    },
+    {
+      "start": 39.99,
+      "duration": 0,
+      "text": "it's a nested array right so we have one"
+    },
+    {
+      "start": 40.0,
+      "duration": 0,
+      "text": "it's a nested array right so we have one array"
+    },
+    {
+      "start": 40.95,
+      "duration": 0,
+      "text": "array"
+    },
+    {
+      "start": 40.96,
+      "duration": 0,
+      "text": "array a second array a third array and a"
+    },
+    {
+      "start": 43.43,
+      "duration": 0,
+      "text": "a second array a third array and a"
+    },
+    {
+      "start": 43.44,
+      "duration": 0,
+      "text": "a second array a third array and a fourth array"
+    },
+    {
+      "start": 44.229,
+      "duration": 0,
+      "text": "fourth array"
+    },
+    {
+      "start": 44.239,
+      "duration": 0,
+      "text": "fourth array and they tell us that the minimum path"
+    },
+    {
+      "start": 46.63,
+      "duration": 0,
+      "text": "and they tell us that the minimum path"
+    },
+    {
+      "start": 46.64,
+      "duration": 0,
+      "text": "and they tell us that the minimum path sum from"
+    },
+    {
+      "start": 47.59,
+      "duration": 0,
+      "text": "sum from"
+    },
+    {
+      "start": 47.6,
+      "duration": 0,
+      "text": "sum from top to bottom is 11. we have"
+    },
+    {
+      "start": 50.79,
+      "duration": 0,
+      "text": "top to bottom is 11. we have"
+    },
+    {
+      "start": 50.8,
+      "duration": 0,
+      "text": "top to bottom is 11. we have a two as the first one a"
+    },
+    {
+      "start": 53.91,
+      "duration": 0,
+      "text": "a two as the first one a"
+    },
+    {
+      "start": 53.92,
+      "duration": 0,
+      "text": "a two as the first one a three from the second one a five"
+    },
+    {
+      "start": 57.189,
+      "duration": 0,
+      "text": "three from the second one a five"
+    },
+    {
+      "start": 57.199,
+      "duration": 0,
+      "text": "three from the second one a five from the third one and a one"
+    },
+    {
+      "start": 60.229,
+      "duration": 0,
+      "text": "from the third one and a one"
+    },
+    {
+      "start": 60.239,
+      "duration": 0,
+      "text": "from the third one and a one from the last one so that's the minimum"
+    },
+    {
+      "start": 63.028999999999996,
+      "duration": 0,
+      "text": "from the last one so that's the minimum"
+    },
+    {
+      "start": 63.039,
+      "duration": 0,
+      "text": "from the last one so that's the minimum path sum"
+    },
+    {
+      "start": 63.91,
+      "duration": 0,
+      "text": "path sum"
+    },
+    {
+      "start": 63.92,
+      "duration": 0,
+      "text": "path sum when we're going from the top to the"
+    },
+    {
+      "start": 66.23,
+      "duration": 0,
+      "text": "when we're going from the top to the"
+    },
+    {
+      "start": 66.24,
+      "duration": 0,
+      "text": "when we're going from the top to the bottom but"
+    },
+    {
+      "start": 67.109,
+      "duration": 0,
+      "text": "bottom but"
+    },
+    {
+      "start": 67.119,
+      "duration": 0,
+      "text": "bottom but this is a nested array how do we even"
+    },
+    {
+      "start": 70.31,
+      "duration": 0,
+      "text": "this is a nested array how do we even"
+    },
+    {
+      "start": 70.32,
+      "duration": 0,
+      "text": "this is a nested array how do we even visualize that so this"
+    },
+    {
+      "start": 73.35,
+      "duration": 0,
+      "text": "visualize that so this"
+    },
+    {
+      "start": 73.36,
+      "duration": 0,
+      "text": "visualize that so this is what we're given right we're get i'm"
+    },
+    {
+      "start": 75.83,
+      "duration": 0,
+      "text": "is what we're given right we're get i'm"
+    },
+    {
+      "start": 75.84,
+      "duration": 0,
+      "text": "is what we're given right we're get i'm i rewrote this right so it's a little"
+    },
+    {
+      "start": 77.59,
+      "duration": 0,
+      "text": "i rewrote this right so it's a little"
+    },
+    {
+      "start": 77.6,
+      "duration": 0,
+      "text": "i rewrote this right so it's a little easier to visualize we're given a list"
+    },
+    {
+      "start": 79.67,
+      "duration": 0,
+      "text": "easier to visualize we're given a list"
+    },
+    {
+      "start": 79.68,
+      "duration": 0,
+      "text": "easier to visualize we're given a list of arrays where the first"
+    },
+    {
+      "start": 81.10900000000001,
+      "duration": 0,
+      "text": "of arrays where the first"
+    },
+    {
+      "start": 81.119,
+      "duration": 0,
+      "text": "of arrays where the first array is dimension one this one has two"
+    },
+    {
+      "start": 84.39,
+      "duration": 0,
+      "text": "array is dimension one this one has two"
+    },
+    {
+      "start": 84.4,
+      "duration": 0,
+      "text": "array is dimension one this one has two elements it has three elements and this"
+    },
+    {
+      "start": 86.149,
+      "duration": 0,
+      "text": "elements it has three elements and this"
+    },
+    {
+      "start": 86.15899999999999,
+      "duration": 0,
+      "text": "elements it has three elements and this has"
+    },
+    {
+      "start": 86.39,
+      "duration": 0,
+      "text": "has"
+    },
+    {
+      "start": 86.4,
+      "duration": 0,
+      "text": "has four elements but even this we can"
+    },
+    {
+      "start": 89.51,
+      "duration": 0,
+      "text": "four elements but even this we can"
+    },
+    {
+      "start": 89.52,
+      "duration": 0,
+      "text": "four elements but even this we can redraw this to make it a lot easier to"
+    },
+    {
+      "start": 92.71000000000001,
+      "duration": 0,
+      "text": "redraw this to make it a lot easier to"
+    },
+    {
+      "start": 92.72,
+      "duration": 0,
+      "text": "redraw this to make it a lot easier to understand"
+    },
+    {
+      "start": 93.91,
+      "duration": 0,
+      "text": "understand"
+    },
+    {
+      "start": 93.92,
+      "duration": 0,
+      "text": "understand since we're looking for the minimum path"
+    },
+    {
+      "start": 97.10900000000001,
+      "duration": 0,
+      "text": "since we're looking for the minimum path"
+    },
+    {
+      "start": 97.119,
+      "duration": 0,
+      "text": "since we're looking for the minimum path sum"
+    },
+    {
+      "start": 98.149,
+      "duration": 0,
+      "text": "sum"
+    },
+    {
+      "start": 98.15899999999999,
+      "duration": 0,
+      "text": "sum why not draw this similar to a"
+    },
+    {
+      "start": 101.35,
+      "duration": 0,
+      "text": "why not draw this similar to a"
+    },
+    {
+      "start": 101.36,
+      "duration": 0,
+      "text": "why not draw this similar to a tree so i redrew this as"
+    },
+    {
+      "start": 104.38900000000001,
+      "duration": 0,
+      "text": "tree so i redrew this as"
+    },
+    {
+      "start": 104.399,
+      "duration": 0,
+      "text": "tree so i redrew this as a tree of some kind right like we can"
+    },
+    {
+      "start": 107.27000000000001,
+      "duration": 0,
+      "text": "a tree of some kind right like we can"
+    },
+    {
+      "start": 107.28,
+      "duration": 0,
+      "text": "a tree of some kind right like we can see"
+    },
+    {
+      "start": 107.83,
+      "duration": 0,
+      "text": "see"
+    },
+    {
+      "start": 107.84,
+      "duration": 0,
+      "text": "see that for two it has a pointer to"
+    },
+    {
+      "start": 111.19,
+      "duration": 0,
+      "text": "that for two it has a pointer to"
+    },
+    {
+      "start": 111.2,
+      "duration": 0,
+      "text": "that for two it has a pointer to both of these children right like both"
+    },
+    {
+      "start": 113.67,
+      "duration": 0,
+      "text": "both of these children right like both"
+    },
+    {
+      "start": 113.68,
+      "duration": 0,
+      "text": "both of these children right like both of the nodes"
+    },
+    {
+      "start": 114.95,
+      "duration": 0,
+      "text": "of the nodes"
+    },
+    {
+      "start": 114.96000000000001,
+      "duration": 0,
+      "text": "of the nodes at the that the lower level but it's not"
+    },
+    {
+      "start": 117.91,
+      "duration": 0,
+      "text": "at the that the lower level but it's not"
+    },
+    {
+      "start": 117.92,
+      "duration": 0,
+      "text": "at the that the lower level but it's not a"
+    },
+    {
+      "start": 118.22999999999999,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 118.24000000000001,
+      "duration": 0,
+      "text": "a true like binary search tree right like"
+    },
+    {
+      "start": 121.19,
+      "duration": 0,
+      "text": "true like binary search tree right like"
+    },
+    {
+      "start": 121.2,
+      "duration": 0,
+      "text": "true like binary search tree right like look"
+    },
+    {
+      "start": 122.23,
+      "duration": 0,
+      "text": "look"
+    },
+    {
+      "start": 122.24,
+      "duration": 0,
+      "text": "look three has access to six and five"
+    },
+    {
+      "start": 125.83,
+      "duration": 0,
+      "text": "three has access to six and five"
+    },
+    {
+      "start": 125.84,
+      "duration": 0,
+      "text": "three has access to six and five but four also has access to the five"
+    },
+    {
+      "start": 129.27,
+      "duration": 0,
+      "text": "but four also has access to the five"
+    },
+    {
+      "start": 129.28,
+      "duration": 0,
+      "text": "but four also has access to the five why did we do it like this why did i"
+    },
+    {
+      "start": 131.51,
+      "duration": 0,
+      "text": "why did we do it like this why did i"
+    },
+    {
+      "start": 131.52,
+      "duration": 0,
+      "text": "why did we do it like this why did i draw it like this"
+    },
+    {
+      "start": 132.71,
+      "duration": 0,
+      "text": "draw it like this"
+    },
+    {
+      "start": 132.72,
+      "duration": 0,
+      "text": "draw it like this well when you look in the instructions"
+    },
+    {
+      "start": 135.11,
+      "duration": 0,
+      "text": "well when you look in the instructions"
+    },
+    {
+      "start": 135.12,
+      "duration": 0,
+      "text": "well when you look in the instructions they say"
+    },
+    {
+      "start": 135.99,
+      "duration": 0,
+      "text": "they say"
+    },
+    {
+      "start": 136.0,
+      "duration": 0,
+      "text": "they say for each step right we're trying to get"
+    },
+    {
+      "start": 138.309,
+      "duration": 0,
+      "text": "for each step right we're trying to get"
+    },
+    {
+      "start": 138.319,
+      "duration": 0,
+      "text": "for each step right we're trying to get the minimum path sum from"
+    },
+    {
+      "start": 139.99,
+      "duration": 0,
+      "text": "the minimum path sum from"
+    },
+    {
+      "start": 140.0,
+      "duration": 0,
+      "text": "the minimum path sum from top to bottom and they say for each step"
+    },
+    {
+      "start": 142.79,
+      "duration": 0,
+      "text": "top to bottom and they say for each step"
+    },
+    {
+      "start": 142.8,
+      "duration": 0,
+      "text": "top to bottom and they say for each step we take"
+    },
+    {
+      "start": 143.67000000000002,
+      "duration": 0,
+      "text": "we take"
+    },
+    {
+      "start": 143.68,
+      "duration": 0,
+      "text": "we take you can only move to an adjacent number"
+    },
+    {
+      "start": 147.03,
+      "duration": 0,
+      "text": "you can only move to an adjacent number"
+    },
+    {
+      "start": 147.04,
+      "duration": 0,
+      "text": "you can only move to an adjacent number on the row"
+    },
+    {
+      "start": 148.07,
+      "duration": 0,
+      "text": "on the row"
+    },
+    {
+      "start": 148.07999999999998,
+      "duration": 0,
+      "text": "on the row below so any adjacent number"
+    },
+    {
+      "start": 151.19,
+      "duration": 0,
+      "text": "below so any adjacent number"
+    },
+    {
+      "start": 151.2,
+      "duration": 0,
+      "text": "below so any adjacent number so while this is similar to a tree"
+    },
+    {
+      "start": 155.11,
+      "duration": 0,
+      "text": "so while this is similar to a tree"
+    },
+    {
+      "start": 155.12,
+      "duration": 0,
+      "text": "so while this is similar to a tree it's not exactly equal to a binary"
+    },
+    {
+      "start": 158.15,
+      "duration": 0,
+      "text": "it's not exactly equal to a binary"
+    },
+    {
+      "start": 158.16,
+      "duration": 0,
+      "text": "it's not exactly equal to a binary search tree but it's"
+    },
+    {
+      "start": 159.35,
+      "duration": 0,
+      "text": "search tree but it's"
+    },
+    {
+      "start": 159.36,
+      "duration": 0,
+      "text": "search tree but it's similar enough that we can use that to"
+    },
+    {
+      "start": 162.309,
+      "duration": 0,
+      "text": "similar enough that we can use that to"
+    },
+    {
+      "start": 162.31900000000002,
+      "duration": 0,
+      "text": "similar enough that we can use that to our advantage"
+    },
+    {
+      "start": 163.67000000000002,
+      "duration": 0,
+      "text": "our advantage"
+    },
+    {
+      "start": 163.68,
+      "duration": 0,
+      "text": "our advantage so we know from the example that from"
+    },
+    {
+      "start": 166.15,
+      "duration": 0,
+      "text": "so we know from the example that from"
+    },
+    {
+      "start": 166.16,
+      "duration": 0,
+      "text": "so we know from the example that from starting here"
+    },
+    {
+      "start": 167.19,
+      "duration": 0,
+      "text": "starting here"
+    },
+    {
+      "start": 167.2,
+      "duration": 0,
+      "text": "starting here that this is the minimum"
+    },
+    {
+      "start": 170.71,
+      "duration": 0,
+      "text": "that this is the minimum"
+    },
+    {
+      "start": 170.72,
+      "duration": 0,
+      "text": "that this is the minimum path sum from top to bottom"
+    },
+    {
+      "start": 173.91,
+      "duration": 0,
+      "text": "path sum from top to bottom"
+    },
+    {
+      "start": 173.92000000000002,
+      "duration": 0,
+      "text": "path sum from top to bottom and the sum happens to be 11. but how"
+    },
+    {
+      "start": 177.11,
+      "duration": 0,
+      "text": "and the sum happens to be 11. but how"
+    },
+    {
+      "start": 177.12,
+      "duration": 0,
+      "text": "and the sum happens to be 11. but how can we"
+    },
+    {
+      "start": 177.67000000000002,
+      "duration": 0,
+      "text": "can we"
+    },
+    {
+      "start": 177.68,
+      "duration": 0,
+      "text": "can we find it well one way is recursively"
+    },
+    {
+      "start": 181.11,
+      "duration": 0,
+      "text": "find it well one way is recursively"
+    },
+    {
+      "start": 181.12,
+      "duration": 0,
+      "text": "find it well one way is recursively right we"
+    },
+    {
+      "start": 181.67,
+      "duration": 0,
+      "text": "right we"
+    },
+    {
+      "start": 181.68,
+      "duration": 0,
+      "text": "right we know we have to include two but am i"
+    },
+    {
+      "start": 184.71,
+      "duration": 0,
+      "text": "know we have to include two but am i"
+    },
+    {
+      "start": 184.72,
+      "duration": 0,
+      "text": "know we have to include two but am i gonna go"
+    },
+    {
+      "start": 185.43,
+      "duration": 0,
+      "text": "gonna go"
+    },
+    {
+      "start": 185.44,
+      "duration": 0,
+      "text": "gonna go left or am i gonna go right even though"
+    },
+    {
+      "start": 189.03,
+      "duration": 0,
+      "text": "left or am i gonna go right even though"
+    },
+    {
+      "start": 189.04,
+      "duration": 0,
+      "text": "left or am i gonna go right even though three is smaller it's not necessarily"
+    },
+    {
+      "start": 191.83,
+      "duration": 0,
+      "text": "three is smaller it's not necessarily"
+    },
+    {
+      "start": 191.84,
+      "duration": 0,
+      "text": "three is smaller it's not necessarily true"
+    },
+    {
+      "start": 192.39,
+      "duration": 0,
+      "text": "true"
+    },
+    {
+      "start": 192.4,
+      "duration": 0,
+      "text": "true that this is gonna guarantee the"
+    },
+    {
+      "start": 194.63,
+      "duration": 0,
+      "text": "that this is gonna guarantee the"
+    },
+    {
+      "start": 194.64,
+      "duration": 0,
+      "text": "that this is gonna guarantee the smallest path"
+    },
+    {
+      "start": 196.39,
+      "duration": 0,
+      "text": "smallest path"
+    },
+    {
+      "start": 196.4,
+      "duration": 0,
+      "text": "smallest path because what if we have a four here but"
+    },
+    {
+      "start": 199.11,
+      "duration": 0,
+      "text": "because what if we have a four here but"
+    },
+    {
+      "start": 199.12,
+      "duration": 0,
+      "text": "because what if we have a four here but what if"
+    },
+    {
+      "start": 199.589,
+      "duration": 0,
+      "text": "what if"
+    },
+    {
+      "start": 199.599,
+      "duration": 0,
+      "text": "what if this was a zero and this was a zero in"
+    },
+    {
+      "start": 202.63,
+      "duration": 0,
+      "text": "this was a zero and this was a zero in"
+    },
+    {
+      "start": 202.64,
+      "duration": 0,
+      "text": "this was a zero and this was a zero in that case"
+    },
+    {
+      "start": 203.589,
+      "duration": 0,
+      "text": "that case"
+    },
+    {
+      "start": 203.599,
+      "duration": 0,
+      "text": "that case we would have this as the minimum path"
+    },
+    {
+      "start": 206.869,
+      "duration": 0,
+      "text": "we would have this as the minimum path"
+    },
+    {
+      "start": 206.879,
+      "duration": 0,
+      "text": "we would have this as the minimum path so one way to do this is recursively"
+    },
+    {
+      "start": 209.67000000000002,
+      "duration": 0,
+      "text": "so one way to do this is recursively"
+    },
+    {
+      "start": 209.68,
+      "duration": 0,
+      "text": "so one way to do this is recursively right like"
+    },
+    {
+      "start": 210.309,
+      "duration": 0,
+      "text": "right like"
+    },
+    {
+      "start": 210.319,
+      "duration": 0,
+      "text": "right like depth first search first find the"
+    },
+    {
+      "start": 212.47,
+      "duration": 0,
+      "text": "depth first search first find the"
+    },
+    {
+      "start": 212.48,
+      "duration": 0,
+      "text": "depth first search first find the minimum path sum from here"
+    },
+    {
+      "start": 214.71,
+      "duration": 0,
+      "text": "minimum path sum from here"
+    },
+    {
+      "start": 214.72,
+      "duration": 0,
+      "text": "minimum path sum from here and the minimum path sum from here right"
+    },
+    {
+      "start": 217.43,
+      "duration": 0,
+      "text": "and the minimum path sum from here right"
+    },
+    {
+      "start": 217.44,
+      "duration": 0,
+      "text": "and the minimum path sum from here right sub"
+    },
+    {
+      "start": 217.82999999999998,
+      "duration": 0,
+      "text": "sub"
+    },
+    {
+      "start": 217.84,
+      "duration": 0,
+      "text": "sub problem territory we know for three"
+    },
+    {
+      "start": 221.589,
+      "duration": 0,
+      "text": "problem territory we know for three"
+    },
+    {
+      "start": 221.599,
+      "duration": 0,
+      "text": "problem territory we know for three we can more easily do that sub problem"
+    },
+    {
+      "start": 224.149,
+      "duration": 0,
+      "text": "we can more easily do that sub problem"
+    },
+    {
+      "start": 224.159,
+      "duration": 0,
+      "text": "we can more easily do that sub problem right like"
+    },
+    {
+      "start": 224.949,
+      "duration": 0,
+      "text": "right like"
+    },
+    {
+      "start": 224.959,
+      "duration": 0,
+      "text": "right like so now from three we're gonna do the"
+    },
+    {
+      "start": 227.19,
+      "duration": 0,
+      "text": "so now from three we're gonna do the"
+    },
+    {
+      "start": 227.2,
+      "duration": 0,
+      "text": "so now from three we're gonna do the exact same"
+    },
+    {
+      "start": 228.07,
+      "duration": 0,
+      "text": "exact same"
+    },
+    {
+      "start": 228.07999999999998,
+      "duration": 0,
+      "text": "exact same thing recursively we're gonna do a"
+    },
+    {
+      "start": 231.27,
+      "duration": 0,
+      "text": "thing recursively we're gonna do a"
+    },
+    {
+      "start": 231.28,
+      "duration": 0,
+      "text": "thing recursively we're gonna do a sub problem right so now i wanna know"
+    },
+    {
+      "start": 234.63,
+      "duration": 0,
+      "text": "sub problem right so now i wanna know"
+    },
+    {
+      "start": 234.64,
+      "duration": 0,
+      "text": "sub problem right so now i wanna know what's the minimum path sum containing"
+    },
+    {
+      "start": 236.55,
+      "duration": 0,
+      "text": "what's the minimum path sum containing"
+    },
+    {
+      "start": 236.56,
+      "duration": 0,
+      "text": "what's the minimum path sum containing the"
+    },
+    {
+      "start": 236.869,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 236.879,
+      "duration": 0,
+      "text": "the six and the minimum path sum containing"
+    },
+    {
+      "start": 239.91,
+      "duration": 0,
+      "text": "six and the minimum path sum containing"
+    },
+    {
+      "start": 239.92000000000002,
+      "duration": 0,
+      "text": "six and the minimum path sum containing the"
+    },
+    {
+      "start": 240.229,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 240.239,
+      "duration": 0,
+      "text": "the five and so we can repeat that"
+    },
+    {
+      "start": 243.19,
+      "duration": 0,
+      "text": "five and so we can repeat that"
+    },
+    {
+      "start": 243.2,
+      "duration": 0,
+      "text": "five and so we can repeat that recursively continue"
+    },
+    {
+      "start": 245.19,
+      "duration": 0,
+      "text": "recursively continue"
+    },
+    {
+      "start": 245.2,
+      "duration": 0,
+      "text": "recursively continue to do sub problems until we get to the"
+    },
+    {
+      "start": 248.07,
+      "duration": 0,
+      "text": "to do sub problems until we get to the"
+    },
+    {
+      "start": 248.08,
+      "duration": 0,
+      "text": "to do sub problems until we get to the base case so"
+    },
+    {
+      "start": 249.27,
+      "duration": 0,
+      "text": "base case so"
+    },
+    {
+      "start": 249.28,
+      "duration": 0,
+      "text": "base case so for three i wanna know what's the"
+    },
+    {
+      "start": 251.83,
+      "duration": 0,
+      "text": "for three i wanna know what's the"
+    },
+    {
+      "start": 251.84,
+      "duration": 0,
+      "text": "for three i wanna know what's the minimum path sum"
+    },
+    {
+      "start": 253.11,
+      "duration": 0,
+      "text": "minimum path sum"
+    },
+    {
+      "start": 253.12,
+      "duration": 0,
+      "text": "minimum path sum i can get for each of its children so"
+    },
+    {
+      "start": 255.83,
+      "duration": 0,
+      "text": "i can get for each of its children so"
+    },
+    {
+      "start": 255.84,
+      "duration": 0,
+      "text": "i can get for each of its children so for"
+    },
+    {
+      "start": 256.31,
+      "duration": 0,
+      "text": "for"
+    },
+    {
+      "start": 256.32,
+      "duration": 0,
+      "text": "for six and five what's the minimum path sum"
+    },
+    {
+      "start": 259.67,
+      "duration": 0,
+      "text": "six and five what's the minimum path sum"
+    },
+    {
+      "start": 259.68,
+      "duration": 0,
+      "text": "six and five what's the minimum path sum we can get and we see that six is not"
+    },
+    {
+      "start": 263.35,
+      "duration": 0,
+      "text": "we can get and we see that six is not"
+    },
+    {
+      "start": 263.36,
+      "duration": 0,
+      "text": "we can get and we see that six is not done yet"
+    },
+    {
+      "start": 263.99,
+      "duration": 0,
+      "text": "done yet"
+    },
+    {
+      "start": 264.0,
+      "duration": 0,
+      "text": "done yet it has a couple children of its own so"
+    },
+    {
+      "start": 266.71,
+      "duration": 0,
+      "text": "it has a couple children of its own so"
+    },
+    {
+      "start": 266.72,
+      "duration": 0,
+      "text": "it has a couple children of its own so we gotta"
+    },
+    {
+      "start": 267.27,
+      "duration": 0,
+      "text": "we gotta"
+    },
+    {
+      "start": 267.28,
+      "duration": 0,
+      "text": "we gotta repeat that process what's the minimum"
+    },
+    {
+      "start": 270.23,
+      "duration": 0,
+      "text": "repeat that process what's the minimum"
+    },
+    {
+      "start": 270.24,
+      "duration": 0,
+      "text": "repeat that process what's the minimum path sum"
+    },
+    {
+      "start": 271.11,
+      "duration": 0,
+      "text": "path sum"
+    },
+    {
+      "start": 271.12,
+      "duration": 0,
+      "text": "path sum for four and for one now finally"
+    },
+    {
+      "start": 275.11,
+      "duration": 0,
+      "text": "for four and for one now finally"
+    },
+    {
+      "start": 275.12,
+      "duration": 0,
+      "text": "for four and for one now finally we get to the base case it has no"
+    },
+    {
+      "start": 278.23,
+      "duration": 0,
+      "text": "we get to the base case it has no"
+    },
+    {
+      "start": 278.24,
+      "duration": 0,
+      "text": "we get to the base case it has no children right so so we can consider its"
+    },
+    {
+      "start": 281.51,
+      "duration": 0,
+      "text": "children right so so we can consider its"
+    },
+    {
+      "start": 281.52,
+      "duration": 0,
+      "text": "children right so so we can consider its children"
+    },
+    {
+      "start": 282.07,
+      "duration": 0,
+      "text": "children"
+    },
+    {
+      "start": 282.08,
+      "duration": 0,
+      "text": "children to essentially be zero so then"
+    },
+    {
+      "start": 285.11,
+      "duration": 0,
+      "text": "to essentially be zero so then"
+    },
+    {
+      "start": 285.12,
+      "duration": 0,
+      "text": "to essentially be zero so then what's the minimum path sum for four"
+    },
+    {
+      "start": 287.99,
+      "duration": 0,
+      "text": "what's the minimum path sum for four"
+    },
+    {
+      "start": 288.0,
+      "duration": 0,
+      "text": "what's the minimum path sum for four it's"
+    },
+    {
+      "start": 288.39,
+      "duration": 0,
+      "text": "it's"
+    },
+    {
+      "start": 288.4,
+      "duration": 0,
+      "text": "it's just four this is the base case"
+    },
+    {
+      "start": 295.189,
+      "duration": 0,
+      "text": "so i'm just going to mark that right"
+    },
+    {
+      "start": 295.199,
+      "duration": 0,
+      "text": "so i'm just going to mark that right here so we know the minimum path sum"
+    },
+    {
+      "start": 297.27,
+      "duration": 0,
+      "text": "here so we know the minimum path sum"
+    },
+    {
+      "start": 297.28,
+      "duration": 0,
+      "text": "here so we know the minimum path sum for this is 4. now we can repeat the"
+    },
+    {
+      "start": 300.23,
+      "duration": 0,
+      "text": "for this is 4. now we can repeat the"
+    },
+    {
+      "start": 300.24,
+      "duration": 0,
+      "text": "for this is 4. now we can repeat the same thing for this"
+    },
+    {
+      "start": 301.189,
+      "duration": 0,
+      "text": "same thing for this"
+    },
+    {
+      "start": 301.199,
+      "duration": 0,
+      "text": "same thing for this it's also a base case these are zero so"
+    },
+    {
+      "start": 303.83,
+      "duration": 0,
+      "text": "it's also a base case these are zero so"
+    },
+    {
+      "start": 303.84,
+      "duration": 0,
+      "text": "it's also a base case these are zero so i'm just going to put"
+    },
+    {
+      "start": 305.11,
+      "duration": 0,
+      "text": "i'm just going to put"
+    },
+    {
+      "start": 305.12,
+      "duration": 0,
+      "text": "i'm just going to put a little one here though it's probably"
+    },
+    {
+      "start": 306.79,
+      "duration": 0,
+      "text": "a little one here though it's probably"
+    },
+    {
+      "start": 306.8,
+      "duration": 0,
+      "text": "a little one here though it's probably not necessary because"
+    },
+    {
+      "start": 308.31,
+      "duration": 0,
+      "text": "not necessary because"
+    },
+    {
+      "start": 308.32,
+      "duration": 0,
+      "text": "not necessary because we see these values anyway so now since"
+    },
+    {
+      "start": 311.35,
+      "duration": 0,
+      "text": "we see these values anyway so now since"
+    },
+    {
+      "start": 311.36,
+      "duration": 0,
+      "text": "we see these values anyway so now since we did this recursively"
+    },
+    {
+      "start": 312.79,
+      "duration": 0,
+      "text": "we did this recursively"
+    },
+    {
+      "start": 312.8,
+      "duration": 0,
+      "text": "we did this recursively we gotta go back up to our parent"
+    },
+    {
+      "start": 315.99,
+      "duration": 0,
+      "text": "we gotta go back up to our parent"
+    },
+    {
+      "start": 316.0,
+      "duration": 0,
+      "text": "we gotta go back up to our parent which is six so for this"
+    },
+    {
+      "start": 319.43,
+      "duration": 0,
+      "text": "which is six so for this"
+    },
+    {
+      "start": 319.44,
+      "duration": 0,
+      "text": "which is six so for this six i want the minimum path sum so"
+    },
+    {
+      "start": 322.469,
+      "duration": 0,
+      "text": "six i want the minimum path sum so"
+    },
+    {
+      "start": 322.479,
+      "duration": 0,
+      "text": "six i want the minimum path sum so am i gonna do six plus"
+    },
+    {
+      "start": 325.909,
+      "duration": 0,
+      "text": "am i gonna do six plus"
+    },
+    {
+      "start": 325.919,
+      "duration": 0,
+      "text": "am i gonna do six plus one or am i gonna do"
+    },
+    {
+      "start": 329.11,
+      "duration": 0,
+      "text": "one or am i gonna do"
+    },
+    {
+      "start": 329.12,
+      "duration": 0,
+      "text": "one or am i gonna do six plus four clearly"
+    },
+    {
+      "start": 332.39,
+      "duration": 0,
+      "text": "six plus four clearly"
+    },
+    {
+      "start": 332.4,
+      "duration": 0,
+      "text": "six plus four clearly this one is smaller so we're gonna say"
+    },
+    {
+      "start": 335.59000000000003,
+      "duration": 0,
+      "text": "this one is smaller so we're gonna say"
+    },
+    {
+      "start": 335.6,
+      "duration": 0,
+      "text": "this one is smaller so we're gonna say the minimum path sum"
+    },
+    {
+      "start": 337.029,
+      "duration": 0,
+      "text": "the minimum path sum"
+    },
+    {
+      "start": 337.039,
+      "duration": 0,
+      "text": "the minimum path sum 4 6 is 7."
+    },
+    {
+      "start": 340.39,
+      "duration": 0,
+      "text": "4 6 is 7."
+    },
+    {
+      "start": 340.4,
+      "duration": 0,
+      "text": "4 6 is 7. so i'm gonna mark that right here we"
+    },
+    {
+      "start": 342.55,
+      "duration": 0,
+      "text": "so i'm gonna mark that right here we"
+    },
+    {
+      "start": 342.56,
+      "duration": 0,
+      "text": "so i'm gonna mark that right here we know that the minimum path sum"
+    },
+    {
+      "start": 344.469,
+      "duration": 0,
+      "text": "know that the minimum path sum"
+    },
+    {
+      "start": 344.479,
+      "duration": 0,
+      "text": "know that the minimum path sum for this 6 is 7. and"
+    },
+    {
+      "start": 347.749,
+      "duration": 0,
+      "text": "for this 6 is 7. and"
+    },
+    {
+      "start": 347.759,
+      "duration": 0,
+      "text": "for this 6 is 7. and we're going to repeat we're going to go"
+    },
+    {
+      "start": 349.51,
+      "duration": 0,
+      "text": "we're going to repeat we're going to go"
+    },
+    {
+      "start": 349.52,
+      "duration": 0,
+      "text": "we're going to repeat we're going to go back up to our parent"
+    },
+    {
+      "start": 351.749,
+      "duration": 0,
+      "text": "back up to our parent"
+    },
+    {
+      "start": 351.759,
+      "duration": 0,
+      "text": "back up to our parent three now for three we know that the"
+    },
+    {
+      "start": 355.27,
+      "duration": 0,
+      "text": "three now for three we know that the"
+    },
+    {
+      "start": 355.28,
+      "duration": 0,
+      "text": "three now for three we know that the left path is gonna be three plus"
+    },
+    {
+      "start": 359.11,
+      "duration": 0,
+      "text": "left path is gonna be three plus"
+    },
+    {
+      "start": 359.12,
+      "duration": 0,
+      "text": "left path is gonna be three plus seven but what about the right path over"
+    },
+    {
+      "start": 362.309,
+      "duration": 0,
+      "text": "seven but what about the right path over"
+    },
+    {
+      "start": 362.319,
+      "duration": 0,
+      "text": "seven but what about the right path over here"
+    },
+    {
+      "start": 363.59,
+      "duration": 0,
+      "text": "here"
+    },
+    {
+      "start": 363.6,
+      "duration": 0,
+      "text": "here well we didn't compute it yet because"
+    },
+    {
+      "start": 366.95,
+      "duration": 0,
+      "text": "well we didn't compute it yet because"
+    },
+    {
+      "start": 366.96,
+      "duration": 0,
+      "text": "well we didn't compute it yet because we never looked over here we never"
+    },
+    {
+      "start": 369.59,
+      "duration": 0,
+      "text": "we never looked over here we never"
+    },
+    {
+      "start": 369.6,
+      "duration": 0,
+      "text": "we never looked over here we never looked at this eight we already visited"
+    },
+    {
+      "start": 371.59,
+      "duration": 0,
+      "text": "looked at this eight we already visited"
+    },
+    {
+      "start": 371.6,
+      "duration": 0,
+      "text": "looked at this eight we already visited the one over here"
+    },
+    {
+      "start": 373.029,
+      "duration": 0,
+      "text": "the one over here"
+    },
+    {
+      "start": 373.039,
+      "duration": 0,
+      "text": "the one over here so that's repeated work we don't have to"
+    },
+    {
+      "start": 375.11,
+      "duration": 0,
+      "text": "so that's repeated work we don't have to"
+    },
+    {
+      "start": 375.12,
+      "duration": 0,
+      "text": "so that's repeated work we don't have to do that but this eight we know it"
+    },
+    {
+      "start": 377.189,
+      "duration": 0,
+      "text": "do that but this eight we know it"
+    },
+    {
+      "start": 377.199,
+      "duration": 0,
+      "text": "do that but this eight we know it doesn't have any children"
+    },
+    {
+      "start": 378.95,
+      "duration": 0,
+      "text": "doesn't have any children"
+    },
+    {
+      "start": 378.96,
+      "duration": 0,
+      "text": "doesn't have any children right so we're done with it"
+    },
+    {
+      "start": 382.23,
+      "duration": 0,
+      "text": "right so we're done with it"
+    },
+    {
+      "start": 382.24,
+      "duration": 0,
+      "text": "right so we're done with it we can mark it as an eight it's a base"
+    },
+    {
+      "start": 384.79,
+      "duration": 0,
+      "text": "we can mark it as an eight it's a base"
+    },
+    {
+      "start": 384.8,
+      "duration": 0,
+      "text": "we can mark it as an eight it's a base case"
+    },
+    {
+      "start": 385.51,
+      "duration": 0,
+      "text": "case"
+    },
+    {
+      "start": 385.52,
+      "duration": 0,
+      "text": "case and then when we go back up to this five"
+    },
+    {
+      "start": 389.11,
+      "duration": 0,
+      "text": "and then when we go back up to this five"
+    },
+    {
+      "start": 389.12,
+      "duration": 0,
+      "text": "and then when we go back up to this five we can see clearly that the minimum path"
+    },
+    {
+      "start": 391.99,
+      "duration": 0,
+      "text": "we can see clearly that the minimum path"
+    },
+    {
+      "start": 392.0,
+      "duration": 0,
+      "text": "we can see clearly that the minimum path is"
+    },
+    {
+      "start": 392.30899999999997,
+      "duration": 0,
+      "text": "is"
+    },
+    {
+      "start": 392.319,
+      "duration": 0,
+      "text": "is five plus one not five plus eight"
+    },
+    {
+      "start": 395.43,
+      "duration": 0,
+      "text": "five plus one not five plus eight"
+    },
+    {
+      "start": 395.44,
+      "duration": 0,
+      "text": "five plus one not five plus eight so next to this i'm gonna mark the"
+    },
+    {
+      "start": 397.51,
+      "duration": 0,
+      "text": "so next to this i'm gonna mark the"
+    },
+    {
+      "start": 397.52,
+      "duration": 0,
+      "text": "so next to this i'm gonna mark the minimum path"
+    },
+    {
+      "start": 398.629,
+      "duration": 0,
+      "text": "minimum path"
+    },
+    {
+      "start": 398.639,
+      "duration": 0,
+      "text": "minimum path as six so it's getting a little messy"
+    },
+    {
+      "start": 400.79,
+      "duration": 0,
+      "text": "as six so it's getting a little messy"
+    },
+    {
+      "start": 400.8,
+      "duration": 0,
+      "text": "as six so it's getting a little messy but i hope it's still"
+    },
+    {
+      "start": 401.909,
+      "duration": 0,
+      "text": "but i hope it's still"
+    },
+    {
+      "start": 401.919,
+      "duration": 0,
+      "text": "but i hope it's still a little bit readable so remember what"
+    },
+    {
+      "start": 403.909,
+      "duration": 0,
+      "text": "a little bit readable so remember what"
+    },
+    {
+      "start": 403.919,
+      "duration": 0,
+      "text": "a little bit readable so remember what we were trying to do right this three"
+    },
+    {
+      "start": 405.749,
+      "duration": 0,
+      "text": "we were trying to do right this three"
+    },
+    {
+      "start": 405.759,
+      "duration": 0,
+      "text": "we were trying to do right this three plus seven"
+    },
+    {
+      "start": 406.71,
+      "duration": 0,
+      "text": "plus seven"
+    },
+    {
+      "start": 406.72,
+      "duration": 0,
+      "text": "plus seven comes from here that's one of our"
+    },
+    {
+      "start": 409.83,
+      "duration": 0,
+      "text": "comes from here that's one of our"
+    },
+    {
+      "start": 409.84000000000003,
+      "duration": 0,
+      "text": "comes from here that's one of our choices the other choice we have is"
+    },
+    {
+      "start": 412.71,
+      "duration": 0,
+      "text": "choices the other choice we have is"
+    },
+    {
+      "start": 412.72,
+      "duration": 0,
+      "text": "choices the other choice we have is clearly"
+    },
+    {
+      "start": 413.67,
+      "duration": 0,
+      "text": "clearly"
+    },
+    {
+      "start": 413.68,
+      "duration": 0,
+      "text": "clearly a three plus six now right"
+    },
+    {
+      "start": 416.87,
+      "duration": 0,
+      "text": "a three plus six now right"
+    },
+    {
+      "start": 416.88,
+      "duration": 0,
+      "text": "a three plus six now right so which of these is smaller"
+    },
+    {
+      "start": 419.909,
+      "duration": 0,
+      "text": "so which of these is smaller"
+    },
+    {
+      "start": 419.919,
+      "duration": 0,
+      "text": "so which of these is smaller clearly the bottom clearly this one"
+    },
+    {
+      "start": 422.469,
+      "duration": 0,
+      "text": "clearly the bottom clearly this one"
+    },
+    {
+      "start": 422.479,
+      "duration": 0,
+      "text": "clearly the bottom clearly this one right"
+    },
+    {
+      "start": 423.11,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 423.12,
+      "duration": 0,
+      "text": "right three plus six is nine so"
+    },
+    {
+      "start": 426.15,
+      "duration": 0,
+      "text": "three plus six is nine so"
+    },
+    {
+      "start": 426.16,
+      "duration": 0,
+      "text": "three plus six is nine so next to our three we can mark the"
+    },
+    {
+      "start": 428.23,
+      "duration": 0,
+      "text": "next to our three we can mark the"
+    },
+    {
+      "start": 428.24,
+      "duration": 0,
+      "text": "next to our three we can mark the minimum path sum as being"
+    },
+    {
+      "start": 430.469,
+      "duration": 0,
+      "text": "minimum path sum as being"
+    },
+    {
+      "start": 430.479,
+      "duration": 0,
+      "text": "minimum path sum as being nine now we can finally go back"
+    },
+    {
+      "start": 434.15,
+      "duration": 0,
+      "text": "nine now we can finally go back"
+    },
+    {
+      "start": 434.16,
+      "duration": 0,
+      "text": "nine now we can finally go back up to our root node we can go up"
+    },
+    {
+      "start": 437.189,
+      "duration": 0,
+      "text": "up to our root node we can go up"
+    },
+    {
+      "start": 437.199,
+      "duration": 0,
+      "text": "up to our root node we can go up to the two and now we wanna know what's"
+    },
+    {
+      "start": 439.909,
+      "duration": 0,
+      "text": "to the two and now we wanna know what's"
+    },
+    {
+      "start": 439.919,
+      "duration": 0,
+      "text": "to the two and now we wanna know what's the minimum path sum"
+    },
+    {
+      "start": 441.749,
+      "duration": 0,
+      "text": "the minimum path sum"
+    },
+    {
+      "start": 441.759,
+      "duration": 0,
+      "text": "the minimum path sum of this starting at this two because"
+    },
+    {
+      "start": 444.23,
+      "duration": 0,
+      "text": "of this starting at this two because"
+    },
+    {
+      "start": 444.24,
+      "duration": 0,
+      "text": "of this starting at this two because that's what we were trying to get"
+    },
+    {
+      "start": 445.35,
+      "duration": 0,
+      "text": "that's what we were trying to get"
+    },
+    {
+      "start": 445.36,
+      "duration": 0,
+      "text": "that's what we were trying to get originally right so we have one choice"
+    },
+    {
+      "start": 447.51,
+      "duration": 0,
+      "text": "originally right so we have one choice"
+    },
+    {
+      "start": 447.52,
+      "duration": 0,
+      "text": "originally right so we have one choice if we go left the minimum path sum"
+    },
+    {
+      "start": 450.79,
+      "duration": 0,
+      "text": "if we go left the minimum path sum"
+    },
+    {
+      "start": 450.8,
+      "duration": 0,
+      "text": "if we go left the minimum path sum is going to be 2 plus"
+    },
+    {
+      "start": 453.99,
+      "duration": 0,
+      "text": "is going to be 2 plus"
+    },
+    {
+      "start": 454.0,
+      "duration": 0,
+      "text": "is going to be 2 plus 9. but what about the right choice"
+    },
+    {
+      "start": 457.51,
+      "duration": 0,
+      "text": "9. but what about the right choice"
+    },
+    {
+      "start": 457.52,
+      "duration": 0,
+      "text": "9. but what about the right choice now i can show you how to"
+    },
+    {
+      "start": 460.629,
+      "duration": 0,
+      "text": "now i can show you how to"
+    },
+    {
+      "start": 460.639,
+      "duration": 0,
+      "text": "now i can show you how to you know we can repeat the process that"
+    },
+    {
+      "start": 462.55,
+      "duration": 0,
+      "text": "you know we can repeat the process that"
+    },
+    {
+      "start": 462.56,
+      "duration": 0,
+      "text": "you know we can repeat the process that we just did over here"
+    },
+    {
+      "start": 464.629,
+      "duration": 0,
+      "text": "we just did over here"
+    },
+    {
+      "start": 464.639,
+      "duration": 0,
+      "text": "we just did over here but we know that the solution is on the"
+    },
+    {
+      "start": 467.749,
+      "duration": 0,
+      "text": "but we know that the solution is on the"
+    },
+    {
+      "start": 467.759,
+      "duration": 0,
+      "text": "but we know that the solution is on the left side"
+    },
+    {
+      "start": 468.629,
+      "duration": 0,
+      "text": "left side"
+    },
+    {
+      "start": 468.639,
+      "duration": 0,
+      "text": "left side but you know just for visual purposes"
+    },
+    {
+      "start": 470.869,
+      "duration": 0,
+      "text": "but you know just for visual purposes"
+    },
+    {
+      "start": 470.879,
+      "duration": 0,
+      "text": "but you know just for visual purposes it's obvious"
+    },
+    {
+      "start": 471.749,
+      "duration": 0,
+      "text": "it's obvious"
+    },
+    {
+      "start": 471.759,
+      "duration": 0,
+      "text": "it's obvious looking at the picture the minimum path"
+    },
+    {
+      "start": 474.07,
+      "duration": 0,
+      "text": "looking at the picture the minimum path"
+    },
+    {
+      "start": 474.08,
+      "duration": 0,
+      "text": "looking at the picture the minimum path sum from"
+    },
+    {
+      "start": 474.869,
+      "duration": 0,
+      "text": "sum from"
+    },
+    {
+      "start": 474.879,
+      "duration": 0,
+      "text": "sum from this 4 would be going down here"
+    },
+    {
+      "start": 478.71,
+      "duration": 0,
+      "text": "this 4 would be going down here"
+    },
+    {
+      "start": 478.72,
+      "duration": 0,
+      "text": "this 4 would be going down here to five and six which is going to be 10."
+    },
+    {
+      "start": 481.67,
+      "duration": 0,
+      "text": "to five and six which is going to be 10."
+    },
+    {
+      "start": 481.68,
+      "duration": 0,
+      "text": "to five and six which is going to be 10. so our choice is"
+    },
+    {
+      "start": 483.27,
+      "duration": 0,
+      "text": "so our choice is"
+    },
+    {
+      "start": 483.28,
+      "duration": 0,
+      "text": "so our choice is 2 plus 9 or 2 plus 10"
+    },
+    {
+      "start": 486.55,
+      "duration": 0,
+      "text": "2 plus 9 or 2 plus 10"
+    },
+    {
+      "start": 486.56,
+      "duration": 0,
+      "text": "2 plus 9 or 2 plus 10 we know 2 plus 9 is 11 which is smaller"
+    },
+    {
+      "start": 490.79,
+      "duration": 0,
+      "text": "we know 2 plus 9 is 11 which is smaller"
+    },
+    {
+      "start": 490.8,
+      "duration": 0,
+      "text": "we know 2 plus 9 is 11 which is smaller so this is our minimum path sum"
+    },
+    {
+      "start": 493.909,
+      "duration": 0,
+      "text": "so this is our minimum path sum"
+    },
+    {
+      "start": 493.919,
+      "duration": 0,
+      "text": "so this is our minimum path sum so we just did it recursively but is"
+    },
+    {
+      "start": 496.55,
+      "duration": 0,
+      "text": "so we just did it recursively but is"
+    },
+    {
+      "start": 496.56,
+      "duration": 0,
+      "text": "so we just did it recursively but is there an"
+    },
+    {
+      "start": 497.029,
+      "duration": 0,
+      "text": "there an"
+    },
+    {
+      "start": 497.039,
+      "duration": 0,
+      "text": "there an easier way to do it we know that the"
+    },
+    {
+      "start": 499.43,
+      "duration": 0,
+      "text": "easier way to do it we know that the"
+    },
+    {
+      "start": 499.44,
+      "duration": 0,
+      "text": "easier way to do it we know that the base case for"
+    },
+    {
+      "start": 500.469,
+      "duration": 0,
+      "text": "base case for"
+    },
+    {
+      "start": 500.479,
+      "duration": 0,
+      "text": "base case for all of these is they have children as"
+    },
+    {
+      "start": 503.99,
+      "duration": 0,
+      "text": "all of these is they have children as"
+    },
+    {
+      "start": 504.0,
+      "duration": 0,
+      "text": "all of these is they have children as zero basically right so let's actually"
+    },
+    {
+      "start": 507.189,
+      "duration": 0,
+      "text": "zero basically right so let's actually"
+    },
+    {
+      "start": 507.199,
+      "duration": 0,
+      "text": "zero basically right so let's actually do the dynamic programming solution"
+    },
+    {
+      "start": 510.39,
+      "duration": 0,
+      "text": "do the dynamic programming solution"
+    },
+    {
+      "start": 510.4,
+      "duration": 0,
+      "text": "do the dynamic programming solution let's start at the bottom and work our"
+    },
+    {
+      "start": 513.43,
+      "duration": 0,
+      "text": "let's start at the bottom and work our"
+    },
+    {
+      "start": 513.44,
+      "duration": 0,
+      "text": "let's start at the bottom and work our way"
+    },
+    {
+      "start": 514.149,
+      "duration": 0,
+      "text": "way"
+    },
+    {
+      "start": 514.159,
+      "duration": 0,
+      "text": "way up so for four i know the minimum path"
+    },
+    {
+      "start": 516.87,
+      "duration": 0,
+      "text": "up so for four i know the minimum path"
+    },
+    {
+      "start": 516.88,
+      "duration": 0,
+      "text": "up so for four i know the minimum path sum"
+    },
+    {
+      "start": 517.35,
+      "duration": 0,
+      "text": "sum"
+    },
+    {
+      "start": 517.36,
+      "duration": 0,
+      "text": "sum is four for one it's one for eight"
+    },
+    {
+      "start": 520.7090000000001,
+      "duration": 0,
+      "text": "is four for one it's one for eight"
+    },
+    {
+      "start": 520.719,
+      "duration": 0,
+      "text": "is four for one it's one for eight it's eight for three it's three now"
+    },
+    {
+      "start": 523.909,
+      "duration": 0,
+      "text": "it's eight for three it's three now"
+    },
+    {
+      "start": 523.919,
+      "duration": 0,
+      "text": "it's eight for three it's three now let's work our way"
+    },
+    {
+      "start": 525.03,
+      "duration": 0,
+      "text": "let's work our way"
+    },
+    {
+      "start": 525.04,
+      "duration": 0,
+      "text": "let's work our way up so at six all i have to do is take"
+    },
+    {
+      "start": 528.949,
+      "duration": 0,
+      "text": "up so at six all i have to do is take"
+    },
+    {
+      "start": 528.9590000000001,
+      "duration": 0,
+      "text": "up so at six all i have to do is take the minimum"
+    },
+    {
+      "start": 529.91,
+      "duration": 0,
+      "text": "the minimum"
+    },
+    {
+      "start": 529.92,
+      "duration": 0,
+      "text": "the minimum of my two children right so compare"
+    },
+    {
+      "start": 533.03,
+      "duration": 0,
+      "text": "of my two children right so compare"
+    },
+    {
+      "start": 533.04,
+      "duration": 0,
+      "text": "of my two children right so compare four and one i know that four"
+    },
+    {
+      "start": 536.07,
+      "duration": 0,
+      "text": "four and one i know that four"
+    },
+    {
+      "start": 536.08,
+      "duration": 0,
+      "text": "four and one i know that four is greater than one right four is"
+    },
+    {
+      "start": 538.87,
+      "duration": 0,
+      "text": "is greater than one right four is"
+    },
+    {
+      "start": 538.88,
+      "duration": 0,
+      "text": "is greater than one right four is greater than one"
+    },
+    {
+      "start": 540.15,
+      "duration": 0,
+      "text": "greater than one"
+    },
+    {
+      "start": 540.16,
+      "duration": 0,
+      "text": "greater than one so we want the smaller element so we do"
+    },
+    {
+      "start": 542.949,
+      "duration": 0,
+      "text": "so we want the smaller element so we do"
+    },
+    {
+      "start": 542.959,
+      "duration": 0,
+      "text": "so we want the smaller element so we do six plus one"
+    },
+    {
+      "start": 544.15,
+      "duration": 0,
+      "text": "six plus one"
+    },
+    {
+      "start": 544.16,
+      "duration": 0,
+      "text": "six plus one is seven let's repeat that for five so i"
+    },
+    {
+      "start": 547.269,
+      "duration": 0,
+      "text": "is seven let's repeat that for five so i"
+    },
+    {
+      "start": 547.279,
+      "duration": 0,
+      "text": "is seven let's repeat that for five so i have two children"
+    },
+    {
+      "start": 548.23,
+      "duration": 0,
+      "text": "have two children"
+    },
+    {
+      "start": 548.24,
+      "duration": 0,
+      "text": "have two children one and eight i know that eight is"
+    },
+    {
+      "start": 550.87,
+      "duration": 0,
+      "text": "one and eight i know that eight is"
+    },
+    {
+      "start": 550.88,
+      "duration": 0,
+      "text": "one and eight i know that eight is greater than one"
+    },
+    {
+      "start": 551.99,
+      "duration": 0,
+      "text": "greater than one"
+    },
+    {
+      "start": 552.0,
+      "duration": 0,
+      "text": "greater than one so i'm going to do five plus one which"
+    },
+    {
+      "start": 554.389,
+      "duration": 0,
+      "text": "so i'm going to do five plus one which"
+    },
+    {
+      "start": 554.399,
+      "duration": 0,
+      "text": "so i'm going to do five plus one which is six"
+    },
+    {
+      "start": 555.59,
+      "duration": 0,
+      "text": "is six"
+    },
+    {
+      "start": 555.6,
+      "duration": 0,
+      "text": "is six and last but not least in this row we're"
+    },
+    {
+      "start": 558.389,
+      "duration": 0,
+      "text": "and last but not least in this row we're"
+    },
+    {
+      "start": 558.399,
+      "duration": 0,
+      "text": "and last but not least in this row we're going to look at four"
+    },
+    {
+      "start": 559.99,
+      "duration": 0,
+      "text": "going to look at four"
+    },
+    {
+      "start": 560.0,
+      "duration": 0,
+      "text": "going to look at four we know eight is greater than three so"
+    },
+    {
+      "start": 562.949,
+      "duration": 0,
+      "text": "we know eight is greater than three so"
+    },
+    {
+      "start": 562.959,
+      "duration": 0,
+      "text": "we know eight is greater than three so we're going to do"
+    },
+    {
+      "start": 563.59,
+      "duration": 0,
+      "text": "we're going to do"
+    },
+    {
+      "start": 563.6,
+      "duration": 0,
+      "text": "we're going to do four plus three which is seven so now"
+    },
+    {
+      "start": 566.55,
+      "duration": 0,
+      "text": "four plus three which is seven so now"
+    },
+    {
+      "start": 566.56,
+      "duration": 0,
+      "text": "four plus three which is seven so now let's work our way"
+    },
+    {
+      "start": 567.59,
+      "duration": 0,
+      "text": "let's work our way"
+    },
+    {
+      "start": 567.6,
+      "duration": 0,
+      "text": "let's work our way up to the next row we wanna look at"
+    },
+    {
+      "start": 570.47,
+      "duration": 0,
+      "text": "up to the next row we wanna look at"
+    },
+    {
+      "start": 570.48,
+      "duration": 0,
+      "text": "up to the next row we wanna look at three what's the minimum path sum with"
+    },
+    {
+      "start": 572.23,
+      "duration": 0,
+      "text": "three what's the minimum path sum with"
+    },
+    {
+      "start": 572.24,
+      "duration": 0,
+      "text": "three what's the minimum path sum with three"
+    },
+    {
+      "start": 572.71,
+      "duration": 0,
+      "text": "three"
+    },
+    {
+      "start": 572.72,
+      "duration": 0,
+      "text": "three well seven is greater than"
+    },
+    {
+      "start": 576.15,
+      "duration": 0,
+      "text": "well seven is greater than"
+    },
+    {
+      "start": 576.16,
+      "duration": 0,
+      "text": "well seven is greater than six right so we want six"
+    },
+    {
+      "start": 579.269,
+      "duration": 0,
+      "text": "six right so we want six"
+    },
+    {
+      "start": 579.279,
+      "duration": 0,
+      "text": "six right so we want six we're going to do three plus six is nine"
+    },
+    {
+      "start": 582.31,
+      "duration": 0,
+      "text": "we're going to do three plus six is nine"
+    },
+    {
+      "start": 582.32,
+      "duration": 0,
+      "text": "we're going to do three plus six is nine repeat that for four we see that"
+    },
+    {
+      "start": 585.43,
+      "duration": 0,
+      "text": "repeat that for four we see that"
+    },
+    {
+      "start": 585.44,
+      "duration": 0,
+      "text": "repeat that for four we see that seven we have a seven on the right we"
+    },
+    {
+      "start": 587.67,
+      "duration": 0,
+      "text": "seven we have a seven on the right we"
+    },
+    {
+      "start": 587.68,
+      "duration": 0,
+      "text": "seven we have a seven on the right we have a six on the left"
+    },
+    {
+      "start": 589.43,
+      "duration": 0,
+      "text": "have a six on the left"
+    },
+    {
+      "start": 589.44,
+      "duration": 0,
+      "text": "have a six on the left six is smaller we're gonna do four plus"
+    },
+    {
+      "start": 591.829,
+      "duration": 0,
+      "text": "six is smaller we're gonna do four plus"
+    },
+    {
+      "start": 591.8389999999999,
+      "duration": 0,
+      "text": "six is smaller we're gonna do four plus six which"
+    },
+    {
+      "start": 592.63,
+      "duration": 0,
+      "text": "six which"
+    },
+    {
+      "start": 592.64,
+      "duration": 0,
+      "text": "six which is ten and now we get to two"
+    },
+    {
+      "start": 595.91,
+      "duration": 0,
+      "text": "is ten and now we get to two"
+    },
+    {
+      "start": 595.92,
+      "duration": 0,
+      "text": "is ten and now we get to two the left is nine right is ten we're"
+    },
+    {
+      "start": 598.23,
+      "duration": 0,
+      "text": "the left is nine right is ten we're"
+    },
+    {
+      "start": 598.24,
+      "duration": 0,
+      "text": "the left is nine right is ten we're going to do two plus nine"
+    },
+    {
+      "start": 599.67,
+      "duration": 0,
+      "text": "going to do two plus nine"
+    },
+    {
+      "start": 599.68,
+      "duration": 0,
+      "text": "going to do two plus nine is eleven so our solution is"
+    },
+    {
+      "start": 603.19,
+      "duration": 0,
+      "text": "is eleven so our solution is"
+    },
+    {
+      "start": 603.2,
+      "duration": 0,
+      "text": "is eleven so our solution is 11. so that's the dynamic programming"
+    },
+    {
+      "start": 605.75,
+      "duration": 0,
+      "text": "11. so that's the dynamic programming"
+    },
+    {
+      "start": 605.76,
+      "duration": 0,
+      "text": "11. so that's the dynamic programming algorithm"
+    },
+    {
+      "start": 606.389,
+      "duration": 0,
+      "text": "algorithm"
+    },
+    {
+      "start": 606.399,
+      "duration": 0,
+      "text": "algorithm the main thing to notice about the"
+    },
+    {
+      "start": 608.069,
+      "duration": 0,
+      "text": "the main thing to notice about the"
+    },
+    {
+      "start": 608.079,
+      "duration": 0,
+      "text": "the main thing to notice about the dynamic programming solution"
+    },
+    {
+      "start": 609.91,
+      "duration": 0,
+      "text": "dynamic programming solution"
+    },
+    {
+      "start": 609.92,
+      "duration": 0,
+      "text": "dynamic programming solution is that for this row we only need"
+    },
+    {
+      "start": 613.99,
+      "duration": 0,
+      "text": "is that for this row we only need"
+    },
+    {
+      "start": 614.0,
+      "duration": 0,
+      "text": "is that for this row we only need the bottom row which is only zeros right"
+    },
+    {
+      "start": 617.269,
+      "duration": 0,
+      "text": "the bottom row which is only zeros right"
+    },
+    {
+      "start": 617.279,
+      "duration": 0,
+      "text": "the bottom row which is only zeros right and for this row we"
+    },
+    {
+      "start": 620.31,
+      "duration": 0,
+      "text": "and for this row we"
+    },
+    {
+      "start": 620.32,
+      "duration": 0,
+      "text": "and for this row we only need to use this row so if we want"
+    },
+    {
+      "start": 623.59,
+      "duration": 0,
+      "text": "only need to use this row so if we want"
+    },
+    {
+      "start": 623.6,
+      "duration": 0,
+      "text": "only need to use this row so if we want to compute"
+    },
+    {
+      "start": 625.03,
+      "duration": 0,
+      "text": "to compute"
+    },
+    {
+      "start": 625.04,
+      "duration": 0,
+      "text": "to compute this row we only need the bottom"
+    },
+    {
+      "start": 629.03,
+      "duration": 0,
+      "text": "this row we only need the bottom"
+    },
+    {
+      "start": 629.04,
+      "duration": 0,
+      "text": "this row we only need the bottom row similarly if we want to compute"
+    },
+    {
+      "start": 632.55,
+      "duration": 0,
+      "text": "row similarly if we want to compute"
+    },
+    {
+      "start": 632.56,
+      "duration": 0,
+      "text": "row similarly if we want to compute the second row we only need to use"
+    },
+    {
+      "start": 636.069,
+      "duration": 0,
+      "text": "the second row we only need to use"
+    },
+    {
+      "start": 636.079,
+      "duration": 0,
+      "text": "the second row we only need to use this row and then to compute the last"
+    },
+    {
+      "start": 638.47,
+      "duration": 0,
+      "text": "this row and then to compute the last"
+    },
+    {
+      "start": 638.48,
+      "duration": 0,
+      "text": "this row and then to compute the last one we only need"
+    },
+    {
+      "start": 639.91,
+      "duration": 0,
+      "text": "one we only need"
+    },
+    {
+      "start": 639.92,
+      "duration": 0,
+      "text": "one we only need this row so we only need to save"
+    },
+    {
+      "start": 643.11,
+      "duration": 0,
+      "text": "this row so we only need to save"
+    },
+    {
+      "start": 643.12,
+      "duration": 0,
+      "text": "this row so we only need to save one row at a time so that tells us that"
+    },
+    {
+      "start": 645.99,
+      "duration": 0,
+      "text": "one row at a time so that tells us that"
+    },
+    {
+      "start": 646.0,
+      "duration": 0,
+      "text": "one row at a time so that tells us that the memory complexity"
+    },
+    {
+      "start": 647.829,
+      "duration": 0,
+      "text": "the memory complexity"
+    },
+    {
+      "start": 647.8389999999999,
+      "duration": 0,
+      "text": "the memory complexity is going to be big o of n"
+    },
+    {
+      "start": 651.19,
+      "duration": 0,
+      "text": "is going to be big o of n"
+    },
+    {
+      "start": 651.2,
+      "duration": 0,
+      "text": "is going to be big o of n where n is the number of rows"
+    },
+    {
+      "start": 654.63,
+      "duration": 0,
+      "text": "where n is the number of rows"
+    },
+    {
+      "start": 654.64,
+      "duration": 0,
+      "text": "where n is the number of rows that we have in our input now the time"
+    },
+    {
+      "start": 657.509,
+      "duration": 0,
+      "text": "that we have in our input now the time"
+    },
+    {
+      "start": 657.519,
+      "duration": 0,
+      "text": "that we have in our input now the time complexity i think"
+    },
+    {
+      "start": 659.03,
+      "duration": 0,
+      "text": "complexity i think"
+    },
+    {
+      "start": 659.04,
+      "duration": 0,
+      "text": "complexity i think is roughly o n squared because that's"
+    },
+    {
+      "start": 662.63,
+      "duration": 0,
+      "text": "is roughly o n squared because that's"
+    },
+    {
+      "start": 662.64,
+      "duration": 0,
+      "text": "is roughly o n squared because that's roughly the number of elements that we"
+    },
+    {
+      "start": 665.269,
+      "duration": 0,
+      "text": "roughly the number of elements that we"
+    },
+    {
+      "start": 665.279,
+      "duration": 0,
+      "text": "roughly the number of elements that we have"
+    },
+    {
+      "start": 666.15,
+      "duration": 0,
+      "text": "have"
+    },
+    {
+      "start": 666.16,
+      "duration": 0,
+      "text": "have in our input so the code is actually"
+    },
+    {
+      "start": 669.43,
+      "duration": 0,
+      "text": "in our input so the code is actually"
+    },
+    {
+      "start": 669.44,
+      "duration": 0,
+      "text": "in our input so the code is actually even simpler than you might expect"
+    },
+    {
+      "start": 671.269,
+      "duration": 0,
+      "text": "even simpler than you might expect"
+    },
+    {
+      "start": 671.279,
+      "duration": 0,
+      "text": "even simpler than you might expect because we're doing the dynamic"
+    },
+    {
+      "start": 672.79,
+      "duration": 0,
+      "text": "because we're doing the dynamic"
+    },
+    {
+      "start": 672.8,
+      "duration": 0,
+      "text": "because we're doing the dynamic programming solution so"
+    },
+    {
+      "start": 674.71,
+      "duration": 0,
+      "text": "programming solution so"
+    },
+    {
+      "start": 674.72,
+      "duration": 0,
+      "text": "programming solution so i'm gonna have dp this is like the"
+    },
+    {
+      "start": 677.35,
+      "duration": 0,
+      "text": "i'm gonna have dp this is like the"
+    },
+    {
+      "start": 677.36,
+      "duration": 0,
+      "text": "i'm gonna have dp this is like the bottom"
+    },
+    {
+      "start": 677.91,
+      "duration": 0,
+      "text": "bottom"
+    },
+    {
+      "start": 677.92,
+      "duration": 0,
+      "text": "bottom row that we're gonna keep track of"
+    },
+    {
+      "start": 680.23,
+      "duration": 0,
+      "text": "row that we're gonna keep track of"
+    },
+    {
+      "start": 680.24,
+      "duration": 0,
+      "text": "row that we're gonna keep track of remember we only need to keep track of"
+    },
+    {
+      "start": 682.069,
+      "duration": 0,
+      "text": "remember we only need to keep track of"
+    },
+    {
+      "start": 682.079,
+      "duration": 0,
+      "text": "remember we only need to keep track of one row and we're gonna fill it with"
+    },
+    {
+      "start": 683.75,
+      "duration": 0,
+      "text": "one row and we're gonna fill it with"
+    },
+    {
+      "start": 683.76,
+      "duration": 0,
+      "text": "one row and we're gonna fill it with zeros"
+    },
+    {
+      "start": 684.389,
+      "duration": 0,
+      "text": "zeros"
+    },
+    {
+      "start": 684.399,
+      "duration": 0,
+      "text": "zeros now how long is it gonna be it's gonna"
+    },
+    {
+      "start": 686.71,
+      "duration": 0,
+      "text": "now how long is it gonna be it's gonna"
+    },
+    {
+      "start": 686.72,
+      "duration": 0,
+      "text": "now how long is it gonna be it's gonna be the length"
+    },
+    {
+      "start": 687.99,
+      "duration": 0,
+      "text": "be the length"
+    },
+    {
+      "start": 688.0,
+      "duration": 0,
+      "text": "be the length of the bottom row plus"
+    },
+    {
+      "start": 691.43,
+      "duration": 0,
+      "text": "of the bottom row plus"
+    },
+    {
+      "start": 691.44,
+      "duration": 0,
+      "text": "of the bottom row plus one and the reason is because we"
+    },
+    {
+      "start": 694.55,
+      "duration": 0,
+      "text": "one and the reason is because we"
+    },
+    {
+      "start": 694.56,
+      "duration": 0,
+      "text": "one and the reason is because we know that every row is get every row"
+    },
+    {
+      "start": 697.35,
+      "duration": 0,
+      "text": "know that every row is get every row"
+    },
+    {
+      "start": 697.36,
+      "duration": 0,
+      "text": "know that every row is get every row below"
+    },
+    {
+      "start": 697.99,
+      "duration": 0,
+      "text": "below"
+    },
+    {
+      "start": 698.0,
+      "duration": 0,
+      "text": "below increases by one now we want to iterate"
+    },
+    {
+      "start": 701.43,
+      "duration": 0,
+      "text": "increases by one now we want to iterate"
+    },
+    {
+      "start": 701.44,
+      "duration": 0,
+      "text": "increases by one now we want to iterate through each"
+    },
+    {
+      "start": 702.389,
+      "duration": 0,
+      "text": "through each"
+    },
+    {
+      "start": 702.399,
+      "duration": 0,
+      "text": "through each row in the input and we want to do that"
+    },
+    {
+      "start": 706.069,
+      "duration": 0,
+      "text": "row in the input and we want to do that"
+    },
+    {
+      "start": 706.079,
+      "duration": 0,
+      "text": "row in the input and we want to do that in reverse order so in python we can do"
+    },
+    {
+      "start": 709.35,
+      "duration": 0,
+      "text": "in reverse order so in python we can do"
+    },
+    {
+      "start": 709.36,
+      "duration": 0,
+      "text": "in reverse order so in python we can do it like this so we just want to reverse"
+    },
+    {
+      "start": 711.35,
+      "duration": 0,
+      "text": "it like this so we just want to reverse"
+    },
+    {
+      "start": 711.36,
+      "duration": 0,
+      "text": "it like this so we just want to reverse triangle and then"
+    },
+    {
+      "start": 712.389,
+      "duration": 0,
+      "text": "triangle and then"
+    },
+    {
+      "start": 712.399,
+      "duration": 0,
+      "text": "triangle and then iterate through it now i want to go"
+    },
+    {
+      "start": 714.79,
+      "duration": 0,
+      "text": "iterate through it now i want to go"
+    },
+    {
+      "start": 714.8,
+      "duration": 0,
+      "text": "iterate through it now i want to go through every single"
+    },
+    {
+      "start": 716.31,
+      "duration": 0,
+      "text": "through every single"
+    },
+    {
+      "start": 716.32,
+      "duration": 0,
+      "text": "through every single value in this row in python i'm gonna do"
+    },
+    {
+      "start": 719.509,
+      "duration": 0,
+      "text": "value in this row in python i'm gonna do"
+    },
+    {
+      "start": 719.519,
+      "duration": 0,
+      "text": "value in this row in python i'm gonna do it like this so"
+    },
+    {
+      "start": 720.949,
+      "duration": 0,
+      "text": "it like this so"
+    },
+    {
+      "start": 720.959,
+      "duration": 0,
+      "text": "it like this so i'm gonna get i'm gonna enumerate this"
+    },
+    {
+      "start": 724.23,
+      "duration": 0,
+      "text": "i'm gonna get i'm gonna enumerate this"
+    },
+    {
+      "start": 724.24,
+      "duration": 0,
+      "text": "i'm gonna get i'm gonna enumerate this enumerate this row so we can access the"
+    },
+    {
+      "start": 726.629,
+      "duration": 0,
+      "text": "enumerate this row so we can access the"
+    },
+    {
+      "start": 726.639,
+      "duration": 0,
+      "text": "enumerate this row so we can access the index and the value at the same time"
+    },
+    {
+      "start": 729.19,
+      "duration": 0,
+      "text": "index and the value at the same time"
+    },
+    {
+      "start": 729.2,
+      "duration": 0,
+      "text": "index and the value at the same time so remember how dp contains the row"
+    },
+    {
+      "start": 732.23,
+      "duration": 0,
+      "text": "so remember how dp contains the row"
+    },
+    {
+      "start": 732.24,
+      "duration": 0,
+      "text": "so remember how dp contains the row below"
+    },
+    {
+      "start": 732.949,
+      "duration": 0,
+      "text": "below"
+    },
+    {
+      "start": 732.959,
+      "duration": 0,
+      "text": "below so we want the minimum of the two"
+    },
+    {
+      "start": 736.389,
+      "duration": 0,
+      "text": "so we want the minimum of the two"
+    },
+    {
+      "start": 736.399,
+      "duration": 0,
+      "text": "so we want the minimum of the two children of i we can get that with dp"
+    },
+    {
+      "start": 740.069,
+      "duration": 0,
+      "text": "children of i we can get that with dp"
+    },
+    {
+      "start": 740.079,
+      "duration": 0,
+      "text": "children of i we can get that with dp of i and dp of i"
+    },
+    {
+      "start": 743.19,
+      "duration": 0,
+      "text": "of i and dp of i"
+    },
+    {
+      "start": 743.2,
+      "duration": 0,
+      "text": "of i and dp of i plus 1 and then just take the minimum"
+    },
+    {
+      "start": 746.389,
+      "duration": 0,
+      "text": "plus 1 and then just take the minimum"
+    },
+    {
+      "start": 746.399,
+      "duration": 0,
+      "text": "plus 1 and then just take the minimum of it so we want to take the minimum"
+    },
+    {
+      "start": 749.99,
+      "duration": 0,
+      "text": "of it so we want to take the minimum"
+    },
+    {
+      "start": 750.0,
+      "duration": 0,
+      "text": "of it so we want to take the minimum of the children and then add that to n"
+    },
+    {
+      "start": 753.269,
+      "duration": 0,
+      "text": "of the children and then add that to n"
+    },
+    {
+      "start": 753.279,
+      "duration": 0,
+      "text": "of the children and then add that to n which is the value that we're looking at"
+    },
+    {
+      "start": 755.269,
+      "duration": 0,
+      "text": "which is the value that we're looking at"
+    },
+    {
+      "start": 755.279,
+      "duration": 0,
+      "text": "which is the value that we're looking at right now and we also want to"
+    },
+    {
+      "start": 758.389,
+      "duration": 0,
+      "text": "right now and we also want to"
+    },
+    {
+      "start": 758.399,
+      "duration": 0,
+      "text": "right now and we also want to put this in the next row so we can"
+    },
+    {
+      "start": 761.59,
+      "duration": 0,
+      "text": "put this in the next row so we can"
+    },
+    {
+      "start": 761.6,
+      "duration": 0,
+      "text": "put this in the next row so we can we can actually overwrite dp of"
+    },
+    {
+      "start": 764.79,
+      "duration": 0,
+      "text": "we can actually overwrite dp of"
+    },
+    {
+      "start": 764.8,
+      "duration": 0,
+      "text": "we can actually overwrite dp of i because we're doing it in such an"
+    },
+    {
+      "start": 767.269,
+      "duration": 0,
+      "text": "i because we're doing it in such an"
+    },
+    {
+      "start": 767.279,
+      "duration": 0,
+      "text": "i because we're doing it in such an order that we'll never"
+    },
+    {
+      "start": 768.47,
+      "duration": 0,
+      "text": "order that we'll never"
+    },
+    {
+      "start": 768.48,
+      "duration": 0,
+      "text": "order that we'll never need to use this value this original"
+    },
+    {
+      "start": 771.35,
+      "duration": 0,
+      "text": "need to use this value this original"
+    },
+    {
+      "start": 771.36,
+      "duration": 0,
+      "text": "need to use this value this original value"
+    },
+    {
+      "start": 771.91,
+      "duration": 0,
+      "text": "value"
+    },
+    {
+      "start": 771.92,
+      "duration": 0,
+      "text": "value again so all we're doing here is getting"
+    },
+    {
+      "start": 774.31,
+      "duration": 0,
+      "text": "again so all we're doing here is getting"
+    },
+    {
+      "start": 774.32,
+      "duration": 0,
+      "text": "again so all we're doing here is getting the minimum path sum"
+    },
+    {
+      "start": 776.069,
+      "duration": 0,
+      "text": "the minimum path sum"
+    },
+    {
+      "start": 776.079,
+      "duration": 0,
+      "text": "the minimum path sum from this value which is at this"
+    },
+    {
+      "start": 779.269,
+      "duration": 0,
+      "text": "from this value which is at this"
+    },
+    {
+      "start": 779.279,
+      "duration": 0,
+      "text": "from this value which is at this index in this row we're looping through"
+    },
+    {
+      "start": 782.87,
+      "duration": 0,
+      "text": "index in this row we're looping through"
+    },
+    {
+      "start": 782.88,
+      "duration": 0,
+      "text": "index in this row we're looping through every row every value getting the"
+    },
+    {
+      "start": 785.19,
+      "duration": 0,
+      "text": "every row every value getting the"
+    },
+    {
+      "start": 785.2,
+      "duration": 0,
+      "text": "every row every value getting the minimum path sum"
+    },
+    {
+      "start": 786.31,
+      "duration": 0,
+      "text": "minimum path sum"
+    },
+    {
+      "start": 786.32,
+      "duration": 0,
+      "text": "minimum path sum so literally that's it we're done what"
+    },
+    {
+      "start": 788.79,
+      "duration": 0,
+      "text": "so literally that's it we're done what"
+    },
+    {
+      "start": 788.8,
+      "duration": 0,
+      "text": "so literally that's it we're done what can we return"
+    },
+    {
+      "start": 789.91,
+      "duration": 0,
+      "text": "can we return"
+    },
+    {
+      "start": 789.92,
+      "duration": 0,
+      "text": "can we return well we want the minimum path sum from"
+    },
+    {
+      "start": 791.91,
+      "duration": 0,
+      "text": "well we want the minimum path sum from"
+    },
+    {
+      "start": 791.92,
+      "duration": 0,
+      "text": "well we want the minimum path sum from the root so"
+    },
+    {
+      "start": 793.35,
+      "duration": 0,
+      "text": "the root so"
+    },
+    {
+      "start": 793.36,
+      "duration": 0,
+      "text": "the root so by the time this is done executing we"
+    },
+    {
+      "start": 795.99,
+      "duration": 0,
+      "text": "by the time this is done executing we"
+    },
+    {
+      "start": 796.0,
+      "duration": 0,
+      "text": "by the time this is done executing we will have the minimum path sum"
+    },
+    {
+      "start": 797.75,
+      "duration": 0,
+      "text": "will have the minimum path sum"
+    },
+    {
+      "start": 797.76,
+      "duration": 0,
+      "text": "will have the minimum path sum stored in the first index"
+    },
+    {
+      "start": 800.79,
+      "duration": 0,
+      "text": "stored in the first index"
+    },
+    {
+      "start": 800.8,
+      "duration": 0,
+      "text": "stored in the first index of this row so just to visualize it i'm"
+    },
+    {
+      "start": 803.509,
+      "duration": 0,
+      "text": "of this row so just to visualize it i'm"
+    },
+    {
+      "start": 803.519,
+      "duration": 0,
+      "text": "of this row so just to visualize it i'm just going to show you really quickly"
+    },
+    {
+      "start": 804.949,
+      "duration": 0,
+      "text": "just going to show you really quickly"
+    },
+    {
+      "start": 804.959,
+      "duration": 0,
+      "text": "just going to show you really quickly what the algorithm is going to do"
+    },
+    {
+      "start": 807.11,
+      "duration": 0,
+      "text": "what the algorithm is going to do"
+    },
+    {
+      "start": 807.12,
+      "duration": 0,
+      "text": "what the algorithm is going to do so and remember initially we're going to"
+    },
+    {
+      "start": 809.269,
+      "duration": 0,
+      "text": "so and remember initially we're going to"
+    },
+    {
+      "start": 809.279,
+      "duration": 0,
+      "text": "so and remember initially we're going to have all zeros"
+    },
+    {
+      "start": 811.03,
+      "duration": 0,
+      "text": "have all zeros"
+    },
+    {
+      "start": 811.04,
+      "duration": 0,
+      "text": "have all zeros and notice how we have five of them"
+    },
+    {
+      "start": 813.99,
+      "duration": 0,
+      "text": "and notice how we have five of them"
+    },
+    {
+      "start": 814.0,
+      "duration": 0,
+      "text": "and notice how we have five of them because that's"
+    },
+    {
+      "start": 814.79,
+      "duration": 0,
+      "text": "because that's"
+    },
+    {
+      "start": 814.8,
+      "duration": 0,
+      "text": "because that's because in the bottom row we have four"
+    },
+    {
+      "start": 816.629,
+      "duration": 0,
+      "text": "because in the bottom row we have four"
+    },
+    {
+      "start": 816.639,
+      "duration": 0,
+      "text": "because in the bottom row we have four values and we're just gonna add one"
+    },
+    {
+      "start": 818.629,
+      "duration": 0,
+      "text": "values and we're just gonna add one"
+    },
+    {
+      "start": 818.639,
+      "duration": 0,
+      "text": "values and we're just gonna add one so next for four we're gonna take the"
+    },
+    {
+      "start": 820.87,
+      "duration": 0,
+      "text": "so next for four we're gonna take the"
+    },
+    {
+      "start": 820.88,
+      "duration": 0,
+      "text": "so next for four we're gonna take the minimum of these two"
+    },
+    {
+      "start": 822.15,
+      "duration": 0,
+      "text": "minimum of these two"
+    },
+    {
+      "start": 822.16,
+      "duration": 0,
+      "text": "minimum of these two add it to four so next we would replace"
+    },
+    {
+      "start": 825.59,
+      "duration": 0,
+      "text": "add it to four so next we would replace"
+    },
+    {
+      "start": 825.6,
+      "duration": 0,
+      "text": "add it to four so next we would replace this zero"
+    },
+    {
+      "start": 826.629,
+      "duration": 0,
+      "text": "this zero"
+    },
+    {
+      "start": 826.639,
+      "duration": 0,
+      "text": "this zero with a four we would replace this one"
+    },
+    {
+      "start": 829.35,
+      "duration": 0,
+      "text": "with a four we would replace this one"
+    },
+    {
+      "start": 829.36,
+      "duration": 0,
+      "text": "with a four we would replace this one this zero with a one we would replace"
+    },
+    {
+      "start": 831.269,
+      "duration": 0,
+      "text": "this zero with a one we would replace"
+    },
+    {
+      "start": 831.279,
+      "duration": 0,
+      "text": "this zero with a one we would replace this with an"
+    },
+    {
+      "start": 832.069,
+      "duration": 0,
+      "text": "this with an"
+    },
+    {
+      "start": 832.079,
+      "duration": 0,
+      "text": "this with an eight replace this with a three"
+    },
+    {
+      "start": 835.11,
+      "duration": 0,
+      "text": "eight replace this with a three"
+    },
+    {
+      "start": 835.12,
+      "duration": 0,
+      "text": "eight replace this with a three and then we don't have to look at this"
+    },
+    {
+      "start": 836.87,
+      "duration": 0,
+      "text": "and then we don't have to look at this"
+    },
+    {
+      "start": 836.88,
+      "duration": 0,
+      "text": "and then we don't have to look at this row ever again"
+    },
+    {
+      "start": 838.389,
+      "duration": 0,
+      "text": "row ever again"
+    },
+    {
+      "start": 838.399,
+      "duration": 0,
+      "text": "row ever again next we would replace this four"
+    },
+    {
+      "start": 841.509,
+      "duration": 0,
+      "text": "next we would replace this four"
+    },
+    {
+      "start": 841.519,
+      "duration": 0,
+      "text": "next we would replace this four with a 7 we would replace this"
+    },
+    {
+      "start": 844.79,
+      "duration": 0,
+      "text": "with a 7 we would replace this"
+    },
+    {
+      "start": 844.8,
+      "duration": 0,
+      "text": "with a 7 we would replace this 1 with a 6 we will replace"
+    },
+    {
+      "start": 848.069,
+      "duration": 0,
+      "text": "1 with a 6 we will replace"
+    },
+    {
+      "start": 848.079,
+      "duration": 0,
+      "text": "1 with a 6 we will replace this 8 with a 12 and then we're done"
+    },
+    {
+      "start": 851.509,
+      "duration": 0,
+      "text": "this 8 with a 12 and then we're done"
+    },
+    {
+      "start": 851.519,
+      "duration": 0,
+      "text": "this 8 with a 12 and then we're done with this row we don't have to look at"
+    },
+    {
+      "start": 853.269,
+      "duration": 0,
+      "text": "with this row we don't have to look at"
+    },
+    {
+      "start": 853.279,
+      "duration": 0,
+      "text": "with this row we don't have to look at it"
+    },
+    {
+      "start": 853.509,
+      "duration": 0,
+      "text": "it"
+    },
+    {
+      "start": 853.519,
+      "duration": 0,
+      "text": "it again 3 values here we have three values"
+    },
+    {
+      "start": 856.71,
+      "duration": 0,
+      "text": "again 3 values here we have three values"
+    },
+    {
+      "start": 856.72,
+      "duration": 0,
+      "text": "again 3 values here we have three values here so next we would replace this"
+    },
+    {
+      "start": 860.069,
+      "duration": 0,
+      "text": "here so next we would replace this"
+    },
+    {
+      "start": 860.079,
+      "duration": 0,
+      "text": "here so next we would replace this seven with a nine"
+    },
+    {
+      "start": 863.67,
+      "duration": 0,
+      "text": "seven with a nine"
+    },
+    {
+      "start": 863.68,
+      "duration": 0,
+      "text": "seven with a nine we're going to replace this six with"
+    },
+    {
+      "start": 867.189,
+      "duration": 0,
+      "text": "we're going to replace this six with"
+    },
+    {
+      "start": 867.199,
+      "duration": 0,
+      "text": "we're going to replace this six with a ten and now we took these two values"
+    },
+    {
+      "start": 870.47,
+      "duration": 0,
+      "text": "a ten and now we took these two values"
+    },
+    {
+      "start": 870.48,
+      "duration": 0,
+      "text": "a ten and now we took these two values and now we have them here we don't even"
+    },
+    {
+      "start": 872.15,
+      "duration": 0,
+      "text": "and now we have them here we don't even"
+    },
+    {
+      "start": 872.16,
+      "duration": 0,
+      "text": "and now we have them here we don't even need this anymore but it's going to be"
+    },
+    {
+      "start": 873.91,
+      "duration": 0,
+      "text": "need this anymore but it's going to be"
+    },
+    {
+      "start": 873.92,
+      "duration": 0,
+      "text": "need this anymore but it's going to be stored in the array regardless we don't"
+    },
+    {
+      "start": 875.59,
+      "duration": 0,
+      "text": "stored in the array regardless we don't"
+    },
+    {
+      "start": 875.6,
+      "duration": 0,
+      "text": "stored in the array regardless we don't even care about it"
+    },
+    {
+      "start": 876.87,
+      "duration": 0,
+      "text": "even care about it"
+    },
+    {
+      "start": 876.88,
+      "duration": 0,
+      "text": "even care about it we never have to look at these again we"
+    },
+    {
+      "start": 878.629,
+      "duration": 0,
+      "text": "we never have to look at these again we"
+    },
+    {
+      "start": 878.639,
+      "duration": 0,
+      "text": "we never have to look at these again we just have one"
+    },
+    {
+      "start": 880.47,
+      "duration": 0,
+      "text": "just have one"
+    },
+    {
+      "start": 880.48,
+      "duration": 0,
+      "text": "just have one left and since this 9 is the smallest"
+    },
+    {
+      "start": 884.71,
+      "duration": 0,
+      "text": "left and since this 9 is the smallest"
+    },
+    {
+      "start": 884.72,
+      "duration": 0,
+      "text": "left and since this 9 is the smallest we are going to end up with an 11"
+    },
+    {
+      "start": 887.99,
+      "duration": 0,
+      "text": "we are going to end up with an 11"
+    },
+    {
+      "start": 888.0,
+      "duration": 0,
+      "text": "we are going to end up with an 11 over here and that's"
+    },
+    {
+      "start": 891.03,
+      "duration": 0,
+      "text": "over here and that's"
+    },
+    {
+      "start": 891.04,
+      "duration": 0,
+      "text": "over here and that's what we're going to end up returning"
+    },
+    {
+      "start": 892.71,
+      "duration": 0,
+      "text": "what we're going to end up returning"
+    },
+    {
+      "start": 892.72,
+      "duration": 0,
+      "text": "what we're going to end up returning that's why we return the value at the"
+    },
+    {
+      "start": 894.71,
+      "duration": 0,
+      "text": "that's why we return the value at the"
+    },
+    {
+      "start": 894.72,
+      "duration": 0,
+      "text": "that's why we return the value at the zeroth"
+    },
+    {
+      "start": 895.509,
+      "duration": 0,
+      "text": "zeroth"
+    },
+    {
+      "start": 895.519,
+      "duration": 0,
+      "text": "zeroth index so i hope this was helpful"
+    },
+    {
+      "start": 898.629,
+      "duration": 0,
+      "text": "index so i hope this was helpful"
+    },
+    {
+      "start": 898.639,
+      "duration": 0,
+      "text": "index so i hope this was helpful please like and subscribe if you enjoyed"
+    },
+    {
+      "start": 900.629,
+      "duration": 0,
+      "text": "please like and subscribe if you enjoyed"
+    },
+    {
+      "start": 900.639,
+      "duration": 0,
+      "text": "please like and subscribe if you enjoyed it supports the channel a lot"
+    },
+    {
+      "start": 902.47,
+      "duration": 0,
+      "text": "it supports the channel a lot"
+    },
+    {
+      "start": 902.48,
+      "duration": 0,
+      "text": "it supports the channel a lot and i'll hopefully see you pretty soon"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:11.907102",
+  "transcript_source": "yt-dlp-auto"
+}

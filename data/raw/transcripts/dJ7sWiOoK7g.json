@@ -1,0 +1,3522 @@
+{
+  "video_id": "dJ7sWiOoK7g",
+  "title": "Jump Game II - Greedy - Leetcode 45 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=dJ7sWiOoK7g",
+  "duration": 718.0,
+  "transcript": "everyone welcome back and let's write everyone welcome back and let's write some more neat code today so today let's some more neat code today so today let's some more neat code today so today let's solve solve solve jump game two so you might remember jump game two so you might remember jump game two so you might remember recently we solved the first jump game recently we solved the first jump game recently we solved the first jump game problem and i would recommend watching problem and i would recommend watching problem and i would recommend watching that video or solving that problem that video or solving that problem that video or solving that problem yourself before looking at this one yourself before looking at this one yourself before looking at this one because this one is actually because this one is actually because this one is actually very similar the main difference is we very similar the main difference is we very similar the main difference is we are the premise of the problem is the are the premise of the problem is the are the premise of the problem is the exact same we're given exact same we're given exact same we're given an integer array of non-negative an integer array of non-negative an integer array of non-negative integers integers integers they're always non-negative and we are they're always non-negative and we are they're always non-negative and we are placed at the placed at the placed at the first index of this array so let's say first index of this array so let's say first index of this array so let's say this is our input array this is our input array this is our input array we're going to be placed at the first we're going to be placed at the first we're going to be placed at the first index over here and index over here and index over here and our goal is going to be over here the our goal is going to be over here the our goal is going to be over here the last value in the index that's the goal last value in the index that's the goal last value in the index that's the goal and our goal is to jump to and our goal is to jump to and our goal is to jump to the last position from the first the last position from the first the last position from the first position in position in position in our integer right in this problem though our integer right in this problem though our integer right in this problem though the question we're trying to answer is the question we're trying to answer is the question we're trying to answer is what is the what is the what is the minimum number of jumps that it takes minimum number of jumps that it takes minimum number of jumps that it takes for us to reach for us to reach for us to reach the last index and luckily for us we can the last index and luckily for us we can the last index and luckily for us we can always always always assume that we're always going to be assume that we're always going to be assume that we're always going to be able to reach that last index able to reach that last index able to reach that last index so in this first problem we know that so in this first problem we know that so in this first problem we know that we're starting here right in this two we're starting here right in this two we're starting here right in this two position position position if we take so since we're at the if we take so since we're at the if we take so since we're at the position two we have two choices right position two we have two choices right position two we have two choices right we can either take a jump of we can either take a jump of we can either take a jump of length one or we can take a jump of length one or we can take a jump of length one or we can take a jump of length length length two our choices are these two values two our choices are these two values two our choices are these two values the three and the one if we take if we the three and the one if we take if we the three and the one if we take if we reach reach reach the one then we take one more jump the one then we take one more jump the one then we take one more jump get to the second one and then we take a get to the second one and then we take a get to the second one and then we take a third jump to get to the four third jump to get to the four third jump to get to the four which is the goal right the goal is the which is the goal right the goal is the which is the goal right the goal is the four four four the last position of the array or if we the last position of the array or if we the last position of the array or if we if we go to the 3 instead then we if we go to the 3 instead then we if we go to the 3 instead then we actually just take a jump actually just take a jump actually just take a jump of length 3 to get to the 4 which means of length 3 to get to the 4 which means of length 3 to get to the 4 which means that in this case it'll take us exactly that in this case it'll take us exactly that in this case it'll take us exactly two jumps right we go from two to three two jumps right we go from two to three two jumps right we go from two to three and then we get to the goal so that took and then we get to the goal so that took and then we get to the goal so that took two steps two steps two steps two jumps and our output can be two two jumps and our output can be two two jumps and our output can be two because we're looking for because we're looking for because we're looking for that minimum number of steps that minimum number of steps that minimum number of steps so you might know that this is a problem so you might know that this is a problem so you might know that this is a problem that can be that can be that can be solved with dynamic programming just solved with dynamic programming just solved with dynamic programming just like the first jump game solution like the first jump game solution like the first jump game solution but i'm not really going to go over the but i'm not really going to go over the but i'm not really going to go over the dynamic programming solution because dynamic programming solution because dynamic programming solution because actually just actually just actually just like jump game one this problem also has like jump game one this problem also has like jump game one this problem also has a greedy solution a greedy solution a greedy solution and it turns out that the greedy and it turns out that the greedy and it turns out that the greedy solution is a linear time solution is a linear time solution is a linear time solution so oh big o of n whereas solution so oh big o of n whereas solution so oh big o of n whereas the dynamic programming solution is the dynamic programming solution is the dynamic programming solution is actually big actually big actually big o of n squared so we know that with this o of n squared so we know that with this o of n squared so we know that with this problem we can make a some kind of problem we can make a some kind of problem we can make a some kind of decision tree right we know that decision tree right we know that decision tree right we know that this first position right two it has this first position right two it has this first position right two it has two choices right if we're jumping from two choices right if we're jumping from two choices right if we're jumping from this position right we can jump to the this position right we can jump to the this position right we can jump to the three three three or we can jump to the one right or we can jump to the one right or we can jump to the one right so those are our decisions right so so those are our decisions right so so those are our decisions right so really from two we can get to these really from two we can get to these really from two we can get to these next two values the greedy solution next two values the greedy solution next two values the greedy solution is going to be something similar to is going to be something similar to is going to be something similar to a breath first search type solution a breath first search type solution a breath first search type solution right right right so next so we looked at this value right so next so we looked at this value right so next so we looked at this value right this this this two that was the starting position and two that was the starting position and two that was the starting position and we saw that these we saw that these we saw that these are the next values that we can go to are the next values that we can go to are the next values that we can go to from there right from there right from there right we're going to continue this process we're going to continue this process we're going to continue this process that's why it's kind of like a breath that's why it's kind of like a breath that's why it's kind of like a breath first search first search first search because we're going to be continuing because we're going to be continuing because we're going to be continuing this exact algorithm what we're going to this exact algorithm what we're going to this exact algorithm what we're going to be doing though be doing though be doing though now is we saw that from here we could now is we saw that from here we could now is we saw that from here we could get to these next get to these next get to these next two values now the next question becomes two values now the next question becomes two values now the next question becomes from this entire portion of the array from this entire portion of the array from this entire portion of the array what are all the other values outside of what are all the other values outside of what are all the other values outside of this portion that we can also reach this portion that we can also reach this portion that we can also reach let's take a look at that from this let's take a look at that from this let's take a look at that from this three we know we can reach three we know we can reach three we know we can reach this next one right but that doesn't this next one right but that doesn't this next one right but that doesn't count because it's already a part of our count because it's already a part of our count because it's already a part of our green green green area right we can reach that one but area right we can reach that one but area right we can reach that one but it's redundant because we can already it's redundant because we can already it's redundant because we can already get to this part we can also get to this get to this part we can also get to this get to this part we can also get to this next one right so that's going to be at next one right so that's going to be at next one right so that's going to be at the next the next the next level or the next part of our breadth level or the next part of our breadth level or the next part of our breadth first search first search first search we can also reach the destination which we can also reach the destination which we can also reach the destination which is four right at this point we would we is four right at this point we would we is four right at this point we would we would normally be done with our would normally be done with our would normally be done with our algorithm because we know that algorithm because we know that algorithm because we know that we can reach this four and we've we can reach this four and we've we can reach this four and we've basically found the minimum number of basically found the minimum number of basically found the minimum number of steps that steps that steps that allow us to do that but we're going to allow us to do that but we're going to allow us to do that but we're going to continue with this just continue with this just continue with this just to understand the algorithm so we know to understand the algorithm so we know to understand the algorithm so we know that from this 3 that from this 3 that from this 3 we are able to reach these two values we are able to reach these two values we are able to reach these two values let's just continue it just to see okay let's just continue it just to see okay let's just continue it just to see okay this one this one this one we also need to check what are all the we also need to check what are all the we also need to check what are all the positions it can reach well in this case positions it can reach well in this case positions it can reach well in this case it can only reach this one and that's it can only reach this one and that's it can only reach this one and that's already included in our purple area already included in our purple area already included in our purple area okay so now we see that that this purple okay so now we see that that this purple okay so now we see that that this purple level level level is what we can reach from the green is what we can reach from the green is what we can reach from the green level these level these level these portions and the whole reason i'm color portions and the whole reason i'm color portions and the whole reason i'm color coding this is because the levels coding this is because the levels coding this is because the levels tell us how many steps it takes to reach tell us how many steps it takes to reach tell us how many steps it takes to reach these these these cells the minimum number of steps right cells the minimum number of steps right cells the minimum number of steps right we know that we we know that we we know that we start at this position right therefore start at this position right therefore start at this position right therefore the number of steps it takes to reach the number of steps it takes to reach the number of steps it takes to reach this position is zero right this position is zero right this position is zero right it takes zero jumps for us to reach this it takes zero jumps for us to reach this it takes zero jumps for us to reach this position position position how now my question to you is how many how now my question to you is how many how now my question to you is how many steps does how many steps does how many steps does how many jumps does it take to reach the green jumps does it take to reach the green jumps does it take to reach the green uh values it takes exactly uh values it takes exactly uh values it takes exactly one jump right that's the whole point of one jump right that's the whole point of one jump right that's the whole point of color coding it because we know from color coding it because we know from color coding it because we know from two we can jump here or we can jump here two we can jump here or we can jump here two we can jump here or we can jump here it takes it takes it takes one jump for us to reach any of these one jump for us to reach any of these one jump for us to reach any of these values if we're taking the minimum route values if we're taking the minimum route values if we're taking the minimum route right we're taking the minimum number of right we're taking the minimum number of right we're taking the minimum number of jumps jumps jumps now next what about the purple now next what about the purple now next what about the purple values how many jumps what's the minimum values how many jumps what's the minimum values how many jumps what's the minimum number of jumps that it takes number of jumps that it takes number of jumps that it takes for us to reach these well obviously for us to reach these well obviously for us to reach these well obviously it's two it's two it's two because if it takes us one jump to reach because if it takes us one jump to reach because if it takes us one jump to reach these green values these green values these green values and we can take one jump from the green and we can take one jump from the green and we can take one jump from the green to get to the purple to get to the purple to get to the purple it's going to take one extra jump to get it's going to take one extra jump to get it's going to take one extra jump to get here so it's obviously going to be here so it's obviously going to be here so it's obviously going to be two jumps right this is pretty simple two jumps right this is pretty simple two jumps right this is pretty simple this is a pretty straightforward this is a pretty straightforward this is a pretty straightforward algorithm we would continue it algorithm we would continue it algorithm we would continue it if we had more values in our array if we had more values in our array if we had more values in our array but as you can see what we're doing here but as you can see what we're doing here but as you can see what we're doing here is basically is basically is basically through a simple or a one-dimensional through a simple or a one-dimensional through a simple or a one-dimensional array array array breadth-first search we are finding the breadth-first search we are finding the breadth-first search we are finding the minimum minimum minimum path or the minimum number of jumps to path or the minimum number of jumps to path or the minimum number of jumps to reach the destination right remember we reach the destination right remember we reach the destination right remember we only care about the destination once we only care about the destination once we only care about the destination once we reach the destination reach the destination reach the destination we are done so in this case we can see we are done so in this case we can see we are done so in this case we can see it takes exactly it takes exactly it takes exactly two jumps for us to reach the two jumps for us to reach the two jumps for us to reach the destination destination destination so this is the visual explanation so this is the visual explanation so this is the visual explanation but now hopefully you get the idea of but now hopefully you get the idea of but now hopefully you get the idea of what we're doing the colors hopefully what we're doing the colors hopefully what we're doing the colors hopefully can illustrate that and we're going to can illustrate that and we're going to can illustrate that and we're going to translate this into the code it's translate this into the code it's translate this into the code it's very little code the code is actually very little code the code is actually very little code the code is actually pretty straightforward pretty straightforward pretty straightforward let me show you how to do that part now let me show you how to do that part now let me show you how to do that part now that we know the breadth for search that we know the breadth for search that we know the breadth for search algorithm algorithm algorithm so remember we are counting the number so remember we are counting the number so remember we are counting the number of jumps it takes to reach the of jumps it takes to reach the of jumps it takes to reach the destination we'll call that result we'll destination we'll call that result we'll destination we'll call that result we'll initially set that to zero i'm also initially set that to zero i'm also initially set that to zero i'm also going to have two pointers going to have two pointers going to have two pointers left and right and they're both left and right and they're both left and right and they're both initially going to be set to initially going to be set to initially going to be set to zero because these left and right zero because these left and right zero because these left and right pointers are going to tell us our pointers are going to tell us our pointers are going to tell us our window we saw that initially the window window we saw that initially the window window we saw that initially the window starts at just 0 0 right the first starts at just 0 0 right the first starts at just 0 0 right the first initial value so that's what it's going initial value so that's what it's going initial value so that's what it's going to be to be to be we know that i think the second level we know that i think the second level we know that i think the second level was was was where left equals 1 right equals where left equals 1 right equals where left equals 1 right equals 2 right so this would represent a window 2 right so this would represent a window 2 right so this would represent a window from from from index 1 all the way to index 2 and index 1 all the way to index 2 and index 1 all the way to index 2 and that's basically this is basically going that's basically this is basically going that's basically this is basically going to determine what level of to determine what level of to determine what level of or what portion of the array is going to or what portion of the array is going to or what portion of the array is going to be used for breadth first search be used for breadth first search be used for breadth first search currently currently currently and we know we are going to continue and we know we are going to continue and we know we are going to continue this algorithm until this algorithm until this algorithm until right which is the rightmost value of right which is the rightmost value of right which is the rightmost value of our current portion our current portion our current portion until it reaches the last value of until it reaches the last value of until it reaches the last value of the input array so while our right the input array so while our right the input array so while our right pointer is pointer is pointer is less than the last index we're going to less than the last index we're going to less than the last index we're going to be continuing our algorithm and keep be continuing our algorithm and keep be continuing our algorithm and keep incrementing that result so just for incrementing that result so just for incrementing that result so just for visual purposes visual purposes visual purposes uh what i mean by the left pointer is uh what i mean by the left pointer is uh what i mean by the left pointer is that let's say we're currently going that let's say we're currently going that let's say we're currently going through the green our left pointer would through the green our left pointer would through the green our left pointer would be here because it's the left be here because it's the left be here because it's the left most value of the portion we're going most value of the portion we're going most value of the portion we're going through our right pointer would be at through our right pointer would be at through our right pointer would be at the rightmost portion the rightmost portion the rightmost portion so that's great last thing is how are we so that's great last thing is how are we so that's great last thing is how are we gonna determine the boundaries for the gonna determine the boundaries for the gonna determine the boundaries for the next portion well what we're gonna do is next portion well what we're gonna do is next portion well what we're gonna do is we're gonna look at we're gonna look at we're gonna look at who can jump the farthest the three the who can jump the farthest the three the who can jump the farthest the three the farthest jump it can make farthest jump it can make farthest jump it can make is one two three right the farthest jump is one two three right the farthest jump is one two three right the farthest jump it can make is to this it can make is to this it can make is to this value the one the farthest jump it can value the one the farthest jump it can value the one the farthest jump it can do is just a one so it can get here do is just a one so it can get here do is just a one so it can get here right right right so what we're going to do now to update so what we're going to do now to update so what we're going to do now to update our pointers is our pointers is our pointers is we're going to take our left pointer and we're going to take our left pointer and we're going to take our left pointer and set it to set it to set it to right plus one right it's gonna be right plus one right it's gonna be right plus one right it's gonna be adjacent to the adjacent to the adjacent to the right pointer so this is where our left right pointer so this is where our left right pointer so this is where our left pointer would go pointer would go pointer would go where's our right pointer gonna go it's where's our right pointer gonna go it's where's our right pointer gonna go it's gonna go gonna go gonna go to the place that we can jump the to the place that we can jump the to the place that we can jump the farthest right it's going to go to the farthest right it's going to go to the farthest right it's going to go to the right boundary of right boundary of right boundary of our purple area so we're going to cross our purple area so we're going to cross our purple area so we're going to cross this out this out this out and put right over here the reason we're and put right over here the reason we're and put right over here the reason we're putting it over here putting it over here putting it over here is that's the farthest position that we is that's the farthest position that we is that's the farthest position that we can jump to from the can jump to from the can jump to from the previous section the green section previous section the green section previous section the green section so now let's get back into the code so so now let's get back into the code so so now let's get back into the code so we are going to have a we are going to have a we are going to have a variable farthest which is going to tell variable farthest which is going to tell variable farthest which is going to tell us who can jump the farthest and what's us who can jump the farthest and what's us who can jump the farthest and what's the index of that jump the index of that jump the index of that jump so right now we're going to go through so right now we're going to go through so right now we're going to go through our portion you could say we're going our portion you could say we're going our portion you could say we're going through through through our green portion so for i in range our green portion so for i in range our green portion so for i in range uh from left to right plus one because uh from left to right plus one because uh from left to right plus one because we have to make we have to make we have to make the right value inclusive so going the right value inclusive so going the right value inclusive so going through this loop all we're trying to through this loop all we're trying to through this loop all we're trying to determine is who can jump the farthest determine is who can jump the farthest determine is who can jump the farthest because that's going to determine how we because that's going to determine how we because that's going to determine how we can update our left and right pointers can update our left and right pointers can update our left and right pointers so so so what we're going to do is just set what we're going to do is just set what we're going to do is just set farthest equal farthest equal farthest equal to the max of itself and the max to the max of itself and the max to the max of itself and the max of the jump that we're currently of the jump that we're currently of the jump that we're currently performing so i performing so i performing so i is the index that tells us the jump is the index that tells us the jump is the index that tells us the jump we're performing so we're jumping we're performing so we're jumping we're performing so we're jumping from index i so i plus from index i so i plus from index i so i plus the value at index i which tells us how the value at index i which tells us how the value at index i which tells us how far we can actually far we can actually far we can actually jump so nums of i plus i is going to jump so nums of i plus i is going to jump so nums of i plus i is going to tell us tell us tell us what's the look what's the farthest what's the look what's the farthest what's the look what's the farthest location that this could jump to location that this could jump to location that this could jump to and so we're going to take the max of and so we're going to take the max of and so we're going to take the max of this and then update this and then update this and then update that farthest variable by the end of it that farthest variable by the end of it that farthest variable by the end of it we should be good farthest should be we should be good farthest should be we should be good farthest should be set to what the farthest it can go is set to what the farthest it can go is set to what the farthest it can go is and then we can update and then we can update and then we can update our window right so we can say left is our window right so we can say left is our window right so we can say left is now going to be equal to right now going to be equal to right now going to be equal to right plus one just like i showed in the plus one just like i showed in the plus one just like i showed in the picture right picture right picture right is going to be equal to farthest and is going to be equal to farthest and is going to be equal to farthest and don't forget to increment the result don't forget to increment the result don't forget to increment the result each time because remember each time because remember each time because remember that's telling us how many jumps we're that's telling us how many jumps we're that's telling us how many jumps we're taking to get to that taking to get to that taking to get to that end point so once you're done with this end point so once you're done with this end point so once you're done with this that's actually the entire algorithm that's actually the entire algorithm that's actually the entire algorithm after that all you have to do is return after that all you have to do is return after that all you have to do is return the result the result the result so what we're doing here is basically uh so what we're doing here is basically uh so what we're doing here is basically uh a simplified a simplified a simplified breadth first search it's we're doing it breadth first search it's we're doing it breadth first search it's we're doing it on a one-dimensional on a one-dimensional on a one-dimensional array and we're using a left and right array and we're using a left and right array and we're using a left and right variables to keep track of what our variables to keep track of what our variables to keep track of what our current window is we're also updating current window is we're also updating current window is we're also updating that window as we keep progressing that window as we keep progressing that window as we keep progressing once our window or in other words our once our window or in other words our once our window or in other words our right pointer right pointer right pointer reaches the last value in the input reaches the last value in the input reaches the last value in the input array array array that's when you know that we're done that's when you know that we're done that's when you know that we're done counting the jumps and counting the jumps and counting the jumps and we can stop our in our loop and then we we can stop our in our loop and then we we can stop our in our loop and then we can return can return can return the number of jumps that we took the the number of jumps that we took the the number of jumps that we took the minimum number of jumps minimum number of jumps minimum number of jumps so i hope that this was helpful i hope so i hope that this was helpful i hope so i hope that this was helpful i hope you have a visual you have a visual you have a visual understanding of this problem as well as understanding of this problem as well as understanding of this problem as well as understanding the code understanding the code understanding the code and thank you for watching uh don't and thank you for watching uh don't and thank you for watching uh don't forget to like and subscribe if this was forget to like and subscribe if this was forget to like and subscribe if this was helpful helpful helpful and have a great day i'll see you pretty",
+  "segments": [
+    {
+      "start": 1.67,
+      "duration": 0,
+      "text": "everyone welcome back and let's write"
+    },
+    {
+      "start": 1.68,
+      "duration": 0,
+      "text": "everyone welcome back and let's write some more neat code today so today let's"
+    },
+    {
+      "start": 3.59,
+      "duration": 0,
+      "text": "some more neat code today so today let's"
+    },
+    {
+      "start": 3.6,
+      "duration": 0,
+      "text": "some more neat code today so today let's solve"
+    },
+    {
+      "start": 4.07,
+      "duration": 0,
+      "text": "solve"
+    },
+    {
+      "start": 4.08,
+      "duration": 0,
+      "text": "solve jump game two so you might remember"
+    },
+    {
+      "start": 6.309,
+      "duration": 0,
+      "text": "jump game two so you might remember"
+    },
+    {
+      "start": 6.319,
+      "duration": 0,
+      "text": "jump game two so you might remember recently we solved the first jump game"
+    },
+    {
+      "start": 8.629,
+      "duration": 0,
+      "text": "recently we solved the first jump game"
+    },
+    {
+      "start": 8.639,
+      "duration": 0,
+      "text": "recently we solved the first jump game problem and i would recommend watching"
+    },
+    {
+      "start": 10.31,
+      "duration": 0,
+      "text": "problem and i would recommend watching"
+    },
+    {
+      "start": 10.32,
+      "duration": 0,
+      "text": "problem and i would recommend watching that video or solving that problem"
+    },
+    {
+      "start": 12.15,
+      "duration": 0,
+      "text": "that video or solving that problem"
+    },
+    {
+      "start": 12.16,
+      "duration": 0,
+      "text": "that video or solving that problem yourself before looking at this one"
+    },
+    {
+      "start": 13.749,
+      "duration": 0,
+      "text": "yourself before looking at this one"
+    },
+    {
+      "start": 13.759,
+      "duration": 0,
+      "text": "yourself before looking at this one because this one is actually"
+    },
+    {
+      "start": 15.03,
+      "duration": 0,
+      "text": "because this one is actually"
+    },
+    {
+      "start": 15.04,
+      "duration": 0,
+      "text": "because this one is actually very similar the main difference is we"
+    },
+    {
+      "start": 18.31,
+      "duration": 0,
+      "text": "very similar the main difference is we"
+    },
+    {
+      "start": 18.32,
+      "duration": 0,
+      "text": "very similar the main difference is we are the premise of the problem is the"
+    },
+    {
+      "start": 20.39,
+      "duration": 0,
+      "text": "are the premise of the problem is the"
+    },
+    {
+      "start": 20.4,
+      "duration": 0,
+      "text": "are the premise of the problem is the exact same we're given"
+    },
+    {
+      "start": 21.67,
+      "duration": 0,
+      "text": "exact same we're given"
+    },
+    {
+      "start": 21.68,
+      "duration": 0,
+      "text": "exact same we're given an integer array of non-negative"
+    },
+    {
+      "start": 23.91,
+      "duration": 0,
+      "text": "an integer array of non-negative"
+    },
+    {
+      "start": 23.92,
+      "duration": 0,
+      "text": "an integer array of non-negative integers"
+    },
+    {
+      "start": 24.87,
+      "duration": 0,
+      "text": "integers"
+    },
+    {
+      "start": 24.88,
+      "duration": 0,
+      "text": "integers they're always non-negative and we are"
+    },
+    {
+      "start": 27.189,
+      "duration": 0,
+      "text": "they're always non-negative and we are"
+    },
+    {
+      "start": 27.199,
+      "duration": 0,
+      "text": "they're always non-negative and we are placed at the"
+    },
+    {
+      "start": 28.31,
+      "duration": 0,
+      "text": "placed at the"
+    },
+    {
+      "start": 28.32,
+      "duration": 0,
+      "text": "placed at the first index of this array so let's say"
+    },
+    {
+      "start": 30.95,
+      "duration": 0,
+      "text": "first index of this array so let's say"
+    },
+    {
+      "start": 30.96,
+      "duration": 0,
+      "text": "first index of this array so let's say this is our input array"
+    },
+    {
+      "start": 32.389,
+      "duration": 0,
+      "text": "this is our input array"
+    },
+    {
+      "start": 32.399,
+      "duration": 0,
+      "text": "this is our input array we're going to be placed at the first"
+    },
+    {
+      "start": 34.069,
+      "duration": 0,
+      "text": "we're going to be placed at the first"
+    },
+    {
+      "start": 34.079,
+      "duration": 0,
+      "text": "we're going to be placed at the first index over here and"
+    },
+    {
+      "start": 35.83,
+      "duration": 0,
+      "text": "index over here and"
+    },
+    {
+      "start": 35.84,
+      "duration": 0,
+      "text": "index over here and our goal is going to be over here the"
+    },
+    {
+      "start": 38.31,
+      "duration": 0,
+      "text": "our goal is going to be over here the"
+    },
+    {
+      "start": 38.32,
+      "duration": 0,
+      "text": "our goal is going to be over here the last value in the index that's the goal"
+    },
+    {
+      "start": 40.869,
+      "duration": 0,
+      "text": "last value in the index that's the goal"
+    },
+    {
+      "start": 40.879,
+      "duration": 0,
+      "text": "last value in the index that's the goal and our goal is to jump to"
+    },
+    {
+      "start": 44.389,
+      "duration": 0,
+      "text": "and our goal is to jump to"
+    },
+    {
+      "start": 44.399,
+      "duration": 0,
+      "text": "and our goal is to jump to the last position from the first"
+    },
+    {
+      "start": 46.63,
+      "duration": 0,
+      "text": "the last position from the first"
+    },
+    {
+      "start": 46.64,
+      "duration": 0,
+      "text": "the last position from the first position in"
+    },
+    {
+      "start": 47.59,
+      "duration": 0,
+      "text": "position in"
+    },
+    {
+      "start": 47.6,
+      "duration": 0,
+      "text": "position in our integer right in this problem though"
+    },
+    {
+      "start": 50.63,
+      "duration": 0,
+      "text": "our integer right in this problem though"
+    },
+    {
+      "start": 50.64,
+      "duration": 0,
+      "text": "our integer right in this problem though the question we're trying to answer is"
+    },
+    {
+      "start": 53.27,
+      "duration": 0,
+      "text": "the question we're trying to answer is"
+    },
+    {
+      "start": 53.28,
+      "duration": 0,
+      "text": "the question we're trying to answer is what is the"
+    },
+    {
+      "start": 54.229,
+      "duration": 0,
+      "text": "what is the"
+    },
+    {
+      "start": 54.239,
+      "duration": 0,
+      "text": "what is the minimum number of jumps that it takes"
+    },
+    {
+      "start": 57.029,
+      "duration": 0,
+      "text": "minimum number of jumps that it takes"
+    },
+    {
+      "start": 57.039,
+      "duration": 0,
+      "text": "minimum number of jumps that it takes for us to reach"
+    },
+    {
+      "start": 58.069,
+      "duration": 0,
+      "text": "for us to reach"
+    },
+    {
+      "start": 58.079,
+      "duration": 0,
+      "text": "for us to reach the last index and luckily for us we can"
+    },
+    {
+      "start": 61.91,
+      "duration": 0,
+      "text": "the last index and luckily for us we can"
+    },
+    {
+      "start": 61.92,
+      "duration": 0,
+      "text": "the last index and luckily for us we can always"
+    },
+    {
+      "start": 62.549,
+      "duration": 0,
+      "text": "always"
+    },
+    {
+      "start": 62.559,
+      "duration": 0,
+      "text": "always assume that we're always going to be"
+    },
+    {
+      "start": 64.71,
+      "duration": 0,
+      "text": "assume that we're always going to be"
+    },
+    {
+      "start": 64.72,
+      "duration": 0,
+      "text": "assume that we're always going to be able to reach that last index"
+    },
+    {
+      "start": 67.19,
+      "duration": 0,
+      "text": "able to reach that last index"
+    },
+    {
+      "start": 67.2,
+      "duration": 0,
+      "text": "able to reach that last index so in this first problem we know that"
+    },
+    {
+      "start": 69.27,
+      "duration": 0,
+      "text": "so in this first problem we know that"
+    },
+    {
+      "start": 69.28,
+      "duration": 0,
+      "text": "so in this first problem we know that we're starting here right in this two"
+    },
+    {
+      "start": 71.109,
+      "duration": 0,
+      "text": "we're starting here right in this two"
+    },
+    {
+      "start": 71.119,
+      "duration": 0,
+      "text": "we're starting here right in this two position"
+    },
+    {
+      "start": 71.91,
+      "duration": 0,
+      "text": "position"
+    },
+    {
+      "start": 71.92,
+      "duration": 0,
+      "text": "position if we take so since we're at the"
+    },
+    {
+      "start": 74.23,
+      "duration": 0,
+      "text": "if we take so since we're at the"
+    },
+    {
+      "start": 74.24,
+      "duration": 0,
+      "text": "if we take so since we're at the position two we have two choices right"
+    },
+    {
+      "start": 76.07,
+      "duration": 0,
+      "text": "position two we have two choices right"
+    },
+    {
+      "start": 76.08,
+      "duration": 0,
+      "text": "position two we have two choices right we can either take a jump of"
+    },
+    {
+      "start": 78.149,
+      "duration": 0,
+      "text": "we can either take a jump of"
+    },
+    {
+      "start": 78.15899999999999,
+      "duration": 0,
+      "text": "we can either take a jump of length one or we can take a jump of"
+    },
+    {
+      "start": 81.03,
+      "duration": 0,
+      "text": "length one or we can take a jump of"
+    },
+    {
+      "start": 81.03999999999999,
+      "duration": 0,
+      "text": "length one or we can take a jump of length"
+    },
+    {
+      "start": 81.67,
+      "duration": 0,
+      "text": "length"
+    },
+    {
+      "start": 81.68,
+      "duration": 0,
+      "text": "length two our choices are these two values"
+    },
+    {
+      "start": 85.03,
+      "duration": 0,
+      "text": "two our choices are these two values"
+    },
+    {
+      "start": 85.03999999999999,
+      "duration": 0,
+      "text": "two our choices are these two values the three and the one if we take if we"
+    },
+    {
+      "start": 87.99,
+      "duration": 0,
+      "text": "the three and the one if we take if we"
+    },
+    {
+      "start": 88.0,
+      "duration": 0,
+      "text": "the three and the one if we take if we reach"
+    },
+    {
+      "start": 88.39,
+      "duration": 0,
+      "text": "reach"
+    },
+    {
+      "start": 88.4,
+      "duration": 0,
+      "text": "reach the one then we take one more jump"
+    },
+    {
+      "start": 91.67,
+      "duration": 0,
+      "text": "the one then we take one more jump"
+    },
+    {
+      "start": 91.68,
+      "duration": 0,
+      "text": "the one then we take one more jump get to the second one and then we take a"
+    },
+    {
+      "start": 93.83,
+      "duration": 0,
+      "text": "get to the second one and then we take a"
+    },
+    {
+      "start": 93.84,
+      "duration": 0,
+      "text": "get to the second one and then we take a third jump to get to the four"
+    },
+    {
+      "start": 95.83,
+      "duration": 0,
+      "text": "third jump to get to the four"
+    },
+    {
+      "start": 95.84,
+      "duration": 0,
+      "text": "third jump to get to the four which is the goal right the goal is the"
+    },
+    {
+      "start": 98.39,
+      "duration": 0,
+      "text": "which is the goal right the goal is the"
+    },
+    {
+      "start": 98.4,
+      "duration": 0,
+      "text": "which is the goal right the goal is the four"
+    },
+    {
+      "start": 98.87,
+      "duration": 0,
+      "text": "four"
+    },
+    {
+      "start": 98.88,
+      "duration": 0,
+      "text": "four the last position of the array or if we"
+    },
+    {
+      "start": 102.71000000000001,
+      "duration": 0,
+      "text": "the last position of the array or if we"
+    },
+    {
+      "start": 102.72,
+      "duration": 0,
+      "text": "the last position of the array or if we if we go to the 3 instead then we"
+    },
+    {
+      "start": 105.35,
+      "duration": 0,
+      "text": "if we go to the 3 instead then we"
+    },
+    {
+      "start": 105.36,
+      "duration": 0,
+      "text": "if we go to the 3 instead then we actually just take a jump"
+    },
+    {
+      "start": 107.19,
+      "duration": 0,
+      "text": "actually just take a jump"
+    },
+    {
+      "start": 107.2,
+      "duration": 0,
+      "text": "actually just take a jump of length 3 to get to the 4 which means"
+    },
+    {
+      "start": 110.71000000000001,
+      "duration": 0,
+      "text": "of length 3 to get to the 4 which means"
+    },
+    {
+      "start": 110.72,
+      "duration": 0,
+      "text": "of length 3 to get to the 4 which means that in this case it'll take us exactly"
+    },
+    {
+      "start": 114.069,
+      "duration": 0,
+      "text": "that in this case it'll take us exactly"
+    },
+    {
+      "start": 114.07900000000001,
+      "duration": 0,
+      "text": "that in this case it'll take us exactly two jumps right we go from two to three"
+    },
+    {
+      "start": 117.67,
+      "duration": 0,
+      "text": "two jumps right we go from two to three"
+    },
+    {
+      "start": 117.68,
+      "duration": 0,
+      "text": "two jumps right we go from two to three and then we get to the goal so that took"
+    },
+    {
+      "start": 119.99000000000001,
+      "duration": 0,
+      "text": "and then we get to the goal so that took"
+    },
+    {
+      "start": 120.0,
+      "duration": 0,
+      "text": "and then we get to the goal so that took two steps"
+    },
+    {
+      "start": 120.95,
+      "duration": 0,
+      "text": "two steps"
+    },
+    {
+      "start": 120.96,
+      "duration": 0,
+      "text": "two steps two jumps and our output can be two"
+    },
+    {
+      "start": 123.27,
+      "duration": 0,
+      "text": "two jumps and our output can be two"
+    },
+    {
+      "start": 123.28,
+      "duration": 0,
+      "text": "two jumps and our output can be two because we're looking for"
+    },
+    {
+      "start": 124.389,
+      "duration": 0,
+      "text": "because we're looking for"
+    },
+    {
+      "start": 124.399,
+      "duration": 0,
+      "text": "because we're looking for that minimum number of steps"
+    },
+    {
+      "start": 127.51,
+      "duration": 0,
+      "text": "that minimum number of steps"
+    },
+    {
+      "start": 127.52,
+      "duration": 0,
+      "text": "that minimum number of steps so you might know that this is a problem"
+    },
+    {
+      "start": 130.469,
+      "duration": 0,
+      "text": "so you might know that this is a problem"
+    },
+    {
+      "start": 130.47899999999998,
+      "duration": 0,
+      "text": "so you might know that this is a problem that can be"
+    },
+    {
+      "start": 131.27,
+      "duration": 0,
+      "text": "that can be"
+    },
+    {
+      "start": 131.28,
+      "duration": 0,
+      "text": "that can be solved with dynamic programming just"
+    },
+    {
+      "start": 133.27,
+      "duration": 0,
+      "text": "solved with dynamic programming just"
+    },
+    {
+      "start": 133.28,
+      "duration": 0,
+      "text": "solved with dynamic programming just like the first jump game solution"
+    },
+    {
+      "start": 135.43,
+      "duration": 0,
+      "text": "like the first jump game solution"
+    },
+    {
+      "start": 135.44,
+      "duration": 0,
+      "text": "like the first jump game solution but i'm not really going to go over the"
+    },
+    {
+      "start": 137.27,
+      "duration": 0,
+      "text": "but i'm not really going to go over the"
+    },
+    {
+      "start": 137.28,
+      "duration": 0,
+      "text": "but i'm not really going to go over the dynamic programming solution because"
+    },
+    {
+      "start": 139.19,
+      "duration": 0,
+      "text": "dynamic programming solution because"
+    },
+    {
+      "start": 139.2,
+      "duration": 0,
+      "text": "dynamic programming solution because actually just"
+    },
+    {
+      "start": 140.22899999999998,
+      "duration": 0,
+      "text": "actually just"
+    },
+    {
+      "start": 140.239,
+      "duration": 0,
+      "text": "actually just like jump game one this problem also has"
+    },
+    {
+      "start": 142.949,
+      "duration": 0,
+      "text": "like jump game one this problem also has"
+    },
+    {
+      "start": 142.959,
+      "duration": 0,
+      "text": "like jump game one this problem also has a greedy solution"
+    },
+    {
+      "start": 144.22899999999998,
+      "duration": 0,
+      "text": "a greedy solution"
+    },
+    {
+      "start": 144.239,
+      "duration": 0,
+      "text": "a greedy solution and it turns out that the greedy"
+    },
+    {
+      "start": 145.51,
+      "duration": 0,
+      "text": "and it turns out that the greedy"
+    },
+    {
+      "start": 145.52,
+      "duration": 0,
+      "text": "and it turns out that the greedy solution is a linear time"
+    },
+    {
+      "start": 147.91,
+      "duration": 0,
+      "text": "solution is a linear time"
+    },
+    {
+      "start": 147.92000000000002,
+      "duration": 0,
+      "text": "solution is a linear time solution so oh big o of n whereas"
+    },
+    {
+      "start": 151.11,
+      "duration": 0,
+      "text": "solution so oh big o of n whereas"
+    },
+    {
+      "start": 151.12,
+      "duration": 0,
+      "text": "solution so oh big o of n whereas the dynamic programming solution is"
+    },
+    {
+      "start": 153.35,
+      "duration": 0,
+      "text": "the dynamic programming solution is"
+    },
+    {
+      "start": 153.36,
+      "duration": 0,
+      "text": "the dynamic programming solution is actually big"
+    },
+    {
+      "start": 154.309,
+      "duration": 0,
+      "text": "actually big"
+    },
+    {
+      "start": 154.31900000000002,
+      "duration": 0,
+      "text": "actually big o of n squared so we know that with this"
+    },
+    {
+      "start": 157.50900000000001,
+      "duration": 0,
+      "text": "o of n squared so we know that with this"
+    },
+    {
+      "start": 157.519,
+      "duration": 0,
+      "text": "o of n squared so we know that with this problem we can make a some kind of"
+    },
+    {
+      "start": 160.22899999999998,
+      "duration": 0,
+      "text": "problem we can make a some kind of"
+    },
+    {
+      "start": 160.239,
+      "duration": 0,
+      "text": "problem we can make a some kind of decision tree right we know that"
+    },
+    {
+      "start": 161.82999999999998,
+      "duration": 0,
+      "text": "decision tree right we know that"
+    },
+    {
+      "start": 161.84,
+      "duration": 0,
+      "text": "decision tree right we know that this first position right two it has"
+    },
+    {
+      "start": 165.11,
+      "duration": 0,
+      "text": "this first position right two it has"
+    },
+    {
+      "start": 165.12,
+      "duration": 0,
+      "text": "this first position right two it has two choices right if we're jumping from"
+    },
+    {
+      "start": 168.39,
+      "duration": 0,
+      "text": "two choices right if we're jumping from"
+    },
+    {
+      "start": 168.4,
+      "duration": 0,
+      "text": "two choices right if we're jumping from this position right we can jump to the"
+    },
+    {
+      "start": 171.03,
+      "duration": 0,
+      "text": "this position right we can jump to the"
+    },
+    {
+      "start": 171.04,
+      "duration": 0,
+      "text": "this position right we can jump to the three"
+    },
+    {
+      "start": 171.589,
+      "duration": 0,
+      "text": "three"
+    },
+    {
+      "start": 171.599,
+      "duration": 0,
+      "text": "three or we can jump to the one right"
+    },
+    {
+      "start": 174.71,
+      "duration": 0,
+      "text": "or we can jump to the one right"
+    },
+    {
+      "start": 174.72,
+      "duration": 0,
+      "text": "or we can jump to the one right so those are our decisions right so"
+    },
+    {
+      "start": 177.27,
+      "duration": 0,
+      "text": "so those are our decisions right so"
+    },
+    {
+      "start": 177.28,
+      "duration": 0,
+      "text": "so those are our decisions right so really from two we can get to these"
+    },
+    {
+      "start": 179.75,
+      "duration": 0,
+      "text": "really from two we can get to these"
+    },
+    {
+      "start": 179.76,
+      "duration": 0,
+      "text": "really from two we can get to these next two values the greedy solution"
+    },
+    {
+      "start": 184.07,
+      "duration": 0,
+      "text": "next two values the greedy solution"
+    },
+    {
+      "start": 184.08,
+      "duration": 0,
+      "text": "next two values the greedy solution is going to be something similar to"
+    },
+    {
+      "start": 187.91,
+      "duration": 0,
+      "text": "is going to be something similar to"
+    },
+    {
+      "start": 187.92,
+      "duration": 0,
+      "text": "is going to be something similar to a breath first search type solution"
+    },
+    {
+      "start": 190.47,
+      "duration": 0,
+      "text": "a breath first search type solution"
+    },
+    {
+      "start": 190.48,
+      "duration": 0,
+      "text": "a breath first search type solution right"
+    },
+    {
+      "start": 191.19,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 191.2,
+      "duration": 0,
+      "text": "right so next so we looked at this value right"
+    },
+    {
+      "start": 194.79,
+      "duration": 0,
+      "text": "so next so we looked at this value right"
+    },
+    {
+      "start": 194.8,
+      "duration": 0,
+      "text": "so next so we looked at this value right this"
+    },
+    {
+      "start": 195.35,
+      "duration": 0,
+      "text": "this"
+    },
+    {
+      "start": 195.36,
+      "duration": 0,
+      "text": "this two that was the starting position and"
+    },
+    {
+      "start": 197.27,
+      "duration": 0,
+      "text": "two that was the starting position and"
+    },
+    {
+      "start": 197.28,
+      "duration": 0,
+      "text": "two that was the starting position and we saw that these"
+    },
+    {
+      "start": 198.55,
+      "duration": 0,
+      "text": "we saw that these"
+    },
+    {
+      "start": 198.56,
+      "duration": 0,
+      "text": "we saw that these are the next values that we can go to"
+    },
+    {
+      "start": 201.82999999999998,
+      "duration": 0,
+      "text": "are the next values that we can go to"
+    },
+    {
+      "start": 201.84,
+      "duration": 0,
+      "text": "are the next values that we can go to from there right"
+    },
+    {
+      "start": 202.79,
+      "duration": 0,
+      "text": "from there right"
+    },
+    {
+      "start": 202.8,
+      "duration": 0,
+      "text": "from there right we're going to continue this process"
+    },
+    {
+      "start": 205.03,
+      "duration": 0,
+      "text": "we're going to continue this process"
+    },
+    {
+      "start": 205.04,
+      "duration": 0,
+      "text": "we're going to continue this process that's why it's kind of like a breath"
+    },
+    {
+      "start": 207.03,
+      "duration": 0,
+      "text": "that's why it's kind of like a breath"
+    },
+    {
+      "start": 207.04,
+      "duration": 0,
+      "text": "that's why it's kind of like a breath first search"
+    },
+    {
+      "start": 207.82999999999998,
+      "duration": 0,
+      "text": "first search"
+    },
+    {
+      "start": 207.84,
+      "duration": 0,
+      "text": "first search because we're going to be continuing"
+    },
+    {
+      "start": 209.27,
+      "duration": 0,
+      "text": "because we're going to be continuing"
+    },
+    {
+      "start": 209.28,
+      "duration": 0,
+      "text": "because we're going to be continuing this exact algorithm what we're going to"
+    },
+    {
+      "start": 211.35,
+      "duration": 0,
+      "text": "this exact algorithm what we're going to"
+    },
+    {
+      "start": 211.36,
+      "duration": 0,
+      "text": "this exact algorithm what we're going to be doing though"
+    },
+    {
+      "start": 212.309,
+      "duration": 0,
+      "text": "be doing though"
+    },
+    {
+      "start": 212.31900000000002,
+      "duration": 0,
+      "text": "be doing though now is we saw that from here we could"
+    },
+    {
+      "start": 215.82999999999998,
+      "duration": 0,
+      "text": "now is we saw that from here we could"
+    },
+    {
+      "start": 215.84,
+      "duration": 0,
+      "text": "now is we saw that from here we could get to these next"
+    },
+    {
+      "start": 216.949,
+      "duration": 0,
+      "text": "get to these next"
+    },
+    {
+      "start": 216.959,
+      "duration": 0,
+      "text": "get to these next two values now the next question becomes"
+    },
+    {
+      "start": 220.07,
+      "duration": 0,
+      "text": "two values now the next question becomes"
+    },
+    {
+      "start": 220.07999999999998,
+      "duration": 0,
+      "text": "two values now the next question becomes from this entire portion of the array"
+    },
+    {
+      "start": 223.99,
+      "duration": 0,
+      "text": "from this entire portion of the array"
+    },
+    {
+      "start": 224.0,
+      "duration": 0,
+      "text": "from this entire portion of the array what are all the other values outside of"
+    },
+    {
+      "start": 227.589,
+      "duration": 0,
+      "text": "what are all the other values outside of"
+    },
+    {
+      "start": 227.599,
+      "duration": 0,
+      "text": "what are all the other values outside of this portion that we can also reach"
+    },
+    {
+      "start": 229.99,
+      "duration": 0,
+      "text": "this portion that we can also reach"
+    },
+    {
+      "start": 230.0,
+      "duration": 0,
+      "text": "this portion that we can also reach let's take a look at that from this"
+    },
+    {
+      "start": 232.149,
+      "duration": 0,
+      "text": "let's take a look at that from this"
+    },
+    {
+      "start": 232.159,
+      "duration": 0,
+      "text": "let's take a look at that from this three we know we can reach"
+    },
+    {
+      "start": 234.71,
+      "duration": 0,
+      "text": "three we know we can reach"
+    },
+    {
+      "start": 234.72,
+      "duration": 0,
+      "text": "three we know we can reach this next one right but that doesn't"
+    },
+    {
+      "start": 236.949,
+      "duration": 0,
+      "text": "this next one right but that doesn't"
+    },
+    {
+      "start": 236.959,
+      "duration": 0,
+      "text": "this next one right but that doesn't count because it's already a part of our"
+    },
+    {
+      "start": 239.11,
+      "duration": 0,
+      "text": "count because it's already a part of our"
+    },
+    {
+      "start": 239.12,
+      "duration": 0,
+      "text": "count because it's already a part of our green"
+    },
+    {
+      "start": 239.75,
+      "duration": 0,
+      "text": "green"
+    },
+    {
+      "start": 239.76,
+      "duration": 0,
+      "text": "green area right we can reach that one but"
+    },
+    {
+      "start": 241.67,
+      "duration": 0,
+      "text": "area right we can reach that one but"
+    },
+    {
+      "start": 241.68,
+      "duration": 0,
+      "text": "area right we can reach that one but it's redundant because we can already"
+    },
+    {
+      "start": 244.149,
+      "duration": 0,
+      "text": "it's redundant because we can already"
+    },
+    {
+      "start": 244.159,
+      "duration": 0,
+      "text": "it's redundant because we can already get to this part we can also get to this"
+    },
+    {
+      "start": 247.99,
+      "duration": 0,
+      "text": "get to this part we can also get to this"
+    },
+    {
+      "start": 248.0,
+      "duration": 0,
+      "text": "get to this part we can also get to this next one right so that's going to be at"
+    },
+    {
+      "start": 250.949,
+      "duration": 0,
+      "text": "next one right so that's going to be at"
+    },
+    {
+      "start": 250.959,
+      "duration": 0,
+      "text": "next one right so that's going to be at the next"
+    },
+    {
+      "start": 251.67,
+      "duration": 0,
+      "text": "the next"
+    },
+    {
+      "start": 251.68,
+      "duration": 0,
+      "text": "the next level or the next part of our breadth"
+    },
+    {
+      "start": 253.83,
+      "duration": 0,
+      "text": "level or the next part of our breadth"
+    },
+    {
+      "start": 253.84,
+      "duration": 0,
+      "text": "level or the next part of our breadth first search"
+    },
+    {
+      "start": 254.949,
+      "duration": 0,
+      "text": "first search"
+    },
+    {
+      "start": 254.959,
+      "duration": 0,
+      "text": "first search we can also reach the destination which"
+    },
+    {
+      "start": 258.229,
+      "duration": 0,
+      "text": "we can also reach the destination which"
+    },
+    {
+      "start": 258.239,
+      "duration": 0,
+      "text": "we can also reach the destination which is four right at this point we would we"
+    },
+    {
+      "start": 259.99,
+      "duration": 0,
+      "text": "is four right at this point we would we"
+    },
+    {
+      "start": 260.0,
+      "duration": 0,
+      "text": "is four right at this point we would we would normally be done with our"
+    },
+    {
+      "start": 261.509,
+      "duration": 0,
+      "text": "would normally be done with our"
+    },
+    {
+      "start": 261.519,
+      "duration": 0,
+      "text": "would normally be done with our algorithm because we know that"
+    },
+    {
+      "start": 263.189,
+      "duration": 0,
+      "text": "algorithm because we know that"
+    },
+    {
+      "start": 263.199,
+      "duration": 0,
+      "text": "algorithm because we know that we can reach this four and we've"
+    },
+    {
+      "start": 265.43,
+      "duration": 0,
+      "text": "we can reach this four and we've"
+    },
+    {
+      "start": 265.44,
+      "duration": 0,
+      "text": "we can reach this four and we've basically found the minimum number of"
+    },
+    {
+      "start": 267.11,
+      "duration": 0,
+      "text": "basically found the minimum number of"
+    },
+    {
+      "start": 267.12,
+      "duration": 0,
+      "text": "basically found the minimum number of steps that"
+    },
+    {
+      "start": 267.99,
+      "duration": 0,
+      "text": "steps that"
+    },
+    {
+      "start": 268.0,
+      "duration": 0,
+      "text": "steps that allow us to do that but we're going to"
+    },
+    {
+      "start": 269.83,
+      "duration": 0,
+      "text": "allow us to do that but we're going to"
+    },
+    {
+      "start": 269.84,
+      "duration": 0,
+      "text": "allow us to do that but we're going to continue with this just"
+    },
+    {
+      "start": 271.189,
+      "duration": 0,
+      "text": "continue with this just"
+    },
+    {
+      "start": 271.199,
+      "duration": 0,
+      "text": "continue with this just to understand the algorithm so we know"
+    },
+    {
+      "start": 273.909,
+      "duration": 0,
+      "text": "to understand the algorithm so we know"
+    },
+    {
+      "start": 273.919,
+      "duration": 0,
+      "text": "to understand the algorithm so we know that from this 3"
+    },
+    {
+      "start": 275.59000000000003,
+      "duration": 0,
+      "text": "that from this 3"
+    },
+    {
+      "start": 275.6,
+      "duration": 0,
+      "text": "that from this 3 we are able to reach these two values"
+    },
+    {
+      "start": 278.87,
+      "duration": 0,
+      "text": "we are able to reach these two values"
+    },
+    {
+      "start": 278.88,
+      "duration": 0,
+      "text": "we are able to reach these two values let's just continue it just to see okay"
+    },
+    {
+      "start": 281.43,
+      "duration": 0,
+      "text": "let's just continue it just to see okay"
+    },
+    {
+      "start": 281.44,
+      "duration": 0,
+      "text": "let's just continue it just to see okay this one"
+    },
+    {
+      "start": 282.55,
+      "duration": 0,
+      "text": "this one"
+    },
+    {
+      "start": 282.56,
+      "duration": 0,
+      "text": "this one we also need to check what are all the"
+    },
+    {
+      "start": 284.07,
+      "duration": 0,
+      "text": "we also need to check what are all the"
+    },
+    {
+      "start": 284.08,
+      "duration": 0,
+      "text": "we also need to check what are all the positions it can reach well in this case"
+    },
+    {
+      "start": 285.99,
+      "duration": 0,
+      "text": "positions it can reach well in this case"
+    },
+    {
+      "start": 286.0,
+      "duration": 0,
+      "text": "positions it can reach well in this case it can only reach this one and that's"
+    },
+    {
+      "start": 287.67,
+      "duration": 0,
+      "text": "it can only reach this one and that's"
+    },
+    {
+      "start": 287.68,
+      "duration": 0,
+      "text": "it can only reach this one and that's already included in our purple area"
+    },
+    {
+      "start": 290.31,
+      "duration": 0,
+      "text": "already included in our purple area"
+    },
+    {
+      "start": 290.32,
+      "duration": 0,
+      "text": "already included in our purple area okay so now we see that that this purple"
+    },
+    {
+      "start": 293.749,
+      "duration": 0,
+      "text": "okay so now we see that that this purple"
+    },
+    {
+      "start": 293.759,
+      "duration": 0,
+      "text": "okay so now we see that that this purple level"
+    },
+    {
+      "start": 294.23,
+      "duration": 0,
+      "text": "level"
+    },
+    {
+      "start": 294.24,
+      "duration": 0,
+      "text": "level is what we can reach from the green"
+    },
+    {
+      "start": 296.71,
+      "duration": 0,
+      "text": "is what we can reach from the green"
+    },
+    {
+      "start": 296.72,
+      "duration": 0,
+      "text": "is what we can reach from the green level these"
+    },
+    {
+      "start": 297.909,
+      "duration": 0,
+      "text": "level these"
+    },
+    {
+      "start": 297.919,
+      "duration": 0,
+      "text": "level these portions and the whole reason i'm color"
+    },
+    {
+      "start": 300.629,
+      "duration": 0,
+      "text": "portions and the whole reason i'm color"
+    },
+    {
+      "start": 300.639,
+      "duration": 0,
+      "text": "portions and the whole reason i'm color coding this is because the levels"
+    },
+    {
+      "start": 303.189,
+      "duration": 0,
+      "text": "coding this is because the levels"
+    },
+    {
+      "start": 303.199,
+      "duration": 0,
+      "text": "coding this is because the levels tell us how many steps it takes to reach"
+    },
+    {
+      "start": 306.15,
+      "duration": 0,
+      "text": "tell us how many steps it takes to reach"
+    },
+    {
+      "start": 306.16,
+      "duration": 0,
+      "text": "tell us how many steps it takes to reach these"
+    },
+    {
+      "start": 306.79,
+      "duration": 0,
+      "text": "these"
+    },
+    {
+      "start": 306.8,
+      "duration": 0,
+      "text": "these cells the minimum number of steps right"
+    },
+    {
+      "start": 309.59,
+      "duration": 0,
+      "text": "cells the minimum number of steps right"
+    },
+    {
+      "start": 309.6,
+      "duration": 0,
+      "text": "cells the minimum number of steps right we know that we"
+    },
+    {
+      "start": 310.71,
+      "duration": 0,
+      "text": "we know that we"
+    },
+    {
+      "start": 310.72,
+      "duration": 0,
+      "text": "we know that we start at this position right therefore"
+    },
+    {
+      "start": 314.15,
+      "duration": 0,
+      "text": "start at this position right therefore"
+    },
+    {
+      "start": 314.16,
+      "duration": 0,
+      "text": "start at this position right therefore the number of steps it takes to reach"
+    },
+    {
+      "start": 315.99,
+      "duration": 0,
+      "text": "the number of steps it takes to reach"
+    },
+    {
+      "start": 316.0,
+      "duration": 0,
+      "text": "the number of steps it takes to reach this position is zero right"
+    },
+    {
+      "start": 317.83,
+      "duration": 0,
+      "text": "this position is zero right"
+    },
+    {
+      "start": 317.84,
+      "duration": 0,
+      "text": "this position is zero right it takes zero jumps for us to reach this"
+    },
+    {
+      "start": 320.469,
+      "duration": 0,
+      "text": "it takes zero jumps for us to reach this"
+    },
+    {
+      "start": 320.479,
+      "duration": 0,
+      "text": "it takes zero jumps for us to reach this position"
+    },
+    {
+      "start": 321.27,
+      "duration": 0,
+      "text": "position"
+    },
+    {
+      "start": 321.28,
+      "duration": 0,
+      "text": "position how now my question to you is how many"
+    },
+    {
+      "start": 323.51,
+      "duration": 0,
+      "text": "how now my question to you is how many"
+    },
+    {
+      "start": 323.52,
+      "duration": 0,
+      "text": "how now my question to you is how many steps does how many"
+    },
+    {
+      "start": 324.95,
+      "duration": 0,
+      "text": "steps does how many"
+    },
+    {
+      "start": 324.96,
+      "duration": 0,
+      "text": "steps does how many jumps does it take to reach the green"
+    },
+    {
+      "start": 328.15,
+      "duration": 0,
+      "text": "jumps does it take to reach the green"
+    },
+    {
+      "start": 328.16,
+      "duration": 0,
+      "text": "jumps does it take to reach the green uh values it takes exactly"
+    },
+    {
+      "start": 331.51,
+      "duration": 0,
+      "text": "uh values it takes exactly"
+    },
+    {
+      "start": 331.52,
+      "duration": 0,
+      "text": "uh values it takes exactly one jump right that's the whole point of"
+    },
+    {
+      "start": 334.39,
+      "duration": 0,
+      "text": "one jump right that's the whole point of"
+    },
+    {
+      "start": 334.4,
+      "duration": 0,
+      "text": "one jump right that's the whole point of color coding it because we know from"
+    },
+    {
+      "start": 336.07,
+      "duration": 0,
+      "text": "color coding it because we know from"
+    },
+    {
+      "start": 336.08,
+      "duration": 0,
+      "text": "color coding it because we know from two we can jump here or we can jump here"
+    },
+    {
+      "start": 338.629,
+      "duration": 0,
+      "text": "two we can jump here or we can jump here"
+    },
+    {
+      "start": 338.639,
+      "duration": 0,
+      "text": "two we can jump here or we can jump here it takes"
+    },
+    {
+      "start": 339.11,
+      "duration": 0,
+      "text": "it takes"
+    },
+    {
+      "start": 339.12,
+      "duration": 0,
+      "text": "it takes one jump for us to reach any of these"
+    },
+    {
+      "start": 342.31,
+      "duration": 0,
+      "text": "one jump for us to reach any of these"
+    },
+    {
+      "start": 342.32,
+      "duration": 0,
+      "text": "one jump for us to reach any of these values if we're taking the minimum route"
+    },
+    {
+      "start": 344.87,
+      "duration": 0,
+      "text": "values if we're taking the minimum route"
+    },
+    {
+      "start": 344.88,
+      "duration": 0,
+      "text": "values if we're taking the minimum route right we're taking the minimum number of"
+    },
+    {
+      "start": 346.39,
+      "duration": 0,
+      "text": "right we're taking the minimum number of"
+    },
+    {
+      "start": 346.4,
+      "duration": 0,
+      "text": "right we're taking the minimum number of jumps"
+    },
+    {
+      "start": 347.029,
+      "duration": 0,
+      "text": "jumps"
+    },
+    {
+      "start": 347.039,
+      "duration": 0,
+      "text": "jumps now next what about the purple"
+    },
+    {
+      "start": 350.39,
+      "duration": 0,
+      "text": "now next what about the purple"
+    },
+    {
+      "start": 350.4,
+      "duration": 0,
+      "text": "now next what about the purple values how many jumps what's the minimum"
+    },
+    {
+      "start": 353.59000000000003,
+      "duration": 0,
+      "text": "values how many jumps what's the minimum"
+    },
+    {
+      "start": 353.6,
+      "duration": 0,
+      "text": "values how many jumps what's the minimum number of jumps that it takes"
+    },
+    {
+      "start": 355.029,
+      "duration": 0,
+      "text": "number of jumps that it takes"
+    },
+    {
+      "start": 355.039,
+      "duration": 0,
+      "text": "number of jumps that it takes for us to reach these well obviously"
+    },
+    {
+      "start": 357.59000000000003,
+      "duration": 0,
+      "text": "for us to reach these well obviously"
+    },
+    {
+      "start": 357.6,
+      "duration": 0,
+      "text": "for us to reach these well obviously it's two"
+    },
+    {
+      "start": 358.30899999999997,
+      "duration": 0,
+      "text": "it's two"
+    },
+    {
+      "start": 358.319,
+      "duration": 0,
+      "text": "it's two because if it takes us one jump to reach"
+    },
+    {
+      "start": 360.39,
+      "duration": 0,
+      "text": "because if it takes us one jump to reach"
+    },
+    {
+      "start": 360.4,
+      "duration": 0,
+      "text": "because if it takes us one jump to reach these green values"
+    },
+    {
+      "start": 361.749,
+      "duration": 0,
+      "text": "these green values"
+    },
+    {
+      "start": 361.759,
+      "duration": 0,
+      "text": "these green values and we can take one jump from the green"
+    },
+    {
+      "start": 364.55,
+      "duration": 0,
+      "text": "and we can take one jump from the green"
+    },
+    {
+      "start": 364.56,
+      "duration": 0,
+      "text": "and we can take one jump from the green to get to the purple"
+    },
+    {
+      "start": 366.07,
+      "duration": 0,
+      "text": "to get to the purple"
+    },
+    {
+      "start": 366.08,
+      "duration": 0,
+      "text": "to get to the purple it's going to take one extra jump to get"
+    },
+    {
+      "start": 368.95,
+      "duration": 0,
+      "text": "it's going to take one extra jump to get"
+    },
+    {
+      "start": 368.96,
+      "duration": 0,
+      "text": "it's going to take one extra jump to get here so it's obviously going to be"
+    },
+    {
+      "start": 370.55,
+      "duration": 0,
+      "text": "here so it's obviously going to be"
+    },
+    {
+      "start": 370.56,
+      "duration": 0,
+      "text": "here so it's obviously going to be two jumps right this is pretty simple"
+    },
+    {
+      "start": 373.67,
+      "duration": 0,
+      "text": "two jumps right this is pretty simple"
+    },
+    {
+      "start": 373.68,
+      "duration": 0,
+      "text": "two jumps right this is pretty simple this is a pretty straightforward"
+    },
+    {
+      "start": 375.189,
+      "duration": 0,
+      "text": "this is a pretty straightforward"
+    },
+    {
+      "start": 375.199,
+      "duration": 0,
+      "text": "this is a pretty straightforward algorithm we would continue it"
+    },
+    {
+      "start": 377.59,
+      "duration": 0,
+      "text": "algorithm we would continue it"
+    },
+    {
+      "start": 377.6,
+      "duration": 0,
+      "text": "algorithm we would continue it if we had more values in our array"
+    },
+    {
+      "start": 380.629,
+      "duration": 0,
+      "text": "if we had more values in our array"
+    },
+    {
+      "start": 380.639,
+      "duration": 0,
+      "text": "if we had more values in our array but as you can see what we're doing here"
+    },
+    {
+      "start": 383.43,
+      "duration": 0,
+      "text": "but as you can see what we're doing here"
+    },
+    {
+      "start": 383.44,
+      "duration": 0,
+      "text": "but as you can see what we're doing here is basically"
+    },
+    {
+      "start": 384.309,
+      "duration": 0,
+      "text": "is basically"
+    },
+    {
+      "start": 384.319,
+      "duration": 0,
+      "text": "is basically through a simple or a one-dimensional"
+    },
+    {
+      "start": 388.07,
+      "duration": 0,
+      "text": "through a simple or a one-dimensional"
+    },
+    {
+      "start": 388.08,
+      "duration": 0,
+      "text": "through a simple or a one-dimensional array"
+    },
+    {
+      "start": 388.95,
+      "duration": 0,
+      "text": "array"
+    },
+    {
+      "start": 388.96,
+      "duration": 0,
+      "text": "array breadth-first search we are finding the"
+    },
+    {
+      "start": 391.27,
+      "duration": 0,
+      "text": "breadth-first search we are finding the"
+    },
+    {
+      "start": 391.28,
+      "duration": 0,
+      "text": "breadth-first search we are finding the minimum"
+    },
+    {
+      "start": 392.15,
+      "duration": 0,
+      "text": "minimum"
+    },
+    {
+      "start": 392.15999999999997,
+      "duration": 0,
+      "text": "minimum path or the minimum number of jumps to"
+    },
+    {
+      "start": 394.55,
+      "duration": 0,
+      "text": "path or the minimum number of jumps to"
+    },
+    {
+      "start": 394.56,
+      "duration": 0,
+      "text": "path or the minimum number of jumps to reach the destination right remember we"
+    },
+    {
+      "start": 396.71,
+      "duration": 0,
+      "text": "reach the destination right remember we"
+    },
+    {
+      "start": 396.72,
+      "duration": 0,
+      "text": "reach the destination right remember we only care about the destination once we"
+    },
+    {
+      "start": 398.71,
+      "duration": 0,
+      "text": "only care about the destination once we"
+    },
+    {
+      "start": 398.72,
+      "duration": 0,
+      "text": "only care about the destination once we reach the destination"
+    },
+    {
+      "start": 400.07,
+      "duration": 0,
+      "text": "reach the destination"
+    },
+    {
+      "start": 400.08,
+      "duration": 0,
+      "text": "reach the destination we are done so in this case we can see"
+    },
+    {
+      "start": 402.79,
+      "duration": 0,
+      "text": "we are done so in this case we can see"
+    },
+    {
+      "start": 402.8,
+      "duration": 0,
+      "text": "we are done so in this case we can see it takes exactly"
+    },
+    {
+      "start": 403.909,
+      "duration": 0,
+      "text": "it takes exactly"
+    },
+    {
+      "start": 403.919,
+      "duration": 0,
+      "text": "it takes exactly two jumps for us to reach the"
+    },
+    {
+      "start": 405.99,
+      "duration": 0,
+      "text": "two jumps for us to reach the"
+    },
+    {
+      "start": 406.0,
+      "duration": 0,
+      "text": "two jumps for us to reach the destination"
+    },
+    {
+      "start": 406.95,
+      "duration": 0,
+      "text": "destination"
+    },
+    {
+      "start": 406.96,
+      "duration": 0,
+      "text": "destination so this is the visual explanation"
+    },
+    {
+      "start": 410.23,
+      "duration": 0,
+      "text": "so this is the visual explanation"
+    },
+    {
+      "start": 410.24,
+      "duration": 0,
+      "text": "so this is the visual explanation but now hopefully you get the idea of"
+    },
+    {
+      "start": 412.55,
+      "duration": 0,
+      "text": "but now hopefully you get the idea of"
+    },
+    {
+      "start": 412.56,
+      "duration": 0,
+      "text": "but now hopefully you get the idea of what we're doing the colors hopefully"
+    },
+    {
+      "start": 414.07,
+      "duration": 0,
+      "text": "what we're doing the colors hopefully"
+    },
+    {
+      "start": 414.08,
+      "duration": 0,
+      "text": "what we're doing the colors hopefully can illustrate that and we're going to"
+    },
+    {
+      "start": 416.23,
+      "duration": 0,
+      "text": "can illustrate that and we're going to"
+    },
+    {
+      "start": 416.24,
+      "duration": 0,
+      "text": "can illustrate that and we're going to translate this into the code it's"
+    },
+    {
+      "start": 418.23,
+      "duration": 0,
+      "text": "translate this into the code it's"
+    },
+    {
+      "start": 418.24,
+      "duration": 0,
+      "text": "translate this into the code it's very little code the code is actually"
+    },
+    {
+      "start": 420.309,
+      "duration": 0,
+      "text": "very little code the code is actually"
+    },
+    {
+      "start": 420.319,
+      "duration": 0,
+      "text": "very little code the code is actually pretty straightforward"
+    },
+    {
+      "start": 421.43,
+      "duration": 0,
+      "text": "pretty straightforward"
+    },
+    {
+      "start": 421.44,
+      "duration": 0,
+      "text": "pretty straightforward let me show you how to do that part now"
+    },
+    {
+      "start": 423.43,
+      "duration": 0,
+      "text": "let me show you how to do that part now"
+    },
+    {
+      "start": 423.44,
+      "duration": 0,
+      "text": "let me show you how to do that part now that we know the breadth for search"
+    },
+    {
+      "start": 425.029,
+      "duration": 0,
+      "text": "that we know the breadth for search"
+    },
+    {
+      "start": 425.039,
+      "duration": 0,
+      "text": "that we know the breadth for search algorithm"
+    },
+    {
+      "start": 425.749,
+      "duration": 0,
+      "text": "algorithm"
+    },
+    {
+      "start": 425.759,
+      "duration": 0,
+      "text": "algorithm so remember we are counting the number"
+    },
+    {
+      "start": 428.15,
+      "duration": 0,
+      "text": "so remember we are counting the number"
+    },
+    {
+      "start": 428.16,
+      "duration": 0,
+      "text": "so remember we are counting the number of jumps it takes to reach the"
+    },
+    {
+      "start": 429.83,
+      "duration": 0,
+      "text": "of jumps it takes to reach the"
+    },
+    {
+      "start": 429.84,
+      "duration": 0,
+      "text": "of jumps it takes to reach the destination we'll call that result we'll"
+    },
+    {
+      "start": 431.99,
+      "duration": 0,
+      "text": "destination we'll call that result we'll"
+    },
+    {
+      "start": 432.0,
+      "duration": 0,
+      "text": "destination we'll call that result we'll initially set that to zero i'm also"
+    },
+    {
+      "start": 434.469,
+      "duration": 0,
+      "text": "initially set that to zero i'm also"
+    },
+    {
+      "start": 434.479,
+      "duration": 0,
+      "text": "initially set that to zero i'm also going to have two pointers"
+    },
+    {
+      "start": 436.469,
+      "duration": 0,
+      "text": "going to have two pointers"
+    },
+    {
+      "start": 436.479,
+      "duration": 0,
+      "text": "going to have two pointers left and right and they're both"
+    },
+    {
+      "start": 439.11,
+      "duration": 0,
+      "text": "left and right and they're both"
+    },
+    {
+      "start": 439.12,
+      "duration": 0,
+      "text": "left and right and they're both initially going to be set to"
+    },
+    {
+      "start": 440.55,
+      "duration": 0,
+      "text": "initially going to be set to"
+    },
+    {
+      "start": 440.56,
+      "duration": 0,
+      "text": "initially going to be set to zero because these left and right"
+    },
+    {
+      "start": 443.51,
+      "duration": 0,
+      "text": "zero because these left and right"
+    },
+    {
+      "start": 443.52,
+      "duration": 0,
+      "text": "zero because these left and right pointers are going to tell us our"
+    },
+    {
+      "start": 445.029,
+      "duration": 0,
+      "text": "pointers are going to tell us our"
+    },
+    {
+      "start": 445.039,
+      "duration": 0,
+      "text": "pointers are going to tell us our window we saw that initially the window"
+    },
+    {
+      "start": 448.15,
+      "duration": 0,
+      "text": "window we saw that initially the window"
+    },
+    {
+      "start": 448.16,
+      "duration": 0,
+      "text": "window we saw that initially the window starts at just 0 0 right the first"
+    },
+    {
+      "start": 451.189,
+      "duration": 0,
+      "text": "starts at just 0 0 right the first"
+    },
+    {
+      "start": 451.199,
+      "duration": 0,
+      "text": "starts at just 0 0 right the first initial value so that's what it's going"
+    },
+    {
+      "start": 452.79,
+      "duration": 0,
+      "text": "initial value so that's what it's going"
+    },
+    {
+      "start": 452.8,
+      "duration": 0,
+      "text": "initial value so that's what it's going to be"
+    },
+    {
+      "start": 453.35,
+      "duration": 0,
+      "text": "to be"
+    },
+    {
+      "start": 453.36,
+      "duration": 0,
+      "text": "to be we know that i think the second level"
+    },
+    {
+      "start": 456.30899999999997,
+      "duration": 0,
+      "text": "we know that i think the second level"
+    },
+    {
+      "start": 456.319,
+      "duration": 0,
+      "text": "we know that i think the second level was"
+    },
+    {
+      "start": 457.11,
+      "duration": 0,
+      "text": "was"
+    },
+    {
+      "start": 457.12,
+      "duration": 0,
+      "text": "was where left equals 1 right equals"
+    },
+    {
+      "start": 460.39,
+      "duration": 0,
+      "text": "where left equals 1 right equals"
+    },
+    {
+      "start": 460.4,
+      "duration": 0,
+      "text": "where left equals 1 right equals 2 right so this would represent a window"
+    },
+    {
+      "start": 463.11,
+      "duration": 0,
+      "text": "2 right so this would represent a window"
+    },
+    {
+      "start": 463.12,
+      "duration": 0,
+      "text": "2 right so this would represent a window from"
+    },
+    {
+      "start": 463.99,
+      "duration": 0,
+      "text": "from"
+    },
+    {
+      "start": 464.0,
+      "duration": 0,
+      "text": "from index 1 all the way to index 2 and"
+    },
+    {
+      "start": 467.029,
+      "duration": 0,
+      "text": "index 1 all the way to index 2 and"
+    },
+    {
+      "start": 467.039,
+      "duration": 0,
+      "text": "index 1 all the way to index 2 and that's basically this is basically going"
+    },
+    {
+      "start": 469.51,
+      "duration": 0,
+      "text": "that's basically this is basically going"
+    },
+    {
+      "start": 469.52,
+      "duration": 0,
+      "text": "that's basically this is basically going to determine what level of"
+    },
+    {
+      "start": 471.51,
+      "duration": 0,
+      "text": "to determine what level of"
+    },
+    {
+      "start": 471.52,
+      "duration": 0,
+      "text": "to determine what level of or what portion of the array is going to"
+    },
+    {
+      "start": 473.749,
+      "duration": 0,
+      "text": "or what portion of the array is going to"
+    },
+    {
+      "start": 473.759,
+      "duration": 0,
+      "text": "or what portion of the array is going to be used for breadth first search"
+    },
+    {
+      "start": 475.27,
+      "duration": 0,
+      "text": "be used for breadth first search"
+    },
+    {
+      "start": 475.28,
+      "duration": 0,
+      "text": "be used for breadth first search currently"
+    },
+    {
+      "start": 475.99,
+      "duration": 0,
+      "text": "currently"
+    },
+    {
+      "start": 476.0,
+      "duration": 0,
+      "text": "currently and we know we are going to continue"
+    },
+    {
+      "start": 477.83,
+      "duration": 0,
+      "text": "and we know we are going to continue"
+    },
+    {
+      "start": 477.84000000000003,
+      "duration": 0,
+      "text": "and we know we are going to continue this algorithm until"
+    },
+    {
+      "start": 479.589,
+      "duration": 0,
+      "text": "this algorithm until"
+    },
+    {
+      "start": 479.599,
+      "duration": 0,
+      "text": "this algorithm until right which is the rightmost value of"
+    },
+    {
+      "start": 481.99,
+      "duration": 0,
+      "text": "right which is the rightmost value of"
+    },
+    {
+      "start": 482.0,
+      "duration": 0,
+      "text": "right which is the rightmost value of our current portion"
+    },
+    {
+      "start": 483.029,
+      "duration": 0,
+      "text": "our current portion"
+    },
+    {
+      "start": 483.039,
+      "duration": 0,
+      "text": "our current portion until it reaches the last value of"
+    },
+    {
+      "start": 486.55,
+      "duration": 0,
+      "text": "until it reaches the last value of"
+    },
+    {
+      "start": 486.56,
+      "duration": 0,
+      "text": "until it reaches the last value of the input array so while our right"
+    },
+    {
+      "start": 488.869,
+      "duration": 0,
+      "text": "the input array so while our right"
+    },
+    {
+      "start": 488.879,
+      "duration": 0,
+      "text": "the input array so while our right pointer is"
+    },
+    {
+      "start": 489.67,
+      "duration": 0,
+      "text": "pointer is"
+    },
+    {
+      "start": 489.68,
+      "duration": 0,
+      "text": "pointer is less than the last index we're going to"
+    },
+    {
+      "start": 491.67,
+      "duration": 0,
+      "text": "less than the last index we're going to"
+    },
+    {
+      "start": 491.68,
+      "duration": 0,
+      "text": "less than the last index we're going to be continuing our algorithm and keep"
+    },
+    {
+      "start": 493.589,
+      "duration": 0,
+      "text": "be continuing our algorithm and keep"
+    },
+    {
+      "start": 493.599,
+      "duration": 0,
+      "text": "be continuing our algorithm and keep incrementing that result so just for"
+    },
+    {
+      "start": 495.51,
+      "duration": 0,
+      "text": "incrementing that result so just for"
+    },
+    {
+      "start": 495.52,
+      "duration": 0,
+      "text": "incrementing that result so just for visual purposes"
+    },
+    {
+      "start": 496.629,
+      "duration": 0,
+      "text": "visual purposes"
+    },
+    {
+      "start": 496.639,
+      "duration": 0,
+      "text": "visual purposes uh what i mean by the left pointer is"
+    },
+    {
+      "start": 498.55,
+      "duration": 0,
+      "text": "uh what i mean by the left pointer is"
+    },
+    {
+      "start": 498.56,
+      "duration": 0,
+      "text": "uh what i mean by the left pointer is that let's say we're currently going"
+    },
+    {
+      "start": 500.23,
+      "duration": 0,
+      "text": "that let's say we're currently going"
+    },
+    {
+      "start": 500.24,
+      "duration": 0,
+      "text": "that let's say we're currently going through the green our left pointer would"
+    },
+    {
+      "start": 501.749,
+      "duration": 0,
+      "text": "through the green our left pointer would"
+    },
+    {
+      "start": 501.759,
+      "duration": 0,
+      "text": "through the green our left pointer would be here because it's the left"
+    },
+    {
+      "start": 502.95,
+      "duration": 0,
+      "text": "be here because it's the left"
+    },
+    {
+      "start": 502.96,
+      "duration": 0,
+      "text": "be here because it's the left most value of the portion we're going"
+    },
+    {
+      "start": 504.79,
+      "duration": 0,
+      "text": "most value of the portion we're going"
+    },
+    {
+      "start": 504.8,
+      "duration": 0,
+      "text": "most value of the portion we're going through our right pointer would be at"
+    },
+    {
+      "start": 506.469,
+      "duration": 0,
+      "text": "through our right pointer would be at"
+    },
+    {
+      "start": 506.479,
+      "duration": 0,
+      "text": "through our right pointer would be at the rightmost portion"
+    },
+    {
+      "start": 507.99,
+      "duration": 0,
+      "text": "the rightmost portion"
+    },
+    {
+      "start": 508.0,
+      "duration": 0,
+      "text": "the rightmost portion so that's great last thing is how are we"
+    },
+    {
+      "start": 510.55,
+      "duration": 0,
+      "text": "so that's great last thing is how are we"
+    },
+    {
+      "start": 510.56,
+      "duration": 0,
+      "text": "so that's great last thing is how are we gonna determine the boundaries for the"
+    },
+    {
+      "start": 512.55,
+      "duration": 0,
+      "text": "gonna determine the boundaries for the"
+    },
+    {
+      "start": 512.56,
+      "duration": 0,
+      "text": "gonna determine the boundaries for the next portion well what we're gonna do is"
+    },
+    {
+      "start": 514.389,
+      "duration": 0,
+      "text": "next portion well what we're gonna do is"
+    },
+    {
+      "start": 514.399,
+      "duration": 0,
+      "text": "next portion well what we're gonna do is we're gonna look at"
+    },
+    {
+      "start": 515.19,
+      "duration": 0,
+      "text": "we're gonna look at"
+    },
+    {
+      "start": 515.2,
+      "duration": 0,
+      "text": "we're gonna look at who can jump the farthest the three the"
+    },
+    {
+      "start": 517.509,
+      "duration": 0,
+      "text": "who can jump the farthest the three the"
+    },
+    {
+      "start": 517.519,
+      "duration": 0,
+      "text": "who can jump the farthest the three the farthest jump it can make"
+    },
+    {
+      "start": 518.87,
+      "duration": 0,
+      "text": "farthest jump it can make"
+    },
+    {
+      "start": 518.88,
+      "duration": 0,
+      "text": "farthest jump it can make is one two three right the farthest jump"
+    },
+    {
+      "start": 522.149,
+      "duration": 0,
+      "text": "is one two three right the farthest jump"
+    },
+    {
+      "start": 522.159,
+      "duration": 0,
+      "text": "is one two three right the farthest jump it can make is to this"
+    },
+    {
+      "start": 523.5889999999999,
+      "duration": 0,
+      "text": "it can make is to this"
+    },
+    {
+      "start": 523.599,
+      "duration": 0,
+      "text": "it can make is to this value the one the farthest jump it can"
+    },
+    {
+      "start": 526.07,
+      "duration": 0,
+      "text": "value the one the farthest jump it can"
+    },
+    {
+      "start": 526.08,
+      "duration": 0,
+      "text": "value the one the farthest jump it can do is just a one so it can get here"
+    },
+    {
+      "start": 527.99,
+      "duration": 0,
+      "text": "do is just a one so it can get here"
+    },
+    {
+      "start": 528.0,
+      "duration": 0,
+      "text": "do is just a one so it can get here right"
+    },
+    {
+      "start": 528.31,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 528.32,
+      "duration": 0,
+      "text": "right so what we're going to do now to update"
+    },
+    {
+      "start": 530.07,
+      "duration": 0,
+      "text": "so what we're going to do now to update"
+    },
+    {
+      "start": 530.08,
+      "duration": 0,
+      "text": "so what we're going to do now to update our pointers is"
+    },
+    {
+      "start": 531.67,
+      "duration": 0,
+      "text": "our pointers is"
+    },
+    {
+      "start": 531.68,
+      "duration": 0,
+      "text": "our pointers is we're going to take our left pointer and"
+    },
+    {
+      "start": 533.75,
+      "duration": 0,
+      "text": "we're going to take our left pointer and"
+    },
+    {
+      "start": 533.76,
+      "duration": 0,
+      "text": "we're going to take our left pointer and set it to"
+    },
+    {
+      "start": 534.79,
+      "duration": 0,
+      "text": "set it to"
+    },
+    {
+      "start": 534.8,
+      "duration": 0,
+      "text": "set it to right plus one right it's gonna be"
+    },
+    {
+      "start": 536.87,
+      "duration": 0,
+      "text": "right plus one right it's gonna be"
+    },
+    {
+      "start": 536.88,
+      "duration": 0,
+      "text": "right plus one right it's gonna be adjacent to the"
+    },
+    {
+      "start": 538.55,
+      "duration": 0,
+      "text": "adjacent to the"
+    },
+    {
+      "start": 538.56,
+      "duration": 0,
+      "text": "adjacent to the right pointer so this is where our left"
+    },
+    {
+      "start": 540.71,
+      "duration": 0,
+      "text": "right pointer so this is where our left"
+    },
+    {
+      "start": 540.72,
+      "duration": 0,
+      "text": "right pointer so this is where our left pointer would go"
+    },
+    {
+      "start": 542.389,
+      "duration": 0,
+      "text": "pointer would go"
+    },
+    {
+      "start": 542.399,
+      "duration": 0,
+      "text": "pointer would go where's our right pointer gonna go it's"
+    },
+    {
+      "start": 545.43,
+      "duration": 0,
+      "text": "where's our right pointer gonna go it's"
+    },
+    {
+      "start": 545.44,
+      "duration": 0,
+      "text": "where's our right pointer gonna go it's gonna go"
+    },
+    {
+      "start": 546.15,
+      "duration": 0,
+      "text": "gonna go"
+    },
+    {
+      "start": 546.16,
+      "duration": 0,
+      "text": "gonna go to the place that we can jump the"
+    },
+    {
+      "start": 547.829,
+      "duration": 0,
+      "text": "to the place that we can jump the"
+    },
+    {
+      "start": 547.839,
+      "duration": 0,
+      "text": "to the place that we can jump the farthest right it's going to go to the"
+    },
+    {
+      "start": 549.19,
+      "duration": 0,
+      "text": "farthest right it's going to go to the"
+    },
+    {
+      "start": 549.2,
+      "duration": 0,
+      "text": "farthest right it's going to go to the right boundary of"
+    },
+    {
+      "start": 550.47,
+      "duration": 0,
+      "text": "right boundary of"
+    },
+    {
+      "start": 550.48,
+      "duration": 0,
+      "text": "right boundary of our purple area so we're going to cross"
+    },
+    {
+      "start": 553.03,
+      "duration": 0,
+      "text": "our purple area so we're going to cross"
+    },
+    {
+      "start": 553.04,
+      "duration": 0,
+      "text": "our purple area so we're going to cross this out"
+    },
+    {
+      "start": 553.59,
+      "duration": 0,
+      "text": "this out"
+    },
+    {
+      "start": 553.6,
+      "duration": 0,
+      "text": "this out and put right over here the reason we're"
+    },
+    {
+      "start": 555.75,
+      "duration": 0,
+      "text": "and put right over here the reason we're"
+    },
+    {
+      "start": 555.76,
+      "duration": 0,
+      "text": "and put right over here the reason we're putting it over here"
+    },
+    {
+      "start": 556.79,
+      "duration": 0,
+      "text": "putting it over here"
+    },
+    {
+      "start": 556.8,
+      "duration": 0,
+      "text": "putting it over here is that's the farthest position that we"
+    },
+    {
+      "start": 558.55,
+      "duration": 0,
+      "text": "is that's the farthest position that we"
+    },
+    {
+      "start": 558.56,
+      "duration": 0,
+      "text": "is that's the farthest position that we can jump to from the"
+    },
+    {
+      "start": 560.55,
+      "duration": 0,
+      "text": "can jump to from the"
+    },
+    {
+      "start": 560.56,
+      "duration": 0,
+      "text": "can jump to from the previous section the green section"
+    },
+    {
+      "start": 563.75,
+      "duration": 0,
+      "text": "previous section the green section"
+    },
+    {
+      "start": 563.76,
+      "duration": 0,
+      "text": "previous section the green section so now let's get back into the code so"
+    },
+    {
+      "start": 565.99,
+      "duration": 0,
+      "text": "so now let's get back into the code so"
+    },
+    {
+      "start": 566.0,
+      "duration": 0,
+      "text": "so now let's get back into the code so we are going to have a"
+    },
+    {
+      "start": 567.67,
+      "duration": 0,
+      "text": "we are going to have a"
+    },
+    {
+      "start": 567.68,
+      "duration": 0,
+      "text": "we are going to have a variable farthest which is going to tell"
+    },
+    {
+      "start": 569.59,
+      "duration": 0,
+      "text": "variable farthest which is going to tell"
+    },
+    {
+      "start": 569.6,
+      "duration": 0,
+      "text": "variable farthest which is going to tell us who can jump the farthest and what's"
+    },
+    {
+      "start": 571.75,
+      "duration": 0,
+      "text": "us who can jump the farthest and what's"
+    },
+    {
+      "start": 571.76,
+      "duration": 0,
+      "text": "us who can jump the farthest and what's the index of that jump"
+    },
+    {
+      "start": 573.43,
+      "duration": 0,
+      "text": "the index of that jump"
+    },
+    {
+      "start": 573.44,
+      "duration": 0,
+      "text": "the index of that jump so right now we're going to go through"
+    },
+    {
+      "start": 575.11,
+      "duration": 0,
+      "text": "so right now we're going to go through"
+    },
+    {
+      "start": 575.12,
+      "duration": 0,
+      "text": "so right now we're going to go through our portion you could say we're going"
+    },
+    {
+      "start": 576.71,
+      "duration": 0,
+      "text": "our portion you could say we're going"
+    },
+    {
+      "start": 576.72,
+      "duration": 0,
+      "text": "our portion you could say we're going through"
+    },
+    {
+      "start": 577.03,
+      "duration": 0,
+      "text": "through"
+    },
+    {
+      "start": 577.04,
+      "duration": 0,
+      "text": "through our green portion so for i in range"
+    },
+    {
+      "start": 580.47,
+      "duration": 0,
+      "text": "our green portion so for i in range"
+    },
+    {
+      "start": 580.48,
+      "duration": 0,
+      "text": "our green portion so for i in range uh from left to right plus one because"
+    },
+    {
+      "start": 584.31,
+      "duration": 0,
+      "text": "uh from left to right plus one because"
+    },
+    {
+      "start": 584.32,
+      "duration": 0,
+      "text": "uh from left to right plus one because we have to make"
+    },
+    {
+      "start": 585.03,
+      "duration": 0,
+      "text": "we have to make"
+    },
+    {
+      "start": 585.04,
+      "duration": 0,
+      "text": "we have to make the right value inclusive so going"
+    },
+    {
+      "start": 587.59,
+      "duration": 0,
+      "text": "the right value inclusive so going"
+    },
+    {
+      "start": 587.6,
+      "duration": 0,
+      "text": "the right value inclusive so going through this loop all we're trying to"
+    },
+    {
+      "start": 589.03,
+      "duration": 0,
+      "text": "through this loop all we're trying to"
+    },
+    {
+      "start": 589.04,
+      "duration": 0,
+      "text": "through this loop all we're trying to determine is who can jump the farthest"
+    },
+    {
+      "start": 590.87,
+      "duration": 0,
+      "text": "determine is who can jump the farthest"
+    },
+    {
+      "start": 590.88,
+      "duration": 0,
+      "text": "determine is who can jump the farthest because that's going to determine how we"
+    },
+    {
+      "start": 592.23,
+      "duration": 0,
+      "text": "because that's going to determine how we"
+    },
+    {
+      "start": 592.24,
+      "duration": 0,
+      "text": "because that's going to determine how we can update our left and right pointers"
+    },
+    {
+      "start": 594.07,
+      "duration": 0,
+      "text": "can update our left and right pointers"
+    },
+    {
+      "start": 594.08,
+      "duration": 0,
+      "text": "can update our left and right pointers so"
+    },
+    {
+      "start": 594.55,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 594.56,
+      "duration": 0,
+      "text": "so what we're going to do is just set"
+    },
+    {
+      "start": 596.15,
+      "duration": 0,
+      "text": "what we're going to do is just set"
+    },
+    {
+      "start": 596.16,
+      "duration": 0,
+      "text": "what we're going to do is just set farthest equal"
+    },
+    {
+      "start": 597.67,
+      "duration": 0,
+      "text": "farthest equal"
+    },
+    {
+      "start": 597.68,
+      "duration": 0,
+      "text": "farthest equal to the max of itself and the max"
+    },
+    {
+      "start": 601.19,
+      "duration": 0,
+      "text": "to the max of itself and the max"
+    },
+    {
+      "start": 601.2,
+      "duration": 0,
+      "text": "to the max of itself and the max of the jump that we're currently"
+    },
+    {
+      "start": 603.03,
+      "duration": 0,
+      "text": "of the jump that we're currently"
+    },
+    {
+      "start": 603.04,
+      "duration": 0,
+      "text": "of the jump that we're currently performing so i"
+    },
+    {
+      "start": 604.31,
+      "duration": 0,
+      "text": "performing so i"
+    },
+    {
+      "start": 604.32,
+      "duration": 0,
+      "text": "performing so i is the index that tells us the jump"
+    },
+    {
+      "start": 605.91,
+      "duration": 0,
+      "text": "is the index that tells us the jump"
+    },
+    {
+      "start": 605.92,
+      "duration": 0,
+      "text": "is the index that tells us the jump we're performing so we're jumping"
+    },
+    {
+      "start": 607.67,
+      "duration": 0,
+      "text": "we're performing so we're jumping"
+    },
+    {
+      "start": 607.68,
+      "duration": 0,
+      "text": "we're performing so we're jumping from index i so i plus"
+    },
+    {
+      "start": 610.87,
+      "duration": 0,
+      "text": "from index i so i plus"
+    },
+    {
+      "start": 610.88,
+      "duration": 0,
+      "text": "from index i so i plus the value at index i which tells us how"
+    },
+    {
+      "start": 613.59,
+      "duration": 0,
+      "text": "the value at index i which tells us how"
+    },
+    {
+      "start": 613.6,
+      "duration": 0,
+      "text": "the value at index i which tells us how far we can actually"
+    },
+    {
+      "start": 614.79,
+      "duration": 0,
+      "text": "far we can actually"
+    },
+    {
+      "start": 614.8,
+      "duration": 0,
+      "text": "far we can actually jump so nums of i plus i is going to"
+    },
+    {
+      "start": 618.31,
+      "duration": 0,
+      "text": "jump so nums of i plus i is going to"
+    },
+    {
+      "start": 618.32,
+      "duration": 0,
+      "text": "jump so nums of i plus i is going to tell us"
+    },
+    {
+      "start": 619.03,
+      "duration": 0,
+      "text": "tell us"
+    },
+    {
+      "start": 619.04,
+      "duration": 0,
+      "text": "tell us what's the look what's the farthest"
+    },
+    {
+      "start": 620.55,
+      "duration": 0,
+      "text": "what's the look what's the farthest"
+    },
+    {
+      "start": 620.56,
+      "duration": 0,
+      "text": "what's the look what's the farthest location that this could jump to"
+    },
+    {
+      "start": 622.71,
+      "duration": 0,
+      "text": "location that this could jump to"
+    },
+    {
+      "start": 622.72,
+      "duration": 0,
+      "text": "location that this could jump to and so we're going to take the max of"
+    },
+    {
+      "start": 624.23,
+      "duration": 0,
+      "text": "and so we're going to take the max of"
+    },
+    {
+      "start": 624.24,
+      "duration": 0,
+      "text": "and so we're going to take the max of this and then update"
+    },
+    {
+      "start": 625.91,
+      "duration": 0,
+      "text": "this and then update"
+    },
+    {
+      "start": 625.92,
+      "duration": 0,
+      "text": "this and then update that farthest variable by the end of it"
+    },
+    {
+      "start": 628.31,
+      "duration": 0,
+      "text": "that farthest variable by the end of it"
+    },
+    {
+      "start": 628.32,
+      "duration": 0,
+      "text": "that farthest variable by the end of it we should be good farthest should be"
+    },
+    {
+      "start": 630.23,
+      "duration": 0,
+      "text": "we should be good farthest should be"
+    },
+    {
+      "start": 630.24,
+      "duration": 0,
+      "text": "we should be good farthest should be set to what the farthest it can go is"
+    },
+    {
+      "start": 632.79,
+      "duration": 0,
+      "text": "set to what the farthest it can go is"
+    },
+    {
+      "start": 632.8,
+      "duration": 0,
+      "text": "set to what the farthest it can go is and then we can update"
+    },
+    {
+      "start": 633.91,
+      "duration": 0,
+      "text": "and then we can update"
+    },
+    {
+      "start": 633.92,
+      "duration": 0,
+      "text": "and then we can update our window right so we can say left is"
+    },
+    {
+      "start": 637.03,
+      "duration": 0,
+      "text": "our window right so we can say left is"
+    },
+    {
+      "start": 637.04,
+      "duration": 0,
+      "text": "our window right so we can say left is now going to be equal to right"
+    },
+    {
+      "start": 638.63,
+      "duration": 0,
+      "text": "now going to be equal to right"
+    },
+    {
+      "start": 638.64,
+      "duration": 0,
+      "text": "now going to be equal to right plus one just like i showed in the"
+    },
+    {
+      "start": 640.15,
+      "duration": 0,
+      "text": "plus one just like i showed in the"
+    },
+    {
+      "start": 640.16,
+      "duration": 0,
+      "text": "plus one just like i showed in the picture right"
+    },
+    {
+      "start": 641.75,
+      "duration": 0,
+      "text": "picture right"
+    },
+    {
+      "start": 641.76,
+      "duration": 0,
+      "text": "picture right is going to be equal to farthest and"
+    },
+    {
+      "start": 645.03,
+      "duration": 0,
+      "text": "is going to be equal to farthest and"
+    },
+    {
+      "start": 645.04,
+      "duration": 0,
+      "text": "is going to be equal to farthest and don't forget to increment the result"
+    },
+    {
+      "start": 647.829,
+      "duration": 0,
+      "text": "don't forget to increment the result"
+    },
+    {
+      "start": 647.8389999999999,
+      "duration": 0,
+      "text": "don't forget to increment the result each time because remember"
+    },
+    {
+      "start": 649.509,
+      "duration": 0,
+      "text": "each time because remember"
+    },
+    {
+      "start": 649.519,
+      "duration": 0,
+      "text": "each time because remember that's telling us how many jumps we're"
+    },
+    {
+      "start": 651.59,
+      "duration": 0,
+      "text": "that's telling us how many jumps we're"
+    },
+    {
+      "start": 651.6,
+      "duration": 0,
+      "text": "that's telling us how many jumps we're taking to get to that"
+    },
+    {
+      "start": 653.19,
+      "duration": 0,
+      "text": "taking to get to that"
+    },
+    {
+      "start": 653.2,
+      "duration": 0,
+      "text": "taking to get to that end point so once you're done with this"
+    },
+    {
+      "start": 655.67,
+      "duration": 0,
+      "text": "end point so once you're done with this"
+    },
+    {
+      "start": 655.68,
+      "duration": 0,
+      "text": "end point so once you're done with this that's actually the entire algorithm"
+    },
+    {
+      "start": 657.43,
+      "duration": 0,
+      "text": "that's actually the entire algorithm"
+    },
+    {
+      "start": 657.44,
+      "duration": 0,
+      "text": "that's actually the entire algorithm after that all you have to do is return"
+    },
+    {
+      "start": 659.59,
+      "duration": 0,
+      "text": "after that all you have to do is return"
+    },
+    {
+      "start": 659.6,
+      "duration": 0,
+      "text": "after that all you have to do is return the result"
+    },
+    {
+      "start": 660.389,
+      "duration": 0,
+      "text": "the result"
+    },
+    {
+      "start": 660.399,
+      "duration": 0,
+      "text": "the result so what we're doing here is basically uh"
+    },
+    {
+      "start": 663.269,
+      "duration": 0,
+      "text": "so what we're doing here is basically uh"
+    },
+    {
+      "start": 663.279,
+      "duration": 0,
+      "text": "so what we're doing here is basically uh a simplified"
+    },
+    {
+      "start": 664.389,
+      "duration": 0,
+      "text": "a simplified"
+    },
+    {
+      "start": 664.399,
+      "duration": 0,
+      "text": "a simplified breadth first search it's we're doing it"
+    },
+    {
+      "start": 666.949,
+      "duration": 0,
+      "text": "breadth first search it's we're doing it"
+    },
+    {
+      "start": 666.959,
+      "duration": 0,
+      "text": "breadth first search it's we're doing it on a one-dimensional"
+    },
+    {
+      "start": 668.79,
+      "duration": 0,
+      "text": "on a one-dimensional"
+    },
+    {
+      "start": 668.8,
+      "duration": 0,
+      "text": "on a one-dimensional array and we're using a left and right"
+    },
+    {
+      "start": 671.91,
+      "duration": 0,
+      "text": "array and we're using a left and right"
+    },
+    {
+      "start": 671.92,
+      "duration": 0,
+      "text": "array and we're using a left and right variables to keep track of what our"
+    },
+    {
+      "start": 673.75,
+      "duration": 0,
+      "text": "variables to keep track of what our"
+    },
+    {
+      "start": 673.76,
+      "duration": 0,
+      "text": "variables to keep track of what our current window is we're also updating"
+    },
+    {
+      "start": 675.75,
+      "duration": 0,
+      "text": "current window is we're also updating"
+    },
+    {
+      "start": 675.76,
+      "duration": 0,
+      "text": "current window is we're also updating that window as we keep progressing"
+    },
+    {
+      "start": 677.91,
+      "duration": 0,
+      "text": "that window as we keep progressing"
+    },
+    {
+      "start": 677.92,
+      "duration": 0,
+      "text": "that window as we keep progressing once our window or in other words our"
+    },
+    {
+      "start": 680.79,
+      "duration": 0,
+      "text": "once our window or in other words our"
+    },
+    {
+      "start": 680.8,
+      "duration": 0,
+      "text": "once our window or in other words our right pointer"
+    },
+    {
+      "start": 681.75,
+      "duration": 0,
+      "text": "right pointer"
+    },
+    {
+      "start": 681.76,
+      "duration": 0,
+      "text": "right pointer reaches the last value in the input"
+    },
+    {
+      "start": 684.55,
+      "duration": 0,
+      "text": "reaches the last value in the input"
+    },
+    {
+      "start": 684.56,
+      "duration": 0,
+      "text": "reaches the last value in the input array"
+    },
+    {
+      "start": 685.11,
+      "duration": 0,
+      "text": "array"
+    },
+    {
+      "start": 685.12,
+      "duration": 0,
+      "text": "array that's when you know that we're done"
+    },
+    {
+      "start": 687.269,
+      "duration": 0,
+      "text": "that's when you know that we're done"
+    },
+    {
+      "start": 687.279,
+      "duration": 0,
+      "text": "that's when you know that we're done counting the jumps and"
+    },
+    {
+      "start": 688.79,
+      "duration": 0,
+      "text": "counting the jumps and"
+    },
+    {
+      "start": 688.8,
+      "duration": 0,
+      "text": "counting the jumps and we can stop our in our loop and then we"
+    },
+    {
+      "start": 691.67,
+      "duration": 0,
+      "text": "we can stop our in our loop and then we"
+    },
+    {
+      "start": 691.68,
+      "duration": 0,
+      "text": "we can stop our in our loop and then we can return"
+    },
+    {
+      "start": 692.87,
+      "duration": 0,
+      "text": "can return"
+    },
+    {
+      "start": 692.88,
+      "duration": 0,
+      "text": "can return the number of jumps that we took the"
+    },
+    {
+      "start": 694.79,
+      "duration": 0,
+      "text": "the number of jumps that we took the"
+    },
+    {
+      "start": 694.8,
+      "duration": 0,
+      "text": "the number of jumps that we took the minimum number of jumps"
+    },
+    {
+      "start": 696.23,
+      "duration": 0,
+      "text": "minimum number of jumps"
+    },
+    {
+      "start": 696.24,
+      "duration": 0,
+      "text": "minimum number of jumps so i hope that this was helpful i hope"
+    },
+    {
+      "start": 698.069,
+      "duration": 0,
+      "text": "so i hope that this was helpful i hope"
+    },
+    {
+      "start": 698.079,
+      "duration": 0,
+      "text": "so i hope that this was helpful i hope you have a visual"
+    },
+    {
+      "start": 699.509,
+      "duration": 0,
+      "text": "you have a visual"
+    },
+    {
+      "start": 699.519,
+      "duration": 0,
+      "text": "you have a visual understanding of this problem as well as"
+    },
+    {
+      "start": 701.829,
+      "duration": 0,
+      "text": "understanding of this problem as well as"
+    },
+    {
+      "start": 701.8389999999999,
+      "duration": 0,
+      "text": "understanding of this problem as well as understanding the code"
+    },
+    {
+      "start": 703.43,
+      "duration": 0,
+      "text": "understanding the code"
+    },
+    {
+      "start": 703.44,
+      "duration": 0,
+      "text": "understanding the code and thank you for watching uh don't"
+    },
+    {
+      "start": 706.23,
+      "duration": 0,
+      "text": "and thank you for watching uh don't"
+    },
+    {
+      "start": 706.24,
+      "duration": 0,
+      "text": "and thank you for watching uh don't forget to like and subscribe if this was"
+    },
+    {
+      "start": 707.91,
+      "duration": 0,
+      "text": "forget to like and subscribe if this was"
+    },
+    {
+      "start": 707.92,
+      "duration": 0,
+      "text": "forget to like and subscribe if this was helpful"
+    },
+    {
+      "start": 708.47,
+      "duration": 0,
+      "text": "helpful"
+    },
+    {
+      "start": 708.48,
+      "duration": 0,
+      "text": "helpful and have a great day i'll see you pretty"
+    }
+  ],
+  "collected_at": "2026-01-21T16:18:03.654026",
+  "transcript_source": "yt-dlp-auto"
+}

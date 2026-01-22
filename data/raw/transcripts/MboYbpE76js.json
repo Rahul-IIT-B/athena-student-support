@@ -1,0 +1,802 @@
+{
+  "video_id": "MboYbpE76js",
+  "title": "Grundy Numbers - Combinatorial Game Theory - I",
+  "uploader": "Gaurav Sen",
+  "url": "https://www.youtube.com/watch?v=MboYbpE76js",
+  "duration": 688.0,
+  "transcript": "Hi everyone, this is gkcs! We are going to be talking about Combinatorial Game Theory today. So, the games that we are going to be focusing on are impartial games. You have games like chess or tic tac toe. And those games are partial, so they are more fun to play with in a way. Because you have, in chess, you have pieces which are specific to you. So you can't move your opponents pieces. Similarly in tic tac toe, you have symbols which are specific to yourself. You can't use your opponent's symbol over here to make your own streak. You can't of course, use your opponent's symbol. This looks ridiculous, but that's what a partial game is. You can't use anything specific to your opponent because all the game states have everything generic. The most common example of an impartial game, let's write that down, is the game of Nim. So Nim has these piles of coins, and you have N piles of stones or coins or anything that you like. And you have to take out zero, no zero is not allowed in fact. You have to take out one or equal to one coin from a specific pile. So you come across these piles. And lets say these have A1, A2 and A3 coins. And you choose a pile first, so lets say you choose A2. And then you can take out one or more than one coins from this pile. And the objective of the game is that you take away the last coin from all the piles. No. not exactly. 'You take away all possibilities of your opponent' is the objective of the game. So you have these three piles and essentially you reach a state where two of the piles need to be zero. And one the piles needs to be non-zero. So that if you take out all the coins and give your opponent this state, in which they can make no moves and lose. So that is the objective of the game of Nim. And the reason why I am stressing on impartiality is because the theory that we are going to be talking about is very specific to only these impartial games. Alright, so let's start! The first operation that we need to know about is called 'Minimum Excludant'. MEX is the short form for it, and it stands for 'Minimum Excludant'. This is an operation that you need to perform on a set. So you have a set of numbers, which are non-negative and if you perform this operation on this set, you get a single number. You get the smallest number which does not exist in this set. So 0, 1 exist, those integers exist. And two does not. So this is the smallest number which does not exist in the set. The reason why you might want to use this is because this tells you... S gives you the set of moves that you can play. MEX tells you the smallest move, the first move that you can never play. That might be useful information to have. And so that is the operation we will keep in mind. Using this very operation we can calculate something called Grundy Numbers. Grundy Numbers are core to impartial games. A Grundy Number defines the entire game state. If you have a board or if you have a pile of coins, N piles of coins with different coins in each one, a single Grundy Number can define the entire game state. Even impartial game has this Grundy Number. The way to calculate it is, you take the minimum excludant of your set. If your set is empty, thats the base condition. Then MEX(0) is equal to zero. MEX({ }) is zero. And MEX of anything else is equal to the way that we have defined above. You take the numbers, you take the next number which comes up and that's what you give out. MEX(S) over here is 2. Alright? Let's just go through a quick example. You have this MEX operation that you know about. And Grundy is MEX of a set of moves that we can play. Lets say you have a pile of 10 coins, and the only kinds of moves that you can make is: either take one or two or three coins. So these are the number of coins you can take. And the termination condition is if you have no more coins to take, if you have no move possible, then you lose the game. So 0 is losing. So, you need to play optimally from 10 coins such that your opponent loses. So Grundy(10) is what we are looking at. And that is defined by MEX of all possible states that you can have from this state. So you might think that this is 9,8 and 7. Because those are the positions that you can go to. But that won't define the game states, that would define just numbers. What you really need is game states. So this is incorrect. What we have instead is Grundy(9), Grundy(8), Grundy(7). So what you are seeing is that this function is recursive in nature. Grundy(9) in turn will call 8, 7 and 6. And so on and so forth. You know what? I am just going to simplify this a little bit. I am going to keep at Grundy(5)... Yeah, 5 seems to be good. And here we will have then 5, 4 and 3. So lets pick the scenario where there is Grundy(3). Which is MEX of Grundy(2), Grundy(1) and Grundy(0). Grundy(0) is losing. So that is zero. You have no more moves to play when you have just 0 coins remaining. So this is 0. Grundy(1)... what could that be? Well, you could move to state 0. You have just one coin. In fact, you have just one choice. So if you have one coin you have to take it and then you move to this state which is losing for the other player. So 0 is in your set, the next number which is missing from you set is 1. So this is 1. Grundy(2) on the other hand, if you have two coins, you can either go to 1 or you can go to 0. So you can either go to 1 or 0. This is your set. You can of course do grundy over here also. Grundy(0) is 0 and Grundy(1) is one. But you don't need to do that, because these are the base conditions. MEX of this is equal to 2. So thats what Grundy(2) is. Its 2. Alright, and we have Grundy(3) giving us : between zero one and two, we need to take the MEX. So MEX of this is 3. Grundy(3) gives us 3. Lets replace that. Similarly Grundy(4) is going to give us MEX of Grundy(3), Grundy(2) and Grundy(1). We know Grundy(1) is 1. And Grundy(2) is 2. And Grundy(3) is 3. So, they become 3, 2 and 1. Now, interestingly, it might seem like the MEX is now 4. But we have missed the integer 0. So the smallest number which does not exist in this set is 0 now. Great, so Grundy(4) turns out to be surprisingly 0. And this makes logical sense. Because if you have 4 coins, there is nothing you can do apart from losing. If you take out one coin, you reach 3, your opponent takes out 3 coins. If you take out 2 coins, 2 coins are remaining. Your opponent takes those. And if you take out all 3, there is just one coin remaining and your opponent takes that out to put you in the losing state. So you should be at 0, and that's what we are seeing over here, in the theory. Alright, Grundy(5) gives us Grundy(4), Grundy(3) and Grundy(2). We need to take the MEX of these three. So Grundy(2) we know is equal to 2. Grundy(3) is equal to 3. And Grundy(4) surprisingly is 0. So 0, 3 and 2 are your numbers in the set. What we get from this is that 1 is missing. Because we are taking the MEX operation. So, Grundy(5) turns out to be 1. Oh! Well, I think I have found out the Grundy(5).... Ah well, we are in luck! We are going to be using 6 coins then. But you see how to calculate this. Grundy(6) now is equal to the MEX of 0, 1 and 3. So that is 2. So Grundy(6) turns out to be 2. And this is just the basic theory. Using this, we are actually going to be solving Nim games. And this is just the basic theory about impartial games. I am sorry there is no practical implementation yet, but that will be very soon in the very next video. So hang on! Its coming soon!",
+  "segments": [
+    {
+      "start": 2.06,
+      "duration": 0,
+      "text": "Hi everyone, this is gkcs!"
+    },
+    {
+      "start": 3.06,
+      "duration": 0,
+      "text": "We are going to be talking about Combinatorial Game Theory today."
+    },
+    {
+      "start": 7.859,
+      "duration": 0,
+      "text": "So, the games that we are going to be focusing on are impartial games."
+    },
+    {
+      "start": 11.94,
+      "duration": 0,
+      "text": "You have games like chess or tic tac toe."
+    },
+    {
+      "start": 16.17,
+      "duration": 0,
+      "text": "And those games are partial, so they are more fun to play with in a way."
+    },
+    {
+      "start": 19.46,
+      "duration": 0,
+      "text": "Because you have, in chess, you have pieces which are specific to you."
+    },
+    {
+      "start": 22.88,
+      "duration": 0,
+      "text": "So you can't move your opponents pieces."
+    },
+    {
+      "start": 25.089,
+      "duration": 0,
+      "text": "Similarly in tic tac toe, you have symbols which are specific to yourself."
+    },
+    {
+      "start": 29.82,
+      "duration": 0,
+      "text": "You can't use your opponent's symbol over here to make your own streak."
+    },
+    {
+      "start": 34.6,
+      "duration": 0,
+      "text": "You can't of course, use your opponent's symbol."
+    },
+    {
+      "start": 37.61,
+      "duration": 0,
+      "text": "This looks ridiculous, but that's what a partial game is."
+    },
+    {
+      "start": 42.58,
+      "duration": 0,
+      "text": "You can't use anything specific to your opponent because all the game states have everything"
+    },
+    {
+      "start": 47.05,
+      "duration": 0,
+      "text": "generic."
+    },
+    {
+      "start": 48.05,
+      "duration": 0,
+      "text": "The most common example of an impartial game, let's write that down, is the game of Nim."
+    },
+    {
+      "start": 61.76,
+      "duration": 0,
+      "text": "So Nim has these piles of coins, and you have N piles of stones or coins or anything that"
+    },
+    {
+      "start": 69.539,
+      "duration": 0,
+      "text": "you like."
+    },
+    {
+      "start": 72.08,
+      "duration": 0,
+      "text": "And you have to take out zero, no zero is not allowed in fact."
+    },
+    {
+      "start": 74.233,
+      "duration": 0,
+      "text": "You have to take out one or equal to one coin from a specific pile."
+    },
+    {
+      "start": 82.75,
+      "duration": 0,
+      "text": "So you come across these piles."
+    },
+    {
+      "start": 86.47,
+      "duration": 0,
+      "text": "And lets say these have A1, A2 and A3 coins."
+    },
+    {
+      "start": 91.149,
+      "duration": 0,
+      "text": "And you choose a pile first, so lets say you choose A2."
+    },
+    {
+      "start": 93.57,
+      "duration": 0,
+      "text": "And then you can take out one or more than one coins from this pile."
+    },
+    {
+      "start": 98.52000000000001,
+      "duration": 0,
+      "text": "And the objective of the game is that you take away the last coin from all the piles."
+    },
+    {
+      "start": 104.59,
+      "duration": 0,
+      "text": "No. not exactly."
+    },
+    {
+      "start": 106.09,
+      "duration": 0,
+      "text": "'You take away all possibilities of your opponent' is the objective of the game."
+    },
+    {
+      "start": 112.869,
+      "duration": 0,
+      "text": "So you have these three piles and essentially you reach a state where two of the piles need"
+    },
+    {
+      "start": 118.399,
+      "duration": 0,
+      "text": "to be zero."
+    },
+    {
+      "start": 119.399,
+      "duration": 0,
+      "text": "And one the piles needs to be non-zero."
+    },
+    {
+      "start": 122.569,
+      "duration": 0,
+      "text": "So that if you take out all the coins and give your opponent this state, in which they"
+    },
+    {
+      "start": 127.319,
+      "duration": 0,
+      "text": "can make no moves and lose."
+    },
+    {
+      "start": 128.33,
+      "duration": 0,
+      "text": "So that is the objective of the game of Nim."
+    },
+    {
+      "start": 132.4,
+      "duration": 0,
+      "text": "And the reason why I am stressing on impartiality is because the theory that we are going to"
+    },
+    {
+      "start": 137.935,
+      "duration": 0,
+      "text": "be talking about is very specific to only these impartial games."
+    },
+    {
+      "start": 141.92000000000002,
+      "duration": 0,
+      "text": "Alright, so let's start!"
+    },
+    {
+      "start": 142.92000000000002,
+      "duration": 0,
+      "text": "The first operation that we need to know about is called 'Minimum Excludant'."
+    },
+    {
+      "start": 149.73,
+      "duration": 0,
+      "text": "MEX is the short form for it, and it stands for 'Minimum Excludant'."
+    },
+    {
+      "start": 163.12,
+      "duration": 0,
+      "text": "This is an operation that you need to perform on a set."
+    },
+    {
+      "start": 166.65,
+      "duration": 0,
+      "text": "So you have a set of numbers, which are non-negative and if you perform this operation on this"
+    },
+    {
+      "start": 179.11,
+      "duration": 0,
+      "text": "set, you get a single number."
+    },
+    {
+      "start": 182.09,
+      "duration": 0,
+      "text": "You get the smallest number which does not exist in this set."
+    },
+    {
+      "start": 185.489,
+      "duration": 0,
+      "text": "So 0, 1 exist, those integers exist."
+    },
+    {
+      "start": 188.569,
+      "duration": 0,
+      "text": "And two does not."
+    },
+    {
+      "start": 190.61,
+      "duration": 0,
+      "text": "So this is the smallest number which does not exist in the set."
+    },
+    {
+      "start": 194.65,
+      "duration": 0,
+      "text": "The reason why you might want to use this is because this tells you..."
+    },
+    {
+      "start": 199.189,
+      "duration": 0,
+      "text": "S gives you the set of moves that you can play."
+    },
+    {
+      "start": 207.099,
+      "duration": 0,
+      "text": "MEX tells you the smallest move, the first move that you can never play."
+    },
+    {
+      "start": 212.17000000000002,
+      "duration": 0,
+      "text": "That might be useful information to have."
+    },
+    {
+      "start": 214.26,
+      "duration": 0,
+      "text": "And so that is the operation we will keep in mind."
+    },
+    {
+      "start": 217.23,
+      "duration": 0,
+      "text": "Using this very operation we can calculate something called Grundy Numbers."
+    },
+    {
+      "start": 223.109,
+      "duration": 0,
+      "text": "Grundy Numbers are core to impartial games."
+    },
+    {
+      "start": 227.39,
+      "duration": 0,
+      "text": "A Grundy Number defines the entire game state."
+    },
+    {
+      "start": 231.13,
+      "duration": 0,
+      "text": "If you have a board or if you have a pile of coins, N piles of coins with different"
+    },
+    {
+      "start": 235.489,
+      "duration": 0,
+      "text": "coins in each one, a single Grundy Number can define the entire game state."
+    },
+    {
+      "start": 241.29,
+      "duration": 0,
+      "text": "Even impartial game has this Grundy Number."
+    },
+    {
+      "start": 244.09,
+      "duration": 0,
+      "text": "The way to calculate it is, you take the minimum excludant"
+    },
+    {
+      "start": 260.209,
+      "duration": 0,
+      "text": "of your set."
+    },
+    {
+      "start": 264.139,
+      "duration": 0,
+      "text": "If your set is empty, thats the base condition."
+    },
+    {
+      "start": 275.67,
+      "duration": 0,
+      "text": "Then MEX(0) is equal to zero."
+    },
+    {
+      "start": 278.37,
+      "duration": 0,
+      "text": "MEX({ }) is zero."
+    },
+    {
+      "start": 284.45,
+      "duration": 0,
+      "text": "And MEX of anything else is equal to the way that we have defined above."
+    },
+    {
+      "start": 286.65999999999997,
+      "duration": 0,
+      "text": "You take the numbers, you take the next number which comes up and that's what you give out."
+    },
+    {
+      "start": 293.84000000000003,
+      "duration": 0,
+      "text": "MEX(S) over here is 2."
+    },
+    {
+      "start": 295.86,
+      "duration": 0,
+      "text": "Alright?"
+    },
+    {
+      "start": 296.86,
+      "duration": 0,
+      "text": "Let's just go through a quick example."
+    },
+    {
+      "start": 299.97,
+      "duration": 0,
+      "text": "You have this MEX operation that you know about."
+    },
+    {
+      "start": 302.31,
+      "duration": 0,
+      "text": "And Grundy is MEX of a set of moves that we can play."
+    },
+    {
+      "start": 307.44,
+      "duration": 0,
+      "text": "Lets say you have a pile of 10 coins, and the only kinds of moves that you can make"
+    },
+    {
+      "start": 315.33,
+      "duration": 0,
+      "text": "is: either take one or two or three coins."
+    },
+    {
+      "start": 320.19,
+      "duration": 0,
+      "text": "So these are the number of coins you can take."
+    },
+    {
+      "start": 322.59,
+      "duration": 0,
+      "text": "And the termination condition is if you have no more coins to take, if you have no move"
+    },
+    {
+      "start": 326.49,
+      "duration": 0,
+      "text": "possible, then you lose the game."
+    },
+    {
+      "start": 328.12,
+      "duration": 0,
+      "text": "So 0 is losing."
+    },
+    {
+      "start": 331.08,
+      "duration": 0,
+      "text": "So, you need to play optimally from 10 coins such that your opponent loses."
+    },
+    {
+      "start": 335.435,
+      "duration": 0,
+      "text": "So Grundy(10) is what we are looking at."
+    },
+    {
+      "start": 337.9,
+      "duration": 0,
+      "text": "And that is defined by MEX of all possible states that you can have from this state."
+    },
+    {
+      "start": 350.949,
+      "duration": 0,
+      "text": "So you might think that this is 9,8 and 7."
+    },
+    {
+      "start": 355.1,
+      "duration": 0,
+      "text": "Because those are the positions that you can go to."
+    },
+    {
+      "start": 356.81,
+      "duration": 0,
+      "text": "But that won't define the game states, that would define just numbers."
+    },
+    {
+      "start": 362.56,
+      "duration": 0,
+      "text": "What you really need is game states."
+    },
+    {
+      "start": 365.55,
+      "duration": 0,
+      "text": "So this is incorrect."
+    },
+    {
+      "start": 368.18,
+      "duration": 0,
+      "text": "What we have instead is Grundy(9), Grundy(8), Grundy(7)."
+    },
+    {
+      "start": 375.04,
+      "duration": 0,
+      "text": "So what you are seeing is that this function is recursive in nature."
+    },
+    {
+      "start": 389.169,
+      "duration": 0,
+      "text": "Grundy(9) in turn will call 8, 7 and 6."
+    },
+    {
+      "start": 393.05,
+      "duration": 0,
+      "text": "And so on and so forth."
+    },
+    {
+      "start": 394.73,
+      "duration": 0,
+      "text": "You know what?"
+    },
+    {
+      "start": 395.73,
+      "duration": 0,
+      "text": "I am just going to simplify this a little bit."
+    },
+    {
+      "start": 396.73,
+      "duration": 0,
+      "text": "I am going to keep at Grundy(5)..."
+    },
+    {
+      "start": 399.169,
+      "duration": 0,
+      "text": "Yeah, 5 seems to be good."
+    },
+    {
+      "start": 405.55,
+      "duration": 0,
+      "text": "And here we will have then 5, 4 and 3."
+    },
+    {
+      "start": 412.72,
+      "duration": 0,
+      "text": "So lets pick the scenario where there is Grundy(3)."
+    },
+    {
+      "start": 416.48,
+      "duration": 0,
+      "text": "Which is MEX of Grundy(2), Grundy(1) and Grundy(0)."
+    },
+    {
+      "start": 427.46,
+      "duration": 0,
+      "text": "Grundy(0) is losing."
+    },
+    {
+      "start": 430.53,
+      "duration": 0,
+      "text": "So that is zero."
+    },
+    {
+      "start": 432.03,
+      "duration": 0,
+      "text": "You have no more moves to play when you have just 0 coins remaining."
+    },
+    {
+      "start": 435.65,
+      "duration": 0,
+      "text": "So this is 0."
+    },
+    {
+      "start": 439.28,
+      "duration": 0,
+      "text": "Grundy(1)... what could that be?"
+    },
+    {
+      "start": 446.57,
+      "duration": 0,
+      "text": "Well, you could move to state 0."
+    },
+    {
+      "start": 450.1,
+      "duration": 0,
+      "text": "You have just one coin."
+    },
+    {
+      "start": 451.34,
+      "duration": 0,
+      "text": "In fact, you have just one choice."
+    },
+    {
+      "start": 453.53,
+      "duration": 0,
+      "text": "So if you have one coin you have to take it and then you move to this state which is losing"
+    },
+    {
+      "start": 459.53,
+      "duration": 0,
+      "text": "for the other player."
+    },
+    {
+      "start": 461.05,
+      "duration": 0,
+      "text": "So 0 is in your set, the next number which is missing from you set is 1."
+    },
+    {
+      "start": 466.229,
+      "duration": 0,
+      "text": "So this is 1."
+    },
+    {
+      "start": 468.11,
+      "duration": 0,
+      "text": "Grundy(2) on the other hand, if you have two coins, you can either go to 1 or you can go"
+    },
+    {
+      "start": 479.75,
+      "duration": 0,
+      "text": "to 0."
+    },
+    {
+      "start": 480.86,
+      "duration": 0,
+      "text": "So you can either go to 1 or 0."
+    },
+    {
+      "start": 486.759,
+      "duration": 0,
+      "text": "This is your set."
+    },
+    {
+      "start": 491.229,
+      "duration": 0,
+      "text": "You can of course do grundy over here also."
+    },
+    {
+      "start": 494.49,
+      "duration": 0,
+      "text": "Grundy(0) is 0 and Grundy(1) is one."
+    },
+    {
+      "start": 497.24,
+      "duration": 0,
+      "text": "But you don't need to do that, because these are the base conditions."
+    },
+    {
+      "start": 505.61,
+      "duration": 0,
+      "text": "MEX of this is equal to 2."
+    },
+    {
+      "start": 509.56,
+      "duration": 0,
+      "text": "So thats what Grundy(2) is."
+    },
+    {
+      "start": 512.28,
+      "duration": 0,
+      "text": "Its 2."
+    },
+    {
+      "start": 513.53,
+      "duration": 0,
+      "text": "Alright, and we have Grundy(3) giving us : between zero one and two, we need to take the MEX."
+    },
+    {
+      "start": 521.13,
+      "duration": 0,
+      "text": "So MEX of this is 3."
+    },
+    {
+      "start": 523.99,
+      "duration": 0,
+      "text": "Grundy(3) gives us 3."
+    },
+    {
+      "start": 527.76,
+      "duration": 0,
+      "text": "Lets replace that."
+    },
+    {
+      "start": 532.86,
+      "duration": 0,
+      "text": "Similarly Grundy(4) is going to give us MEX of Grundy(3), Grundy(2) and Grundy(1)."
+    },
+    {
+      "start": 544.25,
+      "duration": 0,
+      "text": "We know Grundy(1) is 1."
+    },
+    {
+      "start": 547.55,
+      "duration": 0,
+      "text": "And Grundy(2) is 2."
+    },
+    {
+      "start": 550.2,
+      "duration": 0,
+      "text": "And Grundy(3) is 3."
+    },
+    {
+      "start": 551.49,
+      "duration": 0,
+      "text": "So, they become 3, 2 and 1."
+    },
+    {
+      "start": 556.11,
+      "duration": 0,
+      "text": "Now, interestingly, it might seem like the MEX is now 4."
+    },
+    {
+      "start": 562.0889999999999,
+      "duration": 0,
+      "text": "But we have missed the integer 0."
+    },
+    {
+      "start": 565.04,
+      "duration": 0,
+      "text": "So the smallest number which does not exist in this set is 0 now."
+    },
+    {
+      "start": 569.6,
+      "duration": 0,
+      "text": "Great, so Grundy(4) turns out to be surprisingly 0."
+    },
+    {
+      "start": 574.54,
+      "duration": 0,
+      "text": "And this makes logical sense."
+    },
+    {
+      "start": 575.88,
+      "duration": 0,
+      "text": "Because if you have 4 coins, there is nothing you can do apart from losing."
+    },
+    {
+      "start": 581.6,
+      "duration": 0,
+      "text": "If you take out one coin, you reach 3, your opponent takes out 3 coins."
+    },
+    {
+      "start": 583.529,
+      "duration": 0,
+      "text": "If you take out 2 coins, 2 coins are remaining."
+    },
+    {
+      "start": 586.47,
+      "duration": 0,
+      "text": "Your opponent takes those."
+    },
+    {
+      "start": 588.12,
+      "duration": 0,
+      "text": "And if you take out all 3, there is just one coin remaining and your opponent takes that"
+    },
+    {
+      "start": 591.46,
+      "duration": 0,
+      "text": "out to put you in the losing state."
+    },
+    {
+      "start": 593.67,
+      "duration": 0,
+      "text": "So you should be at 0, and that's what we are seeing over here, in the theory."
+    },
+    {
+      "start": 602.39,
+      "duration": 0,
+      "text": "Alright, Grundy(5) gives us Grundy(4), Grundy(3) and Grundy(2)."
+    },
+    {
+      "start": 607.83,
+      "duration": 0,
+      "text": "We need to take the MEX of these three."
+    },
+    {
+      "start": 610.779,
+      "duration": 0,
+      "text": "So Grundy(2) we know is equal to 2."
+    },
+    {
+      "start": 614.75,
+      "duration": 0,
+      "text": "Grundy(3) is equal to 3."
+    },
+    {
+      "start": 618.24,
+      "duration": 0,
+      "text": "And Grundy(4) surprisingly is 0."
+    },
+    {
+      "start": 622.04,
+      "duration": 0,
+      "text": "So 0, 3 and 2 are your numbers in the set."
+    },
+    {
+      "start": 627.25,
+      "duration": 0,
+      "text": "What we get from this is that 1 is missing."
+    },
+    {
+      "start": 629.91,
+      "duration": 0,
+      "text": "Because we are taking the MEX operation."
+    },
+    {
+      "start": 631.019,
+      "duration": 0,
+      "text": "So, Grundy(5) turns out to be 1."
+    },
+    {
+      "start": 634.48,
+      "duration": 0,
+      "text": "Oh!"
+    },
+    {
+      "start": 635.48,
+      "duration": 0,
+      "text": "Well, I think I have found out the Grundy(5)...."
+    },
+    {
+      "start": 640.9,
+      "duration": 0,
+      "text": "Ah well, we are in luck!"
+    },
+    {
+      "start": 645.93,
+      "duration": 0,
+      "text": "We are going to be using 6 coins then."
+    },
+    {
+      "start": 651.02,
+      "duration": 0,
+      "text": "But you see how to calculate this."
+    },
+    {
+      "start": 656.03,
+      "duration": 0,
+      "text": "Grundy(6) now is equal to the MEX of 0, 1 and 3."
+    },
+    {
+      "start": 664.56,
+      "duration": 0,
+      "text": "So that is 2."
+    },
+    {
+      "start": 669.529,
+      "duration": 0,
+      "text": "So Grundy(6) turns out to be 2."
+    },
+    {
+      "start": 670.529,
+      "duration": 0,
+      "text": "And this is just the basic theory."
+    },
+    {
+      "start": 673.829,
+      "duration": 0,
+      "text": "Using this, we are actually going to be solving Nim games."
+    },
+    {
+      "start": 675.8,
+      "duration": 0,
+      "text": "And this is just the basic theory about impartial games."
+    },
+    {
+      "start": 680.23,
+      "duration": 0,
+      "text": "I am sorry there is no practical implementation yet, but that will be very soon in the very"
+    },
+    {
+      "start": 683.5,
+      "duration": 0,
+      "text": "next video."
+    },
+    {
+      "start": 684.5,
+      "duration": 0,
+      "text": "So hang on!"
+    },
+    {
+      "start": 685.5,
+      "duration": 0,
+      "text": "Its coming soon!"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:43.247252",
+  "transcript_source": "yt-dlp-auto"
+}

@@ -1,0 +1,1052 @@
+{
+  "video_id": "gN9MkS048Os",
+  "title": "197. Rising Temperature | sql | Leetcode | Easy Explaination",
+  "uploader": "SheCodes",
+  "url": "https://www.youtube.com/watch?v=gN9MkS048Os",
+  "duration": 376.0,
+  "transcript": "hello guys welcome back to she codes so hello guys welcome back to she codes so in our SQL series of solving lead code in our SQL series of solving lead code in our SQL series of solving lead code questions I'm back with another episode questions I'm back with another episode questions I'm back with another episode episode 9 of solving another question of episode 9 of solving another question of episode 9 of solving another question of SQL on lead code so in this question we SQL on lead code so in this question we SQL on lead code so in this question we have a table weather having three have a table weather having three have a table weather having three columns ID record data and temperature columns ID record data and temperature columns ID record data and temperature okay now here ID is obviously a primary okay now here ID is obviously a primary okay now here ID is obviously a primary key because it has unique value and in key because it has unique value and in key because it has unique value and in this table every column have different this table every column have different this table every column have different record dates okay so no record date is record dates okay so no record date is record dates okay so no record date is uh like same in two rows okay we have uh like same in two rows okay we have uh like same in two rows okay we have temperature over here so this table temperature over here so this table temperature over here so this table gives information about the temperature gives information about the temperature gives information about the temperature on different dates now we have to write on different dates now we have to write on different dates now we have to write a solution to find all the dates ID okay a solution to find all the dates ID okay a solution to find all the dates ID okay with higher temperature compared to its with higher temperature compared to its with higher temperature compared to its previous date that is yesterday okay so previous date that is yesterday okay so previous date that is yesterday okay so we have to compare the temperature of we have to compare the temperature of we have to compare the temperature of today with yesterday and return the IDS today with yesterday and return the IDS today with yesterday and return the IDS of the day which has higher temperature of the day which has higher temperature of the day which has higher temperature okay so the result can be in any order okay so the result can be in any order okay so the result can be in any order for example if you look at this example for example if you look at this example for example if you look at this example we have this weather table so weather we have this weather table so weather we have this weather table so weather table has ID 1 2 3 4 and these are the table has ID 1 2 3 4 and these are the table has ID 1 2 3 4 and these are the dates okay 1 January 2015 2 January 2015 dates okay 1 January 2015 2 January 2015 dates okay 1 January 2015 2 January 2015 3 January 2015 and 4 January 2015 now 3 January 2015 and 4 January 2015 now 3 January 2015 and 4 January 2015 now according to this table these according according to this table these according according to this table these according to these dates we have this temperature to these dates we have this temperature to these dates we have this temperature 10 25 20 and 30 so if you look at this 10 25 20 and 30 so if you look at this 10 25 20 and 30 so if you look at this table very carefully we at id2 and ID 4 table very carefully we at id2 and ID 4 table very carefully we at id2 and ID 4 the temperature has been increased the temperature has been increased the temperature has been increased compared to the temperature on previous compared to the temperature on previous compared to the temperature on previous day okay because ID at ID 1 the day okay because ID at ID 1 the day okay because ID at ID 1 the temperature was 10 and at ID 2 that is temperature was 10 and at ID 2 that is temperature was 10 and at ID 2 that is on 2 January the temperature is 25 okay on 2 January the temperature is 25 okay on 2 January the temperature is 25 okay so it has increased now at ID3 that is so it has increased now at ID3 that is so it has increased now at ID3 that is third January the temperature decreased third January the temperature decreased third January the temperature decreased okay and at ID 4 the temperature okay and at ID 4 the temperature okay and at ID 4 the temperature increased so according to our question increased so according to our question increased so according to our question the output will be id2 and id4 because the output will be id2 and id4 because the output will be id2 and id4 because at these two dates the temperature was at these two dates the temperature was at these two dates the temperature was increased as compared to the previous increased as compared to the previous increased as compared to the previous day temperat okay so we have to write a day temperat okay so we have to write a day temperat okay so we have to write a query for sh so let's start with a query query for sh so let's start with a query query for sh so let's start with a query since we have to since we have to since we have to uh return ID column so we will write uh return ID column so we will write uh return ID column so we will write select W1 do ID okay we are naming uh select W1 do ID okay we are naming uh select W1 do ID okay we are naming uh this we are giving giving this temporary this we are giving giving this temporary this we are giving giving this temporary name to our weather name to our weather name to our weather table from from weather W1 W1 weather W2 now what this I have done is weather W2 now what this I have done is weather W2 now what this I have done is I have created two instance of this I have created two instance of this I have created two instance of this weather table because since there are no weather table because since there are no weather table because since there are no two tables where we can perform join of two tables where we can perform join of two tables where we can perform join of course we can perform join on this table course we can perform join on this table course we can perform join on this table also okay but uh we have to compare data also okay but uh we have to compare data also okay but uh we have to compare data as we have to compare data from this as we have to compare data from this as we have to compare data from this date to previous date so we have to date to previous date so we have to date to previous date so we have to create two instances to compare them create two instances to compare them create two instances to compare them okay now the condition is okay now the condition is okay now the condition is where temperature at W1 is greater than W1 is greater than temperature at W2 okay so this uh here we compared our W2 okay so this uh here we compared our temperature okay so temperature okay so temperature okay so now which temperature okay temperature now which temperature okay temperature now which temperature okay temperature on which date so the date difference on which date so the date difference on which date so the date difference should be one okay because we have to should be one okay because we have to should be one okay because we have to compare the temperature of today with compare the temperature of today with compare the temperature of today with the temperature which was yesterday okay the temperature which was yesterday okay the temperature which was yesterday okay so we have the difference between the so we have the difference between the so we have the difference between the these two dates okay today and yesterday these two dates okay today and yesterday these two dates okay today and yesterday is one so the date difference should be is one so the date difference should be is one so the date difference should be one so here we are using an built-in one so here we are using an built-in one so here we are using an built-in function in uh SQL that is date function in uh SQL that is date function in uh SQL that is date difference okay so this is a buil-in difference okay so this is a buil-in difference okay so this is a buil-in function in SQL which returns us the function in SQL which returns us the function in SQL which returns us the different difference of date okay so the different difference of date okay so the different difference of date okay so the difference should be difference should be difference should be one fine and what will be the parameter one fine and what will be the parameter one fine and what will be the parameter the parameter will the parameter will the parameter will be our dates at W2 here we will use date difference W2 here we will use date difference function okay inside which we have two function okay inside which we have two function okay inside which we have two parameters record date parameters record date parameters record date at W1 weather and record date at W2 at W1 weather and record date at W2 at W1 weather and record date at W2 weather okay so fine this function will divide the so fine this function will divide the date at W1 with date at W2 and will date at W1 with date at W2 and will date at W1 with date at W2 and will return as one so if this condition is return as one so if this condition is return as one so if this condition is true if these two conditions are true true if these two conditions are true true if these two conditions are true then the this uh query will return us then the this uh query will return us then the this uh query will return us the IDS of of those record dates which the IDS of of those record dates which the IDS of of those record dates which has temperature higher than the has temperature higher than the has temperature higher than the temperature of previous date okay so temperature of previous date okay so temperature of previous date okay so here here are two conditions that the here here are two conditions that the here here are two conditions that the date difference should be one and the date difference should be one and the date difference should be one and the temperature at W1 should be greater than temperature at W1 should be greater than temperature at W1 should be greater than W2 okay so this is how our query is W2 okay so this is how our query is W2 okay so this is how our query is let's run it and check so our query is correct and has check so our query is correct and has been accepted we got our expected output been accepted we got our expected output been accepted we got our expected output and and uh this is how you solve this and and uh this is how you solve this and and uh this is how you solve this question you can solve this question in question you can solve this question in question you can solve this question in your lead code and if you haven't your lead code and if you haven't your lead code and if you haven't subscribed she codes and uh check the subscribed she codes and uh check the subscribed she codes and uh check the whole SQL series go and subscribe she whole SQL series go and subscribe she whole SQL series go and subscribe she codes thank you happy coding",
+  "segments": [
+    {
+      "start": 3.389,
+      "duration": 0,
+      "text": "hello guys welcome back to she codes so"
+    },
+    {
+      "start": 3.399,
+      "duration": 0,
+      "text": "hello guys welcome back to she codes so in our SQL series of solving lead code"
+    },
+    {
+      "start": 5.51,
+      "duration": 0,
+      "text": "in our SQL series of solving lead code"
+    },
+    {
+      "start": 5.52,
+      "duration": 0,
+      "text": "in our SQL series of solving lead code questions I'm back with another episode"
+    },
+    {
+      "start": 8.19,
+      "duration": 0,
+      "text": "questions I'm back with another episode"
+    },
+    {
+      "start": 8.2,
+      "duration": 0,
+      "text": "questions I'm back with another episode episode 9 of solving another question of"
+    },
+    {
+      "start": 10.87,
+      "duration": 0,
+      "text": "episode 9 of solving another question of"
+    },
+    {
+      "start": 10.88,
+      "duration": 0,
+      "text": "episode 9 of solving another question of SQL on lead code so in this question we"
+    },
+    {
+      "start": 15.27,
+      "duration": 0,
+      "text": "SQL on lead code so in this question we"
+    },
+    {
+      "start": 15.28,
+      "duration": 0,
+      "text": "SQL on lead code so in this question we have a table weather having three"
+    },
+    {
+      "start": 17.39,
+      "duration": 0,
+      "text": "have a table weather having three"
+    },
+    {
+      "start": 17.4,
+      "duration": 0,
+      "text": "have a table weather having three columns ID record data and temperature"
+    },
+    {
+      "start": 21.07,
+      "duration": 0,
+      "text": "columns ID record data and temperature"
+    },
+    {
+      "start": 21.08,
+      "duration": 0,
+      "text": "columns ID record data and temperature okay now here ID is obviously a primary"
+    },
+    {
+      "start": 23.87,
+      "duration": 0,
+      "text": "okay now here ID is obviously a primary"
+    },
+    {
+      "start": 23.88,
+      "duration": 0,
+      "text": "okay now here ID is obviously a primary key because it has unique value and in"
+    },
+    {
+      "start": 26.95,
+      "duration": 0,
+      "text": "key because it has unique value and in"
+    },
+    {
+      "start": 26.96,
+      "duration": 0,
+      "text": "key because it has unique value and in this table every column have different"
+    },
+    {
+      "start": 30.15,
+      "duration": 0,
+      "text": "this table every column have different"
+    },
+    {
+      "start": 30.16,
+      "duration": 0,
+      "text": "this table every column have different record dates okay so no record date is"
+    },
+    {
+      "start": 33.59,
+      "duration": 0,
+      "text": "record dates okay so no record date is"
+    },
+    {
+      "start": 33.6,
+      "duration": 0,
+      "text": "record dates okay so no record date is uh like same in two rows okay we have"
+    },
+    {
+      "start": 39.11,
+      "duration": 0,
+      "text": "uh like same in two rows okay we have"
+    },
+    {
+      "start": 39.12,
+      "duration": 0,
+      "text": "uh like same in two rows okay we have temperature over here so this table"
+    },
+    {
+      "start": 41.51,
+      "duration": 0,
+      "text": "temperature over here so this table"
+    },
+    {
+      "start": 41.52,
+      "duration": 0,
+      "text": "temperature over here so this table gives information about the temperature"
+    },
+    {
+      "start": 44.069,
+      "duration": 0,
+      "text": "gives information about the temperature"
+    },
+    {
+      "start": 44.079,
+      "duration": 0,
+      "text": "gives information about the temperature on different dates now we have to write"
+    },
+    {
+      "start": 47.43,
+      "duration": 0,
+      "text": "on different dates now we have to write"
+    },
+    {
+      "start": 47.44,
+      "duration": 0,
+      "text": "on different dates now we have to write a solution to find all the dates ID okay"
+    },
+    {
+      "start": 51.51,
+      "duration": 0,
+      "text": "a solution to find all the dates ID okay"
+    },
+    {
+      "start": 51.52,
+      "duration": 0,
+      "text": "a solution to find all the dates ID okay with higher temperature compared to its"
+    },
+    {
+      "start": 54.349,
+      "duration": 0,
+      "text": "with higher temperature compared to its"
+    },
+    {
+      "start": 54.359,
+      "duration": 0,
+      "text": "with higher temperature compared to its previous date that is yesterday okay so"
+    },
+    {
+      "start": 56.709,
+      "duration": 0,
+      "text": "previous date that is yesterday okay so"
+    },
+    {
+      "start": 56.719,
+      "duration": 0,
+      "text": "previous date that is yesterday okay so we have to compare the temperature of"
+    },
+    {
+      "start": 60.029,
+      "duration": 0,
+      "text": "we have to compare the temperature of"
+    },
+    {
+      "start": 60.039,
+      "duration": 0,
+      "text": "we have to compare the temperature of today with yesterday and return the IDS"
+    },
+    {
+      "start": 64.87,
+      "duration": 0,
+      "text": "today with yesterday and return the IDS"
+    },
+    {
+      "start": 64.88,
+      "duration": 0,
+      "text": "today with yesterday and return the IDS of the day which has higher temperature"
+    },
+    {
+      "start": 68.67,
+      "duration": 0,
+      "text": "of the day which has higher temperature"
+    },
+    {
+      "start": 68.68,
+      "duration": 0,
+      "text": "of the day which has higher temperature okay so the result can be in any order"
+    },
+    {
+      "start": 71.39,
+      "duration": 0,
+      "text": "okay so the result can be in any order"
+    },
+    {
+      "start": 71.4,
+      "duration": 0,
+      "text": "okay so the result can be in any order for example if you look at this example"
+    },
+    {
+      "start": 73.71000000000001,
+      "duration": 0,
+      "text": "for example if you look at this example"
+    },
+    {
+      "start": 73.72,
+      "duration": 0,
+      "text": "for example if you look at this example we have this weather table so weather"
+    },
+    {
+      "start": 75.749,
+      "duration": 0,
+      "text": "we have this weather table so weather"
+    },
+    {
+      "start": 75.759,
+      "duration": 0,
+      "text": "we have this weather table so weather table has ID 1 2 3 4 and these are the"
+    },
+    {
+      "start": 78.71000000000001,
+      "duration": 0,
+      "text": "table has ID 1 2 3 4 and these are the"
+    },
+    {
+      "start": 78.72,
+      "duration": 0,
+      "text": "table has ID 1 2 3 4 and these are the dates okay 1 January 2015 2 January 2015"
+    },
+    {
+      "start": 84.23,
+      "duration": 0,
+      "text": "dates okay 1 January 2015 2 January 2015"
+    },
+    {
+      "start": 84.24,
+      "duration": 0,
+      "text": "dates okay 1 January 2015 2 January 2015 3 January 2015 and 4 January 2015 now"
+    },
+    {
+      "start": 88.71000000000001,
+      "duration": 0,
+      "text": "3 January 2015 and 4 January 2015 now"
+    },
+    {
+      "start": 88.72,
+      "duration": 0,
+      "text": "3 January 2015 and 4 January 2015 now according to this table these according"
+    },
+    {
+      "start": 90.99,
+      "duration": 0,
+      "text": "according to this table these according"
+    },
+    {
+      "start": 91.0,
+      "duration": 0,
+      "text": "according to this table these according to these dates we have this temperature"
+    },
+    {
+      "start": 94.38900000000001,
+      "duration": 0,
+      "text": "to these dates we have this temperature"
+    },
+    {
+      "start": 94.399,
+      "duration": 0,
+      "text": "to these dates we have this temperature 10 25 20 and 30 so if you look at this"
+    },
+    {
+      "start": 98.35,
+      "duration": 0,
+      "text": "10 25 20 and 30 so if you look at this"
+    },
+    {
+      "start": 98.36,
+      "duration": 0,
+      "text": "10 25 20 and 30 so if you look at this table very carefully we at id2 and ID 4"
+    },
+    {
+      "start": 103.22999999999999,
+      "duration": 0,
+      "text": "table very carefully we at id2 and ID 4"
+    },
+    {
+      "start": 103.24000000000001,
+      "duration": 0,
+      "text": "table very carefully we at id2 and ID 4 the temperature has been increased"
+    },
+    {
+      "start": 106.429,
+      "duration": 0,
+      "text": "the temperature has been increased"
+    },
+    {
+      "start": 106.439,
+      "duration": 0,
+      "text": "the temperature has been increased compared to the temperature on previous"
+    },
+    {
+      "start": 109.59,
+      "duration": 0,
+      "text": "compared to the temperature on previous"
+    },
+    {
+      "start": 109.6,
+      "duration": 0,
+      "text": "compared to the temperature on previous day okay because ID at ID 1 the"
+    },
+    {
+      "start": 114.10900000000001,
+      "duration": 0,
+      "text": "day okay because ID at ID 1 the"
+    },
+    {
+      "start": 114.119,
+      "duration": 0,
+      "text": "day okay because ID at ID 1 the temperature was 10 and at ID 2 that is"
+    },
+    {
+      "start": 117.069,
+      "duration": 0,
+      "text": "temperature was 10 and at ID 2 that is"
+    },
+    {
+      "start": 117.07900000000001,
+      "duration": 0,
+      "text": "temperature was 10 and at ID 2 that is on 2 January the temperature is 25 okay"
+    },
+    {
+      "start": 120.429,
+      "duration": 0,
+      "text": "on 2 January the temperature is 25 okay"
+    },
+    {
+      "start": 120.439,
+      "duration": 0,
+      "text": "on 2 January the temperature is 25 okay so it has increased now at ID3 that is"
+    },
+    {
+      "start": 123.749,
+      "duration": 0,
+      "text": "so it has increased now at ID3 that is"
+    },
+    {
+      "start": 123.759,
+      "duration": 0,
+      "text": "so it has increased now at ID3 that is third January the temperature decreased"
+    },
+    {
+      "start": 126.63,
+      "duration": 0,
+      "text": "third January the temperature decreased"
+    },
+    {
+      "start": 126.64,
+      "duration": 0,
+      "text": "third January the temperature decreased okay and at ID 4 the temperature"
+    },
+    {
+      "start": 129.43,
+      "duration": 0,
+      "text": "okay and at ID 4 the temperature"
+    },
+    {
+      "start": 129.44,
+      "duration": 0,
+      "text": "okay and at ID 4 the temperature increased so according to our question"
+    },
+    {
+      "start": 132.99,
+      "duration": 0,
+      "text": "increased so according to our question"
+    },
+    {
+      "start": 133.0,
+      "duration": 0,
+      "text": "increased so according to our question the output will be id2 and id4 because"
+    },
+    {
+      "start": 137.50900000000001,
+      "duration": 0,
+      "text": "the output will be id2 and id4 because"
+    },
+    {
+      "start": 137.519,
+      "duration": 0,
+      "text": "the output will be id2 and id4 because at these two dates the temperature was"
+    },
+    {
+      "start": 140.67000000000002,
+      "duration": 0,
+      "text": "at these two dates the temperature was"
+    },
+    {
+      "start": 140.68,
+      "duration": 0,
+      "text": "at these two dates the temperature was increased as compared to the previous"
+    },
+    {
+      "start": 143.15,
+      "duration": 0,
+      "text": "increased as compared to the previous"
+    },
+    {
+      "start": 143.16,
+      "duration": 0,
+      "text": "increased as compared to the previous day temperat okay so we have to write a"
+    },
+    {
+      "start": 146.35,
+      "duration": 0,
+      "text": "day temperat okay so we have to write a"
+    },
+    {
+      "start": 146.36,
+      "duration": 0,
+      "text": "day temperat okay so we have to write a query for sh so let's start with a query"
+    },
+    {
+      "start": 151.75,
+      "duration": 0,
+      "text": "query for sh so let's start with a query"
+    },
+    {
+      "start": 151.76,
+      "duration": 0,
+      "text": "query for sh so let's start with a query since we have to"
+    },
+    {
+      "start": 154.309,
+      "duration": 0,
+      "text": "since we have to"
+    },
+    {
+      "start": 154.31900000000002,
+      "duration": 0,
+      "text": "since we have to uh return ID column so we will write"
+    },
+    {
+      "start": 159.63,
+      "duration": 0,
+      "text": "uh return ID column so we will write"
+    },
+    {
+      "start": 159.64,
+      "duration": 0,
+      "text": "uh return ID column so we will write select W1 do ID okay we are naming uh"
+    },
+    {
+      "start": 165.309,
+      "duration": 0,
+      "text": "select W1 do ID okay we are naming uh"
+    },
+    {
+      "start": 165.31900000000002,
+      "duration": 0,
+      "text": "select W1 do ID okay we are naming uh this we are giving giving this temporary"
+    },
+    {
+      "start": 167.50900000000001,
+      "duration": 0,
+      "text": "this we are giving giving this temporary"
+    },
+    {
+      "start": 167.519,
+      "duration": 0,
+      "text": "this we are giving giving this temporary name to our weather"
+    },
+    {
+      "start": 169.82999999999998,
+      "duration": 0,
+      "text": "name to our weather"
+    },
+    {
+      "start": 169.84,
+      "duration": 0,
+      "text": "name to our weather table"
+    },
+    {
+      "start": 175.50900000000001,
+      "duration": 0,
+      "text": "from"
+    },
+    {
+      "start": 175.519,
+      "duration": 0,
+      "text": "from weather"
+    },
+    {
+      "start": 180.91,
+      "duration": 0,
+      "text": "W1"
+    },
+    {
+      "start": 180.92,
+      "duration": 0,
+      "text": "W1 weather W2 now what this I have done is"
+    },
+    {
+      "start": 185.229,
+      "duration": 0,
+      "text": "weather W2 now what this I have done is"
+    },
+    {
+      "start": 185.239,
+      "duration": 0,
+      "text": "weather W2 now what this I have done is I have created two instance of this"
+    },
+    {
+      "start": 187.39,
+      "duration": 0,
+      "text": "I have created two instance of this"
+    },
+    {
+      "start": 187.4,
+      "duration": 0,
+      "text": "I have created two instance of this weather table because since there are no"
+    },
+    {
+      "start": 190.63,
+      "duration": 0,
+      "text": "weather table because since there are no"
+    },
+    {
+      "start": 190.64,
+      "duration": 0,
+      "text": "weather table because since there are no two tables where we can perform join of"
+    },
+    {
+      "start": 193.149,
+      "duration": 0,
+      "text": "two tables where we can perform join of"
+    },
+    {
+      "start": 193.159,
+      "duration": 0,
+      "text": "two tables where we can perform join of course we can perform join on this table"
+    },
+    {
+      "start": 195.19,
+      "duration": 0,
+      "text": "course we can perform join on this table"
+    },
+    {
+      "start": 195.2,
+      "duration": 0,
+      "text": "course we can perform join on this table also okay but uh we have to compare data"
+    },
+    {
+      "start": 200.27,
+      "duration": 0,
+      "text": "also okay but uh we have to compare data"
+    },
+    {
+      "start": 200.28,
+      "duration": 0,
+      "text": "also okay but uh we have to compare data as we have to compare data from this"
+    },
+    {
+      "start": 202.91,
+      "duration": 0,
+      "text": "as we have to compare data from this"
+    },
+    {
+      "start": 202.92000000000002,
+      "duration": 0,
+      "text": "as we have to compare data from this date to previous date so we have to"
+    },
+    {
+      "start": 205.27,
+      "duration": 0,
+      "text": "date to previous date so we have to"
+    },
+    {
+      "start": 205.28,
+      "duration": 0,
+      "text": "date to previous date so we have to create two instances to compare them"
+    },
+    {
+      "start": 208.22899999999998,
+      "duration": 0,
+      "text": "create two instances to compare them"
+    },
+    {
+      "start": 208.239,
+      "duration": 0,
+      "text": "create two instances to compare them okay now the condition is"
+    },
+    {
+      "start": 212.869,
+      "duration": 0,
+      "text": "okay now the condition is"
+    },
+    {
+      "start": 212.879,
+      "duration": 0,
+      "text": "okay now the condition is where temperature at"
+    },
+    {
+      "start": 220.67000000000002,
+      "duration": 0,
+      "text": "W1 is greater than"
+    },
+    {
+      "start": 220.68,
+      "duration": 0,
+      "text": "W1 is greater than temperature at"
+    },
+    {
+      "start": 228.22899999999998,
+      "duration": 0,
+      "text": "W2 okay so this uh here we compared our"
+    },
+    {
+      "start": 228.239,
+      "duration": 0,
+      "text": "W2 okay so this uh here we compared our temperature okay so"
+    },
+    {
+      "start": 231.869,
+      "duration": 0,
+      "text": "temperature okay so"
+    },
+    {
+      "start": 231.879,
+      "duration": 0,
+      "text": "temperature okay so now which temperature okay temperature"
+    },
+    {
+      "start": 235.03,
+      "duration": 0,
+      "text": "now which temperature okay temperature"
+    },
+    {
+      "start": 235.04,
+      "duration": 0,
+      "text": "now which temperature okay temperature on which date so the date difference"
+    },
+    {
+      "start": 237.27,
+      "duration": 0,
+      "text": "on which date so the date difference"
+    },
+    {
+      "start": 237.28,
+      "duration": 0,
+      "text": "on which date so the date difference should be one okay because we have to"
+    },
+    {
+      "start": 240.149,
+      "duration": 0,
+      "text": "should be one okay because we have to"
+    },
+    {
+      "start": 240.159,
+      "duration": 0,
+      "text": "should be one okay because we have to compare the temperature of today with"
+    },
+    {
+      "start": 242.67,
+      "duration": 0,
+      "text": "compare the temperature of today with"
+    },
+    {
+      "start": 242.68,
+      "duration": 0,
+      "text": "compare the temperature of today with the temperature which was yesterday okay"
+    },
+    {
+      "start": 246.11,
+      "duration": 0,
+      "text": "the temperature which was yesterday okay"
+    },
+    {
+      "start": 246.12,
+      "duration": 0,
+      "text": "the temperature which was yesterday okay so we have the difference between the"
+    },
+    {
+      "start": 248.39,
+      "duration": 0,
+      "text": "so we have the difference between the"
+    },
+    {
+      "start": 248.4,
+      "duration": 0,
+      "text": "so we have the difference between the these two dates okay today and yesterday"
+    },
+    {
+      "start": 251.50900000000001,
+      "duration": 0,
+      "text": "these two dates okay today and yesterday"
+    },
+    {
+      "start": 251.519,
+      "duration": 0,
+      "text": "these two dates okay today and yesterday is one so the date difference should be"
+    },
+    {
+      "start": 255.47,
+      "duration": 0,
+      "text": "is one so the date difference should be"
+    },
+    {
+      "start": 255.48,
+      "duration": 0,
+      "text": "is one so the date difference should be one so here we are using an built-in"
+    },
+    {
+      "start": 257.909,
+      "duration": 0,
+      "text": "one so here we are using an built-in"
+    },
+    {
+      "start": 257.919,
+      "duration": 0,
+      "text": "one so here we are using an built-in function in uh SQL that is date"
+    },
+    {
+      "start": 263.07,
+      "duration": 0,
+      "text": "function in uh SQL that is date"
+    },
+    {
+      "start": 263.08,
+      "duration": 0,
+      "text": "function in uh SQL that is date difference okay so this is a buil-in"
+    },
+    {
+      "start": 265.31,
+      "duration": 0,
+      "text": "difference okay so this is a buil-in"
+    },
+    {
+      "start": 265.32,
+      "duration": 0,
+      "text": "difference okay so this is a buil-in function in SQL which returns us the"
+    },
+    {
+      "start": 269.39,
+      "duration": 0,
+      "text": "function in SQL which returns us the"
+    },
+    {
+      "start": 269.4,
+      "duration": 0,
+      "text": "function in SQL which returns us the different difference of date okay so the"
+    },
+    {
+      "start": 272.029,
+      "duration": 0,
+      "text": "different difference of date okay so the"
+    },
+    {
+      "start": 272.039,
+      "duration": 0,
+      "text": "different difference of date okay so the difference should be"
+    },
+    {
+      "start": 275.27,
+      "duration": 0,
+      "text": "difference should be"
+    },
+    {
+      "start": 275.28,
+      "duration": 0,
+      "text": "difference should be one fine and what will be the parameter"
+    },
+    {
+      "start": 278.749,
+      "duration": 0,
+      "text": "one fine and what will be the parameter"
+    },
+    {
+      "start": 278.759,
+      "duration": 0,
+      "text": "one fine and what will be the parameter the parameter will"
+    },
+    {
+      "start": 280.51,
+      "duration": 0,
+      "text": "the parameter will"
+    },
+    {
+      "start": 280.52,
+      "duration": 0,
+      "text": "the parameter will be our dates at"
+    },
+    {
+      "start": 295.909,
+      "duration": 0,
+      "text": "W2 here we will use date difference"
+    },
+    {
+      "start": 295.919,
+      "duration": 0,
+      "text": "W2 here we will use date difference function okay inside which we have two"
+    },
+    {
+      "start": 298.749,
+      "duration": 0,
+      "text": "function okay inside which we have two"
+    },
+    {
+      "start": 298.759,
+      "duration": 0,
+      "text": "function okay inside which we have two parameters record date"
+    },
+    {
+      "start": 302.71,
+      "duration": 0,
+      "text": "parameters record date"
+    },
+    {
+      "start": 302.72,
+      "duration": 0,
+      "text": "parameters record date at W1 weather and record date at W2"
+    },
+    {
+      "start": 307.67,
+      "duration": 0,
+      "text": "at W1 weather and record date at W2"
+    },
+    {
+      "start": 307.68,
+      "duration": 0,
+      "text": "at W1 weather and record date at W2 weather okay"
+    },
+    {
+      "start": 315.749,
+      "duration": 0,
+      "text": "so fine this function will divide the"
+    },
+    {
+      "start": 315.759,
+      "duration": 0,
+      "text": "so fine this function will divide the date at W1 with date at W2 and will"
+    },
+    {
+      "start": 319.87,
+      "duration": 0,
+      "text": "date at W1 with date at W2 and will"
+    },
+    {
+      "start": 319.88,
+      "duration": 0,
+      "text": "date at W1 with date at W2 and will return as one so if this condition is"
+    },
+    {
+      "start": 322.55,
+      "duration": 0,
+      "text": "return as one so if this condition is"
+    },
+    {
+      "start": 322.56,
+      "duration": 0,
+      "text": "return as one so if this condition is true if these two conditions are true"
+    },
+    {
+      "start": 325.23,
+      "duration": 0,
+      "text": "true if these two conditions are true"
+    },
+    {
+      "start": 325.24,
+      "duration": 0,
+      "text": "true if these two conditions are true then the this uh query will return us"
+    },
+    {
+      "start": 328.309,
+      "duration": 0,
+      "text": "then the this uh query will return us"
+    },
+    {
+      "start": 328.319,
+      "duration": 0,
+      "text": "then the this uh query will return us the IDS of of those record dates which"
+    },
+    {
+      "start": 332.189,
+      "duration": 0,
+      "text": "the IDS of of those record dates which"
+    },
+    {
+      "start": 332.199,
+      "duration": 0,
+      "text": "the IDS of of those record dates which has temperature higher than the"
+    },
+    {
+      "start": 334.39,
+      "duration": 0,
+      "text": "has temperature higher than the"
+    },
+    {
+      "start": 334.4,
+      "duration": 0,
+      "text": "has temperature higher than the temperature of previous date okay so"
+    },
+    {
+      "start": 336.99,
+      "duration": 0,
+      "text": "temperature of previous date okay so"
+    },
+    {
+      "start": 337.0,
+      "duration": 0,
+      "text": "temperature of previous date okay so here here are two conditions that the"
+    },
+    {
+      "start": 339.39,
+      "duration": 0,
+      "text": "here here are two conditions that the"
+    },
+    {
+      "start": 339.4,
+      "duration": 0,
+      "text": "here here are two conditions that the date difference should be one and the"
+    },
+    {
+      "start": 341.629,
+      "duration": 0,
+      "text": "date difference should be one and the"
+    },
+    {
+      "start": 341.639,
+      "duration": 0,
+      "text": "date difference should be one and the temperature at W1 should be greater than"
+    },
+    {
+      "start": 344.189,
+      "duration": 0,
+      "text": "temperature at W1 should be greater than"
+    },
+    {
+      "start": 344.199,
+      "duration": 0,
+      "text": "temperature at W1 should be greater than W2 okay so this is how our query is"
+    },
+    {
+      "start": 347.23,
+      "duration": 0,
+      "text": "W2 okay so this is how our query is"
+    },
+    {
+      "start": 347.24,
+      "duration": 0,
+      "text": "W2 okay so this is how our query is let's run it and"
+    },
+    {
+      "start": 356.029,
+      "duration": 0,
+      "text": "check so our query is correct and has"
+    },
+    {
+      "start": 356.039,
+      "duration": 0,
+      "text": "check so our query is correct and has been accepted we got our expected output"
+    },
+    {
+      "start": 359.469,
+      "duration": 0,
+      "text": "been accepted we got our expected output"
+    },
+    {
+      "start": 359.479,
+      "duration": 0,
+      "text": "been accepted we got our expected output and and uh this is how you solve this"
+    },
+    {
+      "start": 361.59,
+      "duration": 0,
+      "text": "and and uh this is how you solve this"
+    },
+    {
+      "start": 361.6,
+      "duration": 0,
+      "text": "and and uh this is how you solve this question you can solve this question in"
+    },
+    {
+      "start": 363.629,
+      "duration": 0,
+      "text": "question you can solve this question in"
+    },
+    {
+      "start": 363.639,
+      "duration": 0,
+      "text": "question you can solve this question in your lead code and if you haven't"
+    },
+    {
+      "start": 365.309,
+      "duration": 0,
+      "text": "your lead code and if you haven't"
+    },
+    {
+      "start": 365.319,
+      "duration": 0,
+      "text": "your lead code and if you haven't subscribed she codes and uh check the"
+    },
+    {
+      "start": 368.27,
+      "duration": 0,
+      "text": "subscribed she codes and uh check the"
+    },
+    {
+      "start": 368.28,
+      "duration": 0,
+      "text": "subscribed she codes and uh check the whole SQL series go and subscribe she"
+    },
+    {
+      "start": 371.309,
+      "duration": 0,
+      "text": "whole SQL series go and subscribe she"
+    },
+    {
+      "start": 371.319,
+      "duration": 0,
+      "text": "whole SQL series go and subscribe she codes thank you happy coding"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:35.594162",
+  "transcript_source": "yt-dlp-auto"
+}

@@ -1,0 +1,5092 @@
+{
+  "video_id": "fOaUh1_fJPw",
+  "title": "Gas Station (LeetCode 134) | Full Solution with Diagrams and animation | Greedy Approach",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=fOaUh1_fJPw",
+  "duration": 1255.0,
+  "transcript": "At first I thought this problem would At first I thought this problem would need dynamic programming and that scared need dynamic programming and that scared need dynamic programming and that scared me a little bit but I was so glad to me a little bit but I was so glad to me a little bit but I was so glad to figure out that it can be solved figure out that it can be solved figure out that it can be solved efficiently using the greedy approach. efficiently using the greedy approach. efficiently using the greedy approach. So let us see what we can do about it. So let us see what we can do about it. So let us see what we can do about it. Hello friends, welcome back to my Hello friends, welcome back to my Hello friends, welcome back to my channel. First I will go over the channel. First I will go over the channel. First I will go over the problem statement and I will try to problem statement and I will try to problem statement and I will try to create a diagram that simplifies the create a diagram that simplifies the create a diagram that simplifies the problem so much for you. We will go over problem so much for you. We will go over problem so much for you. We will go over a brute force approach and then try to a brute force approach and then try to a brute force approach and then try to understand how a greedy approach can understand how a greedy approach can understand how a greedy approach can give you the efficient solution so give you the efficient solution so give you the efficient solution so quickly. We will also do a dry run of quickly. We will also do a dry run of quickly. We will also do a dry run of the code so that you can visualize how the code so that you can visualize how the code so that you can visualize how all of this is actually working in all of this is actually working in all of this is actually working in action. Without further ado, let's get action. Without further ado, let's get action. Without further ado, let's get [Music] [Music] [Music] started. First of all, let us try to started. First of all, let us try to started. First of all, let us try to make sure that we understand the problem make sure that we understand the problem make sure that we understand the problem statement correctly. There are a lot of statement correctly. There are a lot of statement correctly. There are a lot of words. So, I will try to convert them words. So, I will try to convert them words. So, I will try to convert them into diagrams since they stick in your into diagrams since they stick in your into diagrams since they stick in your mind forever. Over here, the main idea mind forever. Over here, the main idea mind forever. Over here, the main idea is that you are given certain gas is that you are given certain gas is that you are given certain gas stations. For example, over here I have stations. For example, over here I have stations. For example, over here I have five gas stations and all of these gas five gas stations and all of these gas five gas stations and all of these gas stations are organized in a loop. What stations are organized in a loop. What stations are organized in a loop. What you need to do is you have your car and you need to do is you have your car and you need to do is you have your car and you have to travel all of these gas you have to travel all of these gas you have to travel all of these gas stations. For each of these gas stations. For each of these gas stations. For each of these gas stations, you are given two parameters. stations, you are given two parameters. stations, you are given two parameters. This first array tells you how much This first array tells you how much This first array tells you how much amount of gas is available at each of amount of gas is available at each of amount of gas is available at each of the gas station. So this is telling me the gas station. So this is telling me the gas station. So this is telling me that I have one quantity of gas that I have one quantity of gas that I have one quantity of gas available at the first gas station. It available at the first gas station. It available at the first gas station. It could be one liter, one gallon, could be one liter, one gallon, could be one liter, one gallon, anything. You are not concerned about anything. You are not concerned about anything. You are not concerned about it. All you need to know is that at the it. All you need to know is that at the it. All you need to know is that at the first gas station you have one gas first gas station you have one gas first gas station you have one gas available. And I'm representing the gas available. And I'm representing the gas available. And I'm representing the gas available with this particular symbol. available with this particular symbol. available with this particular symbol. For the second station, you have two gas For the second station, you have two gas For the second station, you have two gas available, then three, then four, and available, then three, then four, and available, then three, then four, and then a five. The main idea is this is then a five. The main idea is this is then a five. The main idea is this is the order in which you will have all of the order in which you will have all of the order in which you will have all of these gas stations. Notice that the these gas stations. Notice that the these gas stations. Notice that the position of car hasn't been determined position of car hasn't been determined position of car hasn't been determined yet. The next information that you're yet. The next information that you're yet. The next information that you're given is the cost involved at each of given is the cost involved at each of given is the cost involved at each of these gas stations to go from one these gas stations to go from one these gas stations to go from one station to another. What does this mean? station to another. What does this mean? station to another. What does this mean? For example, take a look at this For example, take a look at this For example, take a look at this particular value. So it is telling me particular value. So it is telling me particular value. So it is telling me that for this particular station if I that for this particular station if I that for this particular station if I have to go to gas station number two it have to go to gas station number two it have to go to gas station number two it will take me a cost of three. What it will take me a cost of three. What it will take me a cost of three. What it simply means is if I have my car over simply means is if I have my car over simply means is if I have my car over here then to go from station one to here then to go from station one to here then to go from station one to station two I will need three quantities station two I will need three quantities station two I will need three quantities of gas. Right now my gas tank is empty. of gas. Right now my gas tank is empty. of gas. Right now my gas tank is empty. I don't have any gas available at this I don't have any gas available at this I don't have any gas available at this station. I can only fill one gas. Right? station. I can only fill one gas. Right? station. I can only fill one gas. Right? So if I'm starting at this particular So if I'm starting at this particular So if I'm starting at this particular station, I can't even go to gas station station, I can't even go to gas station station, I can't even go to gas station number two. Forget about completing the number two. Forget about completing the number two. Forget about completing the entire loop. Correct? So this entire loop. Correct? So this entire loop. Correct? So this information is available for all of the information is available for all of the information is available for all of the gas stations. I have represented the gas stations. I have represented the gas stations. I have represented the cost required to travel to the next gas cost required to travel to the next gas cost required to travel to the next gas station with this particular symbol. station with this particular symbol. station with this particular symbol. Right? Now what do you need to do? You Right? Now what do you need to do? You Right? Now what do you need to do? You need to pick up a starting point for need to pick up a starting point for need to pick up a starting point for your car. You will have to start at some your car. You will have to start at some your car. You will have to start at some point or the other, right? And then go point or the other, right? And then go point or the other, right? And then go in the loop. You have to determine a in the loop. You have to determine a in the loop. You have to determine a position such that when you start from position such that when you start from position such that when you start from this particular gas station, you are this particular gas station, you are this particular gas station, you are able to complete this entire loop. For able to complete this entire loop. For able to complete this entire loop. For example, in this particular test case, example, in this particular test case, example, in this particular test case, if I start my car at this particular if I start my car at this particular if I start my car at this particular position, this is index 3 because array position, this is index 3 because array position, this is index 3 because array has zero based indexing. Notice what has zero based indexing. Notice what has zero based indexing. Notice what happens now. At this particular happens now. At this particular happens now. At this particular position, my current gas is zero, right? position, my current gas is zero, right? position, my current gas is zero, right? So what I can do over here I can fill up So what I can do over here I can fill up So what I can do over here I can fill up my gas tank with four quantity right. So my gas tank with four quantity right. So my gas tank with four quantity right. So currently my gas available is four and currently my gas available is four and currently my gas available is four and now if I have to move to the next now if I have to move to the next now if I have to move to the next station how much gas will I consume? I station how much gas will I consume? I station how much gas will I consume? I will consume one. So now what do I have? will consume one. So now what do I have? will consume one. So now what do I have? I have 4 - 1 and that means I have three I have 4 - 1 and that means I have three I have 4 - 1 and that means I have three gas available. Once I'm at this station gas available. Once I'm at this station gas available. Once I'm at this station what can I do? I can fill up five gas what can I do? I can fill up five gas what can I do? I can fill up five gas more. So I'm at this station now. I fill more. So I'm at this station now. I fill more. So I'm at this station now. I fill up five gas more and now I have a total up five gas more and now I have a total up five gas more and now I have a total gas of eight. What do I do now? I have gas of eight. What do I do now? I have gas of eight. What do I do now? I have to now travel to the next station. To to now travel to the next station. To to now travel to the next station. To make this move, how much gas do I need? make this move, how much gas do I need? make this move, how much gas do I need? I need two gas. So when my car moves I need two gas. So when my car moves I need two gas. So when my car moves over here, I had eight gas. I consume over here, I had eight gas. I consume over here, I had eight gas. I consume two. That means I have six available. two. That means I have six available. two. That means I have six available. And at this station, I can add one gas And at this station, I can add one gas And at this station, I can add one gas to my tank. So I add one and then I get to my tank. So I add one and then I get to my tank. So I add one and then I get seven. At this particular station, I seven. At this particular station, I seven. At this particular station, I have seven gas available. Now I have to have seven gas available. Now I have to have seven gas available. Now I have to move to the next station. And how much move to the next station. And how much move to the next station. And how much gas will I need? I will need three gas. gas will I need? I will need three gas. gas will I need? I will need three gas. That means 7 - 3 and that is four. I That means 7 - 3 and that is four. I That means 7 - 3 and that is four. I have reached this particular station. have reached this particular station. have reached this particular station. And at this station, I can fill up two And at this station, I can fill up two And at this station, I can fill up two additional gas. So I do 4 + 2 and that additional gas. So I do 4 + 2 and that additional gas. So I do 4 + 2 and that gives me a six. And now is the time to gives me a six. And now is the time to gives me a six. And now is the time to travel to the next station. I travel to travel to the next station. I travel to travel to the next station. I travel to the next station and I had six gas the next station and I had six gas the next station and I had six gas available to move over here. I need four available to move over here. I need four available to move over here. I need four more gas. So I will do 6 - 4 and that more gas. So I will do 6 - 4 and that more gas. So I will do 6 - 4 and that gives me a two. I can fill up three more gives me a two. I can fill up three more gives me a two. I can fill up three more gas. So I do 2 + 3 and that gives me a gas. So I do 2 + 3 and that gives me a gas. So I do 2 + 3 and that gives me a five. Up till this location I will now five. Up till this location I will now five. Up till this location I will now have five gas available. And what is the have five gas available. And what is the have five gas available. And what is the next step that's remaining? I just need next step that's remaining? I just need next step that's remaining? I just need to move to the same station again. And to move to the same station again. And to move to the same station again. And how much gas do I need? I need five gas. how much gas do I need? I need five gas. how much gas do I need? I need five gas. and I have five available. So 5 minus 5 and I have five available. So 5 minus 5 and I have five available. So 5 minus 5 is once again zero and I will land at my is once again zero and I will land at my is once again zero and I will land at my starting index. So for this particular starting index. So for this particular starting index. So for this particular test case I can safely say that if I test case I can safely say that if I test case I can safely say that if I start at this particular index then I start at this particular index then I start at this particular index then I can make the entire loop. This is in can make the entire loop. This is in can make the entire loop. This is in fact possible. So if you are able to fact possible. So if you are able to fact possible. So if you are able to make this entire loop you need to return make this entire loop you need to return make this entire loop you need to return this index. That is why three is your this index. That is why three is your this index. That is why three is your answer. But if in any case you aren't answer. But if in any case you aren't answer. But if in any case you aren't able to make this complete loop, then able to make this complete loop, then able to make this complete loop, then you need to return minus one as your you need to return minus one as your you need to return minus one as your answer. This was the case when you have answer. This was the case when you have answer. This was the case when you have a valid scenario. What about when this a valid scenario. What about when this a valid scenario. What about when this loop is not loop is not loop is not possible? For example, take a look at possible? For example, take a look at possible? For example, take a look at this particular test case. Notice the this particular test case. Notice the this particular test case. Notice the gases I have available 1 2 and three. So gases I have available 1 2 and three. So gases I have available 1 2 and three. So I can mark it at each of the I can mark it at each of the I can mark it at each of the stations. And what is the cost to go to stations. And what is the cost to go to stations. And what is the cost to go to the next stations? They are 3, four and the next stations? They are 3, four and the next stations? They are 3, four and five. So I need to mark them also. What five. So I need to mark them also. What five. So I need to mark them also. What do you notice over here? No matter which do you notice over here? No matter which do you notice over here? No matter which station you start at the gas available station you start at the gas available station you start at the gas available to you is less than the cost required to to you is less than the cost required to to you is less than the cost required to move to the next gas station. You have move to the next gas station. You have move to the next gas station. You have one gas available but you need three. So one gas available but you need three. So one gas available but you need three. So this is not possible. You have two gas this is not possible. You have two gas this is not possible. You have two gas available but you need four. So this is available but you need four. So this is available but you need four. So this is also not possible. You have three gas also not possible. You have three gas also not possible. You have three gas available but you need five. So this is available but you need five. So this is available but you need five. So this is also not possible. Clearly no matter also not possible. Clearly no matter also not possible. Clearly no matter wherever you start you cannot form a wherever you start you cannot form a wherever you start you cannot form a loop. So for this kind of test cases you loop. So for this kind of test cases you loop. So for this kind of test cases you need to return minus one as your answer. need to return minus one as your answer. need to return minus one as your answer. Notice that it could be possible that Notice that it could be possible that Notice that it could be possible that you can make a move to one of the gas you can make a move to one of the gas you can make a move to one of the gas stations but then you will have to stop stations but then you will have to stop stations but then you will have to stop because you ran out of gas. So somehow because you ran out of gas. So somehow because you ran out of gas. So somehow you need to come up with a solution that you need to come up with a solution that you need to come up with a solution that you're able to determine that yes I can you're able to determine that yes I can you're able to determine that yes I can form a complete loop and then where do form a complete loop and then where do form a complete loop and then where do you want to actually start? The problem you want to actually start? The problem you want to actually start? The problem guarantees that there will be only a guarantees that there will be only a guarantees that there will be only a unique solution possible. It won't be unique solution possible. It won't be unique solution possible. It won't be possible that you can start at multiple possible that you can start at multiple possible that you can start at multiple locations. These are the problem locations. These are the problem locations. These are the problem constraints. So you just have to constraints. So you just have to constraints. So you just have to determine if a loop is possible or not. determine if a loop is possible or not. determine if a loop is possible or not. If yes, you need to tell me the index If yes, you need to tell me the index If yes, you need to tell me the index otherwise you need to return minus one. otherwise you need to return minus one. otherwise you need to return minus one. I hope looking at this diagram I hope looking at this diagram I hope looking at this diagram simplifies things more for you. If you simplifies things more for you. If you simplifies things more for you. If you feel that it is now much more clear, feel that it is now much more clear, feel that it is now much more clear, feel free to stop the video right over feel free to stop the video right over feel free to stop the video right over here and attack the problem once again here and attack the problem once again here and attack the problem once again on your own. Otherwise, let us dive into on your own. Otherwise, let us dive into on your own. Otherwise, let us dive into the solution. Before you dive into the the solution. Before you dive into the the solution. Before you dive into the solution, you need to tackle one solution, you need to tackle one solution, you need to tackle one critical part about the problem. That critical part about the problem. That critical part about the problem. That is, is the loop even possible or not. is, is the loop even possible or not. is, is the loop even possible or not. And if you think about it, it is very And if you think about it, it is very And if you think about it, it is very very simple to determine. For example, very simple to determine. For example, very simple to determine. For example, look at both of these test cases look at both of these test cases look at both of these test cases available over here. Over here, I am available over here. Over here, I am available over here. Over here, I am calculating what is the total gas calculating what is the total gas calculating what is the total gas available to me. And these values help available to me. And these values help available to me. And these values help me to determine the total cost to move me to determine the total cost to move me to determine the total cost to move through my loop. So what I can do is I through my loop. So what I can do is I through my loop. So what I can do is I can calculate all of this by adding them can calculate all of this by adding them can calculate all of this by adding them up and then I can add all the total cost up and then I can add all the total cost up and then I can add all the total cost also. When I do that I will get two also. When I do that I will get two also. When I do that I will get two values. The total gas available is 15 values. The total gas available is 15 values. The total gas available is 15 and the total cost is also 15. Correct? and the total cost is also 15. Correct? and the total cost is also 15. Correct? This is telling me that yes this trip is This is telling me that yes this trip is This is telling me that yes this trip is possible because you have equal gas possible because you have equal gas possible because you have equal gas available that is allowed to make your available that is allowed to make your available that is allowed to make your complete trip. And similarly look at complete trip. And similarly look at complete trip. And similarly look at this test case this test case this test case also. What is the total amount of gas also. What is the total amount of gas also. What is the total amount of gas that is available to you? That is 3 + 3 that is available to you? That is 3 + 3 that is available to you? That is 3 + 3 6 + 2 8. And what is the total cost 6 + 2 8. And what is the total cost 6 + 2 8. And what is the total cost needed? That is 4 + 5 9 + 3 12. So what needed? That is 4 + 5 9 + 3 12. So what needed? That is 4 + 5 9 + 3 12. So what is this telling you? No matter what is this telling you? No matter what is this telling you? No matter what position do you start at? If the total position do you start at? If the total position do you start at? If the total cost is greater than the total gas cost is greater than the total gas cost is greater than the total gas available, you can simply return a minus available, you can simply return a minus available, you can simply return a minus one. This is the first step that you one. This is the first step that you one. This is the first step that you need to do even before you start to need to do even before you start to need to do even before you start to attack your problem because think about attack your problem because think about attack your problem because think about it if you don't even have the gas it if you don't even have the gas it if you don't even have the gas required how will you complete the trip required how will you complete the trip required how will you complete the trip you don't have to even bother about okay you don't have to even bother about okay you don't have to even bother about okay I need to start from which of the I need to start from which of the I need to start from which of the positions so when you're writing the positions so when you're writing the positions so when you're writing the solution this is the first thing that solution this is the first thing that solution this is the first thing that you need to do determine if the loop is you need to do determine if the loop is you need to do determine if the loop is even possible or not if not simply even possible or not if not simply even possible or not if not simply return a minus one and then you can exit return a minus one and then you can exit return a minus one and then you can exit out otherwise let us now try to out otherwise let us now try to out otherwise let us now try to calculate what is the best starting calculate what is the best starting calculate what is the best starting position position position Let us take up the test case that we Let us take up the test case that we Let us take up the test case that we initially had over here. What is the initially had over here. What is the initially had over here. What is the most naive solution that comes to your most naive solution that comes to your most naive solution that comes to your mind? The brute force way to solve this mind? The brute force way to solve this mind? The brute force way to solve this problem will be that okay you will try problem will be that okay you will try problem will be that okay you will try to form a loop by starting at each of to form a loop by starting at each of to form a loop by starting at each of the indexes. For example, if you try to the indexes. For example, if you try to the indexes. For example, if you try to start at this particular index, how much start at this particular index, how much start at this particular index, how much gas do you have? Currently you have gas do you have? Currently you have gas do you have? Currently you have zero. You try to add one and then you zero. You try to add one and then you zero. You try to add one and then you will need three more gas. This is will need three more gas. This is will need three more gas. This is negative. So this position is not even negative. So this position is not even negative. So this position is not even possible at all. What you can now do is possible at all. What you can now do is possible at all. What you can now do is you will now try to iterate over the you will now try to iterate over the you will now try to iterate over the next position and then try to do the next position and then try to do the next position and then try to do the same calculation. Or you can also go same calculation. Or you can also go same calculation. Or you can also go randomly to any of the indexes and try randomly to any of the indexes and try randomly to any of the indexes and try to form a loop. For example, try to look to form a loop. For example, try to look to form a loop. For example, try to look at this particular position. I have five at this particular position. I have five at this particular position. I have five gas available and then I will consume gas available and then I will consume gas available and then I will consume two. So I will have three gas remaining two. So I will have three gas remaining two. So I will have three gas remaining when I arrive at this particular when I arrive at this particular when I arrive at this particular position. For this position I will add position. For this position I will add position. For this position I will add up one gas. So I have four and then up one gas. So I have four and then up one gas. So I have four and then minus 3 to go to the next destination. I minus 3 to go to the next destination. I minus 3 to go to the next destination. I move over here and I have one gas move over here and I have one gas move over here and I have one gas available. Now what happens? 1 + 2 I get available. Now what happens? 1 + 2 I get available. Now what happens? 1 + 2 I get a three and then I need four gas to move a three and then I need four gas to move a three and then I need four gas to move to the next destination minus 4 and that to the next destination minus 4 and that to the next destination minus 4 and that is negative. As soon as you see is negative. As soon as you see is negative. As soon as you see something is negative you can stop over something is negative you can stop over something is negative you can stop over there because it is not possible and there because it is not possible and there because it is not possible and this index also did not work out for us. this index also did not work out for us. this index also did not work out for us. What you will now do is again try your What you will now do is again try your What you will now do is again try your car from any other index and try to form car from any other index and try to form car from any other index and try to form the loop. This is how the brute force the loop. This is how the brute force the loop. This is how the brute force solution works and yes you will find out solution works and yes you will find out solution works and yes you will find out the answer but it will have a time the answer but it will have a time the answer but it will have a time complexity of order of n square. You complexity of order of n square. You complexity of order of n square. You will have to start from each of the will have to start from each of the will have to start from each of the indexes and try to form a loop. What is indexes and try to form a loop. What is indexes and try to form a loop. What is the efficient approach over here and the efficient approach over here and the efficient approach over here and that will help us to determine our greed that will help us to determine our greed that will help us to determine our greed criteria. Think about it. You have criteria. Think about it. You have criteria. Think about it. You have already determined if a solution to this already determined if a solution to this already determined if a solution to this problem exists or not. you know that problem exists or not. you know that problem exists or not. you know that okay the total gas I have available is okay the total gas I have available is okay the total gas I have available is 15 and the total cost is also 15 it is 15 and the total cost is also 15 it is 15 and the total cost is also 15 it is damn sure that a solution to this damn sure that a solution to this damn sure that a solution to this problem will definitely exist you just problem will definitely exist you just problem will definitely exist you just need to find out the starting index need to find out the starting index need to find out the starting index correct so you can do one thing you can correct so you can do one thing you can correct so you can do one thing you can iterate over each of the indexes and iterate over each of the indexes and iterate over each of the indexes and then try to start from over there so try then try to start from over there so try then try to start from over there so try to think can you start from this to think can you start from this to think can you start from this particular index the gas available is particular index the gas available is particular index the gas available is one and the cost is three so this is one and the cost is three so this is one and the cost is three so this is negative it means you cannot not even negative it means you cannot not even negative it means you cannot not even start from this index. You can simply start from this index. You can simply start from this index. You can simply discard it. Now what do you do? You go discard it. Now what do you do? You go discard it. Now what do you do? You go over to your next index and try to see over to your next index and try to see over to your next index and try to see can I start from over here. The starting can I start from over here. The starting can I start from over here. The starting cost is two and then you need four gas. cost is two and then you need four gas. cost is two and then you need four gas. This is again negative. So you can This is again negative. So you can This is again negative. So you can discard it. Go to the next index. Now discard it. Go to the next index. Now discard it. Go to the next index. Now the starting gas is three and you need the starting gas is three and you need the starting gas is three and you need five more. This is again negative and five more. This is again negative and five more. This is again negative and you can discard this also. What are we you can discard this also. What are we you can discard this also. What are we doing over here? Our greed criteria is doing over here? Our greed criteria is doing over here? Our greed criteria is can we even start from the position and can we even start from the position and can we even start from the position and are we able to reach at the very end. So are we able to reach at the very end. So are we able to reach at the very end. So look at this next position. Now my total look at this next position. Now my total look at this next position. Now my total gas available is four. Correct? So I gas available is four. Correct? So I gas available is four. Correct? So I start from four and then I will consume start from four and then I will consume start from four and then I will consume one gas. That means I have three gas one gas. That means I have three gas one gas. That means I have three gas available. Now move on to the next available. Now move on to the next available. Now move on to the next index. It is possible that okay this index. It is possible that okay this index. It is possible that okay this might be a candidate for our answer. But might be a candidate for our answer. But might be a candidate for our answer. But we still need to check. So now go to the we still need to check. So now go to the we still need to check. So now go to the next index. I had three gas available next index. I had three gas available next index. I had three gas available and then I filled up with five. So now I and then I filled up with five. So now I and then I filled up with five. So now I have a total of eight. And how much will have a total of eight. And how much will have a total of eight. And how much will I consume? I will consume two more. So I I consume? I will consume two more. So I I consume? I will consume two more. So I do 8 - 2 and that gives me a six. What do 8 - 2 and that gives me a six. What do 8 - 2 and that gives me a six. What happens now? You have reached the end of happens now? You have reached the end of happens now? You have reached the end of the loop. But you do not need to look the loop. But you do not need to look the loop. But you do not need to look for all of these values again. You don't for all of these values again. You don't for all of these values again. You don't have to complete your loop. Why? because have to complete your loop. Why? because have to complete your loop. Why? because you have reached the end and you saw you have reached the end and you saw you have reached the end and you saw that you have a positive value for your that you have a positive value for your that you have a positive value for your remaining fuel and it simply means that remaining fuel and it simply means that remaining fuel and it simply means that this solution is possible. Why? Because this solution is possible. Why? Because this solution is possible. Why? Because we have already determined it and if I we have already determined it and if I we have already determined it and if I am able to start from this position and am able to start from this position and am able to start from this position and I reach the very end with a positive I reach the very end with a positive I reach the very end with a positive fuel it means the solution exists and fuel it means the solution exists and fuel it means the solution exists and this is the starting index. So for this this is the starting index. So for this this is the starting index. So for this particular test case, this particular particular test case, this particular particular test case, this particular index, this is your answer. So basically index, this is your answer. So basically index, this is your answer. So basically we did two things. First of all, we did two things. First of all, we did two things. First of all, determine if a solution is even possible determine if a solution is even possible determine if a solution is even possible or not. If yes, we need to apply a greed or not. If yes, we need to apply a greed or not. If yes, we need to apply a greed criteria. Can we start from a particular criteria. Can we start from a particular criteria. Can we start from a particular position? If yes, we need to evaluate if position? If yes, we need to evaluate if position? If yes, we need to evaluate if we can go to the very end. If not, we we can go to the very end. If not, we we can go to the very end. If not, we discard it and then we will look for discard it and then we will look for discard it and then we will look for another position. If this is still not another position. If this is still not another position. If this is still not clear to you, let me show you one more clear to you, let me show you one more clear to you, let me show you one more example and then I guess it will become example and then I guess it will become example and then I guess it will become super clear. This test case is slightly super clear. This test case is slightly super clear. This test case is slightly modified. And once again, what is the modified. And once again, what is the modified. And once again, what is the first thing that you do? First of all, first thing that you do? First of all, first thing that you do? First of all, find out the total gas that you have find out the total gas that you have find out the total gas that you have available. 18 is more than 15. It simply available. 18 is more than 15. It simply available. 18 is more than 15. It simply means that that yes, this trip or this means that that yes, this trip or this means that that yes, this trip or this loop is completely possible. All we need loop is completely possible. All we need loop is completely possible. All we need to determine is where to start. Starting to determine is where to start. Starting to determine is where to start. Starting with a greedy approach, what do we do? with a greedy approach, what do we do? with a greedy approach, what do we do? We start at this first index. I am at my We start at this first index. I am at my We start at this first index. I am at my gas station and I will try to check hey gas station and I will try to check hey gas station and I will try to check hey can I start from this particular can I start from this particular can I start from this particular position. My current gas is zero. So I position. My current gas is zero. So I position. My current gas is zero. So I fill up with four amount of gas and then fill up with four amount of gas and then fill up with four amount of gas and then I consume three. I have one gas I consume three. I have one gas I consume three. I have one gas remaining and then I can move on to my remaining and then I can move on to my remaining and then I can move on to my next gas station. Notice that we do not next gas station. Notice that we do not next gas station. Notice that we do not discard this over here. We are discard this over here. We are discard this over here. We are considering it. Move on to the next gas considering it. Move on to the next gas considering it. Move on to the next gas station. What happens over here? I had station. What happens over here? I had station. What happens over here? I had one gas available. I will add two more. one gas available. I will add two more. one gas available. I will add two more. So now I have three gas. And then how So now I have three gas. And then how So now I have three gas. And then how much do I need to go to the next much do I need to go to the next much do I need to go to the next station? That is four. So 3 - 4 is min - station? That is four. So 3 - 4 is min - station? That is four. So 3 - 4 is min - 1. This is negative. It simply means 1. This is negative. It simply means 1. This is negative. It simply means that if I started from over here, I that if I started from over here, I that if I started from over here, I cannot continue my journey. So what will cannot continue my journey. So what will cannot continue my journey. So what will we do? We will discard this. And by we do? We will discard this. And by we do? We will discard this. And by discarding, what do you mean? It means discarding, what do you mean? It means discarding, what do you mean? It means that you discard all of the values that that you discard all of the values that that you discard all of the values that you had initially considered. So now you you had initially considered. So now you you had initially considered. So now you no longer want this also as your no longer want this also as your no longer want this also as your starting candidate because if you starting candidate because if you starting candidate because if you started from over here you cannot started from over here you cannot started from over here you cannot continue your journey right? So all I continue your journey right? So all I continue your journey right? So all I need to do is I will again reset my gas need to do is I will again reset my gas need to do is I will again reset my gas tank to zero and I will move my car to tank to zero and I will move my car to tank to zero and I will move my car to the next available position. Notice that the next available position. Notice that the next available position. Notice that I was trying to carry over this value I was trying to carry over this value I was trying to carry over this value but if I determine that the fuel is but if I determine that the fuel is but if I determine that the fuel is negative I will reset this value back to negative I will reset this value back to negative I will reset this value back to zero and then once again I will apply my zero and then once again I will apply my zero and then once again I will apply my greedy approach. I have zero gas right greedy approach. I have zero gas right greedy approach. I have zero gas right now. So I fill up three and I need five now. So I fill up three and I need five now. So I fill up three and I need five more. This is again negative. So I will more. This is again negative. So I will more. This is again negative. So I will discard it again. When I discard it, discard it again. When I discard it, discard it again. When I discard it, what do I mean? My gas is again at zero. what do I mean? My gas is again at zero. what do I mean? My gas is again at zero. So I start from over here. I try to fill So I start from over here. I try to fill So I start from over here. I try to fill up gas 4. I need one to consume and that up gas 4. I need one to consume and that up gas 4. I need one to consume and that gives me three. If I have a positive gives me three. If I have a positive gives me three. If I have a positive value, move to the next gas station and value, move to the next gas station and value, move to the next gas station and carry over whatever gas I had remaining. carry over whatever gas I had remaining. carry over whatever gas I had remaining. I have three over here. So 3 + 5 is 8 I have three over here. So 3 + 5 is 8 I have three over here. So 3 + 5 is 8 and then I consume two. This leaves me and then I consume two. This leaves me and then I consume two. This leaves me with six. My loop has ended and I have a with six. My loop has ended and I have a with six. My loop has ended and I have a positive value at the very end. It again positive value at the very end. It again positive value at the very end. It again means that this journey is possible. And means that this journey is possible. And means that this journey is possible. And where did I start? I started at over where did I start? I started at over where did I start? I started at over here. So all you are doing is keeping a here. So all you are doing is keeping a here. So all you are doing is keeping a track of the starting index and you track of the starting index and you track of the starting index and you update it as soon as you get a negative update it as soon as you get a negative update it as soon as you get a negative value. Let us quickly do a dry run of value. Let us quickly do a dry run of value. Let us quickly do a dry run of the code also so it becomes even more the code also so it becomes even more the code also so it becomes even more clear. On the left side of your screen, clear. On the left side of your screen, clear. On the left side of your screen, you will have the complete code to you will have the complete code to you will have the complete code to implement this solution. And on the implement this solution. And on the implement this solution. And on the right, I have my input arrays, the gas right, I have my input arrays, the gas right, I have my input arrays, the gas and the cost, which are passed in as a and the cost, which are passed in as a and the cost, which are passed in as a input parameter to the function can input parameter to the function can input parameter to the function can complete circuit. And to begin our code, complete circuit. And to begin our code, complete circuit. And to begin our code, what do we do? First of all, we what do we do? First of all, we what do we do? First of all, we initialize our total gas and the total initialize our total gas and the total initialize our total gas and the total cost. So we go through a for loop and cost. So we go through a for loop and cost. So we go through a for loop and add up all of these values. Once I add add up all of these values. Once I add add up all of these values. Once I add that up, I try to determine is this that up, I try to determine is this that up, I try to determine is this journey even possible or not. If I find journey even possible or not. If I find journey even possible or not. If I find that the total gas is less than the that the total gas is less than the that the total gas is less than the total cost then I cannot even continue total cost then I cannot even continue total cost then I cannot even continue my journey. So I simply return a minus my journey. So I simply return a minus my journey. So I simply return a minus one. So far so good. Whatever I will one. So far so good. Whatever I will one. So far so good. Whatever I will have at the bottom I know for sure that have at the bottom I know for sure that have at the bottom I know for sure that the solution exists. Correct. Now is the the solution exists. Correct. Now is the the solution exists. Correct. Now is the time to determine okay what is the time to determine okay what is the time to determine okay what is the starting index. And here is where we starting index. And here is where we starting index. And here is where we will be greedy. We have our starting will be greedy. We have our starting will be greedy. We have our starting index as zero. And that is my current index as zero. And that is my current index as zero. And that is my current assumption. I assume that okay from here assumption. I assume that okay from here assumption. I assume that okay from here I will be able to complete my journey I will be able to complete my journey I will be able to complete my journey but now I need to check so what do I but now I need to check so what do I but now I need to check so what do I check am I able to go to the next check am I able to go to the next check am I able to go to the next station from this particular position so station from this particular position so station from this particular position so I try to find out this gas at I minus I try to find out this gas at I minus I try to find out this gas at I minus cost at I so 1 - 3 this is negative cost at I so 1 - 3 this is negative cost at I so 1 - 3 this is negative right if this is negative it simply right if this is negative it simply right if this is negative it simply means that the journey cannot be started means that the journey cannot be started means that the journey cannot be started from this particular position so what I from this particular position so what I from this particular position so what I do is I do start index as i + do is I do start index as i + do is I do start index as i + That means I did not have to start from That means I did not have to start from That means I did not have to start from this position. Instead I will want to this position. Instead I will want to this position. Instead I will want to start from this particular position and start from this particular position and start from this particular position and I also have to reset things. That means I also have to reset things. That means I also have to reset things. That means I reset my current gas to zero. Once I reset my current gas to zero. Once I reset my current gas to zero. Once again this loop will run and I will try again this loop will run and I will try again this loop will run and I will try to find out is this a good candidate? to find out is this a good candidate? to find out is this a good candidate? No. So I will go to the next position. No. So I will go to the next position. No. So I will go to the next position. This is also not a good candidate This is also not a good candidate This is also not a good candidate because 3 - 5 is negative. So I will go because 3 - 5 is negative. So I will go because 3 - 5 is negative. So I will go over here. What happens at this over here. What happens at this over here. What happens at this position? I once again do gas at I minus position? I once again do gas at I minus position? I once again do gas at I minus cost at I. So 4 - 1 and that is three. cost at I. So 4 - 1 and that is three. cost at I. So 4 - 1 and that is three. This is positive and I am storing. Okay, This is positive and I am storing. Okay, This is positive and I am storing. Okay, this is the current gas that I have. So this is the current gas that I have. So this is the current gas that I have. So don't do anything in the loop. And don't do anything in the loop. And don't do anything in the loop. And notice my starting position is over. notice my starting position is over. notice my starting position is over. This is the index. Now when this loop This is the index. Now when this loop This is the index. Now when this loop runs again, what will happen? I is runs again, what will happen? I is runs again, what will happen? I is pointing at this particular position. So pointing at this particular position. So pointing at this particular position. So I will try to find current gas plus I will try to find current gas plus I will try to find current gas plus whatever I had and then gas at I minus whatever I had and then gas at I minus whatever I had and then gas at I minus cost at I. So 5 - 2 and that will give cost at I. So 5 - 2 and that will give cost at I. So 5 - 2 and that will give me three. I add this to my current gas. me three. I add this to my current gas. me three. I add this to my current gas. My current gas is still positive. So it My current gas is still positive. So it My current gas is still positive. So it means I am able to complete my journey means I am able to complete my journey means I am able to complete my journey and my loop has ended. So what do I do? and my loop has ended. So what do I do? and my loop has ended. So what do I do? I exit out of this loop and I will I exit out of this loop and I will I exit out of this loop and I will return my starting index. This was the return my starting index. This was the return my starting index. This was the starting index. So you see we just did starting index. So you see we just did starting index. So you see we just did one iteration of the entire array and one iteration of the entire array and one iteration of the entire array and that gives me a time complexity of order that gives me a time complexity of order that gives me a time complexity of order of n because you're iterating only once of n because you're iterating only once of n because you're iterating only once and what's the space complexity we do and what's the space complexity we do and what's the space complexity we do not take any extra space and hence the not take any extra space and hence the not take any extra space and hence the space complexity of this solution is space complexity of this solution is space complexity of this solution is order of one I hope the problem order of one I hope the problem order of one I hope the problem statement and the solution are now statement and the solution are now statement and the solution are now pretty much clear to you personally I pretty much clear to you personally I pretty much clear to you personally I have found this problem when I appeared have found this problem when I appeared have found this problem when I appeared for Google coding interview and Google for Google coding interview and Google for Google coding interview and Google is notoriously famous for this they will is notoriously famous for this they will is notoriously famous for this they will ask you a problem which feels very ask you a problem which feels very ask you a problem which feels very complex and you will think about okay I complex and you will think about okay I complex and you will think about okay I need to apply graph or dynamic need to apply graph or dynamic need to apply graph or dynamic programming or something very complex programming or something very complex programming or something very complex but the solution lies within the but the solution lies within the but the solution lies within the details. So it is always a good idea details. So it is always a good idea details. So it is always a good idea just try to plot it out try to draw it just try to plot it out try to draw it just try to plot it out try to draw it and then go over it case by case think and then go over it case by case think and then go over it case by case think about it if you are looking at the gas about it if you are looking at the gas about it if you are looking at the gas and cost some things can be easily and cost some things can be easily and cost some things can be easily eliminated out and that can drive you eliminated out and that can drive you eliminated out and that can drive you towards an efficient solution. So towards an efficient solution. So towards an efficient solution. So something to keep in mind whenever you something to keep in mind whenever you something to keep in mind whenever you are appearing for your coding are appearing for your coding are appearing for your coding interviews. While going throughout this interviews. While going throughout this interviews. While going throughout this video, did you face any problems or do video, did you face any problems or do video, did you face any problems or do you have any other method in mind which you have any other method in mind which you have any other method in mind which can solve this problem even more can solve this problem even more can solve this problem even more efficiently? Just tell me everything in efficiently? Just tell me everything in efficiently? Just tell me everything in the comment section below and I would be the comment section below and I would be the comment section below and I would be happy to discuss all of it. As a happy to discuss all of it. As a happy to discuss all of it. As a reminder, if you found this video reminder, if you found this video reminder, if you found this video helpful, please do consider subscribing helpful, please do consider subscribing helpful, please do consider subscribing to my channel and share this video with to my channel and share this video with to my channel and share this video with your friends. This really keeps me your friends. This really keeps me your friends. This really keeps me motivated and I can make more such motivated and I can make more such motivated and I can make more such videos. Also, a huge shout out to all of videos. Also, a huge shout out to all of videos. Also, a huge shout out to all of the members who support my channel. You the members who support my channel. You the members who support my channel. You guys really keep me going and as a guys really keep me going and as a guys really keep me going and as a member, you do get prior to reply to member, you do get prior to reply to member, you do get prior to reply to your comments and early access to new your comments and early access to new your comments and early access to new videos as well. Stay tuned for my videos as well. Stay tuned for my videos as well. Stay tuned for my upcoming video.",
+  "segments": [
+    {
+      "start": 2.23,
+      "duration": 0,
+      "text": "At first I thought this problem would"
+    },
+    {
+      "start": 2.24,
+      "duration": 0,
+      "text": "At first I thought this problem would need dynamic programming and that scared"
+    },
+    {
+      "start": 4.55,
+      "duration": 0,
+      "text": "need dynamic programming and that scared"
+    },
+    {
+      "start": 4.56,
+      "duration": 0,
+      "text": "need dynamic programming and that scared me a little bit but I was so glad to"
+    },
+    {
+      "start": 7.11,
+      "duration": 0,
+      "text": "me a little bit but I was so glad to"
+    },
+    {
+      "start": 7.12,
+      "duration": 0,
+      "text": "me a little bit but I was so glad to figure out that it can be solved"
+    },
+    {
+      "start": 8.95,
+      "duration": 0,
+      "text": "figure out that it can be solved"
+    },
+    {
+      "start": 8.96,
+      "duration": 0,
+      "text": "figure out that it can be solved efficiently using the greedy approach."
+    },
+    {
+      "start": 10.79,
+      "duration": 0,
+      "text": "efficiently using the greedy approach."
+    },
+    {
+      "start": 10.8,
+      "duration": 0,
+      "text": "efficiently using the greedy approach. So let us see what we can do about it."
+    },
+    {
+      "start": 12.549,
+      "duration": 0,
+      "text": "So let us see what we can do about it."
+    },
+    {
+      "start": 12.559,
+      "duration": 0,
+      "text": "So let us see what we can do about it. Hello friends, welcome back to my"
+    },
+    {
+      "start": 13.91,
+      "duration": 0,
+      "text": "Hello friends, welcome back to my"
+    },
+    {
+      "start": 13.92,
+      "duration": 0,
+      "text": "Hello friends, welcome back to my channel. First I will go over the"
+    },
+    {
+      "start": 15.99,
+      "duration": 0,
+      "text": "channel. First I will go over the"
+    },
+    {
+      "start": 16.0,
+      "duration": 0,
+      "text": "channel. First I will go over the problem statement and I will try to"
+    },
+    {
+      "start": 18.07,
+      "duration": 0,
+      "text": "problem statement and I will try to"
+    },
+    {
+      "start": 18.08,
+      "duration": 0,
+      "text": "problem statement and I will try to create a diagram that simplifies the"
+    },
+    {
+      "start": 20.23,
+      "duration": 0,
+      "text": "create a diagram that simplifies the"
+    },
+    {
+      "start": 20.24,
+      "duration": 0,
+      "text": "create a diagram that simplifies the problem so much for you. We will go over"
+    },
+    {
+      "start": 22.23,
+      "duration": 0,
+      "text": "problem so much for you. We will go over"
+    },
+    {
+      "start": 22.24,
+      "duration": 0,
+      "text": "problem so much for you. We will go over a brute force approach and then try to"
+    },
+    {
+      "start": 24.71,
+      "duration": 0,
+      "text": "a brute force approach and then try to"
+    },
+    {
+      "start": 24.72,
+      "duration": 0,
+      "text": "a brute force approach and then try to understand how a greedy approach can"
+    },
+    {
+      "start": 26.87,
+      "duration": 0,
+      "text": "understand how a greedy approach can"
+    },
+    {
+      "start": 26.88,
+      "duration": 0,
+      "text": "understand how a greedy approach can give you the efficient solution so"
+    },
+    {
+      "start": 28.31,
+      "duration": 0,
+      "text": "give you the efficient solution so"
+    },
+    {
+      "start": 28.32,
+      "duration": 0,
+      "text": "give you the efficient solution so quickly. We will also do a dry run of"
+    },
+    {
+      "start": 30.47,
+      "duration": 0,
+      "text": "quickly. We will also do a dry run of"
+    },
+    {
+      "start": 30.48,
+      "duration": 0,
+      "text": "quickly. We will also do a dry run of the code so that you can visualize how"
+    },
+    {
+      "start": 32.069,
+      "duration": 0,
+      "text": "the code so that you can visualize how"
+    },
+    {
+      "start": 32.079,
+      "duration": 0,
+      "text": "the code so that you can visualize how all of this is actually working in"
+    },
+    {
+      "start": 33.43,
+      "duration": 0,
+      "text": "all of this is actually working in"
+    },
+    {
+      "start": 33.44,
+      "duration": 0,
+      "text": "all of this is actually working in action. Without further ado, let's get"
+    },
+    {
+      "start": 36.12,
+      "duration": 0,
+      "text": "action. Without further ado, let's get"
+    },
+    {
+      "start": 36.13,
+      "duration": 0,
+      "text": "action. Without further ado, let's get [Music]"
+    },
+    {
+      "start": 38.03,
+      "duration": 0,
+      "text": "[Music]"
+    },
+    {
+      "start": 38.04,
+      "duration": 0,
+      "text": "[Music] started. First of all, let us try to"
+    },
+    {
+      "start": 40.47,
+      "duration": 0,
+      "text": "started. First of all, let us try to"
+    },
+    {
+      "start": 40.48,
+      "duration": 0,
+      "text": "started. First of all, let us try to make sure that we understand the problem"
+    },
+    {
+      "start": 41.99,
+      "duration": 0,
+      "text": "make sure that we understand the problem"
+    },
+    {
+      "start": 42.0,
+      "duration": 0,
+      "text": "make sure that we understand the problem statement correctly. There are a lot of"
+    },
+    {
+      "start": 44.069,
+      "duration": 0,
+      "text": "statement correctly. There are a lot of"
+    },
+    {
+      "start": 44.079,
+      "duration": 0,
+      "text": "statement correctly. There are a lot of words. So, I will try to convert them"
+    },
+    {
+      "start": 46.63,
+      "duration": 0,
+      "text": "words. So, I will try to convert them"
+    },
+    {
+      "start": 46.64,
+      "duration": 0,
+      "text": "words. So, I will try to convert them into diagrams since they stick in your"
+    },
+    {
+      "start": 48.709,
+      "duration": 0,
+      "text": "into diagrams since they stick in your"
+    },
+    {
+      "start": 48.719,
+      "duration": 0,
+      "text": "into diagrams since they stick in your mind forever. Over here, the main idea"
+    },
+    {
+      "start": 51.19,
+      "duration": 0,
+      "text": "mind forever. Over here, the main idea"
+    },
+    {
+      "start": 51.2,
+      "duration": 0,
+      "text": "mind forever. Over here, the main idea is that you are given certain gas"
+    },
+    {
+      "start": 53.43,
+      "duration": 0,
+      "text": "is that you are given certain gas"
+    },
+    {
+      "start": 53.44,
+      "duration": 0,
+      "text": "is that you are given certain gas stations. For example, over here I have"
+    },
+    {
+      "start": 56.15,
+      "duration": 0,
+      "text": "stations. For example, over here I have"
+    },
+    {
+      "start": 56.16,
+      "duration": 0,
+      "text": "stations. For example, over here I have five gas stations and all of these gas"
+    },
+    {
+      "start": 59.27,
+      "duration": 0,
+      "text": "five gas stations and all of these gas"
+    },
+    {
+      "start": 59.28,
+      "duration": 0,
+      "text": "five gas stations and all of these gas stations are organized in a loop. What"
+    },
+    {
+      "start": 62.389,
+      "duration": 0,
+      "text": "stations are organized in a loop. What"
+    },
+    {
+      "start": 62.399,
+      "duration": 0,
+      "text": "stations are organized in a loop. What you need to do is you have your car and"
+    },
+    {
+      "start": 65.03,
+      "duration": 0,
+      "text": "you need to do is you have your car and"
+    },
+    {
+      "start": 65.04,
+      "duration": 0,
+      "text": "you need to do is you have your car and you have to travel all of these gas"
+    },
+    {
+      "start": 67.23,
+      "duration": 0,
+      "text": "you have to travel all of these gas"
+    },
+    {
+      "start": 67.24,
+      "duration": 0,
+      "text": "you have to travel all of these gas stations. For each of these gas"
+    },
+    {
+      "start": 69.429,
+      "duration": 0,
+      "text": "stations. For each of these gas"
+    },
+    {
+      "start": 69.439,
+      "duration": 0,
+      "text": "stations. For each of these gas stations, you are given two parameters."
+    },
+    {
+      "start": 72.23,
+      "duration": 0,
+      "text": "stations, you are given two parameters."
+    },
+    {
+      "start": 72.24,
+      "duration": 0,
+      "text": "stations, you are given two parameters. This first array tells you how much"
+    },
+    {
+      "start": 75.03,
+      "duration": 0,
+      "text": "This first array tells you how much"
+    },
+    {
+      "start": 75.03999999999999,
+      "duration": 0,
+      "text": "This first array tells you how much amount of gas is available at each of"
+    },
+    {
+      "start": 77.67,
+      "duration": 0,
+      "text": "amount of gas is available at each of"
+    },
+    {
+      "start": 77.68,
+      "duration": 0,
+      "text": "amount of gas is available at each of the gas station. So this is telling me"
+    },
+    {
+      "start": 80.31,
+      "duration": 0,
+      "text": "the gas station. So this is telling me"
+    },
+    {
+      "start": 80.32,
+      "duration": 0,
+      "text": "the gas station. So this is telling me that I have one quantity of gas"
+    },
+    {
+      "start": 82.71000000000001,
+      "duration": 0,
+      "text": "that I have one quantity of gas"
+    },
+    {
+      "start": 82.72,
+      "duration": 0,
+      "text": "that I have one quantity of gas available at the first gas station. It"
+    },
+    {
+      "start": 84.789,
+      "duration": 0,
+      "text": "available at the first gas station. It"
+    },
+    {
+      "start": 84.799,
+      "duration": 0,
+      "text": "available at the first gas station. It could be one liter, one gallon,"
+    },
+    {
+      "start": 86.23,
+      "duration": 0,
+      "text": "could be one liter, one gallon,"
+    },
+    {
+      "start": 86.24,
+      "duration": 0,
+      "text": "could be one liter, one gallon, anything. You are not concerned about"
+    },
+    {
+      "start": 87.749,
+      "duration": 0,
+      "text": "anything. You are not concerned about"
+    },
+    {
+      "start": 87.759,
+      "duration": 0,
+      "text": "anything. You are not concerned about it. All you need to know is that at the"
+    },
+    {
+      "start": 90.23,
+      "duration": 0,
+      "text": "it. All you need to know is that at the"
+    },
+    {
+      "start": 90.24,
+      "duration": 0,
+      "text": "it. All you need to know is that at the first gas station you have one gas"
+    },
+    {
+      "start": 92.39,
+      "duration": 0,
+      "text": "first gas station you have one gas"
+    },
+    {
+      "start": 92.4,
+      "duration": 0,
+      "text": "first gas station you have one gas available. And I'm representing the gas"
+    },
+    {
+      "start": 94.95,
+      "duration": 0,
+      "text": "available. And I'm representing the gas"
+    },
+    {
+      "start": 94.96000000000001,
+      "duration": 0,
+      "text": "available. And I'm representing the gas available with this particular symbol."
+    },
+    {
+      "start": 97.429,
+      "duration": 0,
+      "text": "available with this particular symbol."
+    },
+    {
+      "start": 97.439,
+      "duration": 0,
+      "text": "available with this particular symbol. For the second station, you have two gas"
+    },
+    {
+      "start": 99.95,
+      "duration": 0,
+      "text": "For the second station, you have two gas"
+    },
+    {
+      "start": 99.96000000000001,
+      "duration": 0,
+      "text": "For the second station, you have two gas available, then three, then four, and"
+    },
+    {
+      "start": 103.10900000000001,
+      "duration": 0,
+      "text": "available, then three, then four, and"
+    },
+    {
+      "start": 103.119,
+      "duration": 0,
+      "text": "available, then three, then four, and then a five. The main idea is this is"
+    },
+    {
+      "start": 105.83,
+      "duration": 0,
+      "text": "then a five. The main idea is this is"
+    },
+    {
+      "start": 105.84,
+      "duration": 0,
+      "text": "then a five. The main idea is this is the order in which you will have all of"
+    },
+    {
+      "start": 107.91,
+      "duration": 0,
+      "text": "the order in which you will have all of"
+    },
+    {
+      "start": 107.92,
+      "duration": 0,
+      "text": "the order in which you will have all of these gas stations. Notice that the"
+    },
+    {
+      "start": 110.469,
+      "duration": 0,
+      "text": "these gas stations. Notice that the"
+    },
+    {
+      "start": 110.479,
+      "duration": 0,
+      "text": "these gas stations. Notice that the position of car hasn't been determined"
+    },
+    {
+      "start": 112.38900000000001,
+      "duration": 0,
+      "text": "position of car hasn't been determined"
+    },
+    {
+      "start": 112.399,
+      "duration": 0,
+      "text": "position of car hasn't been determined yet. The next information that you're"
+    },
+    {
+      "start": 114.789,
+      "duration": 0,
+      "text": "yet. The next information that you're"
+    },
+    {
+      "start": 114.799,
+      "duration": 0,
+      "text": "yet. The next information that you're given is the cost involved at each of"
+    },
+    {
+      "start": 118.069,
+      "duration": 0,
+      "text": "given is the cost involved at each of"
+    },
+    {
+      "start": 118.07900000000001,
+      "duration": 0,
+      "text": "given is the cost involved at each of these gas stations to go from one"
+    },
+    {
+      "start": 120.63,
+      "duration": 0,
+      "text": "these gas stations to go from one"
+    },
+    {
+      "start": 120.64,
+      "duration": 0,
+      "text": "these gas stations to go from one station to another. What does this mean?"
+    },
+    {
+      "start": 123.35,
+      "duration": 0,
+      "text": "station to another. What does this mean?"
+    },
+    {
+      "start": 123.36,
+      "duration": 0,
+      "text": "station to another. What does this mean? For example, take a look at this"
+    },
+    {
+      "start": 125.27,
+      "duration": 0,
+      "text": "For example, take a look at this"
+    },
+    {
+      "start": 125.28,
+      "duration": 0,
+      "text": "For example, take a look at this particular value. So it is telling me"
+    },
+    {
+      "start": 128.869,
+      "duration": 0,
+      "text": "particular value. So it is telling me"
+    },
+    {
+      "start": 128.879,
+      "duration": 0,
+      "text": "particular value. So it is telling me that for this particular station if I"
+    },
+    {
+      "start": 132.07,
+      "duration": 0,
+      "text": "that for this particular station if I"
+    },
+    {
+      "start": 132.08,
+      "duration": 0,
+      "text": "that for this particular station if I have to go to gas station number two it"
+    },
+    {
+      "start": 134.71,
+      "duration": 0,
+      "text": "have to go to gas station number two it"
+    },
+    {
+      "start": 134.72,
+      "duration": 0,
+      "text": "have to go to gas station number two it will take me a cost of three. What it"
+    },
+    {
+      "start": 137.67000000000002,
+      "duration": 0,
+      "text": "will take me a cost of three. What it"
+    },
+    {
+      "start": 137.68,
+      "duration": 0,
+      "text": "will take me a cost of three. What it simply means is if I have my car over"
+    },
+    {
+      "start": 139.75,
+      "duration": 0,
+      "text": "simply means is if I have my car over"
+    },
+    {
+      "start": 139.76,
+      "duration": 0,
+      "text": "simply means is if I have my car over here then to go from station one to"
+    },
+    {
+      "start": 142.47,
+      "duration": 0,
+      "text": "here then to go from station one to"
+    },
+    {
+      "start": 142.48,
+      "duration": 0,
+      "text": "here then to go from station one to station two I will need three quantities"
+    },
+    {
+      "start": 144.71,
+      "duration": 0,
+      "text": "station two I will need three quantities"
+    },
+    {
+      "start": 144.72,
+      "duration": 0,
+      "text": "station two I will need three quantities of gas. Right now my gas tank is empty."
+    },
+    {
+      "start": 147.99,
+      "duration": 0,
+      "text": "of gas. Right now my gas tank is empty."
+    },
+    {
+      "start": 148.0,
+      "duration": 0,
+      "text": "of gas. Right now my gas tank is empty. I don't have any gas available at this"
+    },
+    {
+      "start": 150.949,
+      "duration": 0,
+      "text": "I don't have any gas available at this"
+    },
+    {
+      "start": 150.959,
+      "duration": 0,
+      "text": "I don't have any gas available at this station. I can only fill one gas. Right?"
+    },
+    {
+      "start": 154.309,
+      "duration": 0,
+      "text": "station. I can only fill one gas. Right?"
+    },
+    {
+      "start": 154.31900000000002,
+      "duration": 0,
+      "text": "station. I can only fill one gas. Right? So if I'm starting at this particular"
+    },
+    {
+      "start": 156.63,
+      "duration": 0,
+      "text": "So if I'm starting at this particular"
+    },
+    {
+      "start": 156.64,
+      "duration": 0,
+      "text": "So if I'm starting at this particular station, I can't even go to gas station"
+    },
+    {
+      "start": 159.43,
+      "duration": 0,
+      "text": "station, I can't even go to gas station"
+    },
+    {
+      "start": 159.44,
+      "duration": 0,
+      "text": "station, I can't even go to gas station number two. Forget about completing the"
+    },
+    {
+      "start": 161.50900000000001,
+      "duration": 0,
+      "text": "number two. Forget about completing the"
+    },
+    {
+      "start": 161.519,
+      "duration": 0,
+      "text": "number two. Forget about completing the entire loop. Correct? So this"
+    },
+    {
+      "start": 163.91,
+      "duration": 0,
+      "text": "entire loop. Correct? So this"
+    },
+    {
+      "start": 163.92000000000002,
+      "duration": 0,
+      "text": "entire loop. Correct? So this information is available for all of the"
+    },
+    {
+      "start": 166.22899999999998,
+      "duration": 0,
+      "text": "information is available for all of the"
+    },
+    {
+      "start": 166.239,
+      "duration": 0,
+      "text": "information is available for all of the gas stations. I have represented the"
+    },
+    {
+      "start": 169.43,
+      "duration": 0,
+      "text": "gas stations. I have represented the"
+    },
+    {
+      "start": 169.44,
+      "duration": 0,
+      "text": "gas stations. I have represented the cost required to travel to the next gas"
+    },
+    {
+      "start": 171.67000000000002,
+      "duration": 0,
+      "text": "cost required to travel to the next gas"
+    },
+    {
+      "start": 171.68,
+      "duration": 0,
+      "text": "cost required to travel to the next gas station with this particular symbol."
+    },
+    {
+      "start": 173.22899999999998,
+      "duration": 0,
+      "text": "station with this particular symbol."
+    },
+    {
+      "start": 173.239,
+      "duration": 0,
+      "text": "station with this particular symbol. Right? Now what do you need to do? You"
+    },
+    {
+      "start": 176.22899999999998,
+      "duration": 0,
+      "text": "Right? Now what do you need to do? You"
+    },
+    {
+      "start": 176.239,
+      "duration": 0,
+      "text": "Right? Now what do you need to do? You need to pick up a starting point for"
+    },
+    {
+      "start": 177.91,
+      "duration": 0,
+      "text": "need to pick up a starting point for"
+    },
+    {
+      "start": 177.92000000000002,
+      "duration": 0,
+      "text": "need to pick up a starting point for your car. You will have to start at some"
+    },
+    {
+      "start": 180.39,
+      "duration": 0,
+      "text": "your car. You will have to start at some"
+    },
+    {
+      "start": 180.4,
+      "duration": 0,
+      "text": "your car. You will have to start at some point or the other, right? And then go"
+    },
+    {
+      "start": 182.39,
+      "duration": 0,
+      "text": "point or the other, right? And then go"
+    },
+    {
+      "start": 182.4,
+      "duration": 0,
+      "text": "point or the other, right? And then go in the loop. You have to determine a"
+    },
+    {
+      "start": 185.11,
+      "duration": 0,
+      "text": "in the loop. You have to determine a"
+    },
+    {
+      "start": 185.12,
+      "duration": 0,
+      "text": "in the loop. You have to determine a position such that when you start from"
+    },
+    {
+      "start": 187.67,
+      "duration": 0,
+      "text": "position such that when you start from"
+    },
+    {
+      "start": 187.68,
+      "duration": 0,
+      "text": "position such that when you start from this particular gas station, you are"
+    },
+    {
+      "start": 189.75,
+      "duration": 0,
+      "text": "this particular gas station, you are"
+    },
+    {
+      "start": 189.76,
+      "duration": 0,
+      "text": "this particular gas station, you are able to complete this entire loop. For"
+    },
+    {
+      "start": 192.71,
+      "duration": 0,
+      "text": "able to complete this entire loop. For"
+    },
+    {
+      "start": 192.72,
+      "duration": 0,
+      "text": "able to complete this entire loop. For example, in this particular test case,"
+    },
+    {
+      "start": 195.19,
+      "duration": 0,
+      "text": "example, in this particular test case,"
+    },
+    {
+      "start": 195.2,
+      "duration": 0,
+      "text": "example, in this particular test case, if I start my car at this particular"
+    },
+    {
+      "start": 197.949,
+      "duration": 0,
+      "text": "if I start my car at this particular"
+    },
+    {
+      "start": 197.959,
+      "duration": 0,
+      "text": "if I start my car at this particular position, this is index 3 because array"
+    },
+    {
+      "start": 201.43,
+      "duration": 0,
+      "text": "position, this is index 3 because array"
+    },
+    {
+      "start": 201.44,
+      "duration": 0,
+      "text": "position, this is index 3 because array has zero based indexing. Notice what"
+    },
+    {
+      "start": 204.309,
+      "duration": 0,
+      "text": "has zero based indexing. Notice what"
+    },
+    {
+      "start": 204.319,
+      "duration": 0,
+      "text": "has zero based indexing. Notice what happens now. At this particular"
+    },
+    {
+      "start": 206.55,
+      "duration": 0,
+      "text": "happens now. At this particular"
+    },
+    {
+      "start": 206.56,
+      "duration": 0,
+      "text": "happens now. At this particular position, my current gas is zero, right?"
+    },
+    {
+      "start": 209.43,
+      "duration": 0,
+      "text": "position, my current gas is zero, right?"
+    },
+    {
+      "start": 209.44,
+      "duration": 0,
+      "text": "position, my current gas is zero, right? So what I can do over here I can fill up"
+    },
+    {
+      "start": 212.149,
+      "duration": 0,
+      "text": "So what I can do over here I can fill up"
+    },
+    {
+      "start": 212.159,
+      "duration": 0,
+      "text": "So what I can do over here I can fill up my gas tank with four quantity right. So"
+    },
+    {
+      "start": 215.589,
+      "duration": 0,
+      "text": "my gas tank with four quantity right. So"
+    },
+    {
+      "start": 215.599,
+      "duration": 0,
+      "text": "my gas tank with four quantity right. So currently my gas available is four and"
+    },
+    {
+      "start": 219.19,
+      "duration": 0,
+      "text": "currently my gas available is four and"
+    },
+    {
+      "start": 219.2,
+      "duration": 0,
+      "text": "currently my gas available is four and now if I have to move to the next"
+    },
+    {
+      "start": 221.35,
+      "duration": 0,
+      "text": "now if I have to move to the next"
+    },
+    {
+      "start": 221.36,
+      "duration": 0,
+      "text": "now if I have to move to the next station how much gas will I consume? I"
+    },
+    {
+      "start": 224.07,
+      "duration": 0,
+      "text": "station how much gas will I consume? I"
+    },
+    {
+      "start": 224.07999999999998,
+      "duration": 0,
+      "text": "station how much gas will I consume? I will consume one. So now what do I have?"
+    },
+    {
+      "start": 227.589,
+      "duration": 0,
+      "text": "will consume one. So now what do I have?"
+    },
+    {
+      "start": 227.599,
+      "duration": 0,
+      "text": "will consume one. So now what do I have? I have 4 - 1 and that means I have three"
+    },
+    {
+      "start": 231.82999999999998,
+      "duration": 0,
+      "text": "I have 4 - 1 and that means I have three"
+    },
+    {
+      "start": 231.84,
+      "duration": 0,
+      "text": "I have 4 - 1 and that means I have three gas available. Once I'm at this station"
+    },
+    {
+      "start": 234.869,
+      "duration": 0,
+      "text": "gas available. Once I'm at this station"
+    },
+    {
+      "start": 234.879,
+      "duration": 0,
+      "text": "gas available. Once I'm at this station what can I do? I can fill up five gas"
+    },
+    {
+      "start": 237.27,
+      "duration": 0,
+      "text": "what can I do? I can fill up five gas"
+    },
+    {
+      "start": 237.28,
+      "duration": 0,
+      "text": "what can I do? I can fill up five gas more. So I'm at this station now. I fill"
+    },
+    {
+      "start": 240.71,
+      "duration": 0,
+      "text": "more. So I'm at this station now. I fill"
+    },
+    {
+      "start": 240.72,
+      "duration": 0,
+      "text": "more. So I'm at this station now. I fill up five gas more and now I have a total"
+    },
+    {
+      "start": 243.589,
+      "duration": 0,
+      "text": "up five gas more and now I have a total"
+    },
+    {
+      "start": 243.599,
+      "duration": 0,
+      "text": "up five gas more and now I have a total gas of eight. What do I do now? I have"
+    },
+    {
+      "start": 246.63,
+      "duration": 0,
+      "text": "gas of eight. What do I do now? I have"
+    },
+    {
+      "start": 246.64,
+      "duration": 0,
+      "text": "gas of eight. What do I do now? I have to now travel to the next station. To"
+    },
+    {
+      "start": 248.949,
+      "duration": 0,
+      "text": "to now travel to the next station. To"
+    },
+    {
+      "start": 248.959,
+      "duration": 0,
+      "text": "to now travel to the next station. To make this move, how much gas do I need?"
+    },
+    {
+      "start": 251.27,
+      "duration": 0,
+      "text": "make this move, how much gas do I need?"
+    },
+    {
+      "start": 251.28,
+      "duration": 0,
+      "text": "make this move, how much gas do I need? I need two gas. So when my car moves"
+    },
+    {
+      "start": 254.22899999999998,
+      "duration": 0,
+      "text": "I need two gas. So when my car moves"
+    },
+    {
+      "start": 254.239,
+      "duration": 0,
+      "text": "I need two gas. So when my car moves over here, I had eight gas. I consume"
+    },
+    {
+      "start": 257.59,
+      "duration": 0,
+      "text": "over here, I had eight gas. I consume"
+    },
+    {
+      "start": 257.6,
+      "duration": 0,
+      "text": "over here, I had eight gas. I consume two. That means I have six available."
+    },
+    {
+      "start": 260.229,
+      "duration": 0,
+      "text": "two. That means I have six available."
+    },
+    {
+      "start": 260.239,
+      "duration": 0,
+      "text": "two. That means I have six available. And at this station, I can add one gas"
+    },
+    {
+      "start": 262.95,
+      "duration": 0,
+      "text": "And at this station, I can add one gas"
+    },
+    {
+      "start": 262.96,
+      "duration": 0,
+      "text": "And at this station, I can add one gas to my tank. So I add one and then I get"
+    },
+    {
+      "start": 266.39,
+      "duration": 0,
+      "text": "to my tank. So I add one and then I get"
+    },
+    {
+      "start": 266.4,
+      "duration": 0,
+      "text": "to my tank. So I add one and then I get seven. At this particular station, I"
+    },
+    {
+      "start": 269.27,
+      "duration": 0,
+      "text": "seven. At this particular station, I"
+    },
+    {
+      "start": 269.28,
+      "duration": 0,
+      "text": "seven. At this particular station, I have seven gas available. Now I have to"
+    },
+    {
+      "start": 271.83,
+      "duration": 0,
+      "text": "have seven gas available. Now I have to"
+    },
+    {
+      "start": 271.84,
+      "duration": 0,
+      "text": "have seven gas available. Now I have to move to the next station. And how much"
+    },
+    {
+      "start": 273.43,
+      "duration": 0,
+      "text": "move to the next station. And how much"
+    },
+    {
+      "start": 273.44,
+      "duration": 0,
+      "text": "move to the next station. And how much gas will I need? I will need three gas."
+    },
+    {
+      "start": 276.07,
+      "duration": 0,
+      "text": "gas will I need? I will need three gas."
+    },
+    {
+      "start": 276.08,
+      "duration": 0,
+      "text": "gas will I need? I will need three gas. That means 7 - 3 and that is four. I"
+    },
+    {
+      "start": 279.909,
+      "duration": 0,
+      "text": "That means 7 - 3 and that is four. I"
+    },
+    {
+      "start": 279.919,
+      "duration": 0,
+      "text": "That means 7 - 3 and that is four. I have reached this particular station."
+    },
+    {
+      "start": 282.23,
+      "duration": 0,
+      "text": "have reached this particular station."
+    },
+    {
+      "start": 282.24,
+      "duration": 0,
+      "text": "have reached this particular station. And at this station, I can fill up two"
+    },
+    {
+      "start": 285.35,
+      "duration": 0,
+      "text": "And at this station, I can fill up two"
+    },
+    {
+      "start": 285.36,
+      "duration": 0,
+      "text": "And at this station, I can fill up two additional gas. So I do 4 + 2 and that"
+    },
+    {
+      "start": 288.31,
+      "duration": 0,
+      "text": "additional gas. So I do 4 + 2 and that"
+    },
+    {
+      "start": 288.32,
+      "duration": 0,
+      "text": "additional gas. So I do 4 + 2 and that gives me a six. And now is the time to"
+    },
+    {
+      "start": 291.11,
+      "duration": 0,
+      "text": "gives me a six. And now is the time to"
+    },
+    {
+      "start": 291.12,
+      "duration": 0,
+      "text": "gives me a six. And now is the time to travel to the next station. I travel to"
+    },
+    {
+      "start": 293.83,
+      "duration": 0,
+      "text": "travel to the next station. I travel to"
+    },
+    {
+      "start": 293.84000000000003,
+      "duration": 0,
+      "text": "travel to the next station. I travel to the next station and I had six gas"
+    },
+    {
+      "start": 295.99,
+      "duration": 0,
+      "text": "the next station and I had six gas"
+    },
+    {
+      "start": 296.0,
+      "duration": 0,
+      "text": "the next station and I had six gas available to move over here. I need four"
+    },
+    {
+      "start": 299.189,
+      "duration": 0,
+      "text": "available to move over here. I need four"
+    },
+    {
+      "start": 299.199,
+      "duration": 0,
+      "text": "available to move over here. I need four more gas. So I will do 6 - 4 and that"
+    },
+    {
+      "start": 302.79,
+      "duration": 0,
+      "text": "more gas. So I will do 6 - 4 and that"
+    },
+    {
+      "start": 302.8,
+      "duration": 0,
+      "text": "more gas. So I will do 6 - 4 and that gives me a two. I can fill up three more"
+    },
+    {
+      "start": 305.35,
+      "duration": 0,
+      "text": "gives me a two. I can fill up three more"
+    },
+    {
+      "start": 305.36,
+      "duration": 0,
+      "text": "gives me a two. I can fill up three more gas. So I do 2 + 3 and that gives me a"
+    },
+    {
+      "start": 308.67,
+      "duration": 0,
+      "text": "gas. So I do 2 + 3 and that gives me a"
+    },
+    {
+      "start": 308.68,
+      "duration": 0,
+      "text": "gas. So I do 2 + 3 and that gives me a five. Up till this location I will now"
+    },
+    {
+      "start": 312.07,
+      "duration": 0,
+      "text": "five. Up till this location I will now"
+    },
+    {
+      "start": 312.08,
+      "duration": 0,
+      "text": "five. Up till this location I will now have five gas available. And what is the"
+    },
+    {
+      "start": 314.629,
+      "duration": 0,
+      "text": "have five gas available. And what is the"
+    },
+    {
+      "start": 314.639,
+      "duration": 0,
+      "text": "have five gas available. And what is the next step that's remaining? I just need"
+    },
+    {
+      "start": 316.55,
+      "duration": 0,
+      "text": "next step that's remaining? I just need"
+    },
+    {
+      "start": 316.56,
+      "duration": 0,
+      "text": "next step that's remaining? I just need to move to the same station again. And"
+    },
+    {
+      "start": 319.27,
+      "duration": 0,
+      "text": "to move to the same station again. And"
+    },
+    {
+      "start": 319.28,
+      "duration": 0,
+      "text": "to move to the same station again. And how much gas do I need? I need five gas."
+    },
+    {
+      "start": 321.909,
+      "duration": 0,
+      "text": "how much gas do I need? I need five gas."
+    },
+    {
+      "start": 321.919,
+      "duration": 0,
+      "text": "how much gas do I need? I need five gas. and I have five available. So 5 minus 5"
+    },
+    {
+      "start": 324.71,
+      "duration": 0,
+      "text": "and I have five available. So 5 minus 5"
+    },
+    {
+      "start": 324.72,
+      "duration": 0,
+      "text": "and I have five available. So 5 minus 5 is once again zero and I will land at my"
+    },
+    {
+      "start": 327.59,
+      "duration": 0,
+      "text": "is once again zero and I will land at my"
+    },
+    {
+      "start": 327.6,
+      "duration": 0,
+      "text": "is once again zero and I will land at my starting index. So for this particular"
+    },
+    {
+      "start": 330.71,
+      "duration": 0,
+      "text": "starting index. So for this particular"
+    },
+    {
+      "start": 330.72,
+      "duration": 0,
+      "text": "starting index. So for this particular test case I can safely say that if I"
+    },
+    {
+      "start": 333.11,
+      "duration": 0,
+      "text": "test case I can safely say that if I"
+    },
+    {
+      "start": 333.12,
+      "duration": 0,
+      "text": "test case I can safely say that if I start at this particular index then I"
+    },
+    {
+      "start": 336.15,
+      "duration": 0,
+      "text": "start at this particular index then I"
+    },
+    {
+      "start": 336.15999999999997,
+      "duration": 0,
+      "text": "start at this particular index then I can make the entire loop. This is in"
+    },
+    {
+      "start": 338.71,
+      "duration": 0,
+      "text": "can make the entire loop. This is in"
+    },
+    {
+      "start": 338.72,
+      "duration": 0,
+      "text": "can make the entire loop. This is in fact possible. So if you are able to"
+    },
+    {
+      "start": 341.99,
+      "duration": 0,
+      "text": "fact possible. So if you are able to"
+    },
+    {
+      "start": 342.0,
+      "duration": 0,
+      "text": "fact possible. So if you are able to make this entire loop you need to return"
+    },
+    {
+      "start": 343.99,
+      "duration": 0,
+      "text": "make this entire loop you need to return"
+    },
+    {
+      "start": 344.0,
+      "duration": 0,
+      "text": "make this entire loop you need to return this index. That is why three is your"
+    },
+    {
+      "start": 346.71,
+      "duration": 0,
+      "text": "this index. That is why three is your"
+    },
+    {
+      "start": 346.72,
+      "duration": 0,
+      "text": "this index. That is why three is your answer. But if in any case you aren't"
+    },
+    {
+      "start": 349.83,
+      "duration": 0,
+      "text": "answer. But if in any case you aren't"
+    },
+    {
+      "start": 349.84000000000003,
+      "duration": 0,
+      "text": "answer. But if in any case you aren't able to make this complete loop, then"
+    },
+    {
+      "start": 351.909,
+      "duration": 0,
+      "text": "able to make this complete loop, then"
+    },
+    {
+      "start": 351.919,
+      "duration": 0,
+      "text": "able to make this complete loop, then you need to return minus one as your"
+    },
+    {
+      "start": 353.95,
+      "duration": 0,
+      "text": "you need to return minus one as your"
+    },
+    {
+      "start": 353.96,
+      "duration": 0,
+      "text": "you need to return minus one as your answer. This was the case when you have"
+    },
+    {
+      "start": 356.87,
+      "duration": 0,
+      "text": "answer. This was the case when you have"
+    },
+    {
+      "start": 356.88,
+      "duration": 0,
+      "text": "answer. This was the case when you have a valid scenario. What about when this"
+    },
+    {
+      "start": 360.15,
+      "duration": 0,
+      "text": "a valid scenario. What about when this"
+    },
+    {
+      "start": 360.16,
+      "duration": 0,
+      "text": "a valid scenario. What about when this loop is not"
+    },
+    {
+      "start": 361.39,
+      "duration": 0,
+      "text": "loop is not"
+    },
+    {
+      "start": 361.4,
+      "duration": 0,
+      "text": "loop is not possible? For example, take a look at"
+    },
+    {
+      "start": 363.99,
+      "duration": 0,
+      "text": "possible? For example, take a look at"
+    },
+    {
+      "start": 364.0,
+      "duration": 0,
+      "text": "possible? For example, take a look at this particular test case. Notice the"
+    },
+    {
+      "start": 366.629,
+      "duration": 0,
+      "text": "this particular test case. Notice the"
+    },
+    {
+      "start": 366.639,
+      "duration": 0,
+      "text": "this particular test case. Notice the gases I have available 1 2 and three. So"
+    },
+    {
+      "start": 369.59,
+      "duration": 0,
+      "text": "gases I have available 1 2 and three. So"
+    },
+    {
+      "start": 369.6,
+      "duration": 0,
+      "text": "gases I have available 1 2 and three. So I can mark it at each of the"
+    },
+    {
+      "start": 371.71,
+      "duration": 0,
+      "text": "I can mark it at each of the"
+    },
+    {
+      "start": 371.72,
+      "duration": 0,
+      "text": "I can mark it at each of the stations. And what is the cost to go to"
+    },
+    {
+      "start": 374.55,
+      "duration": 0,
+      "text": "stations. And what is the cost to go to"
+    },
+    {
+      "start": 374.56,
+      "duration": 0,
+      "text": "stations. And what is the cost to go to the next stations? They are 3, four and"
+    },
+    {
+      "start": 376.469,
+      "duration": 0,
+      "text": "the next stations? They are 3, four and"
+    },
+    {
+      "start": 376.479,
+      "duration": 0,
+      "text": "the next stations? They are 3, four and five. So I need to mark them also. What"
+    },
+    {
+      "start": 380.07,
+      "duration": 0,
+      "text": "five. So I need to mark them also. What"
+    },
+    {
+      "start": 380.08,
+      "duration": 0,
+      "text": "five. So I need to mark them also. What do you notice over here? No matter which"
+    },
+    {
+      "start": 383.029,
+      "duration": 0,
+      "text": "do you notice over here? No matter which"
+    },
+    {
+      "start": 383.039,
+      "duration": 0,
+      "text": "do you notice over here? No matter which station you start at the gas available"
+    },
+    {
+      "start": 386.07,
+      "duration": 0,
+      "text": "station you start at the gas available"
+    },
+    {
+      "start": 386.08,
+      "duration": 0,
+      "text": "station you start at the gas available to you is less than the cost required to"
+    },
+    {
+      "start": 389.749,
+      "duration": 0,
+      "text": "to you is less than the cost required to"
+    },
+    {
+      "start": 389.759,
+      "duration": 0,
+      "text": "to you is less than the cost required to move to the next gas station. You have"
+    },
+    {
+      "start": 392.469,
+      "duration": 0,
+      "text": "move to the next gas station. You have"
+    },
+    {
+      "start": 392.479,
+      "duration": 0,
+      "text": "move to the next gas station. You have one gas available but you need three. So"
+    },
+    {
+      "start": 394.469,
+      "duration": 0,
+      "text": "one gas available but you need three. So"
+    },
+    {
+      "start": 394.479,
+      "duration": 0,
+      "text": "one gas available but you need three. So this is not possible. You have two gas"
+    },
+    {
+      "start": 396.469,
+      "duration": 0,
+      "text": "this is not possible. You have two gas"
+    },
+    {
+      "start": 396.479,
+      "duration": 0,
+      "text": "this is not possible. You have two gas available but you need four. So this is"
+    },
+    {
+      "start": 398.23,
+      "duration": 0,
+      "text": "available but you need four. So this is"
+    },
+    {
+      "start": 398.24,
+      "duration": 0,
+      "text": "available but you need four. So this is also not possible. You have three gas"
+    },
+    {
+      "start": 400.30899999999997,
+      "duration": 0,
+      "text": "also not possible. You have three gas"
+    },
+    {
+      "start": 400.319,
+      "duration": 0,
+      "text": "also not possible. You have three gas available but you need five. So this is"
+    },
+    {
+      "start": 402.30899999999997,
+      "duration": 0,
+      "text": "available but you need five. So this is"
+    },
+    {
+      "start": 402.319,
+      "duration": 0,
+      "text": "available but you need five. So this is also not possible. Clearly no matter"
+    },
+    {
+      "start": 405.029,
+      "duration": 0,
+      "text": "also not possible. Clearly no matter"
+    },
+    {
+      "start": 405.039,
+      "duration": 0,
+      "text": "also not possible. Clearly no matter wherever you start you cannot form a"
+    },
+    {
+      "start": 407.23,
+      "duration": 0,
+      "text": "wherever you start you cannot form a"
+    },
+    {
+      "start": 407.24,
+      "duration": 0,
+      "text": "wherever you start you cannot form a loop. So for this kind of test cases you"
+    },
+    {
+      "start": 410.30899999999997,
+      "duration": 0,
+      "text": "loop. So for this kind of test cases you"
+    },
+    {
+      "start": 410.319,
+      "duration": 0,
+      "text": "loop. So for this kind of test cases you need to return minus one as your answer."
+    },
+    {
+      "start": 412.87,
+      "duration": 0,
+      "text": "need to return minus one as your answer."
+    },
+    {
+      "start": 412.88,
+      "duration": 0,
+      "text": "need to return minus one as your answer. Notice that it could be possible that"
+    },
+    {
+      "start": 415.11,
+      "duration": 0,
+      "text": "Notice that it could be possible that"
+    },
+    {
+      "start": 415.12,
+      "duration": 0,
+      "text": "Notice that it could be possible that you can make a move to one of the gas"
+    },
+    {
+      "start": 417.11,
+      "duration": 0,
+      "text": "you can make a move to one of the gas"
+    },
+    {
+      "start": 417.12,
+      "duration": 0,
+      "text": "you can make a move to one of the gas stations but then you will have to stop"
+    },
+    {
+      "start": 419.589,
+      "duration": 0,
+      "text": "stations but then you will have to stop"
+    },
+    {
+      "start": 419.599,
+      "duration": 0,
+      "text": "stations but then you will have to stop because you ran out of gas. So somehow"
+    },
+    {
+      "start": 422.629,
+      "duration": 0,
+      "text": "because you ran out of gas. So somehow"
+    },
+    {
+      "start": 422.639,
+      "duration": 0,
+      "text": "because you ran out of gas. So somehow you need to come up with a solution that"
+    },
+    {
+      "start": 424.71,
+      "duration": 0,
+      "text": "you need to come up with a solution that"
+    },
+    {
+      "start": 424.72,
+      "duration": 0,
+      "text": "you need to come up with a solution that you're able to determine that yes I can"
+    },
+    {
+      "start": 427.11,
+      "duration": 0,
+      "text": "you're able to determine that yes I can"
+    },
+    {
+      "start": 427.12,
+      "duration": 0,
+      "text": "you're able to determine that yes I can form a complete loop and then where do"
+    },
+    {
+      "start": 429.51,
+      "duration": 0,
+      "text": "form a complete loop and then where do"
+    },
+    {
+      "start": 429.52,
+      "duration": 0,
+      "text": "form a complete loop and then where do you want to actually start? The problem"
+    },
+    {
+      "start": 431.909,
+      "duration": 0,
+      "text": "you want to actually start? The problem"
+    },
+    {
+      "start": 431.919,
+      "duration": 0,
+      "text": "you want to actually start? The problem guarantees that there will be only a"
+    },
+    {
+      "start": 433.99,
+      "duration": 0,
+      "text": "guarantees that there will be only a"
+    },
+    {
+      "start": 434.0,
+      "duration": 0,
+      "text": "guarantees that there will be only a unique solution possible. It won't be"
+    },
+    {
+      "start": 436.07,
+      "duration": 0,
+      "text": "unique solution possible. It won't be"
+    },
+    {
+      "start": 436.08,
+      "duration": 0,
+      "text": "unique solution possible. It won't be possible that you can start at multiple"
+    },
+    {
+      "start": 438.23,
+      "duration": 0,
+      "text": "possible that you can start at multiple"
+    },
+    {
+      "start": 438.24,
+      "duration": 0,
+      "text": "possible that you can start at multiple locations. These are the problem"
+    },
+    {
+      "start": 440.189,
+      "duration": 0,
+      "text": "locations. These are the problem"
+    },
+    {
+      "start": 440.199,
+      "duration": 0,
+      "text": "locations. These are the problem constraints. So you just have to"
+    },
+    {
+      "start": 442.15,
+      "duration": 0,
+      "text": "constraints. So you just have to"
+    },
+    {
+      "start": 442.16,
+      "duration": 0,
+      "text": "constraints. So you just have to determine if a loop is possible or not."
+    },
+    {
+      "start": 445.589,
+      "duration": 0,
+      "text": "determine if a loop is possible or not."
+    },
+    {
+      "start": 445.599,
+      "duration": 0,
+      "text": "determine if a loop is possible or not. If yes, you need to tell me the index"
+    },
+    {
+      "start": 447.67,
+      "duration": 0,
+      "text": "If yes, you need to tell me the index"
+    },
+    {
+      "start": 447.68,
+      "duration": 0,
+      "text": "If yes, you need to tell me the index otherwise you need to return minus one."
+    },
+    {
+      "start": 450.15,
+      "duration": 0,
+      "text": "otherwise you need to return minus one."
+    },
+    {
+      "start": 450.16,
+      "duration": 0,
+      "text": "otherwise you need to return minus one. I hope looking at this diagram"
+    },
+    {
+      "start": 452.07,
+      "duration": 0,
+      "text": "I hope looking at this diagram"
+    },
+    {
+      "start": 452.08,
+      "duration": 0,
+      "text": "I hope looking at this diagram simplifies things more for you. If you"
+    },
+    {
+      "start": 454.55,
+      "duration": 0,
+      "text": "simplifies things more for you. If you"
+    },
+    {
+      "start": 454.56,
+      "duration": 0,
+      "text": "simplifies things more for you. If you feel that it is now much more clear,"
+    },
+    {
+      "start": 456.55,
+      "duration": 0,
+      "text": "feel that it is now much more clear,"
+    },
+    {
+      "start": 456.56,
+      "duration": 0,
+      "text": "feel that it is now much more clear, feel free to stop the video right over"
+    },
+    {
+      "start": 458.15,
+      "duration": 0,
+      "text": "feel free to stop the video right over"
+    },
+    {
+      "start": 458.15999999999997,
+      "duration": 0,
+      "text": "feel free to stop the video right over here and attack the problem once again"
+    },
+    {
+      "start": 459.99,
+      "duration": 0,
+      "text": "here and attack the problem once again"
+    },
+    {
+      "start": 460.0,
+      "duration": 0,
+      "text": "here and attack the problem once again on your own. Otherwise, let us dive into"
+    },
+    {
+      "start": 462.39,
+      "duration": 0,
+      "text": "on your own. Otherwise, let us dive into"
+    },
+    {
+      "start": 462.4,
+      "duration": 0,
+      "text": "on your own. Otherwise, let us dive into the solution. Before you dive into the"
+    },
+    {
+      "start": 464.87,
+      "duration": 0,
+      "text": "the solution. Before you dive into the"
+    },
+    {
+      "start": 464.88,
+      "duration": 0,
+      "text": "the solution. Before you dive into the solution, you need to tackle one"
+    },
+    {
+      "start": 466.469,
+      "duration": 0,
+      "text": "solution, you need to tackle one"
+    },
+    {
+      "start": 466.479,
+      "duration": 0,
+      "text": "solution, you need to tackle one critical part about the problem. That"
+    },
+    {
+      "start": 468.55,
+      "duration": 0,
+      "text": "critical part about the problem. That"
+    },
+    {
+      "start": 468.56,
+      "duration": 0,
+      "text": "critical part about the problem. That is, is the loop even possible or not."
+    },
+    {
+      "start": 471.51,
+      "duration": 0,
+      "text": "is, is the loop even possible or not."
+    },
+    {
+      "start": 471.52,
+      "duration": 0,
+      "text": "is, is the loop even possible or not. And if you think about it, it is very"
+    },
+    {
+      "start": 473.27,
+      "duration": 0,
+      "text": "And if you think about it, it is very"
+    },
+    {
+      "start": 473.28,
+      "duration": 0,
+      "text": "And if you think about it, it is very very simple to determine. For example,"
+    },
+    {
+      "start": 475.749,
+      "duration": 0,
+      "text": "very simple to determine. For example,"
+    },
+    {
+      "start": 475.759,
+      "duration": 0,
+      "text": "very simple to determine. For example, look at both of these test cases"
+    },
+    {
+      "start": 477.189,
+      "duration": 0,
+      "text": "look at both of these test cases"
+    },
+    {
+      "start": 477.199,
+      "duration": 0,
+      "text": "look at both of these test cases available over here. Over here, I am"
+    },
+    {
+      "start": 480.029,
+      "duration": 0,
+      "text": "available over here. Over here, I am"
+    },
+    {
+      "start": 480.039,
+      "duration": 0,
+      "text": "available over here. Over here, I am calculating what is the total gas"
+    },
+    {
+      "start": 482.39,
+      "duration": 0,
+      "text": "calculating what is the total gas"
+    },
+    {
+      "start": 482.4,
+      "duration": 0,
+      "text": "calculating what is the total gas available to me. And these values help"
+    },
+    {
+      "start": 485.27,
+      "duration": 0,
+      "text": "available to me. And these values help"
+    },
+    {
+      "start": 485.28,
+      "duration": 0,
+      "text": "available to me. And these values help me to determine the total cost to move"
+    },
+    {
+      "start": 487.67,
+      "duration": 0,
+      "text": "me to determine the total cost to move"
+    },
+    {
+      "start": 487.68,
+      "duration": 0,
+      "text": "me to determine the total cost to move through my loop. So what I can do is I"
+    },
+    {
+      "start": 490.79,
+      "duration": 0,
+      "text": "through my loop. So what I can do is I"
+    },
+    {
+      "start": 490.8,
+      "duration": 0,
+      "text": "through my loop. So what I can do is I can calculate all of this by adding them"
+    },
+    {
+      "start": 492.869,
+      "duration": 0,
+      "text": "can calculate all of this by adding them"
+    },
+    {
+      "start": 492.879,
+      "duration": 0,
+      "text": "can calculate all of this by adding them up and then I can add all the total cost"
+    },
+    {
+      "start": 495.95,
+      "duration": 0,
+      "text": "up and then I can add all the total cost"
+    },
+    {
+      "start": 495.96,
+      "duration": 0,
+      "text": "up and then I can add all the total cost also. When I do that I will get two"
+    },
+    {
+      "start": 498.71,
+      "duration": 0,
+      "text": "also. When I do that I will get two"
+    },
+    {
+      "start": 498.72,
+      "duration": 0,
+      "text": "also. When I do that I will get two values. The total gas available is 15"
+    },
+    {
+      "start": 502.15,
+      "duration": 0,
+      "text": "values. The total gas available is 15"
+    },
+    {
+      "start": 502.16,
+      "duration": 0,
+      "text": "values. The total gas available is 15 and the total cost is also 15. Correct?"
+    },
+    {
+      "start": 506.07,
+      "duration": 0,
+      "text": "and the total cost is also 15. Correct?"
+    },
+    {
+      "start": 506.08,
+      "duration": 0,
+      "text": "and the total cost is also 15. Correct? This is telling me that yes this trip is"
+    },
+    {
+      "start": 508.95,
+      "duration": 0,
+      "text": "This is telling me that yes this trip is"
+    },
+    {
+      "start": 508.96,
+      "duration": 0,
+      "text": "This is telling me that yes this trip is possible because you have equal gas"
+    },
+    {
+      "start": 512.389,
+      "duration": 0,
+      "text": "possible because you have equal gas"
+    },
+    {
+      "start": 512.399,
+      "duration": 0,
+      "text": "possible because you have equal gas available that is allowed to make your"
+    },
+    {
+      "start": 514.7090000000001,
+      "duration": 0,
+      "text": "available that is allowed to make your"
+    },
+    {
+      "start": 514.719,
+      "duration": 0,
+      "text": "available that is allowed to make your complete trip. And similarly look at"
+    },
+    {
+      "start": 517.43,
+      "duration": 0,
+      "text": "complete trip. And similarly look at"
+    },
+    {
+      "start": 517.44,
+      "duration": 0,
+      "text": "complete trip. And similarly look at this test case"
+    },
+    {
+      "start": 518.67,
+      "duration": 0,
+      "text": "this test case"
+    },
+    {
+      "start": 518.68,
+      "duration": 0,
+      "text": "this test case also. What is the total amount of gas"
+    },
+    {
+      "start": 521.35,
+      "duration": 0,
+      "text": "also. What is the total amount of gas"
+    },
+    {
+      "start": 521.36,
+      "duration": 0,
+      "text": "also. What is the total amount of gas that is available to you? That is 3 + 3"
+    },
+    {
+      "start": 524.23,
+      "duration": 0,
+      "text": "that is available to you? That is 3 + 3"
+    },
+    {
+      "start": 524.24,
+      "duration": 0,
+      "text": "that is available to you? That is 3 + 3 6 + 2 8. And what is the total cost"
+    },
+    {
+      "start": 527.75,
+      "duration": 0,
+      "text": "6 + 2 8. And what is the total cost"
+    },
+    {
+      "start": 527.76,
+      "duration": 0,
+      "text": "6 + 2 8. And what is the total cost needed? That is 4 + 5 9 + 3 12. So what"
+    },
+    {
+      "start": 531.75,
+      "duration": 0,
+      "text": "needed? That is 4 + 5 9 + 3 12. So what"
+    },
+    {
+      "start": 531.76,
+      "duration": 0,
+      "text": "needed? That is 4 + 5 9 + 3 12. So what is this telling you? No matter what"
+    },
+    {
+      "start": 534.23,
+      "duration": 0,
+      "text": "is this telling you? No matter what"
+    },
+    {
+      "start": 534.24,
+      "duration": 0,
+      "text": "is this telling you? No matter what position do you start at? If the total"
+    },
+    {
+      "start": 536.79,
+      "duration": 0,
+      "text": "position do you start at? If the total"
+    },
+    {
+      "start": 536.8,
+      "duration": 0,
+      "text": "position do you start at? If the total cost is greater than the total gas"
+    },
+    {
+      "start": 539.35,
+      "duration": 0,
+      "text": "cost is greater than the total gas"
+    },
+    {
+      "start": 539.36,
+      "duration": 0,
+      "text": "cost is greater than the total gas available, you can simply return a minus"
+    },
+    {
+      "start": 541.67,
+      "duration": 0,
+      "text": "available, you can simply return a minus"
+    },
+    {
+      "start": 541.68,
+      "duration": 0,
+      "text": "available, you can simply return a minus one. This is the first step that you"
+    },
+    {
+      "start": 544.15,
+      "duration": 0,
+      "text": "one. This is the first step that you"
+    },
+    {
+      "start": 544.16,
+      "duration": 0,
+      "text": "one. This is the first step that you need to do even before you start to"
+    },
+    {
+      "start": 545.99,
+      "duration": 0,
+      "text": "need to do even before you start to"
+    },
+    {
+      "start": 546.0,
+      "duration": 0,
+      "text": "need to do even before you start to attack your problem because think about"
+    },
+    {
+      "start": 548.23,
+      "duration": 0,
+      "text": "attack your problem because think about"
+    },
+    {
+      "start": 548.24,
+      "duration": 0,
+      "text": "attack your problem because think about it if you don't even have the gas"
+    },
+    {
+      "start": 550.389,
+      "duration": 0,
+      "text": "it if you don't even have the gas"
+    },
+    {
+      "start": 550.399,
+      "duration": 0,
+      "text": "it if you don't even have the gas required how will you complete the trip"
+    },
+    {
+      "start": 552.55,
+      "duration": 0,
+      "text": "required how will you complete the trip"
+    },
+    {
+      "start": 552.56,
+      "duration": 0,
+      "text": "required how will you complete the trip you don't have to even bother about okay"
+    },
+    {
+      "start": 554.389,
+      "duration": 0,
+      "text": "you don't have to even bother about okay"
+    },
+    {
+      "start": 554.399,
+      "duration": 0,
+      "text": "you don't have to even bother about okay I need to start from which of the"
+    },
+    {
+      "start": 555.79,
+      "duration": 0,
+      "text": "I need to start from which of the"
+    },
+    {
+      "start": 555.8,
+      "duration": 0,
+      "text": "I need to start from which of the positions so when you're writing the"
+    },
+    {
+      "start": 557.829,
+      "duration": 0,
+      "text": "positions so when you're writing the"
+    },
+    {
+      "start": 557.8389999999999,
+      "duration": 0,
+      "text": "positions so when you're writing the solution this is the first thing that"
+    },
+    {
+      "start": 559.19,
+      "duration": 0,
+      "text": "solution this is the first thing that"
+    },
+    {
+      "start": 559.2,
+      "duration": 0,
+      "text": "solution this is the first thing that you need to do determine if the loop is"
+    },
+    {
+      "start": 561.91,
+      "duration": 0,
+      "text": "you need to do determine if the loop is"
+    },
+    {
+      "start": 561.92,
+      "duration": 0,
+      "text": "you need to do determine if the loop is even possible or not if not simply"
+    },
+    {
+      "start": 564.23,
+      "duration": 0,
+      "text": "even possible or not if not simply"
+    },
+    {
+      "start": 564.24,
+      "duration": 0,
+      "text": "even possible or not if not simply return a minus one and then you can exit"
+    },
+    {
+      "start": 566.15,
+      "duration": 0,
+      "text": "return a minus one and then you can exit"
+    },
+    {
+      "start": 566.16,
+      "duration": 0,
+      "text": "return a minus one and then you can exit out otherwise let us now try to"
+    },
+    {
+      "start": 568.87,
+      "duration": 0,
+      "text": "out otherwise let us now try to"
+    },
+    {
+      "start": 568.88,
+      "duration": 0,
+      "text": "out otherwise let us now try to calculate what is the best starting"
+    },
+    {
+      "start": 570.63,
+      "duration": 0,
+      "text": "calculate what is the best starting"
+    },
+    {
+      "start": 570.64,
+      "duration": 0,
+      "text": "calculate what is the best starting position"
+    },
+    {
+      "start": 571.91,
+      "duration": 0,
+      "text": "position"
+    },
+    {
+      "start": 571.92,
+      "duration": 0,
+      "text": "position Let us take up the test case that we"
+    },
+    {
+      "start": 573.67,
+      "duration": 0,
+      "text": "Let us take up the test case that we"
+    },
+    {
+      "start": 573.68,
+      "duration": 0,
+      "text": "Let us take up the test case that we initially had over here. What is the"
+    },
+    {
+      "start": 576.23,
+      "duration": 0,
+      "text": "initially had over here. What is the"
+    },
+    {
+      "start": 576.24,
+      "duration": 0,
+      "text": "initially had over here. What is the most naive solution that comes to your"
+    },
+    {
+      "start": 577.829,
+      "duration": 0,
+      "text": "most naive solution that comes to your"
+    },
+    {
+      "start": 577.8389999999999,
+      "duration": 0,
+      "text": "most naive solution that comes to your mind? The brute force way to solve this"
+    },
+    {
+      "start": 579.829,
+      "duration": 0,
+      "text": "mind? The brute force way to solve this"
+    },
+    {
+      "start": 579.8389999999999,
+      "duration": 0,
+      "text": "mind? The brute force way to solve this problem will be that okay you will try"
+    },
+    {
+      "start": 582.23,
+      "duration": 0,
+      "text": "problem will be that okay you will try"
+    },
+    {
+      "start": 582.24,
+      "duration": 0,
+      "text": "problem will be that okay you will try to form a loop by starting at each of"
+    },
+    {
+      "start": 584.949,
+      "duration": 0,
+      "text": "to form a loop by starting at each of"
+    },
+    {
+      "start": 584.9590000000001,
+      "duration": 0,
+      "text": "to form a loop by starting at each of the indexes. For example, if you try to"
+    },
+    {
+      "start": 588.07,
+      "duration": 0,
+      "text": "the indexes. For example, if you try to"
+    },
+    {
+      "start": 588.08,
+      "duration": 0,
+      "text": "the indexes. For example, if you try to start at this particular index, how much"
+    },
+    {
+      "start": 590.389,
+      "duration": 0,
+      "text": "start at this particular index, how much"
+    },
+    {
+      "start": 590.399,
+      "duration": 0,
+      "text": "start at this particular index, how much gas do you have? Currently you have"
+    },
+    {
+      "start": 591.829,
+      "duration": 0,
+      "text": "gas do you have? Currently you have"
+    },
+    {
+      "start": 591.8389999999999,
+      "duration": 0,
+      "text": "gas do you have? Currently you have zero. You try to add one and then you"
+    },
+    {
+      "start": 594.63,
+      "duration": 0,
+      "text": "zero. You try to add one and then you"
+    },
+    {
+      "start": 594.64,
+      "duration": 0,
+      "text": "zero. You try to add one and then you will need three more gas. This is"
+    },
+    {
+      "start": 596.71,
+      "duration": 0,
+      "text": "will need three more gas. This is"
+    },
+    {
+      "start": 596.72,
+      "duration": 0,
+      "text": "will need three more gas. This is negative. So this position is not even"
+    },
+    {
+      "start": 599.67,
+      "duration": 0,
+      "text": "negative. So this position is not even"
+    },
+    {
+      "start": 599.68,
+      "duration": 0,
+      "text": "negative. So this position is not even possible at all. What you can now do is"
+    },
+    {
+      "start": 602.63,
+      "duration": 0,
+      "text": "possible at all. What you can now do is"
+    },
+    {
+      "start": 602.64,
+      "duration": 0,
+      "text": "possible at all. What you can now do is you will now try to iterate over the"
+    },
+    {
+      "start": 604.71,
+      "duration": 0,
+      "text": "you will now try to iterate over the"
+    },
+    {
+      "start": 604.72,
+      "duration": 0,
+      "text": "you will now try to iterate over the next position and then try to do the"
+    },
+    {
+      "start": 606.71,
+      "duration": 0,
+      "text": "next position and then try to do the"
+    },
+    {
+      "start": 606.72,
+      "duration": 0,
+      "text": "next position and then try to do the same calculation. Or you can also go"
+    },
+    {
+      "start": 609.43,
+      "duration": 0,
+      "text": "same calculation. Or you can also go"
+    },
+    {
+      "start": 609.44,
+      "duration": 0,
+      "text": "same calculation. Or you can also go randomly to any of the indexes and try"
+    },
+    {
+      "start": 611.509,
+      "duration": 0,
+      "text": "randomly to any of the indexes and try"
+    },
+    {
+      "start": 611.519,
+      "duration": 0,
+      "text": "randomly to any of the indexes and try to form a loop. For example, try to look"
+    },
+    {
+      "start": 614.069,
+      "duration": 0,
+      "text": "to form a loop. For example, try to look"
+    },
+    {
+      "start": 614.079,
+      "duration": 0,
+      "text": "to form a loop. For example, try to look at this particular position. I have five"
+    },
+    {
+      "start": 616.389,
+      "duration": 0,
+      "text": "at this particular position. I have five"
+    },
+    {
+      "start": 616.399,
+      "duration": 0,
+      "text": "at this particular position. I have five gas available and then I will consume"
+    },
+    {
+      "start": 618.55,
+      "duration": 0,
+      "text": "gas available and then I will consume"
+    },
+    {
+      "start": 618.56,
+      "duration": 0,
+      "text": "gas available and then I will consume two. So I will have three gas remaining"
+    },
+    {
+      "start": 621.91,
+      "duration": 0,
+      "text": "two. So I will have three gas remaining"
+    },
+    {
+      "start": 621.92,
+      "duration": 0,
+      "text": "two. So I will have three gas remaining when I arrive at this particular"
+    },
+    {
+      "start": 623.79,
+      "duration": 0,
+      "text": "when I arrive at this particular"
+    },
+    {
+      "start": 623.8,
+      "duration": 0,
+      "text": "when I arrive at this particular position. For this position I will add"
+    },
+    {
+      "start": 626.63,
+      "duration": 0,
+      "text": "position. For this position I will add"
+    },
+    {
+      "start": 626.64,
+      "duration": 0,
+      "text": "position. For this position I will add up one gas. So I have four and then"
+    },
+    {
+      "start": 628.71,
+      "duration": 0,
+      "text": "up one gas. So I have four and then"
+    },
+    {
+      "start": 628.72,
+      "duration": 0,
+      "text": "up one gas. So I have four and then minus 3 to go to the next destination. I"
+    },
+    {
+      "start": 631.99,
+      "duration": 0,
+      "text": "minus 3 to go to the next destination. I"
+    },
+    {
+      "start": 632.0,
+      "duration": 0,
+      "text": "minus 3 to go to the next destination. I move over here and I have one gas"
+    },
+    {
+      "start": 634.35,
+      "duration": 0,
+      "text": "move over here and I have one gas"
+    },
+    {
+      "start": 634.36,
+      "duration": 0,
+      "text": "move over here and I have one gas available. Now what happens? 1 + 2 I get"
+    },
+    {
+      "start": 637.509,
+      "duration": 0,
+      "text": "available. Now what happens? 1 + 2 I get"
+    },
+    {
+      "start": 637.519,
+      "duration": 0,
+      "text": "available. Now what happens? 1 + 2 I get a three and then I need four gas to move"
+    },
+    {
+      "start": 640.63,
+      "duration": 0,
+      "text": "a three and then I need four gas to move"
+    },
+    {
+      "start": 640.64,
+      "duration": 0,
+      "text": "a three and then I need four gas to move to the next destination minus 4 and that"
+    },
+    {
+      "start": 643.509,
+      "duration": 0,
+      "text": "to the next destination minus 4 and that"
+    },
+    {
+      "start": 643.519,
+      "duration": 0,
+      "text": "to the next destination minus 4 and that is negative. As soon as you see"
+    },
+    {
+      "start": 645.99,
+      "duration": 0,
+      "text": "is negative. As soon as you see"
+    },
+    {
+      "start": 646.0,
+      "duration": 0,
+      "text": "is negative. As soon as you see something is negative you can stop over"
+    },
+    {
+      "start": 647.829,
+      "duration": 0,
+      "text": "something is negative you can stop over"
+    },
+    {
+      "start": 647.8389999999999,
+      "duration": 0,
+      "text": "something is negative you can stop over there because it is not possible and"
+    },
+    {
+      "start": 651.03,
+      "duration": 0,
+      "text": "there because it is not possible and"
+    },
+    {
+      "start": 651.04,
+      "duration": 0,
+      "text": "there because it is not possible and this index also did not work out for us."
+    },
+    {
+      "start": 653.67,
+      "duration": 0,
+      "text": "this index also did not work out for us."
+    },
+    {
+      "start": 653.68,
+      "duration": 0,
+      "text": "this index also did not work out for us. What you will now do is again try your"
+    },
+    {
+      "start": 655.67,
+      "duration": 0,
+      "text": "What you will now do is again try your"
+    },
+    {
+      "start": 655.68,
+      "duration": 0,
+      "text": "What you will now do is again try your car from any other index and try to form"
+    },
+    {
+      "start": 657.59,
+      "duration": 0,
+      "text": "car from any other index and try to form"
+    },
+    {
+      "start": 657.6,
+      "duration": 0,
+      "text": "car from any other index and try to form the loop. This is how the brute force"
+    },
+    {
+      "start": 660.23,
+      "duration": 0,
+      "text": "the loop. This is how the brute force"
+    },
+    {
+      "start": 660.24,
+      "duration": 0,
+      "text": "the loop. This is how the brute force solution works and yes you will find out"
+    },
+    {
+      "start": 662.71,
+      "duration": 0,
+      "text": "solution works and yes you will find out"
+    },
+    {
+      "start": 662.72,
+      "duration": 0,
+      "text": "solution works and yes you will find out the answer but it will have a time"
+    },
+    {
+      "start": 664.63,
+      "duration": 0,
+      "text": "the answer but it will have a time"
+    },
+    {
+      "start": 664.64,
+      "duration": 0,
+      "text": "the answer but it will have a time complexity of order of n square. You"
+    },
+    {
+      "start": 666.63,
+      "duration": 0,
+      "text": "complexity of order of n square. You"
+    },
+    {
+      "start": 666.64,
+      "duration": 0,
+      "text": "complexity of order of n square. You will have to start from each of the"
+    },
+    {
+      "start": 668.389,
+      "duration": 0,
+      "text": "will have to start from each of the"
+    },
+    {
+      "start": 668.399,
+      "duration": 0,
+      "text": "will have to start from each of the indexes and try to form a loop. What is"
+    },
+    {
+      "start": 671.11,
+      "duration": 0,
+      "text": "indexes and try to form a loop. What is"
+    },
+    {
+      "start": 671.12,
+      "duration": 0,
+      "text": "indexes and try to form a loop. What is the efficient approach over here and"
+    },
+    {
+      "start": 673.03,
+      "duration": 0,
+      "text": "the efficient approach over here and"
+    },
+    {
+      "start": 673.04,
+      "duration": 0,
+      "text": "the efficient approach over here and that will help us to determine our greed"
+    },
+    {
+      "start": 675.069,
+      "duration": 0,
+      "text": "that will help us to determine our greed"
+    },
+    {
+      "start": 675.079,
+      "duration": 0,
+      "text": "that will help us to determine our greed criteria. Think about it. You have"
+    },
+    {
+      "start": 677.43,
+      "duration": 0,
+      "text": "criteria. Think about it. You have"
+    },
+    {
+      "start": 677.44,
+      "duration": 0,
+      "text": "criteria. Think about it. You have already determined if a solution to this"
+    },
+    {
+      "start": 679.75,
+      "duration": 0,
+      "text": "already determined if a solution to this"
+    },
+    {
+      "start": 679.76,
+      "duration": 0,
+      "text": "already determined if a solution to this problem exists or not. you know that"
+    },
+    {
+      "start": 682.31,
+      "duration": 0,
+      "text": "problem exists or not. you know that"
+    },
+    {
+      "start": 682.32,
+      "duration": 0,
+      "text": "problem exists or not. you know that okay the total gas I have available is"
+    },
+    {
+      "start": 684.63,
+      "duration": 0,
+      "text": "okay the total gas I have available is"
+    },
+    {
+      "start": 684.64,
+      "duration": 0,
+      "text": "okay the total gas I have available is 15 and the total cost is also 15 it is"
+    },
+    {
+      "start": 687.75,
+      "duration": 0,
+      "text": "15 and the total cost is also 15 it is"
+    },
+    {
+      "start": 687.76,
+      "duration": 0,
+      "text": "15 and the total cost is also 15 it is damn sure that a solution to this"
+    },
+    {
+      "start": 689.67,
+      "duration": 0,
+      "text": "damn sure that a solution to this"
+    },
+    {
+      "start": 689.68,
+      "duration": 0,
+      "text": "damn sure that a solution to this problem will definitely exist you just"
+    },
+    {
+      "start": 692.389,
+      "duration": 0,
+      "text": "problem will definitely exist you just"
+    },
+    {
+      "start": 692.399,
+      "duration": 0,
+      "text": "problem will definitely exist you just need to find out the starting index"
+    },
+    {
+      "start": 694.15,
+      "duration": 0,
+      "text": "need to find out the starting index"
+    },
+    {
+      "start": 694.16,
+      "duration": 0,
+      "text": "need to find out the starting index correct so you can do one thing you can"
+    },
+    {
+      "start": 696.949,
+      "duration": 0,
+      "text": "correct so you can do one thing you can"
+    },
+    {
+      "start": 696.9590000000001,
+      "duration": 0,
+      "text": "correct so you can do one thing you can iterate over each of the indexes and"
+    },
+    {
+      "start": 699.269,
+      "duration": 0,
+      "text": "iterate over each of the indexes and"
+    },
+    {
+      "start": 699.279,
+      "duration": 0,
+      "text": "iterate over each of the indexes and then try to start from over there so try"
+    },
+    {
+      "start": 701.59,
+      "duration": 0,
+      "text": "then try to start from over there so try"
+    },
+    {
+      "start": 701.6,
+      "duration": 0,
+      "text": "then try to start from over there so try to think can you start from this"
+    },
+    {
+      "start": 703.509,
+      "duration": 0,
+      "text": "to think can you start from this"
+    },
+    {
+      "start": 703.519,
+      "duration": 0,
+      "text": "to think can you start from this particular index the gas available is"
+    },
+    {
+      "start": 706.15,
+      "duration": 0,
+      "text": "particular index the gas available is"
+    },
+    {
+      "start": 706.16,
+      "duration": 0,
+      "text": "particular index the gas available is one and the cost is three so this is"
+    },
+    {
+      "start": 708.71,
+      "duration": 0,
+      "text": "one and the cost is three so this is"
+    },
+    {
+      "start": 708.72,
+      "duration": 0,
+      "text": "one and the cost is three so this is negative it means you cannot not even"
+    },
+    {
+      "start": 711.43,
+      "duration": 0,
+      "text": "negative it means you cannot not even"
+    },
+    {
+      "start": 711.44,
+      "duration": 0,
+      "text": "negative it means you cannot not even start from this index. You can simply"
+    },
+    {
+      "start": 713.11,
+      "duration": 0,
+      "text": "start from this index. You can simply"
+    },
+    {
+      "start": 713.12,
+      "duration": 0,
+      "text": "start from this index. You can simply discard it. Now what do you do? You go"
+    },
+    {
+      "start": 715.75,
+      "duration": 0,
+      "text": "discard it. Now what do you do? You go"
+    },
+    {
+      "start": 715.76,
+      "duration": 0,
+      "text": "discard it. Now what do you do? You go over to your next index and try to see"
+    },
+    {
+      "start": 718.069,
+      "duration": 0,
+      "text": "over to your next index and try to see"
+    },
+    {
+      "start": 718.079,
+      "duration": 0,
+      "text": "over to your next index and try to see can I start from over here. The starting"
+    },
+    {
+      "start": 720.47,
+      "duration": 0,
+      "text": "can I start from over here. The starting"
+    },
+    {
+      "start": 720.48,
+      "duration": 0,
+      "text": "can I start from over here. The starting cost is two and then you need four gas."
+    },
+    {
+      "start": 722.63,
+      "duration": 0,
+      "text": "cost is two and then you need four gas."
+    },
+    {
+      "start": 722.64,
+      "duration": 0,
+      "text": "cost is two and then you need four gas. This is again negative. So you can"
+    },
+    {
+      "start": 724.31,
+      "duration": 0,
+      "text": "This is again negative. So you can"
+    },
+    {
+      "start": 724.32,
+      "duration": 0,
+      "text": "This is again negative. So you can discard it. Go to the next index. Now"
+    },
+    {
+      "start": 727.43,
+      "duration": 0,
+      "text": "discard it. Go to the next index. Now"
+    },
+    {
+      "start": 727.44,
+      "duration": 0,
+      "text": "discard it. Go to the next index. Now the starting gas is three and you need"
+    },
+    {
+      "start": 729.91,
+      "duration": 0,
+      "text": "the starting gas is three and you need"
+    },
+    {
+      "start": 729.92,
+      "duration": 0,
+      "text": "the starting gas is three and you need five more. This is again negative and"
+    },
+    {
+      "start": 733.03,
+      "duration": 0,
+      "text": "five more. This is again negative and"
+    },
+    {
+      "start": 733.04,
+      "duration": 0,
+      "text": "five more. This is again negative and you can discard this also. What are we"
+    },
+    {
+      "start": 735.509,
+      "duration": 0,
+      "text": "you can discard this also. What are we"
+    },
+    {
+      "start": 735.519,
+      "duration": 0,
+      "text": "you can discard this also. What are we doing over here? Our greed criteria is"
+    },
+    {
+      "start": 738.15,
+      "duration": 0,
+      "text": "doing over here? Our greed criteria is"
+    },
+    {
+      "start": 738.16,
+      "duration": 0,
+      "text": "doing over here? Our greed criteria is can we even start from the position and"
+    },
+    {
+      "start": 740.71,
+      "duration": 0,
+      "text": "can we even start from the position and"
+    },
+    {
+      "start": 740.72,
+      "duration": 0,
+      "text": "can we even start from the position and are we able to reach at the very end. So"
+    },
+    {
+      "start": 743.59,
+      "duration": 0,
+      "text": "are we able to reach at the very end. So"
+    },
+    {
+      "start": 743.6,
+      "duration": 0,
+      "text": "are we able to reach at the very end. So look at this next position. Now my total"
+    },
+    {
+      "start": 746.15,
+      "duration": 0,
+      "text": "look at this next position. Now my total"
+    },
+    {
+      "start": 746.16,
+      "duration": 0,
+      "text": "look at this next position. Now my total gas available is four. Correct? So I"
+    },
+    {
+      "start": 748.949,
+      "duration": 0,
+      "text": "gas available is four. Correct? So I"
+    },
+    {
+      "start": 748.959,
+      "duration": 0,
+      "text": "gas available is four. Correct? So I start from four and then I will consume"
+    },
+    {
+      "start": 751.19,
+      "duration": 0,
+      "text": "start from four and then I will consume"
+    },
+    {
+      "start": 751.2,
+      "duration": 0,
+      "text": "start from four and then I will consume one gas. That means I have three gas"
+    },
+    {
+      "start": 754.35,
+      "duration": 0,
+      "text": "one gas. That means I have three gas"
+    },
+    {
+      "start": 754.36,
+      "duration": 0,
+      "text": "one gas. That means I have three gas available. Now move on to the next"
+    },
+    {
+      "start": 756.47,
+      "duration": 0,
+      "text": "available. Now move on to the next"
+    },
+    {
+      "start": 756.48,
+      "duration": 0,
+      "text": "available. Now move on to the next index. It is possible that okay this"
+    },
+    {
+      "start": 759.509,
+      "duration": 0,
+      "text": "index. It is possible that okay this"
+    },
+    {
+      "start": 759.519,
+      "duration": 0,
+      "text": "index. It is possible that okay this might be a candidate for our answer. But"
+    },
+    {
+      "start": 762.23,
+      "duration": 0,
+      "text": "might be a candidate for our answer. But"
+    },
+    {
+      "start": 762.24,
+      "duration": 0,
+      "text": "might be a candidate for our answer. But we still need to check. So now go to the"
+    },
+    {
+      "start": 765.03,
+      "duration": 0,
+      "text": "we still need to check. So now go to the"
+    },
+    {
+      "start": 765.04,
+      "duration": 0,
+      "text": "we still need to check. So now go to the next index. I had three gas available"
+    },
+    {
+      "start": 768.15,
+      "duration": 0,
+      "text": "next index. I had three gas available"
+    },
+    {
+      "start": 768.16,
+      "duration": 0,
+      "text": "next index. I had three gas available and then I filled up with five. So now I"
+    },
+    {
+      "start": 770.949,
+      "duration": 0,
+      "text": "and then I filled up with five. So now I"
+    },
+    {
+      "start": 770.9590000000001,
+      "duration": 0,
+      "text": "and then I filled up with five. So now I have a total of eight. And how much will"
+    },
+    {
+      "start": 773.269,
+      "duration": 0,
+      "text": "have a total of eight. And how much will"
+    },
+    {
+      "start": 773.279,
+      "duration": 0,
+      "text": "have a total of eight. And how much will I consume? I will consume two more. So I"
+    },
+    {
+      "start": 776.069,
+      "duration": 0,
+      "text": "I consume? I will consume two more. So I"
+    },
+    {
+      "start": 776.079,
+      "duration": 0,
+      "text": "I consume? I will consume two more. So I do 8 - 2 and that gives me a six. What"
+    },
+    {
+      "start": 779.11,
+      "duration": 0,
+      "text": "do 8 - 2 and that gives me a six. What"
+    },
+    {
+      "start": 779.12,
+      "duration": 0,
+      "text": "do 8 - 2 and that gives me a six. What happens now? You have reached the end of"
+    },
+    {
+      "start": 781.829,
+      "duration": 0,
+      "text": "happens now? You have reached the end of"
+    },
+    {
+      "start": 781.839,
+      "duration": 0,
+      "text": "happens now? You have reached the end of the loop. But you do not need to look"
+    },
+    {
+      "start": 784.47,
+      "duration": 0,
+      "text": "the loop. But you do not need to look"
+    },
+    {
+      "start": 784.48,
+      "duration": 0,
+      "text": "the loop. But you do not need to look for all of these values again. You don't"
+    },
+    {
+      "start": 786.87,
+      "duration": 0,
+      "text": "for all of these values again. You don't"
+    },
+    {
+      "start": 786.88,
+      "duration": 0,
+      "text": "for all of these values again. You don't have to complete your loop. Why? because"
+    },
+    {
+      "start": 790.069,
+      "duration": 0,
+      "text": "have to complete your loop. Why? because"
+    },
+    {
+      "start": 790.079,
+      "duration": 0,
+      "text": "have to complete your loop. Why? because you have reached the end and you saw"
+    },
+    {
+      "start": 792.389,
+      "duration": 0,
+      "text": "you have reached the end and you saw"
+    },
+    {
+      "start": 792.399,
+      "duration": 0,
+      "text": "you have reached the end and you saw that you have a positive value for your"
+    },
+    {
+      "start": 795.19,
+      "duration": 0,
+      "text": "that you have a positive value for your"
+    },
+    {
+      "start": 795.2,
+      "duration": 0,
+      "text": "that you have a positive value for your remaining fuel and it simply means that"
+    },
+    {
+      "start": 798.949,
+      "duration": 0,
+      "text": "remaining fuel and it simply means that"
+    },
+    {
+      "start": 798.959,
+      "duration": 0,
+      "text": "remaining fuel and it simply means that this solution is possible. Why? Because"
+    },
+    {
+      "start": 801.75,
+      "duration": 0,
+      "text": "this solution is possible. Why? Because"
+    },
+    {
+      "start": 801.76,
+      "duration": 0,
+      "text": "this solution is possible. Why? Because we have already determined it and if I"
+    },
+    {
+      "start": 804.79,
+      "duration": 0,
+      "text": "we have already determined it and if I"
+    },
+    {
+      "start": 804.8,
+      "duration": 0,
+      "text": "we have already determined it and if I am able to start from this position and"
+    },
+    {
+      "start": 807.35,
+      "duration": 0,
+      "text": "am able to start from this position and"
+    },
+    {
+      "start": 807.36,
+      "duration": 0,
+      "text": "am able to start from this position and I reach the very end with a positive"
+    },
+    {
+      "start": 809.509,
+      "duration": 0,
+      "text": "I reach the very end with a positive"
+    },
+    {
+      "start": 809.519,
+      "duration": 0,
+      "text": "I reach the very end with a positive fuel it means the solution exists and"
+    },
+    {
+      "start": 812.47,
+      "duration": 0,
+      "text": "fuel it means the solution exists and"
+    },
+    {
+      "start": 812.48,
+      "duration": 0,
+      "text": "fuel it means the solution exists and this is the starting index. So for this"
+    },
+    {
+      "start": 815.829,
+      "duration": 0,
+      "text": "this is the starting index. So for this"
+    },
+    {
+      "start": 815.8389999999999,
+      "duration": 0,
+      "text": "this is the starting index. So for this particular test case, this particular"
+    },
+    {
+      "start": 817.949,
+      "duration": 0,
+      "text": "particular test case, this particular"
+    },
+    {
+      "start": 817.9590000000001,
+      "duration": 0,
+      "text": "particular test case, this particular index, this is your answer. So basically"
+    },
+    {
+      "start": 821.75,
+      "duration": 0,
+      "text": "index, this is your answer. So basically"
+    },
+    {
+      "start": 821.76,
+      "duration": 0,
+      "text": "index, this is your answer. So basically we did two things. First of all,"
+    },
+    {
+      "start": 823.59,
+      "duration": 0,
+      "text": "we did two things. First of all,"
+    },
+    {
+      "start": 823.6,
+      "duration": 0,
+      "text": "we did two things. First of all, determine if a solution is even possible"
+    },
+    {
+      "start": 825.35,
+      "duration": 0,
+      "text": "determine if a solution is even possible"
+    },
+    {
+      "start": 825.36,
+      "duration": 0,
+      "text": "determine if a solution is even possible or not. If yes, we need to apply a greed"
+    },
+    {
+      "start": 828.59,
+      "duration": 0,
+      "text": "or not. If yes, we need to apply a greed"
+    },
+    {
+      "start": 828.6,
+      "duration": 0,
+      "text": "or not. If yes, we need to apply a greed criteria. Can we start from a particular"
+    },
+    {
+      "start": 831.069,
+      "duration": 0,
+      "text": "criteria. Can we start from a particular"
+    },
+    {
+      "start": 831.079,
+      "duration": 0,
+      "text": "criteria. Can we start from a particular position? If yes, we need to evaluate if"
+    },
+    {
+      "start": 834.15,
+      "duration": 0,
+      "text": "position? If yes, we need to evaluate if"
+    },
+    {
+      "start": 834.16,
+      "duration": 0,
+      "text": "position? If yes, we need to evaluate if we can go to the very end. If not, we"
+    },
+    {
+      "start": 836.71,
+      "duration": 0,
+      "text": "we can go to the very end. If not, we"
+    },
+    {
+      "start": 836.72,
+      "duration": 0,
+      "text": "we can go to the very end. If not, we discard it and then we will look for"
+    },
+    {
+      "start": 838.47,
+      "duration": 0,
+      "text": "discard it and then we will look for"
+    },
+    {
+      "start": 838.48,
+      "duration": 0,
+      "text": "discard it and then we will look for another position. If this is still not"
+    },
+    {
+      "start": 841.11,
+      "duration": 0,
+      "text": "another position. If this is still not"
+    },
+    {
+      "start": 841.12,
+      "duration": 0,
+      "text": "another position. If this is still not clear to you, let me show you one more"
+    },
+    {
+      "start": 842.79,
+      "duration": 0,
+      "text": "clear to you, let me show you one more"
+    },
+    {
+      "start": 842.8,
+      "duration": 0,
+      "text": "clear to you, let me show you one more example and then I guess it will become"
+    },
+    {
+      "start": 844.87,
+      "duration": 0,
+      "text": "example and then I guess it will become"
+    },
+    {
+      "start": 844.88,
+      "duration": 0,
+      "text": "example and then I guess it will become super clear. This test case is slightly"
+    },
+    {
+      "start": 847.59,
+      "duration": 0,
+      "text": "super clear. This test case is slightly"
+    },
+    {
+      "start": 847.6,
+      "duration": 0,
+      "text": "super clear. This test case is slightly modified. And once again, what is the"
+    },
+    {
+      "start": 849.829,
+      "duration": 0,
+      "text": "modified. And once again, what is the"
+    },
+    {
+      "start": 849.839,
+      "duration": 0,
+      "text": "modified. And once again, what is the first thing that you do? First of all,"
+    },
+    {
+      "start": 851.67,
+      "duration": 0,
+      "text": "first thing that you do? First of all,"
+    },
+    {
+      "start": 851.68,
+      "duration": 0,
+      "text": "first thing that you do? First of all, find out the total gas that you have"
+    },
+    {
+      "start": 854.11,
+      "duration": 0,
+      "text": "find out the total gas that you have"
+    },
+    {
+      "start": 854.12,
+      "duration": 0,
+      "text": "find out the total gas that you have available. 18 is more than 15. It simply"
+    },
+    {
+      "start": 857.35,
+      "duration": 0,
+      "text": "available. 18 is more than 15. It simply"
+    },
+    {
+      "start": 857.36,
+      "duration": 0,
+      "text": "available. 18 is more than 15. It simply means that that yes, this trip or this"
+    },
+    {
+      "start": 859.829,
+      "duration": 0,
+      "text": "means that that yes, this trip or this"
+    },
+    {
+      "start": 859.8389999999999,
+      "duration": 0,
+      "text": "means that that yes, this trip or this loop is completely possible. All we need"
+    },
+    {
+      "start": 862.47,
+      "duration": 0,
+      "text": "loop is completely possible. All we need"
+    },
+    {
+      "start": 862.48,
+      "duration": 0,
+      "text": "loop is completely possible. All we need to determine is where to start. Starting"
+    },
+    {
+      "start": 865.189,
+      "duration": 0,
+      "text": "to determine is where to start. Starting"
+    },
+    {
+      "start": 865.199,
+      "duration": 0,
+      "text": "to determine is where to start. Starting with a greedy approach, what do we do?"
+    },
+    {
+      "start": 867.03,
+      "duration": 0,
+      "text": "with a greedy approach, what do we do?"
+    },
+    {
+      "start": 867.04,
+      "duration": 0,
+      "text": "with a greedy approach, what do we do? We start at this first index. I am at my"
+    },
+    {
+      "start": 869.99,
+      "duration": 0,
+      "text": "We start at this first index. I am at my"
+    },
+    {
+      "start": 870.0,
+      "duration": 0,
+      "text": "We start at this first index. I am at my gas station and I will try to check hey"
+    },
+    {
+      "start": 872.55,
+      "duration": 0,
+      "text": "gas station and I will try to check hey"
+    },
+    {
+      "start": 872.56,
+      "duration": 0,
+      "text": "gas station and I will try to check hey can I start from this particular"
+    },
+    {
+      "start": 873.91,
+      "duration": 0,
+      "text": "can I start from this particular"
+    },
+    {
+      "start": 873.92,
+      "duration": 0,
+      "text": "can I start from this particular position. My current gas is zero. So I"
+    },
+    {
+      "start": 877.03,
+      "duration": 0,
+      "text": "position. My current gas is zero. So I"
+    },
+    {
+      "start": 877.04,
+      "duration": 0,
+      "text": "position. My current gas is zero. So I fill up with four amount of gas and then"
+    },
+    {
+      "start": 879.189,
+      "duration": 0,
+      "text": "fill up with four amount of gas and then"
+    },
+    {
+      "start": 879.199,
+      "duration": 0,
+      "text": "fill up with four amount of gas and then I consume three. I have one gas"
+    },
+    {
+      "start": 882.15,
+      "duration": 0,
+      "text": "I consume three. I have one gas"
+    },
+    {
+      "start": 882.16,
+      "duration": 0,
+      "text": "I consume three. I have one gas remaining and then I can move on to my"
+    },
+    {
+      "start": 884.87,
+      "duration": 0,
+      "text": "remaining and then I can move on to my"
+    },
+    {
+      "start": 884.88,
+      "duration": 0,
+      "text": "remaining and then I can move on to my next gas station. Notice that we do not"
+    },
+    {
+      "start": 887.67,
+      "duration": 0,
+      "text": "next gas station. Notice that we do not"
+    },
+    {
+      "start": 887.68,
+      "duration": 0,
+      "text": "next gas station. Notice that we do not discard this over here. We are"
+    },
+    {
+      "start": 889.509,
+      "duration": 0,
+      "text": "discard this over here. We are"
+    },
+    {
+      "start": 889.519,
+      "duration": 0,
+      "text": "discard this over here. We are considering it. Move on to the next gas"
+    },
+    {
+      "start": 891.87,
+      "duration": 0,
+      "text": "considering it. Move on to the next gas"
+    },
+    {
+      "start": 891.88,
+      "duration": 0,
+      "text": "considering it. Move on to the next gas station. What happens over here? I had"
+    },
+    {
+      "start": 894.87,
+      "duration": 0,
+      "text": "station. What happens over here? I had"
+    },
+    {
+      "start": 894.88,
+      "duration": 0,
+      "text": "station. What happens over here? I had one gas available. I will add two more."
+    },
+    {
+      "start": 897.59,
+      "duration": 0,
+      "text": "one gas available. I will add two more."
+    },
+    {
+      "start": 897.6,
+      "duration": 0,
+      "text": "one gas available. I will add two more. So now I have three gas. And then how"
+    },
+    {
+      "start": 900.15,
+      "duration": 0,
+      "text": "So now I have three gas. And then how"
+    },
+    {
+      "start": 900.16,
+      "duration": 0,
+      "text": "So now I have three gas. And then how much do I need to go to the next"
+    },
+    {
+      "start": 901.509,
+      "duration": 0,
+      "text": "much do I need to go to the next"
+    },
+    {
+      "start": 901.519,
+      "duration": 0,
+      "text": "much do I need to go to the next station? That is four. So 3 - 4 is min -"
+    },
+    {
+      "start": 904.31,
+      "duration": 0,
+      "text": "station? That is four. So 3 - 4 is min -"
+    },
+    {
+      "start": 904.32,
+      "duration": 0,
+      "text": "station? That is four. So 3 - 4 is min - 1. This is negative. It simply means"
+    },
+    {
+      "start": 907.03,
+      "duration": 0,
+      "text": "1. This is negative. It simply means"
+    },
+    {
+      "start": 907.04,
+      "duration": 0,
+      "text": "1. This is negative. It simply means that if I started from over here, I"
+    },
+    {
+      "start": 909.67,
+      "duration": 0,
+      "text": "that if I started from over here, I"
+    },
+    {
+      "start": 909.68,
+      "duration": 0,
+      "text": "that if I started from over here, I cannot continue my journey. So what will"
+    },
+    {
+      "start": 912.069,
+      "duration": 0,
+      "text": "cannot continue my journey. So what will"
+    },
+    {
+      "start": 912.079,
+      "duration": 0,
+      "text": "cannot continue my journey. So what will we do? We will discard this. And by"
+    },
+    {
+      "start": 915.03,
+      "duration": 0,
+      "text": "we do? We will discard this. And by"
+    },
+    {
+      "start": 915.04,
+      "duration": 0,
+      "text": "we do? We will discard this. And by discarding, what do you mean? It means"
+    },
+    {
+      "start": 916.949,
+      "duration": 0,
+      "text": "discarding, what do you mean? It means"
+    },
+    {
+      "start": 916.959,
+      "duration": 0,
+      "text": "discarding, what do you mean? It means that you discard all of the values that"
+    },
+    {
+      "start": 919.03,
+      "duration": 0,
+      "text": "that you discard all of the values that"
+    },
+    {
+      "start": 919.04,
+      "duration": 0,
+      "text": "that you discard all of the values that you had initially considered. So now you"
+    },
+    {
+      "start": 921.43,
+      "duration": 0,
+      "text": "you had initially considered. So now you"
+    },
+    {
+      "start": 921.44,
+      "duration": 0,
+      "text": "you had initially considered. So now you no longer want this also as your"
+    },
+    {
+      "start": 923.75,
+      "duration": 0,
+      "text": "no longer want this also as your"
+    },
+    {
+      "start": 923.76,
+      "duration": 0,
+      "text": "no longer want this also as your starting candidate because if you"
+    },
+    {
+      "start": 925.829,
+      "duration": 0,
+      "text": "starting candidate because if you"
+    },
+    {
+      "start": 925.8389999999999,
+      "duration": 0,
+      "text": "starting candidate because if you started from over here you cannot"
+    },
+    {
+      "start": 927.35,
+      "duration": 0,
+      "text": "started from over here you cannot"
+    },
+    {
+      "start": 927.36,
+      "duration": 0,
+      "text": "started from over here you cannot continue your journey right? So all I"
+    },
+    {
+      "start": 929.99,
+      "duration": 0,
+      "text": "continue your journey right? So all I"
+    },
+    {
+      "start": 930.0,
+      "duration": 0,
+      "text": "continue your journey right? So all I need to do is I will again reset my gas"
+    },
+    {
+      "start": 932.79,
+      "duration": 0,
+      "text": "need to do is I will again reset my gas"
+    },
+    {
+      "start": 932.8,
+      "duration": 0,
+      "text": "need to do is I will again reset my gas tank to zero and I will move my car to"
+    },
+    {
+      "start": 935.59,
+      "duration": 0,
+      "text": "tank to zero and I will move my car to"
+    },
+    {
+      "start": 935.6,
+      "duration": 0,
+      "text": "tank to zero and I will move my car to the next available position. Notice that"
+    },
+    {
+      "start": 937.99,
+      "duration": 0,
+      "text": "the next available position. Notice that"
+    },
+    {
+      "start": 938.0,
+      "duration": 0,
+      "text": "the next available position. Notice that I was trying to carry over this value"
+    },
+    {
+      "start": 940.31,
+      "duration": 0,
+      "text": "I was trying to carry over this value"
+    },
+    {
+      "start": 940.32,
+      "duration": 0,
+      "text": "I was trying to carry over this value but if I determine that the fuel is"
+    },
+    {
+      "start": 942.87,
+      "duration": 0,
+      "text": "but if I determine that the fuel is"
+    },
+    {
+      "start": 942.88,
+      "duration": 0,
+      "text": "but if I determine that the fuel is negative I will reset this value back to"
+    },
+    {
+      "start": 945.03,
+      "duration": 0,
+      "text": "negative I will reset this value back to"
+    },
+    {
+      "start": 945.04,
+      "duration": 0,
+      "text": "negative I will reset this value back to zero and then once again I will apply my"
+    },
+    {
+      "start": 947.269,
+      "duration": 0,
+      "text": "zero and then once again I will apply my"
+    },
+    {
+      "start": 947.279,
+      "duration": 0,
+      "text": "zero and then once again I will apply my greedy approach. I have zero gas right"
+    },
+    {
+      "start": 949.829,
+      "duration": 0,
+      "text": "greedy approach. I have zero gas right"
+    },
+    {
+      "start": 949.8389999999999,
+      "duration": 0,
+      "text": "greedy approach. I have zero gas right now. So I fill up three and I need five"
+    },
+    {
+      "start": 953.43,
+      "duration": 0,
+      "text": "now. So I fill up three and I need five"
+    },
+    {
+      "start": 953.44,
+      "duration": 0,
+      "text": "now. So I fill up three and I need five more. This is again negative. So I will"
+    },
+    {
+      "start": 956.31,
+      "duration": 0,
+      "text": "more. This is again negative. So I will"
+    },
+    {
+      "start": 956.32,
+      "duration": 0,
+      "text": "more. This is again negative. So I will discard it again. When I discard it,"
+    },
+    {
+      "start": 958.55,
+      "duration": 0,
+      "text": "discard it again. When I discard it,"
+    },
+    {
+      "start": 958.56,
+      "duration": 0,
+      "text": "discard it again. When I discard it, what do I mean? My gas is again at zero."
+    },
+    {
+      "start": 961.59,
+      "duration": 0,
+      "text": "what do I mean? My gas is again at zero."
+    },
+    {
+      "start": 961.6,
+      "duration": 0,
+      "text": "what do I mean? My gas is again at zero. So I start from over here. I try to fill"
+    },
+    {
+      "start": 963.829,
+      "duration": 0,
+      "text": "So I start from over here. I try to fill"
+    },
+    {
+      "start": 963.839,
+      "duration": 0,
+      "text": "So I start from over here. I try to fill up gas 4. I need one to consume and that"
+    },
+    {
+      "start": 967.189,
+      "duration": 0,
+      "text": "up gas 4. I need one to consume and that"
+    },
+    {
+      "start": 967.199,
+      "duration": 0,
+      "text": "up gas 4. I need one to consume and that gives me three. If I have a positive"
+    },
+    {
+      "start": 969.59,
+      "duration": 0,
+      "text": "gives me three. If I have a positive"
+    },
+    {
+      "start": 969.6,
+      "duration": 0,
+      "text": "gives me three. If I have a positive value, move to the next gas station and"
+    },
+    {
+      "start": 972.389,
+      "duration": 0,
+      "text": "value, move to the next gas station and"
+    },
+    {
+      "start": 972.399,
+      "duration": 0,
+      "text": "value, move to the next gas station and carry over whatever gas I had remaining."
+    },
+    {
+      "start": 975.59,
+      "duration": 0,
+      "text": "carry over whatever gas I had remaining."
+    },
+    {
+      "start": 975.6,
+      "duration": 0,
+      "text": "carry over whatever gas I had remaining. I have three over here. So 3 + 5 is 8"
+    },
+    {
+      "start": 978.55,
+      "duration": 0,
+      "text": "I have three over here. So 3 + 5 is 8"
+    },
+    {
+      "start": 978.56,
+      "duration": 0,
+      "text": "I have three over here. So 3 + 5 is 8 and then I consume two. This leaves me"
+    },
+    {
+      "start": 981.03,
+      "duration": 0,
+      "text": "and then I consume two. This leaves me"
+    },
+    {
+      "start": 981.04,
+      "duration": 0,
+      "text": "and then I consume two. This leaves me with six. My loop has ended and I have a"
+    },
+    {
+      "start": 984.55,
+      "duration": 0,
+      "text": "with six. My loop has ended and I have a"
+    },
+    {
+      "start": 984.56,
+      "duration": 0,
+      "text": "with six. My loop has ended and I have a positive value at the very end. It again"
+    },
+    {
+      "start": 987.189,
+      "duration": 0,
+      "text": "positive value at the very end. It again"
+    },
+    {
+      "start": 987.199,
+      "duration": 0,
+      "text": "positive value at the very end. It again means that this journey is possible. And"
+    },
+    {
+      "start": 990.15,
+      "duration": 0,
+      "text": "means that this journey is possible. And"
+    },
+    {
+      "start": 990.16,
+      "duration": 0,
+      "text": "means that this journey is possible. And where did I start? I started at over"
+    },
+    {
+      "start": 992.47,
+      "duration": 0,
+      "text": "where did I start? I started at over"
+    },
+    {
+      "start": 992.48,
+      "duration": 0,
+      "text": "where did I start? I started at over here. So all you are doing is keeping a"
+    },
+    {
+      "start": 995.189,
+      "duration": 0,
+      "text": "here. So all you are doing is keeping a"
+    },
+    {
+      "start": 995.199,
+      "duration": 0,
+      "text": "here. So all you are doing is keeping a track of the starting index and you"
+    },
+    {
+      "start": 997.35,
+      "duration": 0,
+      "text": "track of the starting index and you"
+    },
+    {
+      "start": 997.36,
+      "duration": 0,
+      "text": "track of the starting index and you update it as soon as you get a negative"
+    },
+    {
+      "start": 1000.069,
+      "duration": 0,
+      "text": "update it as soon as you get a negative"
+    },
+    {
+      "start": 1000.079,
+      "duration": 0,
+      "text": "update it as soon as you get a negative value. Let us quickly do a dry run of"
+    },
+    {
+      "start": 1002.389,
+      "duration": 0,
+      "text": "value. Let us quickly do a dry run of"
+    },
+    {
+      "start": 1002.399,
+      "duration": 0,
+      "text": "value. Let us quickly do a dry run of the code also so it becomes even more"
+    },
+    {
+      "start": 1004.71,
+      "duration": 0,
+      "text": "the code also so it becomes even more"
+    },
+    {
+      "start": 1004.72,
+      "duration": 0,
+      "text": "the code also so it becomes even more clear. On the left side of your screen,"
+    },
+    {
+      "start": 1006.71,
+      "duration": 0,
+      "text": "clear. On the left side of your screen,"
+    },
+    {
+      "start": 1006.72,
+      "duration": 0,
+      "text": "clear. On the left side of your screen, you will have the complete code to"
+    },
+    {
+      "start": 1008.069,
+      "duration": 0,
+      "text": "you will have the complete code to"
+    },
+    {
+      "start": 1008.079,
+      "duration": 0,
+      "text": "you will have the complete code to implement this solution. And on the"
+    },
+    {
+      "start": 1010.15,
+      "duration": 0,
+      "text": "implement this solution. And on the"
+    },
+    {
+      "start": 1010.16,
+      "duration": 0,
+      "text": "implement this solution. And on the right, I have my input arrays, the gas"
+    },
+    {
+      "start": 1012.389,
+      "duration": 0,
+      "text": "right, I have my input arrays, the gas"
+    },
+    {
+      "start": 1012.399,
+      "duration": 0,
+      "text": "right, I have my input arrays, the gas and the cost, which are passed in as a"
+    },
+    {
+      "start": 1014.31,
+      "duration": 0,
+      "text": "and the cost, which are passed in as a"
+    },
+    {
+      "start": 1014.32,
+      "duration": 0,
+      "text": "and the cost, which are passed in as a input parameter to the function can"
+    },
+    {
+      "start": 1015.829,
+      "duration": 0,
+      "text": "input parameter to the function can"
+    },
+    {
+      "start": 1015.8389999999999,
+      "duration": 0,
+      "text": "input parameter to the function can complete circuit. And to begin our code,"
+    },
+    {
+      "start": 1018.55,
+      "duration": 0,
+      "text": "complete circuit. And to begin our code,"
+    },
+    {
+      "start": 1018.56,
+      "duration": 0,
+      "text": "complete circuit. And to begin our code, what do we do? First of all, we"
+    },
+    {
+      "start": 1020.23,
+      "duration": 0,
+      "text": "what do we do? First of all, we"
+    },
+    {
+      "start": 1020.24,
+      "duration": 0,
+      "text": "what do we do? First of all, we initialize our total gas and the total"
+    },
+    {
+      "start": 1022.389,
+      "duration": 0,
+      "text": "initialize our total gas and the total"
+    },
+    {
+      "start": 1022.399,
+      "duration": 0,
+      "text": "initialize our total gas and the total cost. So we go through a for loop and"
+    },
+    {
+      "start": 1025.99,
+      "duration": 0,
+      "text": "cost. So we go through a for loop and"
+    },
+    {
+      "start": 1026.0,
+      "duration": 0,
+      "text": "cost. So we go through a for loop and add up all of these values. Once I add"
+    },
+    {
+      "start": 1028.87,
+      "duration": 0,
+      "text": "add up all of these values. Once I add"
+    },
+    {
+      "start": 1028.88,
+      "duration": 0,
+      "text": "add up all of these values. Once I add that up, I try to determine is this"
+    },
+    {
+      "start": 1031.429,
+      "duration": 0,
+      "text": "that up, I try to determine is this"
+    },
+    {
+      "start": 1031.439,
+      "duration": 0,
+      "text": "that up, I try to determine is this journey even possible or not. If I find"
+    },
+    {
+      "start": 1034.549,
+      "duration": 0,
+      "text": "journey even possible or not. If I find"
+    },
+    {
+      "start": 1034.559,
+      "duration": 0,
+      "text": "journey even possible or not. If I find that the total gas is less than the"
+    },
+    {
+      "start": 1036.549,
+      "duration": 0,
+      "text": "that the total gas is less than the"
+    },
+    {
+      "start": 1036.559,
+      "duration": 0,
+      "text": "that the total gas is less than the total cost then I cannot even continue"
+    },
+    {
+      "start": 1039.11,
+      "duration": 0,
+      "text": "total cost then I cannot even continue"
+    },
+    {
+      "start": 1039.12,
+      "duration": 0,
+      "text": "total cost then I cannot even continue my journey. So I simply return a minus"
+    },
+    {
+      "start": 1041.189,
+      "duration": 0,
+      "text": "my journey. So I simply return a minus"
+    },
+    {
+      "start": 1041.199,
+      "duration": 0,
+      "text": "my journey. So I simply return a minus one. So far so good. Whatever I will"
+    },
+    {
+      "start": 1044.23,
+      "duration": 0,
+      "text": "one. So far so good. Whatever I will"
+    },
+    {
+      "start": 1044.24,
+      "duration": 0,
+      "text": "one. So far so good. Whatever I will have at the bottom I know for sure that"
+    },
+    {
+      "start": 1046.47,
+      "duration": 0,
+      "text": "have at the bottom I know for sure that"
+    },
+    {
+      "start": 1046.48,
+      "duration": 0,
+      "text": "have at the bottom I know for sure that the solution exists. Correct. Now is the"
+    },
+    {
+      "start": 1049.59,
+      "duration": 0,
+      "text": "the solution exists. Correct. Now is the"
+    },
+    {
+      "start": 1049.6,
+      "duration": 0,
+      "text": "the solution exists. Correct. Now is the time to determine okay what is the"
+    },
+    {
+      "start": 1051.35,
+      "duration": 0,
+      "text": "time to determine okay what is the"
+    },
+    {
+      "start": 1051.36,
+      "duration": 0,
+      "text": "time to determine okay what is the starting index. And here is where we"
+    },
+    {
+      "start": 1053.99,
+      "duration": 0,
+      "text": "starting index. And here is where we"
+    },
+    {
+      "start": 1054.0,
+      "duration": 0,
+      "text": "starting index. And here is where we will be greedy. We have our starting"
+    },
+    {
+      "start": 1056.63,
+      "duration": 0,
+      "text": "will be greedy. We have our starting"
+    },
+    {
+      "start": 1056.64,
+      "duration": 0,
+      "text": "will be greedy. We have our starting index as zero. And that is my current"
+    },
+    {
+      "start": 1059.19,
+      "duration": 0,
+      "text": "index as zero. And that is my current"
+    },
+    {
+      "start": 1059.2,
+      "duration": 0,
+      "text": "index as zero. And that is my current assumption. I assume that okay from here"
+    },
+    {
+      "start": 1062.63,
+      "duration": 0,
+      "text": "assumption. I assume that okay from here"
+    },
+    {
+      "start": 1062.64,
+      "duration": 0,
+      "text": "assumption. I assume that okay from here I will be able to complete my journey"
+    },
+    {
+      "start": 1064.789,
+      "duration": 0,
+      "text": "I will be able to complete my journey"
+    },
+    {
+      "start": 1064.799,
+      "duration": 0,
+      "text": "I will be able to complete my journey but now I need to check so what do I"
+    },
+    {
+      "start": 1067.549,
+      "duration": 0,
+      "text": "but now I need to check so what do I"
+    },
+    {
+      "start": 1067.559,
+      "duration": 0,
+      "text": "but now I need to check so what do I check am I able to go to the next"
+    },
+    {
+      "start": 1070.63,
+      "duration": 0,
+      "text": "check am I able to go to the next"
+    },
+    {
+      "start": 1070.64,
+      "duration": 0,
+      "text": "check am I able to go to the next station from this particular position so"
+    },
+    {
+      "start": 1073.029,
+      "duration": 0,
+      "text": "station from this particular position so"
+    },
+    {
+      "start": 1073.039,
+      "duration": 0,
+      "text": "station from this particular position so I try to find out this gas at I minus"
+    },
+    {
+      "start": 1075.909,
+      "duration": 0,
+      "text": "I try to find out this gas at I minus"
+    },
+    {
+      "start": 1075.919,
+      "duration": 0,
+      "text": "I try to find out this gas at I minus cost at I so 1 - 3 this is negative"
+    },
+    {
+      "start": 1079.95,
+      "duration": 0,
+      "text": "cost at I so 1 - 3 this is negative"
+    },
+    {
+      "start": 1079.96,
+      "duration": 0,
+      "text": "cost at I so 1 - 3 this is negative right if this is negative it simply"
+    },
+    {
+      "start": 1082.71,
+      "duration": 0,
+      "text": "right if this is negative it simply"
+    },
+    {
+      "start": 1082.72,
+      "duration": 0,
+      "text": "right if this is negative it simply means that the journey cannot be started"
+    },
+    {
+      "start": 1084.549,
+      "duration": 0,
+      "text": "means that the journey cannot be started"
+    },
+    {
+      "start": 1084.559,
+      "duration": 0,
+      "text": "means that the journey cannot be started from this particular position so what I"
+    },
+    {
+      "start": 1086.95,
+      "duration": 0,
+      "text": "from this particular position so what I"
+    },
+    {
+      "start": 1086.96,
+      "duration": 0,
+      "text": "from this particular position so what I do is I do start index as i +"
+    },
+    {
+      "start": 1090.63,
+      "duration": 0,
+      "text": "do is I do start index as i +"
+    },
+    {
+      "start": 1090.64,
+      "duration": 0,
+      "text": "do is I do start index as i + That means I did not have to start from"
+    },
+    {
+      "start": 1092.63,
+      "duration": 0,
+      "text": "That means I did not have to start from"
+    },
+    {
+      "start": 1092.64,
+      "duration": 0,
+      "text": "That means I did not have to start from this position. Instead I will want to"
+    },
+    {
+      "start": 1095.19,
+      "duration": 0,
+      "text": "this position. Instead I will want to"
+    },
+    {
+      "start": 1095.2,
+      "duration": 0,
+      "text": "this position. Instead I will want to start from this particular position and"
+    },
+    {
+      "start": 1097.99,
+      "duration": 0,
+      "text": "start from this particular position and"
+    },
+    {
+      "start": 1098.0,
+      "duration": 0,
+      "text": "start from this particular position and I also have to reset things. That means"
+    },
+    {
+      "start": 1100.549,
+      "duration": 0,
+      "text": "I also have to reset things. That means"
+    },
+    {
+      "start": 1100.559,
+      "duration": 0,
+      "text": "I also have to reset things. That means I reset my current gas to zero. Once"
+    },
+    {
+      "start": 1103.59,
+      "duration": 0,
+      "text": "I reset my current gas to zero. Once"
+    },
+    {
+      "start": 1103.6,
+      "duration": 0,
+      "text": "I reset my current gas to zero. Once again this loop will run and I will try"
+    },
+    {
+      "start": 1105.75,
+      "duration": 0,
+      "text": "again this loop will run and I will try"
+    },
+    {
+      "start": 1105.76,
+      "duration": 0,
+      "text": "again this loop will run and I will try to find out is this a good candidate?"
+    },
+    {
+      "start": 1107.909,
+      "duration": 0,
+      "text": "to find out is this a good candidate?"
+    },
+    {
+      "start": 1107.919,
+      "duration": 0,
+      "text": "to find out is this a good candidate? No. So I will go to the next position."
+    },
+    {
+      "start": 1110.31,
+      "duration": 0,
+      "text": "No. So I will go to the next position."
+    },
+    {
+      "start": 1110.32,
+      "duration": 0,
+      "text": "No. So I will go to the next position. This is also not a good candidate"
+    },
+    {
+      "start": 1111.669,
+      "duration": 0,
+      "text": "This is also not a good candidate"
+    },
+    {
+      "start": 1111.679,
+      "duration": 0,
+      "text": "This is also not a good candidate because 3 - 5 is negative. So I will go"
+    },
+    {
+      "start": 1114.07,
+      "duration": 0,
+      "text": "because 3 - 5 is negative. So I will go"
+    },
+    {
+      "start": 1114.08,
+      "duration": 0,
+      "text": "because 3 - 5 is negative. So I will go over here. What happens at this"
+    },
+    {
+      "start": 1116.31,
+      "duration": 0,
+      "text": "over here. What happens at this"
+    },
+    {
+      "start": 1116.32,
+      "duration": 0,
+      "text": "over here. What happens at this position? I once again do gas at I minus"
+    },
+    {
+      "start": 1119.669,
+      "duration": 0,
+      "text": "position? I once again do gas at I minus"
+    },
+    {
+      "start": 1119.679,
+      "duration": 0,
+      "text": "position? I once again do gas at I minus cost at I. So 4 - 1 and that is three."
+    },
+    {
+      "start": 1123.11,
+      "duration": 0,
+      "text": "cost at I. So 4 - 1 and that is three."
+    },
+    {
+      "start": 1123.12,
+      "duration": 0,
+      "text": "cost at I. So 4 - 1 and that is three. This is positive and I am storing. Okay,"
+    },
+    {
+      "start": 1125.83,
+      "duration": 0,
+      "text": "This is positive and I am storing. Okay,"
+    },
+    {
+      "start": 1125.84,
+      "duration": 0,
+      "text": "This is positive and I am storing. Okay, this is the current gas that I have. So"
+    },
+    {
+      "start": 1128.87,
+      "duration": 0,
+      "text": "this is the current gas that I have. So"
+    },
+    {
+      "start": 1128.88,
+      "duration": 0,
+      "text": "this is the current gas that I have. So don't do anything in the loop. And"
+    },
+    {
+      "start": 1130.789,
+      "duration": 0,
+      "text": "don't do anything in the loop. And"
+    },
+    {
+      "start": 1130.799,
+      "duration": 0,
+      "text": "don't do anything in the loop. And notice my starting position is over."
+    },
+    {
+      "start": 1133.51,
+      "duration": 0,
+      "text": "notice my starting position is over."
+    },
+    {
+      "start": 1133.52,
+      "duration": 0,
+      "text": "notice my starting position is over. This is the index. Now when this loop"
+    },
+    {
+      "start": 1136.23,
+      "duration": 0,
+      "text": "This is the index. Now when this loop"
+    },
+    {
+      "start": 1136.24,
+      "duration": 0,
+      "text": "This is the index. Now when this loop runs again, what will happen? I is"
+    },
+    {
+      "start": 1138.71,
+      "duration": 0,
+      "text": "runs again, what will happen? I is"
+    },
+    {
+      "start": 1138.72,
+      "duration": 0,
+      "text": "runs again, what will happen? I is pointing at this particular position. So"
+    },
+    {
+      "start": 1140.789,
+      "duration": 0,
+      "text": "pointing at this particular position. So"
+    },
+    {
+      "start": 1140.799,
+      "duration": 0,
+      "text": "pointing at this particular position. So I will try to find current gas plus"
+    },
+    {
+      "start": 1143.909,
+      "duration": 0,
+      "text": "I will try to find current gas plus"
+    },
+    {
+      "start": 1143.919,
+      "duration": 0,
+      "text": "I will try to find current gas plus whatever I had and then gas at I minus"
+    },
+    {
+      "start": 1146.23,
+      "duration": 0,
+      "text": "whatever I had and then gas at I minus"
+    },
+    {
+      "start": 1146.24,
+      "duration": 0,
+      "text": "whatever I had and then gas at I minus cost at I. So 5 - 2 and that will give"
+    },
+    {
+      "start": 1149.51,
+      "duration": 0,
+      "text": "cost at I. So 5 - 2 and that will give"
+    },
+    {
+      "start": 1149.52,
+      "duration": 0,
+      "text": "cost at I. So 5 - 2 and that will give me three. I add this to my current gas."
+    },
+    {
+      "start": 1152.07,
+      "duration": 0,
+      "text": "me three. I add this to my current gas."
+    },
+    {
+      "start": 1152.08,
+      "duration": 0,
+      "text": "me three. I add this to my current gas. My current gas is still positive. So it"
+    },
+    {
+      "start": 1154.71,
+      "duration": 0,
+      "text": "My current gas is still positive. So it"
+    },
+    {
+      "start": 1154.72,
+      "duration": 0,
+      "text": "My current gas is still positive. So it means I am able to complete my journey"
+    },
+    {
+      "start": 1156.71,
+      "duration": 0,
+      "text": "means I am able to complete my journey"
+    },
+    {
+      "start": 1156.72,
+      "duration": 0,
+      "text": "means I am able to complete my journey and my loop has ended. So what do I do?"
+    },
+    {
+      "start": 1159.19,
+      "duration": 0,
+      "text": "and my loop has ended. So what do I do?"
+    },
+    {
+      "start": 1159.2,
+      "duration": 0,
+      "text": "and my loop has ended. So what do I do? I exit out of this loop and I will"
+    },
+    {
+      "start": 1161.27,
+      "duration": 0,
+      "text": "I exit out of this loop and I will"
+    },
+    {
+      "start": 1161.28,
+      "duration": 0,
+      "text": "I exit out of this loop and I will return my starting index. This was the"
+    },
+    {
+      "start": 1163.43,
+      "duration": 0,
+      "text": "return my starting index. This was the"
+    },
+    {
+      "start": 1163.44,
+      "duration": 0,
+      "text": "return my starting index. This was the starting index. So you see we just did"
+    },
+    {
+      "start": 1166.39,
+      "duration": 0,
+      "text": "starting index. So you see we just did"
+    },
+    {
+      "start": 1166.4,
+      "duration": 0,
+      "text": "starting index. So you see we just did one iteration of the entire array and"
+    },
+    {
+      "start": 1168.789,
+      "duration": 0,
+      "text": "one iteration of the entire array and"
+    },
+    {
+      "start": 1168.799,
+      "duration": 0,
+      "text": "one iteration of the entire array and that gives me a time complexity of order"
+    },
+    {
+      "start": 1170.95,
+      "duration": 0,
+      "text": "that gives me a time complexity of order"
+    },
+    {
+      "start": 1170.96,
+      "duration": 0,
+      "text": "that gives me a time complexity of order of n because you're iterating only once"
+    },
+    {
+      "start": 1173.99,
+      "duration": 0,
+      "text": "of n because you're iterating only once"
+    },
+    {
+      "start": 1174.0,
+      "duration": 0,
+      "text": "of n because you're iterating only once and what's the space complexity we do"
+    },
+    {
+      "start": 1176.07,
+      "duration": 0,
+      "text": "and what's the space complexity we do"
+    },
+    {
+      "start": 1176.08,
+      "duration": 0,
+      "text": "and what's the space complexity we do not take any extra space and hence the"
+    },
+    {
+      "start": 1178.47,
+      "duration": 0,
+      "text": "not take any extra space and hence the"
+    },
+    {
+      "start": 1178.48,
+      "duration": 0,
+      "text": "not take any extra space and hence the space complexity of this solution is"
+    },
+    {
+      "start": 1179.99,
+      "duration": 0,
+      "text": "space complexity of this solution is"
+    },
+    {
+      "start": 1180.0,
+      "duration": 0,
+      "text": "space complexity of this solution is order of one I hope the problem"
+    },
+    {
+      "start": 1181.83,
+      "duration": 0,
+      "text": "order of one I hope the problem"
+    },
+    {
+      "start": 1181.84,
+      "duration": 0,
+      "text": "order of one I hope the problem statement and the solution are now"
+    },
+    {
+      "start": 1183.11,
+      "duration": 0,
+      "text": "statement and the solution are now"
+    },
+    {
+      "start": 1183.12,
+      "duration": 0,
+      "text": "statement and the solution are now pretty much clear to you personally I"
+    },
+    {
+      "start": 1185.51,
+      "duration": 0,
+      "text": "pretty much clear to you personally I"
+    },
+    {
+      "start": 1185.52,
+      "duration": 0,
+      "text": "pretty much clear to you personally I have found this problem when I appeared"
+    },
+    {
+      "start": 1187.669,
+      "duration": 0,
+      "text": "have found this problem when I appeared"
+    },
+    {
+      "start": 1187.679,
+      "duration": 0,
+      "text": "have found this problem when I appeared for Google coding interview and Google"
+    },
+    {
+      "start": 1190.31,
+      "duration": 0,
+      "text": "for Google coding interview and Google"
+    },
+    {
+      "start": 1190.32,
+      "duration": 0,
+      "text": "for Google coding interview and Google is notoriously famous for this they will"
+    },
+    {
+      "start": 1192.63,
+      "duration": 0,
+      "text": "is notoriously famous for this they will"
+    },
+    {
+      "start": 1192.64,
+      "duration": 0,
+      "text": "is notoriously famous for this they will ask you a problem which feels very"
+    },
+    {
+      "start": 1194.95,
+      "duration": 0,
+      "text": "ask you a problem which feels very"
+    },
+    {
+      "start": 1194.96,
+      "duration": 0,
+      "text": "ask you a problem which feels very complex and you will think about okay I"
+    },
+    {
+      "start": 1197.19,
+      "duration": 0,
+      "text": "complex and you will think about okay I"
+    },
+    {
+      "start": 1197.2,
+      "duration": 0,
+      "text": "complex and you will think about okay I need to apply graph or dynamic"
+    },
+    {
+      "start": 1198.71,
+      "duration": 0,
+      "text": "need to apply graph or dynamic"
+    },
+    {
+      "start": 1198.72,
+      "duration": 0,
+      "text": "need to apply graph or dynamic programming or something very complex"
+    },
+    {
+      "start": 1201.029,
+      "duration": 0,
+      "text": "programming or something very complex"
+    },
+    {
+      "start": 1201.039,
+      "duration": 0,
+      "text": "programming or something very complex but the solution lies within the"
+    },
+    {
+      "start": 1202.789,
+      "duration": 0,
+      "text": "but the solution lies within the"
+    },
+    {
+      "start": 1202.799,
+      "duration": 0,
+      "text": "but the solution lies within the details. So it is always a good idea"
+    },
+    {
+      "start": 1205.59,
+      "duration": 0,
+      "text": "details. So it is always a good idea"
+    },
+    {
+      "start": 1205.6,
+      "duration": 0,
+      "text": "details. So it is always a good idea just try to plot it out try to draw it"
+    },
+    {
+      "start": 1208.63,
+      "duration": 0,
+      "text": "just try to plot it out try to draw it"
+    },
+    {
+      "start": 1208.64,
+      "duration": 0,
+      "text": "just try to plot it out try to draw it and then go over it case by case think"
+    },
+    {
+      "start": 1211.19,
+      "duration": 0,
+      "text": "and then go over it case by case think"
+    },
+    {
+      "start": 1211.2,
+      "duration": 0,
+      "text": "and then go over it case by case think about it if you are looking at the gas"
+    },
+    {
+      "start": 1213.27,
+      "duration": 0,
+      "text": "about it if you are looking at the gas"
+    },
+    {
+      "start": 1213.28,
+      "duration": 0,
+      "text": "about it if you are looking at the gas and cost some things can be easily"
+    },
+    {
+      "start": 1215.51,
+      "duration": 0,
+      "text": "and cost some things can be easily"
+    },
+    {
+      "start": 1215.52,
+      "duration": 0,
+      "text": "and cost some things can be easily eliminated out and that can drive you"
+    },
+    {
+      "start": 1217.669,
+      "duration": 0,
+      "text": "eliminated out and that can drive you"
+    },
+    {
+      "start": 1217.679,
+      "duration": 0,
+      "text": "eliminated out and that can drive you towards an efficient solution. So"
+    },
+    {
+      "start": 1219.75,
+      "duration": 0,
+      "text": "towards an efficient solution. So"
+    },
+    {
+      "start": 1219.76,
+      "duration": 0,
+      "text": "towards an efficient solution. So something to keep in mind whenever you"
+    },
+    {
+      "start": 1221.19,
+      "duration": 0,
+      "text": "something to keep in mind whenever you"
+    },
+    {
+      "start": 1221.2,
+      "duration": 0,
+      "text": "something to keep in mind whenever you are appearing for your coding"
+    },
+    {
+      "start": 1222.15,
+      "duration": 0,
+      "text": "are appearing for your coding"
+    },
+    {
+      "start": 1222.16,
+      "duration": 0,
+      "text": "are appearing for your coding interviews. While going throughout this"
+    },
+    {
+      "start": 1223.75,
+      "duration": 0,
+      "text": "interviews. While going throughout this"
+    },
+    {
+      "start": 1223.76,
+      "duration": 0,
+      "text": "interviews. While going throughout this video, did you face any problems or do"
+    },
+    {
+      "start": 1225.909,
+      "duration": 0,
+      "text": "video, did you face any problems or do"
+    },
+    {
+      "start": 1225.919,
+      "duration": 0,
+      "text": "video, did you face any problems or do you have any other method in mind which"
+    },
+    {
+      "start": 1227.669,
+      "duration": 0,
+      "text": "you have any other method in mind which"
+    },
+    {
+      "start": 1227.679,
+      "duration": 0,
+      "text": "you have any other method in mind which can solve this problem even more"
+    },
+    {
+      "start": 1229.07,
+      "duration": 0,
+      "text": "can solve this problem even more"
+    },
+    {
+      "start": 1229.08,
+      "duration": 0,
+      "text": "can solve this problem even more efficiently? Just tell me everything in"
+    },
+    {
+      "start": 1231.19,
+      "duration": 0,
+      "text": "efficiently? Just tell me everything in"
+    },
+    {
+      "start": 1231.2,
+      "duration": 0,
+      "text": "efficiently? Just tell me everything in the comment section below and I would be"
+    },
+    {
+      "start": 1232.549,
+      "duration": 0,
+      "text": "the comment section below and I would be"
+    },
+    {
+      "start": 1232.559,
+      "duration": 0,
+      "text": "the comment section below and I would be happy to discuss all of it. As a"
+    },
+    {
+      "start": 1234.39,
+      "duration": 0,
+      "text": "happy to discuss all of it. As a"
+    },
+    {
+      "start": 1234.4,
+      "duration": 0,
+      "text": "happy to discuss all of it. As a reminder, if you found this video"
+    },
+    {
+      "start": 1235.59,
+      "duration": 0,
+      "text": "reminder, if you found this video"
+    },
+    {
+      "start": 1235.6,
+      "duration": 0,
+      "text": "reminder, if you found this video helpful, please do consider subscribing"
+    },
+    {
+      "start": 1237.11,
+      "duration": 0,
+      "text": "helpful, please do consider subscribing"
+    },
+    {
+      "start": 1237.12,
+      "duration": 0,
+      "text": "helpful, please do consider subscribing to my channel and share this video with"
+    },
+    {
+      "start": 1238.31,
+      "duration": 0,
+      "text": "to my channel and share this video with"
+    },
+    {
+      "start": 1238.32,
+      "duration": 0,
+      "text": "to my channel and share this video with your friends. This really keeps me"
+    },
+    {
+      "start": 1239.909,
+      "duration": 0,
+      "text": "your friends. This really keeps me"
+    },
+    {
+      "start": 1239.919,
+      "duration": 0,
+      "text": "your friends. This really keeps me motivated and I can make more such"
+    },
+    {
+      "start": 1241.27,
+      "duration": 0,
+      "text": "motivated and I can make more such"
+    },
+    {
+      "start": 1241.28,
+      "duration": 0,
+      "text": "motivated and I can make more such videos. Also, a huge shout out to all of"
+    },
+    {
+      "start": 1243.75,
+      "duration": 0,
+      "text": "videos. Also, a huge shout out to all of"
+    },
+    {
+      "start": 1243.76,
+      "duration": 0,
+      "text": "videos. Also, a huge shout out to all of the members who support my channel. You"
+    },
+    {
+      "start": 1245.35,
+      "duration": 0,
+      "text": "the members who support my channel. You"
+    },
+    {
+      "start": 1245.36,
+      "duration": 0,
+      "text": "the members who support my channel. You guys really keep me going and as a"
+    },
+    {
+      "start": 1247.19,
+      "duration": 0,
+      "text": "guys really keep me going and as a"
+    },
+    {
+      "start": 1247.2,
+      "duration": 0,
+      "text": "guys really keep me going and as a member, you do get prior to reply to"
+    },
+    {
+      "start": 1248.63,
+      "duration": 0,
+      "text": "member, you do get prior to reply to"
+    },
+    {
+      "start": 1248.64,
+      "duration": 0,
+      "text": "member, you do get prior to reply to your comments and early access to new"
+    },
+    {
+      "start": 1250.149,
+      "duration": 0,
+      "text": "your comments and early access to new"
+    },
+    {
+      "start": 1250.159,
+      "duration": 0,
+      "text": "your comments and early access to new videos as well. Stay tuned for my"
+    },
+    {
+      "start": 1251.75,
+      "duration": 0,
+      "text": "videos as well. Stay tuned for my"
+    },
+    {
+      "start": 1251.76,
+      "duration": 0,
+      "text": "videos as well. Stay tuned for my upcoming video."
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:50.668475",
+  "transcript_source": "yt-dlp-auto"
+}

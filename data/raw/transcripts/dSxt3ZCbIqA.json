@@ -1,0 +1,4682 @@
+{
+  "video_id": "dSxt3ZCbIqA",
+  "title": "Set Matrix Zeroes (LeetCode 73) | Full solution 3 different ways with diagrams and visuals",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=dSxt3ZCbIqA",
+  "duration": 1080.0,
+  "transcript": "in the spirit of learning continuously in the spirit of learning continuously sometimes you will encounter problems sometimes you will encounter problems sometimes you will encounter problems that do not test your coding skills that do not test your coding skills that do not test your coding skills primarily it does not matter how well do primarily it does not matter how well do primarily it does not matter how well do you know data structures or how good of you know data structures or how good of you know data structures or how good of a code you can write a code you can write a code you can write sometimes it is just about the logic you sometimes it is just about the logic you sometimes it is just about the logic you are taking and how are you solving a are taking and how are you solving a are taking and how are you solving a problem that means we are testing out problem that means we are testing out problem that means we are testing out your problem solving skills once the your problem solving skills once the your problem solving skills once the problem is set zeros in a matrix on lead problem is set zeros in a matrix on lead problem is set zeros in a matrix on lead code so you're given a matrix and you code so you're given a matrix and you code so you're given a matrix and you have to set zeros in rows and columns have to set zeros in rows and columns have to set zeros in rows and columns based on a certain condition correct let based on a certain condition correct let based on a certain condition correct let us see what we can do about it Hello us see what we can do about it Hello us see what we can do about it Hello friends welcome back to my Channel first friends welcome back to my Channel first friends welcome back to my Channel first I will explain you the problem statement I will explain you the problem statement I will explain you the problem statement and we will look at some sample test and we will look at some sample test and we will look at some sample test cases going forward we will try to cases going forward we will try to cases going forward we will try to approach this problem in a Brute Force approach this problem in a Brute Force approach this problem in a Brute Force way and see its limitations way and see its limitations way and see its limitations then we are gonna optimize it step by then we are gonna optimize it step by then we are gonna optimize it step by step first we will optimize it according step first we will optimize it according step first we will optimize it according to time and then we are going to to time and then we are going to to time and then we are going to optimize it according to space after all optimize it according to space after all optimize it according to space after all of this we will also do a diagram of the of this we will also do a diagram of the of this we will also do a diagram of the code so that you can understand how all code so that you can understand how all code so that you can understand how all of this actually works in action without of this actually works in action without of this actually works in action without further Ado let's get started further Ado let's get started further Ado let's get started [Music] [Music] [Music] first of all let's make sure that we first of all let's make sure that we first of all let's make sure that we understand the problem statement understand the problem statement understand the problem statement correctly in this problem you are given correctly in this problem you are given correctly in this problem you are given a m cross n Matrix that has some a m cross n Matrix that has some a m cross n Matrix that has some integers right now you have to Output a integers right now you have to Output a integers right now you have to Output a resultant Matrix such that if any resultant Matrix such that if any resultant Matrix such that if any element is 0 you have to convert all the element is 0 you have to convert all the element is 0 you have to convert all the other elements in the same row and the other elements in the same row and the other elements in the same row and the column to 0 as well so what does this column to 0 as well so what does this column to 0 as well so what does this actually mean let us look at our first actually mean let us look at our first actually mean let us look at our first test case test case test case so you are given this Matrix right and so you are given this Matrix right and so you are given this Matrix right and this has some integers according to the this has some integers according to the this has some integers according to the problem statement if you find any 0 in problem statement if you find any 0 in problem statement if you find any 0 in The Matrix then you need to convert all The Matrix then you need to convert all The Matrix then you need to convert all the other elements in the same row and the other elements in the same row and the other elements in the same row and in the same column to 0 as well right so in the same column to 0 as well right so in the same column to 0 as well right so for this particular test case your for this particular test case your for this particular test case your resultant Matrix will look something resultant Matrix will look something resultant Matrix will look something like this correct like this correct like this correct similarly let us look at our test case similarly let us look at our test case similarly let us look at our test case number two in a test case number two number two in a test case number two number two in a test case number two once again we have a very big Matrix once again we have a very big Matrix once again we have a very big Matrix right and if you check the zeros I have right and if you check the zeros I have right and if you check the zeros I have two zeros in here two zeros in here two zeros in here what I need to do is I need to convert what I need to do is I need to convert what I need to do is I need to convert all the other elements in the same all the other elements in the same all the other elements in the same column and in the same row two zeros so column and in the same row two zeros so column and in the same row two zeros so for a second test case this Matrix will for a second test case this Matrix will for a second test case this Matrix will be our answer right be our answer right be our answer right so this is what you have to do primarily so this is what you have to do primarily so this is what you have to do primarily in this problem however there is one in this problem however there is one in this problem however there is one challenge the only challenge in this challenge the only challenge in this challenge the only challenge in this problem is can you do all of this in problem is can you do all of this in problem is can you do all of this in place place place in place simply means that you are not in place simply means that you are not in place simply means that you are not allowed to take any extra space to allowed to take any extra space to allowed to take any extra space to arrive at your answer arrive at your answer arrive at your answer for now if you feel that you have for now if you feel that you have for now if you feel that you have understood the problem statement even understood the problem statement even understood the problem statement even better feel free to try it out first better feel free to try it out first better feel free to try it out first otherwise let us type into the solution otherwise let us type into the solution otherwise let us type into the solution a good developer will always try to come a good developer will always try to come a good developer will always try to come up with a Brute Force solution first up with a Brute Force solution first up with a Brute Force solution first because then he can verify that hey a because then he can verify that hey a because then he can verify that hey a solution to a problem exists so what is solution to a problem exists so what is solution to a problem exists so what is the most naive way that you can approach the most naive way that you can approach the most naive way that you can approach this problem this problem this problem let us say you are given this sample let us say you are given this sample let us say you are given this sample Matrix right and I have to find out a Matrix right and I have to find out a Matrix right and I have to find out a resultant Matrix resultant Matrix resultant Matrix the first way could be that okay I make the first way could be that okay I make the first way could be that okay I make an extra Matrix where I will store all an extra Matrix where I will store all an extra Matrix where I will store all of my temporary results right and then of my temporary results right and then of my temporary results right and then what I'm going to do is I will Traverse what I'm going to do is I will Traverse what I'm going to do is I will Traverse each element one by one each element one by one each element one by one if an element is 0 what I can do is I if an element is 0 what I can do is I if an element is 0 what I can do is I can simply copy it in my new Matrix can simply copy it in my new Matrix can simply copy it in my new Matrix right right right next when I move to the second element I next when I move to the second element I next when I move to the second element I will just check if I find a 0 in the will just check if I find a 0 in the will just check if I find a 0 in the same row if yes I will simply write down same row if yes I will simply write down same row if yes I will simply write down this element as 0 similarly I will go on this element as 0 similarly I will go on this element as 0 similarly I will go on to my next element and once again I to my next element and once again I to my next element and once again I check my row I find a 0 over here so check my row I find a 0 over here so check my row I find a 0 over here so okay I will once again write a 0 and okay I will once again write a 0 and okay I will once again write a 0 and then I can copy the 0 straight away to then I can copy the 0 straight away to then I can copy the 0 straight away to my new Matrix my new Matrix my new Matrix so this is how you populate one row so this is how you populate one row so this is how you populate one row similarly you can go over each column as similarly you can go over each column as similarly you can go over each column as well you will look at the next element 3 well you will look at the next element 3 well you will look at the next element 3 right you check if you find a 0 anywhere right you check if you find a 0 anywhere right you check if you find a 0 anywhere in the row no in the row no in the row no do you find a zero anywhere in the do you find a zero anywhere in the do you find a zero anywhere in the column yes so what you simply do is you column yes so what you simply do is you column yes so what you simply do is you will write down a 0 over here and then will write down a 0 over here and then will write down a 0 over here and then move on to your next element move on to your next element move on to your next element once this Matrix is filled once this Matrix is filled once this Matrix is filled it will look something like this correct it will look something like this correct it will look something like this correct and what you can do is you can simply and what you can do is you can simply and what you can do is you can simply copy all of these elements back to your copy all of these elements back to your copy all of these elements back to your original Matrix or you can return this original Matrix or you can return this original Matrix or you can return this new Matrix right and this solves your new Matrix right and this solves your new Matrix right and this solves your purpose this is the correct answer but purpose this is the correct answer but purpose this is the correct answer but do you see the problem with this do you see the problem with this do you see the problem with this approach in this approach to identify approach in this approach to identify approach in this approach to identify the state of my new element I have to the state of my new element I have to the state of my new element I have to Traverse the entire row and all the Traverse the entire row and all the Traverse the entire row and all the columns again and again correct for columns again and again correct for columns again and again correct for every element you will have to Traverse every element you will have to Traverse every element you will have to Traverse the row and then look at the column the row and then look at the column the row and then look at the column right so this ends up taking a lot of right so this ends up taking a lot of right so this ends up taking a lot of time hence this is not a divide solution time hence this is not a divide solution time hence this is not a divide solution what can we do about it let us try to what can we do about it let us try to what can we do about it let us try to start optimizing it start optimizing it start optimizing it cool to begin our optimization Journey cool to begin our optimization Journey cool to begin our optimization Journey once again I take up the same test case once again I take up the same test case once again I take up the same test case right and in a Brute Force solution what right and in a Brute Force solution what right and in a Brute Force solution what was taking up the maximum time we took a was taking up the maximum time we took a was taking up the maximum time we took a lot of time traversing through all the lot of time traversing through all the lot of time traversing through all the roof again and again right just to roof again and again right just to roof again and again right just to determine if we have any zero in there determine if we have any zero in there determine if we have any zero in there and we did the same for columns and we did the same for columns and we did the same for columns so you should try to think around that so you should try to think around that so you should try to think around that you need to find a way first that you you need to find a way first that you you need to find a way first that you can store that revert and you're not can store that revert and you're not can store that revert and you're not evaluating it every time so what I can evaluating it every time so what I can evaluating it every time so what I can do is I can take up some temporary space do is I can take up some temporary space do is I can take up some temporary space just to store that hay this row has a just to store that hay this row has a just to store that hay this row has a zero and this column has a zero so you zero and this column has a zero so you zero and this column has a zero so you can see that I take up two areas to can see that I take up two areas to can see that I take up two areas to store all of this interim result what I store all of this interim result what I store all of this interim result what I will simply do is I will Traverse will simply do is I will Traverse will simply do is I will Traverse through my first row I see do I see a 0 through my first row I see do I see a 0 through my first row I see do I see a 0 in here yes so I will simply Mark a true in here yes so I will simply Mark a true in here yes so I will simply Mark a true in here correct now move on to the next in here correct now move on to the next in here correct now move on to the next row I do not see a 0 in here so I will row I do not see a 0 in here so I will row I do not see a 0 in here so I will mark this as false similarly for the mark this as false similarly for the mark this as false similarly for the third row and similarly for the fourth third row and similarly for the fourth third row and similarly for the fourth row now do the same exercise for each of row now do the same exercise for each of row now do the same exercise for each of the columns the columns the columns in the First Column I can see a 0 over in the First Column I can see a 0 over in the First Column I can see a 0 over here right so I will mark this value as here right so I will mark this value as here right so I will mark this value as true I cannot see a 0 in the second true I cannot see a 0 in the second true I cannot see a 0 in the second column so I mark it as pause no zero in column so I mark it as pause no zero in column so I mark it as pause no zero in the third column either and I can see the third column either and I can see the third column either and I can see the 0 in the fourth column over here so the 0 in the fourth column over here so the 0 in the fourth column over here so I marked this value as true correct I marked this value as true correct I marked this value as true correct now Things become very very easy what now Things become very very easy what now Things become very very easy what you will do is you will start to you will do is you will start to you will do is you will start to Traverse each element one by one and for Traverse each element one by one and for Traverse each element one by one and for each element you will just check do you each element you will just check do you each element you will just check do you find a true anywhere in the row or do find a true anywhere in the row or do find a true anywhere in the row or do you find a true anywhere in the column you find a true anywhere in the column you find a true anywhere in the column if you find a true what you're gonna do if you find a true what you're gonna do if you find a true what you're gonna do is you will replace this element with a is you will replace this element with a is you will replace this element with a 0 right 0 right 0 right so now move on to the second element so now move on to the second element so now move on to the second element you check its row you see a value true you check its row you see a value true you check its row you see a value true over here that means there was a zero over here that means there was a zero over here that means there was a zero somewhere so what I will do is I will somewhere so what I will do is I will somewhere so what I will do is I will simply replace this value with 0. simply replace this value with 0. simply replace this value with 0. now move on to the next value you see a now move on to the next value you see a now move on to the next value you see a true once again over here so Jeff true once again over here so Jeff true once again over here so Jeff replace this value with zero the next replace this value with zero the next replace this value with zero the next value is already 0 so move ahead value is already 0 so move ahead value is already 0 so move ahead now move on to the second row you see now move on to the second row you see now move on to the second row you see the element 3. check the Boolean value the element 3. check the Boolean value the element 3. check the Boolean value for its row this value is false it for its row this value is false it for its row this value is false it simply means that no 0 exists in the row simply means that no 0 exists in the row simply means that no 0 exists in the row you don't have to check it again so you don't have to check it again so you don't have to check it again so you're saving time over here and check you're saving time over here and check you're saving time over here and check if you find a true in the column value if you find a true in the column value if you find a true in the column value you find a true over here that means you find a true over here that means you find a true over here that means there is a zero so you need to just there is a zero so you need to just there is a zero so you need to just simply write down 0 over here now move simply write down 0 over here now move simply write down 0 over here now move on to the next value you see a 7. once on to the next value you see a 7. once on to the next value you see a 7. once again just check these two values if one again just check these two values if one again just check these two values if one of them is true that means there is a of them is true that means there is a of them is true that means there is a zero if both of them are false that zero if both of them are false that zero if both of them are false that means there is no zero in the entire row means there is no zero in the entire row means there is no zero in the entire row or in the entire column so if both of or in the entire column so if both of or in the entire column so if both of them are false just copy the value as it them are false just copy the value as it them are false just copy the value as it is is is so just keep on doing this for each so just keep on doing this for each so just keep on doing this for each value in the original Matrix and what value in the original Matrix and what value in the original Matrix and what we're going to do is you will replace we're going to do is you will replace we're going to do is you will replace the values as and when required the values as and when required the values as and when required ultimately your Matrix will start to ultimately your Matrix will start to ultimately your Matrix will start to look something like this look something like this look something like this and you can see this will be your answer and you can see this will be your answer and you can see this will be your answer correct so with this approach we also correct so with this approach we also correct so with this approach we also achieved two more outcomes first of all achieved two more outcomes first of all achieved two more outcomes first of all we saved a lot on time right because we we saved a lot on time right because we we saved a lot on time right because we are not iterating through the entire are not iterating through the entire are not iterating through the entire Matrix again and again and the second Matrix again and again and the second Matrix again and again and the second Advantage we got is we are doing all of Advantage we got is we are doing all of Advantage we got is we are doing all of this in place we are not taking an this in place we are not taking an this in place we are not taking an additional metrics to score some additional metrics to score some additional metrics to score some temporary rewards we are modifying the temporary rewards we are modifying the temporary rewards we are modifying the contents of this original Matrix right contents of this original Matrix right contents of this original Matrix right so we achieved two outcomes but we took so we achieved two outcomes but we took so we achieved two outcomes but we took some extra space to store this some extra space to store this some extra space to store this intermediate results right intermediate results right intermediate results right so that is one area where we can still so that is one area where we can still so that is one area where we can still optimize so how can we go about optimize so how can we go about optimize so how can we go about optimizing even this optimizing even this optimizing even this when you're trying to optimize you first when you're trying to optimize you first when you're trying to optimize you first have to identify what do you want to have to identify what do you want to have to identify what do you want to optimize in The Brute Force solution we optimize in The Brute Force solution we optimize in The Brute Force solution we were optimizing for time right hence we were optimizing for time right hence we were optimizing for time right hence we figured out a solution by taking a help figured out a solution by taking a help figured out a solution by taking a help of some extra array that can store our of some extra array that can store our of some extra array that can store our intermediate rewards correct now you intermediate rewards correct now you intermediate rewards correct now you want to optimize for the space that you want to optimize for the space that you want to optimize for the space that you are taking you take some extra space are taking you take some extra space are taking you take some extra space just to store all your intermediate just to store all your intermediate just to store all your intermediate results right and that is what you want results right and that is what you want results right and that is what you want to optimize so once again let us take up to optimize so once again let us take up to optimize so once again let us take up our CM example and we will try to our CM example and we will try to our CM example and we will try to optimize for space as well and there is optimize for space as well and there is optimize for space as well and there is a very neat little trick which you can a very neat little trick which you can a very neat little trick which you can use to optimize for your space use to optimize for your space use to optimize for your space so from our previous example we took so from our previous example we took so from our previous example we took some extra space to store intermediate some extra space to store intermediate some extra space to store intermediate results right what you can do over here results right what you can do over here results right what you can do over here is in this example you can use your is in this example you can use your is in this example you can use your first row of the Matrix and the First first row of the Matrix and the First first row of the Matrix and the First Column of your Matrix to store all of Column of your Matrix to store all of Column of your Matrix to store all of these similar results these similar results these similar results I'm going to show you how you can do it I'm going to show you how you can do it I'm going to show you how you can do it in just a little while in just a little while in just a little while so now what we're gonna do is just treat so now what we're gonna do is just treat so now what we're gonna do is just treat this inner Matrix as your sample Matrix this inner Matrix as your sample Matrix this inner Matrix as your sample Matrix and iterate over each row one by one so and iterate over each row one by one so and iterate over each row one by one so when you iterate over each row if you when you iterate over each row if you when you iterate over each row if you find a zero anywhere over here what find a zero anywhere over here what find a zero anywhere over here what we're gonna do is you will mark this we're gonna do is you will mark this we're gonna do is you will mark this first value as 0. and this simply means first value as 0. and this simply means first value as 0. and this simply means that the value of false and then you that the value of false and then you that the value of false and then you will be able to relate it to the will be able to relate it to the will be able to relate it to the previous example previous example previous example in a next row I do not find a 0 over in a next row I do not find a 0 over in a next row I do not find a 0 over here so let this be 1. in the next row here so let this be 1. in the next row here so let this be 1. in the next row once again I cannot find a zero full let once again I cannot find a zero full let once again I cannot find a zero full let this be 8. this be 8. this be 8. so when I went through my first row I so when I went through my first row I so when I went through my first row I found a 0 over here so what I'm gonna do found a 0 over here so what I'm gonna do found a 0 over here so what I'm gonna do is I will mark this value as 0 so once I is I will mark this value as 0 so once I is I will mark this value as 0 so once I mark this value as 0 I see a 0 over here mark this value as 0 I see a 0 over here mark this value as 0 I see a 0 over here right right right when you go through your second row you when you go through your second row you when you go through your second row you do not find your zero so do not do do not find your zero so do not do do not find your zero so do not do anything anything anything go through the third row and once again go through the third row and once again go through the third row and once again you do not find a zero so leave out this you do not find a zero so leave out this you do not find a zero so leave out this value value value now do the same thing for each column now do the same thing for each column now do the same thing for each column look at this column you do not find a look at this column you do not find a look at this column you do not find a zero so leave out this value zero so leave out this value zero so leave out this value go through this column you find a 0 over go through this column you find a 0 over go through this column you find a 0 over here right so replace this value with 0 here right so replace this value with 0 here right so replace this value with 0 and your Matrix should look something and your Matrix should look something and your Matrix should look something like this like this like this go through the third column and you do go through the third column and you do go through the third column and you do not find a zero so don't do anything not find a zero so don't do anything not find a zero so don't do anything with this cell yet right with this cell yet right with this cell yet right The Next Step will be to copy all the The Next Step will be to copy all the The Next Step will be to copy all the zeros that you already had in your first zeros that you already had in your first zeros that you already had in your first row and your First Column so I had two row and your First Column so I had two row and your First Column so I had two more zeros over here right so I will more zeros over here right so I will more zeros over here right so I will copy this 0 and I'm going to copy this 0 copy this 0 and I'm going to copy this 0 copy this 0 and I'm going to copy this 0 right you can see that some of these right you can see that some of these right you can see that some of these values are unchanged right but wait for values are unchanged right but wait for values are unchanged right but wait for it we will ultimately arrive at our it we will ultimately arrive at our it we will ultimately arrive at our answer answer answer now you have completed one iteration of now you have completed one iteration of now you have completed one iteration of your Matrix right in the second your Matrix right in the second your Matrix right in the second iteration once again start traversing iteration once again start traversing iteration once again start traversing each element one by one each element one by one each element one by one and this time you are going to follow and this time you are going to follow and this time you are going to follow the approach that we just took in our the approach that we just took in our the approach that we just took in our previous example previous example previous example if you're looking at this first element if you're looking at this first element if you're looking at this first element that is four just look at the column that is four just look at the column that is four just look at the column index and the row index if any of them index and the row index if any of them index and the row index if any of them is zero that means there is a 0 is zero that means there is a 0 is zero that means there is a 0 somewhere in the row or in the column so somewhere in the row or in the column so somewhere in the row or in the column so what I'm gonna do is I will replace this what I'm gonna do is I will replace this what I'm gonna do is I will replace this value as 0. value as 0. value as 0. now as soon as you see a 0 don't do now as soon as you see a 0 don't do now as soon as you see a 0 don't do anything about it because it is already anything about it because it is already anything about it because it is already a zero a zero a zero now move on to your next value that is 2 now move on to your next value that is 2 now move on to your next value that is 2 once again look at the first row and the once again look at the first row and the once again look at the first row and the First Column if you find a zero anywhere First Column if you find a zero anywhere First Column if you find a zero anywhere that means there was a zero somewhere so that means there was a zero somewhere so that means there was a zero somewhere so I'm gonna convert this value again to 0. I'm gonna convert this value again to 0. I'm gonna convert this value again to 0. move on to your next value that is 3. move on to your next value that is 3. move on to your next value that is 3. now look at the row index that is 1 that now look at the row index that is 1 that now look at the row index that is 1 that means there is no zero anywhere in the means there is no zero anywhere in the means there is no zero anywhere in the row look at the column that is one again row look at the column that is one again row look at the column that is one again that means there is no zero in the that means there is no zero in the that means there is no zero in the column answer so this value is going to column answer so this value is going to column answer so this value is going to remain unchanged and I will write down 3 remain unchanged and I will write down 3 remain unchanged and I will write down 3 over here right over here right over here right look at the next value 1. compare these look at the next value 1. compare these look at the next value 1. compare these two indexes you find a 0 so replace this two indexes you find a 0 so replace this two indexes you find a 0 so replace this value and put a 0 in here value and put a 0 in here value and put a 0 in here look at the next value 5. now compare look at the next value 5. now compare look at the next value 5. now compare these two values if you find a 0 so what these two values if you find a 0 so what these two values if you find a 0 so what I'm going to do is I will replace this 5 I'm going to do is I will replace this 5 I'm going to do is I will replace this 5 again with a 0. look at the next value again with a 0. look at the next value again with a 0. look at the next value seven and look at these two indexes seven and look at these two indexes seven and look at these two indexes eight and one none of them is zero so eight and one none of them is zero so eight and one none of them is zero so that means this value will be retained that means this value will be retained that means this value will be retained and it will be 7. the last two values and it will be 7. the last two values and it will be 7. the last two values will also be converted to a zero just will also be converted to a zero just will also be converted to a zero just try to do this as an exercise try to do this as an exercise try to do this as an exercise now you have completed 80 percent now you have completed 80 percent now you have completed 80 percent problem the did not iterate through them correct did not iterate through them correct to find out these values what you simply to find out these values what you simply to find out these values what you simply need to do is just look at the first row need to do is just look at the first row need to do is just look at the first row and First Column if you find a zero and First Column if you find a zero and First Column if you find a zero anywhere over there just convert all of anywhere over there just convert all of anywhere over there just convert all of these values to 0. in this case you can these values to 0. in this case you can these values to 0. in this case you can find a zero so I'm gonna simply write find a zero so I'm gonna simply write find a zero so I'm gonna simply write down 0 in my first row entirely and 0 in down 0 in my first row entirely and 0 in down 0 in my first row entirely and 0 in my first column my first column my first column and you already have all of these values and you already have all of these values and you already have all of these values right and that's it this will be your final and that's it this will be your final answer answer answer so we complete this problem in two steps so we complete this problem in two steps so we complete this problem in two steps basically right in the first step basically right in the first step basically right in the first step we took advantage of the first row and we took advantage of the first row and we took advantage of the first row and the First Column as an extra space where the First Column as an extra space where the First Column as an extra space where we could store our intermediate reverse we could store our intermediate reverse we could store our intermediate reverse right right right once we got these intermediate results once we got these intermediate results once we got these intermediate results we were able to fill in the rest of the we were able to fill in the rest of the we were able to fill in the rest of the Matrix correct and in the final step Matrix correct and in the final step Matrix correct and in the final step what did we do what did we do what did we do looked at our remaining first row and looked at our remaining first row and looked at our remaining first row and First Column and replace these values as First Column and replace these values as First Column and replace these values as required correct so you can see that we required correct so you can see that we required correct so you can see that we did not take any extra space that means did not take any extra space that means did not take any extra space that means in place and also we were also time in place and also we were also time in place and also we were also time efficient now let us quickly do a try efficient now let us quickly do a try efficient now let us quickly do a try run of the code and see how this works run of the code and see how this works run of the code and see how this works in action in action in action on the left side of your screen you have on the left side of your screen you have on the left side of your screen you have the actual code to implement this the actual code to implement this the actual code to implement this solution and on the right I have this solution and on the right I have this solution and on the right I have this sample Matrix with me that is passed in sample Matrix with me that is passed in sample Matrix with me that is passed in as an input parameter to the function as an input parameter to the function as an input parameter to the function set zeros oh and by the way this set zeros oh and by the way this set zeros oh and by the way this complete code and its test cases are complete code and its test cases are complete code and its test cases are also available on my GitHub profile you also available on my GitHub profile you also available on my GitHub profile you can find the link in the description can find the link in the description can find the link in the description below beginning ahead with that dry iron below beginning ahead with that dry iron below beginning ahead with that dry iron what is the first thing that we do first what is the first thing that we do first what is the first thing that we do first of all we create two Boolean variables of all we create two Boolean variables of all we create two Boolean variables that will Mark if you find a zero that will Mark if you find a zero that will Mark if you find a zero anywhere in the First Column or anywhere anywhere in the First Column or anywhere anywhere in the First Column or anywhere in the first row right but remember that in the first row right but remember that in the first row right but remember that we will use them at the very end right we will use them at the very end right we will use them at the very end right next what do we do we iterate through next what do we do we iterate through next what do we do we iterate through our array to set our markers in the our array to set our markers in the our array to set our markers in the first row and First Column right so when first row and First Column right so when first row and First Column right so when this Loop runs what will happen is it this Loop runs what will happen is it this Loop runs what will happen is it will look at the values in this inner will look at the values in this inner will look at the values in this inner Matrix and if it finds a 0 anywhere in Matrix and if it finds a 0 anywhere in Matrix and if it finds a 0 anywhere in any column it is going to replace this any column it is going to replace this any column it is going to replace this value with a 0. value with a 0. value with a 0. so in the second row as well you find a so in the second row as well you find a so in the second row as well you find a zero so this value will get replaced zero so this value will get replaced zero so this value will get replaced correct correct correct so right now what we have just done is so right now what we have just done is so right now what we have just done is we have determined the markers in our we have determined the markers in our we have determined the markers in our first column and in the first row now to first column and in the first row now to first column and in the first row now to move with the intermediate step what do move with the intermediate step what do move with the intermediate step what do we have to do we will replace our entire we have to do we will replace our entire we have to do we will replace our entire inner Matrix right and to do this we run inner Matrix right and to do this we run inner Matrix right and to do this we run a for Loop that will look at this inner a for Loop that will look at this inner a for Loop that will look at this inner Matrix and we'll compare these indexes Matrix and we'll compare these indexes Matrix and we'll compare these indexes as the markers as the markers as the markers if it finds a zero anywhere then all of if it finds a zero anywhere then all of if it finds a zero anywhere then all of these values will be marked as 0 and if these values will be marked as 0 and if these values will be marked as 0 and if it finds a 0 here all of these values it finds a 0 here all of these values it finds a 0 here all of these values will be marked as a zero correct will be marked as a zero correct will be marked as a zero correct so once this Loop ends we this value so once this Loop ends we this value so once this Loop ends we this value becomes 0 and all of these values will becomes 0 and all of these values will becomes 0 and all of these values will become 0. become 0. become 0. because you found a 0 here here and here because you found a 0 here here and here because you found a 0 here here and here right now moving ahead we are just right now moving ahead we are just right now moving ahead we are just remaining with our last remaining checks remaining with our last remaining checks remaining with our last remaining checks right and that was that if you find a 0 right and that was that if you find a 0 right and that was that if you find a 0 anywhere in the first row or anywhere in anywhere in the first row or anywhere in anywhere in the first row or anywhere in the First Column we do find a 0 over the First Column we do find a 0 over the First Column we do find a 0 over here right and these are marked by the here right and these are marked by the here right and these are marked by the first row and the First Column Boolean first row and the First Column Boolean first row and the First Column Boolean variables we already did set them first variables we already did set them first variables we already did set them first time we were iterating through our time we were iterating through our time we were iterating through our original Matrix correct and using this original Matrix correct and using this original Matrix correct and using this value we will replace our remaining value we will replace our remaining value we will replace our remaining elements to 0. elements to 0. elements to 0. so once this Loop ends your resultant so once this Loop ends your resultant so once this Loop ends your resultant Matrix will look something like this Matrix will look something like this Matrix will look something like this the time complexity of this solution the time complexity of this solution the time complexity of this solution turns out to be order of M cross n turns out to be order of M cross n turns out to be order of M cross n because you are traversing through the because you are traversing through the because you are traversing through the entire Matrix three times right and the entire Matrix three times right and the entire Matrix three times right and the space complexity of this solution will space complexity of this solution will space complexity of this solution will turn out to be order of 1 because you turn out to be order of 1 because you turn out to be order of 1 because you are not using any extra space and doing are not using any extra space and doing are not using any extra space and doing everything in place right everything in place right everything in place right I hope I was able to simplify the I hope I was able to simplify the I hope I was able to simplify the problem and its solution for you as per problem and its solution for you as per problem and its solution for you as per my final thoughts I just want to say my final thoughts I just want to say my final thoughts I just want to say that the most interesting bit about this that the most interesting bit about this that the most interesting bit about this problem is to do everything in place problem is to do everything in place problem is to do everything in place when you have to do something in place when you have to do something in place when you have to do something in place that means you cannot take any extra that means you cannot take any extra that means you cannot take any extra space sure it is perfectly all right if space sure it is perfectly all right if space sure it is perfectly all right if you're just taking one extra space to you're just taking one extra space to you're just taking one extra space to store maybe some temporary value and store maybe some temporary value and store maybe some temporary value and then use it for swapping that's then use it for swapping that's then use it for swapping that's perfectly fine but if you are taking an perfectly fine but if you are taking an perfectly fine but if you are taking an extra array of a temporary space that extra array of a temporary space that extra array of a temporary space that violates the concept of an In-Place violates the concept of an In-Place violates the concept of an In-Place technique so in place mechanisms are technique so in place mechanisms are technique so in place mechanisms are very handy in tight situations when very handy in tight situations when very handy in tight situations when you're limited by space and in scenarios you're limited by space and in scenarios you're limited by space and in scenarios where you're not allowed to write new where you're not allowed to write new where you're not allowed to write new files think about it there are also some files think about it there are also some files think about it there are also some sorting techniques which work in an sorting techniques which work in an sorting techniques which work in an In-Place manner so while going through In-Place manner so while going through In-Place manner so while going through your coding Journey have you found any your coding Journey have you found any your coding Journey have you found any other problems that worked in an other problems that worked in an other problems that worked in an In-Place manner what about the farting In-Place manner what about the farting In-Place manner what about the farting techniques how do they work can you find techniques how do they work can you find techniques how do they work can you find some instances that can be done in an some instances that can be done in an some instances that can be done in an In-Place technique while following this In-Place technique while following this In-Place technique while following this video did you face any problems tell me video did you face any problems tell me video did you face any problems tell me everything in the comment section below everything in the comment section below everything in the comment section below and I would love to discuss all of them and I would love to discuss all of them and I would love to discuss all of them with you on my website study with you on my website study with you on my website study algorithms.com I have also covered a algorithms.com I have also covered a algorithms.com I have also covered a section on in place techniques be sure section on in place techniques be sure section on in place techniques be sure to check it out as a reminder if you to check it out as a reminder if you to check it out as a reminder if you found this video helpful please do found this video helpful please do found this video helpful please do consider subscribing to my channel and consider subscribing to my channel and consider subscribing to my channel and share this video with your friends this share this video with your friends this share this video with your friends this motivates me to make more and more such motivates me to make more and more such motivates me to make more and more such videos where I can simplify programming videos where I can simplify programming videos where I can simplify programming for you also let me know what problems for you also let me know what problems for you also let me know what problems do you want me to follow next until then do you want me to follow next until then do you want me to follow next until then see ya",
+  "segments": [
+    {
+      "start": 2.03,
+      "duration": 0,
+      "text": "in the spirit of learning continuously"
+    },
+    {
+      "start": 2.04,
+      "duration": 0,
+      "text": "in the spirit of learning continuously sometimes you will encounter problems"
+    },
+    {
+      "start": 4.43,
+      "duration": 0,
+      "text": "sometimes you will encounter problems"
+    },
+    {
+      "start": 4.44,
+      "duration": 0,
+      "text": "sometimes you will encounter problems that do not test your coding skills"
+    },
+    {
+      "start": 6.65,
+      "duration": 0,
+      "text": "that do not test your coding skills"
+    },
+    {
+      "start": 6.66,
+      "duration": 0,
+      "text": "that do not test your coding skills primarily it does not matter how well do"
+    },
+    {
+      "start": 9.29,
+      "duration": 0,
+      "text": "primarily it does not matter how well do"
+    },
+    {
+      "start": 9.3,
+      "duration": 0,
+      "text": "primarily it does not matter how well do you know data structures or how good of"
+    },
+    {
+      "start": 11.57,
+      "duration": 0,
+      "text": "you know data structures or how good of"
+    },
+    {
+      "start": 11.58,
+      "duration": 0,
+      "text": "you know data structures or how good of a code you can write"
+    },
+    {
+      "start": 12.95,
+      "duration": 0,
+      "text": "a code you can write"
+    },
+    {
+      "start": 12.96,
+      "duration": 0,
+      "text": "a code you can write sometimes it is just about the logic you"
+    },
+    {
+      "start": 15.709,
+      "duration": 0,
+      "text": "sometimes it is just about the logic you"
+    },
+    {
+      "start": 15.719,
+      "duration": 0,
+      "text": "sometimes it is just about the logic you are taking and how are you solving a"
+    },
+    {
+      "start": 18.349,
+      "duration": 0,
+      "text": "are taking and how are you solving a"
+    },
+    {
+      "start": 18.359,
+      "duration": 0,
+      "text": "are taking and how are you solving a problem that means we are testing out"
+    },
+    {
+      "start": 20.33,
+      "duration": 0,
+      "text": "problem that means we are testing out"
+    },
+    {
+      "start": 20.34,
+      "duration": 0,
+      "text": "problem that means we are testing out your problem solving skills once the"
+    },
+    {
+      "start": 22.49,
+      "duration": 0,
+      "text": "your problem solving skills once the"
+    },
+    {
+      "start": 22.5,
+      "duration": 0,
+      "text": "your problem solving skills once the problem is set zeros in a matrix on lead"
+    },
+    {
+      "start": 24.71,
+      "duration": 0,
+      "text": "problem is set zeros in a matrix on lead"
+    },
+    {
+      "start": 24.72,
+      "duration": 0,
+      "text": "problem is set zeros in a matrix on lead code so you're given a matrix and you"
+    },
+    {
+      "start": 27.89,
+      "duration": 0,
+      "text": "code so you're given a matrix and you"
+    },
+    {
+      "start": 27.9,
+      "duration": 0,
+      "text": "code so you're given a matrix and you have to set zeros in rows and columns"
+    },
+    {
+      "start": 29.87,
+      "duration": 0,
+      "text": "have to set zeros in rows and columns"
+    },
+    {
+      "start": 29.88,
+      "duration": 0,
+      "text": "have to set zeros in rows and columns based on a certain condition correct let"
+    },
+    {
+      "start": 32.45,
+      "duration": 0,
+      "text": "based on a certain condition correct let"
+    },
+    {
+      "start": 32.46,
+      "duration": 0,
+      "text": "based on a certain condition correct let us see what we can do about it Hello"
+    },
+    {
+      "start": 34.13,
+      "duration": 0,
+      "text": "us see what we can do about it Hello"
+    },
+    {
+      "start": 34.14,
+      "duration": 0,
+      "text": "us see what we can do about it Hello friends welcome back to my Channel first"
+    },
+    {
+      "start": 36.47,
+      "duration": 0,
+      "text": "friends welcome back to my Channel first"
+    },
+    {
+      "start": 36.48,
+      "duration": 0,
+      "text": "friends welcome back to my Channel first I will explain you the problem statement"
+    },
+    {
+      "start": 38.209,
+      "duration": 0,
+      "text": "I will explain you the problem statement"
+    },
+    {
+      "start": 38.219,
+      "duration": 0,
+      "text": "I will explain you the problem statement and we will look at some sample test"
+    },
+    {
+      "start": 39.53,
+      "duration": 0,
+      "text": "and we will look at some sample test"
+    },
+    {
+      "start": 39.54,
+      "duration": 0,
+      "text": "and we will look at some sample test cases going forward we will try to"
+    },
+    {
+      "start": 42.049,
+      "duration": 0,
+      "text": "cases going forward we will try to"
+    },
+    {
+      "start": 42.059,
+      "duration": 0,
+      "text": "cases going forward we will try to approach this problem in a Brute Force"
+    },
+    {
+      "start": 43.79,
+      "duration": 0,
+      "text": "approach this problem in a Brute Force"
+    },
+    {
+      "start": 43.8,
+      "duration": 0,
+      "text": "approach this problem in a Brute Force way and see its limitations"
+    },
+    {
+      "start": 45.77,
+      "duration": 0,
+      "text": "way and see its limitations"
+    },
+    {
+      "start": 45.78,
+      "duration": 0,
+      "text": "way and see its limitations then we are gonna optimize it step by"
+    },
+    {
+      "start": 48.29,
+      "duration": 0,
+      "text": "then we are gonna optimize it step by"
+    },
+    {
+      "start": 48.3,
+      "duration": 0,
+      "text": "then we are gonna optimize it step by step first we will optimize it according"
+    },
+    {
+      "start": 50.51,
+      "duration": 0,
+      "text": "step first we will optimize it according"
+    },
+    {
+      "start": 50.52,
+      "duration": 0,
+      "text": "step first we will optimize it according to time and then we are going to"
+    },
+    {
+      "start": 51.83,
+      "duration": 0,
+      "text": "to time and then we are going to"
+    },
+    {
+      "start": 51.84,
+      "duration": 0,
+      "text": "to time and then we are going to optimize it according to space after all"
+    },
+    {
+      "start": 54.11,
+      "duration": 0,
+      "text": "optimize it according to space after all"
+    },
+    {
+      "start": 54.12,
+      "duration": 0,
+      "text": "optimize it according to space after all of this we will also do a diagram of the"
+    },
+    {
+      "start": 55.91,
+      "duration": 0,
+      "text": "of this we will also do a diagram of the"
+    },
+    {
+      "start": 55.92,
+      "duration": 0,
+      "text": "of this we will also do a diagram of the code so that you can understand how all"
+    },
+    {
+      "start": 57.29,
+      "duration": 0,
+      "text": "code so that you can understand how all"
+    },
+    {
+      "start": 57.3,
+      "duration": 0,
+      "text": "code so that you can understand how all of this actually works in action without"
+    },
+    {
+      "start": 59.09,
+      "duration": 0,
+      "text": "of this actually works in action without"
+    },
+    {
+      "start": 59.1,
+      "duration": 0,
+      "text": "of this actually works in action without further Ado let's get started"
+    },
+    {
+      "start": 61.19,
+      "duration": 0,
+      "text": "further Ado let's get started"
+    },
+    {
+      "start": 61.2,
+      "duration": 0,
+      "text": "further Ado let's get started [Music]"
+    },
+    {
+      "start": 64.009,
+      "duration": 0,
+      "text": "[Music]"
+    },
+    {
+      "start": 64.019,
+      "duration": 0,
+      "text": "[Music] first of all let's make sure that we"
+    },
+    {
+      "start": 66.17,
+      "duration": 0,
+      "text": "first of all let's make sure that we"
+    },
+    {
+      "start": 66.18,
+      "duration": 0,
+      "text": "first of all let's make sure that we understand the problem statement"
+    },
+    {
+      "start": 67.25,
+      "duration": 0,
+      "text": "understand the problem statement"
+    },
+    {
+      "start": 67.26,
+      "duration": 0,
+      "text": "understand the problem statement correctly in this problem you are given"
+    },
+    {
+      "start": 69.71000000000001,
+      "duration": 0,
+      "text": "correctly in this problem you are given"
+    },
+    {
+      "start": 69.72,
+      "duration": 0,
+      "text": "correctly in this problem you are given a m cross n Matrix that has some"
+    },
+    {
+      "start": 71.69,
+      "duration": 0,
+      "text": "a m cross n Matrix that has some"
+    },
+    {
+      "start": 71.7,
+      "duration": 0,
+      "text": "a m cross n Matrix that has some integers right now you have to Output a"
+    },
+    {
+      "start": 75.35,
+      "duration": 0,
+      "text": "integers right now you have to Output a"
+    },
+    {
+      "start": 75.36,
+      "duration": 0,
+      "text": "integers right now you have to Output a resultant Matrix such that if any"
+    },
+    {
+      "start": 77.75,
+      "duration": 0,
+      "text": "resultant Matrix such that if any"
+    },
+    {
+      "start": 77.76,
+      "duration": 0,
+      "text": "resultant Matrix such that if any element is 0 you have to convert all the"
+    },
+    {
+      "start": 80.69,
+      "duration": 0,
+      "text": "element is 0 you have to convert all the"
+    },
+    {
+      "start": 80.7,
+      "duration": 0,
+      "text": "element is 0 you have to convert all the other elements in the same row and the"
+    },
+    {
+      "start": 82.789,
+      "duration": 0,
+      "text": "other elements in the same row and the"
+    },
+    {
+      "start": 82.799,
+      "duration": 0,
+      "text": "other elements in the same row and the column to 0 as well so what does this"
+    },
+    {
+      "start": 85.60900000000001,
+      "duration": 0,
+      "text": "column to 0 as well so what does this"
+    },
+    {
+      "start": 85.619,
+      "duration": 0,
+      "text": "column to 0 as well so what does this actually mean let us look at our first"
+    },
+    {
+      "start": 87.23,
+      "duration": 0,
+      "text": "actually mean let us look at our first"
+    },
+    {
+      "start": 87.24,
+      "duration": 0,
+      "text": "actually mean let us look at our first test case"
+    },
+    {
+      "start": 88.31,
+      "duration": 0,
+      "text": "test case"
+    },
+    {
+      "start": 88.32,
+      "duration": 0,
+      "text": "test case so you are given this Matrix right and"
+    },
+    {
+      "start": 91.67,
+      "duration": 0,
+      "text": "so you are given this Matrix right and"
+    },
+    {
+      "start": 91.68,
+      "duration": 0,
+      "text": "so you are given this Matrix right and this has some integers according to the"
+    },
+    {
+      "start": 94.13,
+      "duration": 0,
+      "text": "this has some integers according to the"
+    },
+    {
+      "start": 94.14,
+      "duration": 0,
+      "text": "this has some integers according to the problem statement if you find any 0 in"
+    },
+    {
+      "start": 96.41,
+      "duration": 0,
+      "text": "problem statement if you find any 0 in"
+    },
+    {
+      "start": 96.42,
+      "duration": 0,
+      "text": "problem statement if you find any 0 in The Matrix then you need to convert all"
+    },
+    {
+      "start": 99.469,
+      "duration": 0,
+      "text": "The Matrix then you need to convert all"
+    },
+    {
+      "start": 99.479,
+      "duration": 0,
+      "text": "The Matrix then you need to convert all the other elements in the same row and"
+    },
+    {
+      "start": 101.749,
+      "duration": 0,
+      "text": "the other elements in the same row and"
+    },
+    {
+      "start": 101.759,
+      "duration": 0,
+      "text": "the other elements in the same row and in the same column to 0 as well right so"
+    },
+    {
+      "start": 105.289,
+      "duration": 0,
+      "text": "in the same column to 0 as well right so"
+    },
+    {
+      "start": 105.299,
+      "duration": 0,
+      "text": "in the same column to 0 as well right so for this particular test case your"
+    },
+    {
+      "start": 107.33,
+      "duration": 0,
+      "text": "for this particular test case your"
+    },
+    {
+      "start": 107.34,
+      "duration": 0,
+      "text": "for this particular test case your resultant Matrix will look something"
+    },
+    {
+      "start": 108.83,
+      "duration": 0,
+      "text": "resultant Matrix will look something"
+    },
+    {
+      "start": 108.84,
+      "duration": 0,
+      "text": "resultant Matrix will look something like this correct"
+    },
+    {
+      "start": 111.10900000000001,
+      "duration": 0,
+      "text": "like this correct"
+    },
+    {
+      "start": 111.119,
+      "duration": 0,
+      "text": "like this correct similarly let us look at our test case"
+    },
+    {
+      "start": 113.03,
+      "duration": 0,
+      "text": "similarly let us look at our test case"
+    },
+    {
+      "start": 113.03999999999999,
+      "duration": 0,
+      "text": "similarly let us look at our test case number two in a test case number two"
+    },
+    {
+      "start": 115.13,
+      "duration": 0,
+      "text": "number two in a test case number two"
+    },
+    {
+      "start": 115.14,
+      "duration": 0,
+      "text": "number two in a test case number two once again we have a very big Matrix"
+    },
+    {
+      "start": 117.22999999999999,
+      "duration": 0,
+      "text": "once again we have a very big Matrix"
+    },
+    {
+      "start": 117.24000000000001,
+      "duration": 0,
+      "text": "once again we have a very big Matrix right and if you check the zeros I have"
+    },
+    {
+      "start": 120.83,
+      "duration": 0,
+      "text": "right and if you check the zeros I have"
+    },
+    {
+      "start": 120.84,
+      "duration": 0,
+      "text": "right and if you check the zeros I have two zeros in here"
+    },
+    {
+      "start": 122.51,
+      "duration": 0,
+      "text": "two zeros in here"
+    },
+    {
+      "start": 122.52,
+      "duration": 0,
+      "text": "two zeros in here what I need to do is I need to convert"
+    },
+    {
+      "start": 125.389,
+      "duration": 0,
+      "text": "what I need to do is I need to convert"
+    },
+    {
+      "start": 125.399,
+      "duration": 0,
+      "text": "what I need to do is I need to convert all the other elements in the same"
+    },
+    {
+      "start": 127.249,
+      "duration": 0,
+      "text": "all the other elements in the same"
+    },
+    {
+      "start": 127.259,
+      "duration": 0,
+      "text": "all the other elements in the same column and in the same row two zeros so"
+    },
+    {
+      "start": 130.85,
+      "duration": 0,
+      "text": "column and in the same row two zeros so"
+    },
+    {
+      "start": 130.86,
+      "duration": 0,
+      "text": "column and in the same row two zeros so for a second test case this Matrix will"
+    },
+    {
+      "start": 133.25,
+      "duration": 0,
+      "text": "for a second test case this Matrix will"
+    },
+    {
+      "start": 133.26,
+      "duration": 0,
+      "text": "for a second test case this Matrix will be our answer right"
+    },
+    {
+      "start": 135.11,
+      "duration": 0,
+      "text": "be our answer right"
+    },
+    {
+      "start": 135.12,
+      "duration": 0,
+      "text": "be our answer right so this is what you have to do primarily"
+    },
+    {
+      "start": 137.089,
+      "duration": 0,
+      "text": "so this is what you have to do primarily"
+    },
+    {
+      "start": 137.099,
+      "duration": 0,
+      "text": "so this is what you have to do primarily in this problem however there is one"
+    },
+    {
+      "start": 139.309,
+      "duration": 0,
+      "text": "in this problem however there is one"
+    },
+    {
+      "start": 139.319,
+      "duration": 0,
+      "text": "in this problem however there is one challenge the only challenge in this"
+    },
+    {
+      "start": 141.22899999999998,
+      "duration": 0,
+      "text": "challenge the only challenge in this"
+    },
+    {
+      "start": 141.239,
+      "duration": 0,
+      "text": "challenge the only challenge in this problem is can you do all of this in"
+    },
+    {
+      "start": 143.93,
+      "duration": 0,
+      "text": "problem is can you do all of this in"
+    },
+    {
+      "start": 143.94,
+      "duration": 0,
+      "text": "problem is can you do all of this in place"
+    },
+    {
+      "start": 144.77,
+      "duration": 0,
+      "text": "place"
+    },
+    {
+      "start": 144.78,
+      "duration": 0,
+      "text": "place in place simply means that you are not"
+    },
+    {
+      "start": 147.35,
+      "duration": 0,
+      "text": "in place simply means that you are not"
+    },
+    {
+      "start": 147.36,
+      "duration": 0,
+      "text": "in place simply means that you are not allowed to take any extra space to"
+    },
+    {
+      "start": 149.63,
+      "duration": 0,
+      "text": "allowed to take any extra space to"
+    },
+    {
+      "start": 149.64,
+      "duration": 0,
+      "text": "allowed to take any extra space to arrive at your answer"
+    },
+    {
+      "start": 151.309,
+      "duration": 0,
+      "text": "arrive at your answer"
+    },
+    {
+      "start": 151.319,
+      "duration": 0,
+      "text": "arrive at your answer for now if you feel that you have"
+    },
+    {
+      "start": 152.99,
+      "duration": 0,
+      "text": "for now if you feel that you have"
+    },
+    {
+      "start": 153.0,
+      "duration": 0,
+      "text": "for now if you feel that you have understood the problem statement even"
+    },
+    {
+      "start": 154.43,
+      "duration": 0,
+      "text": "understood the problem statement even"
+    },
+    {
+      "start": 154.44,
+      "duration": 0,
+      "text": "understood the problem statement even better feel free to try it out first"
+    },
+    {
+      "start": 156.29,
+      "duration": 0,
+      "text": "better feel free to try it out first"
+    },
+    {
+      "start": 156.3,
+      "duration": 0,
+      "text": "better feel free to try it out first otherwise let us type into the solution"
+    },
+    {
+      "start": 159.11,
+      "duration": 0,
+      "text": "otherwise let us type into the solution"
+    },
+    {
+      "start": 159.12,
+      "duration": 0,
+      "text": "otherwise let us type into the solution a good developer will always try to come"
+    },
+    {
+      "start": 161.39,
+      "duration": 0,
+      "text": "a good developer will always try to come"
+    },
+    {
+      "start": 161.4,
+      "duration": 0,
+      "text": "a good developer will always try to come up with a Brute Force solution first"
+    },
+    {
+      "start": 162.65,
+      "duration": 0,
+      "text": "up with a Brute Force solution first"
+    },
+    {
+      "start": 162.66,
+      "duration": 0,
+      "text": "up with a Brute Force solution first because then he can verify that hey a"
+    },
+    {
+      "start": 165.29,
+      "duration": 0,
+      "text": "because then he can verify that hey a"
+    },
+    {
+      "start": 165.3,
+      "duration": 0,
+      "text": "because then he can verify that hey a solution to a problem exists so what is"
+    },
+    {
+      "start": 167.809,
+      "duration": 0,
+      "text": "solution to a problem exists so what is"
+    },
+    {
+      "start": 167.81900000000002,
+      "duration": 0,
+      "text": "solution to a problem exists so what is the most naive way that you can approach"
+    },
+    {
+      "start": 169.43,
+      "duration": 0,
+      "text": "the most naive way that you can approach"
+    },
+    {
+      "start": 169.44,
+      "duration": 0,
+      "text": "the most naive way that you can approach this problem"
+    },
+    {
+      "start": 170.39,
+      "duration": 0,
+      "text": "this problem"
+    },
+    {
+      "start": 170.4,
+      "duration": 0,
+      "text": "this problem let us say you are given this sample"
+    },
+    {
+      "start": 172.07,
+      "duration": 0,
+      "text": "let us say you are given this sample"
+    },
+    {
+      "start": 172.07999999999998,
+      "duration": 0,
+      "text": "let us say you are given this sample Matrix right and I have to find out a"
+    },
+    {
+      "start": 175.13,
+      "duration": 0,
+      "text": "Matrix right and I have to find out a"
+    },
+    {
+      "start": 175.14,
+      "duration": 0,
+      "text": "Matrix right and I have to find out a resultant Matrix"
+    },
+    {
+      "start": 176.449,
+      "duration": 0,
+      "text": "resultant Matrix"
+    },
+    {
+      "start": 176.459,
+      "duration": 0,
+      "text": "resultant Matrix the first way could be that okay I make"
+    },
+    {
+      "start": 178.97,
+      "duration": 0,
+      "text": "the first way could be that okay I make"
+    },
+    {
+      "start": 178.98,
+      "duration": 0,
+      "text": "the first way could be that okay I make an extra Matrix where I will store all"
+    },
+    {
+      "start": 181.309,
+      "duration": 0,
+      "text": "an extra Matrix where I will store all"
+    },
+    {
+      "start": 181.319,
+      "duration": 0,
+      "text": "an extra Matrix where I will store all of my temporary results right and then"
+    },
+    {
+      "start": 183.77,
+      "duration": 0,
+      "text": "of my temporary results right and then"
+    },
+    {
+      "start": 183.78,
+      "duration": 0,
+      "text": "of my temporary results right and then what I'm going to do is I will Traverse"
+    },
+    {
+      "start": 185.75,
+      "duration": 0,
+      "text": "what I'm going to do is I will Traverse"
+    },
+    {
+      "start": 185.76,
+      "duration": 0,
+      "text": "what I'm going to do is I will Traverse each element one by one"
+    },
+    {
+      "start": 187.85,
+      "duration": 0,
+      "text": "each element one by one"
+    },
+    {
+      "start": 187.86,
+      "duration": 0,
+      "text": "each element one by one if an element is 0 what I can do is I"
+    },
+    {
+      "start": 190.49,
+      "duration": 0,
+      "text": "if an element is 0 what I can do is I"
+    },
+    {
+      "start": 190.5,
+      "duration": 0,
+      "text": "if an element is 0 what I can do is I can simply copy it in my new Matrix"
+    },
+    {
+      "start": 192.11,
+      "duration": 0,
+      "text": "can simply copy it in my new Matrix"
+    },
+    {
+      "start": 192.12,
+      "duration": 0,
+      "text": "can simply copy it in my new Matrix right"
+    },
+    {
+      "start": 193.25,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 193.26,
+      "duration": 0,
+      "text": "right next when I move to the second element I"
+    },
+    {
+      "start": 196.309,
+      "duration": 0,
+      "text": "next when I move to the second element I"
+    },
+    {
+      "start": 196.319,
+      "duration": 0,
+      "text": "next when I move to the second element I will just check if I find a 0 in the"
+    },
+    {
+      "start": 198.77,
+      "duration": 0,
+      "text": "will just check if I find a 0 in the"
+    },
+    {
+      "start": 198.78,
+      "duration": 0,
+      "text": "will just check if I find a 0 in the same row if yes I will simply write down"
+    },
+    {
+      "start": 201.649,
+      "duration": 0,
+      "text": "same row if yes I will simply write down"
+    },
+    {
+      "start": 201.659,
+      "duration": 0,
+      "text": "same row if yes I will simply write down this element as 0 similarly I will go on"
+    },
+    {
+      "start": 204.649,
+      "duration": 0,
+      "text": "this element as 0 similarly I will go on"
+    },
+    {
+      "start": 204.659,
+      "duration": 0,
+      "text": "this element as 0 similarly I will go on to my next element and once again I"
+    },
+    {
+      "start": 206.50900000000001,
+      "duration": 0,
+      "text": "to my next element and once again I"
+    },
+    {
+      "start": 206.519,
+      "duration": 0,
+      "text": "to my next element and once again I check my row I find a 0 over here so"
+    },
+    {
+      "start": 208.85,
+      "duration": 0,
+      "text": "check my row I find a 0 over here so"
+    },
+    {
+      "start": 208.86,
+      "duration": 0,
+      "text": "check my row I find a 0 over here so okay I will once again write a 0 and"
+    },
+    {
+      "start": 211.25,
+      "duration": 0,
+      "text": "okay I will once again write a 0 and"
+    },
+    {
+      "start": 211.26,
+      "duration": 0,
+      "text": "okay I will once again write a 0 and then I can copy the 0 straight away to"
+    },
+    {
+      "start": 213.35,
+      "duration": 0,
+      "text": "then I can copy the 0 straight away to"
+    },
+    {
+      "start": 213.36,
+      "duration": 0,
+      "text": "then I can copy the 0 straight away to my new Matrix"
+    },
+    {
+      "start": 215.21,
+      "duration": 0,
+      "text": "my new Matrix"
+    },
+    {
+      "start": 215.22,
+      "duration": 0,
+      "text": "my new Matrix so this is how you populate one row"
+    },
+    {
+      "start": 217.369,
+      "duration": 0,
+      "text": "so this is how you populate one row"
+    },
+    {
+      "start": 217.379,
+      "duration": 0,
+      "text": "so this is how you populate one row similarly you can go over each column as"
+    },
+    {
+      "start": 219.949,
+      "duration": 0,
+      "text": "similarly you can go over each column as"
+    },
+    {
+      "start": 219.959,
+      "duration": 0,
+      "text": "similarly you can go over each column as well you will look at the next element 3"
+    },
+    {
+      "start": 222.05,
+      "duration": 0,
+      "text": "well you will look at the next element 3"
+    },
+    {
+      "start": 222.06,
+      "duration": 0,
+      "text": "well you will look at the next element 3 right you check if you find a 0 anywhere"
+    },
+    {
+      "start": 225.22899999999998,
+      "duration": 0,
+      "text": "right you check if you find a 0 anywhere"
+    },
+    {
+      "start": 225.239,
+      "duration": 0,
+      "text": "right you check if you find a 0 anywhere in the row no"
+    },
+    {
+      "start": 226.72899999999998,
+      "duration": 0,
+      "text": "in the row no"
+    },
+    {
+      "start": 226.739,
+      "duration": 0,
+      "text": "in the row no do you find a zero anywhere in the"
+    },
+    {
+      "start": 228.47,
+      "duration": 0,
+      "text": "do you find a zero anywhere in the"
+    },
+    {
+      "start": 228.48,
+      "duration": 0,
+      "text": "do you find a zero anywhere in the column yes so what you simply do is you"
+    },
+    {
+      "start": 231.589,
+      "duration": 0,
+      "text": "column yes so what you simply do is you"
+    },
+    {
+      "start": 231.599,
+      "duration": 0,
+      "text": "column yes so what you simply do is you will write down a 0 over here and then"
+    },
+    {
+      "start": 233.57,
+      "duration": 0,
+      "text": "will write down a 0 over here and then"
+    },
+    {
+      "start": 233.57999999999998,
+      "duration": 0,
+      "text": "will write down a 0 over here and then move on to your next element"
+    },
+    {
+      "start": 235.43,
+      "duration": 0,
+      "text": "move on to your next element"
+    },
+    {
+      "start": 235.44,
+      "duration": 0,
+      "text": "move on to your next element once this Matrix is filled"
+    },
+    {
+      "start": 238.19,
+      "duration": 0,
+      "text": "once this Matrix is filled"
+    },
+    {
+      "start": 238.2,
+      "duration": 0,
+      "text": "once this Matrix is filled it will look something like this correct"
+    },
+    {
+      "start": 240.41,
+      "duration": 0,
+      "text": "it will look something like this correct"
+    },
+    {
+      "start": 240.42,
+      "duration": 0,
+      "text": "it will look something like this correct and what you can do is you can simply"
+    },
+    {
+      "start": 242.869,
+      "duration": 0,
+      "text": "and what you can do is you can simply"
+    },
+    {
+      "start": 242.879,
+      "duration": 0,
+      "text": "and what you can do is you can simply copy all of these elements back to your"
+    },
+    {
+      "start": 245.27,
+      "duration": 0,
+      "text": "copy all of these elements back to your"
+    },
+    {
+      "start": 245.28,
+      "duration": 0,
+      "text": "copy all of these elements back to your original Matrix or you can return this"
+    },
+    {
+      "start": 247.369,
+      "duration": 0,
+      "text": "original Matrix or you can return this"
+    },
+    {
+      "start": 247.379,
+      "duration": 0,
+      "text": "original Matrix or you can return this new Matrix right and this solves your"
+    },
+    {
+      "start": 249.89,
+      "duration": 0,
+      "text": "new Matrix right and this solves your"
+    },
+    {
+      "start": 249.9,
+      "duration": 0,
+      "text": "new Matrix right and this solves your purpose this is the correct answer but"
+    },
+    {
+      "start": 252.35,
+      "duration": 0,
+      "text": "purpose this is the correct answer but"
+    },
+    {
+      "start": 252.36,
+      "duration": 0,
+      "text": "purpose this is the correct answer but do you see the problem with this"
+    },
+    {
+      "start": 253.67,
+      "duration": 0,
+      "text": "do you see the problem with this"
+    },
+    {
+      "start": 253.68,
+      "duration": 0,
+      "text": "do you see the problem with this approach in this approach to identify"
+    },
+    {
+      "start": 256.43,
+      "duration": 0,
+      "text": "approach in this approach to identify"
+    },
+    {
+      "start": 256.44,
+      "duration": 0,
+      "text": "approach in this approach to identify the state of my new element I have to"
+    },
+    {
+      "start": 259.25,
+      "duration": 0,
+      "text": "the state of my new element I have to"
+    },
+    {
+      "start": 259.26,
+      "duration": 0,
+      "text": "the state of my new element I have to Traverse the entire row and all the"
+    },
+    {
+      "start": 261.17,
+      "duration": 0,
+      "text": "Traverse the entire row and all the"
+    },
+    {
+      "start": 261.18,
+      "duration": 0,
+      "text": "Traverse the entire row and all the columns again and again correct for"
+    },
+    {
+      "start": 263.27,
+      "duration": 0,
+      "text": "columns again and again correct for"
+    },
+    {
+      "start": 263.28,
+      "duration": 0,
+      "text": "columns again and again correct for every element you will have to Traverse"
+    },
+    {
+      "start": 264.83,
+      "duration": 0,
+      "text": "every element you will have to Traverse"
+    },
+    {
+      "start": 264.84,
+      "duration": 0,
+      "text": "every element you will have to Traverse the row and then look at the column"
+    },
+    {
+      "start": 266.39,
+      "duration": 0,
+      "text": "the row and then look at the column"
+    },
+    {
+      "start": 266.4,
+      "duration": 0,
+      "text": "the row and then look at the column right so this ends up taking a lot of"
+    },
+    {
+      "start": 269.03,
+      "duration": 0,
+      "text": "right so this ends up taking a lot of"
+    },
+    {
+      "start": 269.04,
+      "duration": 0,
+      "text": "right so this ends up taking a lot of time hence this is not a divide solution"
+    },
+    {
+      "start": 271.43,
+      "duration": 0,
+      "text": "time hence this is not a divide solution"
+    },
+    {
+      "start": 271.44,
+      "duration": 0,
+      "text": "time hence this is not a divide solution what can we do about it let us try to"
+    },
+    {
+      "start": 274.31,
+      "duration": 0,
+      "text": "what can we do about it let us try to"
+    },
+    {
+      "start": 274.32,
+      "duration": 0,
+      "text": "what can we do about it let us try to start optimizing it"
+    },
+    {
+      "start": 276.469,
+      "duration": 0,
+      "text": "start optimizing it"
+    },
+    {
+      "start": 276.479,
+      "duration": 0,
+      "text": "start optimizing it cool to begin our optimization Journey"
+    },
+    {
+      "start": 278.87,
+      "duration": 0,
+      "text": "cool to begin our optimization Journey"
+    },
+    {
+      "start": 278.88,
+      "duration": 0,
+      "text": "cool to begin our optimization Journey once again I take up the same test case"
+    },
+    {
+      "start": 281.03,
+      "duration": 0,
+      "text": "once again I take up the same test case"
+    },
+    {
+      "start": 281.04,
+      "duration": 0,
+      "text": "once again I take up the same test case right and in a Brute Force solution what"
+    },
+    {
+      "start": 284.27,
+      "duration": 0,
+      "text": "right and in a Brute Force solution what"
+    },
+    {
+      "start": 284.28,
+      "duration": 0,
+      "text": "right and in a Brute Force solution what was taking up the maximum time we took a"
+    },
+    {
+      "start": 286.85,
+      "duration": 0,
+      "text": "was taking up the maximum time we took a"
+    },
+    {
+      "start": 286.86,
+      "duration": 0,
+      "text": "was taking up the maximum time we took a lot of time traversing through all the"
+    },
+    {
+      "start": 288.71,
+      "duration": 0,
+      "text": "lot of time traversing through all the"
+    },
+    {
+      "start": 288.72,
+      "duration": 0,
+      "text": "lot of time traversing through all the roof again and again right just to"
+    },
+    {
+      "start": 291.05,
+      "duration": 0,
+      "text": "roof again and again right just to"
+    },
+    {
+      "start": 291.06,
+      "duration": 0,
+      "text": "roof again and again right just to determine if we have any zero in there"
+    },
+    {
+      "start": 293.27,
+      "duration": 0,
+      "text": "determine if we have any zero in there"
+    },
+    {
+      "start": 293.28,
+      "duration": 0,
+      "text": "determine if we have any zero in there and we did the same for columns"
+    },
+    {
+      "start": 296.03,
+      "duration": 0,
+      "text": "and we did the same for columns"
+    },
+    {
+      "start": 296.04,
+      "duration": 0,
+      "text": "and we did the same for columns so you should try to think around that"
+    },
+    {
+      "start": 297.89,
+      "duration": 0,
+      "text": "so you should try to think around that"
+    },
+    {
+      "start": 297.9,
+      "duration": 0,
+      "text": "so you should try to think around that you need to find a way first that you"
+    },
+    {
+      "start": 300.29,
+      "duration": 0,
+      "text": "you need to find a way first that you"
+    },
+    {
+      "start": 300.3,
+      "duration": 0,
+      "text": "you need to find a way first that you can store that revert and you're not"
+    },
+    {
+      "start": 301.85,
+      "duration": 0,
+      "text": "can store that revert and you're not"
+    },
+    {
+      "start": 301.86,
+      "duration": 0,
+      "text": "can store that revert and you're not evaluating it every time so what I can"
+    },
+    {
+      "start": 304.55,
+      "duration": 0,
+      "text": "evaluating it every time so what I can"
+    },
+    {
+      "start": 304.56,
+      "duration": 0,
+      "text": "evaluating it every time so what I can do is I can take up some temporary space"
+    },
+    {
+      "start": 306.65,
+      "duration": 0,
+      "text": "do is I can take up some temporary space"
+    },
+    {
+      "start": 306.66,
+      "duration": 0,
+      "text": "do is I can take up some temporary space just to store that hay this row has a"
+    },
+    {
+      "start": 310.49,
+      "duration": 0,
+      "text": "just to store that hay this row has a"
+    },
+    {
+      "start": 310.5,
+      "duration": 0,
+      "text": "just to store that hay this row has a zero and this column has a zero so you"
+    },
+    {
+      "start": 313.969,
+      "duration": 0,
+      "text": "zero and this column has a zero so you"
+    },
+    {
+      "start": 313.979,
+      "duration": 0,
+      "text": "zero and this column has a zero so you can see that I take up two areas to"
+    },
+    {
+      "start": 316.01,
+      "duration": 0,
+      "text": "can see that I take up two areas to"
+    },
+    {
+      "start": 316.02,
+      "duration": 0,
+      "text": "can see that I take up two areas to store all of this interim result what I"
+    },
+    {
+      "start": 318.65,
+      "duration": 0,
+      "text": "store all of this interim result what I"
+    },
+    {
+      "start": 318.66,
+      "duration": 0,
+      "text": "store all of this interim result what I will simply do is I will Traverse"
+    },
+    {
+      "start": 320.27,
+      "duration": 0,
+      "text": "will simply do is I will Traverse"
+    },
+    {
+      "start": 320.28,
+      "duration": 0,
+      "text": "will simply do is I will Traverse through my first row I see do I see a 0"
+    },
+    {
+      "start": 323.21,
+      "duration": 0,
+      "text": "through my first row I see do I see a 0"
+    },
+    {
+      "start": 323.22,
+      "duration": 0,
+      "text": "through my first row I see do I see a 0 in here yes so I will simply Mark a true"
+    },
+    {
+      "start": 326.749,
+      "duration": 0,
+      "text": "in here yes so I will simply Mark a true"
+    },
+    {
+      "start": 326.759,
+      "duration": 0,
+      "text": "in here yes so I will simply Mark a true in here correct now move on to the next"
+    },
+    {
+      "start": 329.629,
+      "duration": 0,
+      "text": "in here correct now move on to the next"
+    },
+    {
+      "start": 329.639,
+      "duration": 0,
+      "text": "in here correct now move on to the next row I do not see a 0 in here so I will"
+    },
+    {
+      "start": 332.57,
+      "duration": 0,
+      "text": "row I do not see a 0 in here so I will"
+    },
+    {
+      "start": 332.58,
+      "duration": 0,
+      "text": "row I do not see a 0 in here so I will mark this as false similarly for the"
+    },
+    {
+      "start": 334.67,
+      "duration": 0,
+      "text": "mark this as false similarly for the"
+    },
+    {
+      "start": 334.68,
+      "duration": 0,
+      "text": "mark this as false similarly for the third row and similarly for the fourth"
+    },
+    {
+      "start": 336.409,
+      "duration": 0,
+      "text": "third row and similarly for the fourth"
+    },
+    {
+      "start": 336.419,
+      "duration": 0,
+      "text": "third row and similarly for the fourth row now do the same exercise for each of"
+    },
+    {
+      "start": 339.469,
+      "duration": 0,
+      "text": "row now do the same exercise for each of"
+    },
+    {
+      "start": 339.479,
+      "duration": 0,
+      "text": "row now do the same exercise for each of the columns"
+    },
+    {
+      "start": 340.55,
+      "duration": 0,
+      "text": "the columns"
+    },
+    {
+      "start": 340.56,
+      "duration": 0,
+      "text": "the columns in the First Column I can see a 0 over"
+    },
+    {
+      "start": 342.65,
+      "duration": 0,
+      "text": "in the First Column I can see a 0 over"
+    },
+    {
+      "start": 342.65999999999997,
+      "duration": 0,
+      "text": "in the First Column I can see a 0 over here right so I will mark this value as"
+    },
+    {
+      "start": 345.05,
+      "duration": 0,
+      "text": "here right so I will mark this value as"
+    },
+    {
+      "start": 345.06,
+      "duration": 0,
+      "text": "here right so I will mark this value as true I cannot see a 0 in the second"
+    },
+    {
+      "start": 347.21,
+      "duration": 0,
+      "text": "true I cannot see a 0 in the second"
+    },
+    {
+      "start": 347.22,
+      "duration": 0,
+      "text": "true I cannot see a 0 in the second column so I mark it as pause no zero in"
+    },
+    {
+      "start": 349.79,
+      "duration": 0,
+      "text": "column so I mark it as pause no zero in"
+    },
+    {
+      "start": 349.8,
+      "duration": 0,
+      "text": "column so I mark it as pause no zero in the third column either and I can see"
+    },
+    {
+      "start": 351.71,
+      "duration": 0,
+      "text": "the third column either and I can see"
+    },
+    {
+      "start": 351.72,
+      "duration": 0,
+      "text": "the third column either and I can see the 0 in the fourth column over here so"
+    },
+    {
+      "start": 354.469,
+      "duration": 0,
+      "text": "the 0 in the fourth column over here so"
+    },
+    {
+      "start": 354.479,
+      "duration": 0,
+      "text": "the 0 in the fourth column over here so I marked this value as true correct"
+    },
+    {
+      "start": 357.35,
+      "duration": 0,
+      "text": "I marked this value as true correct"
+    },
+    {
+      "start": 357.36,
+      "duration": 0,
+      "text": "I marked this value as true correct now Things become very very easy what"
+    },
+    {
+      "start": 360.05,
+      "duration": 0,
+      "text": "now Things become very very easy what"
+    },
+    {
+      "start": 360.06,
+      "duration": 0,
+      "text": "now Things become very very easy what you will do is you will start to"
+    },
+    {
+      "start": 361.55,
+      "duration": 0,
+      "text": "you will do is you will start to"
+    },
+    {
+      "start": 361.56,
+      "duration": 0,
+      "text": "you will do is you will start to Traverse each element one by one and for"
+    },
+    {
+      "start": 364.189,
+      "duration": 0,
+      "text": "Traverse each element one by one and for"
+    },
+    {
+      "start": 364.199,
+      "duration": 0,
+      "text": "Traverse each element one by one and for each element you will just check do you"
+    },
+    {
+      "start": 366.89,
+      "duration": 0,
+      "text": "each element you will just check do you"
+    },
+    {
+      "start": 366.9,
+      "duration": 0,
+      "text": "each element you will just check do you find a true anywhere in the row or do"
+    },
+    {
+      "start": 369.469,
+      "duration": 0,
+      "text": "find a true anywhere in the row or do"
+    },
+    {
+      "start": 369.479,
+      "duration": 0,
+      "text": "find a true anywhere in the row or do you find a true anywhere in the column"
+    },
+    {
+      "start": 371.51,
+      "duration": 0,
+      "text": "you find a true anywhere in the column"
+    },
+    {
+      "start": 371.52,
+      "duration": 0,
+      "text": "you find a true anywhere in the column if you find a true what you're gonna do"
+    },
+    {
+      "start": 373.55,
+      "duration": 0,
+      "text": "if you find a true what you're gonna do"
+    },
+    {
+      "start": 373.56,
+      "duration": 0,
+      "text": "if you find a true what you're gonna do is you will replace this element with a"
+    },
+    {
+      "start": 375.529,
+      "duration": 0,
+      "text": "is you will replace this element with a"
+    },
+    {
+      "start": 375.539,
+      "duration": 0,
+      "text": "is you will replace this element with a 0 right"
+    },
+    {
+      "start": 377.33,
+      "duration": 0,
+      "text": "0 right"
+    },
+    {
+      "start": 377.34,
+      "duration": 0,
+      "text": "0 right so now move on to the second element"
+    },
+    {
+      "start": 379.85,
+      "duration": 0,
+      "text": "so now move on to the second element"
+    },
+    {
+      "start": 379.86,
+      "duration": 0,
+      "text": "so now move on to the second element you check its row you see a value true"
+    },
+    {
+      "start": 382.67,
+      "duration": 0,
+      "text": "you check its row you see a value true"
+    },
+    {
+      "start": 382.68,
+      "duration": 0,
+      "text": "you check its row you see a value true over here that means there was a zero"
+    },
+    {
+      "start": 384.83,
+      "duration": 0,
+      "text": "over here that means there was a zero"
+    },
+    {
+      "start": 384.84,
+      "duration": 0,
+      "text": "over here that means there was a zero somewhere so what I will do is I will"
+    },
+    {
+      "start": 387.11,
+      "duration": 0,
+      "text": "somewhere so what I will do is I will"
+    },
+    {
+      "start": 387.12,
+      "duration": 0,
+      "text": "somewhere so what I will do is I will simply replace this value with 0."
+    },
+    {
+      "start": 389.45,
+      "duration": 0,
+      "text": "simply replace this value with 0."
+    },
+    {
+      "start": 389.46,
+      "duration": 0,
+      "text": "simply replace this value with 0. now move on to the next value you see a"
+    },
+    {
+      "start": 392.15,
+      "duration": 0,
+      "text": "now move on to the next value you see a"
+    },
+    {
+      "start": 392.15999999999997,
+      "duration": 0,
+      "text": "now move on to the next value you see a true once again over here so Jeff"
+    },
+    {
+      "start": 393.95,
+      "duration": 0,
+      "text": "true once again over here so Jeff"
+    },
+    {
+      "start": 393.96,
+      "duration": 0,
+      "text": "true once again over here so Jeff replace this value with zero the next"
+    },
+    {
+      "start": 395.99,
+      "duration": 0,
+      "text": "replace this value with zero the next"
+    },
+    {
+      "start": 396.0,
+      "duration": 0,
+      "text": "replace this value with zero the next value is already 0 so move ahead"
+    },
+    {
+      "start": 398.33,
+      "duration": 0,
+      "text": "value is already 0 so move ahead"
+    },
+    {
+      "start": 398.34000000000003,
+      "duration": 0,
+      "text": "value is already 0 so move ahead now move on to the second row you see"
+    },
+    {
+      "start": 401.33,
+      "duration": 0,
+      "text": "now move on to the second row you see"
+    },
+    {
+      "start": 401.34000000000003,
+      "duration": 0,
+      "text": "now move on to the second row you see the element 3. check the Boolean value"
+    },
+    {
+      "start": 403.67,
+      "duration": 0,
+      "text": "the element 3. check the Boolean value"
+    },
+    {
+      "start": 403.68,
+      "duration": 0,
+      "text": "the element 3. check the Boolean value for its row this value is false it"
+    },
+    {
+      "start": 406.249,
+      "duration": 0,
+      "text": "for its row this value is false it"
+    },
+    {
+      "start": 406.259,
+      "duration": 0,
+      "text": "for its row this value is false it simply means that no 0 exists in the row"
+    },
+    {
+      "start": 408.83,
+      "duration": 0,
+      "text": "simply means that no 0 exists in the row"
+    },
+    {
+      "start": 408.84000000000003,
+      "duration": 0,
+      "text": "simply means that no 0 exists in the row you don't have to check it again so"
+    },
+    {
+      "start": 410.80899999999997,
+      "duration": 0,
+      "text": "you don't have to check it again so"
+    },
+    {
+      "start": 410.819,
+      "duration": 0,
+      "text": "you don't have to check it again so you're saving time over here and check"
+    },
+    {
+      "start": 413.39,
+      "duration": 0,
+      "text": "you're saving time over here and check"
+    },
+    {
+      "start": 413.4,
+      "duration": 0,
+      "text": "you're saving time over here and check if you find a true in the column value"
+    },
+    {
+      "start": 416.39,
+      "duration": 0,
+      "text": "if you find a true in the column value"
+    },
+    {
+      "start": 416.4,
+      "duration": 0,
+      "text": "if you find a true in the column value you find a true over here that means"
+    },
+    {
+      "start": 418.30899999999997,
+      "duration": 0,
+      "text": "you find a true over here that means"
+    },
+    {
+      "start": 418.319,
+      "duration": 0,
+      "text": "you find a true over here that means there is a zero so you need to just"
+    },
+    {
+      "start": 420.529,
+      "duration": 0,
+      "text": "there is a zero so you need to just"
+    },
+    {
+      "start": 420.539,
+      "duration": 0,
+      "text": "there is a zero so you need to just simply write down 0 over here now move"
+    },
+    {
+      "start": 423.65,
+      "duration": 0,
+      "text": "simply write down 0 over here now move"
+    },
+    {
+      "start": 423.66,
+      "duration": 0,
+      "text": "simply write down 0 over here now move on to the next value you see a 7. once"
+    },
+    {
+      "start": 426.59,
+      "duration": 0,
+      "text": "on to the next value you see a 7. once"
+    },
+    {
+      "start": 426.6,
+      "duration": 0,
+      "text": "on to the next value you see a 7. once again just check these two values if one"
+    },
+    {
+      "start": 429.77,
+      "duration": 0,
+      "text": "again just check these two values if one"
+    },
+    {
+      "start": 429.78,
+      "duration": 0,
+      "text": "again just check these two values if one of them is true that means there is a"
+    },
+    {
+      "start": 431.39,
+      "duration": 0,
+      "text": "of them is true that means there is a"
+    },
+    {
+      "start": 431.4,
+      "duration": 0,
+      "text": "of them is true that means there is a zero if both of them are false that"
+    },
+    {
+      "start": 433.37,
+      "duration": 0,
+      "text": "zero if both of them are false that"
+    },
+    {
+      "start": 433.38,
+      "duration": 0,
+      "text": "zero if both of them are false that means there is no zero in the entire row"
+    },
+    {
+      "start": 435.65,
+      "duration": 0,
+      "text": "means there is no zero in the entire row"
+    },
+    {
+      "start": 435.66,
+      "duration": 0,
+      "text": "means there is no zero in the entire row or in the entire column so if both of"
+    },
+    {
+      "start": 438.23,
+      "duration": 0,
+      "text": "or in the entire column so if both of"
+    },
+    {
+      "start": 438.24,
+      "duration": 0,
+      "text": "or in the entire column so if both of them are false just copy the value as it"
+    },
+    {
+      "start": 440.27,
+      "duration": 0,
+      "text": "them are false just copy the value as it"
+    },
+    {
+      "start": 440.28,
+      "duration": 0,
+      "text": "them are false just copy the value as it is"
+    },
+    {
+      "start": 441.05,
+      "duration": 0,
+      "text": "is"
+    },
+    {
+      "start": 441.06,
+      "duration": 0,
+      "text": "is so just keep on doing this for each"
+    },
+    {
+      "start": 443.57,
+      "duration": 0,
+      "text": "so just keep on doing this for each"
+    },
+    {
+      "start": 443.58,
+      "duration": 0,
+      "text": "so just keep on doing this for each value in the original Matrix and what"
+    },
+    {
+      "start": 445.969,
+      "duration": 0,
+      "text": "value in the original Matrix and what"
+    },
+    {
+      "start": 445.979,
+      "duration": 0,
+      "text": "value in the original Matrix and what we're going to do is you will replace"
+    },
+    {
+      "start": 447.17,
+      "duration": 0,
+      "text": "we're going to do is you will replace"
+    },
+    {
+      "start": 447.18,
+      "duration": 0,
+      "text": "we're going to do is you will replace the values as and when required"
+    },
+    {
+      "start": 449.749,
+      "duration": 0,
+      "text": "the values as and when required"
+    },
+    {
+      "start": 449.759,
+      "duration": 0,
+      "text": "the values as and when required ultimately your Matrix will start to"
+    },
+    {
+      "start": 452.21,
+      "duration": 0,
+      "text": "ultimately your Matrix will start to"
+    },
+    {
+      "start": 452.22,
+      "duration": 0,
+      "text": "ultimately your Matrix will start to look something like this"
+    },
+    {
+      "start": 455.029,
+      "duration": 0,
+      "text": "look something like this"
+    },
+    {
+      "start": 455.039,
+      "duration": 0,
+      "text": "look something like this and you can see this will be your answer"
+    },
+    {
+      "start": 457.249,
+      "duration": 0,
+      "text": "and you can see this will be your answer"
+    },
+    {
+      "start": 457.259,
+      "duration": 0,
+      "text": "and you can see this will be your answer correct so with this approach we also"
+    },
+    {
+      "start": 460.909,
+      "duration": 0,
+      "text": "correct so with this approach we also"
+    },
+    {
+      "start": 460.919,
+      "duration": 0,
+      "text": "correct so with this approach we also achieved two more outcomes first of all"
+    },
+    {
+      "start": 463.189,
+      "duration": 0,
+      "text": "achieved two more outcomes first of all"
+    },
+    {
+      "start": 463.199,
+      "duration": 0,
+      "text": "achieved two more outcomes first of all we saved a lot on time right because we"
+    },
+    {
+      "start": 465.95,
+      "duration": 0,
+      "text": "we saved a lot on time right because we"
+    },
+    {
+      "start": 465.96,
+      "duration": 0,
+      "text": "we saved a lot on time right because we are not iterating through the entire"
+    },
+    {
+      "start": 467.27,
+      "duration": 0,
+      "text": "are not iterating through the entire"
+    },
+    {
+      "start": 467.28,
+      "duration": 0,
+      "text": "are not iterating through the entire Matrix again and again and the second"
+    },
+    {
+      "start": 469.55,
+      "duration": 0,
+      "text": "Matrix again and again and the second"
+    },
+    {
+      "start": 469.56,
+      "duration": 0,
+      "text": "Matrix again and again and the second Advantage we got is we are doing all of"
+    },
+    {
+      "start": 472.01,
+      "duration": 0,
+      "text": "Advantage we got is we are doing all of"
+    },
+    {
+      "start": 472.02,
+      "duration": 0,
+      "text": "Advantage we got is we are doing all of this in place we are not taking an"
+    },
+    {
+      "start": 474.29,
+      "duration": 0,
+      "text": "this in place we are not taking an"
+    },
+    {
+      "start": 474.3,
+      "duration": 0,
+      "text": "this in place we are not taking an additional metrics to score some"
+    },
+    {
+      "start": 475.969,
+      "duration": 0,
+      "text": "additional metrics to score some"
+    },
+    {
+      "start": 475.979,
+      "duration": 0,
+      "text": "additional metrics to score some temporary rewards we are modifying the"
+    },
+    {
+      "start": 478.01,
+      "duration": 0,
+      "text": "temporary rewards we are modifying the"
+    },
+    {
+      "start": 478.02,
+      "duration": 0,
+      "text": "temporary rewards we are modifying the contents of this original Matrix right"
+    },
+    {
+      "start": 481.37,
+      "duration": 0,
+      "text": "contents of this original Matrix right"
+    },
+    {
+      "start": 481.38,
+      "duration": 0,
+      "text": "contents of this original Matrix right so we achieved two outcomes but we took"
+    },
+    {
+      "start": 485.089,
+      "duration": 0,
+      "text": "so we achieved two outcomes but we took"
+    },
+    {
+      "start": 485.099,
+      "duration": 0,
+      "text": "so we achieved two outcomes but we took some extra space to store this"
+    },
+    {
+      "start": 487.37,
+      "duration": 0,
+      "text": "some extra space to store this"
+    },
+    {
+      "start": 487.38,
+      "duration": 0,
+      "text": "some extra space to store this intermediate results right"
+    },
+    {
+      "start": 489.23,
+      "duration": 0,
+      "text": "intermediate results right"
+    },
+    {
+      "start": 489.24,
+      "duration": 0,
+      "text": "intermediate results right so that is one area where we can still"
+    },
+    {
+      "start": 491.749,
+      "duration": 0,
+      "text": "so that is one area where we can still"
+    },
+    {
+      "start": 491.759,
+      "duration": 0,
+      "text": "so that is one area where we can still optimize so how can we go about"
+    },
+    {
+      "start": 494.089,
+      "duration": 0,
+      "text": "optimize so how can we go about"
+    },
+    {
+      "start": 494.099,
+      "duration": 0,
+      "text": "optimize so how can we go about optimizing even this"
+    },
+    {
+      "start": 496.01,
+      "duration": 0,
+      "text": "optimizing even this"
+    },
+    {
+      "start": 496.02,
+      "duration": 0,
+      "text": "optimizing even this when you're trying to optimize you first"
+    },
+    {
+      "start": 498.17,
+      "duration": 0,
+      "text": "when you're trying to optimize you first"
+    },
+    {
+      "start": 498.18,
+      "duration": 0,
+      "text": "when you're trying to optimize you first have to identify what do you want to"
+    },
+    {
+      "start": 499.85,
+      "duration": 0,
+      "text": "have to identify what do you want to"
+    },
+    {
+      "start": 499.86,
+      "duration": 0,
+      "text": "have to identify what do you want to optimize in The Brute Force solution we"
+    },
+    {
+      "start": 501.95,
+      "duration": 0,
+      "text": "optimize in The Brute Force solution we"
+    },
+    {
+      "start": 501.96,
+      "duration": 0,
+      "text": "optimize in The Brute Force solution we were optimizing for time right hence we"
+    },
+    {
+      "start": 504.529,
+      "duration": 0,
+      "text": "were optimizing for time right hence we"
+    },
+    {
+      "start": 504.539,
+      "duration": 0,
+      "text": "were optimizing for time right hence we figured out a solution by taking a help"
+    },
+    {
+      "start": 506.809,
+      "duration": 0,
+      "text": "figured out a solution by taking a help"
+    },
+    {
+      "start": 506.819,
+      "duration": 0,
+      "text": "figured out a solution by taking a help of some extra array that can store our"
+    },
+    {
+      "start": 509.089,
+      "duration": 0,
+      "text": "of some extra array that can store our"
+    },
+    {
+      "start": 509.099,
+      "duration": 0,
+      "text": "of some extra array that can store our intermediate rewards correct now you"
+    },
+    {
+      "start": 511.969,
+      "duration": 0,
+      "text": "intermediate rewards correct now you"
+    },
+    {
+      "start": 511.979,
+      "duration": 0,
+      "text": "intermediate rewards correct now you want to optimize for the space that you"
+    },
+    {
+      "start": 513.649,
+      "duration": 0,
+      "text": "want to optimize for the space that you"
+    },
+    {
+      "start": 513.659,
+      "duration": 0,
+      "text": "want to optimize for the space that you are taking you take some extra space"
+    },
+    {
+      "start": 515.93,
+      "duration": 0,
+      "text": "are taking you take some extra space"
+    },
+    {
+      "start": 515.94,
+      "duration": 0,
+      "text": "are taking you take some extra space just to store all your intermediate"
+    },
+    {
+      "start": 517.969,
+      "duration": 0,
+      "text": "just to store all your intermediate"
+    },
+    {
+      "start": 517.979,
+      "duration": 0,
+      "text": "just to store all your intermediate results right and that is what you want"
+    },
+    {
+      "start": 520.43,
+      "duration": 0,
+      "text": "results right and that is what you want"
+    },
+    {
+      "start": 520.44,
+      "duration": 0,
+      "text": "results right and that is what you want to optimize so once again let us take up"
+    },
+    {
+      "start": 523.25,
+      "duration": 0,
+      "text": "to optimize so once again let us take up"
+    },
+    {
+      "start": 523.26,
+      "duration": 0,
+      "text": "to optimize so once again let us take up our CM example and we will try to"
+    },
+    {
+      "start": 525.47,
+      "duration": 0,
+      "text": "our CM example and we will try to"
+    },
+    {
+      "start": 525.48,
+      "duration": 0,
+      "text": "our CM example and we will try to optimize for space as well and there is"
+    },
+    {
+      "start": 528.65,
+      "duration": 0,
+      "text": "optimize for space as well and there is"
+    },
+    {
+      "start": 528.66,
+      "duration": 0,
+      "text": "optimize for space as well and there is a very neat little trick which you can"
+    },
+    {
+      "start": 530.21,
+      "duration": 0,
+      "text": "a very neat little trick which you can"
+    },
+    {
+      "start": 530.22,
+      "duration": 0,
+      "text": "a very neat little trick which you can use to optimize for your space"
+    },
+    {
+      "start": 532.009,
+      "duration": 0,
+      "text": "use to optimize for your space"
+    },
+    {
+      "start": 532.019,
+      "duration": 0,
+      "text": "use to optimize for your space so from our previous example we took"
+    },
+    {
+      "start": 535.009,
+      "duration": 0,
+      "text": "so from our previous example we took"
+    },
+    {
+      "start": 535.019,
+      "duration": 0,
+      "text": "so from our previous example we took some extra space to store intermediate"
+    },
+    {
+      "start": 537.17,
+      "duration": 0,
+      "text": "some extra space to store intermediate"
+    },
+    {
+      "start": 537.18,
+      "duration": 0,
+      "text": "some extra space to store intermediate results right what you can do over here"
+    },
+    {
+      "start": 539.57,
+      "duration": 0,
+      "text": "results right what you can do over here"
+    },
+    {
+      "start": 539.58,
+      "duration": 0,
+      "text": "results right what you can do over here is in this example you can use your"
+    },
+    {
+      "start": 542.15,
+      "duration": 0,
+      "text": "is in this example you can use your"
+    },
+    {
+      "start": 542.16,
+      "duration": 0,
+      "text": "is in this example you can use your first row of the Matrix and the First"
+    },
+    {
+      "start": 544.79,
+      "duration": 0,
+      "text": "first row of the Matrix and the First"
+    },
+    {
+      "start": 544.8,
+      "duration": 0,
+      "text": "first row of the Matrix and the First Column of your Matrix to store all of"
+    },
+    {
+      "start": 547.97,
+      "duration": 0,
+      "text": "Column of your Matrix to store all of"
+    },
+    {
+      "start": 547.98,
+      "duration": 0,
+      "text": "Column of your Matrix to store all of these similar results"
+    },
+    {
+      "start": 550.49,
+      "duration": 0,
+      "text": "these similar results"
+    },
+    {
+      "start": 550.5,
+      "duration": 0,
+      "text": "these similar results I'm going to show you how you can do it"
+    },
+    {
+      "start": 552.71,
+      "duration": 0,
+      "text": "I'm going to show you how you can do it"
+    },
+    {
+      "start": 552.72,
+      "duration": 0,
+      "text": "I'm going to show you how you can do it in just a little while"
+    },
+    {
+      "start": 554.269,
+      "duration": 0,
+      "text": "in just a little while"
+    },
+    {
+      "start": 554.279,
+      "duration": 0,
+      "text": "in just a little while so now what we're gonna do is just treat"
+    },
+    {
+      "start": 557.269,
+      "duration": 0,
+      "text": "so now what we're gonna do is just treat"
+    },
+    {
+      "start": 557.279,
+      "duration": 0,
+      "text": "so now what we're gonna do is just treat this inner Matrix as your sample Matrix"
+    },
+    {
+      "start": 559.25,
+      "duration": 0,
+      "text": "this inner Matrix as your sample Matrix"
+    },
+    {
+      "start": 559.26,
+      "duration": 0,
+      "text": "this inner Matrix as your sample Matrix and iterate over each row one by one so"
+    },
+    {
+      "start": 563.09,
+      "duration": 0,
+      "text": "and iterate over each row one by one so"
+    },
+    {
+      "start": 563.1,
+      "duration": 0,
+      "text": "and iterate over each row one by one so when you iterate over each row if you"
+    },
+    {
+      "start": 565.85,
+      "duration": 0,
+      "text": "when you iterate over each row if you"
+    },
+    {
+      "start": 565.86,
+      "duration": 0,
+      "text": "when you iterate over each row if you find a zero anywhere over here what"
+    },
+    {
+      "start": 568.13,
+      "duration": 0,
+      "text": "find a zero anywhere over here what"
+    },
+    {
+      "start": 568.14,
+      "duration": 0,
+      "text": "find a zero anywhere over here what we're gonna do is you will mark this"
+    },
+    {
+      "start": 570.35,
+      "duration": 0,
+      "text": "we're gonna do is you will mark this"
+    },
+    {
+      "start": 570.36,
+      "duration": 0,
+      "text": "we're gonna do is you will mark this first value as 0. and this simply means"
+    },
+    {
+      "start": 573.889,
+      "duration": 0,
+      "text": "first value as 0. and this simply means"
+    },
+    {
+      "start": 573.899,
+      "duration": 0,
+      "text": "first value as 0. and this simply means that the value of false and then you"
+    },
+    {
+      "start": 577.07,
+      "duration": 0,
+      "text": "that the value of false and then you"
+    },
+    {
+      "start": 577.08,
+      "duration": 0,
+      "text": "that the value of false and then you will be able to relate it to the"
+    },
+    {
+      "start": 578.57,
+      "duration": 0,
+      "text": "will be able to relate it to the"
+    },
+    {
+      "start": 578.58,
+      "duration": 0,
+      "text": "will be able to relate it to the previous example"
+    },
+    {
+      "start": 579.949,
+      "duration": 0,
+      "text": "previous example"
+    },
+    {
+      "start": 579.9590000000001,
+      "duration": 0,
+      "text": "previous example in a next row I do not find a 0 over"
+    },
+    {
+      "start": 582.11,
+      "duration": 0,
+      "text": "in a next row I do not find a 0 over"
+    },
+    {
+      "start": 582.12,
+      "duration": 0,
+      "text": "in a next row I do not find a 0 over here so let this be 1. in the next row"
+    },
+    {
+      "start": 584.99,
+      "duration": 0,
+      "text": "here so let this be 1. in the next row"
+    },
+    {
+      "start": 585.0,
+      "duration": 0,
+      "text": "here so let this be 1. in the next row once again I cannot find a zero full let"
+    },
+    {
+      "start": 586.79,
+      "duration": 0,
+      "text": "once again I cannot find a zero full let"
+    },
+    {
+      "start": 586.8,
+      "duration": 0,
+      "text": "once again I cannot find a zero full let this be 8."
+    },
+    {
+      "start": 588.35,
+      "duration": 0,
+      "text": "this be 8."
+    },
+    {
+      "start": 588.36,
+      "duration": 0,
+      "text": "this be 8. so when I went through my first row I"
+    },
+    {
+      "start": 591.23,
+      "duration": 0,
+      "text": "so when I went through my first row I"
+    },
+    {
+      "start": 591.24,
+      "duration": 0,
+      "text": "so when I went through my first row I found a 0 over here so what I'm gonna do"
+    },
+    {
+      "start": 593.69,
+      "duration": 0,
+      "text": "found a 0 over here so what I'm gonna do"
+    },
+    {
+      "start": 593.7,
+      "duration": 0,
+      "text": "found a 0 over here so what I'm gonna do is I will mark this value as 0 so once I"
+    },
+    {
+      "start": 597.47,
+      "duration": 0,
+      "text": "is I will mark this value as 0 so once I"
+    },
+    {
+      "start": 597.48,
+      "duration": 0,
+      "text": "is I will mark this value as 0 so once I mark this value as 0 I see a 0 over here"
+    },
+    {
+      "start": 600.35,
+      "duration": 0,
+      "text": "mark this value as 0 I see a 0 over here"
+    },
+    {
+      "start": 600.36,
+      "duration": 0,
+      "text": "mark this value as 0 I see a 0 over here right"
+    },
+    {
+      "start": 601.49,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 601.5,
+      "duration": 0,
+      "text": "right when you go through your second row you"
+    },
+    {
+      "start": 603.35,
+      "duration": 0,
+      "text": "when you go through your second row you"
+    },
+    {
+      "start": 603.36,
+      "duration": 0,
+      "text": "when you go through your second row you do not find your zero so do not do"
+    },
+    {
+      "start": 604.97,
+      "duration": 0,
+      "text": "do not find your zero so do not do"
+    },
+    {
+      "start": 604.98,
+      "duration": 0,
+      "text": "do not find your zero so do not do anything"
+    },
+    {
+      "start": 605.75,
+      "duration": 0,
+      "text": "anything"
+    },
+    {
+      "start": 605.76,
+      "duration": 0,
+      "text": "anything go through the third row and once again"
+    },
+    {
+      "start": 608.09,
+      "duration": 0,
+      "text": "go through the third row and once again"
+    },
+    {
+      "start": 608.1,
+      "duration": 0,
+      "text": "go through the third row and once again you do not find a zero so leave out this"
+    },
+    {
+      "start": 610.25,
+      "duration": 0,
+      "text": "you do not find a zero so leave out this"
+    },
+    {
+      "start": 610.26,
+      "duration": 0,
+      "text": "you do not find a zero so leave out this value"
+    },
+    {
+      "start": 611.449,
+      "duration": 0,
+      "text": "value"
+    },
+    {
+      "start": 611.459,
+      "duration": 0,
+      "text": "value now do the same thing for each column"
+    },
+    {
+      "start": 614.15,
+      "duration": 0,
+      "text": "now do the same thing for each column"
+    },
+    {
+      "start": 614.16,
+      "duration": 0,
+      "text": "now do the same thing for each column look at this column you do not find a"
+    },
+    {
+      "start": 616.13,
+      "duration": 0,
+      "text": "look at this column you do not find a"
+    },
+    {
+      "start": 616.14,
+      "duration": 0,
+      "text": "look at this column you do not find a zero so leave out this value"
+    },
+    {
+      "start": 618.829,
+      "duration": 0,
+      "text": "zero so leave out this value"
+    },
+    {
+      "start": 618.8389999999999,
+      "duration": 0,
+      "text": "zero so leave out this value go through this column you find a 0 over"
+    },
+    {
+      "start": 621.41,
+      "duration": 0,
+      "text": "go through this column you find a 0 over"
+    },
+    {
+      "start": 621.42,
+      "duration": 0,
+      "text": "go through this column you find a 0 over here right so replace this value with 0"
+    },
+    {
+      "start": 624.13,
+      "duration": 0,
+      "text": "here right so replace this value with 0"
+    },
+    {
+      "start": 624.14,
+      "duration": 0,
+      "text": "here right so replace this value with 0 and your Matrix should look something"
+    },
+    {
+      "start": 626.57,
+      "duration": 0,
+      "text": "and your Matrix should look something"
+    },
+    {
+      "start": 626.58,
+      "duration": 0,
+      "text": "and your Matrix should look something like this"
+    },
+    {
+      "start": 628.07,
+      "duration": 0,
+      "text": "like this"
+    },
+    {
+      "start": 628.08,
+      "duration": 0,
+      "text": "like this go through the third column and you do"
+    },
+    {
+      "start": 630.23,
+      "duration": 0,
+      "text": "go through the third column and you do"
+    },
+    {
+      "start": 630.24,
+      "duration": 0,
+      "text": "go through the third column and you do not find a zero so don't do anything"
+    },
+    {
+      "start": 632.329,
+      "duration": 0,
+      "text": "not find a zero so don't do anything"
+    },
+    {
+      "start": 632.3389999999999,
+      "duration": 0,
+      "text": "not find a zero so don't do anything with this cell yet right"
+    },
+    {
+      "start": 634.61,
+      "duration": 0,
+      "text": "with this cell yet right"
+    },
+    {
+      "start": 634.62,
+      "duration": 0,
+      "text": "with this cell yet right The Next Step will be to copy all the"
+    },
+    {
+      "start": 637.49,
+      "duration": 0,
+      "text": "The Next Step will be to copy all the"
+    },
+    {
+      "start": 637.5,
+      "duration": 0,
+      "text": "The Next Step will be to copy all the zeros that you already had in your first"
+    },
+    {
+      "start": 640.009,
+      "duration": 0,
+      "text": "zeros that you already had in your first"
+    },
+    {
+      "start": 640.019,
+      "duration": 0,
+      "text": "zeros that you already had in your first row and your First Column so I had two"
+    },
+    {
+      "start": 642.65,
+      "duration": 0,
+      "text": "row and your First Column so I had two"
+    },
+    {
+      "start": 642.66,
+      "duration": 0,
+      "text": "row and your First Column so I had two more zeros over here right so I will"
+    },
+    {
+      "start": 644.63,
+      "duration": 0,
+      "text": "more zeros over here right so I will"
+    },
+    {
+      "start": 644.64,
+      "duration": 0,
+      "text": "more zeros over here right so I will copy this 0 and I'm going to copy this 0"
+    },
+    {
+      "start": 646.97,
+      "duration": 0,
+      "text": "copy this 0 and I'm going to copy this 0"
+    },
+    {
+      "start": 646.98,
+      "duration": 0,
+      "text": "copy this 0 and I'm going to copy this 0 right you can see that some of these"
+    },
+    {
+      "start": 649.91,
+      "duration": 0,
+      "text": "right you can see that some of these"
+    },
+    {
+      "start": 649.92,
+      "duration": 0,
+      "text": "right you can see that some of these values are unchanged right but wait for"
+    },
+    {
+      "start": 652.19,
+      "duration": 0,
+      "text": "values are unchanged right but wait for"
+    },
+    {
+      "start": 652.2,
+      "duration": 0,
+      "text": "values are unchanged right but wait for it we will ultimately arrive at our"
+    },
+    {
+      "start": 653.75,
+      "duration": 0,
+      "text": "it we will ultimately arrive at our"
+    },
+    {
+      "start": 653.76,
+      "duration": 0,
+      "text": "it we will ultimately arrive at our answer"
+    },
+    {
+      "start": 654.47,
+      "duration": 0,
+      "text": "answer"
+    },
+    {
+      "start": 654.48,
+      "duration": 0,
+      "text": "answer now you have completed one iteration of"
+    },
+    {
+      "start": 656.69,
+      "duration": 0,
+      "text": "now you have completed one iteration of"
+    },
+    {
+      "start": 656.7,
+      "duration": 0,
+      "text": "now you have completed one iteration of your Matrix right in the second"
+    },
+    {
+      "start": 658.61,
+      "duration": 0,
+      "text": "your Matrix right in the second"
+    },
+    {
+      "start": 658.62,
+      "duration": 0,
+      "text": "your Matrix right in the second iteration once again start traversing"
+    },
+    {
+      "start": 661.009,
+      "duration": 0,
+      "text": "iteration once again start traversing"
+    },
+    {
+      "start": 661.019,
+      "duration": 0,
+      "text": "iteration once again start traversing each element one by one"
+    },
+    {
+      "start": 663.41,
+      "duration": 0,
+      "text": "each element one by one"
+    },
+    {
+      "start": 663.42,
+      "duration": 0,
+      "text": "each element one by one and this time you are going to follow"
+    },
+    {
+      "start": 665.87,
+      "duration": 0,
+      "text": "and this time you are going to follow"
+    },
+    {
+      "start": 665.88,
+      "duration": 0,
+      "text": "and this time you are going to follow the approach that we just took in our"
+    },
+    {
+      "start": 668.09,
+      "duration": 0,
+      "text": "the approach that we just took in our"
+    },
+    {
+      "start": 668.1,
+      "duration": 0,
+      "text": "the approach that we just took in our previous example"
+    },
+    {
+      "start": 670.069,
+      "duration": 0,
+      "text": "previous example"
+    },
+    {
+      "start": 670.079,
+      "duration": 0,
+      "text": "previous example if you're looking at this first element"
+    },
+    {
+      "start": 672.05,
+      "duration": 0,
+      "text": "if you're looking at this first element"
+    },
+    {
+      "start": 672.06,
+      "duration": 0,
+      "text": "if you're looking at this first element that is four just look at the column"
+    },
+    {
+      "start": 675.41,
+      "duration": 0,
+      "text": "that is four just look at the column"
+    },
+    {
+      "start": 675.42,
+      "duration": 0,
+      "text": "that is four just look at the column index and the row index if any of them"
+    },
+    {
+      "start": 678.71,
+      "duration": 0,
+      "text": "index and the row index if any of them"
+    },
+    {
+      "start": 678.72,
+      "duration": 0,
+      "text": "index and the row index if any of them is zero that means there is a 0"
+    },
+    {
+      "start": 681.17,
+      "duration": 0,
+      "text": "is zero that means there is a 0"
+    },
+    {
+      "start": 681.18,
+      "duration": 0,
+      "text": "is zero that means there is a 0 somewhere in the row or in the column so"
+    },
+    {
+      "start": 683.389,
+      "duration": 0,
+      "text": "somewhere in the row or in the column so"
+    },
+    {
+      "start": 683.399,
+      "duration": 0,
+      "text": "somewhere in the row or in the column so what I'm gonna do is I will replace this"
+    },
+    {
+      "start": 685.37,
+      "duration": 0,
+      "text": "what I'm gonna do is I will replace this"
+    },
+    {
+      "start": 685.38,
+      "duration": 0,
+      "text": "what I'm gonna do is I will replace this value as 0."
+    },
+    {
+      "start": 686.99,
+      "duration": 0,
+      "text": "value as 0."
+    },
+    {
+      "start": 687.0,
+      "duration": 0,
+      "text": "value as 0. now as soon as you see a 0 don't do"
+    },
+    {
+      "start": 689.93,
+      "duration": 0,
+      "text": "now as soon as you see a 0 don't do"
+    },
+    {
+      "start": 689.94,
+      "duration": 0,
+      "text": "now as soon as you see a 0 don't do anything about it because it is already"
+    },
+    {
+      "start": 691.55,
+      "duration": 0,
+      "text": "anything about it because it is already"
+    },
+    {
+      "start": 691.56,
+      "duration": 0,
+      "text": "anything about it because it is already a zero"
+    },
+    {
+      "start": 692.69,
+      "duration": 0,
+      "text": "a zero"
+    },
+    {
+      "start": 692.7,
+      "duration": 0,
+      "text": "a zero now move on to your next value that is 2"
+    },
+    {
+      "start": 695.17,
+      "duration": 0,
+      "text": "now move on to your next value that is 2"
+    },
+    {
+      "start": 695.18,
+      "duration": 0,
+      "text": "now move on to your next value that is 2 once again look at the first row and the"
+    },
+    {
+      "start": 698.269,
+      "duration": 0,
+      "text": "once again look at the first row and the"
+    },
+    {
+      "start": 698.279,
+      "duration": 0,
+      "text": "once again look at the first row and the First Column if you find a zero anywhere"
+    },
+    {
+      "start": 700.37,
+      "duration": 0,
+      "text": "First Column if you find a zero anywhere"
+    },
+    {
+      "start": 700.38,
+      "duration": 0,
+      "text": "First Column if you find a zero anywhere that means there was a zero somewhere so"
+    },
+    {
+      "start": 702.59,
+      "duration": 0,
+      "text": "that means there was a zero somewhere so"
+    },
+    {
+      "start": 702.6,
+      "duration": 0,
+      "text": "that means there was a zero somewhere so I'm gonna convert this value again to 0."
+    },
+    {
+      "start": 706.55,
+      "duration": 0,
+      "text": "I'm gonna convert this value again to 0."
+    },
+    {
+      "start": 706.56,
+      "duration": 0,
+      "text": "I'm gonna convert this value again to 0. move on to your next value that is 3."
+    },
+    {
+      "start": 708.889,
+      "duration": 0,
+      "text": "move on to your next value that is 3."
+    },
+    {
+      "start": 708.899,
+      "duration": 0,
+      "text": "move on to your next value that is 3. now look at the row index that is 1 that"
+    },
+    {
+      "start": 711.889,
+      "duration": 0,
+      "text": "now look at the row index that is 1 that"
+    },
+    {
+      "start": 711.899,
+      "duration": 0,
+      "text": "now look at the row index that is 1 that means there is no zero anywhere in the"
+    },
+    {
+      "start": 713.569,
+      "duration": 0,
+      "text": "means there is no zero anywhere in the"
+    },
+    {
+      "start": 713.579,
+      "duration": 0,
+      "text": "means there is no zero anywhere in the row look at the column that is one again"
+    },
+    {
+      "start": 716.09,
+      "duration": 0,
+      "text": "row look at the column that is one again"
+    },
+    {
+      "start": 716.1,
+      "duration": 0,
+      "text": "row look at the column that is one again that means there is no zero in the"
+    },
+    {
+      "start": 718.43,
+      "duration": 0,
+      "text": "that means there is no zero in the"
+    },
+    {
+      "start": 718.44,
+      "duration": 0,
+      "text": "that means there is no zero in the column answer so this value is going to"
+    },
+    {
+      "start": 720.949,
+      "duration": 0,
+      "text": "column answer so this value is going to"
+    },
+    {
+      "start": 720.959,
+      "duration": 0,
+      "text": "column answer so this value is going to remain unchanged and I will write down 3"
+    },
+    {
+      "start": 722.75,
+      "duration": 0,
+      "text": "remain unchanged and I will write down 3"
+    },
+    {
+      "start": 722.76,
+      "duration": 0,
+      "text": "remain unchanged and I will write down 3 over here right"
+    },
+    {
+      "start": 724.91,
+      "duration": 0,
+      "text": "over here right"
+    },
+    {
+      "start": 724.92,
+      "duration": 0,
+      "text": "over here right look at the next value 1. compare these"
+    },
+    {
+      "start": 727.67,
+      "duration": 0,
+      "text": "look at the next value 1. compare these"
+    },
+    {
+      "start": 727.68,
+      "duration": 0,
+      "text": "look at the next value 1. compare these two indexes you find a 0 so replace this"
+    },
+    {
+      "start": 730.49,
+      "duration": 0,
+      "text": "two indexes you find a 0 so replace this"
+    },
+    {
+      "start": 730.5,
+      "duration": 0,
+      "text": "two indexes you find a 0 so replace this value and put a 0 in here"
+    },
+    {
+      "start": 732.949,
+      "duration": 0,
+      "text": "value and put a 0 in here"
+    },
+    {
+      "start": 732.959,
+      "duration": 0,
+      "text": "value and put a 0 in here look at the next value 5. now compare"
+    },
+    {
+      "start": 735.71,
+      "duration": 0,
+      "text": "look at the next value 5. now compare"
+    },
+    {
+      "start": 735.72,
+      "duration": 0,
+      "text": "look at the next value 5. now compare these two values if you find a 0 so what"
+    },
+    {
+      "start": 738.41,
+      "duration": 0,
+      "text": "these two values if you find a 0 so what"
+    },
+    {
+      "start": 738.42,
+      "duration": 0,
+      "text": "these two values if you find a 0 so what I'm going to do is I will replace this 5"
+    },
+    {
+      "start": 740.03,
+      "duration": 0,
+      "text": "I'm going to do is I will replace this 5"
+    },
+    {
+      "start": 740.04,
+      "duration": 0,
+      "text": "I'm going to do is I will replace this 5 again with a 0. look at the next value"
+    },
+    {
+      "start": 742.49,
+      "duration": 0,
+      "text": "again with a 0. look at the next value"
+    },
+    {
+      "start": 742.5,
+      "duration": 0,
+      "text": "again with a 0. look at the next value seven and look at these two indexes"
+    },
+    {
+      "start": 744.829,
+      "duration": 0,
+      "text": "seven and look at these two indexes"
+    },
+    {
+      "start": 744.8389999999999,
+      "duration": 0,
+      "text": "seven and look at these two indexes eight and one none of them is zero so"
+    },
+    {
+      "start": 747.35,
+      "duration": 0,
+      "text": "eight and one none of them is zero so"
+    },
+    {
+      "start": 747.36,
+      "duration": 0,
+      "text": "eight and one none of them is zero so that means this value will be retained"
+    },
+    {
+      "start": 749.449,
+      "duration": 0,
+      "text": "that means this value will be retained"
+    },
+    {
+      "start": 749.459,
+      "duration": 0,
+      "text": "that means this value will be retained and it will be 7. the last two values"
+    },
+    {
+      "start": 752.21,
+      "duration": 0,
+      "text": "and it will be 7. the last two values"
+    },
+    {
+      "start": 752.22,
+      "duration": 0,
+      "text": "and it will be 7. the last two values will also be converted to a zero just"
+    },
+    {
+      "start": 754.43,
+      "duration": 0,
+      "text": "will also be converted to a zero just"
+    },
+    {
+      "start": 754.44,
+      "duration": 0,
+      "text": "will also be converted to a zero just try to do this as an exercise"
+    },
+    {
+      "start": 756.53,
+      "duration": 0,
+      "text": "try to do this as an exercise"
+    },
+    {
+      "start": 756.54,
+      "duration": 0,
+      "text": "try to do this as an exercise now you have completed 80 percent"
+    },
+    {
+      "start": 758.389,
+      "duration": 0,
+      "text": "now you have completed 80 percent"
+    },
+    {
+      "start": 758.399,
+      "duration": 0,
+      "text": "now you have completed 80 percent problem the"
+    },
+    {
+      "start": 765.71,
+      "duration": 0,
+      "text": "did not iterate through them correct"
+    },
+    {
+      "start": 765.72,
+      "duration": 0,
+      "text": "did not iterate through them correct to find out these values what you simply"
+    },
+    {
+      "start": 768.41,
+      "duration": 0,
+      "text": "to find out these values what you simply"
+    },
+    {
+      "start": 768.42,
+      "duration": 0,
+      "text": "to find out these values what you simply need to do is just look at the first row"
+    },
+    {
+      "start": 770.99,
+      "duration": 0,
+      "text": "need to do is just look at the first row"
+    },
+    {
+      "start": 771.0,
+      "duration": 0,
+      "text": "need to do is just look at the first row and First Column if you find a zero"
+    },
+    {
+      "start": 773.21,
+      "duration": 0,
+      "text": "and First Column if you find a zero"
+    },
+    {
+      "start": 773.22,
+      "duration": 0,
+      "text": "and First Column if you find a zero anywhere over there just convert all of"
+    },
+    {
+      "start": 775.61,
+      "duration": 0,
+      "text": "anywhere over there just convert all of"
+    },
+    {
+      "start": 775.62,
+      "duration": 0,
+      "text": "anywhere over there just convert all of these values to 0. in this case you can"
+    },
+    {
+      "start": 778.129,
+      "duration": 0,
+      "text": "these values to 0. in this case you can"
+    },
+    {
+      "start": 778.139,
+      "duration": 0,
+      "text": "these values to 0. in this case you can find a zero so I'm gonna simply write"
+    },
+    {
+      "start": 780.65,
+      "duration": 0,
+      "text": "find a zero so I'm gonna simply write"
+    },
+    {
+      "start": 780.66,
+      "duration": 0,
+      "text": "find a zero so I'm gonna simply write down 0 in my first row entirely and 0 in"
+    },
+    {
+      "start": 783.889,
+      "duration": 0,
+      "text": "down 0 in my first row entirely and 0 in"
+    },
+    {
+      "start": 783.899,
+      "duration": 0,
+      "text": "down 0 in my first row entirely and 0 in my first column"
+    },
+    {
+      "start": 785.09,
+      "duration": 0,
+      "text": "my first column"
+    },
+    {
+      "start": 785.1,
+      "duration": 0,
+      "text": "my first column and you already have all of these values"
+    },
+    {
+      "start": 787.31,
+      "duration": 0,
+      "text": "and you already have all of these values"
+    },
+    {
+      "start": 787.32,
+      "duration": 0,
+      "text": "and you already have all of these values right"
+    },
+    {
+      "start": 792.29,
+      "duration": 0,
+      "text": "and that's it this will be your final"
+    },
+    {
+      "start": 792.3,
+      "duration": 0,
+      "text": "and that's it this will be your final answer"
+    },
+    {
+      "start": 793.67,
+      "duration": 0,
+      "text": "answer"
+    },
+    {
+      "start": 793.68,
+      "duration": 0,
+      "text": "answer so we complete this problem in two steps"
+    },
+    {
+      "start": 796.37,
+      "duration": 0,
+      "text": "so we complete this problem in two steps"
+    },
+    {
+      "start": 796.38,
+      "duration": 0,
+      "text": "so we complete this problem in two steps basically right in the first step"
+    },
+    {
+      "start": 799.49,
+      "duration": 0,
+      "text": "basically right in the first step"
+    },
+    {
+      "start": 799.5,
+      "duration": 0,
+      "text": "basically right in the first step we took advantage of the first row and"
+    },
+    {
+      "start": 802.31,
+      "duration": 0,
+      "text": "we took advantage of the first row and"
+    },
+    {
+      "start": 802.32,
+      "duration": 0,
+      "text": "we took advantage of the first row and the First Column as an extra space where"
+    },
+    {
+      "start": 804.889,
+      "duration": 0,
+      "text": "the First Column as an extra space where"
+    },
+    {
+      "start": 804.899,
+      "duration": 0,
+      "text": "the First Column as an extra space where we could store our intermediate reverse"
+    },
+    {
+      "start": 806.629,
+      "duration": 0,
+      "text": "we could store our intermediate reverse"
+    },
+    {
+      "start": 806.639,
+      "duration": 0,
+      "text": "we could store our intermediate reverse right"
+    },
+    {
+      "start": 807.59,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 807.6,
+      "duration": 0,
+      "text": "right once we got these intermediate results"
+    },
+    {
+      "start": 809.449,
+      "duration": 0,
+      "text": "once we got these intermediate results"
+    },
+    {
+      "start": 809.459,
+      "duration": 0,
+      "text": "once we got these intermediate results we were able to fill in the rest of the"
+    },
+    {
+      "start": 811.67,
+      "duration": 0,
+      "text": "we were able to fill in the rest of the"
+    },
+    {
+      "start": 811.68,
+      "duration": 0,
+      "text": "we were able to fill in the rest of the Matrix correct and in the final step"
+    },
+    {
+      "start": 814.37,
+      "duration": 0,
+      "text": "Matrix correct and in the final step"
+    },
+    {
+      "start": 814.38,
+      "duration": 0,
+      "text": "Matrix correct and in the final step what did we do"
+    },
+    {
+      "start": 817.009,
+      "duration": 0,
+      "text": "what did we do"
+    },
+    {
+      "start": 817.019,
+      "duration": 0,
+      "text": "what did we do looked at our remaining first row and"
+    },
+    {
+      "start": 818.99,
+      "duration": 0,
+      "text": "looked at our remaining first row and"
+    },
+    {
+      "start": 819.0,
+      "duration": 0,
+      "text": "looked at our remaining first row and First Column and replace these values as"
+    },
+    {
+      "start": 821.449,
+      "duration": 0,
+      "text": "First Column and replace these values as"
+    },
+    {
+      "start": 821.4590000000001,
+      "duration": 0,
+      "text": "First Column and replace these values as required correct so you can see that we"
+    },
+    {
+      "start": 824.389,
+      "duration": 0,
+      "text": "required correct so you can see that we"
+    },
+    {
+      "start": 824.399,
+      "duration": 0,
+      "text": "required correct so you can see that we did not take any extra space that means"
+    },
+    {
+      "start": 826.61,
+      "duration": 0,
+      "text": "did not take any extra space that means"
+    },
+    {
+      "start": 826.62,
+      "duration": 0,
+      "text": "did not take any extra space that means in place and also we were also time"
+    },
+    {
+      "start": 829.069,
+      "duration": 0,
+      "text": "in place and also we were also time"
+    },
+    {
+      "start": 829.079,
+      "duration": 0,
+      "text": "in place and also we were also time efficient now let us quickly do a try"
+    },
+    {
+      "start": 831.47,
+      "duration": 0,
+      "text": "efficient now let us quickly do a try"
+    },
+    {
+      "start": 831.48,
+      "duration": 0,
+      "text": "efficient now let us quickly do a try run of the code and see how this works"
+    },
+    {
+      "start": 833.09,
+      "duration": 0,
+      "text": "run of the code and see how this works"
+    },
+    {
+      "start": 833.1,
+      "duration": 0,
+      "text": "run of the code and see how this works in action"
+    },
+    {
+      "start": 834.35,
+      "duration": 0,
+      "text": "in action"
+    },
+    {
+      "start": 834.36,
+      "duration": 0,
+      "text": "in action on the left side of your screen you have"
+    },
+    {
+      "start": 836.449,
+      "duration": 0,
+      "text": "on the left side of your screen you have"
+    },
+    {
+      "start": 836.4590000000001,
+      "duration": 0,
+      "text": "on the left side of your screen you have the actual code to implement this"
+    },
+    {
+      "start": 837.769,
+      "duration": 0,
+      "text": "the actual code to implement this"
+    },
+    {
+      "start": 837.779,
+      "duration": 0,
+      "text": "the actual code to implement this solution and on the right I have this"
+    },
+    {
+      "start": 840.35,
+      "duration": 0,
+      "text": "solution and on the right I have this"
+    },
+    {
+      "start": 840.36,
+      "duration": 0,
+      "text": "solution and on the right I have this sample Matrix with me that is passed in"
+    },
+    {
+      "start": 842.509,
+      "duration": 0,
+      "text": "sample Matrix with me that is passed in"
+    },
+    {
+      "start": 842.519,
+      "duration": 0,
+      "text": "sample Matrix with me that is passed in as an input parameter to the function"
+    },
+    {
+      "start": 843.889,
+      "duration": 0,
+      "text": "as an input parameter to the function"
+    },
+    {
+      "start": 843.899,
+      "duration": 0,
+      "text": "as an input parameter to the function set zeros oh and by the way this"
+    },
+    {
+      "start": 847.009,
+      "duration": 0,
+      "text": "set zeros oh and by the way this"
+    },
+    {
+      "start": 847.019,
+      "duration": 0,
+      "text": "set zeros oh and by the way this complete code and its test cases are"
+    },
+    {
+      "start": 848.87,
+      "duration": 0,
+      "text": "complete code and its test cases are"
+    },
+    {
+      "start": 848.88,
+      "duration": 0,
+      "text": "complete code and its test cases are also available on my GitHub profile you"
+    },
+    {
+      "start": 850.97,
+      "duration": 0,
+      "text": "also available on my GitHub profile you"
+    },
+    {
+      "start": 850.98,
+      "duration": 0,
+      "text": "also available on my GitHub profile you can find the link in the description"
+    },
+    {
+      "start": 852.05,
+      "duration": 0,
+      "text": "can find the link in the description"
+    },
+    {
+      "start": 852.06,
+      "duration": 0,
+      "text": "can find the link in the description below beginning ahead with that dry iron"
+    },
+    {
+      "start": 854.449,
+      "duration": 0,
+      "text": "below beginning ahead with that dry iron"
+    },
+    {
+      "start": 854.459,
+      "duration": 0,
+      "text": "below beginning ahead with that dry iron what is the first thing that we do first"
+    },
+    {
+      "start": 856.79,
+      "duration": 0,
+      "text": "what is the first thing that we do first"
+    },
+    {
+      "start": 856.8,
+      "duration": 0,
+      "text": "what is the first thing that we do first of all we create two Boolean variables"
+    },
+    {
+      "start": 859.129,
+      "duration": 0,
+      "text": "of all we create two Boolean variables"
+    },
+    {
+      "start": 859.139,
+      "duration": 0,
+      "text": "of all we create two Boolean variables that will Mark if you find a zero"
+    },
+    {
+      "start": 861.769,
+      "duration": 0,
+      "text": "that will Mark if you find a zero"
+    },
+    {
+      "start": 861.779,
+      "duration": 0,
+      "text": "that will Mark if you find a zero anywhere in the First Column or anywhere"
+    },
+    {
+      "start": 864.05,
+      "duration": 0,
+      "text": "anywhere in the First Column or anywhere"
+    },
+    {
+      "start": 864.06,
+      "duration": 0,
+      "text": "anywhere in the First Column or anywhere in the first row right but remember that"
+    },
+    {
+      "start": 867.05,
+      "duration": 0,
+      "text": "in the first row right but remember that"
+    },
+    {
+      "start": 867.06,
+      "duration": 0,
+      "text": "in the first row right but remember that we will use them at the very end right"
+    },
+    {
+      "start": 870.11,
+      "duration": 0,
+      "text": "we will use them at the very end right"
+    },
+    {
+      "start": 870.12,
+      "duration": 0,
+      "text": "we will use them at the very end right next what do we do we iterate through"
+    },
+    {
+      "start": 872.93,
+      "duration": 0,
+      "text": "next what do we do we iterate through"
+    },
+    {
+      "start": 872.94,
+      "duration": 0,
+      "text": "next what do we do we iterate through our array to set our markers in the"
+    },
+    {
+      "start": 875.509,
+      "duration": 0,
+      "text": "our array to set our markers in the"
+    },
+    {
+      "start": 875.519,
+      "duration": 0,
+      "text": "our array to set our markers in the first row and First Column right so when"
+    },
+    {
+      "start": 878.449,
+      "duration": 0,
+      "text": "first row and First Column right so when"
+    },
+    {
+      "start": 878.4590000000001,
+      "duration": 0,
+      "text": "first row and First Column right so when this Loop runs what will happen is it"
+    },
+    {
+      "start": 880.61,
+      "duration": 0,
+      "text": "this Loop runs what will happen is it"
+    },
+    {
+      "start": 880.62,
+      "duration": 0,
+      "text": "this Loop runs what will happen is it will look at the values in this inner"
+    },
+    {
+      "start": 882.71,
+      "duration": 0,
+      "text": "will look at the values in this inner"
+    },
+    {
+      "start": 882.72,
+      "duration": 0,
+      "text": "will look at the values in this inner Matrix and if it finds a 0 anywhere in"
+    },
+    {
+      "start": 885.41,
+      "duration": 0,
+      "text": "Matrix and if it finds a 0 anywhere in"
+    },
+    {
+      "start": 885.42,
+      "duration": 0,
+      "text": "Matrix and if it finds a 0 anywhere in any column it is going to replace this"
+    },
+    {
+      "start": 887.449,
+      "duration": 0,
+      "text": "any column it is going to replace this"
+    },
+    {
+      "start": 887.4590000000001,
+      "duration": 0,
+      "text": "any column it is going to replace this value with a 0."
+    },
+    {
+      "start": 889.069,
+      "duration": 0,
+      "text": "value with a 0."
+    },
+    {
+      "start": 889.079,
+      "duration": 0,
+      "text": "value with a 0. so in the second row as well you find a"
+    },
+    {
+      "start": 891.41,
+      "duration": 0,
+      "text": "so in the second row as well you find a"
+    },
+    {
+      "start": 891.42,
+      "duration": 0,
+      "text": "so in the second row as well you find a zero so this value will get replaced"
+    },
+    {
+      "start": 894.29,
+      "duration": 0,
+      "text": "zero so this value will get replaced"
+    },
+    {
+      "start": 894.3,
+      "duration": 0,
+      "text": "zero so this value will get replaced correct"
+    },
+    {
+      "start": 895.73,
+      "duration": 0,
+      "text": "correct"
+    },
+    {
+      "start": 895.74,
+      "duration": 0,
+      "text": "correct so right now what we have just done is"
+    },
+    {
+      "start": 898.67,
+      "duration": 0,
+      "text": "so right now what we have just done is"
+    },
+    {
+      "start": 898.68,
+      "duration": 0,
+      "text": "so right now what we have just done is we have determined the markers in our"
+    },
+    {
+      "start": 900.949,
+      "duration": 0,
+      "text": "we have determined the markers in our"
+    },
+    {
+      "start": 900.959,
+      "duration": 0,
+      "text": "we have determined the markers in our first column and in the first row now to"
+    },
+    {
+      "start": 904.009,
+      "duration": 0,
+      "text": "first column and in the first row now to"
+    },
+    {
+      "start": 904.019,
+      "duration": 0,
+      "text": "first column and in the first row now to move with the intermediate step what do"
+    },
+    {
+      "start": 906.05,
+      "duration": 0,
+      "text": "move with the intermediate step what do"
+    },
+    {
+      "start": 906.06,
+      "duration": 0,
+      "text": "move with the intermediate step what do we have to do we will replace our entire"
+    },
+    {
+      "start": 908.389,
+      "duration": 0,
+      "text": "we have to do we will replace our entire"
+    },
+    {
+      "start": 908.399,
+      "duration": 0,
+      "text": "we have to do we will replace our entire inner Matrix right and to do this we run"
+    },
+    {
+      "start": 911.93,
+      "duration": 0,
+      "text": "inner Matrix right and to do this we run"
+    },
+    {
+      "start": 911.94,
+      "duration": 0,
+      "text": "inner Matrix right and to do this we run a for Loop that will look at this inner"
+    },
+    {
+      "start": 914.99,
+      "duration": 0,
+      "text": "a for Loop that will look at this inner"
+    },
+    {
+      "start": 915.0,
+      "duration": 0,
+      "text": "a for Loop that will look at this inner Matrix and we'll compare these indexes"
+    },
+    {
+      "start": 918.29,
+      "duration": 0,
+      "text": "Matrix and we'll compare these indexes"
+    },
+    {
+      "start": 918.3,
+      "duration": 0,
+      "text": "Matrix and we'll compare these indexes as the markers"
+    },
+    {
+      "start": 919.55,
+      "duration": 0,
+      "text": "as the markers"
+    },
+    {
+      "start": 919.56,
+      "duration": 0,
+      "text": "as the markers if it finds a zero anywhere then all of"
+    },
+    {
+      "start": 922.129,
+      "duration": 0,
+      "text": "if it finds a zero anywhere then all of"
+    },
+    {
+      "start": 922.139,
+      "duration": 0,
+      "text": "if it finds a zero anywhere then all of these values will be marked as 0 and if"
+    },
+    {
+      "start": 924.47,
+      "duration": 0,
+      "text": "these values will be marked as 0 and if"
+    },
+    {
+      "start": 924.48,
+      "duration": 0,
+      "text": "these values will be marked as 0 and if it finds a 0 here all of these values"
+    },
+    {
+      "start": 926.99,
+      "duration": 0,
+      "text": "it finds a 0 here all of these values"
+    },
+    {
+      "start": 927.0,
+      "duration": 0,
+      "text": "it finds a 0 here all of these values will be marked as a zero correct"
+    },
+    {
+      "start": 929.449,
+      "duration": 0,
+      "text": "will be marked as a zero correct"
+    },
+    {
+      "start": 929.459,
+      "duration": 0,
+      "text": "will be marked as a zero correct so once this Loop ends we this value"
+    },
+    {
+      "start": 931.91,
+      "duration": 0,
+      "text": "so once this Loop ends we this value"
+    },
+    {
+      "start": 931.92,
+      "duration": 0,
+      "text": "so once this Loop ends we this value becomes 0 and all of these values will"
+    },
+    {
+      "start": 934.31,
+      "duration": 0,
+      "text": "becomes 0 and all of these values will"
+    },
+    {
+      "start": 934.32,
+      "duration": 0,
+      "text": "becomes 0 and all of these values will become 0."
+    },
+    {
+      "start": 936.11,
+      "duration": 0,
+      "text": "become 0."
+    },
+    {
+      "start": 936.12,
+      "duration": 0,
+      "text": "become 0. because you found a 0 here here and here"
+    },
+    {
+      "start": 939.23,
+      "duration": 0,
+      "text": "because you found a 0 here here and here"
+    },
+    {
+      "start": 939.24,
+      "duration": 0,
+      "text": "because you found a 0 here here and here right now moving ahead we are just"
+    },
+    {
+      "start": 943.009,
+      "duration": 0,
+      "text": "right now moving ahead we are just"
+    },
+    {
+      "start": 943.019,
+      "duration": 0,
+      "text": "right now moving ahead we are just remaining with our last remaining checks"
+    },
+    {
+      "start": 945.05,
+      "duration": 0,
+      "text": "remaining with our last remaining checks"
+    },
+    {
+      "start": 945.06,
+      "duration": 0,
+      "text": "remaining with our last remaining checks right and that was that if you find a 0"
+    },
+    {
+      "start": 948.41,
+      "duration": 0,
+      "text": "right and that was that if you find a 0"
+    },
+    {
+      "start": 948.42,
+      "duration": 0,
+      "text": "right and that was that if you find a 0 anywhere in the first row or anywhere in"
+    },
+    {
+      "start": 950.81,
+      "duration": 0,
+      "text": "anywhere in the first row or anywhere in"
+    },
+    {
+      "start": 950.82,
+      "duration": 0,
+      "text": "anywhere in the first row or anywhere in the First Column we do find a 0 over"
+    },
+    {
+      "start": 953.689,
+      "duration": 0,
+      "text": "the First Column we do find a 0 over"
+    },
+    {
+      "start": 953.699,
+      "duration": 0,
+      "text": "the First Column we do find a 0 over here right and these are marked by the"
+    },
+    {
+      "start": 956.629,
+      "duration": 0,
+      "text": "here right and these are marked by the"
+    },
+    {
+      "start": 956.639,
+      "duration": 0,
+      "text": "here right and these are marked by the first row and the First Column Boolean"
+    },
+    {
+      "start": 958.55,
+      "duration": 0,
+      "text": "first row and the First Column Boolean"
+    },
+    {
+      "start": 958.56,
+      "duration": 0,
+      "text": "first row and the First Column Boolean variables we already did set them first"
+    },
+    {
+      "start": 961.67,
+      "duration": 0,
+      "text": "variables we already did set them first"
+    },
+    {
+      "start": 961.68,
+      "duration": 0,
+      "text": "variables we already did set them first time we were iterating through our"
+    },
+    {
+      "start": 963.23,
+      "duration": 0,
+      "text": "time we were iterating through our"
+    },
+    {
+      "start": 963.24,
+      "duration": 0,
+      "text": "time we were iterating through our original Matrix correct and using this"
+    },
+    {
+      "start": 966.41,
+      "duration": 0,
+      "text": "original Matrix correct and using this"
+    },
+    {
+      "start": 966.42,
+      "duration": 0,
+      "text": "original Matrix correct and using this value we will replace our remaining"
+    },
+    {
+      "start": 968.99,
+      "duration": 0,
+      "text": "value we will replace our remaining"
+    },
+    {
+      "start": 969.0,
+      "duration": 0,
+      "text": "value we will replace our remaining elements to 0."
+    },
+    {
+      "start": 971.81,
+      "duration": 0,
+      "text": "elements to 0."
+    },
+    {
+      "start": 971.82,
+      "duration": 0,
+      "text": "elements to 0. so once this Loop ends your resultant"
+    },
+    {
+      "start": 974.629,
+      "duration": 0,
+      "text": "so once this Loop ends your resultant"
+    },
+    {
+      "start": 974.639,
+      "duration": 0,
+      "text": "so once this Loop ends your resultant Matrix will look something like this"
+    },
+    {
+      "start": 977.269,
+      "duration": 0,
+      "text": "Matrix will look something like this"
+    },
+    {
+      "start": 977.279,
+      "duration": 0,
+      "text": "Matrix will look something like this the time complexity of this solution"
+    },
+    {
+      "start": 979.189,
+      "duration": 0,
+      "text": "the time complexity of this solution"
+    },
+    {
+      "start": 979.199,
+      "duration": 0,
+      "text": "the time complexity of this solution turns out to be order of M cross n"
+    },
+    {
+      "start": 981.17,
+      "duration": 0,
+      "text": "turns out to be order of M cross n"
+    },
+    {
+      "start": 981.18,
+      "duration": 0,
+      "text": "turns out to be order of M cross n because you are traversing through the"
+    },
+    {
+      "start": 983.269,
+      "duration": 0,
+      "text": "because you are traversing through the"
+    },
+    {
+      "start": 983.279,
+      "duration": 0,
+      "text": "because you are traversing through the entire Matrix three times right and the"
+    },
+    {
+      "start": 986.09,
+      "duration": 0,
+      "text": "entire Matrix three times right and the"
+    },
+    {
+      "start": 986.1,
+      "duration": 0,
+      "text": "entire Matrix three times right and the space complexity of this solution will"
+    },
+    {
+      "start": 987.829,
+      "duration": 0,
+      "text": "space complexity of this solution will"
+    },
+    {
+      "start": 987.8389999999999,
+      "duration": 0,
+      "text": "space complexity of this solution will turn out to be order of 1 because you"
+    },
+    {
+      "start": 990.23,
+      "duration": 0,
+      "text": "turn out to be order of 1 because you"
+    },
+    {
+      "start": 990.24,
+      "duration": 0,
+      "text": "turn out to be order of 1 because you are not using any extra space and doing"
+    },
+    {
+      "start": 992.629,
+      "duration": 0,
+      "text": "are not using any extra space and doing"
+    },
+    {
+      "start": 992.639,
+      "duration": 0,
+      "text": "are not using any extra space and doing everything in place right"
+    },
+    {
+      "start": 995.87,
+      "duration": 0,
+      "text": "everything in place right"
+    },
+    {
+      "start": 995.88,
+      "duration": 0,
+      "text": "everything in place right I hope I was able to simplify the"
+    },
+    {
+      "start": 997.91,
+      "duration": 0,
+      "text": "I hope I was able to simplify the"
+    },
+    {
+      "start": 997.92,
+      "duration": 0,
+      "text": "I hope I was able to simplify the problem and its solution for you as per"
+    },
+    {
+      "start": 1000.189,
+      "duration": 0,
+      "text": "problem and its solution for you as per"
+    },
+    {
+      "start": 1000.199,
+      "duration": 0,
+      "text": "problem and its solution for you as per my final thoughts I just want to say"
+    },
+    {
+      "start": 1001.81,
+      "duration": 0,
+      "text": "my final thoughts I just want to say"
+    },
+    {
+      "start": 1001.82,
+      "duration": 0,
+      "text": "my final thoughts I just want to say that the most interesting bit about this"
+    },
+    {
+      "start": 1003.79,
+      "duration": 0,
+      "text": "that the most interesting bit about this"
+    },
+    {
+      "start": 1003.8,
+      "duration": 0,
+      "text": "that the most interesting bit about this problem is to do everything in place"
+    },
+    {
+      "start": 1006.129,
+      "duration": 0,
+      "text": "problem is to do everything in place"
+    },
+    {
+      "start": 1006.139,
+      "duration": 0,
+      "text": "problem is to do everything in place when you have to do something in place"
+    },
+    {
+      "start": 1008.11,
+      "duration": 0,
+      "text": "when you have to do something in place"
+    },
+    {
+      "start": 1008.12,
+      "duration": 0,
+      "text": "when you have to do something in place that means you cannot take any extra"
+    },
+    {
+      "start": 1010.389,
+      "duration": 0,
+      "text": "that means you cannot take any extra"
+    },
+    {
+      "start": 1010.399,
+      "duration": 0,
+      "text": "that means you cannot take any extra space sure it is perfectly all right if"
+    },
+    {
+      "start": 1012.79,
+      "duration": 0,
+      "text": "space sure it is perfectly all right if"
+    },
+    {
+      "start": 1012.8,
+      "duration": 0,
+      "text": "space sure it is perfectly all right if you're just taking one extra space to"
+    },
+    {
+      "start": 1015.069,
+      "duration": 0,
+      "text": "you're just taking one extra space to"
+    },
+    {
+      "start": 1015.079,
+      "duration": 0,
+      "text": "you're just taking one extra space to store maybe some temporary value and"
+    },
+    {
+      "start": 1016.749,
+      "duration": 0,
+      "text": "store maybe some temporary value and"
+    },
+    {
+      "start": 1016.759,
+      "duration": 0,
+      "text": "store maybe some temporary value and then use it for swapping that's"
+    },
+    {
+      "start": 1018.189,
+      "duration": 0,
+      "text": "then use it for swapping that's"
+    },
+    {
+      "start": 1018.199,
+      "duration": 0,
+      "text": "then use it for swapping that's perfectly fine but if you are taking an"
+    },
+    {
+      "start": 1020.769,
+      "duration": 0,
+      "text": "perfectly fine but if you are taking an"
+    },
+    {
+      "start": 1020.779,
+      "duration": 0,
+      "text": "perfectly fine but if you are taking an extra array of a temporary space that"
+    },
+    {
+      "start": 1022.99,
+      "duration": 0,
+      "text": "extra array of a temporary space that"
+    },
+    {
+      "start": 1023.0,
+      "duration": 0,
+      "text": "extra array of a temporary space that violates the concept of an In-Place"
+    },
+    {
+      "start": 1024.669,
+      "duration": 0,
+      "text": "violates the concept of an In-Place"
+    },
+    {
+      "start": 1024.679,
+      "duration": 0,
+      "text": "violates the concept of an In-Place technique so in place mechanisms are"
+    },
+    {
+      "start": 1027.85,
+      "duration": 0,
+      "text": "technique so in place mechanisms are"
+    },
+    {
+      "start": 1027.86,
+      "duration": 0,
+      "text": "technique so in place mechanisms are very handy in tight situations when"
+    },
+    {
+      "start": 1030.13,
+      "duration": 0,
+      "text": "very handy in tight situations when"
+    },
+    {
+      "start": 1030.14,
+      "duration": 0,
+      "text": "very handy in tight situations when you're limited by space and in scenarios"
+    },
+    {
+      "start": 1032.53,
+      "duration": 0,
+      "text": "you're limited by space and in scenarios"
+    },
+    {
+      "start": 1032.54,
+      "duration": 0,
+      "text": "you're limited by space and in scenarios where you're not allowed to write new"
+    },
+    {
+      "start": 1034.449,
+      "duration": 0,
+      "text": "where you're not allowed to write new"
+    },
+    {
+      "start": 1034.459,
+      "duration": 0,
+      "text": "where you're not allowed to write new files think about it there are also some"
+    },
+    {
+      "start": 1037.09,
+      "duration": 0,
+      "text": "files think about it there are also some"
+    },
+    {
+      "start": 1037.1,
+      "duration": 0,
+      "text": "files think about it there are also some sorting techniques which work in an"
+    },
+    {
+      "start": 1038.89,
+      "duration": 0,
+      "text": "sorting techniques which work in an"
+    },
+    {
+      "start": 1038.9,
+      "duration": 0,
+      "text": "sorting techniques which work in an In-Place manner so while going through"
+    },
+    {
+      "start": 1041.47,
+      "duration": 0,
+      "text": "In-Place manner so while going through"
+    },
+    {
+      "start": 1041.48,
+      "duration": 0,
+      "text": "In-Place manner so while going through your coding Journey have you found any"
+    },
+    {
+      "start": 1043.39,
+      "duration": 0,
+      "text": "your coding Journey have you found any"
+    },
+    {
+      "start": 1043.4,
+      "duration": 0,
+      "text": "your coding Journey have you found any other problems that worked in an"
+    },
+    {
+      "start": 1045.309,
+      "duration": 0,
+      "text": "other problems that worked in an"
+    },
+    {
+      "start": 1045.319,
+      "duration": 0,
+      "text": "other problems that worked in an In-Place manner what about the farting"
+    },
+    {
+      "start": 1047.169,
+      "duration": 0,
+      "text": "In-Place manner what about the farting"
+    },
+    {
+      "start": 1047.179,
+      "duration": 0,
+      "text": "In-Place manner what about the farting techniques how do they work can you find"
+    },
+    {
+      "start": 1049.21,
+      "duration": 0,
+      "text": "techniques how do they work can you find"
+    },
+    {
+      "start": 1049.22,
+      "duration": 0,
+      "text": "techniques how do they work can you find some instances that can be done in an"
+    },
+    {
+      "start": 1051.07,
+      "duration": 0,
+      "text": "some instances that can be done in an"
+    },
+    {
+      "start": 1051.08,
+      "duration": 0,
+      "text": "some instances that can be done in an In-Place technique while following this"
+    },
+    {
+      "start": 1053.23,
+      "duration": 0,
+      "text": "In-Place technique while following this"
+    },
+    {
+      "start": 1053.24,
+      "duration": 0,
+      "text": "In-Place technique while following this video did you face any problems tell me"
+    },
+    {
+      "start": 1055.33,
+      "duration": 0,
+      "text": "video did you face any problems tell me"
+    },
+    {
+      "start": 1055.34,
+      "duration": 0,
+      "text": "video did you face any problems tell me everything in the comment section below"
+    },
+    {
+      "start": 1056.65,
+      "duration": 0,
+      "text": "everything in the comment section below"
+    },
+    {
+      "start": 1056.66,
+      "duration": 0,
+      "text": "everything in the comment section below and I would love to discuss all of them"
+    },
+    {
+      "start": 1057.97,
+      "duration": 0,
+      "text": "and I would love to discuss all of them"
+    },
+    {
+      "start": 1057.98,
+      "duration": 0,
+      "text": "and I would love to discuss all of them with you on my website study"
+    },
+    {
+      "start": 1059.71,
+      "duration": 0,
+      "text": "with you on my website study"
+    },
+    {
+      "start": 1059.72,
+      "duration": 0,
+      "text": "with you on my website study algorithms.com I have also covered a"
+    },
+    {
+      "start": 1061.81,
+      "duration": 0,
+      "text": "algorithms.com I have also covered a"
+    },
+    {
+      "start": 1061.82,
+      "duration": 0,
+      "text": "algorithms.com I have also covered a section on in place techniques be sure"
+    },
+    {
+      "start": 1063.789,
+      "duration": 0,
+      "text": "section on in place techniques be sure"
+    },
+    {
+      "start": 1063.799,
+      "duration": 0,
+      "text": "section on in place techniques be sure to check it out as a reminder if you"
+    },
+    {
+      "start": 1066.07,
+      "duration": 0,
+      "text": "to check it out as a reminder if you"
+    },
+    {
+      "start": 1066.08,
+      "duration": 0,
+      "text": "to check it out as a reminder if you found this video helpful please do"
+    },
+    {
+      "start": 1067.51,
+      "duration": 0,
+      "text": "found this video helpful please do"
+    },
+    {
+      "start": 1067.52,
+      "duration": 0,
+      "text": "found this video helpful please do consider subscribing to my channel and"
+    },
+    {
+      "start": 1069.01,
+      "duration": 0,
+      "text": "consider subscribing to my channel and"
+    },
+    {
+      "start": 1069.02,
+      "duration": 0,
+      "text": "consider subscribing to my channel and share this video with your friends this"
+    },
+    {
+      "start": 1070.75,
+      "duration": 0,
+      "text": "share this video with your friends this"
+    },
+    {
+      "start": 1070.76,
+      "duration": 0,
+      "text": "share this video with your friends this motivates me to make more and more such"
+    },
+    {
+      "start": 1072.19,
+      "duration": 0,
+      "text": "motivates me to make more and more such"
+    },
+    {
+      "start": 1072.2,
+      "duration": 0,
+      "text": "motivates me to make more and more such videos where I can simplify programming"
+    },
+    {
+      "start": 1073.87,
+      "duration": 0,
+      "text": "videos where I can simplify programming"
+    },
+    {
+      "start": 1073.88,
+      "duration": 0,
+      "text": "videos where I can simplify programming for you also let me know what problems"
+    },
+    {
+      "start": 1075.789,
+      "duration": 0,
+      "text": "for you also let me know what problems"
+    },
+    {
+      "start": 1075.799,
+      "duration": 0,
+      "text": "for you also let me know what problems do you want me to follow next until then"
+    },
+    {
+      "start": 1077.529,
+      "duration": 0,
+      "text": "do you want me to follow next until then"
+    },
+    {
+      "start": 1077.539,
+      "duration": 0,
+      "text": "do you want me to follow next until then see ya"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:48.630489",
+  "transcript_source": "yt-dlp-auto"
+}

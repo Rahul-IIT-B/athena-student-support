@@ -1,0 +1,2792 @@
+{
+  "video_id": "A4ei0aoy-J8",
+  "title": "Binary Search Tree Iterator | Leetcode 173 |  Binary Search Tree  🔥🔥 | Live coding session",
+  "uploader": "Coding Decoded",
+  "url": "https://www.youtube.com/watch?v=A4ei0aoy-J8",
+  "duration": 617.0,
+  "transcript": "hello everyone welcome to day 20th of hello everyone welcome to day 20th of april challenge and i hope all of you april challenge and i hope all of you april challenge and i hope all of you are having a great time my name is are having a great time my name is are having a great time my name is sanchez i'm working as a software sanchez i'm working as a software sanchez i'm working as a software developer for that adobe and today i developer for that adobe and today i developer for that adobe and today i present day 664 of daily lead code present day 664 of daily lead code present day 664 of daily lead code challenge the question that we have in challenge the question that we have in challenge the question that we have in today is binary search tree iterator today is binary search tree iterator today is binary search tree iterator here in this question we need to define here in this question we need to define here in this question we need to define a nitrater class which is bst iterator a nitrater class which is bst iterator a nitrater class which is bst iterator which supports three methods the first which supports three methods the first which supports three methods the first one is a constructor of the class one is a constructor of the class one is a constructor of the class wherein the root of the binary tree is wherein the root of the binary tree is wherein the root of the binary tree is passed passed passed the next one is has next it returns the next one is has next it returns the next one is has next it returns whether there are more elements in the whether there are more elements in the whether there are more elements in the by bst or not and the next method simply by bst or not and the next method simply by bst or not and the next method simply returns the returns the returns the next number in the iteration of a binary next number in the iteration of a binary next number in the iteration of a binary search tree pretty simple and search tree pretty simple and search tree pretty simple and straightforward to understand no rocket straightforward to understand no rocket straightforward to understand no rocket science there i'll be walking you science there i'll be walking you science there i'll be walking you through this example as well as the through this example as well as the through this example as well as the algorithm to go about it why the algorithm to go about it why the algorithm to go about it why the presentation so let's quickly hop on to presentation so let's quickly hop on to presentation so let's quickly hop on to it it it lead code 173 binary search tree lead code 173 binary search tree lead code 173 binary search tree iterator it's a medium level question on iterator it's a medium level question on iterator it's a medium level question on lead code and i totally feel the same lead code and i totally feel the same lead code and i totally feel the same also in case you have any doubt also in case you have any doubt also in case you have any doubt understanding this question or you want understanding this question or you want understanding this question or you want to ask anything in general from me to ask anything in general from me to ask anything in general from me please feel free free to ping on the please feel free free to ping on the please feel free free to ping on the discord server or the telegram group of discord server or the telegram group of discord server or the telegram group of coding decoded both the links are coding decoded both the links are coding decoded both the links are mentioned in the description below now mentioned in the description below now mentioned in the description below now let's get started with understanding the let's get started with understanding the let's get started with understanding the example i have taken a slightly example i have taken a slightly example i have taken a slightly different tree to what was specified in different tree to what was specified in different tree to what was specified in the question we have the elements are 7 the question we have the elements are 7 the question we have the elements are 7 3 2 5 15 9 20 3 2 5 15 9 20 3 2 5 15 9 20 and here we need to define two methods and here we need to define two methods and here we need to define two methods one is has next one is has next one is has next next and the third one was the next and the third one was the next and the third one was the constructor of the binary search tree constructor of the binary search tree constructor of the binary search tree iterator class iterator class iterator class the most naive approach that comes to the most naive approach that comes to the most naive approach that comes to everybody's mind is to i trade over this everybody's mind is to i trade over this everybody's mind is to i trade over this binary search tree into in order fashion binary search tree into in order fashion binary search tree into in order fashion in why in order i mean left info and in why in order i mean left info and in why in order i mean left info and right once we do that we will stored the right once we do that we will stored the right once we do that we will stored the entire tree in an array format and entire tree in an array format and entire tree in an array format and what will be the output of this it will what will be the output of this it will what will be the output of this it will be 2 be 2 be 2 3 3 3 5 5 5 7 7 7 9 9 9 15 15 15 20. 20. 20. and once we have casted this into array and once we have casted this into array and once we have casted this into array format what we can do we can create a format what we can do we can create a format what we can do we can create a pointer and pointer and pointer and using this pointer we can return the using this pointer we can return the using this pointer we can return the next value next value next value uh so if next is invoked right now we'll uh so if next is invoked right now we'll uh so if next is invoked right now we'll simply return true a two and we'll simply return true a two and we'll simply return true a two and we'll increment the pointer to the next increment the pointer to the next increment the pointer to the next position and for checking has next we position and for checking has next we position and for checking has next we will check whether we have reached the will check whether we have reached the will check whether we have reached the terminal state of the array or not if terminal state of the array or not if terminal state of the array or not if there are no more elements present then there are no more elements present then there are no more elements present then we we can say that has next will return we we can say that has next will return we we can say that has next will return first otherwise it will keep on first otherwise it will keep on first otherwise it will keep on returning true so pretty simple and returning true so pretty simple and returning true so pretty simple and straightforward however the time straightforward however the time straightforward however the time complexity of this approach remains the complexity of this approach remains the complexity of this approach remains the order of n because you are iterating order of n because you are iterating order of n because you are iterating through the array or through the binary through the array or through the binary through the array or through the binary search tree only once however you are search tree only once however you are search tree only once however you are also consuming extra space for casting also consuming extra space for casting also consuming extra space for casting this entire tree into array format which this entire tree into array format which this entire tree into array format which again takes the complexity of order of n again takes the complexity of order of n again takes the complexity of order of n which we want to avoid can we do it in which we want to avoid can we do it in which we want to avoid can we do it in place the answer is yes how we will be using the iterative way how we will be using the iterative way of traversing over the binary search of traversing over the binary search of traversing over the binary search tree in an in order fashion so this is a tree in an in order fashion so this is a tree in an in order fashion so this is a code that we use very often to traverse code that we use very often to traverse code that we use very often to traverse over the binary search tree in an in over the binary search tree in an in over the binary search tree in an in order fashion in an iterative manner not order fashion in an iterative manner not order fashion in an iterative manner not the recursive way and here we use stacks the recursive way and here we use stacks the recursive way and here we use stacks so we will distribute this algorithm so we will distribute this algorithm so we will distribute this algorithm into three parts the first one is the into three parts the first one is the into three parts the first one is the constructor part we will be using the constructor part we will be using the constructor part we will be using the first two statements first two statements first two statements in the constructor though has next will in the constructor though has next will in the constructor though has next will correspond to this particular statement correspond to this particular statement correspond to this particular statement and the last one that we have next the and the last one that we have next the and the last one that we have next the code algorithm will lie as part of the code algorithm will lie as part of the code algorithm will lie as part of the next statement so let's walk through it next statement so let's walk through it next statement so let's walk through it how it is actually serving our purpose how it is actually serving our purpose how it is actually serving our purpose over here by an example so let's get over here by an example so let's get over here by an example so let's get started and what we are basically doing started and what we are basically doing started and what we are basically doing you will understand it while iterating you will understand it while iterating you will understand it while iterating through this entire tree so right now through this entire tree so right now through this entire tree so right now the root of the tree that is given to us the root of the tree that is given to us the root of the tree that is given to us is seven so in the constructor part uh is seven so in the constructor part uh is seven so in the constructor part uh the current node will be in initialize the current node will be in initialize the current node will be in initialize and the stack will be in each like so we and the stack will be in each like so we and the stack will be in each like so we have a stack that has been initialized have a stack that has been initialized have a stack that has been initialized and the current road right now points to and the current road right now points to and the current road right now points to seven which is the route seven which is the route seven which is the route let's assume for a second that has has let's assume for a second that has has let's assume for a second that has has next function was invoked and what is next function was invoked and what is next function was invoked and what is the condition corresponding to has next the condition corresponding to has next the condition corresponding to has next it is this one if my i'll check whether it is this one if my i'll check whether it is this one if my i'll check whether my current node is not equal to null or my current node is not equal to null or my current node is not equal to null or my stack is not empty my stack is not empty my stack is not empty what do we see here we see that my what do we see here we see that my what do we see here we see that my current is not equal to null as a result current is not equal to null as a result current is not equal to null as a result of which we can say that of which we can say that of which we can say that i have more elements in my binary search i have more elements in my binary search i have more elements in my binary search tree present tree present tree present now let's proceed ahead let's assume now let's proceed ahead let's assume now let's proceed ahead let's assume that our next function was invoked and that our next function was invoked and that our next function was invoked and what is the core algorithm corresponding what is the core algorithm corresponding what is the core algorithm corresponding to this next function it is this one so to this next function it is this one so to this next function it is this one so what do we do my current pointer points what do we do my current pointer points what do we do my current pointer points to seven it is not null i simply add to seven it is not null i simply add to seven it is not null i simply add that current pointer onto the stack so that current pointer onto the stack so that current pointer onto the stack so seven gets added onto the stack also i seven gets added onto the stack also i seven gets added onto the stack also i move towards the left direction so what move towards the left direction so what move towards the left direction so what do have any elements on my left side it do have any elements on my left side it do have any elements on my left side it does it it does exist so i simply go does it it does exist so i simply go does it it does exist so i simply go ahead and add ahead and add ahead and add this element to on to the stack so this element to on to the stack so this element to on to the stack so current gets updated to three so current current gets updated to three so current current gets updated to three so current gets updated to three now let's continue gets updated to three now let's continue gets updated to three now let's continue the process again we will check whether the process again we will check whether the process again we will check whether i have more elements as a left child of i have more elements as a left child of i have more elements as a left child of 3 it does exist which is 2 so let's 3 it does exist which is 2 so let's 3 it does exist which is 2 so let's update the current node to 2 and let's update the current node to 2 and let's update the current node to 2 and let's get that added onto the stack get that added onto the stack get that added onto the stack so these 3 have been added now let's so these 3 have been added now let's so these 3 have been added now let's again check whether there are more again check whether there are more again check whether there are more elements corresponding to the left side elements corresponding to the left side elements corresponding to the left side of two there are no more elements the of two there are no more elements the of two there are no more elements the current now points to null current now points to null current now points to null we get weak abort from this loop and we get weak abort from this loop and we get weak abort from this loop and what do we do next we simply check the what do we do next we simply check the what do we do next we simply check the top most element of the stack what is top most element of the stack what is top most element of the stack what is the top most element of the stack it is the top most element of the stack it is the top most element of the stack it is 2 right now so what do we do we simply 2 right now so what do we do we simply 2 right now so what do we do we simply process process process a 2 and return its value outside to the a 2 and return its value outside to the a 2 and return its value outside to the result along with this don't forget to result along with this don't forget to result along with this don't forget to update the current pointer to next dot update the current pointer to next dot update the current pointer to next dot right what is next right now next is 2 right what is next right now next is 2 right what is next right now next is 2 the one that we the one that we the one that we popped out from the stack and the right popped out from the stack and the right popped out from the stack and the right of 2 is null so current now points to of 2 is null so current now points to of 2 is null so current now points to null so let's update current to null and null so let's update current to null and null so let's update current to null and what have we returned from this what have we returned from this what have we returned from this iteration we have returned 2 which is in iteration we have returned 2 which is in iteration we have returned 2 which is in sync with our expectation the first sync with our expectation the first sync with our expectation the first element to be exited out of the next element to be exited out of the next element to be exited out of the next helper method should be 2. helper method should be 2. helper method should be 2. let's again continue the process and let's again continue the process and let's again continue the process and what do we see we see that the current what do we see we see that the current what do we see we see that the current happens to point to null as a result of happens to point to null as a result of happens to point to null as a result of which this while loop will not be which this while loop will not be which this while loop will not be executed and this 2 is already gone executed and this 2 is already gone executed and this 2 is already gone so again what we are going to do we will so again what we are going to do we will so again what we are going to do we will simply pull out elements from the stack simply pull out elements from the stack simply pull out elements from the stack so so so 3 gets pulled out and 3 gets pulled out and 3 gets pulled out and sim that simply means that three node sim that simply means that three node sim that simply means that three node will be returned as my next pointer will be returned as my next pointer will be returned as my next pointer along with pulling out three what we along with pulling out three what we along with pulling out three what we should do we should update our current should do we should update our current should do we should update our current pointer to three dot right what is three pointer to three dot right what is three pointer to three dot right what is three dot right three dot right is five so dot right three dot right is five so dot right three dot right is five so current now points to five so let's current now points to five so let's current now points to five so let's update it with this we have successfully returned with this we have successfully returned three as an answer and our current node three as an answer and our current node three as an answer and our current node now points to five now points to five now points to five let's continue the process and let's continue the process and let's continue the process and let's again assume that next function let's again assume that next function let's again assume that next function was involved so what do we do we check was involved so what do we do we check was involved so what do we do we check whether my current is not equal to null whether my current is not equal to null whether my current is not equal to null it is not equal to null then in those it is not equal to null then in those it is not equal to null then in those cases i push my current node onto the cases i push my current node onto the cases i push my current node onto the stack so 3 is already gone from the stack so 3 is already gone from the stack so 3 is already gone from the previous iteration so 5 gets pushed onto previous iteration so 5 gets pushed onto previous iteration so 5 gets pushed onto the stack now stack has 2 elements 5 and the stack now stack has 2 elements 5 and the stack now stack has 2 elements 5 and 7 and again we make a move that current 7 and again we make a move that current 7 and again we make a move that current is equal to current.next that simply is equal to current.next that simply is equal to current.next that simply makes makes makes a current point to null because five dot a current point to null because five dot a current point to null because five dot next is null next is null next is null so current gets updated to null let's so current gets updated to null let's so current gets updated to null let's update it to null update it to null update it to null and uh let's continue the process let's and uh let's continue the process let's and uh let's continue the process let's continue the algorithm what do we do we continue the algorithm what do we do we continue the algorithm what do we do we simply pull out elements of the stack simply pull out elements of the stack simply pull out elements of the stack five gets pulled out that means 5 will five gets pulled out that means 5 will five gets pulled out that means 5 will be returned as an answer along with this be returned as an answer along with this be returned as an answer along with this we update our current to next dot write we update our current to next dot write we update our current to next dot write which is 5 dot write so current again which is 5 dot write so current again which is 5 dot write so current again points to null and we simply return 5 as points to null and we simply return 5 as points to null and we simply return 5 as the answer so all these three elements the answer so all these three elements the answer so all these three elements have been visited and our current now have been visited and our current now have been visited and our current now points to null points to null points to null let's continue the process i'm doing it let's continue the process i'm doing it let's continue the process i'm doing it for one more iteration and then you can for one more iteration and then you can for one more iteration and then you can proceed with further iterations proceed with further iterations proceed with further iterations uh my current right now points to null uh my current right now points to null uh my current right now points to null again what is going to happen again what is going to happen again what is going to happen will pull out elements on the stack what will pull out elements on the stack what will pull out elements on the stack what is the current state of the stack the is the current state of the stack the is the current state of the stack the current state of the stack has only one current state of the stack has only one current state of the stack has only one element which is seven so seven gets element which is seven so seven gets element which is seven so seven gets pulled out seven is gone and uh pulled out seven is gone and uh pulled out seven is gone and uh along with pulling out seven what do we along with pulling out seven what do we along with pulling out seven what do we do we update our current node to 7 dot do we update our current node to 7 dot do we update our current node to 7 dot write so what is an element there write so what is an element there write so what is an element there current gets updated to 15 so c now current gets updated to 15 so c now current gets updated to 15 so c now points to 15 and we simply return points to 15 and we simply return points to 15 and we simply return 7 as a next iterator 7 as a next iterator 7 as a next iterator now let's continue further let's assume now let's continue further let's assume now let's continue further let's assume that next was again invoked and current that next was again invoked and current that next was again invoked and current now points to 15 and my stack is empty now points to 15 and my stack is empty now points to 15 and my stack is empty so we'll push or push all elements onto so we'll push or push all elements onto so we'll push or push all elements onto the stack till the time there are the stack till the time there are the stack till the time there are elements on the left side of current so elements on the left side of current so elements on the left side of current so we have 15 we have nine we have 15 we have nine we have 15 we have nine so so so 15 gets added on to the stack along with 15 gets added on to the stack along with 15 gets added on to the stack along with this nine also gets added you can this nine also gets added you can this nine also gets added you can continue the process for these three continue the process for these three continue the process for these three elements and it's it's again exactly one elements and it's it's again exactly one elements and it's it's again exactly one of the same steps as i've just talked it of the same steps as i've just talked it of the same steps as i've just talked it to conclude it further let's quickly to conclude it further let's quickly to conclude it further let's quickly walk through the coding section and i'll walk through the coding section and i'll walk through the coding section and i'll exactly follow the same steps as i've exactly follow the same steps as i've exactly follow the same steps as i've just talked here so here is the code for just talked here so here is the code for just talked here so here is the code for it it it uh here i've created one stack and one uh here i've created one stack and one uh here i've created one stack and one current node i haven't initialized it current node i haven't initialized it current node i haven't initialized it over here over here over here uh my current points to root and my uh my current points to root and my uh my current points to root and my stack has been initialized so new stack stack has been initialized so new stack stack has been initialized so new stack as i talked in the presentation as well as i talked in the presentation as well as i talked in the presentation as well my boolean has the same condition as i my boolean has the same condition as i my boolean has the same condition as i told in the ppt my stack is not empty told in the ppt my stack is not empty told in the ppt my stack is not empty and my current is not done if both these and my current is not done if both these and my current is not done if both these conditions is either these conditions conditions is either these conditions conditions is either these conditions are met that means there are more are met that means there are more are met that means there are more elements in my binary search tree now elements in my binary search tree now elements in my binary search tree now comes the question how are we going to comes the question how are we going to comes the question how are we going to write the next method so again it's write the next method so again it's write the next method so again it's exactly the same steps like if my while exactly the same steps like if my while exactly the same steps like if my while my current is not empty i put keep on my current is not empty i put keep on my current is not empty i put keep on pushing my current onto the stack pushing my current onto the stack pushing my current onto the stack current gets updated to current dot left current gets updated to current dot left current gets updated to current dot left once i'm done with this i simply pull once i'm done with this i simply pull once i'm done with this i simply pull out element from this stack my current out element from this stack my current out element from this stack my current now points to t dot right and we simply now points to t dot right and we simply now points to t dot right and we simply return the value at t dot val so let's return the value at t dot val so let's return the value at t dot val so let's try this up accepted it is pretty fine uh 35 percent accepted it is pretty fine uh 35 percent faster and with this i would like to end faster and with this i would like to end faster and with this i would like to end today's session i hope you really today's session i hope you really today's session i hope you really enjoyed it if you did please don't enjoyed it if you did please don't enjoyed it if you did please don't forget to like share and subscribe to forget to like share and subscribe to forget to like share and subscribe to the channel thanks for viewing it have a the channel thanks for viewing it have a the channel thanks for viewing it have a great day ahead and stay tuned for more great day ahead and stay tuned for more great day ahead and stay tuned for more updates on coding decoded i'll see you updates on coding decoded i'll see you updates on coding decoded i'll see you tomorrow with another fresh question but tomorrow with another fresh question but tomorrow with another fresh question but till then good bye",
+  "segments": [
+    {
+      "start": 8.07,
+      "duration": 0,
+      "text": "hello everyone welcome to day 20th of"
+    },
+    {
+      "start": 8.08,
+      "duration": 0,
+      "text": "hello everyone welcome to day 20th of april challenge and i hope all of you"
+    },
+    {
+      "start": 9.669,
+      "duration": 0,
+      "text": "april challenge and i hope all of you"
+    },
+    {
+      "start": 9.679,
+      "duration": 0,
+      "text": "april challenge and i hope all of you are having a great time my name is"
+    },
+    {
+      "start": 10.95,
+      "duration": 0,
+      "text": "are having a great time my name is"
+    },
+    {
+      "start": 10.96,
+      "duration": 0,
+      "text": "are having a great time my name is sanchez i'm working as a software"
+    },
+    {
+      "start": 12.47,
+      "duration": 0,
+      "text": "sanchez i'm working as a software"
+    },
+    {
+      "start": 12.48,
+      "duration": 0,
+      "text": "sanchez i'm working as a software developer for that adobe and today i"
+    },
+    {
+      "start": 14.549,
+      "duration": 0,
+      "text": "developer for that adobe and today i"
+    },
+    {
+      "start": 14.559,
+      "duration": 0,
+      "text": "developer for that adobe and today i present day 664 of daily lead code"
+    },
+    {
+      "start": 17.59,
+      "duration": 0,
+      "text": "present day 664 of daily lead code"
+    },
+    {
+      "start": 17.6,
+      "duration": 0,
+      "text": "present day 664 of daily lead code challenge the question that we have in"
+    },
+    {
+      "start": 19.51,
+      "duration": 0,
+      "text": "challenge the question that we have in"
+    },
+    {
+      "start": 19.52,
+      "duration": 0,
+      "text": "challenge the question that we have in today is binary search tree iterator"
+    },
+    {
+      "start": 22.07,
+      "duration": 0,
+      "text": "today is binary search tree iterator"
+    },
+    {
+      "start": 22.08,
+      "duration": 0,
+      "text": "today is binary search tree iterator here in this question we need to define"
+    },
+    {
+      "start": 24.47,
+      "duration": 0,
+      "text": "here in this question we need to define"
+    },
+    {
+      "start": 24.48,
+      "duration": 0,
+      "text": "here in this question we need to define a nitrater class which is bst iterator"
+    },
+    {
+      "start": 27.029,
+      "duration": 0,
+      "text": "a nitrater class which is bst iterator"
+    },
+    {
+      "start": 27.039,
+      "duration": 0,
+      "text": "a nitrater class which is bst iterator which supports three methods the first"
+    },
+    {
+      "start": 28.79,
+      "duration": 0,
+      "text": "which supports three methods the first"
+    },
+    {
+      "start": 28.8,
+      "duration": 0,
+      "text": "which supports three methods the first one is a constructor of the class"
+    },
+    {
+      "start": 30.15,
+      "duration": 0,
+      "text": "one is a constructor of the class"
+    },
+    {
+      "start": 30.16,
+      "duration": 0,
+      "text": "one is a constructor of the class wherein the root of the binary tree is"
+    },
+    {
+      "start": 31.83,
+      "duration": 0,
+      "text": "wherein the root of the binary tree is"
+    },
+    {
+      "start": 31.84,
+      "duration": 0,
+      "text": "wherein the root of the binary tree is passed"
+    },
+    {
+      "start": 32.709,
+      "duration": 0,
+      "text": "passed"
+    },
+    {
+      "start": 32.719,
+      "duration": 0,
+      "text": "passed the next one is has next it returns"
+    },
+    {
+      "start": 34.87,
+      "duration": 0,
+      "text": "the next one is has next it returns"
+    },
+    {
+      "start": 34.88,
+      "duration": 0,
+      "text": "the next one is has next it returns whether there are more elements in the"
+    },
+    {
+      "start": 37.19,
+      "duration": 0,
+      "text": "whether there are more elements in the"
+    },
+    {
+      "start": 37.2,
+      "duration": 0,
+      "text": "whether there are more elements in the by bst or not and the next method simply"
+    },
+    {
+      "start": 40.79,
+      "duration": 0,
+      "text": "by bst or not and the next method simply"
+    },
+    {
+      "start": 40.8,
+      "duration": 0,
+      "text": "by bst or not and the next method simply returns the"
+    },
+    {
+      "start": 42.549,
+      "duration": 0,
+      "text": "returns the"
+    },
+    {
+      "start": 42.559,
+      "duration": 0,
+      "text": "returns the next number in the iteration of a binary"
+    },
+    {
+      "start": 45.029,
+      "duration": 0,
+      "text": "next number in the iteration of a binary"
+    },
+    {
+      "start": 45.039,
+      "duration": 0,
+      "text": "next number in the iteration of a binary search tree pretty simple and"
+    },
+    {
+      "start": 46.63,
+      "duration": 0,
+      "text": "search tree pretty simple and"
+    },
+    {
+      "start": 46.64,
+      "duration": 0,
+      "text": "search tree pretty simple and straightforward to understand no rocket"
+    },
+    {
+      "start": 48.47,
+      "duration": 0,
+      "text": "straightforward to understand no rocket"
+    },
+    {
+      "start": 48.48,
+      "duration": 0,
+      "text": "straightforward to understand no rocket science there i'll be walking you"
+    },
+    {
+      "start": 50.15,
+      "duration": 0,
+      "text": "science there i'll be walking you"
+    },
+    {
+      "start": 50.16,
+      "duration": 0,
+      "text": "science there i'll be walking you through this example as well as the"
+    },
+    {
+      "start": 51.59,
+      "duration": 0,
+      "text": "through this example as well as the"
+    },
+    {
+      "start": 51.6,
+      "duration": 0,
+      "text": "through this example as well as the algorithm to go about it why the"
+    },
+    {
+      "start": 53.11,
+      "duration": 0,
+      "text": "algorithm to go about it why the"
+    },
+    {
+      "start": 53.12,
+      "duration": 0,
+      "text": "algorithm to go about it why the presentation so let's quickly hop on to"
+    },
+    {
+      "start": 54.95,
+      "duration": 0,
+      "text": "presentation so let's quickly hop on to"
+    },
+    {
+      "start": 54.96,
+      "duration": 0,
+      "text": "presentation so let's quickly hop on to it"
+    },
+    {
+      "start": 56.79,
+      "duration": 0,
+      "text": "it"
+    },
+    {
+      "start": 56.8,
+      "duration": 0,
+      "text": "it lead code 173 binary search tree"
+    },
+    {
+      "start": 59.27,
+      "duration": 0,
+      "text": "lead code 173 binary search tree"
+    },
+    {
+      "start": 59.28,
+      "duration": 0,
+      "text": "lead code 173 binary search tree iterator it's a medium level question on"
+    },
+    {
+      "start": 61.028999999999996,
+      "duration": 0,
+      "text": "iterator it's a medium level question on"
+    },
+    {
+      "start": 61.039,
+      "duration": 0,
+      "text": "iterator it's a medium level question on lead code and i totally feel the same"
+    },
+    {
+      "start": 62.869,
+      "duration": 0,
+      "text": "lead code and i totally feel the same"
+    },
+    {
+      "start": 62.879,
+      "duration": 0,
+      "text": "lead code and i totally feel the same also in case you have any doubt"
+    },
+    {
+      "start": 64.95,
+      "duration": 0,
+      "text": "also in case you have any doubt"
+    },
+    {
+      "start": 64.96,
+      "duration": 0,
+      "text": "also in case you have any doubt understanding this question or you want"
+    },
+    {
+      "start": 66.469,
+      "duration": 0,
+      "text": "understanding this question or you want"
+    },
+    {
+      "start": 66.479,
+      "duration": 0,
+      "text": "understanding this question or you want to ask anything in general from me"
+    },
+    {
+      "start": 68.95,
+      "duration": 0,
+      "text": "to ask anything in general from me"
+    },
+    {
+      "start": 68.96000000000001,
+      "duration": 0,
+      "text": "to ask anything in general from me please feel free free to ping on the"
+    },
+    {
+      "start": 71.35,
+      "duration": 0,
+      "text": "please feel free free to ping on the"
+    },
+    {
+      "start": 71.36,
+      "duration": 0,
+      "text": "please feel free free to ping on the discord server or the telegram group of"
+    },
+    {
+      "start": 73.429,
+      "duration": 0,
+      "text": "discord server or the telegram group of"
+    },
+    {
+      "start": 73.439,
+      "duration": 0,
+      "text": "discord server or the telegram group of coding decoded both the links are"
+    },
+    {
+      "start": 75.109,
+      "duration": 0,
+      "text": "coding decoded both the links are"
+    },
+    {
+      "start": 75.119,
+      "duration": 0,
+      "text": "coding decoded both the links are mentioned in the description below now"
+    },
+    {
+      "start": 77.10900000000001,
+      "duration": 0,
+      "text": "mentioned in the description below now"
+    },
+    {
+      "start": 77.119,
+      "duration": 0,
+      "text": "mentioned in the description below now let's get started with understanding the"
+    },
+    {
+      "start": 78.71000000000001,
+      "duration": 0,
+      "text": "let's get started with understanding the"
+    },
+    {
+      "start": 78.72,
+      "duration": 0,
+      "text": "let's get started with understanding the example i have taken a slightly"
+    },
+    {
+      "start": 79.91,
+      "duration": 0,
+      "text": "example i have taken a slightly"
+    },
+    {
+      "start": 79.92,
+      "duration": 0,
+      "text": "example i have taken a slightly different tree to what was specified in"
+    },
+    {
+      "start": 81.27,
+      "duration": 0,
+      "text": "different tree to what was specified in"
+    },
+    {
+      "start": 81.28,
+      "duration": 0,
+      "text": "different tree to what was specified in the question we have the elements are 7"
+    },
+    {
+      "start": 83.19,
+      "duration": 0,
+      "text": "the question we have the elements are 7"
+    },
+    {
+      "start": 83.2,
+      "duration": 0,
+      "text": "the question we have the elements are 7 3 2 5 15 9 20"
+    },
+    {
+      "start": 86.23,
+      "duration": 0,
+      "text": "3 2 5 15 9 20"
+    },
+    {
+      "start": 86.24,
+      "duration": 0,
+      "text": "3 2 5 15 9 20 and here we need to define two methods"
+    },
+    {
+      "start": 89.10900000000001,
+      "duration": 0,
+      "text": "and here we need to define two methods"
+    },
+    {
+      "start": 89.119,
+      "duration": 0,
+      "text": "and here we need to define two methods one is has next"
+    },
+    {
+      "start": 90.87,
+      "duration": 0,
+      "text": "one is has next"
+    },
+    {
+      "start": 90.88,
+      "duration": 0,
+      "text": "one is has next next and the third one was the"
+    },
+    {
+      "start": 93.10900000000001,
+      "duration": 0,
+      "text": "next and the third one was the"
+    },
+    {
+      "start": 93.119,
+      "duration": 0,
+      "text": "next and the third one was the constructor of the binary search tree"
+    },
+    {
+      "start": 94.63,
+      "duration": 0,
+      "text": "constructor of the binary search tree"
+    },
+    {
+      "start": 94.64,
+      "duration": 0,
+      "text": "constructor of the binary search tree iterator class"
+    },
+    {
+      "start": 96.95,
+      "duration": 0,
+      "text": "iterator class"
+    },
+    {
+      "start": 96.96000000000001,
+      "duration": 0,
+      "text": "iterator class the most naive approach that comes to"
+    },
+    {
+      "start": 98.55,
+      "duration": 0,
+      "text": "the most naive approach that comes to"
+    },
+    {
+      "start": 98.56,
+      "duration": 0,
+      "text": "the most naive approach that comes to everybody's mind is to i trade over this"
+    },
+    {
+      "start": 100.87,
+      "duration": 0,
+      "text": "everybody's mind is to i trade over this"
+    },
+    {
+      "start": 100.88,
+      "duration": 0,
+      "text": "everybody's mind is to i trade over this binary search tree into in order fashion"
+    },
+    {
+      "start": 103.35,
+      "duration": 0,
+      "text": "binary search tree into in order fashion"
+    },
+    {
+      "start": 103.36,
+      "duration": 0,
+      "text": "binary search tree into in order fashion in why in order i mean left info and"
+    },
+    {
+      "start": 105.91,
+      "duration": 0,
+      "text": "in why in order i mean left info and"
+    },
+    {
+      "start": 105.92,
+      "duration": 0,
+      "text": "in why in order i mean left info and right once we do that we will stored the"
+    },
+    {
+      "start": 108.95,
+      "duration": 0,
+      "text": "right once we do that we will stored the"
+    },
+    {
+      "start": 108.96000000000001,
+      "duration": 0,
+      "text": "right once we do that we will stored the entire tree in an array format and"
+    },
+    {
+      "start": 112.38900000000001,
+      "duration": 0,
+      "text": "entire tree in an array format and"
+    },
+    {
+      "start": 112.399,
+      "duration": 0,
+      "text": "entire tree in an array format and what will be the output of this it will"
+    },
+    {
+      "start": 114.149,
+      "duration": 0,
+      "text": "what will be the output of this it will"
+    },
+    {
+      "start": 114.15899999999999,
+      "duration": 0,
+      "text": "what will be the output of this it will be 2"
+    },
+    {
+      "start": 115.19,
+      "duration": 0,
+      "text": "be 2"
+    },
+    {
+      "start": 115.2,
+      "duration": 0,
+      "text": "be 2 3"
+    },
+    {
+      "start": 115.99000000000001,
+      "duration": 0,
+      "text": "3"
+    },
+    {
+      "start": 116.0,
+      "duration": 0,
+      "text": "3 5"
+    },
+    {
+      "start": 117.10900000000001,
+      "duration": 0,
+      "text": "5"
+    },
+    {
+      "start": 117.119,
+      "duration": 0,
+      "text": "5 7"
+    },
+    {
+      "start": 118.069,
+      "duration": 0,
+      "text": "7"
+    },
+    {
+      "start": 118.07900000000001,
+      "duration": 0,
+      "text": "7 9"
+    },
+    {
+      "start": 118.95,
+      "duration": 0,
+      "text": "9"
+    },
+    {
+      "start": 118.96000000000001,
+      "duration": 0,
+      "text": "9 15"
+    },
+    {
+      "start": 119.99000000000001,
+      "duration": 0,
+      "text": "15"
+    },
+    {
+      "start": 120.0,
+      "duration": 0,
+      "text": "15 20."
+    },
+    {
+      "start": 121.109,
+      "duration": 0,
+      "text": "20."
+    },
+    {
+      "start": 121.119,
+      "duration": 0,
+      "text": "20. and once we have casted this into array"
+    },
+    {
+      "start": 122.95,
+      "duration": 0,
+      "text": "and once we have casted this into array"
+    },
+    {
+      "start": 122.96,
+      "duration": 0,
+      "text": "and once we have casted this into array format what we can do we can create a"
+    },
+    {
+      "start": 124.87,
+      "duration": 0,
+      "text": "format what we can do we can create a"
+    },
+    {
+      "start": 124.88,
+      "duration": 0,
+      "text": "format what we can do we can create a pointer and"
+    },
+    {
+      "start": 126.55,
+      "duration": 0,
+      "text": "pointer and"
+    },
+    {
+      "start": 126.56,
+      "duration": 0,
+      "text": "pointer and using this pointer we can return the"
+    },
+    {
+      "start": 128.15,
+      "duration": 0,
+      "text": "using this pointer we can return the"
+    },
+    {
+      "start": 128.16,
+      "duration": 0,
+      "text": "using this pointer we can return the next value"
+    },
+    {
+      "start": 129.43,
+      "duration": 0,
+      "text": "next value"
+    },
+    {
+      "start": 129.44,
+      "duration": 0,
+      "text": "next value uh so if next is invoked right now we'll"
+    },
+    {
+      "start": 131.51,
+      "duration": 0,
+      "text": "uh so if next is invoked right now we'll"
+    },
+    {
+      "start": 131.52,
+      "duration": 0,
+      "text": "uh so if next is invoked right now we'll simply return true a two and we'll"
+    },
+    {
+      "start": 133.99,
+      "duration": 0,
+      "text": "simply return true a two and we'll"
+    },
+    {
+      "start": 134.0,
+      "duration": 0,
+      "text": "simply return true a two and we'll increment the pointer to the next"
+    },
+    {
+      "start": 135.19,
+      "duration": 0,
+      "text": "increment the pointer to the next"
+    },
+    {
+      "start": 135.2,
+      "duration": 0,
+      "text": "increment the pointer to the next position and for checking has next we"
+    },
+    {
+      "start": 137.35,
+      "duration": 0,
+      "text": "position and for checking has next we"
+    },
+    {
+      "start": 137.36,
+      "duration": 0,
+      "text": "position and for checking has next we will check whether we have reached the"
+    },
+    {
+      "start": 139.11,
+      "duration": 0,
+      "text": "will check whether we have reached the"
+    },
+    {
+      "start": 139.12,
+      "duration": 0,
+      "text": "will check whether we have reached the terminal state of the array or not if"
+    },
+    {
+      "start": 141.43,
+      "duration": 0,
+      "text": "terminal state of the array or not if"
+    },
+    {
+      "start": 141.44,
+      "duration": 0,
+      "text": "terminal state of the array or not if there are no more elements present then"
+    },
+    {
+      "start": 143.589,
+      "duration": 0,
+      "text": "there are no more elements present then"
+    },
+    {
+      "start": 143.599,
+      "duration": 0,
+      "text": "there are no more elements present then we we can say that has next will return"
+    },
+    {
+      "start": 146.07,
+      "duration": 0,
+      "text": "we we can say that has next will return"
+    },
+    {
+      "start": 146.07999999999998,
+      "duration": 0,
+      "text": "we we can say that has next will return first otherwise it will keep on"
+    },
+    {
+      "start": 147.35,
+      "duration": 0,
+      "text": "first otherwise it will keep on"
+    },
+    {
+      "start": 147.36,
+      "duration": 0,
+      "text": "first otherwise it will keep on returning true so pretty simple and"
+    },
+    {
+      "start": 149.43,
+      "duration": 0,
+      "text": "returning true so pretty simple and"
+    },
+    {
+      "start": 149.44,
+      "duration": 0,
+      "text": "returning true so pretty simple and straightforward however the time"
+    },
+    {
+      "start": 151.50900000000001,
+      "duration": 0,
+      "text": "straightforward however the time"
+    },
+    {
+      "start": 151.519,
+      "duration": 0,
+      "text": "straightforward however the time complexity of this approach remains the"
+    },
+    {
+      "start": 153.27,
+      "duration": 0,
+      "text": "complexity of this approach remains the"
+    },
+    {
+      "start": 153.28,
+      "duration": 0,
+      "text": "complexity of this approach remains the order of n because you are iterating"
+    },
+    {
+      "start": 155.27,
+      "duration": 0,
+      "text": "order of n because you are iterating"
+    },
+    {
+      "start": 155.28,
+      "duration": 0,
+      "text": "order of n because you are iterating through the array or through the binary"
+    },
+    {
+      "start": 157.589,
+      "duration": 0,
+      "text": "through the array or through the binary"
+    },
+    {
+      "start": 157.599,
+      "duration": 0,
+      "text": "through the array or through the binary search tree only once however you are"
+    },
+    {
+      "start": 160.07,
+      "duration": 0,
+      "text": "search tree only once however you are"
+    },
+    {
+      "start": 160.07999999999998,
+      "duration": 0,
+      "text": "search tree only once however you are also consuming extra space for casting"
+    },
+    {
+      "start": 162.71,
+      "duration": 0,
+      "text": "also consuming extra space for casting"
+    },
+    {
+      "start": 162.72,
+      "duration": 0,
+      "text": "also consuming extra space for casting this entire tree into array format which"
+    },
+    {
+      "start": 165.11,
+      "duration": 0,
+      "text": "this entire tree into array format which"
+    },
+    {
+      "start": 165.12,
+      "duration": 0,
+      "text": "this entire tree into array format which again takes the complexity of order of n"
+    },
+    {
+      "start": 167.50900000000001,
+      "duration": 0,
+      "text": "again takes the complexity of order of n"
+    },
+    {
+      "start": 167.519,
+      "duration": 0,
+      "text": "again takes the complexity of order of n which we want to avoid can we do it in"
+    },
+    {
+      "start": 170.15,
+      "duration": 0,
+      "text": "which we want to avoid can we do it in"
+    },
+    {
+      "start": 170.16,
+      "duration": 0,
+      "text": "which we want to avoid can we do it in place the answer is yes"
+    },
+    {
+      "start": 176.79,
+      "duration": 0,
+      "text": "how we will be using the iterative way"
+    },
+    {
+      "start": 176.8,
+      "duration": 0,
+      "text": "how we will be using the iterative way of traversing over the binary search"
+    },
+    {
+      "start": 179.03,
+      "duration": 0,
+      "text": "of traversing over the binary search"
+    },
+    {
+      "start": 179.04,
+      "duration": 0,
+      "text": "of traversing over the binary search tree in an in order fashion so this is a"
+    },
+    {
+      "start": 181.589,
+      "duration": 0,
+      "text": "tree in an in order fashion so this is a"
+    },
+    {
+      "start": 181.599,
+      "duration": 0,
+      "text": "tree in an in order fashion so this is a code that we use very often to traverse"
+    },
+    {
+      "start": 184.71,
+      "duration": 0,
+      "text": "code that we use very often to traverse"
+    },
+    {
+      "start": 184.72,
+      "duration": 0,
+      "text": "code that we use very often to traverse over the binary search tree in an in"
+    },
+    {
+      "start": 186.63,
+      "duration": 0,
+      "text": "over the binary search tree in an in"
+    },
+    {
+      "start": 186.64,
+      "duration": 0,
+      "text": "over the binary search tree in an in order fashion in an iterative manner not"
+    },
+    {
+      "start": 189.19,
+      "duration": 0,
+      "text": "order fashion in an iterative manner not"
+    },
+    {
+      "start": 189.2,
+      "duration": 0,
+      "text": "order fashion in an iterative manner not the recursive way and here we use stacks"
+    },
+    {
+      "start": 192.55,
+      "duration": 0,
+      "text": "the recursive way and here we use stacks"
+    },
+    {
+      "start": 192.56,
+      "duration": 0,
+      "text": "the recursive way and here we use stacks so we will distribute this algorithm"
+    },
+    {
+      "start": 194.55,
+      "duration": 0,
+      "text": "so we will distribute this algorithm"
+    },
+    {
+      "start": 194.56,
+      "duration": 0,
+      "text": "so we will distribute this algorithm into three parts the first one is the"
+    },
+    {
+      "start": 196.47,
+      "duration": 0,
+      "text": "into three parts the first one is the"
+    },
+    {
+      "start": 196.48,
+      "duration": 0,
+      "text": "into three parts the first one is the constructor part we will be using the"
+    },
+    {
+      "start": 198.39,
+      "duration": 0,
+      "text": "constructor part we will be using the"
+    },
+    {
+      "start": 198.4,
+      "duration": 0,
+      "text": "constructor part we will be using the first two statements"
+    },
+    {
+      "start": 200.07,
+      "duration": 0,
+      "text": "first two statements"
+    },
+    {
+      "start": 200.07999999999998,
+      "duration": 0,
+      "text": "first two statements in the constructor though has next will"
+    },
+    {
+      "start": 202.71,
+      "duration": 0,
+      "text": "in the constructor though has next will"
+    },
+    {
+      "start": 202.72,
+      "duration": 0,
+      "text": "in the constructor though has next will correspond to this particular statement"
+    },
+    {
+      "start": 205.67000000000002,
+      "duration": 0,
+      "text": "correspond to this particular statement"
+    },
+    {
+      "start": 205.68,
+      "duration": 0,
+      "text": "correspond to this particular statement and the last one that we have next the"
+    },
+    {
+      "start": 207.82999999999998,
+      "duration": 0,
+      "text": "and the last one that we have next the"
+    },
+    {
+      "start": 207.84,
+      "duration": 0,
+      "text": "and the last one that we have next the code algorithm will lie as part of the"
+    },
+    {
+      "start": 210.22899999999998,
+      "duration": 0,
+      "text": "code algorithm will lie as part of the"
+    },
+    {
+      "start": 210.239,
+      "duration": 0,
+      "text": "code algorithm will lie as part of the next statement so let's walk through it"
+    },
+    {
+      "start": 212.47,
+      "duration": 0,
+      "text": "next statement so let's walk through it"
+    },
+    {
+      "start": 212.48,
+      "duration": 0,
+      "text": "next statement so let's walk through it how it is actually serving our purpose"
+    },
+    {
+      "start": 214.07,
+      "duration": 0,
+      "text": "how it is actually serving our purpose"
+    },
+    {
+      "start": 214.07999999999998,
+      "duration": 0,
+      "text": "how it is actually serving our purpose over here by an example so let's get"
+    },
+    {
+      "start": 216.22899999999998,
+      "duration": 0,
+      "text": "over here by an example so let's get"
+    },
+    {
+      "start": 216.239,
+      "duration": 0,
+      "text": "over here by an example so let's get started and what we are basically doing"
+    },
+    {
+      "start": 218.39,
+      "duration": 0,
+      "text": "started and what we are basically doing"
+    },
+    {
+      "start": 218.4,
+      "duration": 0,
+      "text": "started and what we are basically doing you will understand it while iterating"
+    },
+    {
+      "start": 219.99,
+      "duration": 0,
+      "text": "you will understand it while iterating"
+    },
+    {
+      "start": 220.0,
+      "duration": 0,
+      "text": "you will understand it while iterating through this entire tree so right now"
+    },
+    {
+      "start": 222.39,
+      "duration": 0,
+      "text": "through this entire tree so right now"
+    },
+    {
+      "start": 222.4,
+      "duration": 0,
+      "text": "through this entire tree so right now the root of the tree that is given to us"
+    },
+    {
+      "start": 223.99,
+      "duration": 0,
+      "text": "the root of the tree that is given to us"
+    },
+    {
+      "start": 224.0,
+      "duration": 0,
+      "text": "the root of the tree that is given to us is seven so in the constructor part uh"
+    },
+    {
+      "start": 226.39,
+      "duration": 0,
+      "text": "is seven so in the constructor part uh"
+    },
+    {
+      "start": 226.4,
+      "duration": 0,
+      "text": "is seven so in the constructor part uh the current node will be in initialize"
+    },
+    {
+      "start": 227.82999999999998,
+      "duration": 0,
+      "text": "the current node will be in initialize"
+    },
+    {
+      "start": 227.84,
+      "duration": 0,
+      "text": "the current node will be in initialize and the stack will be in each like so we"
+    },
+    {
+      "start": 229.43,
+      "duration": 0,
+      "text": "and the stack will be in each like so we"
+    },
+    {
+      "start": 229.44,
+      "duration": 0,
+      "text": "and the stack will be in each like so we have a stack that has been initialized"
+    },
+    {
+      "start": 231.75,
+      "duration": 0,
+      "text": "have a stack that has been initialized"
+    },
+    {
+      "start": 231.76,
+      "duration": 0,
+      "text": "have a stack that has been initialized and the current road right now points to"
+    },
+    {
+      "start": 233.99,
+      "duration": 0,
+      "text": "and the current road right now points to"
+    },
+    {
+      "start": 234.0,
+      "duration": 0,
+      "text": "and the current road right now points to seven which is the route"
+    },
+    {
+      "start": 236.63,
+      "duration": 0,
+      "text": "seven which is the route"
+    },
+    {
+      "start": 236.64,
+      "duration": 0,
+      "text": "seven which is the route let's assume for a second that has has"
+    },
+    {
+      "start": 239.35,
+      "duration": 0,
+      "text": "let's assume for a second that has has"
+    },
+    {
+      "start": 239.36,
+      "duration": 0,
+      "text": "let's assume for a second that has has next function was invoked and what is"
+    },
+    {
+      "start": 241.509,
+      "duration": 0,
+      "text": "next function was invoked and what is"
+    },
+    {
+      "start": 241.519,
+      "duration": 0,
+      "text": "next function was invoked and what is the condition corresponding to has next"
+    },
+    {
+      "start": 243.35,
+      "duration": 0,
+      "text": "the condition corresponding to has next"
+    },
+    {
+      "start": 243.36,
+      "duration": 0,
+      "text": "the condition corresponding to has next it is this one if my i'll check whether"
+    },
+    {
+      "start": 245.589,
+      "duration": 0,
+      "text": "it is this one if my i'll check whether"
+    },
+    {
+      "start": 245.599,
+      "duration": 0,
+      "text": "it is this one if my i'll check whether my current node is not equal to null or"
+    },
+    {
+      "start": 248.149,
+      "duration": 0,
+      "text": "my current node is not equal to null or"
+    },
+    {
+      "start": 248.159,
+      "duration": 0,
+      "text": "my current node is not equal to null or my stack is not empty"
+    },
+    {
+      "start": 250.47,
+      "duration": 0,
+      "text": "my stack is not empty"
+    },
+    {
+      "start": 250.48,
+      "duration": 0,
+      "text": "my stack is not empty what do we see here we see that my"
+    },
+    {
+      "start": 252.22899999999998,
+      "duration": 0,
+      "text": "what do we see here we see that my"
+    },
+    {
+      "start": 252.239,
+      "duration": 0,
+      "text": "what do we see here we see that my current is not equal to null as a result"
+    },
+    {
+      "start": 254.71,
+      "duration": 0,
+      "text": "current is not equal to null as a result"
+    },
+    {
+      "start": 254.72,
+      "duration": 0,
+      "text": "current is not equal to null as a result of which we can say that"
+    },
+    {
+      "start": 256.469,
+      "duration": 0,
+      "text": "of which we can say that"
+    },
+    {
+      "start": 256.479,
+      "duration": 0,
+      "text": "of which we can say that i have more elements in my binary search"
+    },
+    {
+      "start": 259.03,
+      "duration": 0,
+      "text": "i have more elements in my binary search"
+    },
+    {
+      "start": 259.04,
+      "duration": 0,
+      "text": "i have more elements in my binary search tree present"
+    },
+    {
+      "start": 260.229,
+      "duration": 0,
+      "text": "tree present"
+    },
+    {
+      "start": 260.239,
+      "duration": 0,
+      "text": "tree present now let's proceed ahead let's assume"
+    },
+    {
+      "start": 262.23,
+      "duration": 0,
+      "text": "now let's proceed ahead let's assume"
+    },
+    {
+      "start": 262.24,
+      "duration": 0,
+      "text": "now let's proceed ahead let's assume that our next function was invoked and"
+    },
+    {
+      "start": 265.27,
+      "duration": 0,
+      "text": "that our next function was invoked and"
+    },
+    {
+      "start": 265.28,
+      "duration": 0,
+      "text": "that our next function was invoked and what is the core algorithm corresponding"
+    },
+    {
+      "start": 267.03,
+      "duration": 0,
+      "text": "what is the core algorithm corresponding"
+    },
+    {
+      "start": 267.04,
+      "duration": 0,
+      "text": "what is the core algorithm corresponding to this next function it is this one so"
+    },
+    {
+      "start": 269.83,
+      "duration": 0,
+      "text": "to this next function it is this one so"
+    },
+    {
+      "start": 269.84,
+      "duration": 0,
+      "text": "to this next function it is this one so what do we do my current pointer points"
+    },
+    {
+      "start": 271.99,
+      "duration": 0,
+      "text": "what do we do my current pointer points"
+    },
+    {
+      "start": 272.0,
+      "duration": 0,
+      "text": "what do we do my current pointer points to seven it is not null i simply add"
+    },
+    {
+      "start": 274.469,
+      "duration": 0,
+      "text": "to seven it is not null i simply add"
+    },
+    {
+      "start": 274.479,
+      "duration": 0,
+      "text": "to seven it is not null i simply add that current pointer onto the stack so"
+    },
+    {
+      "start": 276.15,
+      "duration": 0,
+      "text": "that current pointer onto the stack so"
+    },
+    {
+      "start": 276.15999999999997,
+      "duration": 0,
+      "text": "that current pointer onto the stack so seven gets added onto the stack also i"
+    },
+    {
+      "start": 278.39,
+      "duration": 0,
+      "text": "seven gets added onto the stack also i"
+    },
+    {
+      "start": 278.4,
+      "duration": 0,
+      "text": "seven gets added onto the stack also i move towards the left direction so what"
+    },
+    {
+      "start": 280.469,
+      "duration": 0,
+      "text": "move towards the left direction so what"
+    },
+    {
+      "start": 280.479,
+      "duration": 0,
+      "text": "move towards the left direction so what do have any elements on my left side it"
+    },
+    {
+      "start": 282.629,
+      "duration": 0,
+      "text": "do have any elements on my left side it"
+    },
+    {
+      "start": 282.639,
+      "duration": 0,
+      "text": "do have any elements on my left side it does it it does exist so i simply go"
+    },
+    {
+      "start": 284.95,
+      "duration": 0,
+      "text": "does it it does exist so i simply go"
+    },
+    {
+      "start": 284.96,
+      "duration": 0,
+      "text": "does it it does exist so i simply go ahead and add"
+    },
+    {
+      "start": 286.469,
+      "duration": 0,
+      "text": "ahead and add"
+    },
+    {
+      "start": 286.479,
+      "duration": 0,
+      "text": "ahead and add this element to on to the stack so"
+    },
+    {
+      "start": 289.189,
+      "duration": 0,
+      "text": "this element to on to the stack so"
+    },
+    {
+      "start": 289.199,
+      "duration": 0,
+      "text": "this element to on to the stack so current gets updated to three so current"
+    },
+    {
+      "start": 291.59000000000003,
+      "duration": 0,
+      "text": "current gets updated to three so current"
+    },
+    {
+      "start": 291.6,
+      "duration": 0,
+      "text": "current gets updated to three so current gets updated to three now let's continue"
+    },
+    {
+      "start": 293.59000000000003,
+      "duration": 0,
+      "text": "gets updated to three now let's continue"
+    },
+    {
+      "start": 293.6,
+      "duration": 0,
+      "text": "gets updated to three now let's continue the process again we will check whether"
+    },
+    {
+      "start": 295.27,
+      "duration": 0,
+      "text": "the process again we will check whether"
+    },
+    {
+      "start": 295.28,
+      "duration": 0,
+      "text": "the process again we will check whether i have more elements as a left child of"
+    },
+    {
+      "start": 297.35,
+      "duration": 0,
+      "text": "i have more elements as a left child of"
+    },
+    {
+      "start": 297.36,
+      "duration": 0,
+      "text": "i have more elements as a left child of 3 it does exist which is 2 so let's"
+    },
+    {
+      "start": 300.31,
+      "duration": 0,
+      "text": "3 it does exist which is 2 so let's"
+    },
+    {
+      "start": 300.32,
+      "duration": 0,
+      "text": "3 it does exist which is 2 so let's update the current node to 2 and let's"
+    },
+    {
+      "start": 302.469,
+      "duration": 0,
+      "text": "update the current node to 2 and let's"
+    },
+    {
+      "start": 302.479,
+      "duration": 0,
+      "text": "update the current node to 2 and let's get that added onto the stack"
+    },
+    {
+      "start": 304.469,
+      "duration": 0,
+      "text": "get that added onto the stack"
+    },
+    {
+      "start": 304.479,
+      "duration": 0,
+      "text": "get that added onto the stack so these 3 have been added now let's"
+    },
+    {
+      "start": 306.95,
+      "duration": 0,
+      "text": "so these 3 have been added now let's"
+    },
+    {
+      "start": 306.96,
+      "duration": 0,
+      "text": "so these 3 have been added now let's again check whether there are more"
+    },
+    {
+      "start": 308.31,
+      "duration": 0,
+      "text": "again check whether there are more"
+    },
+    {
+      "start": 308.32,
+      "duration": 0,
+      "text": "again check whether there are more elements corresponding to the left side"
+    },
+    {
+      "start": 310.23,
+      "duration": 0,
+      "text": "elements corresponding to the left side"
+    },
+    {
+      "start": 310.24,
+      "duration": 0,
+      "text": "elements corresponding to the left side of two there are no more elements the"
+    },
+    {
+      "start": 312.39,
+      "duration": 0,
+      "text": "of two there are no more elements the"
+    },
+    {
+      "start": 312.4,
+      "duration": 0,
+      "text": "of two there are no more elements the current now points to null"
+    },
+    {
+      "start": 315.51,
+      "duration": 0,
+      "text": "current now points to null"
+    },
+    {
+      "start": 315.52,
+      "duration": 0,
+      "text": "current now points to null we get weak abort from this loop and"
+    },
+    {
+      "start": 318.15,
+      "duration": 0,
+      "text": "we get weak abort from this loop and"
+    },
+    {
+      "start": 318.16,
+      "duration": 0,
+      "text": "we get weak abort from this loop and what do we do next we simply check the"
+    },
+    {
+      "start": 320.469,
+      "duration": 0,
+      "text": "what do we do next we simply check the"
+    },
+    {
+      "start": 320.479,
+      "duration": 0,
+      "text": "what do we do next we simply check the top most element of the stack what is"
+    },
+    {
+      "start": 322.31,
+      "duration": 0,
+      "text": "top most element of the stack what is"
+    },
+    {
+      "start": 322.32,
+      "duration": 0,
+      "text": "top most element of the stack what is the top most element of the stack it is"
+    },
+    {
+      "start": 323.99,
+      "duration": 0,
+      "text": "the top most element of the stack it is"
+    },
+    {
+      "start": 324.0,
+      "duration": 0,
+      "text": "the top most element of the stack it is 2 right now so what do we do we simply"
+    },
+    {
+      "start": 327.59,
+      "duration": 0,
+      "text": "2 right now so what do we do we simply"
+    },
+    {
+      "start": 327.6,
+      "duration": 0,
+      "text": "2 right now so what do we do we simply process"
+    },
+    {
+      "start": 328.55,
+      "duration": 0,
+      "text": "process"
+    },
+    {
+      "start": 328.56,
+      "duration": 0,
+      "text": "process a 2 and return its value outside to the"
+    },
+    {
+      "start": 331.909,
+      "duration": 0,
+      "text": "a 2 and return its value outside to the"
+    },
+    {
+      "start": 331.919,
+      "duration": 0,
+      "text": "a 2 and return its value outside to the result along with this don't forget to"
+    },
+    {
+      "start": 334.71,
+      "duration": 0,
+      "text": "result along with this don't forget to"
+    },
+    {
+      "start": 334.72,
+      "duration": 0,
+      "text": "result along with this don't forget to update the current pointer to next dot"
+    },
+    {
+      "start": 337.189,
+      "duration": 0,
+      "text": "update the current pointer to next dot"
+    },
+    {
+      "start": 337.199,
+      "duration": 0,
+      "text": "update the current pointer to next dot right what is next right now next is 2"
+    },
+    {
+      "start": 339.749,
+      "duration": 0,
+      "text": "right what is next right now next is 2"
+    },
+    {
+      "start": 339.759,
+      "duration": 0,
+      "text": "right what is next right now next is 2 the one that we"
+    },
+    {
+      "start": 341.35,
+      "duration": 0,
+      "text": "the one that we"
+    },
+    {
+      "start": 341.36,
+      "duration": 0,
+      "text": "the one that we popped out from the stack and the right"
+    },
+    {
+      "start": 343.909,
+      "duration": 0,
+      "text": "popped out from the stack and the right"
+    },
+    {
+      "start": 343.919,
+      "duration": 0,
+      "text": "popped out from the stack and the right of 2 is null so current now points to"
+    },
+    {
+      "start": 346.469,
+      "duration": 0,
+      "text": "of 2 is null so current now points to"
+    },
+    {
+      "start": 346.479,
+      "duration": 0,
+      "text": "of 2 is null so current now points to null so let's update current to null and"
+    },
+    {
+      "start": 349.189,
+      "duration": 0,
+      "text": "null so let's update current to null and"
+    },
+    {
+      "start": 349.199,
+      "duration": 0,
+      "text": "null so let's update current to null and what have we returned from this"
+    },
+    {
+      "start": 350.95,
+      "duration": 0,
+      "text": "what have we returned from this"
+    },
+    {
+      "start": 350.96,
+      "duration": 0,
+      "text": "what have we returned from this iteration we have returned 2 which is in"
+    },
+    {
+      "start": 353.43,
+      "duration": 0,
+      "text": "iteration we have returned 2 which is in"
+    },
+    {
+      "start": 353.44,
+      "duration": 0,
+      "text": "iteration we have returned 2 which is in sync with our expectation the first"
+    },
+    {
+      "start": 355.11,
+      "duration": 0,
+      "text": "sync with our expectation the first"
+    },
+    {
+      "start": 355.12,
+      "duration": 0,
+      "text": "sync with our expectation the first element to be exited out of the next"
+    },
+    {
+      "start": 357.909,
+      "duration": 0,
+      "text": "element to be exited out of the next"
+    },
+    {
+      "start": 357.919,
+      "duration": 0,
+      "text": "element to be exited out of the next helper method should be 2."
+    },
+    {
+      "start": 360.39,
+      "duration": 0,
+      "text": "helper method should be 2."
+    },
+    {
+      "start": 360.4,
+      "duration": 0,
+      "text": "helper method should be 2. let's again continue the process and"
+    },
+    {
+      "start": 362.71,
+      "duration": 0,
+      "text": "let's again continue the process and"
+    },
+    {
+      "start": 362.72,
+      "duration": 0,
+      "text": "let's again continue the process and what do we see we see that the current"
+    },
+    {
+      "start": 366.309,
+      "duration": 0,
+      "text": "what do we see we see that the current"
+    },
+    {
+      "start": 366.319,
+      "duration": 0,
+      "text": "what do we see we see that the current happens to point to null as a result of"
+    },
+    {
+      "start": 368.309,
+      "duration": 0,
+      "text": "happens to point to null as a result of"
+    },
+    {
+      "start": 368.319,
+      "duration": 0,
+      "text": "happens to point to null as a result of which this while loop will not be"
+    },
+    {
+      "start": 369.909,
+      "duration": 0,
+      "text": "which this while loop will not be"
+    },
+    {
+      "start": 369.919,
+      "duration": 0,
+      "text": "which this while loop will not be executed and this 2 is already gone"
+    },
+    {
+      "start": 372.79,
+      "duration": 0,
+      "text": "executed and this 2 is already gone"
+    },
+    {
+      "start": 372.8,
+      "duration": 0,
+      "text": "executed and this 2 is already gone so again what we are going to do we will"
+    },
+    {
+      "start": 374.629,
+      "duration": 0,
+      "text": "so again what we are going to do we will"
+    },
+    {
+      "start": 374.639,
+      "duration": 0,
+      "text": "so again what we are going to do we will simply pull out elements from the stack"
+    },
+    {
+      "start": 376.79,
+      "duration": 0,
+      "text": "simply pull out elements from the stack"
+    },
+    {
+      "start": 376.8,
+      "duration": 0,
+      "text": "simply pull out elements from the stack so"
+    },
+    {
+      "start": 377.749,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 377.759,
+      "duration": 0,
+      "text": "so 3 gets pulled out and"
+    },
+    {
+      "start": 380.71,
+      "duration": 0,
+      "text": "3 gets pulled out and"
+    },
+    {
+      "start": 380.72,
+      "duration": 0,
+      "text": "3 gets pulled out and sim that simply means that three node"
+    },
+    {
+      "start": 382.95,
+      "duration": 0,
+      "text": "sim that simply means that three node"
+    },
+    {
+      "start": 382.96,
+      "duration": 0,
+      "text": "sim that simply means that three node will be returned as my next pointer"
+    },
+    {
+      "start": 385.189,
+      "duration": 0,
+      "text": "will be returned as my next pointer"
+    },
+    {
+      "start": 385.199,
+      "duration": 0,
+      "text": "will be returned as my next pointer along with pulling out three what we"
+    },
+    {
+      "start": 387.27,
+      "duration": 0,
+      "text": "along with pulling out three what we"
+    },
+    {
+      "start": 387.28,
+      "duration": 0,
+      "text": "along with pulling out three what we should do we should update our current"
+    },
+    {
+      "start": 389.27,
+      "duration": 0,
+      "text": "should do we should update our current"
+    },
+    {
+      "start": 389.28,
+      "duration": 0,
+      "text": "should do we should update our current pointer to three dot right what is three"
+    },
+    {
+      "start": 391.59,
+      "duration": 0,
+      "text": "pointer to three dot right what is three"
+    },
+    {
+      "start": 391.6,
+      "duration": 0,
+      "text": "pointer to three dot right what is three dot right three dot right is five so"
+    },
+    {
+      "start": 393.909,
+      "duration": 0,
+      "text": "dot right three dot right is five so"
+    },
+    {
+      "start": 393.919,
+      "duration": 0,
+      "text": "dot right three dot right is five so current now points to five so let's"
+    },
+    {
+      "start": 396.15,
+      "duration": 0,
+      "text": "current now points to five so let's"
+    },
+    {
+      "start": 396.15999999999997,
+      "duration": 0,
+      "text": "current now points to five so let's update it"
+    },
+    {
+      "start": 402.39,
+      "duration": 0,
+      "text": "with this we have successfully returned"
+    },
+    {
+      "start": 402.4,
+      "duration": 0,
+      "text": "with this we have successfully returned three as an answer and our current node"
+    },
+    {
+      "start": 405.11,
+      "duration": 0,
+      "text": "three as an answer and our current node"
+    },
+    {
+      "start": 405.12,
+      "duration": 0,
+      "text": "three as an answer and our current node now points to five"
+    },
+    {
+      "start": 407.11,
+      "duration": 0,
+      "text": "now points to five"
+    },
+    {
+      "start": 407.12,
+      "duration": 0,
+      "text": "now points to five let's continue the process and"
+    },
+    {
+      "start": 409.749,
+      "duration": 0,
+      "text": "let's continue the process and"
+    },
+    {
+      "start": 409.759,
+      "duration": 0,
+      "text": "let's continue the process and let's again assume that next function"
+    },
+    {
+      "start": 411.589,
+      "duration": 0,
+      "text": "let's again assume that next function"
+    },
+    {
+      "start": 411.599,
+      "duration": 0,
+      "text": "let's again assume that next function was involved so what do we do we check"
+    },
+    {
+      "start": 414.07,
+      "duration": 0,
+      "text": "was involved so what do we do we check"
+    },
+    {
+      "start": 414.08,
+      "duration": 0,
+      "text": "was involved so what do we do we check whether my current is not equal to null"
+    },
+    {
+      "start": 415.67,
+      "duration": 0,
+      "text": "whether my current is not equal to null"
+    },
+    {
+      "start": 415.68,
+      "duration": 0,
+      "text": "whether my current is not equal to null it is not equal to null then in those"
+    },
+    {
+      "start": 417.749,
+      "duration": 0,
+      "text": "it is not equal to null then in those"
+    },
+    {
+      "start": 417.759,
+      "duration": 0,
+      "text": "it is not equal to null then in those cases i push my current node onto the"
+    },
+    {
+      "start": 420.23,
+      "duration": 0,
+      "text": "cases i push my current node onto the"
+    },
+    {
+      "start": 420.24,
+      "duration": 0,
+      "text": "cases i push my current node onto the stack so 3 is already gone from the"
+    },
+    {
+      "start": 422.23,
+      "duration": 0,
+      "text": "stack so 3 is already gone from the"
+    },
+    {
+      "start": 422.24,
+      "duration": 0,
+      "text": "stack so 3 is already gone from the previous iteration so 5 gets pushed onto"
+    },
+    {
+      "start": 424.39,
+      "duration": 0,
+      "text": "previous iteration so 5 gets pushed onto"
+    },
+    {
+      "start": 424.4,
+      "duration": 0,
+      "text": "previous iteration so 5 gets pushed onto the stack now stack has 2 elements 5 and"
+    },
+    {
+      "start": 426.79,
+      "duration": 0,
+      "text": "the stack now stack has 2 elements 5 and"
+    },
+    {
+      "start": 426.8,
+      "duration": 0,
+      "text": "the stack now stack has 2 elements 5 and 7 and again we make a move that current"
+    },
+    {
+      "start": 430.23,
+      "duration": 0,
+      "text": "7 and again we make a move that current"
+    },
+    {
+      "start": 430.24,
+      "duration": 0,
+      "text": "7 and again we make a move that current is equal to current.next that simply"
+    },
+    {
+      "start": 432.23,
+      "duration": 0,
+      "text": "is equal to current.next that simply"
+    },
+    {
+      "start": 432.24,
+      "duration": 0,
+      "text": "is equal to current.next that simply makes"
+    },
+    {
+      "start": 433.11,
+      "duration": 0,
+      "text": "makes"
+    },
+    {
+      "start": 433.12,
+      "duration": 0,
+      "text": "makes a current point to null because five dot"
+    },
+    {
+      "start": 436.39,
+      "duration": 0,
+      "text": "a current point to null because five dot"
+    },
+    {
+      "start": 436.4,
+      "duration": 0,
+      "text": "a current point to null because five dot next is null"
+    },
+    {
+      "start": 438.15,
+      "duration": 0,
+      "text": "next is null"
+    },
+    {
+      "start": 438.16,
+      "duration": 0,
+      "text": "next is null so current gets updated to null let's"
+    },
+    {
+      "start": 440.309,
+      "duration": 0,
+      "text": "so current gets updated to null let's"
+    },
+    {
+      "start": 440.319,
+      "duration": 0,
+      "text": "so current gets updated to null let's update it to null"
+    },
+    {
+      "start": 441.83,
+      "duration": 0,
+      "text": "update it to null"
+    },
+    {
+      "start": 441.84,
+      "duration": 0,
+      "text": "update it to null and uh let's continue the process let's"
+    },
+    {
+      "start": 443.909,
+      "duration": 0,
+      "text": "and uh let's continue the process let's"
+    },
+    {
+      "start": 443.919,
+      "duration": 0,
+      "text": "and uh let's continue the process let's continue the algorithm what do we do we"
+    },
+    {
+      "start": 445.589,
+      "duration": 0,
+      "text": "continue the algorithm what do we do we"
+    },
+    {
+      "start": 445.599,
+      "duration": 0,
+      "text": "continue the algorithm what do we do we simply pull out elements of the stack"
+    },
+    {
+      "start": 447.589,
+      "duration": 0,
+      "text": "simply pull out elements of the stack"
+    },
+    {
+      "start": 447.599,
+      "duration": 0,
+      "text": "simply pull out elements of the stack five gets pulled out that means 5 will"
+    },
+    {
+      "start": 449.909,
+      "duration": 0,
+      "text": "five gets pulled out that means 5 will"
+    },
+    {
+      "start": 449.919,
+      "duration": 0,
+      "text": "five gets pulled out that means 5 will be returned as an answer along with this"
+    },
+    {
+      "start": 452.95,
+      "duration": 0,
+      "text": "be returned as an answer along with this"
+    },
+    {
+      "start": 452.96,
+      "duration": 0,
+      "text": "be returned as an answer along with this we update our current to next dot write"
+    },
+    {
+      "start": 455.589,
+      "duration": 0,
+      "text": "we update our current to next dot write"
+    },
+    {
+      "start": 455.599,
+      "duration": 0,
+      "text": "we update our current to next dot write which is 5 dot write so current again"
+    },
+    {
+      "start": 458.39,
+      "duration": 0,
+      "text": "which is 5 dot write so current again"
+    },
+    {
+      "start": 458.4,
+      "duration": 0,
+      "text": "which is 5 dot write so current again points to null and we simply return 5 as"
+    },
+    {
+      "start": 461.35,
+      "duration": 0,
+      "text": "points to null and we simply return 5 as"
+    },
+    {
+      "start": 461.36,
+      "duration": 0,
+      "text": "points to null and we simply return 5 as the answer so all these three elements"
+    },
+    {
+      "start": 463.749,
+      "duration": 0,
+      "text": "the answer so all these three elements"
+    },
+    {
+      "start": 463.759,
+      "duration": 0,
+      "text": "the answer so all these three elements have been visited and our current now"
+    },
+    {
+      "start": 465.99,
+      "duration": 0,
+      "text": "have been visited and our current now"
+    },
+    {
+      "start": 466.0,
+      "duration": 0,
+      "text": "have been visited and our current now points to null"
+    },
+    {
+      "start": 467.99,
+      "duration": 0,
+      "text": "points to null"
+    },
+    {
+      "start": 468.0,
+      "duration": 0,
+      "text": "points to null let's continue the process i'm doing it"
+    },
+    {
+      "start": 469.749,
+      "duration": 0,
+      "text": "let's continue the process i'm doing it"
+    },
+    {
+      "start": 469.759,
+      "duration": 0,
+      "text": "let's continue the process i'm doing it for one more iteration and then you can"
+    },
+    {
+      "start": 471.99,
+      "duration": 0,
+      "text": "for one more iteration and then you can"
+    },
+    {
+      "start": 472.0,
+      "duration": 0,
+      "text": "for one more iteration and then you can proceed with further iterations"
+    },
+    {
+      "start": 474.15,
+      "duration": 0,
+      "text": "proceed with further iterations"
+    },
+    {
+      "start": 474.15999999999997,
+      "duration": 0,
+      "text": "proceed with further iterations uh my current right now points to null"
+    },
+    {
+      "start": 476.629,
+      "duration": 0,
+      "text": "uh my current right now points to null"
+    },
+    {
+      "start": 476.639,
+      "duration": 0,
+      "text": "uh my current right now points to null again what is going to happen"
+    },
+    {
+      "start": 478.869,
+      "duration": 0,
+      "text": "again what is going to happen"
+    },
+    {
+      "start": 478.879,
+      "duration": 0,
+      "text": "again what is going to happen will pull out elements on the stack what"
+    },
+    {
+      "start": 480.629,
+      "duration": 0,
+      "text": "will pull out elements on the stack what"
+    },
+    {
+      "start": 480.639,
+      "duration": 0,
+      "text": "will pull out elements on the stack what is the current state of the stack the"
+    },
+    {
+      "start": 481.909,
+      "duration": 0,
+      "text": "is the current state of the stack the"
+    },
+    {
+      "start": 481.919,
+      "duration": 0,
+      "text": "is the current state of the stack the current state of the stack has only one"
+    },
+    {
+      "start": 483.43,
+      "duration": 0,
+      "text": "current state of the stack has only one"
+    },
+    {
+      "start": 483.44,
+      "duration": 0,
+      "text": "current state of the stack has only one element which is seven so seven gets"
+    },
+    {
+      "start": 485.35,
+      "duration": 0,
+      "text": "element which is seven so seven gets"
+    },
+    {
+      "start": 485.36,
+      "duration": 0,
+      "text": "element which is seven so seven gets pulled out seven is gone and uh"
+    },
+    {
+      "start": 489.11,
+      "duration": 0,
+      "text": "pulled out seven is gone and uh"
+    },
+    {
+      "start": 489.12,
+      "duration": 0,
+      "text": "pulled out seven is gone and uh along with pulling out seven what do we"
+    },
+    {
+      "start": 491.589,
+      "duration": 0,
+      "text": "along with pulling out seven what do we"
+    },
+    {
+      "start": 491.599,
+      "duration": 0,
+      "text": "along with pulling out seven what do we do we update our current node to 7 dot"
+    },
+    {
+      "start": 494.39,
+      "duration": 0,
+      "text": "do we update our current node to 7 dot"
+    },
+    {
+      "start": 494.4,
+      "duration": 0,
+      "text": "do we update our current node to 7 dot write so what is an element there"
+    },
+    {
+      "start": 496.23,
+      "duration": 0,
+      "text": "write so what is an element there"
+    },
+    {
+      "start": 496.24,
+      "duration": 0,
+      "text": "write so what is an element there current gets updated to 15 so c now"
+    },
+    {
+      "start": 498.95,
+      "duration": 0,
+      "text": "current gets updated to 15 so c now"
+    },
+    {
+      "start": 498.96,
+      "duration": 0,
+      "text": "current gets updated to 15 so c now points to 15 and we simply return"
+    },
+    {
+      "start": 502.55,
+      "duration": 0,
+      "text": "points to 15 and we simply return"
+    },
+    {
+      "start": 502.56,
+      "duration": 0,
+      "text": "points to 15 and we simply return 7 as a next iterator"
+    },
+    {
+      "start": 505.43,
+      "duration": 0,
+      "text": "7 as a next iterator"
+    },
+    {
+      "start": 505.44,
+      "duration": 0,
+      "text": "7 as a next iterator now let's continue further let's assume"
+    },
+    {
+      "start": 507.749,
+      "duration": 0,
+      "text": "now let's continue further let's assume"
+    },
+    {
+      "start": 507.759,
+      "duration": 0,
+      "text": "now let's continue further let's assume that next was again invoked and current"
+    },
+    {
+      "start": 510.79,
+      "duration": 0,
+      "text": "that next was again invoked and current"
+    },
+    {
+      "start": 510.8,
+      "duration": 0,
+      "text": "that next was again invoked and current now points to 15 and my stack is empty"
+    },
+    {
+      "start": 514.149,
+      "duration": 0,
+      "text": "now points to 15 and my stack is empty"
+    },
+    {
+      "start": 514.159,
+      "duration": 0,
+      "text": "now points to 15 and my stack is empty so we'll push or push all elements onto"
+    },
+    {
+      "start": 516.31,
+      "duration": 0,
+      "text": "so we'll push or push all elements onto"
+    },
+    {
+      "start": 516.32,
+      "duration": 0,
+      "text": "so we'll push or push all elements onto the stack till the time there are"
+    },
+    {
+      "start": 518.149,
+      "duration": 0,
+      "text": "the stack till the time there are"
+    },
+    {
+      "start": 518.159,
+      "duration": 0,
+      "text": "the stack till the time there are elements on the left side of current so"
+    },
+    {
+      "start": 520.469,
+      "duration": 0,
+      "text": "elements on the left side of current so"
+    },
+    {
+      "start": 520.479,
+      "duration": 0,
+      "text": "elements on the left side of current so we have 15 we have nine"
+    },
+    {
+      "start": 523.35,
+      "duration": 0,
+      "text": "we have 15 we have nine"
+    },
+    {
+      "start": 523.36,
+      "duration": 0,
+      "text": "we have 15 we have nine so"
+    },
+    {
+      "start": 524.149,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 524.159,
+      "duration": 0,
+      "text": "so 15 gets added on to the stack along with"
+    },
+    {
+      "start": 526.31,
+      "duration": 0,
+      "text": "15 gets added on to the stack along with"
+    },
+    {
+      "start": 526.32,
+      "duration": 0,
+      "text": "15 gets added on to the stack along with this nine also gets added you can"
+    },
+    {
+      "start": 528.389,
+      "duration": 0,
+      "text": "this nine also gets added you can"
+    },
+    {
+      "start": 528.399,
+      "duration": 0,
+      "text": "this nine also gets added you can continue the process for these three"
+    },
+    {
+      "start": 530.79,
+      "duration": 0,
+      "text": "continue the process for these three"
+    },
+    {
+      "start": 530.8,
+      "duration": 0,
+      "text": "continue the process for these three elements and it's it's again exactly one"
+    },
+    {
+      "start": 533.59,
+      "duration": 0,
+      "text": "elements and it's it's again exactly one"
+    },
+    {
+      "start": 533.6,
+      "duration": 0,
+      "text": "elements and it's it's again exactly one of the same steps as i've just talked it"
+    },
+    {
+      "start": 537.91,
+      "duration": 0,
+      "text": "of the same steps as i've just talked it"
+    },
+    {
+      "start": 537.92,
+      "duration": 0,
+      "text": "of the same steps as i've just talked it to conclude it further let's quickly"
+    },
+    {
+      "start": 539.59,
+      "duration": 0,
+      "text": "to conclude it further let's quickly"
+    },
+    {
+      "start": 539.6,
+      "duration": 0,
+      "text": "to conclude it further let's quickly walk through the coding section and i'll"
+    },
+    {
+      "start": 541.269,
+      "duration": 0,
+      "text": "walk through the coding section and i'll"
+    },
+    {
+      "start": 541.279,
+      "duration": 0,
+      "text": "walk through the coding section and i'll exactly follow the same steps as i've"
+    },
+    {
+      "start": 542.949,
+      "duration": 0,
+      "text": "exactly follow the same steps as i've"
+    },
+    {
+      "start": 542.959,
+      "duration": 0,
+      "text": "exactly follow the same steps as i've just talked here so here is the code for"
+    },
+    {
+      "start": 545.67,
+      "duration": 0,
+      "text": "just talked here so here is the code for"
+    },
+    {
+      "start": 545.68,
+      "duration": 0,
+      "text": "just talked here so here is the code for it"
+    },
+    {
+      "start": 546.389,
+      "duration": 0,
+      "text": "it"
+    },
+    {
+      "start": 546.399,
+      "duration": 0,
+      "text": "it uh here i've created one stack and one"
+    },
+    {
+      "start": 548.63,
+      "duration": 0,
+      "text": "uh here i've created one stack and one"
+    },
+    {
+      "start": 548.64,
+      "duration": 0,
+      "text": "uh here i've created one stack and one current node i haven't initialized it"
+    },
+    {
+      "start": 551.03,
+      "duration": 0,
+      "text": "current node i haven't initialized it"
+    },
+    {
+      "start": 551.04,
+      "duration": 0,
+      "text": "current node i haven't initialized it over here"
+    },
+    {
+      "start": 552.23,
+      "duration": 0,
+      "text": "over here"
+    },
+    {
+      "start": 552.24,
+      "duration": 0,
+      "text": "over here uh my current points to root and my"
+    },
+    {
+      "start": 554.47,
+      "duration": 0,
+      "text": "uh my current points to root and my"
+    },
+    {
+      "start": 554.48,
+      "duration": 0,
+      "text": "uh my current points to root and my stack has been initialized so new stack"
+    },
+    {
+      "start": 556.31,
+      "duration": 0,
+      "text": "stack has been initialized so new stack"
+    },
+    {
+      "start": 556.32,
+      "duration": 0,
+      "text": "stack has been initialized so new stack as i talked in the presentation as well"
+    },
+    {
+      "start": 558.63,
+      "duration": 0,
+      "text": "as i talked in the presentation as well"
+    },
+    {
+      "start": 558.64,
+      "duration": 0,
+      "text": "as i talked in the presentation as well my boolean has the same condition as i"
+    },
+    {
+      "start": 561.11,
+      "duration": 0,
+      "text": "my boolean has the same condition as i"
+    },
+    {
+      "start": 561.12,
+      "duration": 0,
+      "text": "my boolean has the same condition as i told in the ppt my stack is not empty"
+    },
+    {
+      "start": 563.03,
+      "duration": 0,
+      "text": "told in the ppt my stack is not empty"
+    },
+    {
+      "start": 563.04,
+      "duration": 0,
+      "text": "told in the ppt my stack is not empty and my current is not done if both these"
+    },
+    {
+      "start": 564.71,
+      "duration": 0,
+      "text": "and my current is not done if both these"
+    },
+    {
+      "start": 564.72,
+      "duration": 0,
+      "text": "and my current is not done if both these conditions is either these conditions"
+    },
+    {
+      "start": 566.71,
+      "duration": 0,
+      "text": "conditions is either these conditions"
+    },
+    {
+      "start": 566.72,
+      "duration": 0,
+      "text": "conditions is either these conditions are met that means there are more"
+    },
+    {
+      "start": 568.79,
+      "duration": 0,
+      "text": "are met that means there are more"
+    },
+    {
+      "start": 568.8,
+      "duration": 0,
+      "text": "are met that means there are more elements in my binary search tree now"
+    },
+    {
+      "start": 571.35,
+      "duration": 0,
+      "text": "elements in my binary search tree now"
+    },
+    {
+      "start": 571.36,
+      "duration": 0,
+      "text": "elements in my binary search tree now comes the question how are we going to"
+    },
+    {
+      "start": 572.71,
+      "duration": 0,
+      "text": "comes the question how are we going to"
+    },
+    {
+      "start": 572.72,
+      "duration": 0,
+      "text": "comes the question how are we going to write the next method so again it's"
+    },
+    {
+      "start": 574.71,
+      "duration": 0,
+      "text": "write the next method so again it's"
+    },
+    {
+      "start": 574.72,
+      "duration": 0,
+      "text": "write the next method so again it's exactly the same steps like if my while"
+    },
+    {
+      "start": 576.63,
+      "duration": 0,
+      "text": "exactly the same steps like if my while"
+    },
+    {
+      "start": 576.64,
+      "duration": 0,
+      "text": "exactly the same steps like if my while my current is not empty i put keep on"
+    },
+    {
+      "start": 578.47,
+      "duration": 0,
+      "text": "my current is not empty i put keep on"
+    },
+    {
+      "start": 578.48,
+      "duration": 0,
+      "text": "my current is not empty i put keep on pushing my current onto the stack"
+    },
+    {
+      "start": 580.15,
+      "duration": 0,
+      "text": "pushing my current onto the stack"
+    },
+    {
+      "start": 580.16,
+      "duration": 0,
+      "text": "pushing my current onto the stack current gets updated to current dot left"
+    },
+    {
+      "start": 582.31,
+      "duration": 0,
+      "text": "current gets updated to current dot left"
+    },
+    {
+      "start": 582.32,
+      "duration": 0,
+      "text": "current gets updated to current dot left once i'm done with this i simply pull"
+    },
+    {
+      "start": 584.47,
+      "duration": 0,
+      "text": "once i'm done with this i simply pull"
+    },
+    {
+      "start": 584.48,
+      "duration": 0,
+      "text": "once i'm done with this i simply pull out element from this stack my current"
+    },
+    {
+      "start": 586.389,
+      "duration": 0,
+      "text": "out element from this stack my current"
+    },
+    {
+      "start": 586.399,
+      "duration": 0,
+      "text": "out element from this stack my current now points to t dot right and we simply"
+    },
+    {
+      "start": 589.03,
+      "duration": 0,
+      "text": "now points to t dot right and we simply"
+    },
+    {
+      "start": 589.04,
+      "duration": 0,
+      "text": "now points to t dot right and we simply return the value at t dot val so let's"
+    },
+    {
+      "start": 592.15,
+      "duration": 0,
+      "text": "return the value at t dot val so let's"
+    },
+    {
+      "start": 592.16,
+      "duration": 0,
+      "text": "return the value at t dot val so let's try this up"
+    },
+    {
+      "start": 601.43,
+      "duration": 0,
+      "text": "accepted it is pretty fine uh 35 percent"
+    },
+    {
+      "start": 601.44,
+      "duration": 0,
+      "text": "accepted it is pretty fine uh 35 percent faster and with this i would like to end"
+    },
+    {
+      "start": 604.55,
+      "duration": 0,
+      "text": "faster and with this i would like to end"
+    },
+    {
+      "start": 604.56,
+      "duration": 0,
+      "text": "faster and with this i would like to end today's session i hope you really"
+    },
+    {
+      "start": 605.99,
+      "duration": 0,
+      "text": "today's session i hope you really"
+    },
+    {
+      "start": 606.0,
+      "duration": 0,
+      "text": "today's session i hope you really enjoyed it if you did please don't"
+    },
+    {
+      "start": 607.269,
+      "duration": 0,
+      "text": "enjoyed it if you did please don't"
+    },
+    {
+      "start": 607.279,
+      "duration": 0,
+      "text": "enjoyed it if you did please don't forget to like share and subscribe to"
+    },
+    {
+      "start": 608.79,
+      "duration": 0,
+      "text": "forget to like share and subscribe to"
+    },
+    {
+      "start": 608.8,
+      "duration": 0,
+      "text": "forget to like share and subscribe to the channel thanks for viewing it have a"
+    },
+    {
+      "start": 610.069,
+      "duration": 0,
+      "text": "the channel thanks for viewing it have a"
+    },
+    {
+      "start": 610.079,
+      "duration": 0,
+      "text": "the channel thanks for viewing it have a great day ahead and stay tuned for more"
+    },
+    {
+      "start": 611.35,
+      "duration": 0,
+      "text": "great day ahead and stay tuned for more"
+    },
+    {
+      "start": 611.36,
+      "duration": 0,
+      "text": "great day ahead and stay tuned for more updates on coding decoded i'll see you"
+    },
+    {
+      "start": 613.11,
+      "duration": 0,
+      "text": "updates on coding decoded i'll see you"
+    },
+    {
+      "start": 613.12,
+      "duration": 0,
+      "text": "updates on coding decoded i'll see you tomorrow with another fresh question but"
+    },
+    {
+      "start": 614.79,
+      "duration": 0,
+      "text": "tomorrow with another fresh question but"
+    },
+    {
+      "start": 614.8,
+      "duration": 0,
+      "text": "tomorrow with another fresh question but till then good bye"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:58.188647",
+  "transcript_source": "yt-dlp-auto"
+}

@@ -1,0 +1,4372 @@
+{
+  "video_id": "DjYZk8nrXVY",
+  "title": "LeetCode was HARD until I Learned these 15 Patterns",
+  "uploader": "Ashish Pratap Singh",
+  "url": "https://www.youtube.com/watch?v=DjYZk8nrXVY",
+  "duration": 780.0,
+  "transcript": "Having solved more than 1500 late code Having solved more than 1500 late code problems, if there is one thing I have problems, if there is one thing I have problems, if there is one thing I have learned is this. Late code is less about learned is this. Late code is less about learned is this. Late code is less about the number of problems you have solved the number of problems you have solved the number of problems you have solved and more about how many patterns you and more about how many patterns you and more about how many patterns you know. Because learning patterns allows know. Because learning patterns allows know. Because learning patterns allows you to solve a wide variety of problems you to solve a wide variety of problems you to solve a wide variety of problems in less time and helps you quickly in less time and helps you quickly in less time and helps you quickly identify the right approach to a problem identify the right approach to a problem identify the right approach to a problem you have never seen before. In this you have never seen before. In this you have never seen before. In this video, I will walk you through 15 most video, I will walk you through 15 most video, I will walk you through 15 most important patterns I learned that made important patterns I learned that made important patterns I learned that made my lead code journey a lot less painful. my lead code journey a lot less painful. my lead code journey a lot less painful. And the best part is these patterns And the best part is these patterns And the best part is these patterns actually came up in most of my actually came up in most of my actually came up in most of my interviews, including at companies like interviews, including at companies like interviews, including at companies like Amazon and Google. For each pattern, I Amazon and Google. For each pattern, I Amazon and Google. For each pattern, I will explain when to use it, walk will explain when to use it, walk will explain when to use it, walk through an example, and list code through an example, and list code through an example, and list code problems you can practice to learn them problems you can practice to learn them problems you can practice to learn them better. First up, we have prefix sum better. First up, we have prefix sum better. First up, we have prefix sum pattern. This pattern is commonly used pattern. This pattern is commonly used pattern. This pattern is commonly used for problems where you need to query the for problems where you need to query the for problems where you need to query the sum of elements in a subarray. Imagine sum of elements in a subarray. Imagine sum of elements in a subarray. Imagine you are given an array and you need to you are given an array and you need to you are given an array and you need to find the sum of all elements between find the sum of all elements between find the sum of all elements between indices I and J. If you have just one indices I and J. If you have just one indices I and J. If you have just one query, you can simply loop through the query, you can simply loop through the query, you can simply loop through the array in linear time to find the sum. array in linear time to find the sum. array in linear time to find the sum. But if you have multiple such queries, But if you have multiple such queries, But if you have multiple such queries, it can take up to order of N * M time it can take up to order of N * M time it can take up to order of N * M time complexity where M is the number of complexity where M is the number of complexity where M is the number of queries and N is the length of the queries and N is the length of the queries and N is the length of the array. To make such queries faster, you array. To make such queries faster, you array. To make such queries faster, you can create a prefix sum array where can create a prefix sum array where can create a prefix sum array where value at index i is the sum of all value at index i is the sum of all value at index i is the sum of all elements from start up to index i in the elements from start up to index i in the elements from start up to index i in the given array. Now you can answer range given array. Now you can answer range given array. Now you can answer range some queries in O of one time using the some queries in O of one time using the some queries in O of one time using the formula sum from i to j is equal to p of formula sum from i to j is equal to p of formula sum from i to j is equal to p of j minus p of i minus 1. This is the main j minus p of i minus 1. This is the main j minus p of i minus 1. This is the main idea behind the prefix sum pattern. One idea behind the prefix sum pattern. One idea behind the prefix sum pattern. One thing to remember is that you don't thing to remember is that you don't thing to remember is that you don't always need a new array for prefix sums. always need a new array for prefix sums. always need a new array for prefix sums. Sometimes you can use the input array Sometimes you can use the input array Sometimes you can use the input array itself and avoid using extra space. Here itself and avoid using extra space. Here itself and avoid using extra space. Here are some lead code problems you can are some lead code problems you can are some lead code problems you can practice using this pattern. Next one is practice using this pattern. Next one is practice using this pattern. Next one is two pointers pattern. In the two-pointer two pointers pattern. In the two-pointer two pointers pattern. In the two-pointer approach, we initialize two variables approach, we initialize two variables approach, we initialize two variables and move them towards each other or away and move them towards each other or away and move them towards each other or away from each other based on the problem. from each other based on the problem. from each other based on the problem. For example, let's say you are given a For example, let's say you are given a For example, let's say you are given a string and you need to check whether string and you need to check whether string and you need to check whether it's a palindrome. A string is a it's a palindrome. A string is a it's a palindrome. A string is a palindrome if it's the same when the palindrome if it's the same when the palindrome if it's the same when the order of characters is reversed. To order of characters is reversed. To order of characters is reversed. To solve this problem using two pointers solve this problem using two pointers solve this problem using two pointers approach, use one pointer to iterate approach, use one pointer to iterate approach, use one pointer to iterate from the beginning and the other from from the beginning and the other from from the beginning and the other from the end. At each step, compare the the end. At each step, compare the the end. At each step, compare the values at both pointers. If they don't values at both pointers. If they don't values at both pointers. If they don't match, the string is not a paralom. match, the string is not a paralom. match, the string is not a paralom. Written false. If they match, move the Written false. If they match, move the Written false. If they match, move the pointers closer. Keep doing this until pointers closer. Keep doing this until pointers closer. Keep doing this until the pointers meet. The two pointers the pointers meet. The two pointers the pointers meet. The two pointers pattern can reduce the time complexity pattern can reduce the time complexity pattern can reduce the time complexity for many problems from order of a square for many problems from order of a square for many problems from order of a square to order of n. So make sure you practice to order of n. So make sure you practice to order of n. So make sure you practice it well. There are few lead code it well. There are few lead code it well. There are few lead code problems to get better at this pattern. problems to get better at this pattern. problems to get better at this pattern. Let's slide into our next pattern. Let's slide into our next pattern. Let's slide into our next pattern. Sliding window. This pattern helps us Sliding window. This pattern helps us Sliding window. This pattern helps us find subarrays or substrings that meet a find subarrays or substrings that meet a find subarrays or substrings that meet a specific criteria. Let's understand it specific criteria. Let's understand it specific criteria. Let's understand it with an example. Suppose you're given an with an example. Suppose you're given an with an example. Suppose you're given an array and you need to find a subarray of array and you need to find a subarray of array and you need to find a subarray of size k with a maximum sum. Let's say k size k with a maximum sum. Let's say k size k with a maximum sum. Let's say k is three. A brute force approach is to is three. A brute force approach is to is three. A brute force approach is to consider all the servers of size three consider all the servers of size three consider all the servers of size three using a nested for loop and pick the one using a nested for loop and pick the one using a nested for loop and pick the one with the maximum sum. But since the with the maximum sum. But since the with the maximum sum. But since the adjacent server is overlap there is lot adjacent server is overlap there is lot adjacent server is overlap there is lot of repetitive calculation leading to a of repetitive calculation leading to a of repetitive calculation leading to a time complexity of order of n * k. We time complexity of order of n * k. We time complexity of order of n * k. We can optimize this using sliding window can optimize this using sliding window can optimize this using sliding window approach. We start by initializing a approach. We start by initializing a approach. We start by initializing a window containing the sum of first three window containing the sum of first three window containing the sum of first three elements. And as we iterate through the elements. And as we iterate through the elements. And as we iterate through the array we subtract the leftmost item add array we subtract the leftmost item add array we subtract the leftmost item add new items value to the window and update new items value to the window and update new items value to the window and update the result. This reduces time complexity the result. This reduces time complexity the result. This reduces time complexity from order of n * k to order of n. Since from order of n * k to order of n. Since from order of n * k to order of n. Since we are only using a single for loop to we are only using a single for loop to we are only using a single for loop to iterate through the array, here are some iterate through the array, here are some iterate through the array, here are some loot code problems to practice this loot code problems to practice this loot code problems to practice this approach. Next pattern is a variant of approach. Next pattern is a variant of approach. Next pattern is a variant of the two pointers pattern called fast and the two pointers pattern called fast and the two pointers pattern called fast and slow pointers. This pattern helps solve slow pointers. This pattern helps solve slow pointers. This pattern helps solve problems related to link list and arrays problems related to link list and arrays problems related to link list and arrays which involves finding cycles. It works which involves finding cycles. It works which involves finding cycles. It works by moving two pointers at different by moving two pointers at different by moving two pointers at different speeds. Let's understand this with a speeds. Let's understand this with a speeds. Let's understand this with a real world example. Imagine a circular real world example. Imagine a circular real world example. Imagine a circular track with two runners A and B. Runner A track with two runners A and B. Runner A track with two runners A and B. Runner A moves faster than runner B. Since the moves faster than runner B. Since the moves faster than runner B. Since the track is circular, runner A will track is circular, runner A will track is circular, runner A will eventually pass runner V. This is the eventually pass runner V. This is the eventually pass runner V. This is the idea behind fast and slow pointers. idea behind fast and slow pointers. idea behind fast and slow pointers. Using this approach, you can check if a Using this approach, you can check if a Using this approach, you can check if a link list contains a cycle. We start by link list contains a cycle. We start by link list contains a cycle. We start by placing both slow and fast pointers at placing both slow and fast pointers at placing both slow and fast pointers at the head of the link list. Move the slow the head of the link list. Move the slow the head of the link list. Move the slow pointer one node at a time and the fast pointer one node at a time and the fast pointer one node at a time and the fast pointer two nodes at a time. If there is pointer two nodes at a time. If there is pointer two nodes at a time. If there is a cycle, they will eventually meet. This a cycle, they will eventually meet. This a cycle, they will eventually meet. This pattern can also find the middle node of pattern can also find the middle node of pattern can also find the middle node of a link list in one pass. When the fast a link list in one pass. When the fast a link list in one pass. When the fast pointer reaches the end, the slow pointer reaches the end, the slow pointer reaches the end, the slow pointer will be at the middle of the pointer will be at the middle of the pointer will be at the middle of the link list. To get better at this link list. To get better at this link list. To get better at this pattern, you can practice these lead pattern, you can practice these lead pattern, you can practice these lead code problems. Next pattern on the list code problems. Next pattern on the list code problems. Next pattern on the list is link list in place reversal. Many is link list in place reversal. Many is link list in place reversal. Many link list problems ask you to change its link list problems ask you to change its link list problems ask you to change its nodes and pointers in some way. The nodes and pointers in some way. The nodes and pointers in some way. The trick is to do it in in place without trick is to do it in in place without trick is to do it in in place without using extra space. That's where this using extra space. That's where this using extra space. That's where this pattern can help. Let's look at an pattern can help. Let's look at an pattern can help. Let's look at an example where you need to reverse a link example where you need to reverse a link example where you need to reverse a link list. A simple approach is to copy the list. A simple approach is to copy the list. A simple approach is to copy the link list values into an array and then link list values into an array and then link list values into an array and then update the link list by traversing the update the link list by traversing the update the link list by traversing the array in reverse. But this isn't the array in reverse. But this isn't the array in reverse. But this isn't the most optimal approach since it needs most optimal approach since it needs most optimal approach since it needs extra space equal to the size of the extra space equal to the size of the extra space equal to the size of the link list and requires multiple passes link list and requires multiple passes link list and requires multiple passes through the link list. Can we do it in through the link list. Can we do it in through the link list. Can we do it in one pass and without extra space? Yes, one pass and without extra space? Yes, one pass and without extra space? Yes, we can. Use three pointers, previous, we can. Use three pointers, previous, we can. Use three pointers, previous, current, and next. Set previous to none current, and next. Set previous to none current, and next. Set previous to none and current to the head of the link and current to the head of the link and current to the head of the link list. Use a while loop to go through the list. Use a while loop to go through the list. Use a while loop to go through the list until current is none. In each list until current is none. In each list until current is none. In each loop, set next to the next node of the loop, set next to the next node of the loop, set next to the next node of the current. Reverse the current nodes current. Reverse the current nodes current. Reverse the current nodes pointer to point to previous. Move pointer to point to previous. Move pointer to point to previous. Move previous to current and current to next. previous to current and current to next. previous to current and current to next. At the end of the loop, previous will At the end of the loop, previous will At the end of the loop, previous will point to the new head of the reversed point to the new head of the reversed point to the new head of the reversed link list. You can use this technique link list. You can use this technique link list. You can use this technique for any problem that asks you to for any problem that asks you to for any problem that asks you to rearrange the links between nodes of a rearrange the links between nodes of a rearrange the links between nodes of a link list. Here are some lead code link list. Here are some lead code link list. Here are some lead code problems to practice this pattern. Next problems to practice this pattern. Next problems to practice this pattern. Next pattern is monotonic stack. This pattern pattern is monotonic stack. This pattern pattern is monotonic stack. This pattern uses a stack to find the next greater or uses a stack to find the next greater or uses a stack to find the next greater or next smaller element in an array. Let's next smaller element in an array. Let's next smaller element in an array. Let's look at an example. Given an array, find look at an example. Given an array, find look at an example. Given an array, find the next greater element for each item the next greater element for each item the next greater element for each item if there isn't one output minus one. A if there isn't one output minus one. A if there isn't one output minus one. A brute force approach is to use a nested brute force approach is to use a nested brute force approach is to use a nested for loop to check all the elements to for loop to check all the elements to for loop to check all the elements to the right of each item until you find a the right of each item until you find a the right of each item until you find a bigger one. But this can take up to bigger one. But this can take up to bigger one. But this can take up to order of n² time. We can solve it in of order of n² time. We can solve it in of order of n² time. We can solve it in of n time by using a stack. Here is what n time by using a stack. Here is what n time by using a stack. Here is what the algorithm looks like. Use a stack to the algorithm looks like. Use a stack to the algorithm looks like. Use a stack to track indices of elements for which we track indices of elements for which we track indices of elements for which we haven't found the next greater element haven't found the next greater element haven't found the next greater element yet. Initialize the result array with yet. Initialize the result array with yet. Initialize the result array with minus ones. For each element, check if minus ones. For each element, check if minus ones. For each element, check if it's greater than the element at the top it's greater than the element at the top it's greater than the element at the top of the stack. If it is, pop from the of the stack. If it is, pop from the of the stack. If it is, pop from the stack and set the result for that index stack and set the result for that index stack and set the result for that index to the current element. Push the current to the current element. Push the current to the current element. Push the current element onto the stack. During the whole element onto the stack. During the whole element onto the stack. During the whole process, we keep the stack elements in process, we keep the stack elements in process, we keep the stack elements in the decreasing order. But for finding the decreasing order. But for finding the decreasing order. But for finding the next smaller element, keep them in the next smaller element, keep them in the next smaller element, keep them in increasing order. Here are some lead increasing order. Here are some lead increasing order. Here are some lead code problems to practice this pattern. code problems to practice this pattern. code problems to practice this pattern. Next is top k elements pattern. This Next is top k elements pattern. This Next is top k elements pattern. This pattern helps you find the k largest, pattern helps you find the k largest, pattern helps you find the k largest, smallest, or most frequent elements in a smallest, or most frequent elements in a smallest, or most frequent elements in a data set. Imagine you have an array and data set. Imagine you have an array and data set. Imagine you have an array and you need to find three largest elements. you need to find three largest elements. you need to find three largest elements. A simple approach is to sort this array A simple approach is to sort this array A simple approach is to sort this array in descending order and take the first in descending order and take the first in descending order and take the first three elements. But sorting takes O of N three elements. But sorting takes O of N three elements. But sorting takes O of N log and time. Can we avoid sorting the log and time. Can we avoid sorting the log and time. Can we avoid sorting the array? Yes, by using a min heap. By array? Yes, by using a min heap. By array? Yes, by using a min heap. By using a min heap, we can keep track of using a min heap, we can keep track of using a min heap, we can keep track of the three largest element as we loop the three largest element as we loop the three largest element as we loop through this array. Since inserting and through this array. Since inserting and through this array. Since inserting and popping elements in a heap takes popping elements in a heap takes popping elements in a heap takes logarithmic time, it reduces the time logarithmic time, it reduces the time logarithmic time, it reduces the time complexity from O of N login to O of N complexity from O of N login to O of N complexity from O of N login to O of N log K. We start by putting the first log K. We start by putting the first log K. We start by putting the first three elements into a min heap. After three elements into a min heap. After three elements into a min heap. After that, for every element, we compare it that, for every element, we compare it that, for every element, we compare it with the top heap element. If the with the top heap element. If the with the top heap element. If the current area element is greater, pop the current area element is greater, pop the current area element is greater, pop the top element from the heap and push the top element from the heap and push the top element from the heap and push the new element. At the end, the heap will new element. At the end, the heap will new element. At the end, the heap will contain three largest elements. If the contain three largest elements. If the contain three largest elements. If the problem ask you to find k largest problem ask you to find k largest problem ask you to find k largest element, use a min heap. But for k element, use a min heap. But for k element, use a min heap. But for k smallest problems, use a max heap. There smallest problems, use a max heap. There smallest problems, use a max heap. There is another algorithm called quick select is another algorithm called quick select is another algorithm called quick select that can solve top k elements problems that can solve top k elements problems that can solve top k elements problems with an average time complexity of n, with an average time complexity of n, with an average time complexity of n, but it's more complex. I will cover it but it's more complex. I will cover it but it's more complex. I will cover it in a future video. If you'd like me to in a future video. If you'd like me to in a future video. If you'd like me to make detailed videos on each of these make detailed videos on each of these make detailed videos on each of these patterns and cover multiple examples, patterns and cover multiple examples, patterns and cover multiple examples, let me know in the comments and make let me know in the comments and make let me know in the comments and make sure to subscribe so that you don't miss sure to subscribe so that you don't miss sure to subscribe so that you don't miss my new videos. Here are some problems to my new videos. Here are some problems to my new videos. Here are some problems to practice the top key elements pattern. practice the top key elements pattern. practice the top key elements pattern. Next is the overlapping intervals Next is the overlapping intervals Next is the overlapping intervals pattern. This pattern is useful for pattern. This pattern is useful for pattern. This pattern is useful for problems involving intervals or ranges problems involving intervals or ranges problems involving intervals or ranges that may overlap. Here are few problem that may overlap. Here are few problem that may overlap. Here are few problem types where you can apply this pattern. types where you can apply this pattern. types where you can apply this pattern. Merging intervals. Given a collection of Merging intervals. Given a collection of Merging intervals. Given a collection of intervals, merge all overlapping intervals, merge all overlapping intervals, merge all overlapping intervals into one. Interval intervals into one. Interval intervals into one. Interval intersection. Find the intersection intersection. Find the intersection intersection. Find the intersection between two set of intervals. Insert between two set of intervals. Insert between two set of intervals. Insert interval. add a new interval to a list interval. add a new interval to a list interval. add a new interval to a list of non-over overlapping intervals and of non-over overlapping intervals and of non-over overlapping intervals and problems like finding the minimum number problems like finding the minimum number problems like finding the minimum number of meeting rooms needed for overlapping of meeting rooms needed for overlapping of meeting rooms needed for overlapping meeting times. Let's understand one of meeting times. Let's understand one of meeting times. Let's understand one of the examples where you are given a list the examples where you are given a list the examples where you are given a list of intervals and you need to merge all of intervals and you need to merge all of intervals and you need to merge all overlapping intervals. Here is an overlapping intervals. Here is an overlapping intervals. Here is an approach to solve this problem. Start by approach to solve this problem. Start by approach to solve this problem. Start by sorting the intervals by their start sorting the intervals by their start sorting the intervals by their start time. Create an empty list called muzged time. Create an empty list called muzged time. Create an empty list called muzged to store the merged intervals. Iterate to store the merged intervals. Iterate to store the merged intervals. Iterate through the intervals and check if it through the intervals and check if it through the intervals and check if it overlaps with the last interval in the overlaps with the last interval in the overlaps with the last interval in the mud list. If it overlaps, mudge the mud list. If it overlaps, mudge the mud list. If it overlaps, mudge the intervals by updating the end time of intervals by updating the end time of intervals by updating the end time of the last interval in mud. If it doesn't the last interval in mud. If it doesn't the last interval in mud. If it doesn't overlap, add the current interval to the overlap, add the current interval to the overlap, add the current interval to the M list. To get better at this pattern, M list. To get better at this pattern, M list. To get better at this pattern, try solving these lead code problems. try solving these lead code problems. try solving these lead code problems. Next is modify binary search pattern. Next is modify binary search pattern. Next is modify binary search pattern. Modified binary search pattern is a Modified binary search pattern is a Modified binary search pattern is a variant of the standard binary search variant of the standard binary search variant of the standard binary search algorithm used to solve problems where algorithm used to solve problems where algorithm used to solve problems where the array isn't perfectly sorted like the array isn't perfectly sorted like the array isn't perfectly sorted like searching in a nearly sorted array, searching in a nearly sorted array, searching in a nearly sorted array, searching in a rotated sorted array, searching in a rotated sorted array, searching in a rotated sorted array, searching in a list with unknown length, searching in a list with unknown length, searching in a list with unknown length, searching an array with duplicates, searching an array with duplicates, searching an array with duplicates, finding the first or last occurrence of finding the first or last occurrence of finding the first or last occurrence of an element, finding the square root of a an element, finding the square root of a an element, finding the square root of a number, or finding a peak element. For number, or finding a peak element. For number, or finding a peak element. For example, if we are given a rotated example, if we are given a rotated example, if we are given a rotated sorted array and we need to search for sorted array and we need to search for sorted array and we need to search for an element, we can perform binary search an element, we can perform binary search an element, we can perform binary search with an additional check to determine with an additional check to determine with an additional check to determine which half of the array is sorted. We which half of the array is sorted. We which half of the array is sorted. We then check if the target is within the then check if the target is within the then check if the target is within the range of the sorted half. If it is, range of the sorted half. If it is, range of the sorted half. If it is, resize that half, otherwise we search resize that half, otherwise we search resize that half, otherwise we search the other half. Here are some problems the other half. Here are some problems the other half. Here are some problems to practice this approach. Next pattern to practice this approach. Next pattern to practice this approach. Next pattern is binary tree traversal. Binary trees is binary tree traversal. Binary trees is binary tree traversal. Binary trees are all about traversing it in a are all about traversing it in a are all about traversing it in a specific order. The four popular ways to specific order. The four popular ways to specific order. The four popular ways to traverse the binary tree are pre-order, traverse the binary tree are pre-order, traverse the binary tree are pre-order, in order, post order, and level order. in order, post order, and level order. in order, post order, and level order. Implementing pre-order, in order, and Implementing pre-order, in order, and Implementing pre-order, in order, and post order traversal algorithms in code post order traversal algorithms in code post order traversal algorithms in code is pretty easy if you use recursion, but is pretty easy if you use recursion, but is pretty easy if you use recursion, but the iterative version is a bit more the iterative version is a bit more the iterative version is a bit more complex and requires using a stack data complex and requires using a stack data complex and requires using a stack data structure. Level order traversal is structure. Level order traversal is structure. Level order traversal is useful when you want to explore the useful when you want to explore the useful when you want to explore the nodes level by level starting from the nodes level by level starting from the nodes level by level starting from the root node. It is easily implemented root node. It is easily implemented root node. It is easily implemented using a Q data structure. Whenever you using a Q data structure. Whenever you using a Q data structure. Whenever you are given a tree problem, think about are given a tree problem, think about are given a tree problem, think about which traversal order fits the best. For which traversal order fits the best. For which traversal order fits the best. For example, to retrieve the values of a example, to retrieve the values of a example, to retrieve the values of a binary search tree sorted order, use in binary search tree sorted order, use in binary search tree sorted order, use in order traversal. To create a copy of the order traversal. To create a copy of the order traversal. To create a copy of the tree and the problems involving tree tree and the problems involving tree tree and the problems involving tree serialization, use pre-order traversal. serialization, use pre-order traversal. serialization, use pre-order traversal. When you want to process child nodes When you want to process child nodes When you want to process child nodes before the parent, like when deleting a before the parent, like when deleting a before the parent, like when deleting a tree, use post order traversal. And when tree, use post order traversal. And when tree, use post order traversal. And when you need to explore all nodes at the you need to explore all nodes at the you need to explore all nodes at the current level before moving on to the current level before moving on to the current level before moving on to the next, use level order traversal. Here next, use level order traversal. Here next, use level order traversal. Here are the problems you can solve to learn are the problems you can solve to learn are the problems you can solve to learn these traversal algorithms. Next one is these traversal algorithms. Next one is these traversal algorithms. Next one is depth first search or DFS. It is used to depth first search or DFS. It is used to depth first search or DFS. It is used to explore all paths or branches in graphs explore all paths or branches in graphs explore all paths or branches in graphs or trees to solve problems like finding or trees to solve problems like finding or trees to solve problems like finding a path between two nodes. Checking if a a path between two nodes. Checking if a a path between two nodes. Checking if a graph contains a cycle. Finding the graph contains a cycle. Finding the graph contains a cycle. Finding the topological order in a directed asy topological order in a directed asy topological order in a directed asy graph and counting the number of graph and counting the number of graph and counting the number of connected components in a graph. DFS can connected components in a graph. DFS can connected components in a graph. DFS can be implemented recursively or be implemented recursively or be implemented recursively or iteratively using a stack. Here is a iteratively using a stack. Here is a iteratively using a stack. Here is a generic approach to solve DFS related generic approach to solve DFS related generic approach to solve DFS related problems. Choose a starting point. Keep problems. Choose a starting point. Keep problems. Choose a starting point. Keep track of visited nodes to avoid cycles. track of visited nodes to avoid cycles. track of visited nodes to avoid cycles. Perform the required operation on the Perform the required operation on the Perform the required operation on the current node. Explore unvisited nes. current node. Explore unvisited nes. current node. Explore unvisited nes. Continue until all required nodes are Continue until all required nodes are Continue until all required nodes are visited. Here are some lead code visited. Here are some lead code visited. Here are some lead code problems you can practice to learn this problems you can practice to learn this problems you can practice to learn this pattern. Next pattern is a related one pattern. Next pattern is a related one pattern. Next pattern is a related one called breath first search or BFS. BFS called breath first search or BFS. BFS called breath first search or BFS. BFS is a traversal technique that explore is a traversal technique that explore is a traversal technique that explore nodes level by level in a tree or graph. nodes level by level in a tree or graph. nodes level by level in a tree or graph. It is very useful for problems like It is very useful for problems like It is very useful for problems like finding the sortest path between two finding the sortest path between two finding the sortest path between two nodes in an unweighted graph. Printing nodes in an unweighted graph. Printing nodes in an unweighted graph. Printing all nodes of a tree level by level. all nodes of a tree level by level. all nodes of a tree level by level. Finding all connected components in an Finding all connected components in an Finding all connected components in an graph, finding the sorted transformation graph, finding the sorted transformation graph, finding the sorted transformation sequence from one word to another. To sequence from one word to another. To sequence from one word to another. To implement BFS, we can use a queue. Here implement BFS, we can use a queue. Here implement BFS, we can use a queue. Here is a generic approach to solve BFS is a generic approach to solve BFS is a generic approach to solve BFS problems. Add the starting node to the problems. Add the starting node to the problems. Add the starting node to the queue. Set up a visited set or array to queue. Set up a visited set or array to queue. Set up a visited set or array to track process nodes. Continue while the track process nodes. Continue while the track process nodes. Continue while the queue is not empty. DQ a node and queue is not empty. DQ a node and queue is not empty. DQ a node and process it. NQ unvisited nevers. Add process it. NQ unvisited nevers. Add process it. NQ unvisited nevers. Add process nodes to the visited set. process nodes to the visited set. process nodes to the visited set. Continue until the queue is empty. Here Continue until the queue is empty. Here Continue until the queue is empty. Here are some lit code problems you can are some lit code problems you can are some lit code problems you can practice using this approach. Next up is practice using this approach. Next up is practice using this approach. Next up is the matrix traversal pattern. Most the matrix traversal pattern. Most the matrix traversal pattern. Most matrix traversal problems can be seen as matrix traversal problems can be seen as matrix traversal problems can be seen as graph problems. In a graph, you have graph problems. In a graph, you have graph problems. In a graph, you have nodes and edges. In a matrix, which is nodes and edges. In a matrix, which is nodes and edges. In a matrix, which is usually a 2D array, your nodes are the usually a 2D array, your nodes are the usually a 2D array, your nodes are the cells from where you can reach to cells from where you can reach to cells from where you can reach to adjacent cells horizontally, vertically, adjacent cells horizontally, vertically, adjacent cells horizontally, vertically, or diagonally depending on the problem. or diagonally depending on the problem. or diagonally depending on the problem. The best part is you can use most of the The best part is you can use most of the The best part is you can use most of the graph algorithms like DFS and BFS to graph algorithms like DFS and BFS to graph algorithms like DFS and BFS to solve matrix related problems like solve matrix related problems like solve matrix related problems like finding the shortest path in a grid. finding the shortest path in a grid. finding the shortest path in a grid. Let's understand this pattern using the Let's understand this pattern using the Let's understand this pattern using the island count problem. You're given a 2D island count problem. You're given a 2D island count problem. You're given a 2D binary grid where one is land and zero binary grid where one is land and zero binary grid where one is land and zero is water. You need to return the number is water. You need to return the number is water. You need to return the number of islands. An island is formed by of islands. An island is formed by of islands. An island is formed by connecting adjacent lands horizontally connecting adjacent lands horizontally connecting adjacent lands horizontally or vertically. We can either use DFS or or vertically. We can either use DFS or or vertically. We can either use DFS or BFS to solve this problem. Let's use DFS BFS to solve this problem. Let's use DFS BFS to solve this problem. Let's use DFS for this one. Here is the general idea. for this one. Here is the general idea. for this one. Here is the general idea. Iterate through each cell in the grid. Iterate through each cell in the grid. Iterate through each cell in the grid. If you find a land cell, we have found a If you find a land cell, we have found a If you find a land cell, we have found a new island. Explore this island using new island. Explore this island using new island. Explore this island using DFS. Marking all connected land cells as DFS. Marking all connected land cells as DFS. Marking all connected land cells as visited. Increment our island count. visited. Increment our island count. visited. Increment our island count. Continue until we have checked all Continue until we have checked all Continue until we have checked all cells. Here are the lead code problems. cells. Here are the lead code problems. cells. Here are the lead code problems. You can practice using this approach. You can practice using this approach. You can practice using this approach. Next pattern is backtracking. Next pattern is backtracking. Next pattern is backtracking. Backtracking is a powerful technique Backtracking is a powerful technique Backtracking is a powerful technique used to solve problems that involve used to solve problems that involve used to solve problems that involve exploring all potential solution paths exploring all potential solution paths exploring all potential solution paths and backtracking the paths tend to not and backtracking the paths tend to not and backtracking the paths tend to not lead to a valid solution. Some of the lead to a valid solution. Some of the lead to a valid solution. Some of the problems you can solve using this problems you can solve using this problems you can solve using this approach are generate all possible approach are generate all possible approach are generate all possible permutations or combinations of a given permutations or combinations of a given permutations or combinations of a given set of elements. Solve puzzles like set of elements. Solve puzzles like set of elements. Solve puzzles like sudokco or n queen problem. Find all sudokco or n queen problem. Find all sudokco or n queen problem. Find all possible paths from a start point to an possible paths from a start point to an possible paths from a start point to an end point in a graph or a mage. Generate end point in a graph or a mage. Generate end point in a graph or a mage. Generate all valid parenthesis of a given length. all valid parenthesis of a given length. all valid parenthesis of a given length. Let's say you are given an array of Let's say you are given an array of Let's say you are given an array of inteious and you need to generate all inteious and you need to generate all inteious and you need to generate all possible subsets. We can use possible subsets. We can use possible subsets. We can use backtracking upload to solve this backtracking upload to solve this backtracking upload to solve this problem. We start with an empty subset problem. We start with an empty subset problem. We start with an empty subset and index zero. For each element, we and index zero. For each element, we and index zero. For each element, we have two choices include it or not. have two choices include it or not. have two choices include it or not. After making a choice, we recuss to the After making a choice, we recuss to the After making a choice, we recuss to the next element. Once we have considered next element. Once we have considered next element. Once we have considered all elements, we backtrack to explore all elements, we backtrack to explore all elements, we backtrack to explore other possibilities. To get better at other possibilities. To get better at other possibilities. To get better at backtracking, you can practice these backtracking, you can practice these backtracking, you can practice these problems. And lastly, dynamic problems. And lastly, dynamic problems. And lastly, dynamic programming, also called DP. DP is a programming, also called DP. DP is a programming, also called DP. DP is a powerful technique used for solving powerful technique used for solving powerful technique used for solving optimization problems by breaking them optimization problems by breaking them optimization problems by breaking them down into smaller sub problems and down into smaller sub problems and down into smaller sub problems and storing their solutions to avoid storing their solutions to avoid storing their solutions to avoid repetitive work. It is particularly repetitive work. It is particularly repetitive work. It is particularly useful for problems with overlapping sub useful for problems with overlapping sub useful for problems with overlapping sub problems and optimal substructure problems and optimal substructure problems and optimal substructure properties like problems where you need properties like problems where you need properties like problems where you need to maximize or minimize a certain value to maximize or minimize a certain value to maximize or minimize a certain value and counting problems where you need to and counting problems where you need to and counting problems where you need to count the number of ways to achieve a count the number of ways to achieve a count the number of ways to achieve a certain goal. Dynamic programming is a certain goal. Dynamic programming is a certain goal. Dynamic programming is a big and challenging topic for coding big and challenging topic for coding big and challenging topic for coding interviews. But learning common patterns interviews. But learning common patterns interviews. But learning common patterns can make it a lot easier. Here are some can make it a lot easier. Here are some can make it a lot easier. Here are some of the common DP patterns you should of the common DP patterns you should of the common DP patterns you should know about. Fibonacci numbers, 01 know about. Fibonacci numbers, 01 know about. Fibonacci numbers, 01 knapsack, longest common subsequence, knapsack, longest common subsequence, knapsack, longest common subsequence, longest increasing subsequence, subset longest increasing subsequence, subset longest increasing subsequence, subset sum, and matrix chain multiplication. sum, and matrix chain multiplication. sum, and matrix chain multiplication. And these are the lead code problems you And these are the lead code problems you And these are the lead code problems you can solve to learn these patterns. If can solve to learn these patterns. If can solve to learn these patterns. If you want to learn more about DB pattern, you want to learn more about DB pattern, you want to learn more about DB pattern, check out my recent blog article where I check out my recent blog article where I check out my recent blog article where I talk about 20 dynamic programming talk about 20 dynamic programming talk about 20 dynamic programming patterns and include links to lead code patterns and include links to lead code patterns and include links to lead code problems for each pattern. Links are in problems for each pattern. Links are in problems for each pattern. Links are in the description. You can also find links the description. You can also find links the description. You can also find links to other patterns and lead code to other patterns and lead code to other patterns and lead code questions that I mentioned in this questions that I mentioned in this questions that I mentioned in this video. In the description, you can video. In the description, you can video. In the description, you can subscribe my blog at blog.algamaster. subscribe my blog at blog.algamaster. subscribe my blog at blog.algamaster. algammaster.io where I post twice a week algammaster.io where I post twice a week algammaster.io where I post twice a week about topics related to coding, DSA, about topics related to coding, DSA, about topics related to coding, DSA, system design and interviews. If you system design and interviews. If you system design and interviews. If you want to know what else is required to want to know what else is required to want to know what else is required to master DSA apart from learning patterns, master DSA apart from learning patterns, master DSA apart from learning patterns, do check out this video. See you there.",
+  "segments": [
+    {
+      "start": 1.99,
+      "duration": 0,
+      "text": "Having solved more than 1500 late code"
+    },
+    {
+      "start": 2.0,
+      "duration": 0,
+      "text": "Having solved more than 1500 late code problems, if there is one thing I have"
+    },
+    {
+      "start": 3.51,
+      "duration": 0,
+      "text": "problems, if there is one thing I have"
+    },
+    {
+      "start": 3.52,
+      "duration": 0,
+      "text": "problems, if there is one thing I have learned is this. Late code is less about"
+    },
+    {
+      "start": 5.59,
+      "duration": 0,
+      "text": "learned is this. Late code is less about"
+    },
+    {
+      "start": 5.6,
+      "duration": 0,
+      "text": "learned is this. Late code is less about the number of problems you have solved"
+    },
+    {
+      "start": 6.95,
+      "duration": 0,
+      "text": "the number of problems you have solved"
+    },
+    {
+      "start": 6.96,
+      "duration": 0,
+      "text": "the number of problems you have solved and more about how many patterns you"
+    },
+    {
+      "start": 8.549,
+      "duration": 0,
+      "text": "and more about how many patterns you"
+    },
+    {
+      "start": 8.559,
+      "duration": 0,
+      "text": "and more about how many patterns you know. Because learning patterns allows"
+    },
+    {
+      "start": 10.23,
+      "duration": 0,
+      "text": "know. Because learning patterns allows"
+    },
+    {
+      "start": 10.24,
+      "duration": 0,
+      "text": "know. Because learning patterns allows you to solve a wide variety of problems"
+    },
+    {
+      "start": 11.83,
+      "duration": 0,
+      "text": "you to solve a wide variety of problems"
+    },
+    {
+      "start": 11.84,
+      "duration": 0,
+      "text": "you to solve a wide variety of problems in less time and helps you quickly"
+    },
+    {
+      "start": 13.589,
+      "duration": 0,
+      "text": "in less time and helps you quickly"
+    },
+    {
+      "start": 13.599,
+      "duration": 0,
+      "text": "in less time and helps you quickly identify the right approach to a problem"
+    },
+    {
+      "start": 15.03,
+      "duration": 0,
+      "text": "identify the right approach to a problem"
+    },
+    {
+      "start": 15.04,
+      "duration": 0,
+      "text": "identify the right approach to a problem you have never seen before. In this"
+    },
+    {
+      "start": 16.71,
+      "duration": 0,
+      "text": "you have never seen before. In this"
+    },
+    {
+      "start": 16.72,
+      "duration": 0,
+      "text": "you have never seen before. In this video, I will walk you through 15 most"
+    },
+    {
+      "start": 18.39,
+      "duration": 0,
+      "text": "video, I will walk you through 15 most"
+    },
+    {
+      "start": 18.4,
+      "duration": 0,
+      "text": "video, I will walk you through 15 most important patterns I learned that made"
+    },
+    {
+      "start": 19.67,
+      "duration": 0,
+      "text": "important patterns I learned that made"
+    },
+    {
+      "start": 19.68,
+      "duration": 0,
+      "text": "important patterns I learned that made my lead code journey a lot less painful."
+    },
+    {
+      "start": 21.429,
+      "duration": 0,
+      "text": "my lead code journey a lot less painful."
+    },
+    {
+      "start": 21.439,
+      "duration": 0,
+      "text": "my lead code journey a lot less painful. And the best part is these patterns"
+    },
+    {
+      "start": 23.109,
+      "duration": 0,
+      "text": "And the best part is these patterns"
+    },
+    {
+      "start": 23.119,
+      "duration": 0,
+      "text": "And the best part is these patterns actually came up in most of my"
+    },
+    {
+      "start": 24.31,
+      "duration": 0,
+      "text": "actually came up in most of my"
+    },
+    {
+      "start": 24.32,
+      "duration": 0,
+      "text": "actually came up in most of my interviews, including at companies like"
+    },
+    {
+      "start": 25.83,
+      "duration": 0,
+      "text": "interviews, including at companies like"
+    },
+    {
+      "start": 25.84,
+      "duration": 0,
+      "text": "interviews, including at companies like Amazon and Google. For each pattern, I"
+    },
+    {
+      "start": 27.83,
+      "duration": 0,
+      "text": "Amazon and Google. For each pattern, I"
+    },
+    {
+      "start": 27.84,
+      "duration": 0,
+      "text": "Amazon and Google. For each pattern, I will explain when to use it, walk"
+    },
+    {
+      "start": 29.189,
+      "duration": 0,
+      "text": "will explain when to use it, walk"
+    },
+    {
+      "start": 29.199,
+      "duration": 0,
+      "text": "will explain when to use it, walk through an example, and list code"
+    },
+    {
+      "start": 30.87,
+      "duration": 0,
+      "text": "through an example, and list code"
+    },
+    {
+      "start": 30.88,
+      "duration": 0,
+      "text": "through an example, and list code problems you can practice to learn them"
+    },
+    {
+      "start": 32.47,
+      "duration": 0,
+      "text": "problems you can practice to learn them"
+    },
+    {
+      "start": 32.48,
+      "duration": 0,
+      "text": "problems you can practice to learn them better. First up, we have prefix sum"
+    },
+    {
+      "start": 34.15,
+      "duration": 0,
+      "text": "better. First up, we have prefix sum"
+    },
+    {
+      "start": 34.16,
+      "duration": 0,
+      "text": "better. First up, we have prefix sum pattern. This pattern is commonly used"
+    },
+    {
+      "start": 35.75,
+      "duration": 0,
+      "text": "pattern. This pattern is commonly used"
+    },
+    {
+      "start": 35.76,
+      "duration": 0,
+      "text": "pattern. This pattern is commonly used for problems where you need to query the"
+    },
+    {
+      "start": 37.59,
+      "duration": 0,
+      "text": "for problems where you need to query the"
+    },
+    {
+      "start": 37.6,
+      "duration": 0,
+      "text": "for problems where you need to query the sum of elements in a subarray. Imagine"
+    },
+    {
+      "start": 39.51,
+      "duration": 0,
+      "text": "sum of elements in a subarray. Imagine"
+    },
+    {
+      "start": 39.52,
+      "duration": 0,
+      "text": "sum of elements in a subarray. Imagine you are given an array and you need to"
+    },
+    {
+      "start": 40.869,
+      "duration": 0,
+      "text": "you are given an array and you need to"
+    },
+    {
+      "start": 40.879,
+      "duration": 0,
+      "text": "you are given an array and you need to find the sum of all elements between"
+    },
+    {
+      "start": 42.47,
+      "duration": 0,
+      "text": "find the sum of all elements between"
+    },
+    {
+      "start": 42.48,
+      "duration": 0,
+      "text": "find the sum of all elements between indices I and J. If you have just one"
+    },
+    {
+      "start": 44.389,
+      "duration": 0,
+      "text": "indices I and J. If you have just one"
+    },
+    {
+      "start": 44.399,
+      "duration": 0,
+      "text": "indices I and J. If you have just one query, you can simply loop through the"
+    },
+    {
+      "start": 45.99,
+      "duration": 0,
+      "text": "query, you can simply loop through the"
+    },
+    {
+      "start": 46.0,
+      "duration": 0,
+      "text": "query, you can simply loop through the array in linear time to find the sum."
+    },
+    {
+      "start": 47.91,
+      "duration": 0,
+      "text": "array in linear time to find the sum."
+    },
+    {
+      "start": 47.92,
+      "duration": 0,
+      "text": "array in linear time to find the sum. But if you have multiple such queries,"
+    },
+    {
+      "start": 49.59,
+      "duration": 0,
+      "text": "But if you have multiple such queries,"
+    },
+    {
+      "start": 49.6,
+      "duration": 0,
+      "text": "But if you have multiple such queries, it can take up to order of N * M time"
+    },
+    {
+      "start": 51.67,
+      "duration": 0,
+      "text": "it can take up to order of N * M time"
+    },
+    {
+      "start": 51.68,
+      "duration": 0,
+      "text": "it can take up to order of N * M time complexity where M is the number of"
+    },
+    {
+      "start": 53.189,
+      "duration": 0,
+      "text": "complexity where M is the number of"
+    },
+    {
+      "start": 53.199,
+      "duration": 0,
+      "text": "complexity where M is the number of queries and N is the length of the"
+    },
+    {
+      "start": 54.709,
+      "duration": 0,
+      "text": "queries and N is the length of the"
+    },
+    {
+      "start": 54.719,
+      "duration": 0,
+      "text": "queries and N is the length of the array. To make such queries faster, you"
+    },
+    {
+      "start": 56.709,
+      "duration": 0,
+      "text": "array. To make such queries faster, you"
+    },
+    {
+      "start": 56.719,
+      "duration": 0,
+      "text": "array. To make such queries faster, you can create a prefix sum array where"
+    },
+    {
+      "start": 58.229,
+      "duration": 0,
+      "text": "can create a prefix sum array where"
+    },
+    {
+      "start": 58.239,
+      "duration": 0,
+      "text": "can create a prefix sum array where value at index i is the sum of all"
+    },
+    {
+      "start": 60.15,
+      "duration": 0,
+      "text": "value at index i is the sum of all"
+    },
+    {
+      "start": 60.16,
+      "duration": 0,
+      "text": "value at index i is the sum of all elements from start up to index i in the"
+    },
+    {
+      "start": 62.229,
+      "duration": 0,
+      "text": "elements from start up to index i in the"
+    },
+    {
+      "start": 62.239,
+      "duration": 0,
+      "text": "elements from start up to index i in the given array. Now you can answer range"
+    },
+    {
+      "start": 63.75,
+      "duration": 0,
+      "text": "given array. Now you can answer range"
+    },
+    {
+      "start": 63.76,
+      "duration": 0,
+      "text": "given array. Now you can answer range some queries in O of one time using the"
+    },
+    {
+      "start": 65.59,
+      "duration": 0,
+      "text": "some queries in O of one time using the"
+    },
+    {
+      "start": 65.6,
+      "duration": 0,
+      "text": "some queries in O of one time using the formula sum from i to j is equal to p of"
+    },
+    {
+      "start": 68.55,
+      "duration": 0,
+      "text": "formula sum from i to j is equal to p of"
+    },
+    {
+      "start": 68.56,
+      "duration": 0,
+      "text": "formula sum from i to j is equal to p of j minus p of i minus 1. This is the main"
+    },
+    {
+      "start": 71.03,
+      "duration": 0,
+      "text": "j minus p of i minus 1. This is the main"
+    },
+    {
+      "start": 71.03999999999999,
+      "duration": 0,
+      "text": "j minus p of i minus 1. This is the main idea behind the prefix sum pattern. One"
+    },
+    {
+      "start": 72.789,
+      "duration": 0,
+      "text": "idea behind the prefix sum pattern. One"
+    },
+    {
+      "start": 72.799,
+      "duration": 0,
+      "text": "idea behind the prefix sum pattern. One thing to remember is that you don't"
+    },
+    {
+      "start": 73.99,
+      "duration": 0,
+      "text": "thing to remember is that you don't"
+    },
+    {
+      "start": 74.0,
+      "duration": 0,
+      "text": "thing to remember is that you don't always need a new array for prefix sums."
+    },
+    {
+      "start": 76.149,
+      "duration": 0,
+      "text": "always need a new array for prefix sums."
+    },
+    {
+      "start": 76.15899999999999,
+      "duration": 0,
+      "text": "always need a new array for prefix sums. Sometimes you can use the input array"
+    },
+    {
+      "start": 78.07,
+      "duration": 0,
+      "text": "Sometimes you can use the input array"
+    },
+    {
+      "start": 78.08,
+      "duration": 0,
+      "text": "Sometimes you can use the input array itself and avoid using extra space. Here"
+    },
+    {
+      "start": 80.31,
+      "duration": 0,
+      "text": "itself and avoid using extra space. Here"
+    },
+    {
+      "start": 80.32,
+      "duration": 0,
+      "text": "itself and avoid using extra space. Here are some lead code problems you can"
+    },
+    {
+      "start": 81.67,
+      "duration": 0,
+      "text": "are some lead code problems you can"
+    },
+    {
+      "start": 81.68,
+      "duration": 0,
+      "text": "are some lead code problems you can practice using this pattern. Next one is"
+    },
+    {
+      "start": 83.83,
+      "duration": 0,
+      "text": "practice using this pattern. Next one is"
+    },
+    {
+      "start": 83.84,
+      "duration": 0,
+      "text": "practice using this pattern. Next one is two pointers pattern. In the two-pointer"
+    },
+    {
+      "start": 85.59,
+      "duration": 0,
+      "text": "two pointers pattern. In the two-pointer"
+    },
+    {
+      "start": 85.6,
+      "duration": 0,
+      "text": "two pointers pattern. In the two-pointer approach, we initialize two variables"
+    },
+    {
+      "start": 87.35,
+      "duration": 0,
+      "text": "approach, we initialize two variables"
+    },
+    {
+      "start": 87.36,
+      "duration": 0,
+      "text": "approach, we initialize two variables and move them towards each other or away"
+    },
+    {
+      "start": 89.19,
+      "duration": 0,
+      "text": "and move them towards each other or away"
+    },
+    {
+      "start": 89.2,
+      "duration": 0,
+      "text": "and move them towards each other or away from each other based on the problem."
+    },
+    {
+      "start": 90.71000000000001,
+      "duration": 0,
+      "text": "from each other based on the problem."
+    },
+    {
+      "start": 90.72,
+      "duration": 0,
+      "text": "from each other based on the problem. For example, let's say you are given a"
+    },
+    {
+      "start": 92.31,
+      "duration": 0,
+      "text": "For example, let's say you are given a"
+    },
+    {
+      "start": 92.32,
+      "duration": 0,
+      "text": "For example, let's say you are given a string and you need to check whether"
+    },
+    {
+      "start": 93.50999999999999,
+      "duration": 0,
+      "text": "string and you need to check whether"
+    },
+    {
+      "start": 93.52000000000001,
+      "duration": 0,
+      "text": "string and you need to check whether it's a palindrome. A string is a"
+    },
+    {
+      "start": 95.03,
+      "duration": 0,
+      "text": "it's a palindrome. A string is a"
+    },
+    {
+      "start": 95.03999999999999,
+      "duration": 0,
+      "text": "it's a palindrome. A string is a palindrome if it's the same when the"
+    },
+    {
+      "start": 96.63,
+      "duration": 0,
+      "text": "palindrome if it's the same when the"
+    },
+    {
+      "start": 96.64,
+      "duration": 0,
+      "text": "palindrome if it's the same when the order of characters is reversed. To"
+    },
+    {
+      "start": 98.71000000000001,
+      "duration": 0,
+      "text": "order of characters is reversed. To"
+    },
+    {
+      "start": 98.72,
+      "duration": 0,
+      "text": "order of characters is reversed. To solve this problem using two pointers"
+    },
+    {
+      "start": 100.149,
+      "duration": 0,
+      "text": "solve this problem using two pointers"
+    },
+    {
+      "start": 100.15899999999999,
+      "duration": 0,
+      "text": "solve this problem using two pointers approach, use one pointer to iterate"
+    },
+    {
+      "start": 101.83,
+      "duration": 0,
+      "text": "approach, use one pointer to iterate"
+    },
+    {
+      "start": 101.84,
+      "duration": 0,
+      "text": "approach, use one pointer to iterate from the beginning and the other from"
+    },
+    {
+      "start": 103.27000000000001,
+      "duration": 0,
+      "text": "from the beginning and the other from"
+    },
+    {
+      "start": 103.28,
+      "duration": 0,
+      "text": "from the beginning and the other from the end. At each step, compare the"
+    },
+    {
+      "start": 105.19,
+      "duration": 0,
+      "text": "the end. At each step, compare the"
+    },
+    {
+      "start": 105.2,
+      "duration": 0,
+      "text": "the end. At each step, compare the values at both pointers. If they don't"
+    },
+    {
+      "start": 106.95,
+      "duration": 0,
+      "text": "values at both pointers. If they don't"
+    },
+    {
+      "start": 106.96000000000001,
+      "duration": 0,
+      "text": "values at both pointers. If they don't match, the string is not a paralom."
+    },
+    {
+      "start": 108.95,
+      "duration": 0,
+      "text": "match, the string is not a paralom."
+    },
+    {
+      "start": 108.96000000000001,
+      "duration": 0,
+      "text": "match, the string is not a paralom. Written false. If they match, move the"
+    },
+    {
+      "start": 110.95,
+      "duration": 0,
+      "text": "Written false. If they match, move the"
+    },
+    {
+      "start": 110.96000000000001,
+      "duration": 0,
+      "text": "Written false. If they match, move the pointers closer. Keep doing this until"
+    },
+    {
+      "start": 112.789,
+      "duration": 0,
+      "text": "pointers closer. Keep doing this until"
+    },
+    {
+      "start": 112.799,
+      "duration": 0,
+      "text": "pointers closer. Keep doing this until the pointers meet. The two pointers"
+    },
+    {
+      "start": 114.469,
+      "duration": 0,
+      "text": "the pointers meet. The two pointers"
+    },
+    {
+      "start": 114.479,
+      "duration": 0,
+      "text": "the pointers meet. The two pointers pattern can reduce the time complexity"
+    },
+    {
+      "start": 116.069,
+      "duration": 0,
+      "text": "pattern can reduce the time complexity"
+    },
+    {
+      "start": 116.07900000000001,
+      "duration": 0,
+      "text": "pattern can reduce the time complexity for many problems from order of a square"
+    },
+    {
+      "start": 118.469,
+      "duration": 0,
+      "text": "for many problems from order of a square"
+    },
+    {
+      "start": 118.479,
+      "duration": 0,
+      "text": "for many problems from order of a square to order of n. So make sure you practice"
+    },
+    {
+      "start": 120.31,
+      "duration": 0,
+      "text": "to order of n. So make sure you practice"
+    },
+    {
+      "start": 120.32,
+      "duration": 0,
+      "text": "to order of n. So make sure you practice it well. There are few lead code"
+    },
+    {
+      "start": 121.749,
+      "duration": 0,
+      "text": "it well. There are few lead code"
+    },
+    {
+      "start": 121.759,
+      "duration": 0,
+      "text": "it well. There are few lead code problems to get better at this pattern."
+    },
+    {
+      "start": 123.51,
+      "duration": 0,
+      "text": "problems to get better at this pattern."
+    },
+    {
+      "start": 123.52,
+      "duration": 0,
+      "text": "problems to get better at this pattern. Let's slide into our next pattern."
+    },
+    {
+      "start": 125.109,
+      "duration": 0,
+      "text": "Let's slide into our next pattern."
+    },
+    {
+      "start": 125.119,
+      "duration": 0,
+      "text": "Let's slide into our next pattern. Sliding window. This pattern helps us"
+    },
+    {
+      "start": 126.95,
+      "duration": 0,
+      "text": "Sliding window. This pattern helps us"
+    },
+    {
+      "start": 126.96,
+      "duration": 0,
+      "text": "Sliding window. This pattern helps us find subarrays or substrings that meet a"
+    },
+    {
+      "start": 129.029,
+      "duration": 0,
+      "text": "find subarrays or substrings that meet a"
+    },
+    {
+      "start": 129.039,
+      "duration": 0,
+      "text": "find subarrays or substrings that meet a specific criteria. Let's understand it"
+    },
+    {
+      "start": 130.869,
+      "duration": 0,
+      "text": "specific criteria. Let's understand it"
+    },
+    {
+      "start": 130.879,
+      "duration": 0,
+      "text": "specific criteria. Let's understand it with an example. Suppose you're given an"
+    },
+    {
+      "start": 132.63,
+      "duration": 0,
+      "text": "with an example. Suppose you're given an"
+    },
+    {
+      "start": 132.64,
+      "duration": 0,
+      "text": "with an example. Suppose you're given an array and you need to find a subarray of"
+    },
+    {
+      "start": 134.309,
+      "duration": 0,
+      "text": "array and you need to find a subarray of"
+    },
+    {
+      "start": 134.319,
+      "duration": 0,
+      "text": "array and you need to find a subarray of size k with a maximum sum. Let's say k"
+    },
+    {
+      "start": 136.47,
+      "duration": 0,
+      "text": "size k with a maximum sum. Let's say k"
+    },
+    {
+      "start": 136.48,
+      "duration": 0,
+      "text": "size k with a maximum sum. Let's say k is three. A brute force approach is to"
+    },
+    {
+      "start": 138.39,
+      "duration": 0,
+      "text": "is three. A brute force approach is to"
+    },
+    {
+      "start": 138.4,
+      "duration": 0,
+      "text": "is three. A brute force approach is to consider all the servers of size three"
+    },
+    {
+      "start": 140.15,
+      "duration": 0,
+      "text": "consider all the servers of size three"
+    },
+    {
+      "start": 140.16,
+      "duration": 0,
+      "text": "consider all the servers of size three using a nested for loop and pick the one"
+    },
+    {
+      "start": 142.15,
+      "duration": 0,
+      "text": "using a nested for loop and pick the one"
+    },
+    {
+      "start": 142.16,
+      "duration": 0,
+      "text": "using a nested for loop and pick the one with the maximum sum. But since the"
+    },
+    {
+      "start": 143.75,
+      "duration": 0,
+      "text": "with the maximum sum. But since the"
+    },
+    {
+      "start": 143.76,
+      "duration": 0,
+      "text": "with the maximum sum. But since the adjacent server is overlap there is lot"
+    },
+    {
+      "start": 145.589,
+      "duration": 0,
+      "text": "adjacent server is overlap there is lot"
+    },
+    {
+      "start": 145.599,
+      "duration": 0,
+      "text": "adjacent server is overlap there is lot of repetitive calculation leading to a"
+    },
+    {
+      "start": 147.43,
+      "duration": 0,
+      "text": "of repetitive calculation leading to a"
+    },
+    {
+      "start": 147.44,
+      "duration": 0,
+      "text": "of repetitive calculation leading to a time complexity of order of n * k. We"
+    },
+    {
+      "start": 149.75,
+      "duration": 0,
+      "text": "time complexity of order of n * k. We"
+    },
+    {
+      "start": 149.76,
+      "duration": 0,
+      "text": "time complexity of order of n * k. We can optimize this using sliding window"
+    },
+    {
+      "start": 151.51,
+      "duration": 0,
+      "text": "can optimize this using sliding window"
+    },
+    {
+      "start": 151.52,
+      "duration": 0,
+      "text": "can optimize this using sliding window approach. We start by initializing a"
+    },
+    {
+      "start": 153.35,
+      "duration": 0,
+      "text": "approach. We start by initializing a"
+    },
+    {
+      "start": 153.36,
+      "duration": 0,
+      "text": "approach. We start by initializing a window containing the sum of first three"
+    },
+    {
+      "start": 154.949,
+      "duration": 0,
+      "text": "window containing the sum of first three"
+    },
+    {
+      "start": 154.959,
+      "duration": 0,
+      "text": "window containing the sum of first three elements. And as we iterate through the"
+    },
+    {
+      "start": 156.55,
+      "duration": 0,
+      "text": "elements. And as we iterate through the"
+    },
+    {
+      "start": 156.56,
+      "duration": 0,
+      "text": "elements. And as we iterate through the array we subtract the leftmost item add"
+    },
+    {
+      "start": 158.71,
+      "duration": 0,
+      "text": "array we subtract the leftmost item add"
+    },
+    {
+      "start": 158.72,
+      "duration": 0,
+      "text": "array we subtract the leftmost item add new items value to the window and update"
+    },
+    {
+      "start": 160.63,
+      "duration": 0,
+      "text": "new items value to the window and update"
+    },
+    {
+      "start": 160.64,
+      "duration": 0,
+      "text": "new items value to the window and update the result. This reduces time complexity"
+    },
+    {
+      "start": 162.63,
+      "duration": 0,
+      "text": "the result. This reduces time complexity"
+    },
+    {
+      "start": 162.64,
+      "duration": 0,
+      "text": "the result. This reduces time complexity from order of n * k to order of n. Since"
+    },
+    {
+      "start": 164.869,
+      "duration": 0,
+      "text": "from order of n * k to order of n. Since"
+    },
+    {
+      "start": 164.879,
+      "duration": 0,
+      "text": "from order of n * k to order of n. Since we are only using a single for loop to"
+    },
+    {
+      "start": 166.55,
+      "duration": 0,
+      "text": "we are only using a single for loop to"
+    },
+    {
+      "start": 166.56,
+      "duration": 0,
+      "text": "we are only using a single for loop to iterate through the array, here are some"
+    },
+    {
+      "start": 168.22899999999998,
+      "duration": 0,
+      "text": "iterate through the array, here are some"
+    },
+    {
+      "start": 168.239,
+      "duration": 0,
+      "text": "iterate through the array, here are some loot code problems to practice this"
+    },
+    {
+      "start": 169.91,
+      "duration": 0,
+      "text": "loot code problems to practice this"
+    },
+    {
+      "start": 169.92000000000002,
+      "duration": 0,
+      "text": "loot code problems to practice this approach. Next pattern is a variant of"
+    },
+    {
+      "start": 171.67000000000002,
+      "duration": 0,
+      "text": "approach. Next pattern is a variant of"
+    },
+    {
+      "start": 171.68,
+      "duration": 0,
+      "text": "approach. Next pattern is a variant of the two pointers pattern called fast and"
+    },
+    {
+      "start": 173.50900000000001,
+      "duration": 0,
+      "text": "the two pointers pattern called fast and"
+    },
+    {
+      "start": 173.519,
+      "duration": 0,
+      "text": "the two pointers pattern called fast and slow pointers. This pattern helps solve"
+    },
+    {
+      "start": 175.75,
+      "duration": 0,
+      "text": "slow pointers. This pattern helps solve"
+    },
+    {
+      "start": 175.76,
+      "duration": 0,
+      "text": "slow pointers. This pattern helps solve problems related to link list and arrays"
+    },
+    {
+      "start": 177.91,
+      "duration": 0,
+      "text": "problems related to link list and arrays"
+    },
+    {
+      "start": 177.92000000000002,
+      "duration": 0,
+      "text": "problems related to link list and arrays which involves finding cycles. It works"
+    },
+    {
+      "start": 180.229,
+      "duration": 0,
+      "text": "which involves finding cycles. It works"
+    },
+    {
+      "start": 180.239,
+      "duration": 0,
+      "text": "which involves finding cycles. It works by moving two pointers at different"
+    },
+    {
+      "start": 181.75,
+      "duration": 0,
+      "text": "by moving two pointers at different"
+    },
+    {
+      "start": 181.76,
+      "duration": 0,
+      "text": "by moving two pointers at different speeds. Let's understand this with a"
+    },
+    {
+      "start": 183.509,
+      "duration": 0,
+      "text": "speeds. Let's understand this with a"
+    },
+    {
+      "start": 183.519,
+      "duration": 0,
+      "text": "speeds. Let's understand this with a real world example. Imagine a circular"
+    },
+    {
+      "start": 185.43,
+      "duration": 0,
+      "text": "real world example. Imagine a circular"
+    },
+    {
+      "start": 185.44,
+      "duration": 0,
+      "text": "real world example. Imagine a circular track with two runners A and B. Runner A"
+    },
+    {
+      "start": 187.67,
+      "duration": 0,
+      "text": "track with two runners A and B. Runner A"
+    },
+    {
+      "start": 187.68,
+      "duration": 0,
+      "text": "track with two runners A and B. Runner A moves faster than runner B. Since the"
+    },
+    {
+      "start": 189.50900000000001,
+      "duration": 0,
+      "text": "moves faster than runner B. Since the"
+    },
+    {
+      "start": 189.519,
+      "duration": 0,
+      "text": "moves faster than runner B. Since the track is circular, runner A will"
+    },
+    {
+      "start": 191.11,
+      "duration": 0,
+      "text": "track is circular, runner A will"
+    },
+    {
+      "start": 191.12,
+      "duration": 0,
+      "text": "track is circular, runner A will eventually pass runner V. This is the"
+    },
+    {
+      "start": 193.11,
+      "duration": 0,
+      "text": "eventually pass runner V. This is the"
+    },
+    {
+      "start": 193.12,
+      "duration": 0,
+      "text": "eventually pass runner V. This is the idea behind fast and slow pointers."
+    },
+    {
+      "start": 195.03,
+      "duration": 0,
+      "text": "idea behind fast and slow pointers."
+    },
+    {
+      "start": 195.04,
+      "duration": 0,
+      "text": "idea behind fast and slow pointers. Using this approach, you can check if a"
+    },
+    {
+      "start": 196.63,
+      "duration": 0,
+      "text": "Using this approach, you can check if a"
+    },
+    {
+      "start": 196.64,
+      "duration": 0,
+      "text": "Using this approach, you can check if a link list contains a cycle. We start by"
+    },
+    {
+      "start": 198.55,
+      "duration": 0,
+      "text": "link list contains a cycle. We start by"
+    },
+    {
+      "start": 198.56,
+      "duration": 0,
+      "text": "link list contains a cycle. We start by placing both slow and fast pointers at"
+    },
+    {
+      "start": 200.309,
+      "duration": 0,
+      "text": "placing both slow and fast pointers at"
+    },
+    {
+      "start": 200.319,
+      "duration": 0,
+      "text": "placing both slow and fast pointers at the head of the link list. Move the slow"
+    },
+    {
+      "start": 201.91,
+      "duration": 0,
+      "text": "the head of the link list. Move the slow"
+    },
+    {
+      "start": 201.92000000000002,
+      "duration": 0,
+      "text": "the head of the link list. Move the slow pointer one node at a time and the fast"
+    },
+    {
+      "start": 203.589,
+      "duration": 0,
+      "text": "pointer one node at a time and the fast"
+    },
+    {
+      "start": 203.599,
+      "duration": 0,
+      "text": "pointer one node at a time and the fast pointer two nodes at a time. If there is"
+    },
+    {
+      "start": 205.27,
+      "duration": 0,
+      "text": "pointer two nodes at a time. If there is"
+    },
+    {
+      "start": 205.28,
+      "duration": 0,
+      "text": "pointer two nodes at a time. If there is a cycle, they will eventually meet. This"
+    },
+    {
+      "start": 207.27,
+      "duration": 0,
+      "text": "a cycle, they will eventually meet. This"
+    },
+    {
+      "start": 207.28,
+      "duration": 0,
+      "text": "a cycle, they will eventually meet. This pattern can also find the middle node of"
+    },
+    {
+      "start": 208.949,
+      "duration": 0,
+      "text": "pattern can also find the middle node of"
+    },
+    {
+      "start": 208.959,
+      "duration": 0,
+      "text": "pattern can also find the middle node of a link list in one pass. When the fast"
+    },
+    {
+      "start": 210.949,
+      "duration": 0,
+      "text": "a link list in one pass. When the fast"
+    },
+    {
+      "start": 210.959,
+      "duration": 0,
+      "text": "a link list in one pass. When the fast pointer reaches the end, the slow"
+    },
+    {
+      "start": 212.39,
+      "duration": 0,
+      "text": "pointer reaches the end, the slow"
+    },
+    {
+      "start": 212.4,
+      "duration": 0,
+      "text": "pointer reaches the end, the slow pointer will be at the middle of the"
+    },
+    {
+      "start": 213.82999999999998,
+      "duration": 0,
+      "text": "pointer will be at the middle of the"
+    },
+    {
+      "start": 213.84,
+      "duration": 0,
+      "text": "pointer will be at the middle of the link list. To get better at this"
+    },
+    {
+      "start": 215.19,
+      "duration": 0,
+      "text": "link list. To get better at this"
+    },
+    {
+      "start": 215.2,
+      "duration": 0,
+      "text": "link list. To get better at this pattern, you can practice these lead"
+    },
+    {
+      "start": 216.63,
+      "duration": 0,
+      "text": "pattern, you can practice these lead"
+    },
+    {
+      "start": 216.64,
+      "duration": 0,
+      "text": "pattern, you can practice these lead code problems. Next pattern on the list"
+    },
+    {
+      "start": 218.39,
+      "duration": 0,
+      "text": "code problems. Next pattern on the list"
+    },
+    {
+      "start": 218.4,
+      "duration": 0,
+      "text": "code problems. Next pattern on the list is link list in place reversal. Many"
+    },
+    {
+      "start": 220.63,
+      "duration": 0,
+      "text": "is link list in place reversal. Many"
+    },
+    {
+      "start": 220.64,
+      "duration": 0,
+      "text": "is link list in place reversal. Many link list problems ask you to change its"
+    },
+    {
+      "start": 222.39,
+      "duration": 0,
+      "text": "link list problems ask you to change its"
+    },
+    {
+      "start": 222.4,
+      "duration": 0,
+      "text": "link list problems ask you to change its nodes and pointers in some way. The"
+    },
+    {
+      "start": 224.22899999999998,
+      "duration": 0,
+      "text": "nodes and pointers in some way. The"
+    },
+    {
+      "start": 224.239,
+      "duration": 0,
+      "text": "nodes and pointers in some way. The trick is to do it in in place without"
+    },
+    {
+      "start": 226.309,
+      "duration": 0,
+      "text": "trick is to do it in in place without"
+    },
+    {
+      "start": 226.31900000000002,
+      "duration": 0,
+      "text": "trick is to do it in in place without using extra space. That's where this"
+    },
+    {
+      "start": 228.22899999999998,
+      "duration": 0,
+      "text": "using extra space. That's where this"
+    },
+    {
+      "start": 228.239,
+      "duration": 0,
+      "text": "using extra space. That's where this pattern can help. Let's look at an"
+    },
+    {
+      "start": 229.67000000000002,
+      "duration": 0,
+      "text": "pattern can help. Let's look at an"
+    },
+    {
+      "start": 229.68,
+      "duration": 0,
+      "text": "pattern can help. Let's look at an example where you need to reverse a link"
+    },
+    {
+      "start": 231.27,
+      "duration": 0,
+      "text": "example where you need to reverse a link"
+    },
+    {
+      "start": 231.28,
+      "duration": 0,
+      "text": "example where you need to reverse a link list. A simple approach is to copy the"
+    },
+    {
+      "start": 232.949,
+      "duration": 0,
+      "text": "list. A simple approach is to copy the"
+    },
+    {
+      "start": 232.959,
+      "duration": 0,
+      "text": "list. A simple approach is to copy the link list values into an array and then"
+    },
+    {
+      "start": 234.869,
+      "duration": 0,
+      "text": "link list values into an array and then"
+    },
+    {
+      "start": 234.879,
+      "duration": 0,
+      "text": "link list values into an array and then update the link list by traversing the"
+    },
+    {
+      "start": 236.47,
+      "duration": 0,
+      "text": "update the link list by traversing the"
+    },
+    {
+      "start": 236.48,
+      "duration": 0,
+      "text": "update the link list by traversing the array in reverse. But this isn't the"
+    },
+    {
+      "start": 238.309,
+      "duration": 0,
+      "text": "array in reverse. But this isn't the"
+    },
+    {
+      "start": 238.31900000000002,
+      "duration": 0,
+      "text": "array in reverse. But this isn't the most optimal approach since it needs"
+    },
+    {
+      "start": 239.99,
+      "duration": 0,
+      "text": "most optimal approach since it needs"
+    },
+    {
+      "start": 240.0,
+      "duration": 0,
+      "text": "most optimal approach since it needs extra space equal to the size of the"
+    },
+    {
+      "start": 241.589,
+      "duration": 0,
+      "text": "extra space equal to the size of the"
+    },
+    {
+      "start": 241.599,
+      "duration": 0,
+      "text": "extra space equal to the size of the link list and requires multiple passes"
+    },
+    {
+      "start": 243.35,
+      "duration": 0,
+      "text": "link list and requires multiple passes"
+    },
+    {
+      "start": 243.36,
+      "duration": 0,
+      "text": "link list and requires multiple passes through the link list. Can we do it in"
+    },
+    {
+      "start": 244.949,
+      "duration": 0,
+      "text": "through the link list. Can we do it in"
+    },
+    {
+      "start": 244.959,
+      "duration": 0,
+      "text": "through the link list. Can we do it in one pass and without extra space? Yes,"
+    },
+    {
+      "start": 247.03,
+      "duration": 0,
+      "text": "one pass and without extra space? Yes,"
+    },
+    {
+      "start": 247.04,
+      "duration": 0,
+      "text": "one pass and without extra space? Yes, we can. Use three pointers, previous,"
+    },
+    {
+      "start": 249.19,
+      "duration": 0,
+      "text": "we can. Use three pointers, previous,"
+    },
+    {
+      "start": 249.2,
+      "duration": 0,
+      "text": "we can. Use three pointers, previous, current, and next. Set previous to none"
+    },
+    {
+      "start": 251.27,
+      "duration": 0,
+      "text": "current, and next. Set previous to none"
+    },
+    {
+      "start": 251.28,
+      "duration": 0,
+      "text": "current, and next. Set previous to none and current to the head of the link"
+    },
+    {
+      "start": 252.869,
+      "duration": 0,
+      "text": "and current to the head of the link"
+    },
+    {
+      "start": 252.879,
+      "duration": 0,
+      "text": "and current to the head of the link list. Use a while loop to go through the"
+    },
+    {
+      "start": 254.71,
+      "duration": 0,
+      "text": "list. Use a while loop to go through the"
+    },
+    {
+      "start": 254.72,
+      "duration": 0,
+      "text": "list. Use a while loop to go through the list until current is none. In each"
+    },
+    {
+      "start": 256.39,
+      "duration": 0,
+      "text": "list until current is none. In each"
+    },
+    {
+      "start": 256.4,
+      "duration": 0,
+      "text": "list until current is none. In each loop, set next to the next node of the"
+    },
+    {
+      "start": 258.39,
+      "duration": 0,
+      "text": "loop, set next to the next node of the"
+    },
+    {
+      "start": 258.4,
+      "duration": 0,
+      "text": "loop, set next to the next node of the current. Reverse the current nodes"
+    },
+    {
+      "start": 259.99,
+      "duration": 0,
+      "text": "current. Reverse the current nodes"
+    },
+    {
+      "start": 260.0,
+      "duration": 0,
+      "text": "current. Reverse the current nodes pointer to point to previous. Move"
+    },
+    {
+      "start": 261.83,
+      "duration": 0,
+      "text": "pointer to point to previous. Move"
+    },
+    {
+      "start": 261.84,
+      "duration": 0,
+      "text": "pointer to point to previous. Move previous to current and current to next."
+    },
+    {
+      "start": 263.909,
+      "duration": 0,
+      "text": "previous to current and current to next."
+    },
+    {
+      "start": 263.919,
+      "duration": 0,
+      "text": "previous to current and current to next. At the end of the loop, previous will"
+    },
+    {
+      "start": 265.51,
+      "duration": 0,
+      "text": "At the end of the loop, previous will"
+    },
+    {
+      "start": 265.52,
+      "duration": 0,
+      "text": "At the end of the loop, previous will point to the new head of the reversed"
+    },
+    {
+      "start": 267.11,
+      "duration": 0,
+      "text": "point to the new head of the reversed"
+    },
+    {
+      "start": 267.12,
+      "duration": 0,
+      "text": "point to the new head of the reversed link list. You can use this technique"
+    },
+    {
+      "start": 268.629,
+      "duration": 0,
+      "text": "link list. You can use this technique"
+    },
+    {
+      "start": 268.639,
+      "duration": 0,
+      "text": "link list. You can use this technique for any problem that asks you to"
+    },
+    {
+      "start": 270.31,
+      "duration": 0,
+      "text": "for any problem that asks you to"
+    },
+    {
+      "start": 270.32,
+      "duration": 0,
+      "text": "for any problem that asks you to rearrange the links between nodes of a"
+    },
+    {
+      "start": 271.99,
+      "duration": 0,
+      "text": "rearrange the links between nodes of a"
+    },
+    {
+      "start": 272.0,
+      "duration": 0,
+      "text": "rearrange the links between nodes of a link list. Here are some lead code"
+    },
+    {
+      "start": 273.51,
+      "duration": 0,
+      "text": "link list. Here are some lead code"
+    },
+    {
+      "start": 273.52,
+      "duration": 0,
+      "text": "link list. Here are some lead code problems to practice this pattern. Next"
+    },
+    {
+      "start": 275.43,
+      "duration": 0,
+      "text": "problems to practice this pattern. Next"
+    },
+    {
+      "start": 275.44,
+      "duration": 0,
+      "text": "problems to practice this pattern. Next pattern is monotonic stack. This pattern"
+    },
+    {
+      "start": 277.67,
+      "duration": 0,
+      "text": "pattern is monotonic stack. This pattern"
+    },
+    {
+      "start": 277.68,
+      "duration": 0,
+      "text": "pattern is monotonic stack. This pattern uses a stack to find the next greater or"
+    },
+    {
+      "start": 279.749,
+      "duration": 0,
+      "text": "uses a stack to find the next greater or"
+    },
+    {
+      "start": 279.759,
+      "duration": 0,
+      "text": "uses a stack to find the next greater or next smaller element in an array. Let's"
+    },
+    {
+      "start": 281.67,
+      "duration": 0,
+      "text": "next smaller element in an array. Let's"
+    },
+    {
+      "start": 281.68,
+      "duration": 0,
+      "text": "next smaller element in an array. Let's look at an example. Given an array, find"
+    },
+    {
+      "start": 283.59000000000003,
+      "duration": 0,
+      "text": "look at an example. Given an array, find"
+    },
+    {
+      "start": 283.6,
+      "duration": 0,
+      "text": "look at an example. Given an array, find the next greater element for each item"
+    },
+    {
+      "start": 285.11,
+      "duration": 0,
+      "text": "the next greater element for each item"
+    },
+    {
+      "start": 285.12,
+      "duration": 0,
+      "text": "the next greater element for each item if there isn't one output minus one. A"
+    },
+    {
+      "start": 286.95,
+      "duration": 0,
+      "text": "if there isn't one output minus one. A"
+    },
+    {
+      "start": 286.96,
+      "duration": 0,
+      "text": "if there isn't one output minus one. A brute force approach is to use a nested"
+    },
+    {
+      "start": 288.629,
+      "duration": 0,
+      "text": "brute force approach is to use a nested"
+    },
+    {
+      "start": 288.639,
+      "duration": 0,
+      "text": "brute force approach is to use a nested for loop to check all the elements to"
+    },
+    {
+      "start": 290.23,
+      "duration": 0,
+      "text": "for loop to check all the elements to"
+    },
+    {
+      "start": 290.24,
+      "duration": 0,
+      "text": "for loop to check all the elements to the right of each item until you find a"
+    },
+    {
+      "start": 291.83,
+      "duration": 0,
+      "text": "the right of each item until you find a"
+    },
+    {
+      "start": 291.84000000000003,
+      "duration": 0,
+      "text": "the right of each item until you find a bigger one. But this can take up to"
+    },
+    {
+      "start": 293.43,
+      "duration": 0,
+      "text": "bigger one. But this can take up to"
+    },
+    {
+      "start": 293.44,
+      "duration": 0,
+      "text": "bigger one. But this can take up to order of n² time. We can solve it in of"
+    },
+    {
+      "start": 295.909,
+      "duration": 0,
+      "text": "order of n² time. We can solve it in of"
+    },
+    {
+      "start": 295.919,
+      "duration": 0,
+      "text": "order of n² time. We can solve it in of n time by using a stack. Here is what"
+    },
+    {
+      "start": 297.99,
+      "duration": 0,
+      "text": "n time by using a stack. Here is what"
+    },
+    {
+      "start": 298.0,
+      "duration": 0,
+      "text": "n time by using a stack. Here is what the algorithm looks like. Use a stack to"
+    },
+    {
+      "start": 300.07,
+      "duration": 0,
+      "text": "the algorithm looks like. Use a stack to"
+    },
+    {
+      "start": 300.08,
+      "duration": 0,
+      "text": "the algorithm looks like. Use a stack to track indices of elements for which we"
+    },
+    {
+      "start": 301.909,
+      "duration": 0,
+      "text": "track indices of elements for which we"
+    },
+    {
+      "start": 301.919,
+      "duration": 0,
+      "text": "track indices of elements for which we haven't found the next greater element"
+    },
+    {
+      "start": 303.43,
+      "duration": 0,
+      "text": "haven't found the next greater element"
+    },
+    {
+      "start": 303.44,
+      "duration": 0,
+      "text": "haven't found the next greater element yet. Initialize the result array with"
+    },
+    {
+      "start": 305.35,
+      "duration": 0,
+      "text": "yet. Initialize the result array with"
+    },
+    {
+      "start": 305.36,
+      "duration": 0,
+      "text": "yet. Initialize the result array with minus ones. For each element, check if"
+    },
+    {
+      "start": 307.189,
+      "duration": 0,
+      "text": "minus ones. For each element, check if"
+    },
+    {
+      "start": 307.199,
+      "duration": 0,
+      "text": "minus ones. For each element, check if it's greater than the element at the top"
+    },
+    {
+      "start": 308.87,
+      "duration": 0,
+      "text": "it's greater than the element at the top"
+    },
+    {
+      "start": 308.88,
+      "duration": 0,
+      "text": "it's greater than the element at the top of the stack. If it is, pop from the"
+    },
+    {
+      "start": 310.79,
+      "duration": 0,
+      "text": "of the stack. If it is, pop from the"
+    },
+    {
+      "start": 310.8,
+      "duration": 0,
+      "text": "of the stack. If it is, pop from the stack and set the result for that index"
+    },
+    {
+      "start": 312.71,
+      "duration": 0,
+      "text": "stack and set the result for that index"
+    },
+    {
+      "start": 312.72,
+      "duration": 0,
+      "text": "stack and set the result for that index to the current element. Push the current"
+    },
+    {
+      "start": 314.39,
+      "duration": 0,
+      "text": "to the current element. Push the current"
+    },
+    {
+      "start": 314.4,
+      "duration": 0,
+      "text": "to the current element. Push the current element onto the stack. During the whole"
+    },
+    {
+      "start": 316.23,
+      "duration": 0,
+      "text": "element onto the stack. During the whole"
+    },
+    {
+      "start": 316.24,
+      "duration": 0,
+      "text": "element onto the stack. During the whole process, we keep the stack elements in"
+    },
+    {
+      "start": 318.07,
+      "duration": 0,
+      "text": "process, we keep the stack elements in"
+    },
+    {
+      "start": 318.08,
+      "duration": 0,
+      "text": "process, we keep the stack elements in the decreasing order. But for finding"
+    },
+    {
+      "start": 319.59,
+      "duration": 0,
+      "text": "the decreasing order. But for finding"
+    },
+    {
+      "start": 319.6,
+      "duration": 0,
+      "text": "the decreasing order. But for finding the next smaller element, keep them in"
+    },
+    {
+      "start": 321.27,
+      "duration": 0,
+      "text": "the next smaller element, keep them in"
+    },
+    {
+      "start": 321.28,
+      "duration": 0,
+      "text": "the next smaller element, keep them in increasing order. Here are some lead"
+    },
+    {
+      "start": 322.79,
+      "duration": 0,
+      "text": "increasing order. Here are some lead"
+    },
+    {
+      "start": 322.8,
+      "duration": 0,
+      "text": "increasing order. Here are some lead code problems to practice this pattern."
+    },
+    {
+      "start": 324.79,
+      "duration": 0,
+      "text": "code problems to practice this pattern."
+    },
+    {
+      "start": 324.8,
+      "duration": 0,
+      "text": "code problems to practice this pattern. Next is top k elements pattern. This"
+    },
+    {
+      "start": 326.87,
+      "duration": 0,
+      "text": "Next is top k elements pattern. This"
+    },
+    {
+      "start": 326.88,
+      "duration": 0,
+      "text": "Next is top k elements pattern. This pattern helps you find the k largest,"
+    },
+    {
+      "start": 328.55,
+      "duration": 0,
+      "text": "pattern helps you find the k largest,"
+    },
+    {
+      "start": 328.56,
+      "duration": 0,
+      "text": "pattern helps you find the k largest, smallest, or most frequent elements in a"
+    },
+    {
+      "start": 330.39,
+      "duration": 0,
+      "text": "smallest, or most frequent elements in a"
+    },
+    {
+      "start": 330.4,
+      "duration": 0,
+      "text": "smallest, or most frequent elements in a data set. Imagine you have an array and"
+    },
+    {
+      "start": 332.07,
+      "duration": 0,
+      "text": "data set. Imagine you have an array and"
+    },
+    {
+      "start": 332.08,
+      "duration": 0,
+      "text": "data set. Imagine you have an array and you need to find three largest elements."
+    },
+    {
+      "start": 333.749,
+      "duration": 0,
+      "text": "you need to find three largest elements."
+    },
+    {
+      "start": 333.759,
+      "duration": 0,
+      "text": "you need to find three largest elements. A simple approach is to sort this array"
+    },
+    {
+      "start": 335.59000000000003,
+      "duration": 0,
+      "text": "A simple approach is to sort this array"
+    },
+    {
+      "start": 335.6,
+      "duration": 0,
+      "text": "A simple approach is to sort this array in descending order and take the first"
+    },
+    {
+      "start": 337.27,
+      "duration": 0,
+      "text": "in descending order and take the first"
+    },
+    {
+      "start": 337.28,
+      "duration": 0,
+      "text": "in descending order and take the first three elements. But sorting takes O of N"
+    },
+    {
+      "start": 339.59000000000003,
+      "duration": 0,
+      "text": "three elements. But sorting takes O of N"
+    },
+    {
+      "start": 339.6,
+      "duration": 0,
+      "text": "three elements. But sorting takes O of N log and time. Can we avoid sorting the"
+    },
+    {
+      "start": 341.27,
+      "duration": 0,
+      "text": "log and time. Can we avoid sorting the"
+    },
+    {
+      "start": 341.28,
+      "duration": 0,
+      "text": "log and time. Can we avoid sorting the array? Yes, by using a min heap. By"
+    },
+    {
+      "start": 343.35,
+      "duration": 0,
+      "text": "array? Yes, by using a min heap. By"
+    },
+    {
+      "start": 343.36,
+      "duration": 0,
+      "text": "array? Yes, by using a min heap. By using a min heap, we can keep track of"
+    },
+    {
+      "start": 344.87,
+      "duration": 0,
+      "text": "using a min heap, we can keep track of"
+    },
+    {
+      "start": 344.88,
+      "duration": 0,
+      "text": "using a min heap, we can keep track of the three largest element as we loop"
+    },
+    {
+      "start": 346.469,
+      "duration": 0,
+      "text": "the three largest element as we loop"
+    },
+    {
+      "start": 346.479,
+      "duration": 0,
+      "text": "the three largest element as we loop through this array. Since inserting and"
+    },
+    {
+      "start": 348.23,
+      "duration": 0,
+      "text": "through this array. Since inserting and"
+    },
+    {
+      "start": 348.24,
+      "duration": 0,
+      "text": "through this array. Since inserting and popping elements in a heap takes"
+    },
+    {
+      "start": 349.43,
+      "duration": 0,
+      "text": "popping elements in a heap takes"
+    },
+    {
+      "start": 349.44,
+      "duration": 0,
+      "text": "popping elements in a heap takes logarithmic time, it reduces the time"
+    },
+    {
+      "start": 351.27,
+      "duration": 0,
+      "text": "logarithmic time, it reduces the time"
+    },
+    {
+      "start": 351.28,
+      "duration": 0,
+      "text": "logarithmic time, it reduces the time complexity from O of N login to O of N"
+    },
+    {
+      "start": 353.51,
+      "duration": 0,
+      "text": "complexity from O of N login to O of N"
+    },
+    {
+      "start": 353.52,
+      "duration": 0,
+      "text": "complexity from O of N login to O of N log K. We start by putting the first"
+    },
+    {
+      "start": 355.029,
+      "duration": 0,
+      "text": "log K. We start by putting the first"
+    },
+    {
+      "start": 355.039,
+      "duration": 0,
+      "text": "log K. We start by putting the first three elements into a min heap. After"
+    },
+    {
+      "start": 356.55,
+      "duration": 0,
+      "text": "three elements into a min heap. After"
+    },
+    {
+      "start": 356.56,
+      "duration": 0,
+      "text": "three elements into a min heap. After that, for every element, we compare it"
+    },
+    {
+      "start": 358.39,
+      "duration": 0,
+      "text": "that, for every element, we compare it"
+    },
+    {
+      "start": 358.4,
+      "duration": 0,
+      "text": "that, for every element, we compare it with the top heap element. If the"
+    },
+    {
+      "start": 359.909,
+      "duration": 0,
+      "text": "with the top heap element. If the"
+    },
+    {
+      "start": 359.919,
+      "duration": 0,
+      "text": "with the top heap element. If the current area element is greater, pop the"
+    },
+    {
+      "start": 361.67,
+      "duration": 0,
+      "text": "current area element is greater, pop the"
+    },
+    {
+      "start": 361.68,
+      "duration": 0,
+      "text": "current area element is greater, pop the top element from the heap and push the"
+    },
+    {
+      "start": 363.51,
+      "duration": 0,
+      "text": "top element from the heap and push the"
+    },
+    {
+      "start": 363.52,
+      "duration": 0,
+      "text": "top element from the heap and push the new element. At the end, the heap will"
+    },
+    {
+      "start": 365.51,
+      "duration": 0,
+      "text": "new element. At the end, the heap will"
+    },
+    {
+      "start": 365.52,
+      "duration": 0,
+      "text": "new element. At the end, the heap will contain three largest elements. If the"
+    },
+    {
+      "start": 367.51,
+      "duration": 0,
+      "text": "contain three largest elements. If the"
+    },
+    {
+      "start": 367.52,
+      "duration": 0,
+      "text": "contain three largest elements. If the problem ask you to find k largest"
+    },
+    {
+      "start": 369.11,
+      "duration": 0,
+      "text": "problem ask you to find k largest"
+    },
+    {
+      "start": 369.12,
+      "duration": 0,
+      "text": "problem ask you to find k largest element, use a min heap. But for k"
+    },
+    {
+      "start": 370.79,
+      "duration": 0,
+      "text": "element, use a min heap. But for k"
+    },
+    {
+      "start": 370.8,
+      "duration": 0,
+      "text": "element, use a min heap. But for k smallest problems, use a max heap. There"
+    },
+    {
+      "start": 372.87,
+      "duration": 0,
+      "text": "smallest problems, use a max heap. There"
+    },
+    {
+      "start": 372.88,
+      "duration": 0,
+      "text": "smallest problems, use a max heap. There is another algorithm called quick select"
+    },
+    {
+      "start": 374.629,
+      "duration": 0,
+      "text": "is another algorithm called quick select"
+    },
+    {
+      "start": 374.639,
+      "duration": 0,
+      "text": "is another algorithm called quick select that can solve top k elements problems"
+    },
+    {
+      "start": 376.309,
+      "duration": 0,
+      "text": "that can solve top k elements problems"
+    },
+    {
+      "start": 376.319,
+      "duration": 0,
+      "text": "that can solve top k elements problems with an average time complexity of n,"
+    },
+    {
+      "start": 378.469,
+      "duration": 0,
+      "text": "with an average time complexity of n,"
+    },
+    {
+      "start": 378.479,
+      "duration": 0,
+      "text": "with an average time complexity of n, but it's more complex. I will cover it"
+    },
+    {
+      "start": 380.07,
+      "duration": 0,
+      "text": "but it's more complex. I will cover it"
+    },
+    {
+      "start": 380.08,
+      "duration": 0,
+      "text": "but it's more complex. I will cover it in a future video. If you'd like me to"
+    },
+    {
+      "start": 381.83,
+      "duration": 0,
+      "text": "in a future video. If you'd like me to"
+    },
+    {
+      "start": 381.84,
+      "duration": 0,
+      "text": "in a future video. If you'd like me to make detailed videos on each of these"
+    },
+    {
+      "start": 383.51,
+      "duration": 0,
+      "text": "make detailed videos on each of these"
+    },
+    {
+      "start": 383.52,
+      "duration": 0,
+      "text": "make detailed videos on each of these patterns and cover multiple examples,"
+    },
+    {
+      "start": 385.59,
+      "duration": 0,
+      "text": "patterns and cover multiple examples,"
+    },
+    {
+      "start": 385.6,
+      "duration": 0,
+      "text": "patterns and cover multiple examples, let me know in the comments and make"
+    },
+    {
+      "start": 386.95,
+      "duration": 0,
+      "text": "let me know in the comments and make"
+    },
+    {
+      "start": 386.96,
+      "duration": 0,
+      "text": "let me know in the comments and make sure to subscribe so that you don't miss"
+    },
+    {
+      "start": 388.71,
+      "duration": 0,
+      "text": "sure to subscribe so that you don't miss"
+    },
+    {
+      "start": 388.72,
+      "duration": 0,
+      "text": "sure to subscribe so that you don't miss my new videos. Here are some problems to"
+    },
+    {
+      "start": 390.55,
+      "duration": 0,
+      "text": "my new videos. Here are some problems to"
+    },
+    {
+      "start": 390.56,
+      "duration": 0,
+      "text": "my new videos. Here are some problems to practice the top key elements pattern."
+    },
+    {
+      "start": 392.15,
+      "duration": 0,
+      "text": "practice the top key elements pattern."
+    },
+    {
+      "start": 392.15999999999997,
+      "duration": 0,
+      "text": "practice the top key elements pattern. Next is the overlapping intervals"
+    },
+    {
+      "start": 393.67,
+      "duration": 0,
+      "text": "Next is the overlapping intervals"
+    },
+    {
+      "start": 393.68,
+      "duration": 0,
+      "text": "Next is the overlapping intervals pattern. This pattern is useful for"
+    },
+    {
+      "start": 395.43,
+      "duration": 0,
+      "text": "pattern. This pattern is useful for"
+    },
+    {
+      "start": 395.44,
+      "duration": 0,
+      "text": "pattern. This pattern is useful for problems involving intervals or ranges"
+    },
+    {
+      "start": 397.59000000000003,
+      "duration": 0,
+      "text": "problems involving intervals or ranges"
+    },
+    {
+      "start": 397.6,
+      "duration": 0,
+      "text": "problems involving intervals or ranges that may overlap. Here are few problem"
+    },
+    {
+      "start": 399.27,
+      "duration": 0,
+      "text": "that may overlap. Here are few problem"
+    },
+    {
+      "start": 399.28,
+      "duration": 0,
+      "text": "that may overlap. Here are few problem types where you can apply this pattern."
+    },
+    {
+      "start": 401.029,
+      "duration": 0,
+      "text": "types where you can apply this pattern."
+    },
+    {
+      "start": 401.039,
+      "duration": 0,
+      "text": "types where you can apply this pattern. Merging intervals. Given a collection of"
+    },
+    {
+      "start": 402.95,
+      "duration": 0,
+      "text": "Merging intervals. Given a collection of"
+    },
+    {
+      "start": 402.96,
+      "duration": 0,
+      "text": "Merging intervals. Given a collection of intervals, merge all overlapping"
+    },
+    {
+      "start": 404.39,
+      "duration": 0,
+      "text": "intervals, merge all overlapping"
+    },
+    {
+      "start": 404.4,
+      "duration": 0,
+      "text": "intervals, merge all overlapping intervals into one. Interval"
+    },
+    {
+      "start": 405.909,
+      "duration": 0,
+      "text": "intervals into one. Interval"
+    },
+    {
+      "start": 405.919,
+      "duration": 0,
+      "text": "intervals into one. Interval intersection. Find the intersection"
+    },
+    {
+      "start": 407.43,
+      "duration": 0,
+      "text": "intersection. Find the intersection"
+    },
+    {
+      "start": 407.44,
+      "duration": 0,
+      "text": "intersection. Find the intersection between two set of intervals. Insert"
+    },
+    {
+      "start": 409.27,
+      "duration": 0,
+      "text": "between two set of intervals. Insert"
+    },
+    {
+      "start": 409.28,
+      "duration": 0,
+      "text": "between two set of intervals. Insert interval. add a new interval to a list"
+    },
+    {
+      "start": 411.029,
+      "duration": 0,
+      "text": "interval. add a new interval to a list"
+    },
+    {
+      "start": 411.039,
+      "duration": 0,
+      "text": "interval. add a new interval to a list of non-over overlapping intervals and"
+    },
+    {
+      "start": 412.629,
+      "duration": 0,
+      "text": "of non-over overlapping intervals and"
+    },
+    {
+      "start": 412.639,
+      "duration": 0,
+      "text": "of non-over overlapping intervals and problems like finding the minimum number"
+    },
+    {
+      "start": 414.07,
+      "duration": 0,
+      "text": "problems like finding the minimum number"
+    },
+    {
+      "start": 414.08,
+      "duration": 0,
+      "text": "problems like finding the minimum number of meeting rooms needed for overlapping"
+    },
+    {
+      "start": 416.15,
+      "duration": 0,
+      "text": "of meeting rooms needed for overlapping"
+    },
+    {
+      "start": 416.15999999999997,
+      "duration": 0,
+      "text": "of meeting rooms needed for overlapping meeting times. Let's understand one of"
+    },
+    {
+      "start": 417.99,
+      "duration": 0,
+      "text": "meeting times. Let's understand one of"
+    },
+    {
+      "start": 418.0,
+      "duration": 0,
+      "text": "meeting times. Let's understand one of the examples where you are given a list"
+    },
+    {
+      "start": 419.43,
+      "duration": 0,
+      "text": "the examples where you are given a list"
+    },
+    {
+      "start": 419.44,
+      "duration": 0,
+      "text": "the examples where you are given a list of intervals and you need to merge all"
+    },
+    {
+      "start": 421.189,
+      "duration": 0,
+      "text": "of intervals and you need to merge all"
+    },
+    {
+      "start": 421.199,
+      "duration": 0,
+      "text": "of intervals and you need to merge all overlapping intervals. Here is an"
+    },
+    {
+      "start": 422.629,
+      "duration": 0,
+      "text": "overlapping intervals. Here is an"
+    },
+    {
+      "start": 422.639,
+      "duration": 0,
+      "text": "overlapping intervals. Here is an approach to solve this problem. Start by"
+    },
+    {
+      "start": 424.39,
+      "duration": 0,
+      "text": "approach to solve this problem. Start by"
+    },
+    {
+      "start": 424.4,
+      "duration": 0,
+      "text": "approach to solve this problem. Start by sorting the intervals by their start"
+    },
+    {
+      "start": 425.909,
+      "duration": 0,
+      "text": "sorting the intervals by their start"
+    },
+    {
+      "start": 425.919,
+      "duration": 0,
+      "text": "sorting the intervals by their start time. Create an empty list called muzged"
+    },
+    {
+      "start": 427.99,
+      "duration": 0,
+      "text": "time. Create an empty list called muzged"
+    },
+    {
+      "start": 428.0,
+      "duration": 0,
+      "text": "time. Create an empty list called muzged to store the merged intervals. Iterate"
+    },
+    {
+      "start": 429.909,
+      "duration": 0,
+      "text": "to store the merged intervals. Iterate"
+    },
+    {
+      "start": 429.919,
+      "duration": 0,
+      "text": "to store the merged intervals. Iterate through the intervals and check if it"
+    },
+    {
+      "start": 431.67,
+      "duration": 0,
+      "text": "through the intervals and check if it"
+    },
+    {
+      "start": 431.68,
+      "duration": 0,
+      "text": "through the intervals and check if it overlaps with the last interval in the"
+    },
+    {
+      "start": 433.43,
+      "duration": 0,
+      "text": "overlaps with the last interval in the"
+    },
+    {
+      "start": 433.44,
+      "duration": 0,
+      "text": "overlaps with the last interval in the mud list. If it overlaps, mudge the"
+    },
+    {
+      "start": 435.27,
+      "duration": 0,
+      "text": "mud list. If it overlaps, mudge the"
+    },
+    {
+      "start": 435.28,
+      "duration": 0,
+      "text": "mud list. If it overlaps, mudge the intervals by updating the end time of"
+    },
+    {
+      "start": 436.79,
+      "duration": 0,
+      "text": "intervals by updating the end time of"
+    },
+    {
+      "start": 436.8,
+      "duration": 0,
+      "text": "intervals by updating the end time of the last interval in mud. If it doesn't"
+    },
+    {
+      "start": 438.71,
+      "duration": 0,
+      "text": "the last interval in mud. If it doesn't"
+    },
+    {
+      "start": 438.72,
+      "duration": 0,
+      "text": "the last interval in mud. If it doesn't overlap, add the current interval to the"
+    },
+    {
+      "start": 440.469,
+      "duration": 0,
+      "text": "overlap, add the current interval to the"
+    },
+    {
+      "start": 440.479,
+      "duration": 0,
+      "text": "overlap, add the current interval to the M list. To get better at this pattern,"
+    },
+    {
+      "start": 442.15,
+      "duration": 0,
+      "text": "M list. To get better at this pattern,"
+    },
+    {
+      "start": 442.16,
+      "duration": 0,
+      "text": "M list. To get better at this pattern, try solving these lead code problems."
+    },
+    {
+      "start": 443.749,
+      "duration": 0,
+      "text": "try solving these lead code problems."
+    },
+    {
+      "start": 443.759,
+      "duration": 0,
+      "text": "try solving these lead code problems. Next is modify binary search pattern."
+    },
+    {
+      "start": 446.07,
+      "duration": 0,
+      "text": "Next is modify binary search pattern."
+    },
+    {
+      "start": 446.08,
+      "duration": 0,
+      "text": "Next is modify binary search pattern. Modified binary search pattern is a"
+    },
+    {
+      "start": 447.67,
+      "duration": 0,
+      "text": "Modified binary search pattern is a"
+    },
+    {
+      "start": 447.68,
+      "duration": 0,
+      "text": "Modified binary search pattern is a variant of the standard binary search"
+    },
+    {
+      "start": 449.27,
+      "duration": 0,
+      "text": "variant of the standard binary search"
+    },
+    {
+      "start": 449.28,
+      "duration": 0,
+      "text": "variant of the standard binary search algorithm used to solve problems where"
+    },
+    {
+      "start": 450.87,
+      "duration": 0,
+      "text": "algorithm used to solve problems where"
+    },
+    {
+      "start": 450.88,
+      "duration": 0,
+      "text": "algorithm used to solve problems where the array isn't perfectly sorted like"
+    },
+    {
+      "start": 452.71,
+      "duration": 0,
+      "text": "the array isn't perfectly sorted like"
+    },
+    {
+      "start": 452.72,
+      "duration": 0,
+      "text": "the array isn't perfectly sorted like searching in a nearly sorted array,"
+    },
+    {
+      "start": 454.23,
+      "duration": 0,
+      "text": "searching in a nearly sorted array,"
+    },
+    {
+      "start": 454.24,
+      "duration": 0,
+      "text": "searching in a nearly sorted array, searching in a rotated sorted array,"
+    },
+    {
+      "start": 455.83,
+      "duration": 0,
+      "text": "searching in a rotated sorted array,"
+    },
+    {
+      "start": 455.84000000000003,
+      "duration": 0,
+      "text": "searching in a rotated sorted array, searching in a list with unknown length,"
+    },
+    {
+      "start": 457.67,
+      "duration": 0,
+      "text": "searching in a list with unknown length,"
+    },
+    {
+      "start": 457.68,
+      "duration": 0,
+      "text": "searching in a list with unknown length, searching an array with duplicates,"
+    },
+    {
+      "start": 459.11,
+      "duration": 0,
+      "text": "searching an array with duplicates,"
+    },
+    {
+      "start": 459.12,
+      "duration": 0,
+      "text": "searching an array with duplicates, finding the first or last occurrence of"
+    },
+    {
+      "start": 460.79,
+      "duration": 0,
+      "text": "finding the first or last occurrence of"
+    },
+    {
+      "start": 460.8,
+      "duration": 0,
+      "text": "finding the first or last occurrence of an element, finding the square root of a"
+    },
+    {
+      "start": 462.71,
+      "duration": 0,
+      "text": "an element, finding the square root of a"
+    },
+    {
+      "start": 462.72,
+      "duration": 0,
+      "text": "an element, finding the square root of a number, or finding a peak element. For"
+    },
+    {
+      "start": 464.629,
+      "duration": 0,
+      "text": "number, or finding a peak element. For"
+    },
+    {
+      "start": 464.639,
+      "duration": 0,
+      "text": "number, or finding a peak element. For example, if we are given a rotated"
+    },
+    {
+      "start": 466.23,
+      "duration": 0,
+      "text": "example, if we are given a rotated"
+    },
+    {
+      "start": 466.24,
+      "duration": 0,
+      "text": "example, if we are given a rotated sorted array and we need to search for"
+    },
+    {
+      "start": 467.909,
+      "duration": 0,
+      "text": "sorted array and we need to search for"
+    },
+    {
+      "start": 467.919,
+      "duration": 0,
+      "text": "sorted array and we need to search for an element, we can perform binary search"
+    },
+    {
+      "start": 469.83,
+      "duration": 0,
+      "text": "an element, we can perform binary search"
+    },
+    {
+      "start": 469.84000000000003,
+      "duration": 0,
+      "text": "an element, we can perform binary search with an additional check to determine"
+    },
+    {
+      "start": 471.51,
+      "duration": 0,
+      "text": "with an additional check to determine"
+    },
+    {
+      "start": 471.52,
+      "duration": 0,
+      "text": "with an additional check to determine which half of the array is sorted. We"
+    },
+    {
+      "start": 473.35,
+      "duration": 0,
+      "text": "which half of the array is sorted. We"
+    },
+    {
+      "start": 473.36,
+      "duration": 0,
+      "text": "which half of the array is sorted. We then check if the target is within the"
+    },
+    {
+      "start": 474.79,
+      "duration": 0,
+      "text": "then check if the target is within the"
+    },
+    {
+      "start": 474.8,
+      "duration": 0,
+      "text": "then check if the target is within the range of the sorted half. If it is,"
+    },
+    {
+      "start": 476.39,
+      "duration": 0,
+      "text": "range of the sorted half. If it is,"
+    },
+    {
+      "start": 476.4,
+      "duration": 0,
+      "text": "range of the sorted half. If it is, resize that half, otherwise we search"
+    },
+    {
+      "start": 478.23,
+      "duration": 0,
+      "text": "resize that half, otherwise we search"
+    },
+    {
+      "start": 478.24,
+      "duration": 0,
+      "text": "resize that half, otherwise we search the other half. Here are some problems"
+    },
+    {
+      "start": 479.749,
+      "duration": 0,
+      "text": "the other half. Here are some problems"
+    },
+    {
+      "start": 479.759,
+      "duration": 0,
+      "text": "the other half. Here are some problems to practice this approach. Next pattern"
+    },
+    {
+      "start": 481.51,
+      "duration": 0,
+      "text": "to practice this approach. Next pattern"
+    },
+    {
+      "start": 481.52,
+      "duration": 0,
+      "text": "to practice this approach. Next pattern is binary tree traversal. Binary trees"
+    },
+    {
+      "start": 483.749,
+      "duration": 0,
+      "text": "is binary tree traversal. Binary trees"
+    },
+    {
+      "start": 483.759,
+      "duration": 0,
+      "text": "is binary tree traversal. Binary trees are all about traversing it in a"
+    },
+    {
+      "start": 485.51,
+      "duration": 0,
+      "text": "are all about traversing it in a"
+    },
+    {
+      "start": 485.52,
+      "duration": 0,
+      "text": "are all about traversing it in a specific order. The four popular ways to"
+    },
+    {
+      "start": 487.27,
+      "duration": 0,
+      "text": "specific order. The four popular ways to"
+    },
+    {
+      "start": 487.28,
+      "duration": 0,
+      "text": "specific order. The four popular ways to traverse the binary tree are pre-order,"
+    },
+    {
+      "start": 489.029,
+      "duration": 0,
+      "text": "traverse the binary tree are pre-order,"
+    },
+    {
+      "start": 489.039,
+      "duration": 0,
+      "text": "traverse the binary tree are pre-order, in order, post order, and level order."
+    },
+    {
+      "start": 491.27,
+      "duration": 0,
+      "text": "in order, post order, and level order."
+    },
+    {
+      "start": 491.28,
+      "duration": 0,
+      "text": "in order, post order, and level order. Implementing pre-order, in order, and"
+    },
+    {
+      "start": 492.869,
+      "duration": 0,
+      "text": "Implementing pre-order, in order, and"
+    },
+    {
+      "start": 492.879,
+      "duration": 0,
+      "text": "Implementing pre-order, in order, and post order traversal algorithms in code"
+    },
+    {
+      "start": 494.869,
+      "duration": 0,
+      "text": "post order traversal algorithms in code"
+    },
+    {
+      "start": 494.879,
+      "duration": 0,
+      "text": "post order traversal algorithms in code is pretty easy if you use recursion, but"
+    },
+    {
+      "start": 496.71,
+      "duration": 0,
+      "text": "is pretty easy if you use recursion, but"
+    },
+    {
+      "start": 496.72,
+      "duration": 0,
+      "text": "is pretty easy if you use recursion, but the iterative version is a bit more"
+    },
+    {
+      "start": 498.15,
+      "duration": 0,
+      "text": "the iterative version is a bit more"
+    },
+    {
+      "start": 498.16,
+      "duration": 0,
+      "text": "the iterative version is a bit more complex and requires using a stack data"
+    },
+    {
+      "start": 500.07,
+      "duration": 0,
+      "text": "complex and requires using a stack data"
+    },
+    {
+      "start": 500.08,
+      "duration": 0,
+      "text": "complex and requires using a stack data structure. Level order traversal is"
+    },
+    {
+      "start": 501.67,
+      "duration": 0,
+      "text": "structure. Level order traversal is"
+    },
+    {
+      "start": 501.68,
+      "duration": 0,
+      "text": "structure. Level order traversal is useful when you want to explore the"
+    },
+    {
+      "start": 503.11,
+      "duration": 0,
+      "text": "useful when you want to explore the"
+    },
+    {
+      "start": 503.12,
+      "duration": 0,
+      "text": "useful when you want to explore the nodes level by level starting from the"
+    },
+    {
+      "start": 504.869,
+      "duration": 0,
+      "text": "nodes level by level starting from the"
+    },
+    {
+      "start": 504.879,
+      "duration": 0,
+      "text": "nodes level by level starting from the root node. It is easily implemented"
+    },
+    {
+      "start": 506.55,
+      "duration": 0,
+      "text": "root node. It is easily implemented"
+    },
+    {
+      "start": 506.56,
+      "duration": 0,
+      "text": "root node. It is easily implemented using a Q data structure. Whenever you"
+    },
+    {
+      "start": 508.309,
+      "duration": 0,
+      "text": "using a Q data structure. Whenever you"
+    },
+    {
+      "start": 508.319,
+      "duration": 0,
+      "text": "using a Q data structure. Whenever you are given a tree problem, think about"
+    },
+    {
+      "start": 510.23,
+      "duration": 0,
+      "text": "are given a tree problem, think about"
+    },
+    {
+      "start": 510.24,
+      "duration": 0,
+      "text": "are given a tree problem, think about which traversal order fits the best. For"
+    },
+    {
+      "start": 512.23,
+      "duration": 0,
+      "text": "which traversal order fits the best. For"
+    },
+    {
+      "start": 512.24,
+      "duration": 0,
+      "text": "which traversal order fits the best. For example, to retrieve the values of a"
+    },
+    {
+      "start": 513.909,
+      "duration": 0,
+      "text": "example, to retrieve the values of a"
+    },
+    {
+      "start": 513.919,
+      "duration": 0,
+      "text": "example, to retrieve the values of a binary search tree sorted order, use in"
+    },
+    {
+      "start": 515.75,
+      "duration": 0,
+      "text": "binary search tree sorted order, use in"
+    },
+    {
+      "start": 515.76,
+      "duration": 0,
+      "text": "binary search tree sorted order, use in order traversal. To create a copy of the"
+    },
+    {
+      "start": 517.67,
+      "duration": 0,
+      "text": "order traversal. To create a copy of the"
+    },
+    {
+      "start": 517.68,
+      "duration": 0,
+      "text": "order traversal. To create a copy of the tree and the problems involving tree"
+    },
+    {
+      "start": 519.43,
+      "duration": 0,
+      "text": "tree and the problems involving tree"
+    },
+    {
+      "start": 519.44,
+      "duration": 0,
+      "text": "tree and the problems involving tree serialization, use pre-order traversal."
+    },
+    {
+      "start": 521.5889999999999,
+      "duration": 0,
+      "text": "serialization, use pre-order traversal."
+    },
+    {
+      "start": 521.599,
+      "duration": 0,
+      "text": "serialization, use pre-order traversal. When you want to process child nodes"
+    },
+    {
+      "start": 523.11,
+      "duration": 0,
+      "text": "When you want to process child nodes"
+    },
+    {
+      "start": 523.12,
+      "duration": 0,
+      "text": "When you want to process child nodes before the parent, like when deleting a"
+    },
+    {
+      "start": 524.87,
+      "duration": 0,
+      "text": "before the parent, like when deleting a"
+    },
+    {
+      "start": 524.88,
+      "duration": 0,
+      "text": "before the parent, like when deleting a tree, use post order traversal. And when"
+    },
+    {
+      "start": 526.79,
+      "duration": 0,
+      "text": "tree, use post order traversal. And when"
+    },
+    {
+      "start": 526.8,
+      "duration": 0,
+      "text": "tree, use post order traversal. And when you need to explore all nodes at the"
+    },
+    {
+      "start": 528.23,
+      "duration": 0,
+      "text": "you need to explore all nodes at the"
+    },
+    {
+      "start": 528.24,
+      "duration": 0,
+      "text": "you need to explore all nodes at the current level before moving on to the"
+    },
+    {
+      "start": 529.59,
+      "duration": 0,
+      "text": "current level before moving on to the"
+    },
+    {
+      "start": 529.6,
+      "duration": 0,
+      "text": "current level before moving on to the next, use level order traversal. Here"
+    },
+    {
+      "start": 531.35,
+      "duration": 0,
+      "text": "next, use level order traversal. Here"
+    },
+    {
+      "start": 531.36,
+      "duration": 0,
+      "text": "next, use level order traversal. Here are the problems you can solve to learn"
+    },
+    {
+      "start": 532.949,
+      "duration": 0,
+      "text": "are the problems you can solve to learn"
+    },
+    {
+      "start": 532.9590000000001,
+      "duration": 0,
+      "text": "are the problems you can solve to learn these traversal algorithms. Next one is"
+    },
+    {
+      "start": 535.35,
+      "duration": 0,
+      "text": "these traversal algorithms. Next one is"
+    },
+    {
+      "start": 535.36,
+      "duration": 0,
+      "text": "these traversal algorithms. Next one is depth first search or DFS. It is used to"
+    },
+    {
+      "start": 537.829,
+      "duration": 0,
+      "text": "depth first search or DFS. It is used to"
+    },
+    {
+      "start": 537.8389999999999,
+      "duration": 0,
+      "text": "depth first search or DFS. It is used to explore all paths or branches in graphs"
+    },
+    {
+      "start": 539.829,
+      "duration": 0,
+      "text": "explore all paths or branches in graphs"
+    },
+    {
+      "start": 539.8389999999999,
+      "duration": 0,
+      "text": "explore all paths or branches in graphs or trees to solve problems like finding"
+    },
+    {
+      "start": 541.75,
+      "duration": 0,
+      "text": "or trees to solve problems like finding"
+    },
+    {
+      "start": 541.76,
+      "duration": 0,
+      "text": "or trees to solve problems like finding a path between two nodes. Checking if a"
+    },
+    {
+      "start": 543.75,
+      "duration": 0,
+      "text": "a path between two nodes. Checking if a"
+    },
+    {
+      "start": 543.76,
+      "duration": 0,
+      "text": "a path between two nodes. Checking if a graph contains a cycle. Finding the"
+    },
+    {
+      "start": 545.269,
+      "duration": 0,
+      "text": "graph contains a cycle. Finding the"
+    },
+    {
+      "start": 545.279,
+      "duration": 0,
+      "text": "graph contains a cycle. Finding the topological order in a directed asy"
+    },
+    {
+      "start": 547.269,
+      "duration": 0,
+      "text": "topological order in a directed asy"
+    },
+    {
+      "start": 547.279,
+      "duration": 0,
+      "text": "topological order in a directed asy graph and counting the number of"
+    },
+    {
+      "start": 548.63,
+      "duration": 0,
+      "text": "graph and counting the number of"
+    },
+    {
+      "start": 548.64,
+      "duration": 0,
+      "text": "graph and counting the number of connected components in a graph. DFS can"
+    },
+    {
+      "start": 550.63,
+      "duration": 0,
+      "text": "connected components in a graph. DFS can"
+    },
+    {
+      "start": 550.64,
+      "duration": 0,
+      "text": "connected components in a graph. DFS can be implemented recursively or"
+    },
+    {
+      "start": 551.91,
+      "duration": 0,
+      "text": "be implemented recursively or"
+    },
+    {
+      "start": 551.92,
+      "duration": 0,
+      "text": "be implemented recursively or iteratively using a stack. Here is a"
+    },
+    {
+      "start": 553.99,
+      "duration": 0,
+      "text": "iteratively using a stack. Here is a"
+    },
+    {
+      "start": 554.0,
+      "duration": 0,
+      "text": "iteratively using a stack. Here is a generic approach to solve DFS related"
+    },
+    {
+      "start": 555.829,
+      "duration": 0,
+      "text": "generic approach to solve DFS related"
+    },
+    {
+      "start": 555.839,
+      "duration": 0,
+      "text": "generic approach to solve DFS related problems. Choose a starting point. Keep"
+    },
+    {
+      "start": 557.99,
+      "duration": 0,
+      "text": "problems. Choose a starting point. Keep"
+    },
+    {
+      "start": 558.0,
+      "duration": 0,
+      "text": "problems. Choose a starting point. Keep track of visited nodes to avoid cycles."
+    },
+    {
+      "start": 560.15,
+      "duration": 0,
+      "text": "track of visited nodes to avoid cycles."
+    },
+    {
+      "start": 560.16,
+      "duration": 0,
+      "text": "track of visited nodes to avoid cycles. Perform the required operation on the"
+    },
+    {
+      "start": 561.67,
+      "duration": 0,
+      "text": "Perform the required operation on the"
+    },
+    {
+      "start": 561.68,
+      "duration": 0,
+      "text": "Perform the required operation on the current node. Explore unvisited nes."
+    },
+    {
+      "start": 564.07,
+      "duration": 0,
+      "text": "current node. Explore unvisited nes."
+    },
+    {
+      "start": 564.08,
+      "duration": 0,
+      "text": "current node. Explore unvisited nes. Continue until all required nodes are"
+    },
+    {
+      "start": 565.75,
+      "duration": 0,
+      "text": "Continue until all required nodes are"
+    },
+    {
+      "start": 565.76,
+      "duration": 0,
+      "text": "Continue until all required nodes are visited. Here are some lead code"
+    },
+    {
+      "start": 567.11,
+      "duration": 0,
+      "text": "visited. Here are some lead code"
+    },
+    {
+      "start": 567.12,
+      "duration": 0,
+      "text": "visited. Here are some lead code problems you can practice to learn this"
+    },
+    {
+      "start": 568.71,
+      "duration": 0,
+      "text": "problems you can practice to learn this"
+    },
+    {
+      "start": 568.72,
+      "duration": 0,
+      "text": "problems you can practice to learn this pattern. Next pattern is a related one"
+    },
+    {
+      "start": 570.55,
+      "duration": 0,
+      "text": "pattern. Next pattern is a related one"
+    },
+    {
+      "start": 570.56,
+      "duration": 0,
+      "text": "pattern. Next pattern is a related one called breath first search or BFS. BFS"
+    },
+    {
+      "start": 572.949,
+      "duration": 0,
+      "text": "called breath first search or BFS. BFS"
+    },
+    {
+      "start": 572.9590000000001,
+      "duration": 0,
+      "text": "called breath first search or BFS. BFS is a traversal technique that explore"
+    },
+    {
+      "start": 574.47,
+      "duration": 0,
+      "text": "is a traversal technique that explore"
+    },
+    {
+      "start": 574.48,
+      "duration": 0,
+      "text": "is a traversal technique that explore nodes level by level in a tree or graph."
+    },
+    {
+      "start": 576.71,
+      "duration": 0,
+      "text": "nodes level by level in a tree or graph."
+    },
+    {
+      "start": 576.72,
+      "duration": 0,
+      "text": "nodes level by level in a tree or graph. It is very useful for problems like"
+    },
+    {
+      "start": 578.389,
+      "duration": 0,
+      "text": "It is very useful for problems like"
+    },
+    {
+      "start": 578.399,
+      "duration": 0,
+      "text": "It is very useful for problems like finding the sortest path between two"
+    },
+    {
+      "start": 579.91,
+      "duration": 0,
+      "text": "finding the sortest path between two"
+    },
+    {
+      "start": 579.92,
+      "duration": 0,
+      "text": "finding the sortest path between two nodes in an unweighted graph. Printing"
+    },
+    {
+      "start": 581.91,
+      "duration": 0,
+      "text": "nodes in an unweighted graph. Printing"
+    },
+    {
+      "start": 581.92,
+      "duration": 0,
+      "text": "nodes in an unweighted graph. Printing all nodes of a tree level by level."
+    },
+    {
+      "start": 583.67,
+      "duration": 0,
+      "text": "all nodes of a tree level by level."
+    },
+    {
+      "start": 583.68,
+      "duration": 0,
+      "text": "all nodes of a tree level by level. Finding all connected components in an"
+    },
+    {
+      "start": 585.75,
+      "duration": 0,
+      "text": "Finding all connected components in an"
+    },
+    {
+      "start": 585.76,
+      "duration": 0,
+      "text": "Finding all connected components in an graph, finding the sorted transformation"
+    },
+    {
+      "start": 587.75,
+      "duration": 0,
+      "text": "graph, finding the sorted transformation"
+    },
+    {
+      "start": 587.76,
+      "duration": 0,
+      "text": "graph, finding the sorted transformation sequence from one word to another. To"
+    },
+    {
+      "start": 589.43,
+      "duration": 0,
+      "text": "sequence from one word to another. To"
+    },
+    {
+      "start": 589.44,
+      "duration": 0,
+      "text": "sequence from one word to another. To implement BFS, we can use a queue. Here"
+    },
+    {
+      "start": 591.43,
+      "duration": 0,
+      "text": "implement BFS, we can use a queue. Here"
+    },
+    {
+      "start": 591.44,
+      "duration": 0,
+      "text": "implement BFS, we can use a queue. Here is a generic approach to solve BFS"
+    },
+    {
+      "start": 593.35,
+      "duration": 0,
+      "text": "is a generic approach to solve BFS"
+    },
+    {
+      "start": 593.36,
+      "duration": 0,
+      "text": "is a generic approach to solve BFS problems. Add the starting node to the"
+    },
+    {
+      "start": 595.269,
+      "duration": 0,
+      "text": "problems. Add the starting node to the"
+    },
+    {
+      "start": 595.279,
+      "duration": 0,
+      "text": "problems. Add the starting node to the queue. Set up a visited set or array to"
+    },
+    {
+      "start": 597.43,
+      "duration": 0,
+      "text": "queue. Set up a visited set or array to"
+    },
+    {
+      "start": 597.44,
+      "duration": 0,
+      "text": "queue. Set up a visited set or array to track process nodes. Continue while the"
+    },
+    {
+      "start": 599.269,
+      "duration": 0,
+      "text": "track process nodes. Continue while the"
+    },
+    {
+      "start": 599.279,
+      "duration": 0,
+      "text": "track process nodes. Continue while the queue is not empty. DQ a node and"
+    },
+    {
+      "start": 601.19,
+      "duration": 0,
+      "text": "queue is not empty. DQ a node and"
+    },
+    {
+      "start": 601.2,
+      "duration": 0,
+      "text": "queue is not empty. DQ a node and process it. NQ unvisited nevers. Add"
+    },
+    {
+      "start": 603.75,
+      "duration": 0,
+      "text": "process it. NQ unvisited nevers. Add"
+    },
+    {
+      "start": 603.76,
+      "duration": 0,
+      "text": "process it. NQ unvisited nevers. Add process nodes to the visited set."
+    },
+    {
+      "start": 605.509,
+      "duration": 0,
+      "text": "process nodes to the visited set."
+    },
+    {
+      "start": 605.519,
+      "duration": 0,
+      "text": "process nodes to the visited set. Continue until the queue is empty. Here"
+    },
+    {
+      "start": 607.19,
+      "duration": 0,
+      "text": "Continue until the queue is empty. Here"
+    },
+    {
+      "start": 607.2,
+      "duration": 0,
+      "text": "Continue until the queue is empty. Here are some lit code problems you can"
+    },
+    {
+      "start": 608.389,
+      "duration": 0,
+      "text": "are some lit code problems you can"
+    },
+    {
+      "start": 608.399,
+      "duration": 0,
+      "text": "are some lit code problems you can practice using this approach. Next up is"
+    },
+    {
+      "start": 610.389,
+      "duration": 0,
+      "text": "practice using this approach. Next up is"
+    },
+    {
+      "start": 610.399,
+      "duration": 0,
+      "text": "practice using this approach. Next up is the matrix traversal pattern. Most"
+    },
+    {
+      "start": 612.31,
+      "duration": 0,
+      "text": "the matrix traversal pattern. Most"
+    },
+    {
+      "start": 612.32,
+      "duration": 0,
+      "text": "the matrix traversal pattern. Most matrix traversal problems can be seen as"
+    },
+    {
+      "start": 614.15,
+      "duration": 0,
+      "text": "matrix traversal problems can be seen as"
+    },
+    {
+      "start": 614.16,
+      "duration": 0,
+      "text": "matrix traversal problems can be seen as graph problems. In a graph, you have"
+    },
+    {
+      "start": 615.829,
+      "duration": 0,
+      "text": "graph problems. In a graph, you have"
+    },
+    {
+      "start": 615.839,
+      "duration": 0,
+      "text": "graph problems. In a graph, you have nodes and edges. In a matrix, which is"
+    },
+    {
+      "start": 618.069,
+      "duration": 0,
+      "text": "nodes and edges. In a matrix, which is"
+    },
+    {
+      "start": 618.079,
+      "duration": 0,
+      "text": "nodes and edges. In a matrix, which is usually a 2D array, your nodes are the"
+    },
+    {
+      "start": 619.829,
+      "duration": 0,
+      "text": "usually a 2D array, your nodes are the"
+    },
+    {
+      "start": 619.8389999999999,
+      "duration": 0,
+      "text": "usually a 2D array, your nodes are the cells from where you can reach to"
+    },
+    {
+      "start": 621.43,
+      "duration": 0,
+      "text": "cells from where you can reach to"
+    },
+    {
+      "start": 621.44,
+      "duration": 0,
+      "text": "cells from where you can reach to adjacent cells horizontally, vertically,"
+    },
+    {
+      "start": 623.269,
+      "duration": 0,
+      "text": "adjacent cells horizontally, vertically,"
+    },
+    {
+      "start": 623.279,
+      "duration": 0,
+      "text": "adjacent cells horizontally, vertically, or diagonally depending on the problem."
+    },
+    {
+      "start": 625.03,
+      "duration": 0,
+      "text": "or diagonally depending on the problem."
+    },
+    {
+      "start": 625.04,
+      "duration": 0,
+      "text": "or diagonally depending on the problem. The best part is you can use most of the"
+    },
+    {
+      "start": 626.71,
+      "duration": 0,
+      "text": "The best part is you can use most of the"
+    },
+    {
+      "start": 626.72,
+      "duration": 0,
+      "text": "The best part is you can use most of the graph algorithms like DFS and BFS to"
+    },
+    {
+      "start": 628.71,
+      "duration": 0,
+      "text": "graph algorithms like DFS and BFS to"
+    },
+    {
+      "start": 628.72,
+      "duration": 0,
+      "text": "graph algorithms like DFS and BFS to solve matrix related problems like"
+    },
+    {
+      "start": 630.63,
+      "duration": 0,
+      "text": "solve matrix related problems like"
+    },
+    {
+      "start": 630.64,
+      "duration": 0,
+      "text": "solve matrix related problems like finding the shortest path in a grid."
+    },
+    {
+      "start": 632.389,
+      "duration": 0,
+      "text": "finding the shortest path in a grid."
+    },
+    {
+      "start": 632.399,
+      "duration": 0,
+      "text": "finding the shortest path in a grid. Let's understand this pattern using the"
+    },
+    {
+      "start": 633.99,
+      "duration": 0,
+      "text": "Let's understand this pattern using the"
+    },
+    {
+      "start": 634.0,
+      "duration": 0,
+      "text": "Let's understand this pattern using the island count problem. You're given a 2D"
+    },
+    {
+      "start": 635.91,
+      "duration": 0,
+      "text": "island count problem. You're given a 2D"
+    },
+    {
+      "start": 635.92,
+      "duration": 0,
+      "text": "island count problem. You're given a 2D binary grid where one is land and zero"
+    },
+    {
+      "start": 637.829,
+      "duration": 0,
+      "text": "binary grid where one is land and zero"
+    },
+    {
+      "start": 637.8389999999999,
+      "duration": 0,
+      "text": "binary grid where one is land and zero is water. You need to return the number"
+    },
+    {
+      "start": 639.43,
+      "duration": 0,
+      "text": "is water. You need to return the number"
+    },
+    {
+      "start": 639.44,
+      "duration": 0,
+      "text": "is water. You need to return the number of islands. An island is formed by"
+    },
+    {
+      "start": 641.19,
+      "duration": 0,
+      "text": "of islands. An island is formed by"
+    },
+    {
+      "start": 641.2,
+      "duration": 0,
+      "text": "of islands. An island is formed by connecting adjacent lands horizontally"
+    },
+    {
+      "start": 643.11,
+      "duration": 0,
+      "text": "connecting adjacent lands horizontally"
+    },
+    {
+      "start": 643.12,
+      "duration": 0,
+      "text": "connecting adjacent lands horizontally or vertically. We can either use DFS or"
+    },
+    {
+      "start": 645.11,
+      "duration": 0,
+      "text": "or vertically. We can either use DFS or"
+    },
+    {
+      "start": 645.12,
+      "duration": 0,
+      "text": "or vertically. We can either use DFS or BFS to solve this problem. Let's use DFS"
+    },
+    {
+      "start": 647.35,
+      "duration": 0,
+      "text": "BFS to solve this problem. Let's use DFS"
+    },
+    {
+      "start": 647.36,
+      "duration": 0,
+      "text": "BFS to solve this problem. Let's use DFS for this one. Here is the general idea."
+    },
+    {
+      "start": 648.949,
+      "duration": 0,
+      "text": "for this one. Here is the general idea."
+    },
+    {
+      "start": 648.9590000000001,
+      "duration": 0,
+      "text": "for this one. Here is the general idea. Iterate through each cell in the grid."
+    },
+    {
+      "start": 650.55,
+      "duration": 0,
+      "text": "Iterate through each cell in the grid."
+    },
+    {
+      "start": 650.56,
+      "duration": 0,
+      "text": "Iterate through each cell in the grid. If you find a land cell, we have found a"
+    },
+    {
+      "start": 652.389,
+      "duration": 0,
+      "text": "If you find a land cell, we have found a"
+    },
+    {
+      "start": 652.399,
+      "duration": 0,
+      "text": "If you find a land cell, we have found a new island. Explore this island using"
+    },
+    {
+      "start": 654.15,
+      "duration": 0,
+      "text": "new island. Explore this island using"
+    },
+    {
+      "start": 654.16,
+      "duration": 0,
+      "text": "new island. Explore this island using DFS. Marking all connected land cells as"
+    },
+    {
+      "start": 656.63,
+      "duration": 0,
+      "text": "DFS. Marking all connected land cells as"
+    },
+    {
+      "start": 656.64,
+      "duration": 0,
+      "text": "DFS. Marking all connected land cells as visited. Increment our island count."
+    },
+    {
+      "start": 658.55,
+      "duration": 0,
+      "text": "visited. Increment our island count."
+    },
+    {
+      "start": 658.56,
+      "duration": 0,
+      "text": "visited. Increment our island count. Continue until we have checked all"
+    },
+    {
+      "start": 659.91,
+      "duration": 0,
+      "text": "Continue until we have checked all"
+    },
+    {
+      "start": 659.92,
+      "duration": 0,
+      "text": "Continue until we have checked all cells. Here are the lead code problems."
+    },
+    {
+      "start": 661.67,
+      "duration": 0,
+      "text": "cells. Here are the lead code problems."
+    },
+    {
+      "start": 661.68,
+      "duration": 0,
+      "text": "cells. Here are the lead code problems. You can practice using this approach."
+    },
+    {
+      "start": 663.35,
+      "duration": 0,
+      "text": "You can practice using this approach."
+    },
+    {
+      "start": 663.36,
+      "duration": 0,
+      "text": "You can practice using this approach. Next pattern is backtracking."
+    },
+    {
+      "start": 664.71,
+      "duration": 0,
+      "text": "Next pattern is backtracking."
+    },
+    {
+      "start": 664.72,
+      "duration": 0,
+      "text": "Next pattern is backtracking. Backtracking is a powerful technique"
+    },
+    {
+      "start": 666.31,
+      "duration": 0,
+      "text": "Backtracking is a powerful technique"
+    },
+    {
+      "start": 666.32,
+      "duration": 0,
+      "text": "Backtracking is a powerful technique used to solve problems that involve"
+    },
+    {
+      "start": 668.069,
+      "duration": 0,
+      "text": "used to solve problems that involve"
+    },
+    {
+      "start": 668.079,
+      "duration": 0,
+      "text": "used to solve problems that involve exploring all potential solution paths"
+    },
+    {
+      "start": 669.99,
+      "duration": 0,
+      "text": "exploring all potential solution paths"
+    },
+    {
+      "start": 670.0,
+      "duration": 0,
+      "text": "exploring all potential solution paths and backtracking the paths tend to not"
+    },
+    {
+      "start": 671.829,
+      "duration": 0,
+      "text": "and backtracking the paths tend to not"
+    },
+    {
+      "start": 671.839,
+      "duration": 0,
+      "text": "and backtracking the paths tend to not lead to a valid solution. Some of the"
+    },
+    {
+      "start": 673.829,
+      "duration": 0,
+      "text": "lead to a valid solution. Some of the"
+    },
+    {
+      "start": 673.839,
+      "duration": 0,
+      "text": "lead to a valid solution. Some of the problems you can solve using this"
+    },
+    {
+      "start": 675.03,
+      "duration": 0,
+      "text": "problems you can solve using this"
+    },
+    {
+      "start": 675.04,
+      "duration": 0,
+      "text": "problems you can solve using this approach are generate all possible"
+    },
+    {
+      "start": 676.71,
+      "duration": 0,
+      "text": "approach are generate all possible"
+    },
+    {
+      "start": 676.72,
+      "duration": 0,
+      "text": "approach are generate all possible permutations or combinations of a given"
+    },
+    {
+      "start": 678.71,
+      "duration": 0,
+      "text": "permutations or combinations of a given"
+    },
+    {
+      "start": 678.72,
+      "duration": 0,
+      "text": "permutations or combinations of a given set of elements. Solve puzzles like"
+    },
+    {
+      "start": 680.55,
+      "duration": 0,
+      "text": "set of elements. Solve puzzles like"
+    },
+    {
+      "start": 680.56,
+      "duration": 0,
+      "text": "set of elements. Solve puzzles like sudokco or n queen problem. Find all"
+    },
+    {
+      "start": 683.03,
+      "duration": 0,
+      "text": "sudokco or n queen problem. Find all"
+    },
+    {
+      "start": 683.04,
+      "duration": 0,
+      "text": "sudokco or n queen problem. Find all possible paths from a start point to an"
+    },
+    {
+      "start": 684.79,
+      "duration": 0,
+      "text": "possible paths from a start point to an"
+    },
+    {
+      "start": 684.8,
+      "duration": 0,
+      "text": "possible paths from a start point to an end point in a graph or a mage. Generate"
+    },
+    {
+      "start": 687.03,
+      "duration": 0,
+      "text": "end point in a graph or a mage. Generate"
+    },
+    {
+      "start": 687.04,
+      "duration": 0,
+      "text": "end point in a graph or a mage. Generate all valid parenthesis of a given length."
+    },
+    {
+      "start": 689.03,
+      "duration": 0,
+      "text": "all valid parenthesis of a given length."
+    },
+    {
+      "start": 689.04,
+      "duration": 0,
+      "text": "all valid parenthesis of a given length. Let's say you are given an array of"
+    },
+    {
+      "start": 690.23,
+      "duration": 0,
+      "text": "Let's say you are given an array of"
+    },
+    {
+      "start": 690.24,
+      "duration": 0,
+      "text": "Let's say you are given an array of inteious and you need to generate all"
+    },
+    {
+      "start": 691.67,
+      "duration": 0,
+      "text": "inteious and you need to generate all"
+    },
+    {
+      "start": 691.68,
+      "duration": 0,
+      "text": "inteious and you need to generate all possible subsets. We can use"
+    },
+    {
+      "start": 693.03,
+      "duration": 0,
+      "text": "possible subsets. We can use"
+    },
+    {
+      "start": 693.04,
+      "duration": 0,
+      "text": "possible subsets. We can use backtracking upload to solve this"
+    },
+    {
+      "start": 694.55,
+      "duration": 0,
+      "text": "backtracking upload to solve this"
+    },
+    {
+      "start": 694.56,
+      "duration": 0,
+      "text": "backtracking upload to solve this problem. We start with an empty subset"
+    },
+    {
+      "start": 696.389,
+      "duration": 0,
+      "text": "problem. We start with an empty subset"
+    },
+    {
+      "start": 696.399,
+      "duration": 0,
+      "text": "problem. We start with an empty subset and index zero. For each element, we"
+    },
+    {
+      "start": 698.389,
+      "duration": 0,
+      "text": "and index zero. For each element, we"
+    },
+    {
+      "start": 698.399,
+      "duration": 0,
+      "text": "and index zero. For each element, we have two choices include it or not."
+    },
+    {
+      "start": 700.15,
+      "duration": 0,
+      "text": "have two choices include it or not."
+    },
+    {
+      "start": 700.16,
+      "duration": 0,
+      "text": "have two choices include it or not. After making a choice, we recuss to the"
+    },
+    {
+      "start": 702.069,
+      "duration": 0,
+      "text": "After making a choice, we recuss to the"
+    },
+    {
+      "start": 702.079,
+      "duration": 0,
+      "text": "After making a choice, we recuss to the next element. Once we have considered"
+    },
+    {
+      "start": 703.75,
+      "duration": 0,
+      "text": "next element. Once we have considered"
+    },
+    {
+      "start": 703.76,
+      "duration": 0,
+      "text": "next element. Once we have considered all elements, we backtrack to explore"
+    },
+    {
+      "start": 705.75,
+      "duration": 0,
+      "text": "all elements, we backtrack to explore"
+    },
+    {
+      "start": 705.76,
+      "duration": 0,
+      "text": "all elements, we backtrack to explore other possibilities. To get better at"
+    },
+    {
+      "start": 707.509,
+      "duration": 0,
+      "text": "other possibilities. To get better at"
+    },
+    {
+      "start": 707.519,
+      "duration": 0,
+      "text": "other possibilities. To get better at backtracking, you can practice these"
+    },
+    {
+      "start": 709.269,
+      "duration": 0,
+      "text": "backtracking, you can practice these"
+    },
+    {
+      "start": 709.279,
+      "duration": 0,
+      "text": "backtracking, you can practice these problems. And lastly, dynamic"
+    },
+    {
+      "start": 711.03,
+      "duration": 0,
+      "text": "problems. And lastly, dynamic"
+    },
+    {
+      "start": 711.04,
+      "duration": 0,
+      "text": "problems. And lastly, dynamic programming, also called DP. DP is a"
+    },
+    {
+      "start": 713.19,
+      "duration": 0,
+      "text": "programming, also called DP. DP is a"
+    },
+    {
+      "start": 713.2,
+      "duration": 0,
+      "text": "programming, also called DP. DP is a powerful technique used for solving"
+    },
+    {
+      "start": 714.71,
+      "duration": 0,
+      "text": "powerful technique used for solving"
+    },
+    {
+      "start": 714.72,
+      "duration": 0,
+      "text": "powerful technique used for solving optimization problems by breaking them"
+    },
+    {
+      "start": 716.47,
+      "duration": 0,
+      "text": "optimization problems by breaking them"
+    },
+    {
+      "start": 716.48,
+      "duration": 0,
+      "text": "optimization problems by breaking them down into smaller sub problems and"
+    },
+    {
+      "start": 718.55,
+      "duration": 0,
+      "text": "down into smaller sub problems and"
+    },
+    {
+      "start": 718.56,
+      "duration": 0,
+      "text": "down into smaller sub problems and storing their solutions to avoid"
+    },
+    {
+      "start": 719.99,
+      "duration": 0,
+      "text": "storing their solutions to avoid"
+    },
+    {
+      "start": 720.0,
+      "duration": 0,
+      "text": "storing their solutions to avoid repetitive work. It is particularly"
+    },
+    {
+      "start": 721.67,
+      "duration": 0,
+      "text": "repetitive work. It is particularly"
+    },
+    {
+      "start": 721.68,
+      "duration": 0,
+      "text": "repetitive work. It is particularly useful for problems with overlapping sub"
+    },
+    {
+      "start": 723.67,
+      "duration": 0,
+      "text": "useful for problems with overlapping sub"
+    },
+    {
+      "start": 723.68,
+      "duration": 0,
+      "text": "useful for problems with overlapping sub problems and optimal substructure"
+    },
+    {
+      "start": 725.19,
+      "duration": 0,
+      "text": "problems and optimal substructure"
+    },
+    {
+      "start": 725.2,
+      "duration": 0,
+      "text": "problems and optimal substructure properties like problems where you need"
+    },
+    {
+      "start": 726.71,
+      "duration": 0,
+      "text": "properties like problems where you need"
+    },
+    {
+      "start": 726.72,
+      "duration": 0,
+      "text": "properties like problems where you need to maximize or minimize a certain value"
+    },
+    {
+      "start": 728.629,
+      "duration": 0,
+      "text": "to maximize or minimize a certain value"
+    },
+    {
+      "start": 728.639,
+      "duration": 0,
+      "text": "to maximize or minimize a certain value and counting problems where you need to"
+    },
+    {
+      "start": 730.15,
+      "duration": 0,
+      "text": "and counting problems where you need to"
+    },
+    {
+      "start": 730.16,
+      "duration": 0,
+      "text": "and counting problems where you need to count the number of ways to achieve a"
+    },
+    {
+      "start": 731.99,
+      "duration": 0,
+      "text": "count the number of ways to achieve a"
+    },
+    {
+      "start": 732.0,
+      "duration": 0,
+      "text": "count the number of ways to achieve a certain goal. Dynamic programming is a"
+    },
+    {
+      "start": 733.509,
+      "duration": 0,
+      "text": "certain goal. Dynamic programming is a"
+    },
+    {
+      "start": 733.519,
+      "duration": 0,
+      "text": "certain goal. Dynamic programming is a big and challenging topic for coding"
+    },
+    {
+      "start": 734.949,
+      "duration": 0,
+      "text": "big and challenging topic for coding"
+    },
+    {
+      "start": 734.959,
+      "duration": 0,
+      "text": "big and challenging topic for coding interviews. But learning common patterns"
+    },
+    {
+      "start": 736.71,
+      "duration": 0,
+      "text": "interviews. But learning common patterns"
+    },
+    {
+      "start": 736.72,
+      "duration": 0,
+      "text": "interviews. But learning common patterns can make it a lot easier. Here are some"
+    },
+    {
+      "start": 738.31,
+      "duration": 0,
+      "text": "can make it a lot easier. Here are some"
+    },
+    {
+      "start": 738.32,
+      "duration": 0,
+      "text": "can make it a lot easier. Here are some of the common DP patterns you should"
+    },
+    {
+      "start": 739.829,
+      "duration": 0,
+      "text": "of the common DP patterns you should"
+    },
+    {
+      "start": 739.8389999999999,
+      "duration": 0,
+      "text": "of the common DP patterns you should know about. Fibonacci numbers, 01"
+    },
+    {
+      "start": 741.91,
+      "duration": 0,
+      "text": "know about. Fibonacci numbers, 01"
+    },
+    {
+      "start": 741.92,
+      "duration": 0,
+      "text": "know about. Fibonacci numbers, 01 knapsack, longest common subsequence,"
+    },
+    {
+      "start": 743.99,
+      "duration": 0,
+      "text": "knapsack, longest common subsequence,"
+    },
+    {
+      "start": 744.0,
+      "duration": 0,
+      "text": "knapsack, longest common subsequence, longest increasing subsequence, subset"
+    },
+    {
+      "start": 746.069,
+      "duration": 0,
+      "text": "longest increasing subsequence, subset"
+    },
+    {
+      "start": 746.079,
+      "duration": 0,
+      "text": "longest increasing subsequence, subset sum, and matrix chain multiplication."
+    },
+    {
+      "start": 747.91,
+      "duration": 0,
+      "text": "sum, and matrix chain multiplication."
+    },
+    {
+      "start": 747.92,
+      "duration": 0,
+      "text": "sum, and matrix chain multiplication. And these are the lead code problems you"
+    },
+    {
+      "start": 749.509,
+      "duration": 0,
+      "text": "And these are the lead code problems you"
+    },
+    {
+      "start": 749.519,
+      "duration": 0,
+      "text": "And these are the lead code problems you can solve to learn these patterns. If"
+    },
+    {
+      "start": 751.35,
+      "duration": 0,
+      "text": "can solve to learn these patterns. If"
+    },
+    {
+      "start": 751.36,
+      "duration": 0,
+      "text": "can solve to learn these patterns. If you want to learn more about DB pattern,"
+    },
+    {
+      "start": 752.949,
+      "duration": 0,
+      "text": "you want to learn more about DB pattern,"
+    },
+    {
+      "start": 752.9590000000001,
+      "duration": 0,
+      "text": "you want to learn more about DB pattern, check out my recent blog article where I"
+    },
+    {
+      "start": 754.47,
+      "duration": 0,
+      "text": "check out my recent blog article where I"
+    },
+    {
+      "start": 754.48,
+      "duration": 0,
+      "text": "check out my recent blog article where I talk about 20 dynamic programming"
+    },
+    {
+      "start": 755.91,
+      "duration": 0,
+      "text": "talk about 20 dynamic programming"
+    },
+    {
+      "start": 755.92,
+      "duration": 0,
+      "text": "talk about 20 dynamic programming patterns and include links to lead code"
+    },
+    {
+      "start": 757.75,
+      "duration": 0,
+      "text": "patterns and include links to lead code"
+    },
+    {
+      "start": 757.76,
+      "duration": 0,
+      "text": "patterns and include links to lead code problems for each pattern. Links are in"
+    },
+    {
+      "start": 759.75,
+      "duration": 0,
+      "text": "problems for each pattern. Links are in"
+    },
+    {
+      "start": 759.76,
+      "duration": 0,
+      "text": "problems for each pattern. Links are in the description. You can also find links"
+    },
+    {
+      "start": 761.269,
+      "duration": 0,
+      "text": "the description. You can also find links"
+    },
+    {
+      "start": 761.279,
+      "duration": 0,
+      "text": "the description. You can also find links to other patterns and lead code"
+    },
+    {
+      "start": 762.71,
+      "duration": 0,
+      "text": "to other patterns and lead code"
+    },
+    {
+      "start": 762.72,
+      "duration": 0,
+      "text": "to other patterns and lead code questions that I mentioned in this"
+    },
+    {
+      "start": 764.31,
+      "duration": 0,
+      "text": "questions that I mentioned in this"
+    },
+    {
+      "start": 764.32,
+      "duration": 0,
+      "text": "questions that I mentioned in this video. In the description, you can"
+    },
+    {
+      "start": 765.67,
+      "duration": 0,
+      "text": "video. In the description, you can"
+    },
+    {
+      "start": 765.68,
+      "duration": 0,
+      "text": "video. In the description, you can subscribe my blog at blog.algamaster."
+    },
+    {
+      "start": 767.15,
+      "duration": 0,
+      "text": "subscribe my blog at blog.algamaster."
+    },
+    {
+      "start": 767.16,
+      "duration": 0,
+      "text": "subscribe my blog at blog.algamaster. algammaster.io where I post twice a week"
+    },
+    {
+      "start": 769.11,
+      "duration": 0,
+      "text": "algammaster.io where I post twice a week"
+    },
+    {
+      "start": 769.12,
+      "duration": 0,
+      "text": "algammaster.io where I post twice a week about topics related to coding, DSA,"
+    },
+    {
+      "start": 771.19,
+      "duration": 0,
+      "text": "about topics related to coding, DSA,"
+    },
+    {
+      "start": 771.2,
+      "duration": 0,
+      "text": "about topics related to coding, DSA, system design and interviews. If you"
+    },
+    {
+      "start": 772.629,
+      "duration": 0,
+      "text": "system design and interviews. If you"
+    },
+    {
+      "start": 772.639,
+      "duration": 0,
+      "text": "system design and interviews. If you want to know what else is required to"
+    },
+    {
+      "start": 773.99,
+      "duration": 0,
+      "text": "want to know what else is required to"
+    },
+    {
+      "start": 774.0,
+      "duration": 0,
+      "text": "want to know what else is required to master DSA apart from learning patterns,"
+    },
+    {
+      "start": 775.829,
+      "duration": 0,
+      "text": "master DSA apart from learning patterns,"
+    },
+    {
+      "start": 775.8389999999999,
+      "duration": 0,
+      "text": "master DSA apart from learning patterns, do check out this video. See you there."
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:18.797008",
+  "transcript_source": "yt-dlp-auto"
+}

@@ -1,0 +1,4902 @@
+{
+  "video_id": "I_SQfSaXIzU",
+  "title": "First And Last Position Of An Element In A Sorted Array | FREE DSA Course in JAVA | Lecture 54",
+  "uploader": "TAP ACADEMY",
+  "url": "https://www.youtube.com/watch?v=I_SQfSaXIzU",
+  "duration": 1327.0,
+  "transcript": "welcome back to the DSA classes dear welcome back to the DSA classes dear friends today we are going to be solving friends today we are going to be solving friends today we are going to be solving a question from leap code 34 right and a question from leap code 34 right and a question from leap code 34 right and this is a medium level question and this this is a medium level question and this this is a medium level question and this question goes something like this you question goes something like this you question goes something like this you need to find the first and the last need to find the first and the last need to find the first and the last position of the element in a sorted position of the element in a sorted position of the element in a sorted array and this question has been asked array and this question has been asked array and this question has been asked previously in companies like Facebook as previously in companies like Facebook as previously in companies like Facebook as well so quite an interesting question well so quite an interesting question well so quite an interesting question right let me also show you how the right let me also show you how the right let me also show you how the question looks like on week code so if question looks like on week code so if question looks like on week code so if you notice it's fine the first and last you notice it's fine the first and last you notice it's fine the first and last position of the element in a sorted position of the element in a sorted position of the element in a sorted array it's a medium level question the array it's a medium level question the array it's a medium level question the question goes like this question goes like this question goes like this given an array of integers given an array of integers given an array of integers nums sorted in ascending order or nums sorted in ascending order or nums sorted in ascending order or beautiful so it's a sorted array find beautiful so it's a sorted array find beautiful so it's a sorted array find the starting and ending position of a the starting and ending position of a the starting and ending position of a given Target value for example and he's given Target value for example and he's given Target value for example and he's also told if Target is not found in the also told if Target is not found in the also told if Target is not found in the array then return an array with minus 1 array then return an array with minus 1 array then return an array with minus 1 minus 1 why because this is starting minus 1 why because this is starting minus 1 why because this is starting Index this is ending index if it is not Index this is ending index if it is not Index this is ending index if it is not formed element is not there at all formed element is not there at all formed element is not there at all starting index is also minus one ending starting index is also minus one ending starting index is also minus one ending index is also minus one that is what you index is also minus one that is what you index is also minus one that is what you are supposed to return are supposed to return are supposed to return you must write an algorithm with logging you must write an algorithm with logging you must write an algorithm with logging complexity login complexity so look at complexity login complexity so look at complexity login complexity so look at this here itself your brain should start this here itself your brain should start this here itself your brain should start working you have given and sorted array working you have given and sorted array working you have given and sorted array login complexity here itself your brain login complexity here itself your brain login complexity here itself your brain should start connecting the dots anyways should start connecting the dots anyways should start connecting the dots anyways it doesn't matter now example one uh so it doesn't matter now example one uh so it doesn't matter now example one uh so you have an array num so five double you have an array num so five double you have an array num so five double seven double eight ten Target is eight seven double eight ten Target is eight seven double eight ten Target is eight now if you look at it starting index of now if you look at it starting index of now if you look at it starting index of 8 is 0 1 2 3 ending index of 8 is 4 so 3 8 is 0 1 2 3 ending index of 8 is 4 so 3 8 is 0 1 2 3 ending index of 8 is 4 so 3 comma four starting index and First comma four starting index and First comma four starting index and First Position last position right so for Position last position right so for Position last position right so for example five double seven double eight example five double seven double eight example five double seven double eight ten Target is six six is not there so ten Target is six six is not there so ten Target is six six is not there so minus 1 minus 1. if I scroll down minus 1 minus 1. if I scroll down minus 1 minus 1. if I scroll down uh MTI Target is zero so minus 1 minus uh MTI Target is zero so minus 1 minus uh MTI Target is zero so minus 1 minus one any confusion delay and of course one any confusion delay and of course one any confusion delay and of course you have to paste the you have to put you have to paste the you have to put you have to paste the you have to put the code inside this function called as the code inside this function called as the code inside this function called as search range and you have to run the search range and you have to run the search range and you have to run the code and submit it okay so let's go try code and submit it okay so let's go try code and submit it okay so let's go try to come up with a solution right I have to come up with a solution right I have to come up with a solution right I have all of you are as excited as I am so now all of you are as excited as I am so now all of you are as excited as I am so now let's get started watch it guys first let's get started watch it guys first let's get started watch it guys first and foremost let me take an example this and foremost let me take an example this and foremost let me take an example this is the array that I have is the array that I have is the array that I have definitely it is sorted in the ascending definitely it is sorted in the ascending definitely it is sorted in the ascending order right so this 3 followed by eight order right so this 3 followed by eight order right so this 3 followed by eight fours and a six now let us assume the fours and a six now let us assume the fours and a six now let us assume the target is 4. so obviously there are many target is 4. so obviously there are many target is 4. so obviously there are many Force at different positions but I want Force at different positions but I want Force at different positions but I want the first position of four which is one the first position of four which is one the first position of four which is one and the last position of 4 which is and the last position of 4 which is and the last position of 4 which is eight now how would one go about doing eight now how would one go about doing eight now how would one go about doing this it's quite simple first and this it's quite simple first and this it's quite simple first and foremost a Brute Force approach if you foremost a Brute Force approach if you foremost a Brute Force approach if you think of it forget about a very think of it forget about a very think of it forget about a very optimized approach Brute Force approach optimized approach Brute Force approach optimized approach Brute Force approach will be what very simple you will maybe will be what very simple you will maybe will be what very simple you will maybe probably uh run a loop right where there probably uh run a loop right where there probably uh run a loop right where there is a variable which is going from is a variable which is going from is a variable which is going from starting to landing and the first time starting to landing and the first time starting to landing and the first time you encounter four return its index that you encounter four return its index that you encounter four return its index that will be the first position run a loop will be the first position run a loop will be the first position run a loop from the last element till the first from the last element till the first from the last element till the first element and the moment you encounter element and the moment you encounter element and the moment you encounter four return the index in this case it'll four return the index in this case it'll four return the index in this case it'll be eight but the problem is if an be eight but the problem is if an be eight but the problem is if an element or the target is searching for element or the target is searching for element or the target is searching for is not there then this Loop would go is not there then this Loop would go is not there then this Loop would go till the end even this Loop would go till the end even this Loop would go till the end even this Loop would go till the end however the thing and till the end however the thing and till the end however the thing and whenever you're iterating through all whenever you're iterating through all whenever you're iterating through all the elements in an area it is obviously the elements in an area it is obviously the elements in an area it is obviously Big O of n complexity so linear time Big O of n complexity so linear time Big O of n complexity so linear time complexity is a big no no so what to do complexity is a big no no so what to do complexity is a big no no so what to do if you ask me simple if you ask me simple if you ask me simple I have a sorted array and I ultimately I have a sorted array and I ultimately I have a sorted array and I ultimately have to search for something first of have to search for something first of have to search for something first of all you have to search after everything all you have to search after everything all you have to search after everything sorted array search put together is the sorted array search put together is the sorted array search put together is the best combination to perform binary best combination to perform binary best combination to perform binary search search search using binary search how will you find using binary search how will you find using binary search how will you find the first position and the last position the first position and the last position the first position and the last position if you ask me very simple listen to me if you ask me very simple listen to me if you ask me very simple listen to me and listen to me carefully I'm bringing and listen to me carefully I'm bringing and listen to me carefully I'm bringing up the binary search algorithm right by up the binary search algorithm right by up the binary search algorithm right by now all of your experts are this now all of your experts are this now all of your experts are this algorithm what I will do is I'm going to algorithm what I will do is I'm going to algorithm what I will do is I'm going to create one array called as result and create one array called as result and create one array called as result and its size is going to be two it's an its size is going to be two it's an its size is going to be two it's an integer I am going to initialize this integer I am going to initialize this integer I am going to initialize this array with with minus 1. so on zeroth array with with minus 1. so on zeroth array with with minus 1. so on zeroth index also minus one first index also index also minus one first index also index also minus one first index also minus one why if you ask me ultimately minus one why if you ask me ultimately minus one why if you ask me ultimately this zeroth index should contain the this zeroth index should contain the this zeroth index should contain the first position this first index should first position this first index should first position this first index should contain the last position of my target contain the last position of my target contain the last position of my target element initially I'm making it as minus element initially I'm making it as minus element initially I'm making it as minus one now parable one now parable one now parable now we have arrived at binary search see now we have arrived at binary search see now we have arrived at binary search see what I will do I am bringing up the what I will do I am bringing up the what I will do I am bringing up the table my research means this is the low table my research means this is the low table my research means this is the low that is the high value first index last that is the high value first index last that is the high value first index last index then I'll calculate mid right so 0 index then I'll calculate mid right so 0 index then I'll calculate mid right so 0 plus 9 divided by 2 is 4 so it will come plus 9 divided by 2 is 4 so it will come plus 9 divided by 2 is 4 so it will come at the fourth position what is the at the fourth position what is the at the fourth position what is the element at the fourth position is it element at the fourth position is it element at the fourth position is it equal to Target Yes Yes means this equal to Target Yes Yes means this equal to Target Yes Yes means this condition will be true if it comes condition will be true if it comes condition will be true if it comes inside and returning mid if I return it inside and returning mid if I return it inside and returning mid if I return it yes I'll get the position of 4 but that yes I'll get the position of 4 but that yes I'll get the position of 4 but that is neither the first index nor the last is neither the first index nor the last is neither the first index nor the last index neither the first position nor the index neither the first position nor the index neither the first position nor the last position last position last position but this allows me to find the food but this allows me to find the food but this allows me to find the food now how am I going to modify this code now how am I going to modify this code now how am I going to modify this code such that from here I come to the first such that from here I come to the first such that from here I come to the first index of 4. very very simple listen to index of 4. very very simple listen to index of 4. very very simple listen to me carefully and understand the changes me carefully and understand the changes me carefully and understand the changes that I am going to make my friend what I that I am going to make my friend what I that I am going to make my friend what I will tell is Hey listen the moment you will tell is Hey listen the moment you will tell is Hey listen the moment you find the target element here I've called find the target element here I've called find the target element here I've called it as key key is nothing but the target it as key key is nothing but the target it as key key is nothing but the target the moment you find the target element the moment you find the target element the moment you find the target element what you do is assume that wherever mid what you do is assume that wherever mid what you do is assume that wherever mid is that is the first position I will is that is the first position I will is that is the first position I will assume so if it is the first position I assume so if it is the first position I assume so if it is the first position I must be storing it here must be storing it here must be storing it here so how will you do it sir like this I'll so how will you do it sir like this I'll so how will you do it sir like this I'll tell you whatever is there in mid please tell you whatever is there in mid please tell you whatever is there in mid please store it inside result of zero store it inside result of zero store it inside result of zero if I do this what will be there in if I do this what will be there in if I do this what will be there in result of 0 is nothing but mid value result of 0 is nothing but mid value result of 0 is nothing but mid value which is 4 it is going to be 4. any which is 4 it is going to be 4. any which is 4 it is going to be 4. any confusion till this point of time yes confusion till this point of time yes confusion till this point of time yes sir we understood next what you may ask sir we understood next what you may ask sir we understood next what you may ask next what if you ask me please next what if you ask me please next what if you ask me please understand if really if really this is understand if really if really this is understand if really if really this is not the first occurrence then tell me not the first occurrence then tell me not the first occurrence then tell me even the first occurrence come to the even the first occurrence come to the even the first occurrence come to the right side or when the first occurrence right side or when the first occurrence right side or when the first occurrence come to the left side would all of you come to the left side would all of you come to the left side would all of you agree that if this is not the first agree that if this is not the first agree that if this is not the first occurrence first occurrence will only occurrence first occurrence will only occurrence first occurrence will only come to the left will only come to the come to the left will only come to the come to the left will only come to the left so now I am assuming that hey there left so now I am assuming that hey there left so now I am assuming that hey there could be more Force to the left so now I could be more Force to the left so now I could be more Force to the left so now I want to again perform by my research but want to again perform by my research but want to again perform by my research but from mid minus 1 to low or low till mid from mid minus 1 to low or low till mid from mid minus 1 to low or low till mid minus one so if I want to do search till minus one so if I want to do search till minus one so if I want to do search till here should I adjust slow or should I here should I adjust slow or should I here should I adjust slow or should I adjust high I should adjust high and adjust high I should adjust high and adjust high I should adjust high and bring it here how will you bring it here bring it here how will you bring it here bring it here how will you bring it here sir very simple I will tell high is sir very simple I will tell high is sir very simple I will tell high is equal to Mid minus that's it that's it equal to Mid minus that's it that's it equal to Mid minus that's it that's it the moment I do this now high value is the moment I do this now high value is the moment I do this now high value is going to be updated and it will come going to be updated and it will come going to be updated and it will come here it will come here here it will come here here it will come here any confusion same thing is what I'm any confusion same thing is what I'm any confusion same thing is what I'm showing high value is going to be 3 low showing high value is going to be 3 low showing high value is going to be 3 low value will be the same value will be the same value will be the same again you are within a loop you will again you are within a loop you will again you are within a loop you will find mid so 0 plus 3 is 3 3 divided by 2 find mid so 0 plus 3 is 3 3 divided by 2 find mid so 0 plus 3 is 3 3 divided by 2 is 1 which means mid is now going to is 1 which means mid is now going to is 1 which means mid is now going to come to the first position come to the first position come to the first position is it equal to the Target or the key yes is it equal to the Target or the key yes is it equal to the Target or the key yes it is it is also four if it is 4 then I it is it is also four if it is 4 then I it is it is also four if it is 4 then I will assume that is the first position I will assume that is the first position I will assume that is the first position I will assume and how will you concretize will assume and how will you concretize will assume and how will you concretize your assumption or how will you store your assumption or how will you store your assumption or how will you store your assumption by storing the mid index your assumption by storing the mid index your assumption by storing the mid index in result of zero because this is in result of zero because this is in result of zero because this is reserved for the first position and you reserved for the first position and you reserved for the first position and you know what is mid one store it inside know what is mid one store it inside know what is mid one store it inside zero which means this was 4 but now it zero which means this was 4 but now it zero which means this was 4 but now it is going to become 1. again I don't know is going to become 1. again I don't know is going to become 1. again I don't know whether that is the first position so whether that is the first position so whether that is the first position so what I would like to do is I would like what I would like to do is I would like what I would like to do is I would like to again look to the left to again look to the left to again look to the left if I have to look to the left then low if I have to look to the left then low if I have to look to the left then low will be wherever it is but high should will be wherever it is but high should will be wherever it is but high should be brought one step behind mid after be brought one step behind mid after be brought one step behind mid after able to take one step behind me if I do able to take one step behind me if I do able to take one step behind me if I do that that high is equal to Mid minus 1 that that high is equal to Mid minus 1 that that high is equal to Mid minus 1 that is what I am also showing here high that is what I am also showing here high that is what I am also showing here high value was 3 so it is going to become mid value was 3 so it is going to become mid value was 3 so it is going to become mid minus 1 so 1 minus 1 is 0 lower remains minus 1 so 1 minus 1 is 0 lower remains minus 1 so 1 minus 1 is 0 lower remains as it is which means both high and low as it is which means both high and low as it is which means both high and low are going to be in the same position and are going to be in the same position and are going to be in the same position and if you calculate mid also will be in the if you calculate mid also will be in the if you calculate mid also will be in the same position check if in case it is same position check if in case it is same position check if in case it is equal to the key or it is not equal to equal to the key or it is not equal to equal to the key or it is not equal to the key not equal to the Target if it is the key not equal to the Target if it is the key not equal to the Target if it is not equal to the Target check if in case not equal to the Target check if in case not equal to the Target check if in case the key is lesser than the mid element the key is lesser than the mid element the key is lesser than the mid element is it lesser than the mid Element no it is it lesser than the mid Element no it is it lesser than the mid Element no it is greater if it is greater than the is greater if it is greater than the is greater if it is greater than the middle element according to binary middle element according to binary middle element according to binary search I am not going to adjust low what search I am not going to adjust low what search I am not going to adjust low what I am going to adjust is high I hope I am going to adjust is high I hope I am going to adjust is high I hope you're able to think which means what is you're able to think which means what is you're able to think which means what is going to happen is high or sorry if it going to happen is high or sorry if it going to happen is high or sorry if it is greater after just low so what is low is greater after just low so what is low is greater after just low so what is low going to be mid plus 1 mid plus 1 which going to be mid plus 1 mid plus 1 which going to be mid plus 1 mid plus 1 which means like this means like this means like this low value is going to become mid plus 1 low value is going to become mid plus 1 low value is going to become mid plus 1 it will come here that's what I am also it will come here that's what I am also it will come here that's what I am also showing you video Zero the value is mid showing you video Zero the value is mid showing you video Zero the value is mid plus one one high value Remains the Same plus one one high value Remains the Same plus one one high value Remains the Same for the first time ever lowers become for the first time ever lowers become for the first time ever lowers become greater than high and that is your greater than high and that is your greater than high and that is your termination condition termination condition termination condition so you will come out of the loop when so you will come out of the loop when so you will come out of the loop when you come out of the loop ultimately what you come out of the loop ultimately what you come out of the loop ultimately what has happened in result of zero I have a has happened in result of zero I have a has happened in result of zero I have a value one and one is the starting value one and one is the starting value one and one is the starting position of four so I found my target position of four so I found my target position of four so I found my target starting position beautiful did all of starting position beautiful did all of starting position beautiful did all of you understand but the question you understand but the question you understand but the question ultimately is not only to find the ultimately is not only to find the ultimately is not only to find the target position starting positions also target position starting positions also target position starting positions also to find the ending position or last to find the ending position or last to find the ending position or last position that is what this first index position that is what this first index position that is what this first index was that is still minus one so what I was that is still minus one so what I was that is still minus one so what I will do now is I've come out of this will do now is I've come out of this will do now is I've come out of this Loop and I'm going to write one more Loop and I'm going to write one more Loop and I'm going to write one more Loop so I'm going to remove all the Loop so I'm going to remove all the Loop so I'm going to remove all the values here I am going to readjust slow values here I am going to readjust slow values here I am going to readjust slow readjust height bring and so that's what readjust height bring and so that's what readjust height bring and so that's what I'm telling L is equal to 0 H is equal I'm telling L is equal to 0 H is equal I'm telling L is equal to 0 H is equal to length of a minus 1 and mid initially to length of a minus 1 and mid initially to length of a minus 1 and mid initially will be zero okay again I'm will be zero okay again I'm will be zero okay again I'm reinitializing them reinitializing them reinitializing them this time what I will do is I will again this time what I will do is I will again this time what I will do is I will again apply binary list when I apply binary apply binary list when I apply binary apply binary list when I apply binary search First Time Low zero high is 9 mid search First Time Low zero high is 9 mid search First Time Low zero high is 9 mid becomes 4 great is that equal to the becomes 4 great is that equal to the becomes 4 great is that equal to the Target is the key equal is the key equal Target is the key equal is the key equal Target is the key equal is the key equal to the element you're searching for Yes to the element you're searching for Yes to the element you're searching for Yes Yes means don't return mint Yes means don't return mint Yes means don't return mint don't return it don't return it don't return it instead what I am going to now do is I instead what I am going to now do is I instead what I am going to now do is I will assume that that value is my last will assume that that value is my last will assume that that value is my last positions index like how previously we positions index like how previously we positions index like how previously we did first position I will assume it's my did first position I will assume it's my did first position I will assume it's my last position and where to store my last position and where to store my last position and where to store my assumption that is what the result array assumption that is what the result array assumption that is what the result array is which index in the result array first is which index in the result array first is which index in the result array first index which means I will go here and I index which means I will go here and I index which means I will go here and I will tell please in result of one store will tell please in result of one store will tell please in result of one store the mid value the mid value the mid value now my assumption may be right my now my assumption may be right my now my assumption may be right my assumption may be wrong but I need to assumption may be wrong but I need to assumption may be wrong but I need to check to the right side now see whether check to the right side now see whether check to the right side now see whether there are more Target elements or more there are more Target elements or more there are more Target elements or more Force which is the last position Force which is the last position Force which is the last position actually so if really I have to search actually so if really I have to search actually so if really I have to search to the right hand side tell me should I to the right hand side tell me should I to the right hand side tell me should I adjust high or should I adjust low adjust high or should I adjust low adjust high or should I adjust low obviously you should adjust low low obviously you should adjust low low obviously you should adjust low low should come here come here means what should come here come here means what should come here come here means what mid plus one that is what I will do I mid plus one that is what I will do I mid plus one that is what I will do I will tell no is equal to Mid plus 1 will tell no is equal to Mid plus 1 will tell no is equal to Mid plus 1 how we're able to think which means low how we're able to think which means low how we're able to think which means low becomes mid plus 1 5 high Remains the becomes mid plus 1 5 high Remains the becomes mid plus 1 5 high Remains the Same you are within a loop again you Same you are within a loop again you Same you are within a loop again you will find mid 5 plus 9 divided by 2 is 7 will find mid 5 plus 9 divided by 2 is 7 will find mid 5 plus 9 divided by 2 is 7 which means mid is now going to come to which means mid is now going to come to which means mid is now going to come to seven seven seven is seven equal to 4 Yes Yes means yes is seven equal to 4 Yes Yes means yes is seven equal to 4 Yes Yes means yes means now I'll assume that is my last means now I'll assume that is my last means now I'll assume that is my last position so I will take the mid Value position so I will take the mid Value position so I will take the mid Value Store it inside reserve it so if I store Store it inside reserve it so if I store Store it inside reserve it so if I store it inside result first time this was 4 it inside result first time this was 4 it inside result first time this was 4 right next time it is going to become 7. right next time it is going to become 7. right next time it is going to become 7. I may be right I may be wrong but I'm I may be right I may be wrong but I'm I may be right I may be wrong but I'm within a loop within a loop within a loop I will I will I will store it inside I will I will I will store it inside I will I will I will store it inside seven and then now tell me I'm here if I seven and then now tell me I'm here if I seven and then now tell me I'm here if I have to find the last position again I have to find the last position again I have to find the last position again I should search to the right which is should search to the right which is should search to the right which is again low value should be adjusted it again low value should be adjusted it again low value should be adjusted it should become mid plus one if I do that should become mid plus one if I do that should become mid plus one if I do that then the low value is going to come here then the low value is going to come here then the low value is going to come here the low value is going to come here the low value is going to come here the low value is going to come here that is what I am also showing you low that is what I am also showing you low that is what I am also showing you low will become mid plus one seven plus one will become mid plus one seven plus one will become mid plus one seven plus one is eight high value is 9 only 9 plus 8 is eight high value is 9 only 9 plus 8 is eight high value is 9 only 9 plus 8 divided by 2 is nothing but eight any divided by 2 is nothing but eight any divided by 2 is nothing but eight any confusion to that which means mid value confusion to that which means mid value confusion to that which means mid value also is going to come wherever low is also is going to come wherever low is also is going to come wherever low is I hope everybody understood this I hope everybody understood this I hope everybody understood this any confusion again check is it equal oh any confusion again check is it equal oh any confusion again check is it equal oh yes it is equal if it is equal then take yes it is equal if it is equal then take yes it is equal if it is equal then take that index store it inside result of one that index store it inside result of one that index store it inside result of one so if I do that I will get the index as so if I do that I will get the index as so if I do that I will get the index as eight eight eight next I am checking for last index so next I am checking for last index so next I am checking for last index so again to the right I should again to the right I should again to the right I should since again low value if I do that no value is now going to if I do that no value is now going to become mid plus 1 which means it will become mid plus 1 which means it will become mid plus 1 which means it will come to the last index that's what I'm come to the last index that's what I'm come to the last index that's what I'm showing 8 plus 1 9 highest line only you showing 8 plus 1 9 highest line only you showing 8 plus 1 9 highest line only you are within a loop again find mid 9 plus are within a loop again find mid 9 plus are within a loop again find mid 9 plus 9 18 18 divided by 2 is nothing but 9 9 18 18 divided by 2 is nothing but 9 9 18 18 divided by 2 is nothing but 9 okay which means mid also becomes 9. okay which means mid also becomes 9. okay which means mid also becomes 9. our grades are next what check if the our grades are next what check if the our grades are next what check if the element is equal to the key which is element is equal to the key which is element is equal to the key which is nothing but my target which is four no nothing but my target which is four no nothing but my target which is four no it is not equal if it is not equal come it is not equal if it is not equal come it is not equal if it is not equal come down check if it is lesser is it lesser down check if it is lesser is it lesser down check if it is lesser is it lesser no it is greater if it is greater then no it is greater if it is greater then no it is greater if it is greater then it will be to the left side according to it will be to the left side according to it will be to the left side according to binary search so high should be adjusted binary search so high should be adjusted binary search so high should be adjusted high will become mid minus 1 and see if high will become mid minus 1 and see if high will become mid minus 1 and see if High becomes mid minus 1 mid to us 9 9 High becomes mid minus 1 mid to us 9 9 High becomes mid minus 1 mid to us 9 9 minus 1 is 8. low Remains the Same and minus 1 is 8. low Remains the Same and minus 1 is 8. low Remains the Same and now something happened no became greater now something happened no became greater now something happened no became greater than high obviously this condition will than high obviously this condition will than high obviously this condition will terminate terminate terminate I hope you're able to think I hope you're able to think I hope you're able to think conditionally terminate and once the conditionally terminate and once the conditionally terminate and once the condition terminates you will come condition terminates you will come condition terminates you will come outside and when you come outside the outside and when you come outside the outside and when you come outside the loop kindly look at the result array and loop kindly look at the result array and loop kindly look at the result array and tell me in the first index which value tell me in the first index which value tell me in the first index which value is there eight look at eight and tell me is there eight look at eight and tell me is there eight look at eight and tell me what is special about it it is the last what is special about it it is the last what is special about it it is the last position in the assorted array for the position in the assorted array for the position in the assorted array for the Target 4. so this result array has my Target 4. so this result array has my Target 4. so this result array has my first position has my last position first position has my last position first position has my last position how we're able to think now what was the how we're able to think now what was the how we're able to think now what was the initial value of this this array minus 1 initial value of this this array minus 1 initial value of this this array minus 1 minus one imagine four was not there minus one imagine four was not there minus one imagine four was not there only then ultimately what would have only then ultimately what would have only then ultimately what would have been the value inside this minus 1 and been the value inside this minus 1 and been the value inside this minus 1 and minus 1. how we're able to think any minus 1. how we're able to think any minus 1. how we're able to think any confusion to that so we have taken care confusion to that so we have taken care confusion to that so we have taken care of it so ultimately what did I do of it so ultimately what did I do of it so ultimately what did I do in my function first I'll have a while in my function first I'll have a while in my function first I'll have a while loop which will find the target element loop which will find the target element loop which will find the target element and keep checking to the left to find if and keep checking to the left to find if and keep checking to the left to find if you will find it again and ultimately you will find it again and ultimately you will find it again and ultimately find the first position store it inside find the first position store it inside find the first position store it inside the zeroth index as you can see I'll the zeroth index as you can see I'll the zeroth index as you can see I'll come out of that Loop come out of that Loop come out of that Loop re-initialize my binary search I'll re-initialize my binary search I'll re-initialize my binary search I'll bring low high mid to its original bring low high mid to its original bring low high mid to its original positions again I'll apply research positions again I'll apply research positions again I'll apply research where I will find the target element and where I will find the target element and where I will find the target element and keep looking to the right of the array keep looking to the right of the array keep looking to the right of the array to find it again and again and again and to find it again and again and again and to find it again and again and again and ultimately in the first position of my ultimately in the first position of my ultimately in the first position of my array I will store the index index so I array I will store the index index so I array I will store the index index so I got first position last position got first position last position got first position last position this is also binary search which means this is also binary search which means this is also binary search which means login time complexity this is also login time complexity this is also login time complexity this is also binary search which means login time binary search which means login time binary search which means login time complexity log n Plus login is 2 login 2 complexity log n Plus login is 2 login 2 complexity log n Plus login is 2 login 2 is a constant it will go so what is the is a constant it will go so what is the is a constant it will go so what is the time complexity of the code you have time complexity of the code you have time complexity of the code you have written okay written okay written okay would have loved you for this I hope would have loved you for this I hope would have loved you for this I hope you're able to think so binary search is you're able to think so binary search is you're able to think so binary search is very powerful no wonder it's one of the very powerful no wonder it's one of the very powerful no wonder it's one of the favorite questions to ask and I hope favorite questions to ask and I hope favorite questions to ask and I hope slowly your brain is getting wired to slowly your brain is getting wired to slowly your brain is getting wired to think in some terms of binary search any think in some terms of binary search any think in some terms of binary search any confusion to your friends wonderful now confusion to your friends wonderful now confusion to your friends wonderful now that you guys understood this it is time that you guys understood this it is time that you guys understood this it is time for us to go and implement this and for us to go and implement this and for us to go and implement this and finally paste the solution in lead code finally paste the solution in lead code finally paste the solution in lead code to check whether it will actually work to check whether it will actually work to check whether it will actually work so what are we waiting for let's go do so what are we waiting for let's go do so what are we waiting for let's go do that all right stand right code if you that all right stand right code if you that all right stand right code if you notice I've given the same uh name as notice I've given the same uh name as notice I've given the same uh name as lead code it's called search range it lead code it's called search range it lead code it's called search range it should return an integer array and what should return an integer array and what should return an integer array and what it has to basically accept is a nums it has to basically accept is a nums it has to basically accept is a nums array and a Target okay so here I have array and a Target okay so here I have array and a Target okay so here I have the skeletal structure of binary search the skeletal structure of binary search the skeletal structure of binary search ready with ready with ready with where I have initialized node to zero where I have initialized node to zero where I have initialized node to zero High to the last index midnight zero High to the last index midnight zero High to the last index midnight zero then this is the condition I'm finding then this is the condition I'm finding then this is the condition I'm finding the announce it if I'll come here and the announce it if I'll come here and the announce it if I'll come here and I'll tell if in case Target I'll tell if in case Target I'll tell if in case Target is equal to the mid element so that is nothing but non software okay so that is nothing but non software okay if Target is equal to the mid element if Target is equal to the mid element if Target is equal to the mid element then what I will do is I will assume then what I will do is I will assume then what I will do is I will assume that the index mid is the first position that the index mid is the first position that the index mid is the first position and that must be stored in my and that must be stored in my and that must be stored in my reservatory where is my result array reservatory where is my result array reservatory where is my result array let's go create it so I'll go on top and let's go create it so I'll go on top and let's go create it so I'll go on top and I will tell uh integer array res is equal to and I'll directly initialize is equal to and I'll directly initialize it with minus 1 and minus it with minus 1 and minus it with minus 1 and minus this is what it initiates okay so now this is what it initiates okay so now this is what it initiates okay so now what I will do is if I found it then I what I will do is if I found it then I what I will do is if I found it then I will assume that is my starting position will assume that is my starting position will assume that is my starting position so in result of 0 that is in the first so in result of 0 that is in the first so in result of 0 that is in the first index I will store Mid index I will store Mid index I will store Mid now I want to check to the left I want now I want to check to the left I want now I want to check to the left I want to go to the starting so if I have to go to go to the starting so if I have to go to go to the starting so if I have to go to the starting High I will bring it to the starting High I will bring it to the starting High I will bring it before mid so I will tell H is equal to before mid so I will tell H is equal to before mid so I will tell H is equal to minus 1. then after that else if I will check if then after that else if I will check if in case the mid element is uh lesser in case the mid element is uh lesser in case the mid element is uh lesser than the target element so nums of mid than the target element so nums of mid than the target element so nums of mid is less than Target if it is less than is less than Target if it is less than is less than Target if it is less than Target then what is going to happen is I Target then what is going to happen is I Target then what is going to happen is I will come here and I will just adjust will come here and I will just adjust will come here and I will just adjust the high pointer so H is equal to okay uh yeah okay uh yeah L sorry L is equal to MIDI plus one L sorry L is equal to MIDI plus one L sorry L is equal to MIDI plus one because if the midday element is lesser because if the midday element is lesser because if the midday element is lesser than the target then obviously you have than the target then obviously you have than the target then obviously you have to search in the left uh right hand side to search in the left uh right hand side to search in the left uh right hand side that is what it is otherwise H is equal that is what it is otherwise H is equal that is what it is otherwise H is equal to Mid minus this is the normal binary to Mid minus this is the normal binary to Mid minus this is the normal binary code logic any confusion till here guys so this is any confusion till here guys so this is simple simple simple now by the end of this Loop within the now by the end of this Loop within the now by the end of this Loop within the zeroth index I would have had my actual zeroth index I would have had my actual zeroth index I would have had my actual first position now what I'll do is I'll first position now what I'll do is I'll first position now what I'll do is I'll copy this entire Loop paste it again okay so countdown here what I will do is okay so countdown here what I will do is this result of 0 I'll make it as 1. and then this H I will make it as L is and then this H I will make it as L is equal to Mid Plus 1. equal to Mid Plus 1. equal to Mid Plus 1. right and then rest everything Remains right and then rest everything Remains right and then rest everything Remains the Same also please understand you have the Same also please understand you have the Same also please understand you have to re-initialize low higher mid to re-initialize low higher mid to re-initialize low higher mid otherwise whatever was a lower iron otherwise whatever was a lower iron otherwise whatever was a lower iron medium this Loop will continue here you medium this Loop will continue here you medium this Loop will continue here you will get a mistake so I'll go back there will get a mistake so I'll go back there will get a mistake so I'll go back there and I'll tell L equal to 0 and I'll tell L equal to 0 and I'll tell L equal to 0 comma H equal to length of a minus 1 comma H equal to length of a minus 1 comma H equal to length of a minus 1 I mean a a DOT nums Dot I mean a a DOT nums Dot I mean a a DOT nums Dot now it's dot length minus 1 and mid is now it's dot length minus 1 and mid is now it's dot length minus 1 and mid is equal to zero so I'm just equal to zero so I'm just equal to zero so I'm just re-initializing re-initializing re-initializing again I will perform binary search but again I will perform binary search but again I will perform binary search but this time if I find the middle element I this time if I find the middle element I this time if I find the middle element I am assuming that is the last position am assuming that is the last position am assuming that is the last position and I'm storing it in the first index of and I'm storing it in the first index of and I'm storing it in the first index of my result array and then I'm restricting my result array and then I'm restricting my result array and then I'm restricting my search to the right side by telling my search to the right side by telling my search to the right side by telling low is equilibri plus one keep repeating low is equilibri plus one keep repeating low is equilibri plus one keep repeating ultimately this first index will have ultimately this first index will have ultimately this first index will have the actual last position I'll come out the actual last position I'll come out the actual last position I'll come out of this while loop and I'll just return of this while loop and I'll just return of this while loop and I'll just return my my my resultant array resultant array resultant array right so go on top right so go on top right so go on top ultimately if I in both the loops if I ultimately if I in both the loops if I ultimately if I in both the loops if I never found the target element anywhere never found the target element anywhere never found the target element anywhere then initially I made it as minus 1 and then initially I made it as minus 1 and then initially I made it as minus 1 and it means not four okay any confusion it means not four okay any confusion it means not four okay any confusion till here correct now what I'll do is till here correct now what I'll do is till here correct now what I'll do is instead of re-executing I'll just copy instead of re-executing I'll just copy instead of re-executing I'll just copy the center code paste it inside lead the center code paste it inside lead the center code paste it inside lead code because they will automatically code because they will automatically code because they will automatically pass test cases for us yeah and if I first run the code yeah and if I first run the code let us see what happens let us see what happens let us see what happens so it has been accepted if I submit the so it has been accepted if I submit the so it has been accepted if I submit the code and it will pass multiple test code and it will pass multiple test code and it will pass multiple test cases cases cases and upon doing so pull this here it has and upon doing so pull this here it has and upon doing so pull this here it has told me that you know certainly my told me that you know certainly my told me that you know certainly my submission has been accepted it took submission has been accepted it took submission has been accepted it took just zero milliseconds or lesser and it just zero milliseconds or lesser and it just zero milliseconds or lesser and it is quite fast and 44 MB is what it is is quite fast and 44 MB is what it is is quite fast and 44 MB is what it is used in the memory so okay great awesome used in the memory so okay great awesome used in the memory so okay great awesome so I hope you enjoyed this question so I hope you enjoyed this question so I hope you enjoyed this question and we will be solving many such and we will be solving many such and we will be solving many such questions in this DSA course I hope you questions in this DSA course I hope you questions in this DSA course I hope you are also you know building up that are also you know building up that are also you know building up that excitement as I am to teach you anyways excitement as I am to teach you anyways excitement as I am to teach you anyways let's catch up to the next class with an let's catch up to the next class with an let's catch up to the next class with an even more cooler program till then take even more cooler program till then take even more cooler program till then take care bye",
+  "segments": [
+    {
+      "start": 18.109,
+      "duration": 0,
+      "text": "welcome back to the DSA classes dear"
+    },
+    {
+      "start": 18.119,
+      "duration": 0,
+      "text": "welcome back to the DSA classes dear friends today we are going to be solving"
+    },
+    {
+      "start": 19.79,
+      "duration": 0,
+      "text": "friends today we are going to be solving"
+    },
+    {
+      "start": 19.8,
+      "duration": 0,
+      "text": "friends today we are going to be solving a question from leap code 34 right and"
+    },
+    {
+      "start": 23.81,
+      "duration": 0,
+      "text": "a question from leap code 34 right and"
+    },
+    {
+      "start": 23.82,
+      "duration": 0,
+      "text": "a question from leap code 34 right and this is a medium level question and this"
+    },
+    {
+      "start": 26.509,
+      "duration": 0,
+      "text": "this is a medium level question and this"
+    },
+    {
+      "start": 26.519,
+      "duration": 0,
+      "text": "this is a medium level question and this question goes something like this you"
+    },
+    {
+      "start": 28.25,
+      "duration": 0,
+      "text": "question goes something like this you"
+    },
+    {
+      "start": 28.26,
+      "duration": 0,
+      "text": "question goes something like this you need to find the first and the last"
+    },
+    {
+      "start": 30.83,
+      "duration": 0,
+      "text": "need to find the first and the last"
+    },
+    {
+      "start": 30.84,
+      "duration": 0,
+      "text": "need to find the first and the last position of the element in a sorted"
+    },
+    {
+      "start": 33.049,
+      "duration": 0,
+      "text": "position of the element in a sorted"
+    },
+    {
+      "start": 33.059,
+      "duration": 0,
+      "text": "position of the element in a sorted array and this question has been asked"
+    },
+    {
+      "start": 35.81,
+      "duration": 0,
+      "text": "array and this question has been asked"
+    },
+    {
+      "start": 35.82,
+      "duration": 0,
+      "text": "array and this question has been asked previously in companies like Facebook as"
+    },
+    {
+      "start": 38.03,
+      "duration": 0,
+      "text": "previously in companies like Facebook as"
+    },
+    {
+      "start": 38.04,
+      "duration": 0,
+      "text": "previously in companies like Facebook as well so quite an interesting question"
+    },
+    {
+      "start": 39.65,
+      "duration": 0,
+      "text": "well so quite an interesting question"
+    },
+    {
+      "start": 39.66,
+      "duration": 0,
+      "text": "well so quite an interesting question right let me also show you how the"
+    },
+    {
+      "start": 41.51,
+      "duration": 0,
+      "text": "right let me also show you how the"
+    },
+    {
+      "start": 41.52,
+      "duration": 0,
+      "text": "right let me also show you how the question looks like on week code so if"
+    },
+    {
+      "start": 43.85,
+      "duration": 0,
+      "text": "question looks like on week code so if"
+    },
+    {
+      "start": 43.86,
+      "duration": 0,
+      "text": "question looks like on week code so if you notice it's fine the first and last"
+    },
+    {
+      "start": 45.53,
+      "duration": 0,
+      "text": "you notice it's fine the first and last"
+    },
+    {
+      "start": 45.54,
+      "duration": 0,
+      "text": "you notice it's fine the first and last position of the element in a sorted"
+    },
+    {
+      "start": 46.85,
+      "duration": 0,
+      "text": "position of the element in a sorted"
+    },
+    {
+      "start": 46.86,
+      "duration": 0,
+      "text": "position of the element in a sorted array it's a medium level question the"
+    },
+    {
+      "start": 48.47,
+      "duration": 0,
+      "text": "array it's a medium level question the"
+    },
+    {
+      "start": 48.48,
+      "duration": 0,
+      "text": "array it's a medium level question the question goes like this"
+    },
+    {
+      "start": 49.91,
+      "duration": 0,
+      "text": "question goes like this"
+    },
+    {
+      "start": 49.92,
+      "duration": 0,
+      "text": "question goes like this given an array of integers"
+    },
+    {
+      "start": 52.369,
+      "duration": 0,
+      "text": "given an array of integers"
+    },
+    {
+      "start": 52.379,
+      "duration": 0,
+      "text": "given an array of integers nums sorted in ascending order or"
+    },
+    {
+      "start": 55.189,
+      "duration": 0,
+      "text": "nums sorted in ascending order or"
+    },
+    {
+      "start": 55.199,
+      "duration": 0,
+      "text": "nums sorted in ascending order or beautiful so it's a sorted array find"
+    },
+    {
+      "start": 57.47,
+      "duration": 0,
+      "text": "beautiful so it's a sorted array find"
+    },
+    {
+      "start": 57.48,
+      "duration": 0,
+      "text": "beautiful so it's a sorted array find the starting and ending position of a"
+    },
+    {
+      "start": 60.47,
+      "duration": 0,
+      "text": "the starting and ending position of a"
+    },
+    {
+      "start": 60.48,
+      "duration": 0,
+      "text": "the starting and ending position of a given Target value for example and he's"
+    },
+    {
+      "start": 63.528999999999996,
+      "duration": 0,
+      "text": "given Target value for example and he's"
+    },
+    {
+      "start": 63.539,
+      "duration": 0,
+      "text": "given Target value for example and he's also told if Target is not found in the"
+    },
+    {
+      "start": 66.23,
+      "duration": 0,
+      "text": "also told if Target is not found in the"
+    },
+    {
+      "start": 66.24,
+      "duration": 0,
+      "text": "also told if Target is not found in the array then return an array with minus 1"
+    },
+    {
+      "start": 68.81,
+      "duration": 0,
+      "text": "array then return an array with minus 1"
+    },
+    {
+      "start": 68.82,
+      "duration": 0,
+      "text": "array then return an array with minus 1 minus 1 why because this is starting"
+    },
+    {
+      "start": 70.73,
+      "duration": 0,
+      "text": "minus 1 why because this is starting"
+    },
+    {
+      "start": 70.74,
+      "duration": 0,
+      "text": "minus 1 why because this is starting Index this is ending index if it is not"
+    },
+    {
+      "start": 73.01,
+      "duration": 0,
+      "text": "Index this is ending index if it is not"
+    },
+    {
+      "start": 73.02,
+      "duration": 0,
+      "text": "Index this is ending index if it is not formed element is not there at all"
+    },
+    {
+      "start": 74.57,
+      "duration": 0,
+      "text": "formed element is not there at all"
+    },
+    {
+      "start": 74.58,
+      "duration": 0,
+      "text": "formed element is not there at all starting index is also minus one ending"
+    },
+    {
+      "start": 76.67,
+      "duration": 0,
+      "text": "starting index is also minus one ending"
+    },
+    {
+      "start": 76.68,
+      "duration": 0,
+      "text": "starting index is also minus one ending index is also minus one that is what you"
+    },
+    {
+      "start": 78.289,
+      "duration": 0,
+      "text": "index is also minus one that is what you"
+    },
+    {
+      "start": 78.299,
+      "duration": 0,
+      "text": "index is also minus one that is what you are supposed to return"
+    },
+    {
+      "start": 79.969,
+      "duration": 0,
+      "text": "are supposed to return"
+    },
+    {
+      "start": 79.979,
+      "duration": 0,
+      "text": "are supposed to return you must write an algorithm with logging"
+    },
+    {
+      "start": 83.57,
+      "duration": 0,
+      "text": "you must write an algorithm with logging"
+    },
+    {
+      "start": 83.58,
+      "duration": 0,
+      "text": "you must write an algorithm with logging complexity login complexity so look at"
+    },
+    {
+      "start": 87.469,
+      "duration": 0,
+      "text": "complexity login complexity so look at"
+    },
+    {
+      "start": 87.479,
+      "duration": 0,
+      "text": "complexity login complexity so look at this here itself your brain should start"
+    },
+    {
+      "start": 89.21000000000001,
+      "duration": 0,
+      "text": "this here itself your brain should start"
+    },
+    {
+      "start": 89.22,
+      "duration": 0,
+      "text": "this here itself your brain should start working you have given and sorted array"
+    },
+    {
+      "start": 92.53,
+      "duration": 0,
+      "text": "working you have given and sorted array"
+    },
+    {
+      "start": 92.53999999999999,
+      "duration": 0,
+      "text": "working you have given and sorted array login complexity here itself your brain"
+    },
+    {
+      "start": 95.749,
+      "duration": 0,
+      "text": "login complexity here itself your brain"
+    },
+    {
+      "start": 95.759,
+      "duration": 0,
+      "text": "login complexity here itself your brain should start connecting the dots anyways"
+    },
+    {
+      "start": 97.72999999999999,
+      "duration": 0,
+      "text": "should start connecting the dots anyways"
+    },
+    {
+      "start": 97.74000000000001,
+      "duration": 0,
+      "text": "should start connecting the dots anyways it doesn't matter now example one uh so"
+    },
+    {
+      "start": 101.09,
+      "duration": 0,
+      "text": "it doesn't matter now example one uh so"
+    },
+    {
+      "start": 101.1,
+      "duration": 0,
+      "text": "it doesn't matter now example one uh so you have an array num so five double"
+    },
+    {
+      "start": 102.77000000000001,
+      "duration": 0,
+      "text": "you have an array num so five double"
+    },
+    {
+      "start": 102.78,
+      "duration": 0,
+      "text": "you have an array num so five double seven double eight ten Target is eight"
+    },
+    {
+      "start": 105.05,
+      "duration": 0,
+      "text": "seven double eight ten Target is eight"
+    },
+    {
+      "start": 105.06,
+      "duration": 0,
+      "text": "seven double eight ten Target is eight now if you look at it starting index of"
+    },
+    {
+      "start": 107.09,
+      "duration": 0,
+      "text": "now if you look at it starting index of"
+    },
+    {
+      "start": 107.1,
+      "duration": 0,
+      "text": "now if you look at it starting index of 8 is 0 1 2 3 ending index of 8 is 4 so 3"
+    },
+    {
+      "start": 111.71000000000001,
+      "duration": 0,
+      "text": "8 is 0 1 2 3 ending index of 8 is 4 so 3"
+    },
+    {
+      "start": 111.72,
+      "duration": 0,
+      "text": "8 is 0 1 2 3 ending index of 8 is 4 so 3 comma four starting index and First"
+    },
+    {
+      "start": 114.649,
+      "duration": 0,
+      "text": "comma four starting index and First"
+    },
+    {
+      "start": 114.65899999999999,
+      "duration": 0,
+      "text": "comma four starting index and First Position last position right so for"
+    },
+    {
+      "start": 117.17,
+      "duration": 0,
+      "text": "Position last position right so for"
+    },
+    {
+      "start": 117.18,
+      "duration": 0,
+      "text": "Position last position right so for example five double seven double eight"
+    },
+    {
+      "start": 118.789,
+      "duration": 0,
+      "text": "example five double seven double eight"
+    },
+    {
+      "start": 118.799,
+      "duration": 0,
+      "text": "example five double seven double eight ten Target is six six is not there so"
+    },
+    {
+      "start": 121.249,
+      "duration": 0,
+      "text": "ten Target is six six is not there so"
+    },
+    {
+      "start": 121.259,
+      "duration": 0,
+      "text": "ten Target is six six is not there so minus 1 minus 1. if I scroll down"
+    },
+    {
+      "start": 124.429,
+      "duration": 0,
+      "text": "minus 1 minus 1. if I scroll down"
+    },
+    {
+      "start": 124.439,
+      "duration": 0,
+      "text": "minus 1 minus 1. if I scroll down uh MTI Target is zero so minus 1 minus"
+    },
+    {
+      "start": 128.089,
+      "duration": 0,
+      "text": "uh MTI Target is zero so minus 1 minus"
+    },
+    {
+      "start": 128.099,
+      "duration": 0,
+      "text": "uh MTI Target is zero so minus 1 minus one any confusion delay and of course"
+    },
+    {
+      "start": 130.55,
+      "duration": 0,
+      "text": "one any confusion delay and of course"
+    },
+    {
+      "start": 130.56,
+      "duration": 0,
+      "text": "one any confusion delay and of course you have to paste the you have to put"
+    },
+    {
+      "start": 132.71,
+      "duration": 0,
+      "text": "you have to paste the you have to put"
+    },
+    {
+      "start": 132.72,
+      "duration": 0,
+      "text": "you have to paste the you have to put the code inside this function called as"
+    },
+    {
+      "start": 134.39,
+      "duration": 0,
+      "text": "the code inside this function called as"
+    },
+    {
+      "start": 134.4,
+      "duration": 0,
+      "text": "the code inside this function called as search range and you have to run the"
+    },
+    {
+      "start": 136.43,
+      "duration": 0,
+      "text": "search range and you have to run the"
+    },
+    {
+      "start": 136.44,
+      "duration": 0,
+      "text": "search range and you have to run the code and submit it okay so let's go try"
+    },
+    {
+      "start": 138.589,
+      "duration": 0,
+      "text": "code and submit it okay so let's go try"
+    },
+    {
+      "start": 138.599,
+      "duration": 0,
+      "text": "code and submit it okay so let's go try to come up with a solution right I have"
+    },
+    {
+      "start": 140.63,
+      "duration": 0,
+      "text": "to come up with a solution right I have"
+    },
+    {
+      "start": 140.64,
+      "duration": 0,
+      "text": "to come up with a solution right I have all of you are as excited as I am so now"
+    },
+    {
+      "start": 142.72899999999998,
+      "duration": 0,
+      "text": "all of you are as excited as I am so now"
+    },
+    {
+      "start": 142.739,
+      "duration": 0,
+      "text": "all of you are as excited as I am so now let's get started watch it guys first"
+    },
+    {
+      "start": 144.949,
+      "duration": 0,
+      "text": "let's get started watch it guys first"
+    },
+    {
+      "start": 144.959,
+      "duration": 0,
+      "text": "let's get started watch it guys first and foremost let me take an example this"
+    },
+    {
+      "start": 147.589,
+      "duration": 0,
+      "text": "and foremost let me take an example this"
+    },
+    {
+      "start": 147.599,
+      "duration": 0,
+      "text": "and foremost let me take an example this is the array that I have"
+    },
+    {
+      "start": 149.75,
+      "duration": 0,
+      "text": "is the array that I have"
+    },
+    {
+      "start": 149.76,
+      "duration": 0,
+      "text": "is the array that I have definitely it is sorted in the ascending"
+    },
+    {
+      "start": 151.61,
+      "duration": 0,
+      "text": "definitely it is sorted in the ascending"
+    },
+    {
+      "start": 151.62,
+      "duration": 0,
+      "text": "definitely it is sorted in the ascending order right so this 3 followed by eight"
+    },
+    {
+      "start": 154.13,
+      "duration": 0,
+      "text": "order right so this 3 followed by eight"
+    },
+    {
+      "start": 154.14,
+      "duration": 0,
+      "text": "order right so this 3 followed by eight fours and a six now let us assume the"
+    },
+    {
+      "start": 157.13,
+      "duration": 0,
+      "text": "fours and a six now let us assume the"
+    },
+    {
+      "start": 157.14,
+      "duration": 0,
+      "text": "fours and a six now let us assume the target is 4. so obviously there are many"
+    },
+    {
+      "start": 160.25,
+      "duration": 0,
+      "text": "target is 4. so obviously there are many"
+    },
+    {
+      "start": 160.26,
+      "duration": 0,
+      "text": "target is 4. so obviously there are many Force at different positions but I want"
+    },
+    {
+      "start": 162.71,
+      "duration": 0,
+      "text": "Force at different positions but I want"
+    },
+    {
+      "start": 162.72,
+      "duration": 0,
+      "text": "Force at different positions but I want the first position of four which is one"
+    },
+    {
+      "start": 164.869,
+      "duration": 0,
+      "text": "the first position of four which is one"
+    },
+    {
+      "start": 164.879,
+      "duration": 0,
+      "text": "the first position of four which is one and the last position of 4 which is"
+    },
+    {
+      "start": 167.21,
+      "duration": 0,
+      "text": "and the last position of 4 which is"
+    },
+    {
+      "start": 167.22,
+      "duration": 0,
+      "text": "and the last position of 4 which is eight now how would one go about doing"
+    },
+    {
+      "start": 169.55,
+      "duration": 0,
+      "text": "eight now how would one go about doing"
+    },
+    {
+      "start": 169.56,
+      "duration": 0,
+      "text": "eight now how would one go about doing this it's quite simple first and"
+    },
+    {
+      "start": 172.309,
+      "duration": 0,
+      "text": "this it's quite simple first and"
+    },
+    {
+      "start": 172.31900000000002,
+      "duration": 0,
+      "text": "this it's quite simple first and foremost a Brute Force approach if you"
+    },
+    {
+      "start": 175.07,
+      "duration": 0,
+      "text": "foremost a Brute Force approach if you"
+    },
+    {
+      "start": 175.07999999999998,
+      "duration": 0,
+      "text": "foremost a Brute Force approach if you think of it forget about a very"
+    },
+    {
+      "start": 177.05,
+      "duration": 0,
+      "text": "think of it forget about a very"
+    },
+    {
+      "start": 177.06,
+      "duration": 0,
+      "text": "think of it forget about a very optimized approach Brute Force approach"
+    },
+    {
+      "start": 178.97,
+      "duration": 0,
+      "text": "optimized approach Brute Force approach"
+    },
+    {
+      "start": 178.98,
+      "duration": 0,
+      "text": "optimized approach Brute Force approach will be what very simple you will maybe"
+    },
+    {
+      "start": 182.089,
+      "duration": 0,
+      "text": "will be what very simple you will maybe"
+    },
+    {
+      "start": 182.099,
+      "duration": 0,
+      "text": "will be what very simple you will maybe probably uh run a loop right where there"
+    },
+    {
+      "start": 186.11,
+      "duration": 0,
+      "text": "probably uh run a loop right where there"
+    },
+    {
+      "start": 186.12,
+      "duration": 0,
+      "text": "probably uh run a loop right where there is a variable which is going from"
+    },
+    {
+      "start": 187.85,
+      "duration": 0,
+      "text": "is a variable which is going from"
+    },
+    {
+      "start": 187.86,
+      "duration": 0,
+      "text": "is a variable which is going from starting to landing and the first time"
+    },
+    {
+      "start": 190.67,
+      "duration": 0,
+      "text": "starting to landing and the first time"
+    },
+    {
+      "start": 190.68,
+      "duration": 0,
+      "text": "starting to landing and the first time you encounter four return its index that"
+    },
+    {
+      "start": 192.83,
+      "duration": 0,
+      "text": "you encounter four return its index that"
+    },
+    {
+      "start": 192.84,
+      "duration": 0,
+      "text": "you encounter four return its index that will be the first position run a loop"
+    },
+    {
+      "start": 195.22899999999998,
+      "duration": 0,
+      "text": "will be the first position run a loop"
+    },
+    {
+      "start": 195.239,
+      "duration": 0,
+      "text": "will be the first position run a loop from the last element till the first"
+    },
+    {
+      "start": 197.69,
+      "duration": 0,
+      "text": "from the last element till the first"
+    },
+    {
+      "start": 197.7,
+      "duration": 0,
+      "text": "from the last element till the first element and the moment you encounter"
+    },
+    {
+      "start": 200.149,
+      "duration": 0,
+      "text": "element and the moment you encounter"
+    },
+    {
+      "start": 200.159,
+      "duration": 0,
+      "text": "element and the moment you encounter four return the index in this case it'll"
+    },
+    {
+      "start": 203.69,
+      "duration": 0,
+      "text": "four return the index in this case it'll"
+    },
+    {
+      "start": 203.7,
+      "duration": 0,
+      "text": "four return the index in this case it'll be eight but the problem is if an"
+    },
+    {
+      "start": 206.03,
+      "duration": 0,
+      "text": "be eight but the problem is if an"
+    },
+    {
+      "start": 206.04,
+      "duration": 0,
+      "text": "be eight but the problem is if an element or the target is searching for"
+    },
+    {
+      "start": 207.71,
+      "duration": 0,
+      "text": "element or the target is searching for"
+    },
+    {
+      "start": 207.72,
+      "duration": 0,
+      "text": "element or the target is searching for is not there then this Loop would go"
+    },
+    {
+      "start": 209.869,
+      "duration": 0,
+      "text": "is not there then this Loop would go"
+    },
+    {
+      "start": 209.879,
+      "duration": 0,
+      "text": "is not there then this Loop would go till the end even this Loop would go"
+    },
+    {
+      "start": 211.91,
+      "duration": 0,
+      "text": "till the end even this Loop would go"
+    },
+    {
+      "start": 211.92000000000002,
+      "duration": 0,
+      "text": "till the end even this Loop would go till the end however the thing and"
+    },
+    {
+      "start": 213.82999999999998,
+      "duration": 0,
+      "text": "till the end however the thing and"
+    },
+    {
+      "start": 213.84,
+      "duration": 0,
+      "text": "till the end however the thing and whenever you're iterating through all"
+    },
+    {
+      "start": 215.63,
+      "duration": 0,
+      "text": "whenever you're iterating through all"
+    },
+    {
+      "start": 215.64,
+      "duration": 0,
+      "text": "whenever you're iterating through all the elements in an area it is obviously"
+    },
+    {
+      "start": 217.85,
+      "duration": 0,
+      "text": "the elements in an area it is obviously"
+    },
+    {
+      "start": 217.86,
+      "duration": 0,
+      "text": "the elements in an area it is obviously Big O of n complexity so linear time"
+    },
+    {
+      "start": 221.089,
+      "duration": 0,
+      "text": "Big O of n complexity so linear time"
+    },
+    {
+      "start": 221.099,
+      "duration": 0,
+      "text": "Big O of n complexity so linear time complexity is a big no no so what to do"
+    },
+    {
+      "start": 224.50900000000001,
+      "duration": 0,
+      "text": "complexity is a big no no so what to do"
+    },
+    {
+      "start": 224.519,
+      "duration": 0,
+      "text": "complexity is a big no no so what to do if you ask me simple"
+    },
+    {
+      "start": 226.85,
+      "duration": 0,
+      "text": "if you ask me simple"
+    },
+    {
+      "start": 226.86,
+      "duration": 0,
+      "text": "if you ask me simple I have a sorted array and I ultimately"
+    },
+    {
+      "start": 230.75,
+      "duration": 0,
+      "text": "I have a sorted array and I ultimately"
+    },
+    {
+      "start": 230.76,
+      "duration": 0,
+      "text": "I have a sorted array and I ultimately have to search for something first of"
+    },
+    {
+      "start": 232.43,
+      "duration": 0,
+      "text": "have to search for something first of"
+    },
+    {
+      "start": 232.44,
+      "duration": 0,
+      "text": "have to search for something first of all you have to search after everything"
+    },
+    {
+      "start": 234.13,
+      "duration": 0,
+      "text": "all you have to search after everything"
+    },
+    {
+      "start": 234.14,
+      "duration": 0,
+      "text": "all you have to search after everything sorted array search put together is the"
+    },
+    {
+      "start": 236.99,
+      "duration": 0,
+      "text": "sorted array search put together is the"
+    },
+    {
+      "start": 237.0,
+      "duration": 0,
+      "text": "sorted array search put together is the best combination to perform binary"
+    },
+    {
+      "start": 238.67000000000002,
+      "duration": 0,
+      "text": "best combination to perform binary"
+    },
+    {
+      "start": 238.68,
+      "duration": 0,
+      "text": "best combination to perform binary search"
+    },
+    {
+      "start": 240.07,
+      "duration": 0,
+      "text": "search"
+    },
+    {
+      "start": 240.08,
+      "duration": 0,
+      "text": "search using binary search how will you find"
+    },
+    {
+      "start": 243.47,
+      "duration": 0,
+      "text": "using binary search how will you find"
+    },
+    {
+      "start": 243.48,
+      "duration": 0,
+      "text": "using binary search how will you find the first position and the last position"
+    },
+    {
+      "start": 245.449,
+      "duration": 0,
+      "text": "the first position and the last position"
+    },
+    {
+      "start": 245.459,
+      "duration": 0,
+      "text": "the first position and the last position if you ask me very simple listen to me"
+    },
+    {
+      "start": 248.21,
+      "duration": 0,
+      "text": "if you ask me very simple listen to me"
+    },
+    {
+      "start": 248.22,
+      "duration": 0,
+      "text": "if you ask me very simple listen to me and listen to me carefully I'm bringing"
+    },
+    {
+      "start": 250.13,
+      "duration": 0,
+      "text": "and listen to me carefully I'm bringing"
+    },
+    {
+      "start": 250.14,
+      "duration": 0,
+      "text": "and listen to me carefully I'm bringing up the binary search algorithm right by"
+    },
+    {
+      "start": 252.53,
+      "duration": 0,
+      "text": "up the binary search algorithm right by"
+    },
+    {
+      "start": 252.54,
+      "duration": 0,
+      "text": "up the binary search algorithm right by now all of your experts are this"
+    },
+    {
+      "start": 254.21,
+      "duration": 0,
+      "text": "now all of your experts are this"
+    },
+    {
+      "start": 254.22,
+      "duration": 0,
+      "text": "now all of your experts are this algorithm what I will do is I'm going to"
+    },
+    {
+      "start": 257.629,
+      "duration": 0,
+      "text": "algorithm what I will do is I'm going to"
+    },
+    {
+      "start": 257.639,
+      "duration": 0,
+      "text": "algorithm what I will do is I'm going to create one array called as result and"
+    },
+    {
+      "start": 260.689,
+      "duration": 0,
+      "text": "create one array called as result and"
+    },
+    {
+      "start": 260.699,
+      "duration": 0,
+      "text": "create one array called as result and its size is going to be two it's an"
+    },
+    {
+      "start": 262.43,
+      "duration": 0,
+      "text": "its size is going to be two it's an"
+    },
+    {
+      "start": 262.44,
+      "duration": 0,
+      "text": "its size is going to be two it's an integer I am going to initialize this"
+    },
+    {
+      "start": 265.67,
+      "duration": 0,
+      "text": "integer I am going to initialize this"
+    },
+    {
+      "start": 265.68,
+      "duration": 0,
+      "text": "integer I am going to initialize this array with with minus 1. so on zeroth"
+    },
+    {
+      "start": 268.909,
+      "duration": 0,
+      "text": "array with with minus 1. so on zeroth"
+    },
+    {
+      "start": 268.919,
+      "duration": 0,
+      "text": "array with with minus 1. so on zeroth index also minus one first index also"
+    },
+    {
+      "start": 270.71,
+      "duration": 0,
+      "text": "index also minus one first index also"
+    },
+    {
+      "start": 270.72,
+      "duration": 0,
+      "text": "index also minus one first index also minus one why if you ask me ultimately"
+    },
+    {
+      "start": 273.71,
+      "duration": 0,
+      "text": "minus one why if you ask me ultimately"
+    },
+    {
+      "start": 273.72,
+      "duration": 0,
+      "text": "minus one why if you ask me ultimately this zeroth index should contain the"
+    },
+    {
+      "start": 276.53,
+      "duration": 0,
+      "text": "this zeroth index should contain the"
+    },
+    {
+      "start": 276.54,
+      "duration": 0,
+      "text": "this zeroth index should contain the first position this first index should"
+    },
+    {
+      "start": 279.35,
+      "duration": 0,
+      "text": "first position this first index should"
+    },
+    {
+      "start": 279.36,
+      "duration": 0,
+      "text": "first position this first index should contain the last position of my target"
+    },
+    {
+      "start": 281.57,
+      "duration": 0,
+      "text": "contain the last position of my target"
+    },
+    {
+      "start": 281.58,
+      "duration": 0,
+      "text": "contain the last position of my target element initially I'm making it as minus"
+    },
+    {
+      "start": 283.85,
+      "duration": 0,
+      "text": "element initially I'm making it as minus"
+    },
+    {
+      "start": 283.86,
+      "duration": 0,
+      "text": "element initially I'm making it as minus one now parable"
+    },
+    {
+      "start": 285.409,
+      "duration": 0,
+      "text": "one now parable"
+    },
+    {
+      "start": 285.419,
+      "duration": 0,
+      "text": "one now parable now we have arrived at binary search see"
+    },
+    {
+      "start": 288.469,
+      "duration": 0,
+      "text": "now we have arrived at binary search see"
+    },
+    {
+      "start": 288.479,
+      "duration": 0,
+      "text": "now we have arrived at binary search see what I will do I am bringing up the"
+    },
+    {
+      "start": 290.33,
+      "duration": 0,
+      "text": "what I will do I am bringing up the"
+    },
+    {
+      "start": 290.34000000000003,
+      "duration": 0,
+      "text": "what I will do I am bringing up the table my research means this is the low"
+    },
+    {
+      "start": 293.749,
+      "duration": 0,
+      "text": "table my research means this is the low"
+    },
+    {
+      "start": 293.759,
+      "duration": 0,
+      "text": "table my research means this is the low that is the high value first index last"
+    },
+    {
+      "start": 295.85,
+      "duration": 0,
+      "text": "that is the high value first index last"
+    },
+    {
+      "start": 295.86,
+      "duration": 0,
+      "text": "that is the high value first index last index then I'll calculate mid right so 0"
+    },
+    {
+      "start": 298.909,
+      "duration": 0,
+      "text": "index then I'll calculate mid right so 0"
+    },
+    {
+      "start": 298.919,
+      "duration": 0,
+      "text": "index then I'll calculate mid right so 0 plus 9 divided by 2 is 4 so it will come"
+    },
+    {
+      "start": 301.85,
+      "duration": 0,
+      "text": "plus 9 divided by 2 is 4 so it will come"
+    },
+    {
+      "start": 301.86,
+      "duration": 0,
+      "text": "plus 9 divided by 2 is 4 so it will come at the fourth position what is the"
+    },
+    {
+      "start": 303.23,
+      "duration": 0,
+      "text": "at the fourth position what is the"
+    },
+    {
+      "start": 303.24,
+      "duration": 0,
+      "text": "at the fourth position what is the element at the fourth position is it"
+    },
+    {
+      "start": 304.61,
+      "duration": 0,
+      "text": "element at the fourth position is it"
+    },
+    {
+      "start": 304.62,
+      "duration": 0,
+      "text": "element at the fourth position is it equal to Target Yes Yes means this"
+    },
+    {
+      "start": 306.59,
+      "duration": 0,
+      "text": "equal to Target Yes Yes means this"
+    },
+    {
+      "start": 306.6,
+      "duration": 0,
+      "text": "equal to Target Yes Yes means this condition will be true if it comes"
+    },
+    {
+      "start": 308.93,
+      "duration": 0,
+      "text": "condition will be true if it comes"
+    },
+    {
+      "start": 308.94,
+      "duration": 0,
+      "text": "condition will be true if it comes inside and returning mid if I return it"
+    },
+    {
+      "start": 311.749,
+      "duration": 0,
+      "text": "inside and returning mid if I return it"
+    },
+    {
+      "start": 311.759,
+      "duration": 0,
+      "text": "inside and returning mid if I return it yes I'll get the position of 4 but that"
+    },
+    {
+      "start": 314.21,
+      "duration": 0,
+      "text": "yes I'll get the position of 4 but that"
+    },
+    {
+      "start": 314.22,
+      "duration": 0,
+      "text": "yes I'll get the position of 4 but that is neither the first index nor the last"
+    },
+    {
+      "start": 317.45,
+      "duration": 0,
+      "text": "is neither the first index nor the last"
+    },
+    {
+      "start": 317.46,
+      "duration": 0,
+      "text": "is neither the first index nor the last index neither the first position nor the"
+    },
+    {
+      "start": 320.81,
+      "duration": 0,
+      "text": "index neither the first position nor the"
+    },
+    {
+      "start": 320.82,
+      "duration": 0,
+      "text": "index neither the first position nor the last position"
+    },
+    {
+      "start": 322.07,
+      "duration": 0,
+      "text": "last position"
+    },
+    {
+      "start": 322.08,
+      "duration": 0,
+      "text": "last position but this allows me to find the food"
+    },
+    {
+      "start": 325.61,
+      "duration": 0,
+      "text": "but this allows me to find the food"
+    },
+    {
+      "start": 325.62,
+      "duration": 0,
+      "text": "but this allows me to find the food now how am I going to modify this code"
+    },
+    {
+      "start": 329.15,
+      "duration": 0,
+      "text": "now how am I going to modify this code"
+    },
+    {
+      "start": 329.16,
+      "duration": 0,
+      "text": "now how am I going to modify this code such that from here I come to the first"
+    },
+    {
+      "start": 332.689,
+      "duration": 0,
+      "text": "such that from here I come to the first"
+    },
+    {
+      "start": 332.699,
+      "duration": 0,
+      "text": "such that from here I come to the first index of 4. very very simple listen to"
+    },
+    {
+      "start": 337.43,
+      "duration": 0,
+      "text": "index of 4. very very simple listen to"
+    },
+    {
+      "start": 337.44,
+      "duration": 0,
+      "text": "index of 4. very very simple listen to me carefully and understand the changes"
+    },
+    {
+      "start": 339.65,
+      "duration": 0,
+      "text": "me carefully and understand the changes"
+    },
+    {
+      "start": 339.65999999999997,
+      "duration": 0,
+      "text": "me carefully and understand the changes that I am going to make my friend what I"
+    },
+    {
+      "start": 341.87,
+      "duration": 0,
+      "text": "that I am going to make my friend what I"
+    },
+    {
+      "start": 341.88,
+      "duration": 0,
+      "text": "that I am going to make my friend what I will tell is Hey listen the moment you"
+    },
+    {
+      "start": 345.17,
+      "duration": 0,
+      "text": "will tell is Hey listen the moment you"
+    },
+    {
+      "start": 345.18,
+      "duration": 0,
+      "text": "will tell is Hey listen the moment you find the target element here I've called"
+    },
+    {
+      "start": 347.39,
+      "duration": 0,
+      "text": "find the target element here I've called"
+    },
+    {
+      "start": 347.4,
+      "duration": 0,
+      "text": "find the target element here I've called it as key key is nothing but the target"
+    },
+    {
+      "start": 348.95,
+      "duration": 0,
+      "text": "it as key key is nothing but the target"
+    },
+    {
+      "start": 348.96,
+      "duration": 0,
+      "text": "it as key key is nothing but the target the moment you find the target element"
+    },
+    {
+      "start": 350.749,
+      "duration": 0,
+      "text": "the moment you find the target element"
+    },
+    {
+      "start": 350.759,
+      "duration": 0,
+      "text": "the moment you find the target element what you do is assume that wherever mid"
+    },
+    {
+      "start": 354.95,
+      "duration": 0,
+      "text": "what you do is assume that wherever mid"
+    },
+    {
+      "start": 354.96,
+      "duration": 0,
+      "text": "what you do is assume that wherever mid is that is the first position I will"
+    },
+    {
+      "start": 357.71,
+      "duration": 0,
+      "text": "is that is the first position I will"
+    },
+    {
+      "start": 357.72,
+      "duration": 0,
+      "text": "is that is the first position I will assume so if it is the first position I"
+    },
+    {
+      "start": 360.59,
+      "duration": 0,
+      "text": "assume so if it is the first position I"
+    },
+    {
+      "start": 360.6,
+      "duration": 0,
+      "text": "assume so if it is the first position I must be storing it here"
+    },
+    {
+      "start": 362.33,
+      "duration": 0,
+      "text": "must be storing it here"
+    },
+    {
+      "start": 362.34,
+      "duration": 0,
+      "text": "must be storing it here so how will you do it sir like this I'll"
+    },
+    {
+      "start": 364.55,
+      "duration": 0,
+      "text": "so how will you do it sir like this I'll"
+    },
+    {
+      "start": 364.56,
+      "duration": 0,
+      "text": "so how will you do it sir like this I'll tell you whatever is there in mid please"
+    },
+    {
+      "start": 367.73,
+      "duration": 0,
+      "text": "tell you whatever is there in mid please"
+    },
+    {
+      "start": 367.74,
+      "duration": 0,
+      "text": "tell you whatever is there in mid please store it inside result of zero"
+    },
+    {
+      "start": 371.45,
+      "duration": 0,
+      "text": "store it inside result of zero"
+    },
+    {
+      "start": 371.46,
+      "duration": 0,
+      "text": "store it inside result of zero if I do this what will be there in"
+    },
+    {
+      "start": 374.15,
+      "duration": 0,
+      "text": "if I do this what will be there in"
+    },
+    {
+      "start": 374.16,
+      "duration": 0,
+      "text": "if I do this what will be there in result of 0 is nothing but mid value"
+    },
+    {
+      "start": 376.55,
+      "duration": 0,
+      "text": "result of 0 is nothing but mid value"
+    },
+    {
+      "start": 376.56,
+      "duration": 0,
+      "text": "result of 0 is nothing but mid value which is 4 it is going to be 4. any"
+    },
+    {
+      "start": 379.07,
+      "duration": 0,
+      "text": "which is 4 it is going to be 4. any"
+    },
+    {
+      "start": 379.08,
+      "duration": 0,
+      "text": "which is 4 it is going to be 4. any confusion till this point of time yes"
+    },
+    {
+      "start": 381.23,
+      "duration": 0,
+      "text": "confusion till this point of time yes"
+    },
+    {
+      "start": 381.24,
+      "duration": 0,
+      "text": "confusion till this point of time yes sir we understood next what you may ask"
+    },
+    {
+      "start": 383.689,
+      "duration": 0,
+      "text": "sir we understood next what you may ask"
+    },
+    {
+      "start": 383.699,
+      "duration": 0,
+      "text": "sir we understood next what you may ask next what if you ask me please"
+    },
+    {
+      "start": 385.55,
+      "duration": 0,
+      "text": "next what if you ask me please"
+    },
+    {
+      "start": 385.56,
+      "duration": 0,
+      "text": "next what if you ask me please understand if really if really this is"
+    },
+    {
+      "start": 389.21,
+      "duration": 0,
+      "text": "understand if really if really this is"
+    },
+    {
+      "start": 389.22,
+      "duration": 0,
+      "text": "understand if really if really this is not the first occurrence then tell me"
+    },
+    {
+      "start": 391.73,
+      "duration": 0,
+      "text": "not the first occurrence then tell me"
+    },
+    {
+      "start": 391.74,
+      "duration": 0,
+      "text": "not the first occurrence then tell me even the first occurrence come to the"
+    },
+    {
+      "start": 393.59000000000003,
+      "duration": 0,
+      "text": "even the first occurrence come to the"
+    },
+    {
+      "start": 393.6,
+      "duration": 0,
+      "text": "even the first occurrence come to the right side or when the first occurrence"
+    },
+    {
+      "start": 395.689,
+      "duration": 0,
+      "text": "right side or when the first occurrence"
+    },
+    {
+      "start": 395.699,
+      "duration": 0,
+      "text": "right side or when the first occurrence come to the left side would all of you"
+    },
+    {
+      "start": 397.909,
+      "duration": 0,
+      "text": "come to the left side would all of you"
+    },
+    {
+      "start": 397.919,
+      "duration": 0,
+      "text": "come to the left side would all of you agree that if this is not the first"
+    },
+    {
+      "start": 399.469,
+      "duration": 0,
+      "text": "agree that if this is not the first"
+    },
+    {
+      "start": 399.479,
+      "duration": 0,
+      "text": "agree that if this is not the first occurrence first occurrence will only"
+    },
+    {
+      "start": 401.029,
+      "duration": 0,
+      "text": "occurrence first occurrence will only"
+    },
+    {
+      "start": 401.039,
+      "duration": 0,
+      "text": "occurrence first occurrence will only come to the left will only come to the"
+    },
+    {
+      "start": 402.59000000000003,
+      "duration": 0,
+      "text": "come to the left will only come to the"
+    },
+    {
+      "start": 402.6,
+      "duration": 0,
+      "text": "come to the left will only come to the left so now I am assuming that hey there"
+    },
+    {
+      "start": 405.529,
+      "duration": 0,
+      "text": "left so now I am assuming that hey there"
+    },
+    {
+      "start": 405.539,
+      "duration": 0,
+      "text": "left so now I am assuming that hey there could be more Force to the left so now I"
+    },
+    {
+      "start": 409.01,
+      "duration": 0,
+      "text": "could be more Force to the left so now I"
+    },
+    {
+      "start": 409.02,
+      "duration": 0,
+      "text": "could be more Force to the left so now I want to again perform by my research but"
+    },
+    {
+      "start": 412.61,
+      "duration": 0,
+      "text": "want to again perform by my research but"
+    },
+    {
+      "start": 412.62,
+      "duration": 0,
+      "text": "want to again perform by my research but from mid minus 1 to low or low till mid"
+    },
+    {
+      "start": 416.689,
+      "duration": 0,
+      "text": "from mid minus 1 to low or low till mid"
+    },
+    {
+      "start": 416.699,
+      "duration": 0,
+      "text": "from mid minus 1 to low or low till mid minus one so if I want to do search till"
+    },
+    {
+      "start": 418.969,
+      "duration": 0,
+      "text": "minus one so if I want to do search till"
+    },
+    {
+      "start": 418.979,
+      "duration": 0,
+      "text": "minus one so if I want to do search till here should I adjust slow or should I"
+    },
+    {
+      "start": 420.409,
+      "duration": 0,
+      "text": "here should I adjust slow or should I"
+    },
+    {
+      "start": 420.419,
+      "duration": 0,
+      "text": "here should I adjust slow or should I adjust high I should adjust high and"
+    },
+    {
+      "start": 421.909,
+      "duration": 0,
+      "text": "adjust high I should adjust high and"
+    },
+    {
+      "start": 421.919,
+      "duration": 0,
+      "text": "adjust high I should adjust high and bring it here how will you bring it here"
+    },
+    {
+      "start": 423.59,
+      "duration": 0,
+      "text": "bring it here how will you bring it here"
+    },
+    {
+      "start": 423.6,
+      "duration": 0,
+      "text": "bring it here how will you bring it here sir very simple I will tell high is"
+    },
+    {
+      "start": 426.529,
+      "duration": 0,
+      "text": "sir very simple I will tell high is"
+    },
+    {
+      "start": 426.539,
+      "duration": 0,
+      "text": "sir very simple I will tell high is equal to Mid minus that's it that's it"
+    },
+    {
+      "start": 431.33,
+      "duration": 0,
+      "text": "equal to Mid minus that's it that's it"
+    },
+    {
+      "start": 431.34,
+      "duration": 0,
+      "text": "equal to Mid minus that's it that's it the moment I do this now high value is"
+    },
+    {
+      "start": 435.65,
+      "duration": 0,
+      "text": "the moment I do this now high value is"
+    },
+    {
+      "start": 435.66,
+      "duration": 0,
+      "text": "the moment I do this now high value is going to be updated and it will come"
+    },
+    {
+      "start": 437.99,
+      "duration": 0,
+      "text": "going to be updated and it will come"
+    },
+    {
+      "start": 438.0,
+      "duration": 0,
+      "text": "going to be updated and it will come here it will come here"
+    },
+    {
+      "start": 440.39,
+      "duration": 0,
+      "text": "here it will come here"
+    },
+    {
+      "start": 440.4,
+      "duration": 0,
+      "text": "here it will come here any confusion same thing is what I'm"
+    },
+    {
+      "start": 442.79,
+      "duration": 0,
+      "text": "any confusion same thing is what I'm"
+    },
+    {
+      "start": 442.8,
+      "duration": 0,
+      "text": "any confusion same thing is what I'm showing high value is going to be 3 low"
+    },
+    {
+      "start": 445.61,
+      "duration": 0,
+      "text": "showing high value is going to be 3 low"
+    },
+    {
+      "start": 445.62,
+      "duration": 0,
+      "text": "showing high value is going to be 3 low value will be the same"
+    },
+    {
+      "start": 447.29,
+      "duration": 0,
+      "text": "value will be the same"
+    },
+    {
+      "start": 447.3,
+      "duration": 0,
+      "text": "value will be the same again you are within a loop you will"
+    },
+    {
+      "start": 449.39,
+      "duration": 0,
+      "text": "again you are within a loop you will"
+    },
+    {
+      "start": 449.4,
+      "duration": 0,
+      "text": "again you are within a loop you will find mid so 0 plus 3 is 3 3 divided by 2"
+    },
+    {
+      "start": 453.409,
+      "duration": 0,
+      "text": "find mid so 0 plus 3 is 3 3 divided by 2"
+    },
+    {
+      "start": 453.419,
+      "duration": 0,
+      "text": "find mid so 0 plus 3 is 3 3 divided by 2 is 1 which means mid is now going to"
+    },
+    {
+      "start": 457.07,
+      "duration": 0,
+      "text": "is 1 which means mid is now going to"
+    },
+    {
+      "start": 457.08,
+      "duration": 0,
+      "text": "is 1 which means mid is now going to come to the first position"
+    },
+    {
+      "start": 459.05,
+      "duration": 0,
+      "text": "come to the first position"
+    },
+    {
+      "start": 459.06,
+      "duration": 0,
+      "text": "come to the first position is it equal to the Target or the key yes"
+    },
+    {
+      "start": 462.05,
+      "duration": 0,
+      "text": "is it equal to the Target or the key yes"
+    },
+    {
+      "start": 462.06,
+      "duration": 0,
+      "text": "is it equal to the Target or the key yes it is it is also four if it is 4 then I"
+    },
+    {
+      "start": 465.83,
+      "duration": 0,
+      "text": "it is it is also four if it is 4 then I"
+    },
+    {
+      "start": 465.84000000000003,
+      "duration": 0,
+      "text": "it is it is also four if it is 4 then I will assume that is the first position I"
+    },
+    {
+      "start": 467.93,
+      "duration": 0,
+      "text": "will assume that is the first position I"
+    },
+    {
+      "start": 467.94,
+      "duration": 0,
+      "text": "will assume that is the first position I will assume and how will you concretize"
+    },
+    {
+      "start": 471.05,
+      "duration": 0,
+      "text": "will assume and how will you concretize"
+    },
+    {
+      "start": 471.06,
+      "duration": 0,
+      "text": "will assume and how will you concretize your assumption or how will you store"
+    },
+    {
+      "start": 472.37,
+      "duration": 0,
+      "text": "your assumption or how will you store"
+    },
+    {
+      "start": 472.38,
+      "duration": 0,
+      "text": "your assumption or how will you store your assumption by storing the mid index"
+    },
+    {
+      "start": 474.65,
+      "duration": 0,
+      "text": "your assumption by storing the mid index"
+    },
+    {
+      "start": 474.65999999999997,
+      "duration": 0,
+      "text": "your assumption by storing the mid index in result of zero because this is"
+    },
+    {
+      "start": 476.39,
+      "duration": 0,
+      "text": "in result of zero because this is"
+    },
+    {
+      "start": 476.4,
+      "duration": 0,
+      "text": "in result of zero because this is reserved for the first position and you"
+    },
+    {
+      "start": 478.30899999999997,
+      "duration": 0,
+      "text": "reserved for the first position and you"
+    },
+    {
+      "start": 478.319,
+      "duration": 0,
+      "text": "reserved for the first position and you know what is mid one store it inside"
+    },
+    {
+      "start": 480.589,
+      "duration": 0,
+      "text": "know what is mid one store it inside"
+    },
+    {
+      "start": 480.599,
+      "duration": 0,
+      "text": "know what is mid one store it inside zero which means this was 4 but now it"
+    },
+    {
+      "start": 483.95,
+      "duration": 0,
+      "text": "zero which means this was 4 but now it"
+    },
+    {
+      "start": 483.96,
+      "duration": 0,
+      "text": "zero which means this was 4 but now it is going to become 1. again I don't know"
+    },
+    {
+      "start": 487.37,
+      "duration": 0,
+      "text": "is going to become 1. again I don't know"
+    },
+    {
+      "start": 487.38,
+      "duration": 0,
+      "text": "is going to become 1. again I don't know whether that is the first position so"
+    },
+    {
+      "start": 489.17,
+      "duration": 0,
+      "text": "whether that is the first position so"
+    },
+    {
+      "start": 489.18,
+      "duration": 0,
+      "text": "whether that is the first position so what I would like to do is I would like"
+    },
+    {
+      "start": 490.73,
+      "duration": 0,
+      "text": "what I would like to do is I would like"
+    },
+    {
+      "start": 490.74,
+      "duration": 0,
+      "text": "what I would like to do is I would like to again look to the left"
+    },
+    {
+      "start": 493.309,
+      "duration": 0,
+      "text": "to again look to the left"
+    },
+    {
+      "start": 493.319,
+      "duration": 0,
+      "text": "to again look to the left if I have to look to the left then low"
+    },
+    {
+      "start": 495.589,
+      "duration": 0,
+      "text": "if I have to look to the left then low"
+    },
+    {
+      "start": 495.599,
+      "duration": 0,
+      "text": "if I have to look to the left then low will be wherever it is but high should"
+    },
+    {
+      "start": 498.23,
+      "duration": 0,
+      "text": "will be wherever it is but high should"
+    },
+    {
+      "start": 498.24,
+      "duration": 0,
+      "text": "will be wherever it is but high should be brought one step behind mid after"
+    },
+    {
+      "start": 501.71,
+      "duration": 0,
+      "text": "be brought one step behind mid after"
+    },
+    {
+      "start": 501.72,
+      "duration": 0,
+      "text": "be brought one step behind mid after able to take one step behind me if I do"
+    },
+    {
+      "start": 504.29,
+      "duration": 0,
+      "text": "able to take one step behind me if I do"
+    },
+    {
+      "start": 504.3,
+      "duration": 0,
+      "text": "able to take one step behind me if I do that that high is equal to Mid minus 1"
+    },
+    {
+      "start": 506.809,
+      "duration": 0,
+      "text": "that that high is equal to Mid minus 1"
+    },
+    {
+      "start": 506.819,
+      "duration": 0,
+      "text": "that that high is equal to Mid minus 1 that is what I am also showing here high"
+    },
+    {
+      "start": 508.969,
+      "duration": 0,
+      "text": "that is what I am also showing here high"
+    },
+    {
+      "start": 508.979,
+      "duration": 0,
+      "text": "that is what I am also showing here high value was 3 so it is going to become mid"
+    },
+    {
+      "start": 511.61,
+      "duration": 0,
+      "text": "value was 3 so it is going to become mid"
+    },
+    {
+      "start": 511.62,
+      "duration": 0,
+      "text": "value was 3 so it is going to become mid minus 1 so 1 minus 1 is 0 lower remains"
+    },
+    {
+      "start": 514.79,
+      "duration": 0,
+      "text": "minus 1 so 1 minus 1 is 0 lower remains"
+    },
+    {
+      "start": 514.8,
+      "duration": 0,
+      "text": "minus 1 so 1 minus 1 is 0 lower remains as it is which means both high and low"
+    },
+    {
+      "start": 517.79,
+      "duration": 0,
+      "text": "as it is which means both high and low"
+    },
+    {
+      "start": 517.8,
+      "duration": 0,
+      "text": "as it is which means both high and low are going to be in the same position and"
+    },
+    {
+      "start": 519.949,
+      "duration": 0,
+      "text": "are going to be in the same position and"
+    },
+    {
+      "start": 519.9590000000001,
+      "duration": 0,
+      "text": "are going to be in the same position and if you calculate mid also will be in the"
+    },
+    {
+      "start": 522.35,
+      "duration": 0,
+      "text": "if you calculate mid also will be in the"
+    },
+    {
+      "start": 522.36,
+      "duration": 0,
+      "text": "if you calculate mid also will be in the same position check if in case it is"
+    },
+    {
+      "start": 524.449,
+      "duration": 0,
+      "text": "same position check if in case it is"
+    },
+    {
+      "start": 524.4590000000001,
+      "duration": 0,
+      "text": "same position check if in case it is equal to the key or it is not equal to"
+    },
+    {
+      "start": 526.19,
+      "duration": 0,
+      "text": "equal to the key or it is not equal to"
+    },
+    {
+      "start": 526.2,
+      "duration": 0,
+      "text": "equal to the key or it is not equal to the key not equal to the Target if it is"
+    },
+    {
+      "start": 528.35,
+      "duration": 0,
+      "text": "the key not equal to the Target if it is"
+    },
+    {
+      "start": 528.36,
+      "duration": 0,
+      "text": "the key not equal to the Target if it is not equal to the Target check if in case"
+    },
+    {
+      "start": 530.57,
+      "duration": 0,
+      "text": "not equal to the Target check if in case"
+    },
+    {
+      "start": 530.58,
+      "duration": 0,
+      "text": "not equal to the Target check if in case the key is lesser than the mid element"
+    },
+    {
+      "start": 533.269,
+      "duration": 0,
+      "text": "the key is lesser than the mid element"
+    },
+    {
+      "start": 533.279,
+      "duration": 0,
+      "text": "the key is lesser than the mid element is it lesser than the mid Element no it"
+    },
+    {
+      "start": 535.73,
+      "duration": 0,
+      "text": "is it lesser than the mid Element no it"
+    },
+    {
+      "start": 535.74,
+      "duration": 0,
+      "text": "is it lesser than the mid Element no it is greater if it is greater than the"
+    },
+    {
+      "start": 537.65,
+      "duration": 0,
+      "text": "is greater if it is greater than the"
+    },
+    {
+      "start": 537.66,
+      "duration": 0,
+      "text": "is greater if it is greater than the middle element according to binary"
+    },
+    {
+      "start": 539.09,
+      "duration": 0,
+      "text": "middle element according to binary"
+    },
+    {
+      "start": 539.1,
+      "duration": 0,
+      "text": "middle element according to binary search I am not going to adjust low what"
+    },
+    {
+      "start": 543.17,
+      "duration": 0,
+      "text": "search I am not going to adjust low what"
+    },
+    {
+      "start": 543.18,
+      "duration": 0,
+      "text": "search I am not going to adjust low what I am going to adjust is high I hope"
+    },
+    {
+      "start": 545.75,
+      "duration": 0,
+      "text": "I am going to adjust is high I hope"
+    },
+    {
+      "start": 545.76,
+      "duration": 0,
+      "text": "I am going to adjust is high I hope you're able to think which means what is"
+    },
+    {
+      "start": 547.61,
+      "duration": 0,
+      "text": "you're able to think which means what is"
+    },
+    {
+      "start": 547.62,
+      "duration": 0,
+      "text": "you're able to think which means what is going to happen is high or sorry if it"
+    },
+    {
+      "start": 551.509,
+      "duration": 0,
+      "text": "going to happen is high or sorry if it"
+    },
+    {
+      "start": 551.519,
+      "duration": 0,
+      "text": "going to happen is high or sorry if it is greater after just low so what is low"
+    },
+    {
+      "start": 553.85,
+      "duration": 0,
+      "text": "is greater after just low so what is low"
+    },
+    {
+      "start": 553.86,
+      "duration": 0,
+      "text": "is greater after just low so what is low going to be mid plus 1 mid plus 1 which"
+    },
+    {
+      "start": 557.509,
+      "duration": 0,
+      "text": "going to be mid plus 1 mid plus 1 which"
+    },
+    {
+      "start": 557.519,
+      "duration": 0,
+      "text": "going to be mid plus 1 mid plus 1 which means like this"
+    },
+    {
+      "start": 559.91,
+      "duration": 0,
+      "text": "means like this"
+    },
+    {
+      "start": 559.92,
+      "duration": 0,
+      "text": "means like this low value is going to become mid plus 1"
+    },
+    {
+      "start": 562.79,
+      "duration": 0,
+      "text": "low value is going to become mid plus 1"
+    },
+    {
+      "start": 562.8,
+      "duration": 0,
+      "text": "low value is going to become mid plus 1 it will come here that's what I am also"
+    },
+    {
+      "start": 564.23,
+      "duration": 0,
+      "text": "it will come here that's what I am also"
+    },
+    {
+      "start": 564.24,
+      "duration": 0,
+      "text": "it will come here that's what I am also showing you video Zero the value is mid"
+    },
+    {
+      "start": 565.85,
+      "duration": 0,
+      "text": "showing you video Zero the value is mid"
+    },
+    {
+      "start": 565.86,
+      "duration": 0,
+      "text": "showing you video Zero the value is mid plus one one high value Remains the Same"
+    },
+    {
+      "start": 568.67,
+      "duration": 0,
+      "text": "plus one one high value Remains the Same"
+    },
+    {
+      "start": 568.68,
+      "duration": 0,
+      "text": "plus one one high value Remains the Same for the first time ever lowers become"
+    },
+    {
+      "start": 570.829,
+      "duration": 0,
+      "text": "for the first time ever lowers become"
+    },
+    {
+      "start": 570.8389999999999,
+      "duration": 0,
+      "text": "for the first time ever lowers become greater than high and that is your"
+    },
+    {
+      "start": 572.329,
+      "duration": 0,
+      "text": "greater than high and that is your"
+    },
+    {
+      "start": 572.3389999999999,
+      "duration": 0,
+      "text": "greater than high and that is your termination condition"
+    },
+    {
+      "start": 573.71,
+      "duration": 0,
+      "text": "termination condition"
+    },
+    {
+      "start": 573.72,
+      "duration": 0,
+      "text": "termination condition so you will come out of the loop when"
+    },
+    {
+      "start": 575.87,
+      "duration": 0,
+      "text": "so you will come out of the loop when"
+    },
+    {
+      "start": 575.88,
+      "duration": 0,
+      "text": "so you will come out of the loop when you come out of the loop ultimately what"
+    },
+    {
+      "start": 578.75,
+      "duration": 0,
+      "text": "you come out of the loop ultimately what"
+    },
+    {
+      "start": 578.76,
+      "duration": 0,
+      "text": "you come out of the loop ultimately what has happened in result of zero I have a"
+    },
+    {
+      "start": 581.87,
+      "duration": 0,
+      "text": "has happened in result of zero I have a"
+    },
+    {
+      "start": 581.88,
+      "duration": 0,
+      "text": "has happened in result of zero I have a value one and one is the starting"
+    },
+    {
+      "start": 585.17,
+      "duration": 0,
+      "text": "value one and one is the starting"
+    },
+    {
+      "start": 585.18,
+      "duration": 0,
+      "text": "value one and one is the starting position of four so I found my target"
+    },
+    {
+      "start": 587.93,
+      "duration": 0,
+      "text": "position of four so I found my target"
+    },
+    {
+      "start": 587.94,
+      "duration": 0,
+      "text": "position of four so I found my target starting position beautiful did all of"
+    },
+    {
+      "start": 591.05,
+      "duration": 0,
+      "text": "starting position beautiful did all of"
+    },
+    {
+      "start": 591.06,
+      "duration": 0,
+      "text": "starting position beautiful did all of you understand but the question"
+    },
+    {
+      "start": 592.73,
+      "duration": 0,
+      "text": "you understand but the question"
+    },
+    {
+      "start": 592.74,
+      "duration": 0,
+      "text": "you understand but the question ultimately is not only to find the"
+    },
+    {
+      "start": 594.59,
+      "duration": 0,
+      "text": "ultimately is not only to find the"
+    },
+    {
+      "start": 594.6,
+      "duration": 0,
+      "text": "ultimately is not only to find the target position starting positions also"
+    },
+    {
+      "start": 596.93,
+      "duration": 0,
+      "text": "target position starting positions also"
+    },
+    {
+      "start": 596.94,
+      "duration": 0,
+      "text": "target position starting positions also to find the ending position or last"
+    },
+    {
+      "start": 598.49,
+      "duration": 0,
+      "text": "to find the ending position or last"
+    },
+    {
+      "start": 598.5,
+      "duration": 0,
+      "text": "to find the ending position or last position that is what this first index"
+    },
+    {
+      "start": 600.29,
+      "duration": 0,
+      "text": "position that is what this first index"
+    },
+    {
+      "start": 600.3,
+      "duration": 0,
+      "text": "position that is what this first index was that is still minus one so what I"
+    },
+    {
+      "start": 603.05,
+      "duration": 0,
+      "text": "was that is still minus one so what I"
+    },
+    {
+      "start": 603.06,
+      "duration": 0,
+      "text": "was that is still minus one so what I will do now is I've come out of this"
+    },
+    {
+      "start": 605.389,
+      "duration": 0,
+      "text": "will do now is I've come out of this"
+    },
+    {
+      "start": 605.399,
+      "duration": 0,
+      "text": "will do now is I've come out of this Loop and I'm going to write one more"
+    },
+    {
+      "start": 608.269,
+      "duration": 0,
+      "text": "Loop and I'm going to write one more"
+    },
+    {
+      "start": 608.279,
+      "duration": 0,
+      "text": "Loop and I'm going to write one more Loop so I'm going to remove all the"
+    },
+    {
+      "start": 610.73,
+      "duration": 0,
+      "text": "Loop so I'm going to remove all the"
+    },
+    {
+      "start": 610.74,
+      "duration": 0,
+      "text": "Loop so I'm going to remove all the values here I am going to readjust slow"
+    },
+    {
+      "start": 613.07,
+      "duration": 0,
+      "text": "values here I am going to readjust slow"
+    },
+    {
+      "start": 613.08,
+      "duration": 0,
+      "text": "values here I am going to readjust slow readjust height bring and so that's what"
+    },
+    {
+      "start": 615.65,
+      "duration": 0,
+      "text": "readjust height bring and so that's what"
+    },
+    {
+      "start": 615.66,
+      "duration": 0,
+      "text": "readjust height bring and so that's what I'm telling L is equal to 0 H is equal"
+    },
+    {
+      "start": 617.57,
+      "duration": 0,
+      "text": "I'm telling L is equal to 0 H is equal"
+    },
+    {
+      "start": 617.58,
+      "duration": 0,
+      "text": "I'm telling L is equal to 0 H is equal to length of a minus 1 and mid initially"
+    },
+    {
+      "start": 619.91,
+      "duration": 0,
+      "text": "to length of a minus 1 and mid initially"
+    },
+    {
+      "start": 619.92,
+      "duration": 0,
+      "text": "to length of a minus 1 and mid initially will be zero okay again I'm"
+    },
+    {
+      "start": 621.65,
+      "duration": 0,
+      "text": "will be zero okay again I'm"
+    },
+    {
+      "start": 621.66,
+      "duration": 0,
+      "text": "will be zero okay again I'm reinitializing them"
+    },
+    {
+      "start": 623.15,
+      "duration": 0,
+      "text": "reinitializing them"
+    },
+    {
+      "start": 623.16,
+      "duration": 0,
+      "text": "reinitializing them this time what I will do is I will again"
+    },
+    {
+      "start": 625.55,
+      "duration": 0,
+      "text": "this time what I will do is I will again"
+    },
+    {
+      "start": 625.56,
+      "duration": 0,
+      "text": "this time what I will do is I will again apply binary list when I apply binary"
+    },
+    {
+      "start": 627.41,
+      "duration": 0,
+      "text": "apply binary list when I apply binary"
+    },
+    {
+      "start": 627.42,
+      "duration": 0,
+      "text": "apply binary list when I apply binary search First Time Low zero high is 9 mid"
+    },
+    {
+      "start": 630.71,
+      "duration": 0,
+      "text": "search First Time Low zero high is 9 mid"
+    },
+    {
+      "start": 630.72,
+      "duration": 0,
+      "text": "search First Time Low zero high is 9 mid becomes 4 great is that equal to the"
+    },
+    {
+      "start": 633.47,
+      "duration": 0,
+      "text": "becomes 4 great is that equal to the"
+    },
+    {
+      "start": 633.48,
+      "duration": 0,
+      "text": "becomes 4 great is that equal to the Target is the key equal is the key equal"
+    },
+    {
+      "start": 635.329,
+      "duration": 0,
+      "text": "Target is the key equal is the key equal"
+    },
+    {
+      "start": 635.3389999999999,
+      "duration": 0,
+      "text": "Target is the key equal is the key equal to the element you're searching for Yes"
+    },
+    {
+      "start": 637.07,
+      "duration": 0,
+      "text": "to the element you're searching for Yes"
+    },
+    {
+      "start": 637.08,
+      "duration": 0,
+      "text": "to the element you're searching for Yes Yes means don't return mint"
+    },
+    {
+      "start": 641.15,
+      "duration": 0,
+      "text": "Yes means don't return mint"
+    },
+    {
+      "start": 641.16,
+      "duration": 0,
+      "text": "Yes means don't return mint don't return it"
+    },
+    {
+      "start": 642.91,
+      "duration": 0,
+      "text": "don't return it"
+    },
+    {
+      "start": 642.92,
+      "duration": 0,
+      "text": "don't return it instead what I am going to now do is I"
+    },
+    {
+      "start": 646.31,
+      "duration": 0,
+      "text": "instead what I am going to now do is I"
+    },
+    {
+      "start": 646.32,
+      "duration": 0,
+      "text": "instead what I am going to now do is I will assume that that value is my last"
+    },
+    {
+      "start": 650.29,
+      "duration": 0,
+      "text": "will assume that that value is my last"
+    },
+    {
+      "start": 650.3,
+      "duration": 0,
+      "text": "will assume that that value is my last positions index like how previously we"
+    },
+    {
+      "start": 653.329,
+      "duration": 0,
+      "text": "positions index like how previously we"
+    },
+    {
+      "start": 653.3389999999999,
+      "duration": 0,
+      "text": "positions index like how previously we did first position I will assume it's my"
+    },
+    {
+      "start": 655.25,
+      "duration": 0,
+      "text": "did first position I will assume it's my"
+    },
+    {
+      "start": 655.26,
+      "duration": 0,
+      "text": "did first position I will assume it's my last position and where to store my"
+    },
+    {
+      "start": 657.23,
+      "duration": 0,
+      "text": "last position and where to store my"
+    },
+    {
+      "start": 657.24,
+      "duration": 0,
+      "text": "last position and where to store my assumption that is what the result array"
+    },
+    {
+      "start": 658.91,
+      "duration": 0,
+      "text": "assumption that is what the result array"
+    },
+    {
+      "start": 658.92,
+      "duration": 0,
+      "text": "assumption that is what the result array is which index in the result array first"
+    },
+    {
+      "start": 660.889,
+      "duration": 0,
+      "text": "is which index in the result array first"
+    },
+    {
+      "start": 660.899,
+      "duration": 0,
+      "text": "is which index in the result array first index which means I will go here and I"
+    },
+    {
+      "start": 662.69,
+      "duration": 0,
+      "text": "index which means I will go here and I"
+    },
+    {
+      "start": 662.7,
+      "duration": 0,
+      "text": "index which means I will go here and I will tell please in result of one store"
+    },
+    {
+      "start": 665.87,
+      "duration": 0,
+      "text": "will tell please in result of one store"
+    },
+    {
+      "start": 665.88,
+      "duration": 0,
+      "text": "will tell please in result of one store the mid value"
+    },
+    {
+      "start": 667.91,
+      "duration": 0,
+      "text": "the mid value"
+    },
+    {
+      "start": 667.92,
+      "duration": 0,
+      "text": "the mid value now my assumption may be right my"
+    },
+    {
+      "start": 670.13,
+      "duration": 0,
+      "text": "now my assumption may be right my"
+    },
+    {
+      "start": 670.14,
+      "duration": 0,
+      "text": "now my assumption may be right my assumption may be wrong but I need to"
+    },
+    {
+      "start": 672.769,
+      "duration": 0,
+      "text": "assumption may be wrong but I need to"
+    },
+    {
+      "start": 672.779,
+      "duration": 0,
+      "text": "assumption may be wrong but I need to check to the right side now see whether"
+    },
+    {
+      "start": 676.13,
+      "duration": 0,
+      "text": "check to the right side now see whether"
+    },
+    {
+      "start": 676.14,
+      "duration": 0,
+      "text": "check to the right side now see whether there are more Target elements or more"
+    },
+    {
+      "start": 678.29,
+      "duration": 0,
+      "text": "there are more Target elements or more"
+    },
+    {
+      "start": 678.3,
+      "duration": 0,
+      "text": "there are more Target elements or more Force which is the last position"
+    },
+    {
+      "start": 679.91,
+      "duration": 0,
+      "text": "Force which is the last position"
+    },
+    {
+      "start": 679.92,
+      "duration": 0,
+      "text": "Force which is the last position actually so if really I have to search"
+    },
+    {
+      "start": 683.87,
+      "duration": 0,
+      "text": "actually so if really I have to search"
+    },
+    {
+      "start": 683.88,
+      "duration": 0,
+      "text": "actually so if really I have to search to the right hand side tell me should I"
+    },
+    {
+      "start": 686.269,
+      "duration": 0,
+      "text": "to the right hand side tell me should I"
+    },
+    {
+      "start": 686.279,
+      "duration": 0,
+      "text": "to the right hand side tell me should I adjust high or should I adjust low"
+    },
+    {
+      "start": 688.73,
+      "duration": 0,
+      "text": "adjust high or should I adjust low"
+    },
+    {
+      "start": 688.74,
+      "duration": 0,
+      "text": "adjust high or should I adjust low obviously you should adjust low low"
+    },
+    {
+      "start": 690.35,
+      "duration": 0,
+      "text": "obviously you should adjust low low"
+    },
+    {
+      "start": 690.36,
+      "duration": 0,
+      "text": "obviously you should adjust low low should come here come here means what"
+    },
+    {
+      "start": 692.389,
+      "duration": 0,
+      "text": "should come here come here means what"
+    },
+    {
+      "start": 692.399,
+      "duration": 0,
+      "text": "should come here come here means what mid plus one that is what I will do I"
+    },
+    {
+      "start": 695.569,
+      "duration": 0,
+      "text": "mid plus one that is what I will do I"
+    },
+    {
+      "start": 695.579,
+      "duration": 0,
+      "text": "mid plus one that is what I will do I will tell no is equal to Mid plus 1"
+    },
+    {
+      "start": 698.93,
+      "duration": 0,
+      "text": "will tell no is equal to Mid plus 1"
+    },
+    {
+      "start": 698.94,
+      "duration": 0,
+      "text": "will tell no is equal to Mid plus 1 how we're able to think which means low"
+    },
+    {
+      "start": 701.63,
+      "duration": 0,
+      "text": "how we're able to think which means low"
+    },
+    {
+      "start": 701.64,
+      "duration": 0,
+      "text": "how we're able to think which means low becomes mid plus 1 5 high Remains the"
+    },
+    {
+      "start": 704.75,
+      "duration": 0,
+      "text": "becomes mid plus 1 5 high Remains the"
+    },
+    {
+      "start": 704.76,
+      "duration": 0,
+      "text": "becomes mid plus 1 5 high Remains the Same you are within a loop again you"
+    },
+    {
+      "start": 707.21,
+      "duration": 0,
+      "text": "Same you are within a loop again you"
+    },
+    {
+      "start": 707.22,
+      "duration": 0,
+      "text": "Same you are within a loop again you will find mid 5 plus 9 divided by 2 is 7"
+    },
+    {
+      "start": 709.85,
+      "duration": 0,
+      "text": "will find mid 5 plus 9 divided by 2 is 7"
+    },
+    {
+      "start": 709.86,
+      "duration": 0,
+      "text": "will find mid 5 plus 9 divided by 2 is 7 which means mid is now going to come to"
+    },
+    {
+      "start": 712.91,
+      "duration": 0,
+      "text": "which means mid is now going to come to"
+    },
+    {
+      "start": 712.92,
+      "duration": 0,
+      "text": "which means mid is now going to come to seven"
+    },
+    {
+      "start": 713.87,
+      "duration": 0,
+      "text": "seven"
+    },
+    {
+      "start": 713.88,
+      "duration": 0,
+      "text": "seven is seven equal to 4 Yes Yes means yes"
+    },
+    {
+      "start": 717.769,
+      "duration": 0,
+      "text": "is seven equal to 4 Yes Yes means yes"
+    },
+    {
+      "start": 717.779,
+      "duration": 0,
+      "text": "is seven equal to 4 Yes Yes means yes means now I'll assume that is my last"
+    },
+    {
+      "start": 720.35,
+      "duration": 0,
+      "text": "means now I'll assume that is my last"
+    },
+    {
+      "start": 720.36,
+      "duration": 0,
+      "text": "means now I'll assume that is my last position so I will take the mid Value"
+    },
+    {
+      "start": 722.569,
+      "duration": 0,
+      "text": "position so I will take the mid Value"
+    },
+    {
+      "start": 722.579,
+      "duration": 0,
+      "text": "position so I will take the mid Value Store it inside reserve it so if I store"
+    },
+    {
+      "start": 725.69,
+      "duration": 0,
+      "text": "Store it inside reserve it so if I store"
+    },
+    {
+      "start": 725.7,
+      "duration": 0,
+      "text": "Store it inside reserve it so if I store it inside result first time this was 4"
+    },
+    {
+      "start": 728.509,
+      "duration": 0,
+      "text": "it inside result first time this was 4"
+    },
+    {
+      "start": 728.519,
+      "duration": 0,
+      "text": "it inside result first time this was 4 right next time it is going to become 7."
+    },
+    {
+      "start": 732.47,
+      "duration": 0,
+      "text": "right next time it is going to become 7."
+    },
+    {
+      "start": 732.48,
+      "duration": 0,
+      "text": "right next time it is going to become 7. I may be right I may be wrong but I'm"
+    },
+    {
+      "start": 734.63,
+      "duration": 0,
+      "text": "I may be right I may be wrong but I'm"
+    },
+    {
+      "start": 734.64,
+      "duration": 0,
+      "text": "I may be right I may be wrong but I'm within a loop"
+    },
+    {
+      "start": 735.949,
+      "duration": 0,
+      "text": "within a loop"
+    },
+    {
+      "start": 735.959,
+      "duration": 0,
+      "text": "within a loop I will I will I will store it inside"
+    },
+    {
+      "start": 738.29,
+      "duration": 0,
+      "text": "I will I will I will store it inside"
+    },
+    {
+      "start": 738.3,
+      "duration": 0,
+      "text": "I will I will I will store it inside seven and then now tell me I'm here if I"
+    },
+    {
+      "start": 742.49,
+      "duration": 0,
+      "text": "seven and then now tell me I'm here if I"
+    },
+    {
+      "start": 742.5,
+      "duration": 0,
+      "text": "seven and then now tell me I'm here if I have to find the last position again I"
+    },
+    {
+      "start": 743.93,
+      "duration": 0,
+      "text": "have to find the last position again I"
+    },
+    {
+      "start": 743.94,
+      "duration": 0,
+      "text": "have to find the last position again I should search to the right which is"
+    },
+    {
+      "start": 745.55,
+      "duration": 0,
+      "text": "should search to the right which is"
+    },
+    {
+      "start": 745.56,
+      "duration": 0,
+      "text": "should search to the right which is again low value should be adjusted it"
+    },
+    {
+      "start": 747.47,
+      "duration": 0,
+      "text": "again low value should be adjusted it"
+    },
+    {
+      "start": 747.48,
+      "duration": 0,
+      "text": "again low value should be adjusted it should become mid plus one if I do that"
+    },
+    {
+      "start": 749.93,
+      "duration": 0,
+      "text": "should become mid plus one if I do that"
+    },
+    {
+      "start": 749.94,
+      "duration": 0,
+      "text": "should become mid plus one if I do that then the low value is going to come here"
+    },
+    {
+      "start": 753.05,
+      "duration": 0,
+      "text": "then the low value is going to come here"
+    },
+    {
+      "start": 753.06,
+      "duration": 0,
+      "text": "then the low value is going to come here the low value is going to come here"
+    },
+    {
+      "start": 756.47,
+      "duration": 0,
+      "text": "the low value is going to come here"
+    },
+    {
+      "start": 756.48,
+      "duration": 0,
+      "text": "the low value is going to come here that is what I am also showing you low"
+    },
+    {
+      "start": 758.269,
+      "duration": 0,
+      "text": "that is what I am also showing you low"
+    },
+    {
+      "start": 758.279,
+      "duration": 0,
+      "text": "that is what I am also showing you low will become mid plus one seven plus one"
+    },
+    {
+      "start": 759.949,
+      "duration": 0,
+      "text": "will become mid plus one seven plus one"
+    },
+    {
+      "start": 759.9590000000001,
+      "duration": 0,
+      "text": "will become mid plus one seven plus one is eight high value is 9 only 9 plus 8"
+    },
+    {
+      "start": 762.71,
+      "duration": 0,
+      "text": "is eight high value is 9 only 9 plus 8"
+    },
+    {
+      "start": 762.72,
+      "duration": 0,
+      "text": "is eight high value is 9 only 9 plus 8 divided by 2 is nothing but eight any"
+    },
+    {
+      "start": 765.17,
+      "duration": 0,
+      "text": "divided by 2 is nothing but eight any"
+    },
+    {
+      "start": 765.18,
+      "duration": 0,
+      "text": "divided by 2 is nothing but eight any confusion to that which means mid value"
+    },
+    {
+      "start": 767.389,
+      "duration": 0,
+      "text": "confusion to that which means mid value"
+    },
+    {
+      "start": 767.399,
+      "duration": 0,
+      "text": "confusion to that which means mid value also is going to come wherever low is"
+    },
+    {
+      "start": 770.87,
+      "duration": 0,
+      "text": "also is going to come wherever low is"
+    },
+    {
+      "start": 770.88,
+      "duration": 0,
+      "text": "also is going to come wherever low is I hope everybody understood this"
+    },
+    {
+      "start": 773.99,
+      "duration": 0,
+      "text": "I hope everybody understood this"
+    },
+    {
+      "start": 774.0,
+      "duration": 0,
+      "text": "I hope everybody understood this any confusion again check is it equal oh"
+    },
+    {
+      "start": 777.23,
+      "duration": 0,
+      "text": "any confusion again check is it equal oh"
+    },
+    {
+      "start": 777.24,
+      "duration": 0,
+      "text": "any confusion again check is it equal oh yes it is equal if it is equal then take"
+    },
+    {
+      "start": 780.59,
+      "duration": 0,
+      "text": "yes it is equal if it is equal then take"
+    },
+    {
+      "start": 780.6,
+      "duration": 0,
+      "text": "yes it is equal if it is equal then take that index store it inside result of one"
+    },
+    {
+      "start": 782.81,
+      "duration": 0,
+      "text": "that index store it inside result of one"
+    },
+    {
+      "start": 782.82,
+      "duration": 0,
+      "text": "that index store it inside result of one so if I do that I will get the index as"
+    },
+    {
+      "start": 785.93,
+      "duration": 0,
+      "text": "so if I do that I will get the index as"
+    },
+    {
+      "start": 785.94,
+      "duration": 0,
+      "text": "so if I do that I will get the index as eight"
+    },
+    {
+      "start": 787.97,
+      "duration": 0,
+      "text": "eight"
+    },
+    {
+      "start": 787.98,
+      "duration": 0,
+      "text": "eight next I am checking for last index so"
+    },
+    {
+      "start": 790.129,
+      "duration": 0,
+      "text": "next I am checking for last index so"
+    },
+    {
+      "start": 790.139,
+      "duration": 0,
+      "text": "next I am checking for last index so again to the right I should"
+    },
+    {
+      "start": 791.449,
+      "duration": 0,
+      "text": "again to the right I should"
+    },
+    {
+      "start": 791.459,
+      "duration": 0,
+      "text": "again to the right I should since again low value"
+    },
+    {
+      "start": 798.23,
+      "duration": 0,
+      "text": "if I do that no value is now going to"
+    },
+    {
+      "start": 798.24,
+      "duration": 0,
+      "text": "if I do that no value is now going to become mid plus 1 which means it will"
+    },
+    {
+      "start": 800.75,
+      "duration": 0,
+      "text": "become mid plus 1 which means it will"
+    },
+    {
+      "start": 800.76,
+      "duration": 0,
+      "text": "become mid plus 1 which means it will come to the last index that's what I'm"
+    },
+    {
+      "start": 802.31,
+      "duration": 0,
+      "text": "come to the last index that's what I'm"
+    },
+    {
+      "start": 802.32,
+      "duration": 0,
+      "text": "come to the last index that's what I'm showing 8 plus 1 9 highest line only you"
+    },
+    {
+      "start": 805.61,
+      "duration": 0,
+      "text": "showing 8 plus 1 9 highest line only you"
+    },
+    {
+      "start": 805.62,
+      "duration": 0,
+      "text": "showing 8 plus 1 9 highest line only you are within a loop again find mid 9 plus"
+    },
+    {
+      "start": 807.59,
+      "duration": 0,
+      "text": "are within a loop again find mid 9 plus"
+    },
+    {
+      "start": 807.6,
+      "duration": 0,
+      "text": "are within a loop again find mid 9 plus 9 18 18 divided by 2 is nothing but 9"
+    },
+    {
+      "start": 809.87,
+      "duration": 0,
+      "text": "9 18 18 divided by 2 is nothing but 9"
+    },
+    {
+      "start": 809.88,
+      "duration": 0,
+      "text": "9 18 18 divided by 2 is nothing but 9 okay which means mid also becomes 9."
+    },
+    {
+      "start": 814.61,
+      "duration": 0,
+      "text": "okay which means mid also becomes 9."
+    },
+    {
+      "start": 814.62,
+      "duration": 0,
+      "text": "okay which means mid also becomes 9. our grades are next what check if the"
+    },
+    {
+      "start": 817.19,
+      "duration": 0,
+      "text": "our grades are next what check if the"
+    },
+    {
+      "start": 817.2,
+      "duration": 0,
+      "text": "our grades are next what check if the element is equal to the key which is"
+    },
+    {
+      "start": 818.99,
+      "duration": 0,
+      "text": "element is equal to the key which is"
+    },
+    {
+      "start": 819.0,
+      "duration": 0,
+      "text": "element is equal to the key which is nothing but my target which is four no"
+    },
+    {
+      "start": 821.629,
+      "duration": 0,
+      "text": "nothing but my target which is four no"
+    },
+    {
+      "start": 821.639,
+      "duration": 0,
+      "text": "nothing but my target which is four no it is not equal if it is not equal come"
+    },
+    {
+      "start": 824.09,
+      "duration": 0,
+      "text": "it is not equal if it is not equal come"
+    },
+    {
+      "start": 824.1,
+      "duration": 0,
+      "text": "it is not equal if it is not equal come down check if it is lesser is it lesser"
+    },
+    {
+      "start": 826.85,
+      "duration": 0,
+      "text": "down check if it is lesser is it lesser"
+    },
+    {
+      "start": 826.86,
+      "duration": 0,
+      "text": "down check if it is lesser is it lesser no it is greater if it is greater then"
+    },
+    {
+      "start": 830.269,
+      "duration": 0,
+      "text": "no it is greater if it is greater then"
+    },
+    {
+      "start": 830.279,
+      "duration": 0,
+      "text": "no it is greater if it is greater then it will be to the left side according to"
+    },
+    {
+      "start": 832.129,
+      "duration": 0,
+      "text": "it will be to the left side according to"
+    },
+    {
+      "start": 832.139,
+      "duration": 0,
+      "text": "it will be to the left side according to binary search so high should be adjusted"
+    },
+    {
+      "start": 834.35,
+      "duration": 0,
+      "text": "binary search so high should be adjusted"
+    },
+    {
+      "start": 834.36,
+      "duration": 0,
+      "text": "binary search so high should be adjusted high will become mid minus 1 and see if"
+    },
+    {
+      "start": 837.17,
+      "duration": 0,
+      "text": "high will become mid minus 1 and see if"
+    },
+    {
+      "start": 837.18,
+      "duration": 0,
+      "text": "high will become mid minus 1 and see if High becomes mid minus 1 mid to us 9 9"
+    },
+    {
+      "start": 840.41,
+      "duration": 0,
+      "text": "High becomes mid minus 1 mid to us 9 9"
+    },
+    {
+      "start": 840.42,
+      "duration": 0,
+      "text": "High becomes mid minus 1 mid to us 9 9 minus 1 is 8. low Remains the Same and"
+    },
+    {
+      "start": 843.53,
+      "duration": 0,
+      "text": "minus 1 is 8. low Remains the Same and"
+    },
+    {
+      "start": 843.54,
+      "duration": 0,
+      "text": "minus 1 is 8. low Remains the Same and now something happened no became greater"
+    },
+    {
+      "start": 845.569,
+      "duration": 0,
+      "text": "now something happened no became greater"
+    },
+    {
+      "start": 845.579,
+      "duration": 0,
+      "text": "now something happened no became greater than high obviously this condition will"
+    },
+    {
+      "start": 847.31,
+      "duration": 0,
+      "text": "than high obviously this condition will"
+    },
+    {
+      "start": 847.32,
+      "duration": 0,
+      "text": "than high obviously this condition will terminate"
+    },
+    {
+      "start": 848.629,
+      "duration": 0,
+      "text": "terminate"
+    },
+    {
+      "start": 848.639,
+      "duration": 0,
+      "text": "terminate I hope you're able to think"
+    },
+    {
+      "start": 849.769,
+      "duration": 0,
+      "text": "I hope you're able to think"
+    },
+    {
+      "start": 849.779,
+      "duration": 0,
+      "text": "I hope you're able to think conditionally terminate and once the"
+    },
+    {
+      "start": 852.65,
+      "duration": 0,
+      "text": "conditionally terminate and once the"
+    },
+    {
+      "start": 852.66,
+      "duration": 0,
+      "text": "conditionally terminate and once the condition terminates you will come"
+    },
+    {
+      "start": 854.81,
+      "duration": 0,
+      "text": "condition terminates you will come"
+    },
+    {
+      "start": 854.82,
+      "duration": 0,
+      "text": "condition terminates you will come outside and when you come outside the"
+    },
+    {
+      "start": 857.389,
+      "duration": 0,
+      "text": "outside and when you come outside the"
+    },
+    {
+      "start": 857.399,
+      "duration": 0,
+      "text": "outside and when you come outside the loop kindly look at the result array and"
+    },
+    {
+      "start": 860.389,
+      "duration": 0,
+      "text": "loop kindly look at the result array and"
+    },
+    {
+      "start": 860.399,
+      "duration": 0,
+      "text": "loop kindly look at the result array and tell me in the first index which value"
+    },
+    {
+      "start": 861.949,
+      "duration": 0,
+      "text": "tell me in the first index which value"
+    },
+    {
+      "start": 861.959,
+      "duration": 0,
+      "text": "tell me in the first index which value is there eight look at eight and tell me"
+    },
+    {
+      "start": 864.53,
+      "duration": 0,
+      "text": "is there eight look at eight and tell me"
+    },
+    {
+      "start": 864.54,
+      "duration": 0,
+      "text": "is there eight look at eight and tell me what is special about it it is the last"
+    },
+    {
+      "start": 866.75,
+      "duration": 0,
+      "text": "what is special about it it is the last"
+    },
+    {
+      "start": 866.76,
+      "duration": 0,
+      "text": "what is special about it it is the last position in the assorted array for the"
+    },
+    {
+      "start": 869.93,
+      "duration": 0,
+      "text": "position in the assorted array for the"
+    },
+    {
+      "start": 869.94,
+      "duration": 0,
+      "text": "position in the assorted array for the Target 4. so this result array has my"
+    },
+    {
+      "start": 873.11,
+      "duration": 0,
+      "text": "Target 4. so this result array has my"
+    },
+    {
+      "start": 873.12,
+      "duration": 0,
+      "text": "Target 4. so this result array has my first position has my last position"
+    },
+    {
+      "start": 875.75,
+      "duration": 0,
+      "text": "first position has my last position"
+    },
+    {
+      "start": 875.76,
+      "duration": 0,
+      "text": "first position has my last position how we're able to think now what was the"
+    },
+    {
+      "start": 878.87,
+      "duration": 0,
+      "text": "how we're able to think now what was the"
+    },
+    {
+      "start": 878.88,
+      "duration": 0,
+      "text": "how we're able to think now what was the initial value of this this array minus 1"
+    },
+    {
+      "start": 881.329,
+      "duration": 0,
+      "text": "initial value of this this array minus 1"
+    },
+    {
+      "start": 881.3389999999999,
+      "duration": 0,
+      "text": "initial value of this this array minus 1 minus one imagine four was not there"
+    },
+    {
+      "start": 883.79,
+      "duration": 0,
+      "text": "minus one imagine four was not there"
+    },
+    {
+      "start": 883.8,
+      "duration": 0,
+      "text": "minus one imagine four was not there only then ultimately what would have"
+    },
+    {
+      "start": 885.71,
+      "duration": 0,
+      "text": "only then ultimately what would have"
+    },
+    {
+      "start": 885.72,
+      "duration": 0,
+      "text": "only then ultimately what would have been the value inside this minus 1 and"
+    },
+    {
+      "start": 887.269,
+      "duration": 0,
+      "text": "been the value inside this minus 1 and"
+    },
+    {
+      "start": 887.279,
+      "duration": 0,
+      "text": "been the value inside this minus 1 and minus 1. how we're able to think any"
+    },
+    {
+      "start": 890.389,
+      "duration": 0,
+      "text": "minus 1. how we're able to think any"
+    },
+    {
+      "start": 890.399,
+      "duration": 0,
+      "text": "minus 1. how we're able to think any confusion to that so we have taken care"
+    },
+    {
+      "start": 892.189,
+      "duration": 0,
+      "text": "confusion to that so we have taken care"
+    },
+    {
+      "start": 892.199,
+      "duration": 0,
+      "text": "confusion to that so we have taken care of it so ultimately what did I do"
+    },
+    {
+      "start": 895.91,
+      "duration": 0,
+      "text": "of it so ultimately what did I do"
+    },
+    {
+      "start": 895.92,
+      "duration": 0,
+      "text": "of it so ultimately what did I do in my function first I'll have a while"
+    },
+    {
+      "start": 898.91,
+      "duration": 0,
+      "text": "in my function first I'll have a while"
+    },
+    {
+      "start": 898.92,
+      "duration": 0,
+      "text": "in my function first I'll have a while loop which will find the target element"
+    },
+    {
+      "start": 902.21,
+      "duration": 0,
+      "text": "loop which will find the target element"
+    },
+    {
+      "start": 902.22,
+      "duration": 0,
+      "text": "loop which will find the target element and keep checking to the left to find if"
+    },
+    {
+      "start": 905.03,
+      "duration": 0,
+      "text": "and keep checking to the left to find if"
+    },
+    {
+      "start": 905.04,
+      "duration": 0,
+      "text": "and keep checking to the left to find if you will find it again and ultimately"
+    },
+    {
+      "start": 906.71,
+      "duration": 0,
+      "text": "you will find it again and ultimately"
+    },
+    {
+      "start": 906.72,
+      "duration": 0,
+      "text": "you will find it again and ultimately find the first position store it inside"
+    },
+    {
+      "start": 909.35,
+      "duration": 0,
+      "text": "find the first position store it inside"
+    },
+    {
+      "start": 909.36,
+      "duration": 0,
+      "text": "find the first position store it inside the zeroth index as you can see I'll"
+    },
+    {
+      "start": 912.11,
+      "duration": 0,
+      "text": "the zeroth index as you can see I'll"
+    },
+    {
+      "start": 912.12,
+      "duration": 0,
+      "text": "the zeroth index as you can see I'll come out of that Loop"
+    },
+    {
+      "start": 914.29,
+      "duration": 0,
+      "text": "come out of that Loop"
+    },
+    {
+      "start": 914.3,
+      "duration": 0,
+      "text": "come out of that Loop re-initialize my binary search I'll"
+    },
+    {
+      "start": 916.91,
+      "duration": 0,
+      "text": "re-initialize my binary search I'll"
+    },
+    {
+      "start": 916.92,
+      "duration": 0,
+      "text": "re-initialize my binary search I'll bring low high mid to its original"
+    },
+    {
+      "start": 918.35,
+      "duration": 0,
+      "text": "bring low high mid to its original"
+    },
+    {
+      "start": 918.36,
+      "duration": 0,
+      "text": "bring low high mid to its original positions again I'll apply research"
+    },
+    {
+      "start": 920.99,
+      "duration": 0,
+      "text": "positions again I'll apply research"
+    },
+    {
+      "start": 921.0,
+      "duration": 0,
+      "text": "positions again I'll apply research where I will find the target element and"
+    },
+    {
+      "start": 923.629,
+      "duration": 0,
+      "text": "where I will find the target element and"
+    },
+    {
+      "start": 923.639,
+      "duration": 0,
+      "text": "where I will find the target element and keep looking to the right of the array"
+    },
+    {
+      "start": 925.37,
+      "duration": 0,
+      "text": "keep looking to the right of the array"
+    },
+    {
+      "start": 925.38,
+      "duration": 0,
+      "text": "keep looking to the right of the array to find it again and again and again and"
+    },
+    {
+      "start": 927.53,
+      "duration": 0,
+      "text": "to find it again and again and again and"
+    },
+    {
+      "start": 927.54,
+      "duration": 0,
+      "text": "to find it again and again and again and ultimately in the first position of my"
+    },
+    {
+      "start": 930.05,
+      "duration": 0,
+      "text": "ultimately in the first position of my"
+    },
+    {
+      "start": 930.06,
+      "duration": 0,
+      "text": "ultimately in the first position of my array I will store the index index so I"
+    },
+    {
+      "start": 932.689,
+      "duration": 0,
+      "text": "array I will store the index index so I"
+    },
+    {
+      "start": 932.699,
+      "duration": 0,
+      "text": "array I will store the index index so I got first position last position"
+    },
+    {
+      "start": 934.79,
+      "duration": 0,
+      "text": "got first position last position"
+    },
+    {
+      "start": 934.8,
+      "duration": 0,
+      "text": "got first position last position this is also binary search which means"
+    },
+    {
+      "start": 937.009,
+      "duration": 0,
+      "text": "this is also binary search which means"
+    },
+    {
+      "start": 937.019,
+      "duration": 0,
+      "text": "this is also binary search which means login time complexity this is also"
+    },
+    {
+      "start": 939.53,
+      "duration": 0,
+      "text": "login time complexity this is also"
+    },
+    {
+      "start": 939.54,
+      "duration": 0,
+      "text": "login time complexity this is also binary search which means login time"
+    },
+    {
+      "start": 941.629,
+      "duration": 0,
+      "text": "binary search which means login time"
+    },
+    {
+      "start": 941.639,
+      "duration": 0,
+      "text": "binary search which means login time complexity log n Plus login is 2 login 2"
+    },
+    {
+      "start": 944.75,
+      "duration": 0,
+      "text": "complexity log n Plus login is 2 login 2"
+    },
+    {
+      "start": 944.76,
+      "duration": 0,
+      "text": "complexity log n Plus login is 2 login 2 is a constant it will go so what is the"
+    },
+    {
+      "start": 946.37,
+      "duration": 0,
+      "text": "is a constant it will go so what is the"
+    },
+    {
+      "start": 946.38,
+      "duration": 0,
+      "text": "is a constant it will go so what is the time complexity of the code you have"
+    },
+    {
+      "start": 947.689,
+      "duration": 0,
+      "text": "time complexity of the code you have"
+    },
+    {
+      "start": 947.699,
+      "duration": 0,
+      "text": "time complexity of the code you have written okay"
+    },
+    {
+      "start": 950.23,
+      "duration": 0,
+      "text": "written okay"
+    },
+    {
+      "start": 950.24,
+      "duration": 0,
+      "text": "written okay would have loved you for this I hope"
+    },
+    {
+      "start": 952.67,
+      "duration": 0,
+      "text": "would have loved you for this I hope"
+    },
+    {
+      "start": 952.68,
+      "duration": 0,
+      "text": "would have loved you for this I hope you're able to think so binary search is"
+    },
+    {
+      "start": 955.189,
+      "duration": 0,
+      "text": "you're able to think so binary search is"
+    },
+    {
+      "start": 955.199,
+      "duration": 0,
+      "text": "you're able to think so binary search is very powerful no wonder it's one of the"
+    },
+    {
+      "start": 957.35,
+      "duration": 0,
+      "text": "very powerful no wonder it's one of the"
+    },
+    {
+      "start": 957.36,
+      "duration": 0,
+      "text": "very powerful no wonder it's one of the favorite questions to ask and I hope"
+    },
+    {
+      "start": 959.15,
+      "duration": 0,
+      "text": "favorite questions to ask and I hope"
+    },
+    {
+      "start": 959.16,
+      "duration": 0,
+      "text": "favorite questions to ask and I hope slowly your brain is getting wired to"
+    },
+    {
+      "start": 961.97,
+      "duration": 0,
+      "text": "slowly your brain is getting wired to"
+    },
+    {
+      "start": 961.98,
+      "duration": 0,
+      "text": "slowly your brain is getting wired to think in some terms of binary search any"
+    },
+    {
+      "start": 965.09,
+      "duration": 0,
+      "text": "think in some terms of binary search any"
+    },
+    {
+      "start": 965.1,
+      "duration": 0,
+      "text": "think in some terms of binary search any confusion to your friends wonderful now"
+    },
+    {
+      "start": 967.91,
+      "duration": 0,
+      "text": "confusion to your friends wonderful now"
+    },
+    {
+      "start": 967.92,
+      "duration": 0,
+      "text": "confusion to your friends wonderful now that you guys understood this it is time"
+    },
+    {
+      "start": 970.49,
+      "duration": 0,
+      "text": "that you guys understood this it is time"
+    },
+    {
+      "start": 970.5,
+      "duration": 0,
+      "text": "that you guys understood this it is time for us to go and implement this and"
+    },
+    {
+      "start": 972.829,
+      "duration": 0,
+      "text": "for us to go and implement this and"
+    },
+    {
+      "start": 972.839,
+      "duration": 0,
+      "text": "for us to go and implement this and finally paste the solution in lead code"
+    },
+    {
+      "start": 974.689,
+      "duration": 0,
+      "text": "finally paste the solution in lead code"
+    },
+    {
+      "start": 974.699,
+      "duration": 0,
+      "text": "finally paste the solution in lead code to check whether it will actually work"
+    },
+    {
+      "start": 976.61,
+      "duration": 0,
+      "text": "to check whether it will actually work"
+    },
+    {
+      "start": 976.62,
+      "duration": 0,
+      "text": "to check whether it will actually work so what are we waiting for let's go do"
+    },
+    {
+      "start": 978.47,
+      "duration": 0,
+      "text": "so what are we waiting for let's go do"
+    },
+    {
+      "start": 978.48,
+      "duration": 0,
+      "text": "so what are we waiting for let's go do that all right stand right code if you"
+    },
+    {
+      "start": 981.29,
+      "duration": 0,
+      "text": "that all right stand right code if you"
+    },
+    {
+      "start": 981.3,
+      "duration": 0,
+      "text": "that all right stand right code if you notice I've given the same uh name as"
+    },
+    {
+      "start": 984.17,
+      "duration": 0,
+      "text": "notice I've given the same uh name as"
+    },
+    {
+      "start": 984.18,
+      "duration": 0,
+      "text": "notice I've given the same uh name as lead code it's called search range it"
+    },
+    {
+      "start": 985.97,
+      "duration": 0,
+      "text": "lead code it's called search range it"
+    },
+    {
+      "start": 985.98,
+      "duration": 0,
+      "text": "lead code it's called search range it should return an integer array and what"
+    },
+    {
+      "start": 988.31,
+      "duration": 0,
+      "text": "should return an integer array and what"
+    },
+    {
+      "start": 988.32,
+      "duration": 0,
+      "text": "should return an integer array and what it has to basically accept is a nums"
+    },
+    {
+      "start": 990.53,
+      "duration": 0,
+      "text": "it has to basically accept is a nums"
+    },
+    {
+      "start": 990.54,
+      "duration": 0,
+      "text": "it has to basically accept is a nums array and a Target okay so here I have"
+    },
+    {
+      "start": 993.35,
+      "duration": 0,
+      "text": "array and a Target okay so here I have"
+    },
+    {
+      "start": 993.36,
+      "duration": 0,
+      "text": "array and a Target okay so here I have the skeletal structure of binary search"
+    },
+    {
+      "start": 995.81,
+      "duration": 0,
+      "text": "the skeletal structure of binary search"
+    },
+    {
+      "start": 995.82,
+      "duration": 0,
+      "text": "the skeletal structure of binary search ready with"
+    },
+    {
+      "start": 997.009,
+      "duration": 0,
+      "text": "ready with"
+    },
+    {
+      "start": 997.019,
+      "duration": 0,
+      "text": "ready with where I have initialized node to zero"
+    },
+    {
+      "start": 999.35,
+      "duration": 0,
+      "text": "where I have initialized node to zero"
+    },
+    {
+      "start": 999.36,
+      "duration": 0,
+      "text": "where I have initialized node to zero High to the last index midnight zero"
+    },
+    {
+      "start": 1001.269,
+      "duration": 0,
+      "text": "High to the last index midnight zero"
+    },
+    {
+      "start": 1001.279,
+      "duration": 0,
+      "text": "High to the last index midnight zero then this is the condition I'm finding"
+    },
+    {
+      "start": 1003.37,
+      "duration": 0,
+      "text": "then this is the condition I'm finding"
+    },
+    {
+      "start": 1003.38,
+      "duration": 0,
+      "text": "then this is the condition I'm finding the announce it if I'll come here and"
+    },
+    {
+      "start": 1005.17,
+      "duration": 0,
+      "text": "the announce it if I'll come here and"
+    },
+    {
+      "start": 1005.18,
+      "duration": 0,
+      "text": "the announce it if I'll come here and I'll tell if in case Target"
+    },
+    {
+      "start": 1009.189,
+      "duration": 0,
+      "text": "I'll tell if in case Target"
+    },
+    {
+      "start": 1009.199,
+      "duration": 0,
+      "text": "I'll tell if in case Target is equal to the mid element"
+    },
+    {
+      "start": 1017.35,
+      "duration": 0,
+      "text": "so that is nothing but non software okay"
+    },
+    {
+      "start": 1017.36,
+      "duration": 0,
+      "text": "so that is nothing but non software okay if Target is equal to the mid element"
+    },
+    {
+      "start": 1018.91,
+      "duration": 0,
+      "text": "if Target is equal to the mid element"
+    },
+    {
+      "start": 1018.92,
+      "duration": 0,
+      "text": "if Target is equal to the mid element then what I will do is I will assume"
+    },
+    {
+      "start": 1021.97,
+      "duration": 0,
+      "text": "then what I will do is I will assume"
+    },
+    {
+      "start": 1021.98,
+      "duration": 0,
+      "text": "then what I will do is I will assume that the index mid is the first position"
+    },
+    {
+      "start": 1024.73,
+      "duration": 0,
+      "text": "that the index mid is the first position"
+    },
+    {
+      "start": 1024.74,
+      "duration": 0,
+      "text": "that the index mid is the first position and that must be stored in my"
+    },
+    {
+      "start": 1026.71,
+      "duration": 0,
+      "text": "and that must be stored in my"
+    },
+    {
+      "start": 1026.72,
+      "duration": 0,
+      "text": "and that must be stored in my reservatory where is my result array"
+    },
+    {
+      "start": 1028.51,
+      "duration": 0,
+      "text": "reservatory where is my result array"
+    },
+    {
+      "start": 1028.52,
+      "duration": 0,
+      "text": "reservatory where is my result array let's go create it so I'll go on top and"
+    },
+    {
+      "start": 1030.909,
+      "duration": 0,
+      "text": "let's go create it so I'll go on top and"
+    },
+    {
+      "start": 1030.919,
+      "duration": 0,
+      "text": "let's go create it so I'll go on top and I will tell uh integer array res"
+    },
+    {
+      "start": 1039.069,
+      "duration": 0,
+      "text": "is equal to and I'll directly initialize"
+    },
+    {
+      "start": 1039.079,
+      "duration": 0,
+      "text": "is equal to and I'll directly initialize it with minus 1 and minus"
+    },
+    {
+      "start": 1041.949,
+      "duration": 0,
+      "text": "it with minus 1 and minus"
+    },
+    {
+      "start": 1041.959,
+      "duration": 0,
+      "text": "it with minus 1 and minus this is what it initiates okay so now"
+    },
+    {
+      "start": 1044.53,
+      "duration": 0,
+      "text": "this is what it initiates okay so now"
+    },
+    {
+      "start": 1044.54,
+      "duration": 0,
+      "text": "this is what it initiates okay so now what I will do is if I found it then I"
+    },
+    {
+      "start": 1046.809,
+      "duration": 0,
+      "text": "what I will do is if I found it then I"
+    },
+    {
+      "start": 1046.819,
+      "duration": 0,
+      "text": "what I will do is if I found it then I will assume that is my starting position"
+    },
+    {
+      "start": 1048.069,
+      "duration": 0,
+      "text": "will assume that is my starting position"
+    },
+    {
+      "start": 1048.079,
+      "duration": 0,
+      "text": "will assume that is my starting position so in result of 0 that is in the first"
+    },
+    {
+      "start": 1050.53,
+      "duration": 0,
+      "text": "so in result of 0 that is in the first"
+    },
+    {
+      "start": 1050.54,
+      "duration": 0,
+      "text": "so in result of 0 that is in the first index I will store Mid"
+    },
+    {
+      "start": 1053.169,
+      "duration": 0,
+      "text": "index I will store Mid"
+    },
+    {
+      "start": 1053.179,
+      "duration": 0,
+      "text": "index I will store Mid now I want to check to the left I want"
+    },
+    {
+      "start": 1056.23,
+      "duration": 0,
+      "text": "now I want to check to the left I want"
+    },
+    {
+      "start": 1056.24,
+      "duration": 0,
+      "text": "now I want to check to the left I want to go to the starting so if I have to go"
+    },
+    {
+      "start": 1057.97,
+      "duration": 0,
+      "text": "to go to the starting so if I have to go"
+    },
+    {
+      "start": 1057.98,
+      "duration": 0,
+      "text": "to go to the starting so if I have to go to the starting High I will bring it"
+    },
+    {
+      "start": 1059.89,
+      "duration": 0,
+      "text": "to the starting High I will bring it"
+    },
+    {
+      "start": 1059.9,
+      "duration": 0,
+      "text": "to the starting High I will bring it before mid so I will tell H is equal to"
+    },
+    {
+      "start": 1061.87,
+      "duration": 0,
+      "text": "before mid so I will tell H is equal to"
+    },
+    {
+      "start": 1061.88,
+      "duration": 0,
+      "text": "before mid so I will tell H is equal to minus 1."
+    },
+    {
+      "start": 1067.99,
+      "duration": 0,
+      "text": "then after that else if I will check if"
+    },
+    {
+      "start": 1068.0,
+      "duration": 0,
+      "text": "then after that else if I will check if in case the mid element is uh lesser"
+    },
+    {
+      "start": 1071.59,
+      "duration": 0,
+      "text": "in case the mid element is uh lesser"
+    },
+    {
+      "start": 1071.6,
+      "duration": 0,
+      "text": "in case the mid element is uh lesser than the target element so nums of mid"
+    },
+    {
+      "start": 1074.47,
+      "duration": 0,
+      "text": "than the target element so nums of mid"
+    },
+    {
+      "start": 1074.48,
+      "duration": 0,
+      "text": "than the target element so nums of mid is less than Target if it is less than"
+    },
+    {
+      "start": 1078.01,
+      "duration": 0,
+      "text": "is less than Target if it is less than"
+    },
+    {
+      "start": 1078.02,
+      "duration": 0,
+      "text": "is less than Target if it is less than Target then what is going to happen is I"
+    },
+    {
+      "start": 1080.77,
+      "duration": 0,
+      "text": "Target then what is going to happen is I"
+    },
+    {
+      "start": 1080.78,
+      "duration": 0,
+      "text": "Target then what is going to happen is I will come here and I will just adjust"
+    },
+    {
+      "start": 1083.47,
+      "duration": 0,
+      "text": "will come here and I will just adjust"
+    },
+    {
+      "start": 1083.48,
+      "duration": 0,
+      "text": "will come here and I will just adjust the high pointer so H is equal to"
+    },
+    {
+      "start": 1092.65,
+      "duration": 0,
+      "text": "okay uh yeah"
+    },
+    {
+      "start": 1092.66,
+      "duration": 0,
+      "text": "okay uh yeah L sorry L is equal to MIDI plus one"
+    },
+    {
+      "start": 1095.169,
+      "duration": 0,
+      "text": "L sorry L is equal to MIDI plus one"
+    },
+    {
+      "start": 1095.179,
+      "duration": 0,
+      "text": "L sorry L is equal to MIDI plus one because if the midday element is lesser"
+    },
+    {
+      "start": 1097.81,
+      "duration": 0,
+      "text": "because if the midday element is lesser"
+    },
+    {
+      "start": 1097.82,
+      "duration": 0,
+      "text": "because if the midday element is lesser than the target then obviously you have"
+    },
+    {
+      "start": 1100.27,
+      "duration": 0,
+      "text": "than the target then obviously you have"
+    },
+    {
+      "start": 1100.28,
+      "duration": 0,
+      "text": "than the target then obviously you have to search in the left uh right hand side"
+    },
+    {
+      "start": 1103.27,
+      "duration": 0,
+      "text": "to search in the left uh right hand side"
+    },
+    {
+      "start": 1103.28,
+      "duration": 0,
+      "text": "to search in the left uh right hand side that is what it is otherwise H is equal"
+    },
+    {
+      "start": 1104.95,
+      "duration": 0,
+      "text": "that is what it is otherwise H is equal"
+    },
+    {
+      "start": 1104.96,
+      "duration": 0,
+      "text": "that is what it is otherwise H is equal to Mid minus this is the normal binary"
+    },
+    {
+      "start": 1107.59,
+      "duration": 0,
+      "text": "to Mid minus this is the normal binary"
+    },
+    {
+      "start": 1107.6,
+      "duration": 0,
+      "text": "to Mid minus this is the normal binary code logic"
+    },
+    {
+      "start": 1115.57,
+      "duration": 0,
+      "text": "any confusion till here guys so this is"
+    },
+    {
+      "start": 1115.58,
+      "duration": 0,
+      "text": "any confusion till here guys so this is simple"
+    },
+    {
+      "start": 1116.47,
+      "duration": 0,
+      "text": "simple"
+    },
+    {
+      "start": 1116.48,
+      "duration": 0,
+      "text": "simple now by the end of this Loop within the"
+    },
+    {
+      "start": 1120.01,
+      "duration": 0,
+      "text": "now by the end of this Loop within the"
+    },
+    {
+      "start": 1120.02,
+      "duration": 0,
+      "text": "now by the end of this Loop within the zeroth index I would have had my actual"
+    },
+    {
+      "start": 1122.89,
+      "duration": 0,
+      "text": "zeroth index I would have had my actual"
+    },
+    {
+      "start": 1122.9,
+      "duration": 0,
+      "text": "zeroth index I would have had my actual first position now what I'll do is I'll"
+    },
+    {
+      "start": 1125.409,
+      "duration": 0,
+      "text": "first position now what I'll do is I'll"
+    },
+    {
+      "start": 1125.419,
+      "duration": 0,
+      "text": "first position now what I'll do is I'll copy this entire Loop paste it again"
+    },
+    {
+      "start": 1133.75,
+      "duration": 0,
+      "text": "okay so countdown here what I will do is"
+    },
+    {
+      "start": 1133.76,
+      "duration": 0,
+      "text": "okay so countdown here what I will do is this result of 0 I'll make it as 1."
+    },
+    {
+      "start": 1143.409,
+      "duration": 0,
+      "text": "and then this H I will make it as L is"
+    },
+    {
+      "start": 1143.419,
+      "duration": 0,
+      "text": "and then this H I will make it as L is equal to Mid Plus 1."
+    },
+    {
+      "start": 1146.409,
+      "duration": 0,
+      "text": "equal to Mid Plus 1."
+    },
+    {
+      "start": 1146.419,
+      "duration": 0,
+      "text": "equal to Mid Plus 1. right and then rest everything Remains"
+    },
+    {
+      "start": 1149.409,
+      "duration": 0,
+      "text": "right and then rest everything Remains"
+    },
+    {
+      "start": 1149.419,
+      "duration": 0,
+      "text": "right and then rest everything Remains the Same also please understand you have"
+    },
+    {
+      "start": 1152.71,
+      "duration": 0,
+      "text": "the Same also please understand you have"
+    },
+    {
+      "start": 1152.72,
+      "duration": 0,
+      "text": "the Same also please understand you have to re-initialize low higher mid"
+    },
+    {
+      "start": 1155.669,
+      "duration": 0,
+      "text": "to re-initialize low higher mid"
+    },
+    {
+      "start": 1155.679,
+      "duration": 0,
+      "text": "to re-initialize low higher mid otherwise whatever was a lower iron"
+    },
+    {
+      "start": 1158.47,
+      "duration": 0,
+      "text": "otherwise whatever was a lower iron"
+    },
+    {
+      "start": 1158.48,
+      "duration": 0,
+      "text": "otherwise whatever was a lower iron medium this Loop will continue here you"
+    },
+    {
+      "start": 1160.27,
+      "duration": 0,
+      "text": "medium this Loop will continue here you"
+    },
+    {
+      "start": 1160.28,
+      "duration": 0,
+      "text": "medium this Loop will continue here you will get a mistake so I'll go back there"
+    },
+    {
+      "start": 1162.13,
+      "duration": 0,
+      "text": "will get a mistake so I'll go back there"
+    },
+    {
+      "start": 1162.14,
+      "duration": 0,
+      "text": "will get a mistake so I'll go back there and I'll tell L equal to 0"
+    },
+    {
+      "start": 1165.549,
+      "duration": 0,
+      "text": "and I'll tell L equal to 0"
+    },
+    {
+      "start": 1165.559,
+      "duration": 0,
+      "text": "and I'll tell L equal to 0 comma H equal to length of a minus 1"
+    },
+    {
+      "start": 1170.47,
+      "duration": 0,
+      "text": "comma H equal to length of a minus 1"
+    },
+    {
+      "start": 1170.48,
+      "duration": 0,
+      "text": "comma H equal to length of a minus 1 I mean a a DOT nums Dot"
+    },
+    {
+      "start": 1173.59,
+      "duration": 0,
+      "text": "I mean a a DOT nums Dot"
+    },
+    {
+      "start": 1173.6,
+      "duration": 0,
+      "text": "I mean a a DOT nums Dot now it's dot length minus 1 and mid is"
+    },
+    {
+      "start": 1176.71,
+      "duration": 0,
+      "text": "now it's dot length minus 1 and mid is"
+    },
+    {
+      "start": 1176.72,
+      "duration": 0,
+      "text": "now it's dot length minus 1 and mid is equal to zero so I'm just"
+    },
+    {
+      "start": 1177.85,
+      "duration": 0,
+      "text": "equal to zero so I'm just"
+    },
+    {
+      "start": 1177.86,
+      "duration": 0,
+      "text": "equal to zero so I'm just re-initializing"
+    },
+    {
+      "start": 1179.59,
+      "duration": 0,
+      "text": "re-initializing"
+    },
+    {
+      "start": 1179.6,
+      "duration": 0,
+      "text": "re-initializing again I will perform binary search but"
+    },
+    {
+      "start": 1181.87,
+      "duration": 0,
+      "text": "again I will perform binary search but"
+    },
+    {
+      "start": 1181.88,
+      "duration": 0,
+      "text": "again I will perform binary search but this time if I find the middle element I"
+    },
+    {
+      "start": 1184.93,
+      "duration": 0,
+      "text": "this time if I find the middle element I"
+    },
+    {
+      "start": 1184.94,
+      "duration": 0,
+      "text": "this time if I find the middle element I am assuming that is the last position"
+    },
+    {
+      "start": 1186.19,
+      "duration": 0,
+      "text": "am assuming that is the last position"
+    },
+    {
+      "start": 1186.2,
+      "duration": 0,
+      "text": "am assuming that is the last position and I'm storing it in the first index of"
+    },
+    {
+      "start": 1187.99,
+      "duration": 0,
+      "text": "and I'm storing it in the first index of"
+    },
+    {
+      "start": 1188.0,
+      "duration": 0,
+      "text": "and I'm storing it in the first index of my result array and then I'm restricting"
+    },
+    {
+      "start": 1190.21,
+      "duration": 0,
+      "text": "my result array and then I'm restricting"
+    },
+    {
+      "start": 1190.22,
+      "duration": 0,
+      "text": "my result array and then I'm restricting my search to the right side by telling"
+    },
+    {
+      "start": 1191.83,
+      "duration": 0,
+      "text": "my search to the right side by telling"
+    },
+    {
+      "start": 1191.84,
+      "duration": 0,
+      "text": "my search to the right side by telling low is equilibri plus one keep repeating"
+    },
+    {
+      "start": 1194.11,
+      "duration": 0,
+      "text": "low is equilibri plus one keep repeating"
+    },
+    {
+      "start": 1194.12,
+      "duration": 0,
+      "text": "low is equilibri plus one keep repeating ultimately this first index will have"
+    },
+    {
+      "start": 1195.789,
+      "duration": 0,
+      "text": "ultimately this first index will have"
+    },
+    {
+      "start": 1195.799,
+      "duration": 0,
+      "text": "ultimately this first index will have the actual last position I'll come out"
+    },
+    {
+      "start": 1197.95,
+      "duration": 0,
+      "text": "the actual last position I'll come out"
+    },
+    {
+      "start": 1197.96,
+      "duration": 0,
+      "text": "the actual last position I'll come out of this while loop and I'll just return"
+    },
+    {
+      "start": 1199.69,
+      "duration": 0,
+      "text": "of this while loop and I'll just return"
+    },
+    {
+      "start": 1199.7,
+      "duration": 0,
+      "text": "of this while loop and I'll just return my"
+    },
+    {
+      "start": 1201.029,
+      "duration": 0,
+      "text": "my"
+    },
+    {
+      "start": 1201.039,
+      "duration": 0,
+      "text": "my resultant array"
+    },
+    {
+      "start": 1203.289,
+      "duration": 0,
+      "text": "resultant array"
+    },
+    {
+      "start": 1203.299,
+      "duration": 0,
+      "text": "resultant array right so go on top"
+    },
+    {
+      "start": 1206.35,
+      "duration": 0,
+      "text": "right so go on top"
+    },
+    {
+      "start": 1206.36,
+      "duration": 0,
+      "text": "right so go on top ultimately if I in both the loops if I"
+    },
+    {
+      "start": 1211.21,
+      "duration": 0,
+      "text": "ultimately if I in both the loops if I"
+    },
+    {
+      "start": 1211.22,
+      "duration": 0,
+      "text": "ultimately if I in both the loops if I never found the target element anywhere"
+    },
+    {
+      "start": 1213.37,
+      "duration": 0,
+      "text": "never found the target element anywhere"
+    },
+    {
+      "start": 1213.38,
+      "duration": 0,
+      "text": "never found the target element anywhere then initially I made it as minus 1 and"
+    },
+    {
+      "start": 1216.25,
+      "duration": 0,
+      "text": "then initially I made it as minus 1 and"
+    },
+    {
+      "start": 1216.26,
+      "duration": 0,
+      "text": "then initially I made it as minus 1 and it means not four okay any confusion"
+    },
+    {
+      "start": 1219.37,
+      "duration": 0,
+      "text": "it means not four okay any confusion"
+    },
+    {
+      "start": 1219.38,
+      "duration": 0,
+      "text": "it means not four okay any confusion till here correct now what I'll do is"
+    },
+    {
+      "start": 1221.89,
+      "duration": 0,
+      "text": "till here correct now what I'll do is"
+    },
+    {
+      "start": 1221.9,
+      "duration": 0,
+      "text": "till here correct now what I'll do is instead of re-executing I'll just copy"
+    },
+    {
+      "start": 1224.35,
+      "duration": 0,
+      "text": "instead of re-executing I'll just copy"
+    },
+    {
+      "start": 1224.36,
+      "duration": 0,
+      "text": "instead of re-executing I'll just copy the center code paste it inside lead"
+    },
+    {
+      "start": 1226.15,
+      "duration": 0,
+      "text": "the center code paste it inside lead"
+    },
+    {
+      "start": 1226.16,
+      "duration": 0,
+      "text": "the center code paste it inside lead code because they will automatically"
+    },
+    {
+      "start": 1227.47,
+      "duration": 0,
+      "text": "code because they will automatically"
+    },
+    {
+      "start": 1227.48,
+      "duration": 0,
+      "text": "code because they will automatically pass test cases for us"
+    },
+    {
+      "start": 1248.65,
+      "duration": 0,
+      "text": "yeah and if I first run the code"
+    },
+    {
+      "start": 1248.66,
+      "duration": 0,
+      "text": "yeah and if I first run the code let us see what happens"
+    },
+    {
+      "start": 1251.65,
+      "duration": 0,
+      "text": "let us see what happens"
+    },
+    {
+      "start": 1251.66,
+      "duration": 0,
+      "text": "let us see what happens so it has been accepted if I submit the"
+    },
+    {
+      "start": 1254.77,
+      "duration": 0,
+      "text": "so it has been accepted if I submit the"
+    },
+    {
+      "start": 1254.78,
+      "duration": 0,
+      "text": "so it has been accepted if I submit the code and it will pass multiple test"
+    },
+    {
+      "start": 1257.049,
+      "duration": 0,
+      "text": "code and it will pass multiple test"
+    },
+    {
+      "start": 1257.059,
+      "duration": 0,
+      "text": "code and it will pass multiple test cases"
+    },
+    {
+      "start": 1258.31,
+      "duration": 0,
+      "text": "cases"
+    },
+    {
+      "start": 1258.32,
+      "duration": 0,
+      "text": "cases and upon doing so pull this here it has"
+    },
+    {
+      "start": 1261.73,
+      "duration": 0,
+      "text": "and upon doing so pull this here it has"
+    },
+    {
+      "start": 1261.74,
+      "duration": 0,
+      "text": "and upon doing so pull this here it has told me that you know certainly my"
+    },
+    {
+      "start": 1264.43,
+      "duration": 0,
+      "text": "told me that you know certainly my"
+    },
+    {
+      "start": 1264.44,
+      "duration": 0,
+      "text": "told me that you know certainly my submission has been accepted it took"
+    },
+    {
+      "start": 1266.049,
+      "duration": 0,
+      "text": "submission has been accepted it took"
+    },
+    {
+      "start": 1266.059,
+      "duration": 0,
+      "text": "submission has been accepted it took just zero milliseconds or lesser and it"
+    },
+    {
+      "start": 1268.81,
+      "duration": 0,
+      "text": "just zero milliseconds or lesser and it"
+    },
+    {
+      "start": 1268.82,
+      "duration": 0,
+      "text": "just zero milliseconds or lesser and it is quite fast and 44 MB is what it is"
+    },
+    {
+      "start": 1272.409,
+      "duration": 0,
+      "text": "is quite fast and 44 MB is what it is"
+    },
+    {
+      "start": 1272.419,
+      "duration": 0,
+      "text": "is quite fast and 44 MB is what it is used in the memory so okay great awesome"
+    },
+    {
+      "start": 1276.01,
+      "duration": 0,
+      "text": "used in the memory so okay great awesome"
+    },
+    {
+      "start": 1276.02,
+      "duration": 0,
+      "text": "used in the memory so okay great awesome so I hope you enjoyed this question"
+    },
+    {
+      "start": 1278.77,
+      "duration": 0,
+      "text": "so I hope you enjoyed this question"
+    },
+    {
+      "start": 1278.78,
+      "duration": 0,
+      "text": "so I hope you enjoyed this question and we will be solving many such"
+    },
+    {
+      "start": 1281.77,
+      "duration": 0,
+      "text": "and we will be solving many such"
+    },
+    {
+      "start": 1281.78,
+      "duration": 0,
+      "text": "and we will be solving many such questions in this DSA course I hope you"
+    },
+    {
+      "start": 1284.11,
+      "duration": 0,
+      "text": "questions in this DSA course I hope you"
+    },
+    {
+      "start": 1284.12,
+      "duration": 0,
+      "text": "questions in this DSA course I hope you are also you know building up that"
+    },
+    {
+      "start": 1285.669,
+      "duration": 0,
+      "text": "are also you know building up that"
+    },
+    {
+      "start": 1285.679,
+      "duration": 0,
+      "text": "are also you know building up that excitement as I am to teach you anyways"
+    },
+    {
+      "start": 1288.43,
+      "duration": 0,
+      "text": "excitement as I am to teach you anyways"
+    },
+    {
+      "start": 1288.44,
+      "duration": 0,
+      "text": "excitement as I am to teach you anyways let's catch up to the next class with an"
+    },
+    {
+      "start": 1290.529,
+      "duration": 0,
+      "text": "let's catch up to the next class with an"
+    },
+    {
+      "start": 1290.539,
+      "duration": 0,
+      "text": "let's catch up to the next class with an even more cooler program till then take"
+    },
+    {
+      "start": 1292.63,
+      "duration": 0,
+      "text": "even more cooler program till then take"
+    },
+    {
+      "start": 1292.64,
+      "duration": 0,
+      "text": "even more cooler program till then take care bye"
+    }
+  ],
+  "collected_at": "2026-01-21T16:18:03.082273",
+  "transcript_source": "yt-dlp-auto"
+}

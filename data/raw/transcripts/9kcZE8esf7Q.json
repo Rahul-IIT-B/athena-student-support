@@ -1,0 +1,4502 @@
+{
+  "video_id": "9kcZE8esf7Q",
+  "title": "Triangle (LeetCode 120) | Easy tutorial | Bottom-up Top-down dynamic programming | StudyAlgorithms",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=9kcZE8esf7Q",
+  "duration": 983.0,
+  "transcript": "some problems can really help you some problems can really help you understand how dynamic programming understand how dynamic programming understand how dynamic programming actually works actually works actually works one such example is the problem triangle one such example is the problem triangle one such example is the problem triangle on lead code and trust me once you are on lead code and trust me once you are on lead code and trust me once you are done with this video you will be really done with this video you will be really done with this video you will be really happy how you were able to solve this happy how you were able to solve this happy how you were able to solve this problem hello friends welcome back to my problem hello friends welcome back to my problem hello friends welcome back to my channel first i will explain you the channel first i will explain you the channel first i will explain you the problem statement and we will look at problem statement and we will look at problem statement and we will look at the sample test case the sample test case the sample test case next we will see why a greedy next we will see why a greedy next we will see why a greedy algorithmic approach won't work for this algorithmic approach won't work for this algorithmic approach won't work for this problem and then we will see two types problem and then we will see two types problem and then we will see two types of solution using the dynamic of solution using the dynamic of solution using the dynamic programming algorithm the top-down programming algorithm the top-down programming algorithm the top-down approach and the bottom-up approach approach and the bottom-up approach approach and the bottom-up approach following it we will also do a dry run following it we will also do a dry run following it we will also do a dry run of the code so that you understand how of the code so that you understand how of the code so that you understand how all of this actually works in action all of this actually works in action all of this actually works in action without further ado let's get started let us quickly try to make sure that we let us quickly try to make sure that we are understanding the problem statement are understanding the problem statement are understanding the problem statement correctly correctly correctly in this problem you are given a triangle in this problem you are given a triangle in this problem you are given a triangle of integers of integers of integers and you have to determine the smallest and you have to determine the smallest and you have to determine the smallest sum that is possible starting from the sum that is possible starting from the sum that is possible starting from the top now there is one condition though top now there is one condition though top now there is one condition though you can only go to the adjacent nodes you can only go to the adjacent nodes you can only go to the adjacent nodes when you are traveling in the downward when you are traveling in the downward when you are traveling in the downward direction so what does that actually direction so what does that actually direction so what does that actually mean mean mean so a triangle is given in the form of a so a triangle is given in the form of a so a triangle is given in the form of a lift right lift right lift right and when you expand this list your and when you expand this list your and when you expand this list your triangle will look something like this triangle will look something like this triangle will look something like this correct correct correct the first element is 2 the first element is 2 the first element is 2 then in the next level you have 3 and 4 then in the next level you have 3 and 4 then in the next level you have 3 and 4 in the next level you have 6 5 7 and so in the next level you have 6 5 7 and so in the next level you have 6 5 7 and so on right on right on right now now now you have to find the minimum sum when you have to find the minimum sum when you have to find the minimum sum when you are starting from the top right you are starting from the top right you are starting from the top right you start from the top and then you can you start from the top and then you can you start from the top and then you can only go to one of the adjacent nodes only go to one of the adjacent nodes only go to one of the adjacent nodes so when you are starting from two you so when you are starting from two you so when you are starting from two you can either go to three or you can go to can either go to three or you can go to can either go to three or you can go to four right four right four right but what happens when you move one level but what happens when you move one level but what happens when you move one level down down down if you come at three if you come at three if you come at three then you can only go to either six or then you can only go to either six or then you can only go to either six or five five five you cannot go to seven right you cannot go to seven right you cannot go to seven right but if you come at four then you can but if you come at four then you can but if you come at four then you can only go to 5 and 7 and you cannot go to only go to 5 and 7 and you cannot go to only go to 5 and 7 and you cannot go to 6 right 6 right 6 right so this will keep on happening as you so this will keep on happening as you so this will keep on happening as you move down and down let us say i reached move down and down let us say i reached move down and down let us say i reached 7 then i can only advance to 8 and 3 i 7 then i can only advance to 8 and 3 i 7 then i can only advance to 8 and 3 i cannot advance to four and one right cannot advance to four and one right cannot advance to four and one right so when you're moving down and when so when you're moving down and when so when you're moving down and when you're selecting elements it is very you're selecting elements it is very you're selecting elements it is very important that you select these elements important that you select these elements important that you select these elements in such a way that the sum that you form in such a way that the sum that you form in such a way that the sum that you form should be the minimum sum should be the minimum sum should be the minimum sum in this particular test case you will in this particular test case you will in this particular test case you will find a minimum sum when you select 2 find a minimum sum when you select 2 find a minimum sum when you select 2 then 3 then 3 then 3 then 5 and then 1 then 5 and then 1 then 5 and then 1 and this sum will be and this sum will be and this sum will be 11 11 11 and for this particular test case 11 is and for this particular test case 11 is and for this particular test case 11 is your answer now it is also very your answer now it is also very your answer now it is also very important to understand how you are important to understand how you are important to understand how you are forming this triangle for example if i forming this triangle for example if i forming this triangle for example if i form my triangle like this form my triangle like this form my triangle like this now this is also a triangle right now this is also a triangle right now this is also a triangle right but your problem cannot be solved using but your problem cannot be solved using but your problem cannot be solved using this because if you look at this case this because if you look at this case this because if you look at this case five has three adjacent elements four five has three adjacent elements four five has three adjacent elements four one and eight one and eight one and eight however that is not the case five only however that is not the case five only however that is not the case five only has two adjacent elements and that is has two adjacent elements and that is has two adjacent elements and that is one and eight one and eight one and eight so in this kind of a problem statement so in this kind of a problem statement so in this kind of a problem statement it is very essential that you understand it is very essential that you understand it is very essential that you understand the problem statement correctly the problem statement correctly the problem statement correctly now if you want to try this problem once now if you want to try this problem once now if you want to try this problem once again on your own feel free otherwise again on your own feel free otherwise again on your own feel free otherwise let us type into the solution and see let us type into the solution and see let us type into the solution and see what we can do about it what we can do about it what we can do about it let us say you are given this triangle let us say you are given this triangle let us say you are given this triangle right and i ask you okay find me the right and i ask you okay find me the right and i ask you okay find me the minimum sum minimum sum minimum sum the most obvious solution would be a the most obvious solution would be a the most obvious solution would be a brute force solution right and that is brute force solution right and that is brute force solution right and that is to explore each path so you will try 2 3 to explore each path so you will try 2 3 to explore each path so you will try 2 3 6 4 then you will try 2 3 6 1 then 2 3 5 6 4 then you will try 2 3 6 1 then 2 3 5 6 4 then you will try 2 3 6 1 then 2 3 5 8 so many combinations 8 so many combinations 8 so many combinations you will just spend a lot of time trying you will just spend a lot of time trying you will just spend a lot of time trying to find all these combinations to find all these combinations to find all these combinations and certainly this brute force method and certainly this brute force method and certainly this brute force method will not work will not work will not work you need to find something better right you need to find something better right you need to find something better right the next solution that could come to the next solution that could come to the next solution that could come to your mind is a greedy approach right your mind is a greedy approach right your mind is a greedy approach right and how does a greedy approach work and how does a greedy approach work and how does a greedy approach work you have to find out the minimum sum you have to find out the minimum sum you have to find out the minimum sum correct correct correct and this is your greedy criteria so what and this is your greedy criteria so what and this is your greedy criteria so what do you do about it you start with the do you do about it you start with the do you do about it you start with the first element and that is two first element and that is two first element and that is two next you have to select some element next you have to select some element next you have to select some element from the bottom level right from the bottom level right from the bottom level right being greedy you want a minimum sum and being greedy you want a minimum sum and being greedy you want a minimum sum and what you can do is okay out of these two what you can do is okay out of these two what you can do is okay out of these two elements elements elements i will select the i will select the i will select the smaller element so i select 3. smaller element so i select 3. smaller element so i select 3. now moving on i get to level 3 now moving on i get to level 3 now moving on i get to level 3 and this time i have to select from and this time i have to select from and this time i have to select from these two numbers these two numbers these two numbers being greedy again i select the smaller being greedy again i select the smaller being greedy again i select the smaller element element element and then once again i move on to level and then once again i move on to level and then once again i move on to level four four four i will try to select i will try to select i will try to select the minimum element from the two the minimum element from the two the minimum element from the two adjacent elements adjacent elements adjacent elements and then once again i select one and then once again i select one and then once again i select one and voila i found the minimum sum you and voila i found the minimum sum you and voila i found the minimum sum you are gonna try to write the code for this are gonna try to write the code for this are gonna try to write the code for this but eventually it will fail but eventually it will fail but eventually it will fail why that is because a greedy approach why that is because a greedy approach why that is because a greedy approach will not work for this problem let us will not work for this problem let us will not work for this problem let us take up one more example take up one more example take up one more example this time my triangle looks like this this time my triangle looks like this this time my triangle looks like this look at all the elements look at all the elements look at all the elements and let us try the greedy approach once and let us try the greedy approach once and let us try the greedy approach once again i start off with element number again i start off with element number again i start off with element number two two two moving on to my next level i pick one moving on to my next level i pick one moving on to my next level i pick one then i can either go to eight or i can then i can either go to eight or i can then i can either go to eight or i can go to nine go to nine go to nine i pick the smaller element that is 8 i pick the smaller element that is 8 i pick the smaller element that is 8 and then out of 4 and 1 i will pick one and then out of 4 and 1 i will pick one and then out of 4 and 1 i will pick one again again again so what is the sum that i get so what is the sum that i get so what is the sum that i get that is 12 correct but the minimum sum that is 12 correct but the minimum sum that is 12 correct but the minimum sum is not 12. if you look closely the is not 12. if you look closely the is not 12. if you look closely the minimum sum will be formed when we pick minimum sum will be formed when we pick minimum sum will be formed when we pick up these four elements from each of up these four elements from each of up these four elements from each of these levels so from 2 i go to 3 then 1 these levels so from 2 i go to 3 then 1 these levels so from 2 i go to 3 then 1 and then 3 again and in this case the and then 3 again and in this case the and then 3 again and in this case the minimum sum will be 9. minimum sum will be 9. minimum sum will be 9. so if your input triangle looks like so if your input triangle looks like so if your input triangle looks like this then 9 should be your answer right this then 9 should be your answer right this then 9 should be your answer right so this is how we can say that okay a so this is how we can say that okay a so this is how we can say that okay a greedy algorithmic approach will not be greedy algorithmic approach will not be greedy algorithmic approach will not be an applicable solution an applicable solution an applicable solution definitely we need to approach this definitely we need to approach this definitely we need to approach this problem in some other way right problem in some other way right problem in some other way right and that is where the concept of dynamic and that is where the concept of dynamic and that is where the concept of dynamic programming comes in right what you do programming comes in right what you do programming comes in right what you do in dynamic programming at every level in dynamic programming at every level in dynamic programming at every level you are gonna store your results right you are gonna store your results right you are gonna store your results right so if your triangle was only one level so if your triangle was only one level so if your triangle was only one level what is the minimum sum that is two what is the minimum sum that is two what is the minimum sum that is two correct correct correct if your triangle just had two levels if your triangle just had two levels if your triangle just had two levels then what is the minimum sum the minimum then what is the minimum sum the minimum then what is the minimum sum the minimum sum would be three right because you are sum would be three right because you are sum would be three right because you are picking two and one correct picking two and one correct picking two and one correct what if your triangle had three levels what if your triangle had three levels what if your triangle had three levels now what you need to do is you need to now what you need to do is you need to now what you need to do is you need to store the result for this small triangle store the result for this small triangle store the result for this small triangle at level number two at level number two at level number two and you are gonna include this new level and you are gonna include this new level and you are gonna include this new level as well right as well right as well right so this is how you know you have to use so this is how you know you have to use so this is how you know you have to use memoization memoization memoization next we will add one more level and we next we will add one more level and we next we will add one more level and we will keep on adding levels to find the will keep on adding levels to find the will keep on adding levels to find the ultimate solution right ultimate solution right ultimate solution right let us see how we can actually apply let us see how we can actually apply let us see how we can actually apply dynamic programming to solve this dynamic programming to solve this dynamic programming to solve this question question question now that we have concluded that we need now that we have concluded that we need now that we have concluded that we need to use dynamic programming how do you to use dynamic programming how do you to use dynamic programming how do you actually solve it let us take up our actually solve it let us take up our actually solve it let us take up our sample triangle once again right this is sample triangle once again right this is sample triangle once again right this is the second example that we have and what the second example that we have and what the second example that we have and what we're going to do is we have to store we're going to do is we have to store we're going to do is we have to store the results at each level that is the results at each level that is the results at each level that is memoization correct so i have created memoization correct so i have created memoization correct so i have created this empty triangle where i will be this empty triangle where i will be this empty triangle where i will be storing all of these results and how do storing all of these results and how do storing all of these results and how do you proceed let us say my triangle only you proceed let us say my triangle only you proceed let us say my triangle only had one level then what is the minimum had one level then what is the minimum had one level then what is the minimum sum that i can get i can only get a sum that i can get i can only get a sum that i can get i can only get a minimum sum of two correct moving on minimum sum of two correct moving on minimum sum of two correct moving on what if my triangle had two levels what if my triangle had two levels what if my triangle had two levels then from element 2 i can either go to 1 then from element 2 i can either go to 1 then from element 2 i can either go to 1 or i can go to 3 correct and what i'm or i can go to 3 correct and what i'm or i can go to 3 correct and what i'm going to just do is i will write down going to just do is i will write down going to just do is i will write down these values so either i do 2 plus 1 these values so either i do 2 plus 1 these values so either i do 2 plus 1 that is 3 or i do 2 plus 3 and that is that is 3 or i do 2 plus 3 and that is that is 3 or i do 2 plus 3 and that is 5. 5. 5. so now if someone asks you what is the so now if someone asks you what is the so now if someone asks you what is the minimum sum for a triangle of height 2 minimum sum for a triangle of height 2 minimum sum for a triangle of height 2 then you are just gonna scan these two then you are just gonna scan these two then you are just gonna scan these two values and you can say that ok 3 will be values and you can say that ok 3 will be values and you can say that ok 3 will be the minimum sum right the minimum sum right the minimum sum right now simply extend this concept now simply extend this concept now simply extend this concept let us say this time my triangle has let us say this time my triangle has let us say this time my triangle has three levels right that means from level three levels right that means from level three levels right that means from level two i need to get to level three so how two i need to get to level three so how two i need to get to level three so how are we gonna fill these values from one are we gonna fill these values from one are we gonna fill these values from one either i can go to eight or i can go to either i can go to eight or i can go to either i can go to eight or i can go to nine nine nine so either i add a eight or i add a nine so either i add a eight or i add a nine so either i add a eight or i add a nine so if i'll add a eight to 3 i will get so if i'll add a eight to 3 i will get so if i'll add a eight to 3 i will get 11 11 11 or if i add a or if i add a or if i add a 9 to 3 i will get 12 9 to 3 i will get 12 9 to 3 i will get 12 but wait a minute you can also go to the but wait a minute you can also go to the but wait a minute you can also go to the next level from number 3 correct next level from number 3 correct next level from number 3 correct from 3 also you can either go to 9 or from 3 also you can either go to 9 or from 3 also you can either go to 9 or you can go to 1 right if i am going to you can go to 1 right if i am going to you can go to 1 right if i am going to number 9 then i have to add 9 so i will number 9 then i have to add 9 so i will number 9 then i have to add 9 so i will try to add 9 to 5 correct try to add 9 to 5 correct try to add 9 to 5 correct when i add 9 plus 5 that is 14 when i add 9 plus 5 that is 14 when i add 9 plus 5 that is 14 so i have either a choice of 12 or 14 in so i have either a choice of 12 or 14 in so i have either a choice of 12 or 14 in this place and in the next place i can this place and in the next place i can this place and in the next place i can add 1 right so i will try to add a 1 to add 1 right so i will try to add a 1 to add 1 right so i will try to add a 1 to 5 and that will give me 6. 5 and that will give me 6. 5 and that will give me 6. this is the interesting part over here this is the interesting part over here this is the interesting part over here when you have 2 values pick the smaller when you have 2 values pick the smaller when you have 2 values pick the smaller one because we have to determine the one because we have to determine the one because we have to determine the minimum sum right minimum sum right minimum sum right so from these two values what i'm gonna so from these two values what i'm gonna so from these two values what i'm gonna do is i will just pick the value 12. do is i will just pick the value 12. do is i will just pick the value 12. do you see how we are approaching this do you see how we are approaching this do you see how we are approaching this problem now so if someone asks you what problem now so if someone asks you what problem now so if someone asks you what is the minimum sum if your height is is the minimum sum if your height is is the minimum sum if your height is three three three then you're just gonna scan this third then you're just gonna scan this third then you're just gonna scan this third level and you can say that okay six will level and you can say that okay six will level and you can say that okay six will be my minimum sum be my minimum sum be my minimum sum now once again expand this to include now once again expand this to include now once again expand this to include the fourth level as well for the fourth the fourth level as well for the fourth the fourth level as well for the fourth level from eight i can either add four level from eight i can either add four level from eight i can either add four or i can add one or i can add one or i can add one so 2 11 either i will add 4 or i will so 2 11 either i will add 4 or i will so 2 11 either i will add 4 or i will add 1 add 1 add 1 now to 9 either i can add 1 or i can add now to 9 either i can add 1 or i can add now to 9 either i can add 1 or i can add 8 8 8 so to 12 either i will add 1 or i will so to 12 either i will add 1 or i will so to 12 either i will add 1 or i will add 8 right add 8 right add 8 right so this gives me 12 plus 1 that is 13 so this gives me 12 plus 1 that is 13 so this gives me 12 plus 1 that is 13 or 12 plus 8 that is 20. for the last or 12 plus 8 that is 20. for the last or 12 plus 8 that is 20. for the last one one one 6 either i add 8 or i add a 3. 6 either i add 8 or i add a 3. 6 either i add 8 or i add a 3. so 6 plus 8 is 14 and 6 plus 3 is 9. so 6 plus 8 is 14 and 6 plus 3 is 9. so 6 plus 8 is 14 and 6 plus 3 is 9. out of these two values pick the smaller out of these two values pick the smaller out of these two values pick the smaller one one one now if someone asks you what is the now if someone asks you what is the now if someone asks you what is the minimum sum if your height of the minimum sum if your height of the minimum sum if your height of the triangle is 4 then 9 is your answer triangle is 4 then 9 is your answer triangle is 4 then 9 is your answer correct and this is how we were able to correct and this is how we were able to correct and this is how we were able to apply the dynamic programming technique apply the dynamic programming technique apply the dynamic programming technique and we went from top all the way to down and we went from top all the way to down and we went from top all the way to down and this is why this is the top down and this is why this is the top down and this is why this is the top down technique similarly we can also solve technique similarly we can also solve technique similarly we can also solve this problem using the bottom up this problem using the bottom up this problem using the bottom up technique technique technique let us take up our sample triangle once let us take up our sample triangle once let us take up our sample triangle once again and this is my empty space where i again and this is my empty space where i again and this is my empty space where i will store all of my memoization right will store all of my memoization right will store all of my memoization right so when we went from top to bottom we so when we went from top to bottom we so when we went from top to bottom we started off with the first element right started off with the first element right started off with the first element right that was two that was two that was two now we want to go bottom up right so now we want to go bottom up right so now we want to go bottom up right so where do we start we start off with the where do we start we start off with the where do we start we start off with the lower most row correct lower most row correct lower most row correct so in the lower most row i will write so in the lower most row i will write so in the lower most row i will write down 4 1 8 and 3. down 4 1 8 and 3. down 4 1 8 and 3. now what do you have to do you have to now what do you have to do you have to now what do you have to do you have to move up one level right move up one level right move up one level right and to determine these values and to determine these values and to determine these values you want a smaller sum right so if you you want a smaller sum right so if you you want a smaller sum right so if you are coming from this direction then 4 are coming from this direction then 4 are coming from this direction then 4 plus 8 will give you 12 right plus 8 will give you 12 right plus 8 will give you 12 right but if you come to 8 from 1 then you but if you come to 8 from 1 then you but if you come to 8 from 1 then you will get a value of 9 right will get a value of 9 right will get a value of 9 right and since we have to get the smaller and since we have to get the smaller and since we have to get the smaller value value value we will choose 9 over here correct we will choose 9 over here correct we will choose 9 over here correct similarly if you have to reach 9 how can similarly if you have to reach 9 how can similarly if you have to reach 9 how can you do it either you come by a 1 or you you do it either you come by a 1 or you you do it either you come by a 1 or you go by 8 correct go by 8 correct go by 8 correct we want a smaller sum right so i will we want a smaller sum right so i will we want a smaller sum right so i will choose the value 1 over here choose the value 1 over here choose the value 1 over here so i can simply write down 9 plus 1 and so i can simply write down 9 plus 1 and so i can simply write down 9 plus 1 and that is 10. that is 10. that is 10. similarly for 1 how can we reach either similarly for 1 how can we reach either similarly for 1 how can we reach either you can use 8 or you can use 3. you can use 8 or you can use 3. you can use 8 or you can use 3. since we want a smaller value i will use since we want a smaller value i will use since we want a smaller value i will use 3 so 3 plus 1 will give me 4 and i can 3 so 3 plus 1 will give me 4 and i can 3 so 3 plus 1 will give me 4 and i can write down 4 in my result correct write down 4 in my result correct write down 4 in my result correct now using the similar technique move up now using the similar technique move up now using the similar technique move up one level you have to reach 1. to reach one level you have to reach 1. to reach one level you have to reach 1. to reach 1 either you can move from this place or 1 either you can move from this place or 1 either you can move from this place or you can move up from this place right you can move up from this place right you can move up from this place right but the numbers at this place are 9 and but the numbers at this place are 9 and but the numbers at this place are 9 and 10 and you want to pick the smaller 10 and you want to pick the smaller 10 and you want to pick the smaller value so i'm gonna pick 9 and then i value so i'm gonna pick 9 and then i value so i'm gonna pick 9 and then i will write 1 plus 9 and that is 10. will write 1 plus 9 and that is 10. will write 1 plus 9 and that is 10. similarly to reach 3 either i can use similarly to reach 3 either i can use similarly to reach 3 either i can use this place or i can use this place and this place or i can use this place and this place or i can use this place and the numbers in this place are 10 and 4 i the numbers in this place are 10 and 4 i the numbers in this place are 10 and 4 i will choose the smaller value that is 4 will choose the smaller value that is 4 will choose the smaller value that is 4 so i will do 3 plus 4 and that is 7. so i will do 3 plus 4 and that is 7. so i will do 3 plus 4 and that is 7. once more for the top most value either once more for the top most value either once more for the top most value either you can reach from this place or this you can reach from this place or this you can reach from this place or this place place place and the sums at both of these places are and the sums at both of these places are and the sums at both of these places are 10 and 7 10 and 7 10 and 7 i will pick the smaller sum and i will i will pick the smaller sum and i will i will pick the smaller sum and i will do 2 plus 7 and that will give me 9. do 2 plus 7 and that will give me 9. do 2 plus 7 and that will give me 9. so in our bottom up approach what do you so in our bottom up approach what do you so in our bottom up approach what do you see you see that you get your minimum see you see that you get your minimum see you see that you get your minimum sum at the top and this will be your sum at the top and this will be your sum at the top and this will be your answer right now although this bottom-up answer right now although this bottom-up answer right now although this bottom-up approach is easier to understand and approach is easier to understand and approach is easier to understand and implement the top-down approach is very implement the top-down approach is very implement the top-down approach is very effective to understand how dynamic effective to understand how dynamic effective to understand how dynamic programming actually works programming actually works programming actually works now let us quickly do a dry run of this now let us quickly do a dry run of this now let us quickly do a dry run of this bottom up approach and see how it bottom up approach and see how it bottom up approach and see how it actually works actually works actually works on the left side of your screen you have on the left side of your screen you have on the left side of your screen you have the actual code to implement the the actual code to implement the the actual code to implement the solution and on the right once again i solution and on the right once again i solution and on the right once again i have my sample triangle that is passed have my sample triangle that is passed have my sample triangle that is passed in as a list of lift to this method in as a list of lift to this method in as a list of lift to this method minimum total minimum total minimum total now what we want to do first of all we now what we want to do first of all we now what we want to do first of all we want to deal with the height of this want to deal with the height of this want to deal with the height of this triangle right because we were going triangle right because we were going triangle right because we were going from bottom to up so what we do is we from bottom to up so what we do is we from bottom to up so what we do is we initialize the height and then we also initialize the height and then we also initialize the height and then we also create a dp two-dimensional array that create a dp two-dimensional array that create a dp two-dimensional array that will store all of these results correct will store all of these results correct will store all of these results correct oh and by the way this complete code and oh and by the way this complete code and oh and by the way this complete code and its test cases are also available in my its test cases are also available in my its test cases are also available in my github profile github profile github profile moving on with our dry run you know that moving on with our dry run you know that moving on with our dry run you know that we go from the bottom up direction right we go from the bottom up direction right we go from the bottom up direction right and hence we start a for loop that will and hence we start a for loop that will and hence we start a for loop that will start at the lower most level that is start at the lower most level that is start at the lower most level that is height minus one correct and for each height minus one correct and for each height minus one correct and for each iteration what do we do we will fill in iteration what do we do we will fill in iteration what do we do we will fill in this dp array and what do we do over this dp array and what do we do over this dp array and what do we do over here we take the element and then we add here we take the element and then we add here we take the element and then we add the minimum of the two bottom adjacent the minimum of the two bottom adjacent the minimum of the two bottom adjacent elements right you know that when an elements right you know that when an elements right you know that when an array is initialized all these values array is initialized all these values array is initialized all these values will be zero correct will be zero correct will be zero correct so when we are calculating for the so when we are calculating for the so when we are calculating for the bottom most row it will try to pick a bottom most row it will try to pick a bottom most row it will try to pick a minimum value out of all of these zeros minimum value out of all of these zeros minimum value out of all of these zeros right right right since they are same and they are zero since they are same and they are zero since they are same and they are zero the bottom moved row will still remain 4 the bottom moved row will still remain 4 the bottom moved row will still remain 4 1 8 and 3. correct things will start to 1 8 and 3. correct things will start to 1 8 and 3. correct things will start to get interesting when we move on to a get interesting when we move on to a get interesting when we move on to a upper row 8 9 1 as soon as we reach the upper row 8 9 1 as soon as we reach the upper row 8 9 1 as soon as we reach the first element that is 8 what do we do first element that is 8 what do we do first element that is 8 what do we do over here over here over here we get the element that is 8 we get the element that is 8 we get the element that is 8 and then we try to find the minimum and then we try to find the minimum and then we try to find the minimum value from the lower level so for eight we will either add four or so for eight we will either add four or we will add one since we are picking the we will add one since we are picking the we will add one since we are picking the smaller value i will pick one and i am smaller value i will pick one and i am smaller value i will pick one and i am going to write down nine over here going to write down nine over here going to write down nine over here similarly for nine either i will choose similarly for nine either i will choose similarly for nine either i will choose 1 or 8. i pick the minimum value so i 1 or 8. i pick the minimum value so i 1 or 8. i pick the minimum value so i write down 10. similarly for 1 i will write down 10. similarly for 1 i will write down 10. similarly for 1 i will either pick from 8 or 3. i pick the either pick from 8 or 3. i pick the either pick from 8 or 3. i pick the smaller value that is 3 so i write down smaller value that is 3 so i write down smaller value that is 3 so i write down 4. so this way you are gonna complete 4. so this way you are gonna complete 4. so this way you are gonna complete this memoization array and ultimately at this memoization array and ultimately at this memoization array and ultimately at the top the zero comma zero element you the top the zero comma zero element you the top the zero comma zero element you will have your answer will have your answer will have your answer and that will be the minimum sum right and that will be the minimum sum right and that will be the minimum sum right the time complexity of this solution is the time complexity of this solution is the time complexity of this solution is order of n square that is because we are order of n square that is because we are order of n square that is because we are using two for loops and the space using two for loops and the space using two for loops and the space complexity of this solution is also complexity of this solution is also complexity of this solution is also order of n square that is because we order of n square that is because we order of n square that is because we need to create a memoization array to need to create a memoization array to need to create a memoization array to store all of our intermediate results store all of our intermediate results store all of our intermediate results i hope i was able to simplify the i hope i was able to simplify the i hope i was able to simplify the problem and its solution for you as per problem and its solution for you as per problem and its solution for you as per my final thoughts i just want to say my final thoughts i just want to say my final thoughts i just want to say that whenever you see a problem and you that whenever you see a problem and you that whenever you see a problem and you feel that this problem will require feel that this problem will require feel that this problem will require dynamic programming dynamic programming dynamic programming first of all try to prove that this first of all try to prove that this first of all try to prove that this problem cannot be solved by the greedy problem cannot be solved by the greedy problem cannot be solved by the greedy algorithmic approach because if there is algorithmic approach because if there is algorithmic approach because if there is a greedy solution you do not necessarily a greedy solution you do not necessarily a greedy solution you do not necessarily want to apply the dynamic programming want to apply the dynamic programming want to apply the dynamic programming technique right technique right technique right and to prove that this problem can be and to prove that this problem can be and to prove that this problem can be solved with the dynamic programming the solved with the dynamic programming the solved with the dynamic programming the problem should have a optimal problem should have a optimal problem should have a optimal substructure property that means each of substructure property that means each of substructure property that means each of the problem part is a complete problem the problem part is a complete problem the problem part is a complete problem in itself and when you solve the entire in itself and when you solve the entire in itself and when you solve the entire problem you will arrive at your answer problem you will arrive at your answer problem you will arrive at your answer in our dry run we use the bottom up in our dry run we use the bottom up in our dry run we use the bottom up approach correct try to solve this approach correct try to solve this approach correct try to solve this problem on your own using the top down problem on your own using the top down problem on your own using the top down approach of dynamic programming tell me approach of dynamic programming tell me approach of dynamic programming tell me all the problems that you face can you all the problems that you face can you all the problems that you face can you find any other technique to solve the find any other technique to solve the find any other technique to solve the same problem what is the time complexity same problem what is the time complexity same problem what is the time complexity how do things change tell me everything how do things change tell me everything how do things change tell me everything in the comment section below and i would in the comment section below and i would in the comment section below and i would love to discuss all of them with you love to discuss all of them with you love to discuss all of them with you also let me know what other problems did also let me know what other problems did also let me know what other problems did you find which can be solved using this you find which can be solved using this you find which can be solved using this top down and a bottom-up approach so top down and a bottom-up approach so top down and a bottom-up approach so what do you do about it you will be also what do you do about it you will be also what do you do about it you will be also glad to know that a text-based glad to know that a text-based glad to know that a text-based explanation to this content is available explanation to this content is available explanation to this content is available on the website studyalgorithms.com a on the website studyalgorithms.com a on the website studyalgorithms.com a pretty handy website for your pretty handy website for your pretty handy website for your programming needs as a reminder if you programming needs as a reminder if you programming needs as a reminder if you found this video helpful please do found this video helpful please do found this video helpful please do consider subscribing to my channel and consider subscribing to my channel and consider subscribing to my channel and share this video with your friends this share this video with your friends this share this video with your friends this motivates me to make more and more such motivates me to make more and more such motivates me to make more and more such videos where i can simplify programming videos where i can simplify programming videos where i can simplify programming for you also tell me what you want to for you also tell me what you want to for you also tell me what you want to learn next until then see ya",
+  "segments": [
+    {
+      "start": 2.23,
+      "duration": 0,
+      "text": "some problems can really help you"
+    },
+    {
+      "start": 2.24,
+      "duration": 0,
+      "text": "some problems can really help you understand how dynamic programming"
+    },
+    {
+      "start": 3.99,
+      "duration": 0,
+      "text": "understand how dynamic programming"
+    },
+    {
+      "start": 4.0,
+      "duration": 0,
+      "text": "understand how dynamic programming actually works"
+    },
+    {
+      "start": 5.43,
+      "duration": 0,
+      "text": "actually works"
+    },
+    {
+      "start": 5.44,
+      "duration": 0,
+      "text": "actually works one such example is the problem triangle"
+    },
+    {
+      "start": 7.909,
+      "duration": 0,
+      "text": "one such example is the problem triangle"
+    },
+    {
+      "start": 7.919,
+      "duration": 0,
+      "text": "one such example is the problem triangle on lead code and trust me once you are"
+    },
+    {
+      "start": 10.549,
+      "duration": 0,
+      "text": "on lead code and trust me once you are"
+    },
+    {
+      "start": 10.559,
+      "duration": 0,
+      "text": "on lead code and trust me once you are done with this video you will be really"
+    },
+    {
+      "start": 12.31,
+      "duration": 0,
+      "text": "done with this video you will be really"
+    },
+    {
+      "start": 12.32,
+      "duration": 0,
+      "text": "done with this video you will be really happy how you were able to solve this"
+    },
+    {
+      "start": 14.15,
+      "duration": 0,
+      "text": "happy how you were able to solve this"
+    },
+    {
+      "start": 14.16,
+      "duration": 0,
+      "text": "happy how you were able to solve this problem hello friends welcome back to my"
+    },
+    {
+      "start": 16.31,
+      "duration": 0,
+      "text": "problem hello friends welcome back to my"
+    },
+    {
+      "start": 16.32,
+      "duration": 0,
+      "text": "problem hello friends welcome back to my channel first i will explain you the"
+    },
+    {
+      "start": 18.47,
+      "duration": 0,
+      "text": "channel first i will explain you the"
+    },
+    {
+      "start": 18.48,
+      "duration": 0,
+      "text": "channel first i will explain you the problem statement and we will look at"
+    },
+    {
+      "start": 19.91,
+      "duration": 0,
+      "text": "problem statement and we will look at"
+    },
+    {
+      "start": 19.92,
+      "duration": 0,
+      "text": "problem statement and we will look at the sample test case"
+    },
+    {
+      "start": 21.349,
+      "duration": 0,
+      "text": "the sample test case"
+    },
+    {
+      "start": 21.359,
+      "duration": 0,
+      "text": "the sample test case next we will see why a greedy"
+    },
+    {
+      "start": 23.509,
+      "duration": 0,
+      "text": "next we will see why a greedy"
+    },
+    {
+      "start": 23.519,
+      "duration": 0,
+      "text": "next we will see why a greedy algorithmic approach won't work for this"
+    },
+    {
+      "start": 25.589,
+      "duration": 0,
+      "text": "algorithmic approach won't work for this"
+    },
+    {
+      "start": 25.599,
+      "duration": 0,
+      "text": "algorithmic approach won't work for this problem and then we will see two types"
+    },
+    {
+      "start": 28.39,
+      "duration": 0,
+      "text": "problem and then we will see two types"
+    },
+    {
+      "start": 28.4,
+      "duration": 0,
+      "text": "problem and then we will see two types of solution using the dynamic"
+    },
+    {
+      "start": 30.23,
+      "duration": 0,
+      "text": "of solution using the dynamic"
+    },
+    {
+      "start": 30.24,
+      "duration": 0,
+      "text": "of solution using the dynamic programming algorithm the top-down"
+    },
+    {
+      "start": 31.99,
+      "duration": 0,
+      "text": "programming algorithm the top-down"
+    },
+    {
+      "start": 32.0,
+      "duration": 0,
+      "text": "programming algorithm the top-down approach and the bottom-up approach"
+    },
+    {
+      "start": 34.229,
+      "duration": 0,
+      "text": "approach and the bottom-up approach"
+    },
+    {
+      "start": 34.239,
+      "duration": 0,
+      "text": "approach and the bottom-up approach following it we will also do a dry run"
+    },
+    {
+      "start": 36.15,
+      "duration": 0,
+      "text": "following it we will also do a dry run"
+    },
+    {
+      "start": 36.16,
+      "duration": 0,
+      "text": "following it we will also do a dry run of the code so that you understand how"
+    },
+    {
+      "start": 37.83,
+      "duration": 0,
+      "text": "of the code so that you understand how"
+    },
+    {
+      "start": 37.84,
+      "duration": 0,
+      "text": "of the code so that you understand how all of this actually works in action"
+    },
+    {
+      "start": 39.67,
+      "duration": 0,
+      "text": "all of this actually works in action"
+    },
+    {
+      "start": 39.68,
+      "duration": 0,
+      "text": "all of this actually works in action without further ado let's get started"
+    },
+    {
+      "start": 46.709,
+      "duration": 0,
+      "text": "let us quickly try to make sure that we"
+    },
+    {
+      "start": 46.719,
+      "duration": 0,
+      "text": "let us quickly try to make sure that we are understanding the problem statement"
+    },
+    {
+      "start": 48.15,
+      "duration": 0,
+      "text": "are understanding the problem statement"
+    },
+    {
+      "start": 48.16,
+      "duration": 0,
+      "text": "are understanding the problem statement correctly"
+    },
+    {
+      "start": 49.19,
+      "duration": 0,
+      "text": "correctly"
+    },
+    {
+      "start": 49.2,
+      "duration": 0,
+      "text": "correctly in this problem you are given a triangle"
+    },
+    {
+      "start": 51.43,
+      "duration": 0,
+      "text": "in this problem you are given a triangle"
+    },
+    {
+      "start": 51.44,
+      "duration": 0,
+      "text": "in this problem you are given a triangle of integers"
+    },
+    {
+      "start": 52.869,
+      "duration": 0,
+      "text": "of integers"
+    },
+    {
+      "start": 52.879,
+      "duration": 0,
+      "text": "of integers and you have to determine the smallest"
+    },
+    {
+      "start": 55.189,
+      "duration": 0,
+      "text": "and you have to determine the smallest"
+    },
+    {
+      "start": 55.199,
+      "duration": 0,
+      "text": "and you have to determine the smallest sum that is possible starting from the"
+    },
+    {
+      "start": 57.029,
+      "duration": 0,
+      "text": "sum that is possible starting from the"
+    },
+    {
+      "start": 57.039,
+      "duration": 0,
+      "text": "sum that is possible starting from the top now there is one condition though"
+    },
+    {
+      "start": 60.709,
+      "duration": 0,
+      "text": "top now there is one condition though"
+    },
+    {
+      "start": 60.719,
+      "duration": 0,
+      "text": "top now there is one condition though you can only go to the adjacent nodes"
+    },
+    {
+      "start": 63.028999999999996,
+      "duration": 0,
+      "text": "you can only go to the adjacent nodes"
+    },
+    {
+      "start": 63.039,
+      "duration": 0,
+      "text": "you can only go to the adjacent nodes when you are traveling in the downward"
+    },
+    {
+      "start": 64.39,
+      "duration": 0,
+      "text": "when you are traveling in the downward"
+    },
+    {
+      "start": 64.4,
+      "duration": 0,
+      "text": "when you are traveling in the downward direction so what does that actually"
+    },
+    {
+      "start": 66.55,
+      "duration": 0,
+      "text": "direction so what does that actually"
+    },
+    {
+      "start": 66.56,
+      "duration": 0,
+      "text": "direction so what does that actually mean"
+    },
+    {
+      "start": 67.35,
+      "duration": 0,
+      "text": "mean"
+    },
+    {
+      "start": 67.36,
+      "duration": 0,
+      "text": "mean so a triangle is given in the form of a"
+    },
+    {
+      "start": 69.51,
+      "duration": 0,
+      "text": "so a triangle is given in the form of a"
+    },
+    {
+      "start": 69.52,
+      "duration": 0,
+      "text": "so a triangle is given in the form of a lift right"
+    },
+    {
+      "start": 71.19,
+      "duration": 0,
+      "text": "lift right"
+    },
+    {
+      "start": 71.2,
+      "duration": 0,
+      "text": "lift right and when you expand this list your"
+    },
+    {
+      "start": 73.429,
+      "duration": 0,
+      "text": "and when you expand this list your"
+    },
+    {
+      "start": 73.439,
+      "duration": 0,
+      "text": "and when you expand this list your triangle will look something like this"
+    },
+    {
+      "start": 74.87,
+      "duration": 0,
+      "text": "triangle will look something like this"
+    },
+    {
+      "start": 74.88,
+      "duration": 0,
+      "text": "triangle will look something like this correct"
+    },
+    {
+      "start": 76.149,
+      "duration": 0,
+      "text": "correct"
+    },
+    {
+      "start": 76.15899999999999,
+      "duration": 0,
+      "text": "correct the first element is 2"
+    },
+    {
+      "start": 77.83,
+      "duration": 0,
+      "text": "the first element is 2"
+    },
+    {
+      "start": 77.84,
+      "duration": 0,
+      "text": "the first element is 2 then in the next level you have 3 and 4"
+    },
+    {
+      "start": 80.469,
+      "duration": 0,
+      "text": "then in the next level you have 3 and 4"
+    },
+    {
+      "start": 80.479,
+      "duration": 0,
+      "text": "then in the next level you have 3 and 4 in the next level you have 6 5 7 and so"
+    },
+    {
+      "start": 82.71000000000001,
+      "duration": 0,
+      "text": "in the next level you have 6 5 7 and so"
+    },
+    {
+      "start": 82.72,
+      "duration": 0,
+      "text": "in the next level you have 6 5 7 and so on right"
+    },
+    {
+      "start": 84.39,
+      "duration": 0,
+      "text": "on right"
+    },
+    {
+      "start": 84.4,
+      "duration": 0,
+      "text": "on right now"
+    },
+    {
+      "start": 85.27,
+      "duration": 0,
+      "text": "now"
+    },
+    {
+      "start": 85.28,
+      "duration": 0,
+      "text": "now you have to find the minimum sum when"
+    },
+    {
+      "start": 87.67,
+      "duration": 0,
+      "text": "you have to find the minimum sum when"
+    },
+    {
+      "start": 87.68,
+      "duration": 0,
+      "text": "you have to find the minimum sum when you are starting from the top right"
+    },
+    {
+      "start": 90.069,
+      "duration": 0,
+      "text": "you are starting from the top right"
+    },
+    {
+      "start": 90.07900000000001,
+      "duration": 0,
+      "text": "you are starting from the top right you start from the top and then you can"
+    },
+    {
+      "start": 92.55,
+      "duration": 0,
+      "text": "you start from the top and then you can"
+    },
+    {
+      "start": 92.56,
+      "duration": 0,
+      "text": "you start from the top and then you can only go to one of the adjacent nodes"
+    },
+    {
+      "start": 95.67,
+      "duration": 0,
+      "text": "only go to one of the adjacent nodes"
+    },
+    {
+      "start": 95.68,
+      "duration": 0,
+      "text": "only go to one of the adjacent nodes so when you are starting from two you"
+    },
+    {
+      "start": 97.429,
+      "duration": 0,
+      "text": "so when you are starting from two you"
+    },
+    {
+      "start": 97.439,
+      "duration": 0,
+      "text": "so when you are starting from two you can either go to three or you can go to"
+    },
+    {
+      "start": 99.10900000000001,
+      "duration": 0,
+      "text": "can either go to three or you can go to"
+    },
+    {
+      "start": 99.119,
+      "duration": 0,
+      "text": "can either go to three or you can go to four right"
+    },
+    {
+      "start": 100.63,
+      "duration": 0,
+      "text": "four right"
+    },
+    {
+      "start": 100.64,
+      "duration": 0,
+      "text": "four right but what happens when you move one level"
+    },
+    {
+      "start": 102.789,
+      "duration": 0,
+      "text": "but what happens when you move one level"
+    },
+    {
+      "start": 102.799,
+      "duration": 0,
+      "text": "but what happens when you move one level down"
+    },
+    {
+      "start": 103.91,
+      "duration": 0,
+      "text": "down"
+    },
+    {
+      "start": 103.92,
+      "duration": 0,
+      "text": "down if you come at three"
+    },
+    {
+      "start": 105.429,
+      "duration": 0,
+      "text": "if you come at three"
+    },
+    {
+      "start": 105.439,
+      "duration": 0,
+      "text": "if you come at three then you can only go to either six or"
+    },
+    {
+      "start": 107.50999999999999,
+      "duration": 0,
+      "text": "then you can only go to either six or"
+    },
+    {
+      "start": 107.52000000000001,
+      "duration": 0,
+      "text": "then you can only go to either six or five"
+    },
+    {
+      "start": 108.469,
+      "duration": 0,
+      "text": "five"
+    },
+    {
+      "start": 108.479,
+      "duration": 0,
+      "text": "five you cannot go to seven right"
+    },
+    {
+      "start": 110.87,
+      "duration": 0,
+      "text": "you cannot go to seven right"
+    },
+    {
+      "start": 110.88,
+      "duration": 0,
+      "text": "you cannot go to seven right but if you come at four then you can"
+    },
+    {
+      "start": 113.59,
+      "duration": 0,
+      "text": "but if you come at four then you can"
+    },
+    {
+      "start": 113.6,
+      "duration": 0,
+      "text": "but if you come at four then you can only go to 5 and 7 and you cannot go to"
+    },
+    {
+      "start": 115.99000000000001,
+      "duration": 0,
+      "text": "only go to 5 and 7 and you cannot go to"
+    },
+    {
+      "start": 116.0,
+      "duration": 0,
+      "text": "only go to 5 and 7 and you cannot go to 6 right"
+    },
+    {
+      "start": 117.67,
+      "duration": 0,
+      "text": "6 right"
+    },
+    {
+      "start": 117.68,
+      "duration": 0,
+      "text": "6 right so this will keep on happening as you"
+    },
+    {
+      "start": 119.749,
+      "duration": 0,
+      "text": "so this will keep on happening as you"
+    },
+    {
+      "start": 119.759,
+      "duration": 0,
+      "text": "so this will keep on happening as you move down and down let us say i reached"
+    },
+    {
+      "start": 122.069,
+      "duration": 0,
+      "text": "move down and down let us say i reached"
+    },
+    {
+      "start": 122.079,
+      "duration": 0,
+      "text": "move down and down let us say i reached 7 then i can only advance to 8 and 3 i"
+    },
+    {
+      "start": 126.149,
+      "duration": 0,
+      "text": "7 then i can only advance to 8 and 3 i"
+    },
+    {
+      "start": 126.159,
+      "duration": 0,
+      "text": "7 then i can only advance to 8 and 3 i cannot advance to four and one right"
+    },
+    {
+      "start": 129.029,
+      "duration": 0,
+      "text": "cannot advance to four and one right"
+    },
+    {
+      "start": 129.039,
+      "duration": 0,
+      "text": "cannot advance to four and one right so when you're moving down and when"
+    },
+    {
+      "start": 131.029,
+      "duration": 0,
+      "text": "so when you're moving down and when"
+    },
+    {
+      "start": 131.039,
+      "duration": 0,
+      "text": "so when you're moving down and when you're selecting elements it is very"
+    },
+    {
+      "start": 133.27,
+      "duration": 0,
+      "text": "you're selecting elements it is very"
+    },
+    {
+      "start": 133.28,
+      "duration": 0,
+      "text": "you're selecting elements it is very important that you select these elements"
+    },
+    {
+      "start": 135.67,
+      "duration": 0,
+      "text": "important that you select these elements"
+    },
+    {
+      "start": 135.68,
+      "duration": 0,
+      "text": "important that you select these elements in such a way that the sum that you form"
+    },
+    {
+      "start": 139.19,
+      "duration": 0,
+      "text": "in such a way that the sum that you form"
+    },
+    {
+      "start": 139.2,
+      "duration": 0,
+      "text": "in such a way that the sum that you form should be the minimum sum"
+    },
+    {
+      "start": 140.869,
+      "duration": 0,
+      "text": "should be the minimum sum"
+    },
+    {
+      "start": 140.879,
+      "duration": 0,
+      "text": "should be the minimum sum in this particular test case you will"
+    },
+    {
+      "start": 142.79,
+      "duration": 0,
+      "text": "in this particular test case you will"
+    },
+    {
+      "start": 142.8,
+      "duration": 0,
+      "text": "in this particular test case you will find a minimum sum when you select 2"
+    },
+    {
+      "start": 145.51,
+      "duration": 0,
+      "text": "find a minimum sum when you select 2"
+    },
+    {
+      "start": 145.52,
+      "duration": 0,
+      "text": "find a minimum sum when you select 2 then 3"
+    },
+    {
+      "start": 146.71,
+      "duration": 0,
+      "text": "then 3"
+    },
+    {
+      "start": 146.72,
+      "duration": 0,
+      "text": "then 3 then 5 and then 1"
+    },
+    {
+      "start": 148.79,
+      "duration": 0,
+      "text": "then 5 and then 1"
+    },
+    {
+      "start": 148.8,
+      "duration": 0,
+      "text": "then 5 and then 1 and this sum will be"
+    },
+    {
+      "start": 151.589,
+      "duration": 0,
+      "text": "and this sum will be"
+    },
+    {
+      "start": 151.599,
+      "duration": 0,
+      "text": "and this sum will be 11"
+    },
+    {
+      "start": 152.55,
+      "duration": 0,
+      "text": "11"
+    },
+    {
+      "start": 152.56,
+      "duration": 0,
+      "text": "11 and for this particular test case 11 is"
+    },
+    {
+      "start": 154.949,
+      "duration": 0,
+      "text": "and for this particular test case 11 is"
+    },
+    {
+      "start": 154.959,
+      "duration": 0,
+      "text": "and for this particular test case 11 is your answer now it is also very"
+    },
+    {
+      "start": 157.82999999999998,
+      "duration": 0,
+      "text": "your answer now it is also very"
+    },
+    {
+      "start": 157.84,
+      "duration": 0,
+      "text": "your answer now it is also very important to understand how you are"
+    },
+    {
+      "start": 159.75,
+      "duration": 0,
+      "text": "important to understand how you are"
+    },
+    {
+      "start": 159.76,
+      "duration": 0,
+      "text": "important to understand how you are forming this triangle for example if i"
+    },
+    {
+      "start": 162.55,
+      "duration": 0,
+      "text": "forming this triangle for example if i"
+    },
+    {
+      "start": 162.56,
+      "duration": 0,
+      "text": "forming this triangle for example if i form my triangle like this"
+    },
+    {
+      "start": 165.75,
+      "duration": 0,
+      "text": "form my triangle like this"
+    },
+    {
+      "start": 165.76,
+      "duration": 0,
+      "text": "form my triangle like this now this is also a triangle right"
+    },
+    {
+      "start": 168.55,
+      "duration": 0,
+      "text": "now this is also a triangle right"
+    },
+    {
+      "start": 168.56,
+      "duration": 0,
+      "text": "now this is also a triangle right but your problem cannot be solved using"
+    },
+    {
+      "start": 170.869,
+      "duration": 0,
+      "text": "but your problem cannot be solved using"
+    },
+    {
+      "start": 170.879,
+      "duration": 0,
+      "text": "but your problem cannot be solved using this because if you look at this case"
+    },
+    {
+      "start": 173.43,
+      "duration": 0,
+      "text": "this because if you look at this case"
+    },
+    {
+      "start": 173.44,
+      "duration": 0,
+      "text": "this because if you look at this case five has three adjacent elements four"
+    },
+    {
+      "start": 175.35,
+      "duration": 0,
+      "text": "five has three adjacent elements four"
+    },
+    {
+      "start": 175.36,
+      "duration": 0,
+      "text": "five has three adjacent elements four one and eight"
+    },
+    {
+      "start": 176.79,
+      "duration": 0,
+      "text": "one and eight"
+    },
+    {
+      "start": 176.8,
+      "duration": 0,
+      "text": "one and eight however that is not the case five only"
+    },
+    {
+      "start": 179.589,
+      "duration": 0,
+      "text": "however that is not the case five only"
+    },
+    {
+      "start": 179.599,
+      "duration": 0,
+      "text": "however that is not the case five only has two adjacent elements and that is"
+    },
+    {
+      "start": 181.19,
+      "duration": 0,
+      "text": "has two adjacent elements and that is"
+    },
+    {
+      "start": 181.2,
+      "duration": 0,
+      "text": "has two adjacent elements and that is one and eight"
+    },
+    {
+      "start": 182.63,
+      "duration": 0,
+      "text": "one and eight"
+    },
+    {
+      "start": 182.64,
+      "duration": 0,
+      "text": "one and eight so in this kind of a problem statement"
+    },
+    {
+      "start": 184.79,
+      "duration": 0,
+      "text": "so in this kind of a problem statement"
+    },
+    {
+      "start": 184.8,
+      "duration": 0,
+      "text": "so in this kind of a problem statement it is very essential that you understand"
+    },
+    {
+      "start": 187.11,
+      "duration": 0,
+      "text": "it is very essential that you understand"
+    },
+    {
+      "start": 187.12,
+      "duration": 0,
+      "text": "it is very essential that you understand the problem statement correctly"
+    },
+    {
+      "start": 188.869,
+      "duration": 0,
+      "text": "the problem statement correctly"
+    },
+    {
+      "start": 188.879,
+      "duration": 0,
+      "text": "the problem statement correctly now if you want to try this problem once"
+    },
+    {
+      "start": 191.19,
+      "duration": 0,
+      "text": "now if you want to try this problem once"
+    },
+    {
+      "start": 191.2,
+      "duration": 0,
+      "text": "now if you want to try this problem once again on your own feel free otherwise"
+    },
+    {
+      "start": 193.75,
+      "duration": 0,
+      "text": "again on your own feel free otherwise"
+    },
+    {
+      "start": 193.76,
+      "duration": 0,
+      "text": "again on your own feel free otherwise let us type into the solution and see"
+    },
+    {
+      "start": 195.589,
+      "duration": 0,
+      "text": "let us type into the solution and see"
+    },
+    {
+      "start": 195.599,
+      "duration": 0,
+      "text": "let us type into the solution and see what we can do about it"
+    },
+    {
+      "start": 198.149,
+      "duration": 0,
+      "text": "what we can do about it"
+    },
+    {
+      "start": 198.159,
+      "duration": 0,
+      "text": "what we can do about it let us say you are given this triangle"
+    },
+    {
+      "start": 200.07,
+      "duration": 0,
+      "text": "let us say you are given this triangle"
+    },
+    {
+      "start": 200.07999999999998,
+      "duration": 0,
+      "text": "let us say you are given this triangle right and i ask you okay find me the"
+    },
+    {
+      "start": 202.55,
+      "duration": 0,
+      "text": "right and i ask you okay find me the"
+    },
+    {
+      "start": 202.56,
+      "duration": 0,
+      "text": "right and i ask you okay find me the minimum sum"
+    },
+    {
+      "start": 203.91,
+      "duration": 0,
+      "text": "minimum sum"
+    },
+    {
+      "start": 203.92000000000002,
+      "duration": 0,
+      "text": "minimum sum the most obvious solution would be a"
+    },
+    {
+      "start": 205.27,
+      "duration": 0,
+      "text": "the most obvious solution would be a"
+    },
+    {
+      "start": 205.28,
+      "duration": 0,
+      "text": "the most obvious solution would be a brute force solution right and that is"
+    },
+    {
+      "start": 207.11,
+      "duration": 0,
+      "text": "brute force solution right and that is"
+    },
+    {
+      "start": 207.12,
+      "duration": 0,
+      "text": "brute force solution right and that is to explore each path so you will try 2 3"
+    },
+    {
+      "start": 209.589,
+      "duration": 0,
+      "text": "to explore each path so you will try 2 3"
+    },
+    {
+      "start": 209.599,
+      "duration": 0,
+      "text": "to explore each path so you will try 2 3 6 4 then you will try 2 3 6 1 then 2 3 5"
+    },
+    {
+      "start": 213.03,
+      "duration": 0,
+      "text": "6 4 then you will try 2 3 6 1 then 2 3 5"
+    },
+    {
+      "start": 213.04,
+      "duration": 0,
+      "text": "6 4 then you will try 2 3 6 1 then 2 3 5 8 so many combinations"
+    },
+    {
+      "start": 215.03,
+      "duration": 0,
+      "text": "8 so many combinations"
+    },
+    {
+      "start": 215.04,
+      "duration": 0,
+      "text": "8 so many combinations you will just spend a lot of time trying"
+    },
+    {
+      "start": 217.03,
+      "duration": 0,
+      "text": "you will just spend a lot of time trying"
+    },
+    {
+      "start": 217.04,
+      "duration": 0,
+      "text": "you will just spend a lot of time trying to find all these combinations"
+    },
+    {
+      "start": 218.949,
+      "duration": 0,
+      "text": "to find all these combinations"
+    },
+    {
+      "start": 218.959,
+      "duration": 0,
+      "text": "to find all these combinations and certainly this brute force method"
+    },
+    {
+      "start": 221.19,
+      "duration": 0,
+      "text": "and certainly this brute force method"
+    },
+    {
+      "start": 221.2,
+      "duration": 0,
+      "text": "and certainly this brute force method will not work"
+    },
+    {
+      "start": 222.309,
+      "duration": 0,
+      "text": "will not work"
+    },
+    {
+      "start": 222.31900000000002,
+      "duration": 0,
+      "text": "will not work you need to find something better right"
+    },
+    {
+      "start": 224.71,
+      "duration": 0,
+      "text": "you need to find something better right"
+    },
+    {
+      "start": 224.72,
+      "duration": 0,
+      "text": "you need to find something better right the next solution that could come to"
+    },
+    {
+      "start": 226.39,
+      "duration": 0,
+      "text": "the next solution that could come to"
+    },
+    {
+      "start": 226.4,
+      "duration": 0,
+      "text": "the next solution that could come to your mind is a greedy approach right"
+    },
+    {
+      "start": 228.949,
+      "duration": 0,
+      "text": "your mind is a greedy approach right"
+    },
+    {
+      "start": 228.959,
+      "duration": 0,
+      "text": "your mind is a greedy approach right and how does a greedy approach work"
+    },
+    {
+      "start": 231.03,
+      "duration": 0,
+      "text": "and how does a greedy approach work"
+    },
+    {
+      "start": 231.04,
+      "duration": 0,
+      "text": "and how does a greedy approach work you have to find out the minimum sum"
+    },
+    {
+      "start": 233.35,
+      "duration": 0,
+      "text": "you have to find out the minimum sum"
+    },
+    {
+      "start": 233.36,
+      "duration": 0,
+      "text": "you have to find out the minimum sum correct"
+    },
+    {
+      "start": 234.39,
+      "duration": 0,
+      "text": "correct"
+    },
+    {
+      "start": 234.4,
+      "duration": 0,
+      "text": "correct and this is your greedy criteria so what"
+    },
+    {
+      "start": 237.19,
+      "duration": 0,
+      "text": "and this is your greedy criteria so what"
+    },
+    {
+      "start": 237.2,
+      "duration": 0,
+      "text": "and this is your greedy criteria so what do you do about it you start with the"
+    },
+    {
+      "start": 239.11,
+      "duration": 0,
+      "text": "do you do about it you start with the"
+    },
+    {
+      "start": 239.12,
+      "duration": 0,
+      "text": "do you do about it you start with the first element and that is two"
+    },
+    {
+      "start": 241.19,
+      "duration": 0,
+      "text": "first element and that is two"
+    },
+    {
+      "start": 241.2,
+      "duration": 0,
+      "text": "first element and that is two next you have to select some element"
+    },
+    {
+      "start": 244.229,
+      "duration": 0,
+      "text": "next you have to select some element"
+    },
+    {
+      "start": 244.239,
+      "duration": 0,
+      "text": "next you have to select some element from the bottom level right"
+    },
+    {
+      "start": 246.71,
+      "duration": 0,
+      "text": "from the bottom level right"
+    },
+    {
+      "start": 246.72,
+      "duration": 0,
+      "text": "from the bottom level right being greedy you want a minimum sum and"
+    },
+    {
+      "start": 249.429,
+      "duration": 0,
+      "text": "being greedy you want a minimum sum and"
+    },
+    {
+      "start": 249.439,
+      "duration": 0,
+      "text": "being greedy you want a minimum sum and what you can do is okay out of these two"
+    },
+    {
+      "start": 251.91,
+      "duration": 0,
+      "text": "what you can do is okay out of these two"
+    },
+    {
+      "start": 251.92,
+      "duration": 0,
+      "text": "what you can do is okay out of these two elements"
+    },
+    {
+      "start": 253.03,
+      "duration": 0,
+      "text": "elements"
+    },
+    {
+      "start": 253.04,
+      "duration": 0,
+      "text": "elements i will select the"
+    },
+    {
+      "start": 254.789,
+      "duration": 0,
+      "text": "i will select the"
+    },
+    {
+      "start": 254.799,
+      "duration": 0,
+      "text": "i will select the smaller element so i select 3."
+    },
+    {
+      "start": 257.67,
+      "duration": 0,
+      "text": "smaller element so i select 3."
+    },
+    {
+      "start": 257.68,
+      "duration": 0,
+      "text": "smaller element so i select 3. now moving on i get to level 3"
+    },
+    {
+      "start": 260.789,
+      "duration": 0,
+      "text": "now moving on i get to level 3"
+    },
+    {
+      "start": 260.799,
+      "duration": 0,
+      "text": "now moving on i get to level 3 and this time i have to select from"
+    },
+    {
+      "start": 262.71,
+      "duration": 0,
+      "text": "and this time i have to select from"
+    },
+    {
+      "start": 262.72,
+      "duration": 0,
+      "text": "and this time i have to select from these two numbers"
+    },
+    {
+      "start": 264.15,
+      "duration": 0,
+      "text": "these two numbers"
+    },
+    {
+      "start": 264.16,
+      "duration": 0,
+      "text": "these two numbers being greedy again i select the smaller"
+    },
+    {
+      "start": 266.71,
+      "duration": 0,
+      "text": "being greedy again i select the smaller"
+    },
+    {
+      "start": 266.72,
+      "duration": 0,
+      "text": "being greedy again i select the smaller element"
+    },
+    {
+      "start": 267.67,
+      "duration": 0,
+      "text": "element"
+    },
+    {
+      "start": 267.68,
+      "duration": 0,
+      "text": "element and then once again i move on to level"
+    },
+    {
+      "start": 270.23,
+      "duration": 0,
+      "text": "and then once again i move on to level"
+    },
+    {
+      "start": 270.24,
+      "duration": 0,
+      "text": "and then once again i move on to level four"
+    },
+    {
+      "start": 271.11,
+      "duration": 0,
+      "text": "four"
+    },
+    {
+      "start": 271.12,
+      "duration": 0,
+      "text": "four i will try to select"
+    },
+    {
+      "start": 272.71,
+      "duration": 0,
+      "text": "i will try to select"
+    },
+    {
+      "start": 272.72,
+      "duration": 0,
+      "text": "i will try to select the minimum element from the two"
+    },
+    {
+      "start": 274.55,
+      "duration": 0,
+      "text": "the minimum element from the two"
+    },
+    {
+      "start": 274.56,
+      "duration": 0,
+      "text": "the minimum element from the two adjacent elements"
+    },
+    {
+      "start": 276.07,
+      "duration": 0,
+      "text": "adjacent elements"
+    },
+    {
+      "start": 276.08,
+      "duration": 0,
+      "text": "adjacent elements and then once again i select one"
+    },
+    {
+      "start": 278.55,
+      "duration": 0,
+      "text": "and then once again i select one"
+    },
+    {
+      "start": 278.56,
+      "duration": 0,
+      "text": "and then once again i select one and voila i found the minimum sum you"
+    },
+    {
+      "start": 282.15,
+      "duration": 0,
+      "text": "and voila i found the minimum sum you"
+    },
+    {
+      "start": 282.15999999999997,
+      "duration": 0,
+      "text": "and voila i found the minimum sum you are gonna try to write the code for this"
+    },
+    {
+      "start": 284.31,
+      "duration": 0,
+      "text": "are gonna try to write the code for this"
+    },
+    {
+      "start": 284.32,
+      "duration": 0,
+      "text": "are gonna try to write the code for this but eventually it will fail"
+    },
+    {
+      "start": 286.15,
+      "duration": 0,
+      "text": "but eventually it will fail"
+    },
+    {
+      "start": 286.15999999999997,
+      "duration": 0,
+      "text": "but eventually it will fail why that is because a greedy approach"
+    },
+    {
+      "start": 288.79,
+      "duration": 0,
+      "text": "why that is because a greedy approach"
+    },
+    {
+      "start": 288.8,
+      "duration": 0,
+      "text": "why that is because a greedy approach will not work for this problem let us"
+    },
+    {
+      "start": 291.03,
+      "duration": 0,
+      "text": "will not work for this problem let us"
+    },
+    {
+      "start": 291.04,
+      "duration": 0,
+      "text": "will not work for this problem let us take up one more example"
+    },
+    {
+      "start": 292.79,
+      "duration": 0,
+      "text": "take up one more example"
+    },
+    {
+      "start": 292.8,
+      "duration": 0,
+      "text": "take up one more example this time my triangle looks like this"
+    },
+    {
+      "start": 295.43,
+      "duration": 0,
+      "text": "this time my triangle looks like this"
+    },
+    {
+      "start": 295.44,
+      "duration": 0,
+      "text": "this time my triangle looks like this look at all the elements"
+    },
+    {
+      "start": 297.11,
+      "duration": 0,
+      "text": "look at all the elements"
+    },
+    {
+      "start": 297.12,
+      "duration": 0,
+      "text": "look at all the elements and let us try the greedy approach once"
+    },
+    {
+      "start": 298.71,
+      "duration": 0,
+      "text": "and let us try the greedy approach once"
+    },
+    {
+      "start": 298.72,
+      "duration": 0,
+      "text": "and let us try the greedy approach once again i start off with element number"
+    },
+    {
+      "start": 300.87,
+      "duration": 0,
+      "text": "again i start off with element number"
+    },
+    {
+      "start": 300.88,
+      "duration": 0,
+      "text": "again i start off with element number two"
+    },
+    {
+      "start": 301.749,
+      "duration": 0,
+      "text": "two"
+    },
+    {
+      "start": 301.759,
+      "duration": 0,
+      "text": "two moving on to my next level i pick one"
+    },
+    {
+      "start": 304.79,
+      "duration": 0,
+      "text": "moving on to my next level i pick one"
+    },
+    {
+      "start": 304.8,
+      "duration": 0,
+      "text": "moving on to my next level i pick one then i can either go to eight or i can"
+    },
+    {
+      "start": 306.95,
+      "duration": 0,
+      "text": "then i can either go to eight or i can"
+    },
+    {
+      "start": 306.96,
+      "duration": 0,
+      "text": "then i can either go to eight or i can go to nine"
+    },
+    {
+      "start": 308.07,
+      "duration": 0,
+      "text": "go to nine"
+    },
+    {
+      "start": 308.08,
+      "duration": 0,
+      "text": "go to nine i pick the smaller element that is 8"
+    },
+    {
+      "start": 310.629,
+      "duration": 0,
+      "text": "i pick the smaller element that is 8"
+    },
+    {
+      "start": 310.639,
+      "duration": 0,
+      "text": "i pick the smaller element that is 8 and then out of 4 and 1 i will pick one"
+    },
+    {
+      "start": 312.629,
+      "duration": 0,
+      "text": "and then out of 4 and 1 i will pick one"
+    },
+    {
+      "start": 312.639,
+      "duration": 0,
+      "text": "and then out of 4 and 1 i will pick one again"
+    },
+    {
+      "start": 313.43,
+      "duration": 0,
+      "text": "again"
+    },
+    {
+      "start": 313.44,
+      "duration": 0,
+      "text": "again so what is the sum that i get"
+    },
+    {
+      "start": 316.07,
+      "duration": 0,
+      "text": "so what is the sum that i get"
+    },
+    {
+      "start": 316.08,
+      "duration": 0,
+      "text": "so what is the sum that i get that is 12 correct but the minimum sum"
+    },
+    {
+      "start": 319.11,
+      "duration": 0,
+      "text": "that is 12 correct but the minimum sum"
+    },
+    {
+      "start": 319.12,
+      "duration": 0,
+      "text": "that is 12 correct but the minimum sum is not 12. if you look closely the"
+    },
+    {
+      "start": 321.67,
+      "duration": 0,
+      "text": "is not 12. if you look closely the"
+    },
+    {
+      "start": 321.68,
+      "duration": 0,
+      "text": "is not 12. if you look closely the minimum sum will be formed when we pick"
+    },
+    {
+      "start": 324.07,
+      "duration": 0,
+      "text": "minimum sum will be formed when we pick"
+    },
+    {
+      "start": 324.08,
+      "duration": 0,
+      "text": "minimum sum will be formed when we pick up these four elements from each of"
+    },
+    {
+      "start": 325.67,
+      "duration": 0,
+      "text": "up these four elements from each of"
+    },
+    {
+      "start": 325.68,
+      "duration": 0,
+      "text": "up these four elements from each of these levels so from 2 i go to 3 then 1"
+    },
+    {
+      "start": 328.71,
+      "duration": 0,
+      "text": "these levels so from 2 i go to 3 then 1"
+    },
+    {
+      "start": 328.72,
+      "duration": 0,
+      "text": "these levels so from 2 i go to 3 then 1 and then 3 again and in this case the"
+    },
+    {
+      "start": 331.27,
+      "duration": 0,
+      "text": "and then 3 again and in this case the"
+    },
+    {
+      "start": 331.28,
+      "duration": 0,
+      "text": "and then 3 again and in this case the minimum sum will be 9."
+    },
+    {
+      "start": 333.189,
+      "duration": 0,
+      "text": "minimum sum will be 9."
+    },
+    {
+      "start": 333.199,
+      "duration": 0,
+      "text": "minimum sum will be 9. so if your input triangle looks like"
+    },
+    {
+      "start": 334.95,
+      "duration": 0,
+      "text": "so if your input triangle looks like"
+    },
+    {
+      "start": 334.96,
+      "duration": 0,
+      "text": "so if your input triangle looks like this then 9 should be your answer right"
+    },
+    {
+      "start": 338.23,
+      "duration": 0,
+      "text": "this then 9 should be your answer right"
+    },
+    {
+      "start": 338.24,
+      "duration": 0,
+      "text": "this then 9 should be your answer right so this is how we can say that okay a"
+    },
+    {
+      "start": 340.95,
+      "duration": 0,
+      "text": "so this is how we can say that okay a"
+    },
+    {
+      "start": 340.96,
+      "duration": 0,
+      "text": "so this is how we can say that okay a greedy algorithmic approach will not be"
+    },
+    {
+      "start": 343.189,
+      "duration": 0,
+      "text": "greedy algorithmic approach will not be"
+    },
+    {
+      "start": 343.199,
+      "duration": 0,
+      "text": "greedy algorithmic approach will not be an applicable solution"
+    },
+    {
+      "start": 344.79,
+      "duration": 0,
+      "text": "an applicable solution"
+    },
+    {
+      "start": 344.8,
+      "duration": 0,
+      "text": "an applicable solution definitely we need to approach this"
+    },
+    {
+      "start": 346.71,
+      "duration": 0,
+      "text": "definitely we need to approach this"
+    },
+    {
+      "start": 346.72,
+      "duration": 0,
+      "text": "definitely we need to approach this problem in some other way right"
+    },
+    {
+      "start": 349.11,
+      "duration": 0,
+      "text": "problem in some other way right"
+    },
+    {
+      "start": 349.12,
+      "duration": 0,
+      "text": "problem in some other way right and that is where the concept of dynamic"
+    },
+    {
+      "start": 351.11,
+      "duration": 0,
+      "text": "and that is where the concept of dynamic"
+    },
+    {
+      "start": 351.12,
+      "duration": 0,
+      "text": "and that is where the concept of dynamic programming comes in right what you do"
+    },
+    {
+      "start": 353.27,
+      "duration": 0,
+      "text": "programming comes in right what you do"
+    },
+    {
+      "start": 353.28,
+      "duration": 0,
+      "text": "programming comes in right what you do in dynamic programming at every level"
+    },
+    {
+      "start": 355.749,
+      "duration": 0,
+      "text": "in dynamic programming at every level"
+    },
+    {
+      "start": 355.759,
+      "duration": 0,
+      "text": "in dynamic programming at every level you are gonna store your results right"
+    },
+    {
+      "start": 357.83,
+      "duration": 0,
+      "text": "you are gonna store your results right"
+    },
+    {
+      "start": 357.84000000000003,
+      "duration": 0,
+      "text": "you are gonna store your results right so if your triangle was only one level"
+    },
+    {
+      "start": 360.23,
+      "duration": 0,
+      "text": "so if your triangle was only one level"
+    },
+    {
+      "start": 360.24,
+      "duration": 0,
+      "text": "so if your triangle was only one level what is the minimum sum that is two"
+    },
+    {
+      "start": 362.07,
+      "duration": 0,
+      "text": "what is the minimum sum that is two"
+    },
+    {
+      "start": 362.08,
+      "duration": 0,
+      "text": "what is the minimum sum that is two correct"
+    },
+    {
+      "start": 363.189,
+      "duration": 0,
+      "text": "correct"
+    },
+    {
+      "start": 363.199,
+      "duration": 0,
+      "text": "correct if your triangle just had two levels"
+    },
+    {
+      "start": 365.67,
+      "duration": 0,
+      "text": "if your triangle just had two levels"
+    },
+    {
+      "start": 365.68,
+      "duration": 0,
+      "text": "if your triangle just had two levels then what is the minimum sum the minimum"
+    },
+    {
+      "start": 367.83,
+      "duration": 0,
+      "text": "then what is the minimum sum the minimum"
+    },
+    {
+      "start": 367.84,
+      "duration": 0,
+      "text": "then what is the minimum sum the minimum sum would be three right because you are"
+    },
+    {
+      "start": 369.83,
+      "duration": 0,
+      "text": "sum would be three right because you are"
+    },
+    {
+      "start": 369.84,
+      "duration": 0,
+      "text": "sum would be three right because you are picking two and one correct"
+    },
+    {
+      "start": 372.07,
+      "duration": 0,
+      "text": "picking two and one correct"
+    },
+    {
+      "start": 372.08,
+      "duration": 0,
+      "text": "picking two and one correct what if your triangle had three levels"
+    },
+    {
+      "start": 374.55,
+      "duration": 0,
+      "text": "what if your triangle had three levels"
+    },
+    {
+      "start": 374.56,
+      "duration": 0,
+      "text": "what if your triangle had three levels now what you need to do is you need to"
+    },
+    {
+      "start": 376.469,
+      "duration": 0,
+      "text": "now what you need to do is you need to"
+    },
+    {
+      "start": 376.479,
+      "duration": 0,
+      "text": "now what you need to do is you need to store the result for this small triangle"
+    },
+    {
+      "start": 379.51,
+      "duration": 0,
+      "text": "store the result for this small triangle"
+    },
+    {
+      "start": 379.52,
+      "duration": 0,
+      "text": "store the result for this small triangle at level number two"
+    },
+    {
+      "start": 381.43,
+      "duration": 0,
+      "text": "at level number two"
+    },
+    {
+      "start": 381.44,
+      "duration": 0,
+      "text": "at level number two and you are gonna include this new level"
+    },
+    {
+      "start": 384.15,
+      "duration": 0,
+      "text": "and you are gonna include this new level"
+    },
+    {
+      "start": 384.16,
+      "duration": 0,
+      "text": "and you are gonna include this new level as well right"
+    },
+    {
+      "start": 385.749,
+      "duration": 0,
+      "text": "as well right"
+    },
+    {
+      "start": 385.759,
+      "duration": 0,
+      "text": "as well right so this is how you know you have to use"
+    },
+    {
+      "start": 387.909,
+      "duration": 0,
+      "text": "so this is how you know you have to use"
+    },
+    {
+      "start": 387.919,
+      "duration": 0,
+      "text": "so this is how you know you have to use memoization"
+    },
+    {
+      "start": 389.27,
+      "duration": 0,
+      "text": "memoization"
+    },
+    {
+      "start": 389.28,
+      "duration": 0,
+      "text": "memoization next we will add one more level and we"
+    },
+    {
+      "start": 391.11,
+      "duration": 0,
+      "text": "next we will add one more level and we"
+    },
+    {
+      "start": 391.12,
+      "duration": 0,
+      "text": "next we will add one more level and we will keep on adding levels to find the"
+    },
+    {
+      "start": 393.35,
+      "duration": 0,
+      "text": "will keep on adding levels to find the"
+    },
+    {
+      "start": 393.36,
+      "duration": 0,
+      "text": "will keep on adding levels to find the ultimate solution right"
+    },
+    {
+      "start": 395.35,
+      "duration": 0,
+      "text": "ultimate solution right"
+    },
+    {
+      "start": 395.36,
+      "duration": 0,
+      "text": "ultimate solution right let us see how we can actually apply"
+    },
+    {
+      "start": 397.35,
+      "duration": 0,
+      "text": "let us see how we can actually apply"
+    },
+    {
+      "start": 397.36,
+      "duration": 0,
+      "text": "let us see how we can actually apply dynamic programming to solve this"
+    },
+    {
+      "start": 398.79,
+      "duration": 0,
+      "text": "dynamic programming to solve this"
+    },
+    {
+      "start": 398.8,
+      "duration": 0,
+      "text": "dynamic programming to solve this question"
+    },
+    {
+      "start": 399.909,
+      "duration": 0,
+      "text": "question"
+    },
+    {
+      "start": 399.919,
+      "duration": 0,
+      "text": "question now that we have concluded that we need"
+    },
+    {
+      "start": 401.909,
+      "duration": 0,
+      "text": "now that we have concluded that we need"
+    },
+    {
+      "start": 401.919,
+      "duration": 0,
+      "text": "now that we have concluded that we need to use dynamic programming how do you"
+    },
+    {
+      "start": 403.83,
+      "duration": 0,
+      "text": "to use dynamic programming how do you"
+    },
+    {
+      "start": 403.84000000000003,
+      "duration": 0,
+      "text": "to use dynamic programming how do you actually solve it let us take up our"
+    },
+    {
+      "start": 405.99,
+      "duration": 0,
+      "text": "actually solve it let us take up our"
+    },
+    {
+      "start": 406.0,
+      "duration": 0,
+      "text": "actually solve it let us take up our sample triangle once again right this is"
+    },
+    {
+      "start": 408.15,
+      "duration": 0,
+      "text": "sample triangle once again right this is"
+    },
+    {
+      "start": 408.15999999999997,
+      "duration": 0,
+      "text": "sample triangle once again right this is the second example that we have and what"
+    },
+    {
+      "start": 410.23,
+      "duration": 0,
+      "text": "the second example that we have and what"
+    },
+    {
+      "start": 410.24,
+      "duration": 0,
+      "text": "the second example that we have and what we're going to do is we have to store"
+    },
+    {
+      "start": 412.15,
+      "duration": 0,
+      "text": "we're going to do is we have to store"
+    },
+    {
+      "start": 412.15999999999997,
+      "duration": 0,
+      "text": "we're going to do is we have to store the results at each level that is"
+    },
+    {
+      "start": 414.23,
+      "duration": 0,
+      "text": "the results at each level that is"
+    },
+    {
+      "start": 414.24,
+      "duration": 0,
+      "text": "the results at each level that is memoization correct so i have created"
+    },
+    {
+      "start": 417.029,
+      "duration": 0,
+      "text": "memoization correct so i have created"
+    },
+    {
+      "start": 417.039,
+      "duration": 0,
+      "text": "memoization correct so i have created this empty triangle where i will be"
+    },
+    {
+      "start": 419.43,
+      "duration": 0,
+      "text": "this empty triangle where i will be"
+    },
+    {
+      "start": 419.44,
+      "duration": 0,
+      "text": "this empty triangle where i will be storing all of these results and how do"
+    },
+    {
+      "start": 421.749,
+      "duration": 0,
+      "text": "storing all of these results and how do"
+    },
+    {
+      "start": 421.759,
+      "duration": 0,
+      "text": "storing all of these results and how do you proceed let us say my triangle only"
+    },
+    {
+      "start": 424.07,
+      "duration": 0,
+      "text": "you proceed let us say my triangle only"
+    },
+    {
+      "start": 424.08,
+      "duration": 0,
+      "text": "you proceed let us say my triangle only had one level then what is the minimum"
+    },
+    {
+      "start": 426.55,
+      "duration": 0,
+      "text": "had one level then what is the minimum"
+    },
+    {
+      "start": 426.56,
+      "duration": 0,
+      "text": "had one level then what is the minimum sum that i can get i can only get a"
+    },
+    {
+      "start": 428.55,
+      "duration": 0,
+      "text": "sum that i can get i can only get a"
+    },
+    {
+      "start": 428.56,
+      "duration": 0,
+      "text": "sum that i can get i can only get a minimum sum of two correct moving on"
+    },
+    {
+      "start": 431.35,
+      "duration": 0,
+      "text": "minimum sum of two correct moving on"
+    },
+    {
+      "start": 431.36,
+      "duration": 0,
+      "text": "minimum sum of two correct moving on what if my triangle had two levels"
+    },
+    {
+      "start": 433.909,
+      "duration": 0,
+      "text": "what if my triangle had two levels"
+    },
+    {
+      "start": 433.919,
+      "duration": 0,
+      "text": "what if my triangle had two levels then from element 2 i can either go to 1"
+    },
+    {
+      "start": 437.27,
+      "duration": 0,
+      "text": "then from element 2 i can either go to 1"
+    },
+    {
+      "start": 437.28,
+      "duration": 0,
+      "text": "then from element 2 i can either go to 1 or i can go to 3 correct and what i'm"
+    },
+    {
+      "start": 439.749,
+      "duration": 0,
+      "text": "or i can go to 3 correct and what i'm"
+    },
+    {
+      "start": 439.759,
+      "duration": 0,
+      "text": "or i can go to 3 correct and what i'm going to just do is i will write down"
+    },
+    {
+      "start": 441.35,
+      "duration": 0,
+      "text": "going to just do is i will write down"
+    },
+    {
+      "start": 441.36,
+      "duration": 0,
+      "text": "going to just do is i will write down these values so either i do 2 plus 1"
+    },
+    {
+      "start": 443.749,
+      "duration": 0,
+      "text": "these values so either i do 2 plus 1"
+    },
+    {
+      "start": 443.759,
+      "duration": 0,
+      "text": "these values so either i do 2 plus 1 that is 3 or i do 2 plus 3 and that is"
+    },
+    {
+      "start": 446.71,
+      "duration": 0,
+      "text": "that is 3 or i do 2 plus 3 and that is"
+    },
+    {
+      "start": 446.72,
+      "duration": 0,
+      "text": "that is 3 or i do 2 plus 3 and that is 5."
+    },
+    {
+      "start": 447.589,
+      "duration": 0,
+      "text": "5."
+    },
+    {
+      "start": 447.599,
+      "duration": 0,
+      "text": "5. so now if someone asks you what is the"
+    },
+    {
+      "start": 450.469,
+      "duration": 0,
+      "text": "so now if someone asks you what is the"
+    },
+    {
+      "start": 450.479,
+      "duration": 0,
+      "text": "so now if someone asks you what is the minimum sum for a triangle of height 2"
+    },
+    {
+      "start": 453.189,
+      "duration": 0,
+      "text": "minimum sum for a triangle of height 2"
+    },
+    {
+      "start": 453.199,
+      "duration": 0,
+      "text": "minimum sum for a triangle of height 2 then you are just gonna scan these two"
+    },
+    {
+      "start": 454.79,
+      "duration": 0,
+      "text": "then you are just gonna scan these two"
+    },
+    {
+      "start": 454.8,
+      "duration": 0,
+      "text": "then you are just gonna scan these two values and you can say that ok 3 will be"
+    },
+    {
+      "start": 456.95,
+      "duration": 0,
+      "text": "values and you can say that ok 3 will be"
+    },
+    {
+      "start": 456.96,
+      "duration": 0,
+      "text": "values and you can say that ok 3 will be the minimum sum right"
+    },
+    {
+      "start": 458.629,
+      "duration": 0,
+      "text": "the minimum sum right"
+    },
+    {
+      "start": 458.639,
+      "duration": 0,
+      "text": "the minimum sum right now simply extend this concept"
+    },
+    {
+      "start": 460.87,
+      "duration": 0,
+      "text": "now simply extend this concept"
+    },
+    {
+      "start": 460.88,
+      "duration": 0,
+      "text": "now simply extend this concept let us say this time my triangle has"
+    },
+    {
+      "start": 463.11,
+      "duration": 0,
+      "text": "let us say this time my triangle has"
+    },
+    {
+      "start": 463.12,
+      "duration": 0,
+      "text": "let us say this time my triangle has three levels right that means from level"
+    },
+    {
+      "start": 465.11,
+      "duration": 0,
+      "text": "three levels right that means from level"
+    },
+    {
+      "start": 465.12,
+      "duration": 0,
+      "text": "three levels right that means from level two i need to get to level three so how"
+    },
+    {
+      "start": 467.67,
+      "duration": 0,
+      "text": "two i need to get to level three so how"
+    },
+    {
+      "start": 467.68,
+      "duration": 0,
+      "text": "two i need to get to level three so how are we gonna fill these values from one"
+    },
+    {
+      "start": 469.99,
+      "duration": 0,
+      "text": "are we gonna fill these values from one"
+    },
+    {
+      "start": 470.0,
+      "duration": 0,
+      "text": "are we gonna fill these values from one either i can go to eight or i can go to"
+    },
+    {
+      "start": 471.99,
+      "duration": 0,
+      "text": "either i can go to eight or i can go to"
+    },
+    {
+      "start": 472.0,
+      "duration": 0,
+      "text": "either i can go to eight or i can go to nine"
+    },
+    {
+      "start": 472.79,
+      "duration": 0,
+      "text": "nine"
+    },
+    {
+      "start": 472.8,
+      "duration": 0,
+      "text": "nine so either i add a eight or i add a nine"
+    },
+    {
+      "start": 475.67,
+      "duration": 0,
+      "text": "so either i add a eight or i add a nine"
+    },
+    {
+      "start": 475.68,
+      "duration": 0,
+      "text": "so either i add a eight or i add a nine so if i'll add a eight to 3 i will get"
+    },
+    {
+      "start": 478.07,
+      "duration": 0,
+      "text": "so if i'll add a eight to 3 i will get"
+    },
+    {
+      "start": 478.08,
+      "duration": 0,
+      "text": "so if i'll add a eight to 3 i will get 11"
+    },
+    {
+      "start": 479.11,
+      "duration": 0,
+      "text": "11"
+    },
+    {
+      "start": 479.12,
+      "duration": 0,
+      "text": "11 or if i add a"
+    },
+    {
+      "start": 480.79,
+      "duration": 0,
+      "text": "or if i add a"
+    },
+    {
+      "start": 480.8,
+      "duration": 0,
+      "text": "or if i add a 9 to 3 i will get 12"
+    },
+    {
+      "start": 483.27,
+      "duration": 0,
+      "text": "9 to 3 i will get 12"
+    },
+    {
+      "start": 483.28,
+      "duration": 0,
+      "text": "9 to 3 i will get 12 but wait a minute you can also go to the"
+    },
+    {
+      "start": 485.43,
+      "duration": 0,
+      "text": "but wait a minute you can also go to the"
+    },
+    {
+      "start": 485.44,
+      "duration": 0,
+      "text": "but wait a minute you can also go to the next level from number 3 correct"
+    },
+    {
+      "start": 487.67,
+      "duration": 0,
+      "text": "next level from number 3 correct"
+    },
+    {
+      "start": 487.68,
+      "duration": 0,
+      "text": "next level from number 3 correct from 3 also you can either go to 9 or"
+    },
+    {
+      "start": 490.07,
+      "duration": 0,
+      "text": "from 3 also you can either go to 9 or"
+    },
+    {
+      "start": 490.08,
+      "duration": 0,
+      "text": "from 3 also you can either go to 9 or you can go to 1 right if i am going to"
+    },
+    {
+      "start": 492.629,
+      "duration": 0,
+      "text": "you can go to 1 right if i am going to"
+    },
+    {
+      "start": 492.639,
+      "duration": 0,
+      "text": "you can go to 1 right if i am going to number 9 then i have to add 9 so i will"
+    },
+    {
+      "start": 496.15,
+      "duration": 0,
+      "text": "number 9 then i have to add 9 so i will"
+    },
+    {
+      "start": 496.16,
+      "duration": 0,
+      "text": "number 9 then i have to add 9 so i will try to add 9 to 5 correct"
+    },
+    {
+      "start": 498.95,
+      "duration": 0,
+      "text": "try to add 9 to 5 correct"
+    },
+    {
+      "start": 498.96,
+      "duration": 0,
+      "text": "try to add 9 to 5 correct when i add 9 plus 5 that is 14"
+    },
+    {
+      "start": 501.589,
+      "duration": 0,
+      "text": "when i add 9 plus 5 that is 14"
+    },
+    {
+      "start": 501.599,
+      "duration": 0,
+      "text": "when i add 9 plus 5 that is 14 so i have either a choice of 12 or 14 in"
+    },
+    {
+      "start": 504.469,
+      "duration": 0,
+      "text": "so i have either a choice of 12 or 14 in"
+    },
+    {
+      "start": 504.479,
+      "duration": 0,
+      "text": "so i have either a choice of 12 or 14 in this place and in the next place i can"
+    },
+    {
+      "start": 507.51,
+      "duration": 0,
+      "text": "this place and in the next place i can"
+    },
+    {
+      "start": 507.52,
+      "duration": 0,
+      "text": "this place and in the next place i can add 1 right so i will try to add a 1 to"
+    },
+    {
+      "start": 510.469,
+      "duration": 0,
+      "text": "add 1 right so i will try to add a 1 to"
+    },
+    {
+      "start": 510.479,
+      "duration": 0,
+      "text": "add 1 right so i will try to add a 1 to 5 and that will give me 6."
+    },
+    {
+      "start": 513.269,
+      "duration": 0,
+      "text": "5 and that will give me 6."
+    },
+    {
+      "start": 513.279,
+      "duration": 0,
+      "text": "5 and that will give me 6. this is the interesting part over here"
+    },
+    {
+      "start": 515.19,
+      "duration": 0,
+      "text": "this is the interesting part over here"
+    },
+    {
+      "start": 515.2,
+      "duration": 0,
+      "text": "this is the interesting part over here when you have 2 values pick the smaller"
+    },
+    {
+      "start": 517.19,
+      "duration": 0,
+      "text": "when you have 2 values pick the smaller"
+    },
+    {
+      "start": 517.2,
+      "duration": 0,
+      "text": "when you have 2 values pick the smaller one because we have to determine the"
+    },
+    {
+      "start": 519.35,
+      "duration": 0,
+      "text": "one because we have to determine the"
+    },
+    {
+      "start": 519.36,
+      "duration": 0,
+      "text": "one because we have to determine the minimum sum right"
+    },
+    {
+      "start": 520.87,
+      "duration": 0,
+      "text": "minimum sum right"
+    },
+    {
+      "start": 520.88,
+      "duration": 0,
+      "text": "minimum sum right so from these two values what i'm gonna"
+    },
+    {
+      "start": 523.269,
+      "duration": 0,
+      "text": "so from these two values what i'm gonna"
+    },
+    {
+      "start": 523.279,
+      "duration": 0,
+      "text": "so from these two values what i'm gonna do is i will just pick the value 12."
+    },
+    {
+      "start": 526.07,
+      "duration": 0,
+      "text": "do is i will just pick the value 12."
+    },
+    {
+      "start": 526.08,
+      "duration": 0,
+      "text": "do is i will just pick the value 12. do you see how we are approaching this"
+    },
+    {
+      "start": 527.75,
+      "duration": 0,
+      "text": "do you see how we are approaching this"
+    },
+    {
+      "start": 527.76,
+      "duration": 0,
+      "text": "do you see how we are approaching this problem now so if someone asks you what"
+    },
+    {
+      "start": 530.31,
+      "duration": 0,
+      "text": "problem now so if someone asks you what"
+    },
+    {
+      "start": 530.32,
+      "duration": 0,
+      "text": "problem now so if someone asks you what is the minimum sum if your height is"
+    },
+    {
+      "start": 532.15,
+      "duration": 0,
+      "text": "is the minimum sum if your height is"
+    },
+    {
+      "start": 532.16,
+      "duration": 0,
+      "text": "is the minimum sum if your height is three"
+    },
+    {
+      "start": 532.949,
+      "duration": 0,
+      "text": "three"
+    },
+    {
+      "start": 532.9590000000001,
+      "duration": 0,
+      "text": "three then you're just gonna scan this third"
+    },
+    {
+      "start": 534.949,
+      "duration": 0,
+      "text": "then you're just gonna scan this third"
+    },
+    {
+      "start": 534.9590000000001,
+      "duration": 0,
+      "text": "then you're just gonna scan this third level and you can say that okay six will"
+    },
+    {
+      "start": 537.269,
+      "duration": 0,
+      "text": "level and you can say that okay six will"
+    },
+    {
+      "start": 537.279,
+      "duration": 0,
+      "text": "level and you can say that okay six will be my minimum sum"
+    },
+    {
+      "start": 539.03,
+      "duration": 0,
+      "text": "be my minimum sum"
+    },
+    {
+      "start": 539.04,
+      "duration": 0,
+      "text": "be my minimum sum now once again expand this to include"
+    },
+    {
+      "start": 541.43,
+      "duration": 0,
+      "text": "now once again expand this to include"
+    },
+    {
+      "start": 541.44,
+      "duration": 0,
+      "text": "now once again expand this to include the fourth level as well for the fourth"
+    },
+    {
+      "start": 543.43,
+      "duration": 0,
+      "text": "the fourth level as well for the fourth"
+    },
+    {
+      "start": 543.44,
+      "duration": 0,
+      "text": "the fourth level as well for the fourth level from eight i can either add four"
+    },
+    {
+      "start": 546.15,
+      "duration": 0,
+      "text": "level from eight i can either add four"
+    },
+    {
+      "start": 546.16,
+      "duration": 0,
+      "text": "level from eight i can either add four or i can add one"
+    },
+    {
+      "start": 547.509,
+      "duration": 0,
+      "text": "or i can add one"
+    },
+    {
+      "start": 547.519,
+      "duration": 0,
+      "text": "or i can add one so 2 11 either i will add 4 or i will"
+    },
+    {
+      "start": 550.79,
+      "duration": 0,
+      "text": "so 2 11 either i will add 4 or i will"
+    },
+    {
+      "start": 550.8,
+      "duration": 0,
+      "text": "so 2 11 either i will add 4 or i will add 1"
+    },
+    {
+      "start": 551.91,
+      "duration": 0,
+      "text": "add 1"
+    },
+    {
+      "start": 551.92,
+      "duration": 0,
+      "text": "add 1 now to 9 either i can add 1 or i can add"
+    },
+    {
+      "start": 555.03,
+      "duration": 0,
+      "text": "now to 9 either i can add 1 or i can add"
+    },
+    {
+      "start": 555.04,
+      "duration": 0,
+      "text": "now to 9 either i can add 1 or i can add 8"
+    },
+    {
+      "start": 555.99,
+      "duration": 0,
+      "text": "8"
+    },
+    {
+      "start": 556.0,
+      "duration": 0,
+      "text": "8 so to 12 either i will add 1 or i will"
+    },
+    {
+      "start": 559.269,
+      "duration": 0,
+      "text": "so to 12 either i will add 1 or i will"
+    },
+    {
+      "start": 559.279,
+      "duration": 0,
+      "text": "so to 12 either i will add 1 or i will add 8 right"
+    },
+    {
+      "start": 560.79,
+      "duration": 0,
+      "text": "add 8 right"
+    },
+    {
+      "start": 560.8,
+      "duration": 0,
+      "text": "add 8 right so this gives me 12 plus 1 that is 13"
+    },
+    {
+      "start": 563.99,
+      "duration": 0,
+      "text": "so this gives me 12 plus 1 that is 13"
+    },
+    {
+      "start": 564.0,
+      "duration": 0,
+      "text": "so this gives me 12 plus 1 that is 13 or 12 plus 8 that is 20. for the last"
+    },
+    {
+      "start": 567.35,
+      "duration": 0,
+      "text": "or 12 plus 8 that is 20. for the last"
+    },
+    {
+      "start": 567.36,
+      "duration": 0,
+      "text": "or 12 plus 8 that is 20. for the last one"
+    },
+    {
+      "start": 568.07,
+      "duration": 0,
+      "text": "one"
+    },
+    {
+      "start": 568.08,
+      "duration": 0,
+      "text": "one 6 either i add 8 or i add a 3."
+    },
+    {
+      "start": 571.11,
+      "duration": 0,
+      "text": "6 either i add 8 or i add a 3."
+    },
+    {
+      "start": 571.12,
+      "duration": 0,
+      "text": "6 either i add 8 or i add a 3. so 6 plus 8 is 14 and 6 plus 3 is 9."
+    },
+    {
+      "start": 575.11,
+      "duration": 0,
+      "text": "so 6 plus 8 is 14 and 6 plus 3 is 9."
+    },
+    {
+      "start": 575.12,
+      "duration": 0,
+      "text": "so 6 plus 8 is 14 and 6 plus 3 is 9. out of these two values pick the smaller"
+    },
+    {
+      "start": 576.949,
+      "duration": 0,
+      "text": "out of these two values pick the smaller"
+    },
+    {
+      "start": 576.9590000000001,
+      "duration": 0,
+      "text": "out of these two values pick the smaller one"
+    },
+    {
+      "start": 578.15,
+      "duration": 0,
+      "text": "one"
+    },
+    {
+      "start": 578.16,
+      "duration": 0,
+      "text": "one now if someone asks you what is the"
+    },
+    {
+      "start": 580.389,
+      "duration": 0,
+      "text": "now if someone asks you what is the"
+    },
+    {
+      "start": 580.399,
+      "duration": 0,
+      "text": "now if someone asks you what is the minimum sum if your height of the"
+    },
+    {
+      "start": 582.389,
+      "duration": 0,
+      "text": "minimum sum if your height of the"
+    },
+    {
+      "start": 582.399,
+      "duration": 0,
+      "text": "minimum sum if your height of the triangle is 4 then 9 is your answer"
+    },
+    {
+      "start": 585.75,
+      "duration": 0,
+      "text": "triangle is 4 then 9 is your answer"
+    },
+    {
+      "start": 585.76,
+      "duration": 0,
+      "text": "triangle is 4 then 9 is your answer correct and this is how we were able to"
+    },
+    {
+      "start": 588.15,
+      "duration": 0,
+      "text": "correct and this is how we were able to"
+    },
+    {
+      "start": 588.16,
+      "duration": 0,
+      "text": "correct and this is how we were able to apply the dynamic programming technique"
+    },
+    {
+      "start": 590.15,
+      "duration": 0,
+      "text": "apply the dynamic programming technique"
+    },
+    {
+      "start": 590.16,
+      "duration": 0,
+      "text": "apply the dynamic programming technique and we went from top all the way to down"
+    },
+    {
+      "start": 593.11,
+      "duration": 0,
+      "text": "and we went from top all the way to down"
+    },
+    {
+      "start": 593.12,
+      "duration": 0,
+      "text": "and we went from top all the way to down and this is why this is the top down"
+    },
+    {
+      "start": 595.11,
+      "duration": 0,
+      "text": "and this is why this is the top down"
+    },
+    {
+      "start": 595.12,
+      "duration": 0,
+      "text": "and this is why this is the top down technique similarly we can also solve"
+    },
+    {
+      "start": 597.59,
+      "duration": 0,
+      "text": "technique similarly we can also solve"
+    },
+    {
+      "start": 597.6,
+      "duration": 0,
+      "text": "technique similarly we can also solve this problem using the bottom up"
+    },
+    {
+      "start": 598.87,
+      "duration": 0,
+      "text": "this problem using the bottom up"
+    },
+    {
+      "start": 598.88,
+      "duration": 0,
+      "text": "this problem using the bottom up technique"
+    },
+    {
+      "start": 599.99,
+      "duration": 0,
+      "text": "technique"
+    },
+    {
+      "start": 600.0,
+      "duration": 0,
+      "text": "technique let us take up our sample triangle once"
+    },
+    {
+      "start": 601.829,
+      "duration": 0,
+      "text": "let us take up our sample triangle once"
+    },
+    {
+      "start": 601.839,
+      "duration": 0,
+      "text": "let us take up our sample triangle once again and this is my empty space where i"
+    },
+    {
+      "start": 604.63,
+      "duration": 0,
+      "text": "again and this is my empty space where i"
+    },
+    {
+      "start": 604.64,
+      "duration": 0,
+      "text": "again and this is my empty space where i will store all of my memoization right"
+    },
+    {
+      "start": 607.43,
+      "duration": 0,
+      "text": "will store all of my memoization right"
+    },
+    {
+      "start": 607.44,
+      "duration": 0,
+      "text": "will store all of my memoization right so when we went from top to bottom we"
+    },
+    {
+      "start": 609.91,
+      "duration": 0,
+      "text": "so when we went from top to bottom we"
+    },
+    {
+      "start": 609.92,
+      "duration": 0,
+      "text": "so when we went from top to bottom we started off with the first element right"
+    },
+    {
+      "start": 611.59,
+      "duration": 0,
+      "text": "started off with the first element right"
+    },
+    {
+      "start": 611.6,
+      "duration": 0,
+      "text": "started off with the first element right that was two"
+    },
+    {
+      "start": 612.71,
+      "duration": 0,
+      "text": "that was two"
+    },
+    {
+      "start": 612.72,
+      "duration": 0,
+      "text": "that was two now we want to go bottom up right so"
+    },
+    {
+      "start": 615.11,
+      "duration": 0,
+      "text": "now we want to go bottom up right so"
+    },
+    {
+      "start": 615.12,
+      "duration": 0,
+      "text": "now we want to go bottom up right so where do we start we start off with the"
+    },
+    {
+      "start": 617.509,
+      "duration": 0,
+      "text": "where do we start we start off with the"
+    },
+    {
+      "start": 617.519,
+      "duration": 0,
+      "text": "where do we start we start off with the lower most row correct"
+    },
+    {
+      "start": 619.35,
+      "duration": 0,
+      "text": "lower most row correct"
+    },
+    {
+      "start": 619.36,
+      "duration": 0,
+      "text": "lower most row correct so in the lower most row i will write"
+    },
+    {
+      "start": 621.11,
+      "duration": 0,
+      "text": "so in the lower most row i will write"
+    },
+    {
+      "start": 621.12,
+      "duration": 0,
+      "text": "so in the lower most row i will write down 4 1 8 and 3."
+    },
+    {
+      "start": 623.67,
+      "duration": 0,
+      "text": "down 4 1 8 and 3."
+    },
+    {
+      "start": 623.68,
+      "duration": 0,
+      "text": "down 4 1 8 and 3. now what do you have to do you have to"
+    },
+    {
+      "start": 625.99,
+      "duration": 0,
+      "text": "now what do you have to do you have to"
+    },
+    {
+      "start": 626.0,
+      "duration": 0,
+      "text": "now what do you have to do you have to move up one level right"
+    },
+    {
+      "start": 628.389,
+      "duration": 0,
+      "text": "move up one level right"
+    },
+    {
+      "start": 628.399,
+      "duration": 0,
+      "text": "move up one level right and to determine these values"
+    },
+    {
+      "start": 630.87,
+      "duration": 0,
+      "text": "and to determine these values"
+    },
+    {
+      "start": 630.88,
+      "duration": 0,
+      "text": "and to determine these values you want a smaller sum right so if you"
+    },
+    {
+      "start": 634.15,
+      "duration": 0,
+      "text": "you want a smaller sum right so if you"
+    },
+    {
+      "start": 634.16,
+      "duration": 0,
+      "text": "you want a smaller sum right so if you are coming from this direction then 4"
+    },
+    {
+      "start": 636.23,
+      "duration": 0,
+      "text": "are coming from this direction then 4"
+    },
+    {
+      "start": 636.24,
+      "duration": 0,
+      "text": "are coming from this direction then 4 plus 8 will give you 12 right"
+    },
+    {
+      "start": 638.55,
+      "duration": 0,
+      "text": "plus 8 will give you 12 right"
+    },
+    {
+      "start": 638.56,
+      "duration": 0,
+      "text": "plus 8 will give you 12 right but if you come to 8 from 1 then you"
+    },
+    {
+      "start": 641.67,
+      "duration": 0,
+      "text": "but if you come to 8 from 1 then you"
+    },
+    {
+      "start": 641.68,
+      "duration": 0,
+      "text": "but if you come to 8 from 1 then you will get a value of 9 right"
+    },
+    {
+      "start": 644.069,
+      "duration": 0,
+      "text": "will get a value of 9 right"
+    },
+    {
+      "start": 644.079,
+      "duration": 0,
+      "text": "will get a value of 9 right and since we have to get the smaller"
+    },
+    {
+      "start": 645.59,
+      "duration": 0,
+      "text": "and since we have to get the smaller"
+    },
+    {
+      "start": 645.6,
+      "duration": 0,
+      "text": "and since we have to get the smaller value"
+    },
+    {
+      "start": 646.47,
+      "duration": 0,
+      "text": "value"
+    },
+    {
+      "start": 646.48,
+      "duration": 0,
+      "text": "value we will choose 9 over here correct"
+    },
+    {
+      "start": 649.509,
+      "duration": 0,
+      "text": "we will choose 9 over here correct"
+    },
+    {
+      "start": 649.519,
+      "duration": 0,
+      "text": "we will choose 9 over here correct similarly if you have to reach 9 how can"
+    },
+    {
+      "start": 651.829,
+      "duration": 0,
+      "text": "similarly if you have to reach 9 how can"
+    },
+    {
+      "start": 651.8389999999999,
+      "duration": 0,
+      "text": "similarly if you have to reach 9 how can you do it either you come by a 1 or you"
+    },
+    {
+      "start": 654.47,
+      "duration": 0,
+      "text": "you do it either you come by a 1 or you"
+    },
+    {
+      "start": 654.48,
+      "duration": 0,
+      "text": "you do it either you come by a 1 or you go by 8 correct"
+    },
+    {
+      "start": 656.069,
+      "duration": 0,
+      "text": "go by 8 correct"
+    },
+    {
+      "start": 656.079,
+      "duration": 0,
+      "text": "go by 8 correct we want a smaller sum right so i will"
+    },
+    {
+      "start": 658.71,
+      "duration": 0,
+      "text": "we want a smaller sum right so i will"
+    },
+    {
+      "start": 658.72,
+      "duration": 0,
+      "text": "we want a smaller sum right so i will choose the value 1 over here"
+    },
+    {
+      "start": 660.79,
+      "duration": 0,
+      "text": "choose the value 1 over here"
+    },
+    {
+      "start": 660.8,
+      "duration": 0,
+      "text": "choose the value 1 over here so i can simply write down 9 plus 1 and"
+    },
+    {
+      "start": 662.79,
+      "duration": 0,
+      "text": "so i can simply write down 9 plus 1 and"
+    },
+    {
+      "start": 662.8,
+      "duration": 0,
+      "text": "so i can simply write down 9 plus 1 and that is 10."
+    },
+    {
+      "start": 663.99,
+      "duration": 0,
+      "text": "that is 10."
+    },
+    {
+      "start": 664.0,
+      "duration": 0,
+      "text": "that is 10. similarly for 1 how can we reach either"
+    },
+    {
+      "start": 666.15,
+      "duration": 0,
+      "text": "similarly for 1 how can we reach either"
+    },
+    {
+      "start": 666.16,
+      "duration": 0,
+      "text": "similarly for 1 how can we reach either you can use 8 or you can use 3."
+    },
+    {
+      "start": 668.47,
+      "duration": 0,
+      "text": "you can use 8 or you can use 3."
+    },
+    {
+      "start": 668.48,
+      "duration": 0,
+      "text": "you can use 8 or you can use 3. since we want a smaller value i will use"
+    },
+    {
+      "start": 670.31,
+      "duration": 0,
+      "text": "since we want a smaller value i will use"
+    },
+    {
+      "start": 670.32,
+      "duration": 0,
+      "text": "since we want a smaller value i will use 3 so 3 plus 1 will give me 4 and i can"
+    },
+    {
+      "start": 672.71,
+      "duration": 0,
+      "text": "3 so 3 plus 1 will give me 4 and i can"
+    },
+    {
+      "start": 672.72,
+      "duration": 0,
+      "text": "3 so 3 plus 1 will give me 4 and i can write down 4 in my result correct"
+    },
+    {
+      "start": 675.59,
+      "duration": 0,
+      "text": "write down 4 in my result correct"
+    },
+    {
+      "start": 675.6,
+      "duration": 0,
+      "text": "write down 4 in my result correct now using the similar technique move up"
+    },
+    {
+      "start": 678.15,
+      "duration": 0,
+      "text": "now using the similar technique move up"
+    },
+    {
+      "start": 678.16,
+      "duration": 0,
+      "text": "now using the similar technique move up one level you have to reach 1. to reach"
+    },
+    {
+      "start": 680.949,
+      "duration": 0,
+      "text": "one level you have to reach 1. to reach"
+    },
+    {
+      "start": 680.959,
+      "duration": 0,
+      "text": "one level you have to reach 1. to reach 1 either you can move from this place or"
+    },
+    {
+      "start": 684.15,
+      "duration": 0,
+      "text": "1 either you can move from this place or"
+    },
+    {
+      "start": 684.16,
+      "duration": 0,
+      "text": "1 either you can move from this place or you can move up from this place right"
+    },
+    {
+      "start": 686.55,
+      "duration": 0,
+      "text": "you can move up from this place right"
+    },
+    {
+      "start": 686.56,
+      "duration": 0,
+      "text": "you can move up from this place right but the numbers at this place are 9 and"
+    },
+    {
+      "start": 688.87,
+      "duration": 0,
+      "text": "but the numbers at this place are 9 and"
+    },
+    {
+      "start": 688.88,
+      "duration": 0,
+      "text": "but the numbers at this place are 9 and 10 and you want to pick the smaller"
+    },
+    {
+      "start": 691.509,
+      "duration": 0,
+      "text": "10 and you want to pick the smaller"
+    },
+    {
+      "start": 691.519,
+      "duration": 0,
+      "text": "10 and you want to pick the smaller value so i'm gonna pick 9 and then i"
+    },
+    {
+      "start": 694.15,
+      "duration": 0,
+      "text": "value so i'm gonna pick 9 and then i"
+    },
+    {
+      "start": 694.16,
+      "duration": 0,
+      "text": "value so i'm gonna pick 9 and then i will write 1 plus 9 and that is 10."
+    },
+    {
+      "start": 696.87,
+      "duration": 0,
+      "text": "will write 1 plus 9 and that is 10."
+    },
+    {
+      "start": 696.88,
+      "duration": 0,
+      "text": "will write 1 plus 9 and that is 10. similarly to reach 3 either i can use"
+    },
+    {
+      "start": 699.59,
+      "duration": 0,
+      "text": "similarly to reach 3 either i can use"
+    },
+    {
+      "start": 699.6,
+      "duration": 0,
+      "text": "similarly to reach 3 either i can use this place or i can use this place and"
+    },
+    {
+      "start": 702.069,
+      "duration": 0,
+      "text": "this place or i can use this place and"
+    },
+    {
+      "start": 702.079,
+      "duration": 0,
+      "text": "this place or i can use this place and the numbers in this place are 10 and 4 i"
+    },
+    {
+      "start": 704.87,
+      "duration": 0,
+      "text": "the numbers in this place are 10 and 4 i"
+    },
+    {
+      "start": 704.88,
+      "duration": 0,
+      "text": "the numbers in this place are 10 and 4 i will choose the smaller value that is 4"
+    },
+    {
+      "start": 706.87,
+      "duration": 0,
+      "text": "will choose the smaller value that is 4"
+    },
+    {
+      "start": 706.88,
+      "duration": 0,
+      "text": "will choose the smaller value that is 4 so i will do 3 plus 4 and that is 7."
+    },
+    {
+      "start": 711.509,
+      "duration": 0,
+      "text": "so i will do 3 plus 4 and that is 7."
+    },
+    {
+      "start": 711.519,
+      "duration": 0,
+      "text": "so i will do 3 plus 4 and that is 7. once more for the top most value either"
+    },
+    {
+      "start": 713.91,
+      "duration": 0,
+      "text": "once more for the top most value either"
+    },
+    {
+      "start": 713.92,
+      "duration": 0,
+      "text": "once more for the top most value either you can reach from this place or this"
+    },
+    {
+      "start": 715.59,
+      "duration": 0,
+      "text": "you can reach from this place or this"
+    },
+    {
+      "start": 715.6,
+      "duration": 0,
+      "text": "you can reach from this place or this place"
+    },
+    {
+      "start": 716.55,
+      "duration": 0,
+      "text": "place"
+    },
+    {
+      "start": 716.56,
+      "duration": 0,
+      "text": "place and the sums at both of these places are"
+    },
+    {
+      "start": 718.629,
+      "duration": 0,
+      "text": "and the sums at both of these places are"
+    },
+    {
+      "start": 718.639,
+      "duration": 0,
+      "text": "and the sums at both of these places are 10 and 7"
+    },
+    {
+      "start": 719.91,
+      "duration": 0,
+      "text": "10 and 7"
+    },
+    {
+      "start": 719.92,
+      "duration": 0,
+      "text": "10 and 7 i will pick the smaller sum and i will"
+    },
+    {
+      "start": 721.91,
+      "duration": 0,
+      "text": "i will pick the smaller sum and i will"
+    },
+    {
+      "start": 721.92,
+      "duration": 0,
+      "text": "i will pick the smaller sum and i will do 2 plus 7 and that will give me 9."
+    },
+    {
+      "start": 725.91,
+      "duration": 0,
+      "text": "do 2 plus 7 and that will give me 9."
+    },
+    {
+      "start": 725.92,
+      "duration": 0,
+      "text": "do 2 plus 7 and that will give me 9. so in our bottom up approach what do you"
+    },
+    {
+      "start": 728.55,
+      "duration": 0,
+      "text": "so in our bottom up approach what do you"
+    },
+    {
+      "start": 728.56,
+      "duration": 0,
+      "text": "so in our bottom up approach what do you see you see that you get your minimum"
+    },
+    {
+      "start": 731.11,
+      "duration": 0,
+      "text": "see you see that you get your minimum"
+    },
+    {
+      "start": 731.12,
+      "duration": 0,
+      "text": "see you see that you get your minimum sum at the top and this will be your"
+    },
+    {
+      "start": 733.509,
+      "duration": 0,
+      "text": "sum at the top and this will be your"
+    },
+    {
+      "start": 733.519,
+      "duration": 0,
+      "text": "sum at the top and this will be your answer right now although this bottom-up"
+    },
+    {
+      "start": 736.55,
+      "duration": 0,
+      "text": "answer right now although this bottom-up"
+    },
+    {
+      "start": 736.56,
+      "duration": 0,
+      "text": "answer right now although this bottom-up approach is easier to understand and"
+    },
+    {
+      "start": 738.31,
+      "duration": 0,
+      "text": "approach is easier to understand and"
+    },
+    {
+      "start": 738.32,
+      "duration": 0,
+      "text": "approach is easier to understand and implement the top-down approach is very"
+    },
+    {
+      "start": 741.03,
+      "duration": 0,
+      "text": "implement the top-down approach is very"
+    },
+    {
+      "start": 741.04,
+      "duration": 0,
+      "text": "implement the top-down approach is very effective to understand how dynamic"
+    },
+    {
+      "start": 743.03,
+      "duration": 0,
+      "text": "effective to understand how dynamic"
+    },
+    {
+      "start": 743.04,
+      "duration": 0,
+      "text": "effective to understand how dynamic programming actually works"
+    },
+    {
+      "start": 744.55,
+      "duration": 0,
+      "text": "programming actually works"
+    },
+    {
+      "start": 744.56,
+      "duration": 0,
+      "text": "programming actually works now let us quickly do a dry run of this"
+    },
+    {
+      "start": 746.55,
+      "duration": 0,
+      "text": "now let us quickly do a dry run of this"
+    },
+    {
+      "start": 746.56,
+      "duration": 0,
+      "text": "now let us quickly do a dry run of this bottom up approach and see how it"
+    },
+    {
+      "start": 748.47,
+      "duration": 0,
+      "text": "bottom up approach and see how it"
+    },
+    {
+      "start": 748.48,
+      "duration": 0,
+      "text": "bottom up approach and see how it actually works"
+    },
+    {
+      "start": 749.75,
+      "duration": 0,
+      "text": "actually works"
+    },
+    {
+      "start": 749.76,
+      "duration": 0,
+      "text": "actually works on the left side of your screen you have"
+    },
+    {
+      "start": 751.35,
+      "duration": 0,
+      "text": "on the left side of your screen you have"
+    },
+    {
+      "start": 751.36,
+      "duration": 0,
+      "text": "on the left side of your screen you have the actual code to implement the"
+    },
+    {
+      "start": 752.629,
+      "duration": 0,
+      "text": "the actual code to implement the"
+    },
+    {
+      "start": 752.639,
+      "duration": 0,
+      "text": "the actual code to implement the solution and on the right once again i"
+    },
+    {
+      "start": 755.269,
+      "duration": 0,
+      "text": "solution and on the right once again i"
+    },
+    {
+      "start": 755.279,
+      "duration": 0,
+      "text": "solution and on the right once again i have my sample triangle that is passed"
+    },
+    {
+      "start": 757.509,
+      "duration": 0,
+      "text": "have my sample triangle that is passed"
+    },
+    {
+      "start": 757.519,
+      "duration": 0,
+      "text": "have my sample triangle that is passed in as a list of lift to this method"
+    },
+    {
+      "start": 759.35,
+      "duration": 0,
+      "text": "in as a list of lift to this method"
+    },
+    {
+      "start": 759.36,
+      "duration": 0,
+      "text": "in as a list of lift to this method minimum total"
+    },
+    {
+      "start": 760.87,
+      "duration": 0,
+      "text": "minimum total"
+    },
+    {
+      "start": 760.88,
+      "duration": 0,
+      "text": "minimum total now what we want to do first of all we"
+    },
+    {
+      "start": 763.59,
+      "duration": 0,
+      "text": "now what we want to do first of all we"
+    },
+    {
+      "start": 763.6,
+      "duration": 0,
+      "text": "now what we want to do first of all we want to deal with the height of this"
+    },
+    {
+      "start": 765.269,
+      "duration": 0,
+      "text": "want to deal with the height of this"
+    },
+    {
+      "start": 765.279,
+      "duration": 0,
+      "text": "want to deal with the height of this triangle right because we were going"
+    },
+    {
+      "start": 766.87,
+      "duration": 0,
+      "text": "triangle right because we were going"
+    },
+    {
+      "start": 766.88,
+      "duration": 0,
+      "text": "triangle right because we were going from bottom to up so what we do is we"
+    },
+    {
+      "start": 769.829,
+      "duration": 0,
+      "text": "from bottom to up so what we do is we"
+    },
+    {
+      "start": 769.8389999999999,
+      "duration": 0,
+      "text": "from bottom to up so what we do is we initialize the height and then we also"
+    },
+    {
+      "start": 772.55,
+      "duration": 0,
+      "text": "initialize the height and then we also"
+    },
+    {
+      "start": 772.56,
+      "duration": 0,
+      "text": "initialize the height and then we also create a dp two-dimensional array that"
+    },
+    {
+      "start": 775.03,
+      "duration": 0,
+      "text": "create a dp two-dimensional array that"
+    },
+    {
+      "start": 775.04,
+      "duration": 0,
+      "text": "create a dp two-dimensional array that will store all of these results correct"
+    },
+    {
+      "start": 777.269,
+      "duration": 0,
+      "text": "will store all of these results correct"
+    },
+    {
+      "start": 777.279,
+      "duration": 0,
+      "text": "will store all of these results correct oh and by the way this complete code and"
+    },
+    {
+      "start": 779.59,
+      "duration": 0,
+      "text": "oh and by the way this complete code and"
+    },
+    {
+      "start": 779.6,
+      "duration": 0,
+      "text": "oh and by the way this complete code and its test cases are also available in my"
+    },
+    {
+      "start": 781.35,
+      "duration": 0,
+      "text": "its test cases are also available in my"
+    },
+    {
+      "start": 781.36,
+      "duration": 0,
+      "text": "its test cases are also available in my github profile"
+    },
+    {
+      "start": 782.629,
+      "duration": 0,
+      "text": "github profile"
+    },
+    {
+      "start": 782.639,
+      "duration": 0,
+      "text": "github profile moving on with our dry run you know that"
+    },
+    {
+      "start": 784.87,
+      "duration": 0,
+      "text": "moving on with our dry run you know that"
+    },
+    {
+      "start": 784.88,
+      "duration": 0,
+      "text": "moving on with our dry run you know that we go from the bottom up direction right"
+    },
+    {
+      "start": 787.269,
+      "duration": 0,
+      "text": "we go from the bottom up direction right"
+    },
+    {
+      "start": 787.279,
+      "duration": 0,
+      "text": "we go from the bottom up direction right and hence we start a for loop that will"
+    },
+    {
+      "start": 790.069,
+      "duration": 0,
+      "text": "and hence we start a for loop that will"
+    },
+    {
+      "start": 790.079,
+      "duration": 0,
+      "text": "and hence we start a for loop that will start at the lower most level that is"
+    },
+    {
+      "start": 791.91,
+      "duration": 0,
+      "text": "start at the lower most level that is"
+    },
+    {
+      "start": 791.92,
+      "duration": 0,
+      "text": "start at the lower most level that is height minus one correct and for each"
+    },
+    {
+      "start": 794.389,
+      "duration": 0,
+      "text": "height minus one correct and for each"
+    },
+    {
+      "start": 794.399,
+      "duration": 0,
+      "text": "height minus one correct and for each iteration what do we do we will fill in"
+    },
+    {
+      "start": 796.949,
+      "duration": 0,
+      "text": "iteration what do we do we will fill in"
+    },
+    {
+      "start": 796.959,
+      "duration": 0,
+      "text": "iteration what do we do we will fill in this dp array and what do we do over"
+    },
+    {
+      "start": 799.509,
+      "duration": 0,
+      "text": "this dp array and what do we do over"
+    },
+    {
+      "start": 799.519,
+      "duration": 0,
+      "text": "this dp array and what do we do over here we take the element and then we add"
+    },
+    {
+      "start": 803.03,
+      "duration": 0,
+      "text": "here we take the element and then we add"
+    },
+    {
+      "start": 803.04,
+      "duration": 0,
+      "text": "here we take the element and then we add the minimum of the two bottom adjacent"
+    },
+    {
+      "start": 805.59,
+      "duration": 0,
+      "text": "the minimum of the two bottom adjacent"
+    },
+    {
+      "start": 805.6,
+      "duration": 0,
+      "text": "the minimum of the two bottom adjacent elements right you know that when an"
+    },
+    {
+      "start": 807.91,
+      "duration": 0,
+      "text": "elements right you know that when an"
+    },
+    {
+      "start": 807.92,
+      "duration": 0,
+      "text": "elements right you know that when an array is initialized all these values"
+    },
+    {
+      "start": 809.829,
+      "duration": 0,
+      "text": "array is initialized all these values"
+    },
+    {
+      "start": 809.8389999999999,
+      "duration": 0,
+      "text": "array is initialized all these values will be zero correct"
+    },
+    {
+      "start": 811.59,
+      "duration": 0,
+      "text": "will be zero correct"
+    },
+    {
+      "start": 811.6,
+      "duration": 0,
+      "text": "will be zero correct so when we are calculating for the"
+    },
+    {
+      "start": 813.19,
+      "duration": 0,
+      "text": "so when we are calculating for the"
+    },
+    {
+      "start": 813.2,
+      "duration": 0,
+      "text": "so when we are calculating for the bottom most row it will try to pick a"
+    },
+    {
+      "start": 815.99,
+      "duration": 0,
+      "text": "bottom most row it will try to pick a"
+    },
+    {
+      "start": 816.0,
+      "duration": 0,
+      "text": "bottom most row it will try to pick a minimum value out of all of these zeros"
+    },
+    {
+      "start": 818.31,
+      "duration": 0,
+      "text": "minimum value out of all of these zeros"
+    },
+    {
+      "start": 818.32,
+      "duration": 0,
+      "text": "minimum value out of all of these zeros right"
+    },
+    {
+      "start": 819.11,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 819.12,
+      "duration": 0,
+      "text": "right since they are same and they are zero"
+    },
+    {
+      "start": 820.87,
+      "duration": 0,
+      "text": "since they are same and they are zero"
+    },
+    {
+      "start": 820.88,
+      "duration": 0,
+      "text": "since they are same and they are zero the bottom moved row will still remain 4"
+    },
+    {
+      "start": 822.87,
+      "duration": 0,
+      "text": "the bottom moved row will still remain 4"
+    },
+    {
+      "start": 822.88,
+      "duration": 0,
+      "text": "the bottom moved row will still remain 4 1 8 and 3. correct things will start to"
+    },
+    {
+      "start": 826.069,
+      "duration": 0,
+      "text": "1 8 and 3. correct things will start to"
+    },
+    {
+      "start": 826.079,
+      "duration": 0,
+      "text": "1 8 and 3. correct things will start to get interesting when we move on to a"
+    },
+    {
+      "start": 828.55,
+      "duration": 0,
+      "text": "get interesting when we move on to a"
+    },
+    {
+      "start": 828.56,
+      "duration": 0,
+      "text": "get interesting when we move on to a upper row 8 9 1 as soon as we reach the"
+    },
+    {
+      "start": 831.43,
+      "duration": 0,
+      "text": "upper row 8 9 1 as soon as we reach the"
+    },
+    {
+      "start": 831.44,
+      "duration": 0,
+      "text": "upper row 8 9 1 as soon as we reach the first element that is 8 what do we do"
+    },
+    {
+      "start": 833.43,
+      "duration": 0,
+      "text": "first element that is 8 what do we do"
+    },
+    {
+      "start": 833.44,
+      "duration": 0,
+      "text": "first element that is 8 what do we do over here"
+    },
+    {
+      "start": 834.47,
+      "duration": 0,
+      "text": "over here"
+    },
+    {
+      "start": 834.48,
+      "duration": 0,
+      "text": "over here we get the element that is 8"
+    },
+    {
+      "start": 837.03,
+      "duration": 0,
+      "text": "we get the element that is 8"
+    },
+    {
+      "start": 837.04,
+      "duration": 0,
+      "text": "we get the element that is 8 and then we try to find the minimum"
+    },
+    {
+      "start": 839.509,
+      "duration": 0,
+      "text": "and then we try to find the minimum"
+    },
+    {
+      "start": 839.519,
+      "duration": 0,
+      "text": "and then we try to find the minimum value from the lower level"
+    },
+    {
+      "start": 847.91,
+      "duration": 0,
+      "text": "so for eight we will either add four or"
+    },
+    {
+      "start": 847.92,
+      "duration": 0,
+      "text": "so for eight we will either add four or we will add one since we are picking the"
+    },
+    {
+      "start": 849.99,
+      "duration": 0,
+      "text": "we will add one since we are picking the"
+    },
+    {
+      "start": 850.0,
+      "duration": 0,
+      "text": "we will add one since we are picking the smaller value i will pick one and i am"
+    },
+    {
+      "start": 852.23,
+      "duration": 0,
+      "text": "smaller value i will pick one and i am"
+    },
+    {
+      "start": 852.24,
+      "duration": 0,
+      "text": "smaller value i will pick one and i am going to write down nine over here"
+    },
+    {
+      "start": 853.99,
+      "duration": 0,
+      "text": "going to write down nine over here"
+    },
+    {
+      "start": 854.0,
+      "duration": 0,
+      "text": "going to write down nine over here similarly for nine either i will choose"
+    },
+    {
+      "start": 856.069,
+      "duration": 0,
+      "text": "similarly for nine either i will choose"
+    },
+    {
+      "start": 856.079,
+      "duration": 0,
+      "text": "similarly for nine either i will choose 1 or 8. i pick the minimum value so i"
+    },
+    {
+      "start": 858.79,
+      "duration": 0,
+      "text": "1 or 8. i pick the minimum value so i"
+    },
+    {
+      "start": 858.8,
+      "duration": 0,
+      "text": "1 or 8. i pick the minimum value so i write down 10. similarly for 1 i will"
+    },
+    {
+      "start": 861.35,
+      "duration": 0,
+      "text": "write down 10. similarly for 1 i will"
+    },
+    {
+      "start": 861.36,
+      "duration": 0,
+      "text": "write down 10. similarly for 1 i will either pick from 8 or 3. i pick the"
+    },
+    {
+      "start": 863.829,
+      "duration": 0,
+      "text": "either pick from 8 or 3. i pick the"
+    },
+    {
+      "start": 863.8389999999999,
+      "duration": 0,
+      "text": "either pick from 8 or 3. i pick the smaller value that is 3 so i write down"
+    },
+    {
+      "start": 865.91,
+      "duration": 0,
+      "text": "smaller value that is 3 so i write down"
+    },
+    {
+      "start": 865.92,
+      "duration": 0,
+      "text": "smaller value that is 3 so i write down 4. so this way you are gonna complete"
+    },
+    {
+      "start": 868.47,
+      "duration": 0,
+      "text": "4. so this way you are gonna complete"
+    },
+    {
+      "start": 868.48,
+      "duration": 0,
+      "text": "4. so this way you are gonna complete this memoization array and ultimately at"
+    },
+    {
+      "start": 871.67,
+      "duration": 0,
+      "text": "this memoization array and ultimately at"
+    },
+    {
+      "start": 871.68,
+      "duration": 0,
+      "text": "this memoization array and ultimately at the top the zero comma zero element you"
+    },
+    {
+      "start": 873.99,
+      "duration": 0,
+      "text": "the top the zero comma zero element you"
+    },
+    {
+      "start": 874.0,
+      "duration": 0,
+      "text": "the top the zero comma zero element you will have your answer"
+    },
+    {
+      "start": 875.67,
+      "duration": 0,
+      "text": "will have your answer"
+    },
+    {
+      "start": 875.68,
+      "duration": 0,
+      "text": "will have your answer and that will be the minimum sum right"
+    },
+    {
+      "start": 878.23,
+      "duration": 0,
+      "text": "and that will be the minimum sum right"
+    },
+    {
+      "start": 878.24,
+      "duration": 0,
+      "text": "and that will be the minimum sum right the time complexity of this solution is"
+    },
+    {
+      "start": 880.15,
+      "duration": 0,
+      "text": "the time complexity of this solution is"
+    },
+    {
+      "start": 880.16,
+      "duration": 0,
+      "text": "the time complexity of this solution is order of n square that is because we are"
+    },
+    {
+      "start": 882.23,
+      "duration": 0,
+      "text": "order of n square that is because we are"
+    },
+    {
+      "start": 882.24,
+      "duration": 0,
+      "text": "order of n square that is because we are using two for loops and the space"
+    },
+    {
+      "start": 884.389,
+      "duration": 0,
+      "text": "using two for loops and the space"
+    },
+    {
+      "start": 884.399,
+      "duration": 0,
+      "text": "using two for loops and the space complexity of this solution is also"
+    },
+    {
+      "start": 886.15,
+      "duration": 0,
+      "text": "complexity of this solution is also"
+    },
+    {
+      "start": 886.16,
+      "duration": 0,
+      "text": "complexity of this solution is also order of n square that is because we"
+    },
+    {
+      "start": 888.15,
+      "duration": 0,
+      "text": "order of n square that is because we"
+    },
+    {
+      "start": 888.16,
+      "duration": 0,
+      "text": "order of n square that is because we need to create a memoization array to"
+    },
+    {
+      "start": 890.389,
+      "duration": 0,
+      "text": "need to create a memoization array to"
+    },
+    {
+      "start": 890.399,
+      "duration": 0,
+      "text": "need to create a memoization array to store all of our intermediate results"
+    },
+    {
+      "start": 893.59,
+      "duration": 0,
+      "text": "store all of our intermediate results"
+    },
+    {
+      "start": 893.6,
+      "duration": 0,
+      "text": "store all of our intermediate results i hope i was able to simplify the"
+    },
+    {
+      "start": 895.509,
+      "duration": 0,
+      "text": "i hope i was able to simplify the"
+    },
+    {
+      "start": 895.519,
+      "duration": 0,
+      "text": "i hope i was able to simplify the problem and its solution for you as per"
+    },
+    {
+      "start": 897.829,
+      "duration": 0,
+      "text": "problem and its solution for you as per"
+    },
+    {
+      "start": 897.8389999999999,
+      "duration": 0,
+      "text": "problem and its solution for you as per my final thoughts i just want to say"
+    },
+    {
+      "start": 899.67,
+      "duration": 0,
+      "text": "my final thoughts i just want to say"
+    },
+    {
+      "start": 899.68,
+      "duration": 0,
+      "text": "my final thoughts i just want to say that whenever you see a problem and you"
+    },
+    {
+      "start": 902.23,
+      "duration": 0,
+      "text": "that whenever you see a problem and you"
+    },
+    {
+      "start": 902.24,
+      "duration": 0,
+      "text": "that whenever you see a problem and you feel that this problem will require"
+    },
+    {
+      "start": 904.31,
+      "duration": 0,
+      "text": "feel that this problem will require"
+    },
+    {
+      "start": 904.32,
+      "duration": 0,
+      "text": "feel that this problem will require dynamic programming"
+    },
+    {
+      "start": 905.829,
+      "duration": 0,
+      "text": "dynamic programming"
+    },
+    {
+      "start": 905.839,
+      "duration": 0,
+      "text": "dynamic programming first of all try to prove that this"
+    },
+    {
+      "start": 908.629,
+      "duration": 0,
+      "text": "first of all try to prove that this"
+    },
+    {
+      "start": 908.639,
+      "duration": 0,
+      "text": "first of all try to prove that this problem cannot be solved by the greedy"
+    },
+    {
+      "start": 910.629,
+      "duration": 0,
+      "text": "problem cannot be solved by the greedy"
+    },
+    {
+      "start": 910.639,
+      "duration": 0,
+      "text": "problem cannot be solved by the greedy algorithmic approach because if there is"
+    },
+    {
+      "start": 912.949,
+      "duration": 0,
+      "text": "algorithmic approach because if there is"
+    },
+    {
+      "start": 912.959,
+      "duration": 0,
+      "text": "algorithmic approach because if there is a greedy solution you do not necessarily"
+    },
+    {
+      "start": 915.269,
+      "duration": 0,
+      "text": "a greedy solution you do not necessarily"
+    },
+    {
+      "start": 915.279,
+      "duration": 0,
+      "text": "a greedy solution you do not necessarily want to apply the dynamic programming"
+    },
+    {
+      "start": 916.71,
+      "duration": 0,
+      "text": "want to apply the dynamic programming"
+    },
+    {
+      "start": 916.72,
+      "duration": 0,
+      "text": "want to apply the dynamic programming technique right"
+    },
+    {
+      "start": 918.23,
+      "duration": 0,
+      "text": "technique right"
+    },
+    {
+      "start": 918.24,
+      "duration": 0,
+      "text": "technique right and to prove that this problem can be"
+    },
+    {
+      "start": 920.87,
+      "duration": 0,
+      "text": "and to prove that this problem can be"
+    },
+    {
+      "start": 920.88,
+      "duration": 0,
+      "text": "and to prove that this problem can be solved with the dynamic programming the"
+    },
+    {
+      "start": 922.79,
+      "duration": 0,
+      "text": "solved with the dynamic programming the"
+    },
+    {
+      "start": 922.8,
+      "duration": 0,
+      "text": "solved with the dynamic programming the problem should have a optimal"
+    },
+    {
+      "start": 924.31,
+      "duration": 0,
+      "text": "problem should have a optimal"
+    },
+    {
+      "start": 924.32,
+      "duration": 0,
+      "text": "problem should have a optimal substructure property that means each of"
+    },
+    {
+      "start": 927.189,
+      "duration": 0,
+      "text": "substructure property that means each of"
+    },
+    {
+      "start": 927.199,
+      "duration": 0,
+      "text": "substructure property that means each of the problem part is a complete problem"
+    },
+    {
+      "start": 929.509,
+      "duration": 0,
+      "text": "the problem part is a complete problem"
+    },
+    {
+      "start": 929.519,
+      "duration": 0,
+      "text": "the problem part is a complete problem in itself and when you solve the entire"
+    },
+    {
+      "start": 931.91,
+      "duration": 0,
+      "text": "in itself and when you solve the entire"
+    },
+    {
+      "start": 931.92,
+      "duration": 0,
+      "text": "in itself and when you solve the entire problem you will arrive at your answer"
+    },
+    {
+      "start": 934.389,
+      "duration": 0,
+      "text": "problem you will arrive at your answer"
+    },
+    {
+      "start": 934.399,
+      "duration": 0,
+      "text": "problem you will arrive at your answer in our dry run we use the bottom up"
+    },
+    {
+      "start": 936.79,
+      "duration": 0,
+      "text": "in our dry run we use the bottom up"
+    },
+    {
+      "start": 936.8,
+      "duration": 0,
+      "text": "in our dry run we use the bottom up approach correct try to solve this"
+    },
+    {
+      "start": 938.949,
+      "duration": 0,
+      "text": "approach correct try to solve this"
+    },
+    {
+      "start": 938.9590000000001,
+      "duration": 0,
+      "text": "approach correct try to solve this problem on your own using the top down"
+    },
+    {
+      "start": 941.11,
+      "duration": 0,
+      "text": "problem on your own using the top down"
+    },
+    {
+      "start": 941.12,
+      "duration": 0,
+      "text": "problem on your own using the top down approach of dynamic programming tell me"
+    },
+    {
+      "start": 943.189,
+      "duration": 0,
+      "text": "approach of dynamic programming tell me"
+    },
+    {
+      "start": 943.199,
+      "duration": 0,
+      "text": "approach of dynamic programming tell me all the problems that you face can you"
+    },
+    {
+      "start": 944.949,
+      "duration": 0,
+      "text": "all the problems that you face can you"
+    },
+    {
+      "start": 944.9590000000001,
+      "duration": 0,
+      "text": "all the problems that you face can you find any other technique to solve the"
+    },
+    {
+      "start": 946.389,
+      "duration": 0,
+      "text": "find any other technique to solve the"
+    },
+    {
+      "start": 946.399,
+      "duration": 0,
+      "text": "find any other technique to solve the same problem what is the time complexity"
+    },
+    {
+      "start": 948.71,
+      "duration": 0,
+      "text": "same problem what is the time complexity"
+    },
+    {
+      "start": 948.72,
+      "duration": 0,
+      "text": "same problem what is the time complexity how do things change tell me everything"
+    },
+    {
+      "start": 950.389,
+      "duration": 0,
+      "text": "how do things change tell me everything"
+    },
+    {
+      "start": 950.399,
+      "duration": 0,
+      "text": "how do things change tell me everything in the comment section below and i would"
+    },
+    {
+      "start": 951.749,
+      "duration": 0,
+      "text": "in the comment section below and i would"
+    },
+    {
+      "start": 951.759,
+      "duration": 0,
+      "text": "in the comment section below and i would love to discuss all of them with you"
+    },
+    {
+      "start": 953.35,
+      "duration": 0,
+      "text": "love to discuss all of them with you"
+    },
+    {
+      "start": 953.36,
+      "duration": 0,
+      "text": "love to discuss all of them with you also let me know what other problems did"
+    },
+    {
+      "start": 955.35,
+      "duration": 0,
+      "text": "also let me know what other problems did"
+    },
+    {
+      "start": 955.36,
+      "duration": 0,
+      "text": "also let me know what other problems did you find which can be solved using this"
+    },
+    {
+      "start": 957.11,
+      "duration": 0,
+      "text": "you find which can be solved using this"
+    },
+    {
+      "start": 957.12,
+      "duration": 0,
+      "text": "you find which can be solved using this top down and a bottom-up approach so"
+    },
+    {
+      "start": 959.189,
+      "duration": 0,
+      "text": "top down and a bottom-up approach so"
+    },
+    {
+      "start": 959.199,
+      "duration": 0,
+      "text": "top down and a bottom-up approach so what do you do about it you will be also"
+    },
+    {
+      "start": 961.269,
+      "duration": 0,
+      "text": "what do you do about it you will be also"
+    },
+    {
+      "start": 961.279,
+      "duration": 0,
+      "text": "what do you do about it you will be also glad to know that a text-based"
+    },
+    {
+      "start": 962.949,
+      "duration": 0,
+      "text": "glad to know that a text-based"
+    },
+    {
+      "start": 962.959,
+      "duration": 0,
+      "text": "glad to know that a text-based explanation to this content is available"
+    },
+    {
+      "start": 964.55,
+      "duration": 0,
+      "text": "explanation to this content is available"
+    },
+    {
+      "start": 964.56,
+      "duration": 0,
+      "text": "explanation to this content is available on the website studyalgorithms.com a"
+    },
+    {
+      "start": 966.71,
+      "duration": 0,
+      "text": "on the website studyalgorithms.com a"
+    },
+    {
+      "start": 966.72,
+      "duration": 0,
+      "text": "on the website studyalgorithms.com a pretty handy website for your"
+    },
+    {
+      "start": 967.829,
+      "duration": 0,
+      "text": "pretty handy website for your"
+    },
+    {
+      "start": 967.839,
+      "duration": 0,
+      "text": "pretty handy website for your programming needs as a reminder if you"
+    },
+    {
+      "start": 970.069,
+      "duration": 0,
+      "text": "programming needs as a reminder if you"
+    },
+    {
+      "start": 970.079,
+      "duration": 0,
+      "text": "programming needs as a reminder if you found this video helpful please do"
+    },
+    {
+      "start": 971.59,
+      "duration": 0,
+      "text": "found this video helpful please do"
+    },
+    {
+      "start": 971.6,
+      "duration": 0,
+      "text": "found this video helpful please do consider subscribing to my channel and"
+    },
+    {
+      "start": 973.189,
+      "duration": 0,
+      "text": "consider subscribing to my channel and"
+    },
+    {
+      "start": 973.199,
+      "duration": 0,
+      "text": "consider subscribing to my channel and share this video with your friends this"
+    },
+    {
+      "start": 974.949,
+      "duration": 0,
+      "text": "share this video with your friends this"
+    },
+    {
+      "start": 974.959,
+      "duration": 0,
+      "text": "share this video with your friends this motivates me to make more and more such"
+    },
+    {
+      "start": 976.55,
+      "duration": 0,
+      "text": "motivates me to make more and more such"
+    },
+    {
+      "start": 976.56,
+      "duration": 0,
+      "text": "motivates me to make more and more such videos where i can simplify programming"
+    },
+    {
+      "start": 978.15,
+      "duration": 0,
+      "text": "videos where i can simplify programming"
+    },
+    {
+      "start": 978.16,
+      "duration": 0,
+      "text": "videos where i can simplify programming for you also tell me what you want to"
+    },
+    {
+      "start": 980.15,
+      "duration": 0,
+      "text": "for you also tell me what you want to"
+    },
+    {
+      "start": 980.16,
+      "duration": 0,
+      "text": "for you also tell me what you want to learn next until then see ya"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:13.906847",
+  "transcript_source": "yt-dlp-auto"
+}

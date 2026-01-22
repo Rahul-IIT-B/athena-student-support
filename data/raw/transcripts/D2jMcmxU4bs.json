@@ -1,0 +1,3222 @@
+{
+  "video_id": "D2jMcmxU4bs",
+  "title": "L50. Binary Search Tree Iterator | BST | O(H) Space",
+  "uploader": "take U forward",
+  "url": "https://www.youtube.com/watch?v=D2jMcmxU4bs",
+  "duration": 840.0,
+  "transcript": "Hey everyone, welcome back to the Hey everyone, welcome back to the channel. I hope you guys are doing channel. I hope you guys are doing channel. I hope you guys are doing extremely well. So today we will be extremely well. So today we will be extremely well. So today we will be solving an interesting problem that is solving an interesting problem that is solving an interesting problem that is you have to design a BST IT trader. Now you have to design a BST IT trader. Now you have to design a BST IT trader. Now what is what is this uh designing BST what is what is this uh designing BST what is what is this uh designing BST iterator? So you'll be given uh some iterator? So you'll be given uh some iterator? So you'll be given uh some steps and you have to perform that. Now steps and you have to perform that. Now steps and you have to perform that. Now the first step the first step will be the first step the first step will be the first step the first step will be definitely that you'll be given a BST definitely that you'll be given a BST definitely that you'll be given a BST iterator with the root. So this seven iterator with the root. So this seven iterator with the root. So this seven will be basically a node which will be will be basically a node which will be will be basically a node which will be containing seven. So that represents containing seven. So that represents containing seven. So that represents that you have a root with a entire BST. that you have a root with a entire BST. that you have a root with a entire BST. So at the first step you'll be given So at the first step you'll be given So at the first step you'll be given okay you're given a root of the tree okay you're given a root of the tree okay you're given a root of the tree that is the binary search tree. So that is the binary search tree. So that is the binary search tree. So that's the first step. So you're done that's the first step. So you're done that's the first step. So you're done with the first step. Next you will be with the first step. Next you will be with the first step. Next you will be asked hey what is next? Now let me asked hey what is next? Now let me asked hey what is next? Now let me explain you uh the stuffs. So there'll explain you uh the stuffs. So there'll explain you uh the stuffs. So there'll be couple of stuffs. One is next. The be couple of stuffs. One is next. The be couple of stuffs. One is next. The other one is has next. So let me explain other one is has next. So let me explain other one is has next. So let me explain you first what does this signifies then you first what does this signifies then you first what does this signifies then I I can move uh forward. Now if you I I can move uh forward. Now if you I I can move uh forward. Now if you write the in order traversal yes if you write the in order traversal yes if you write the in order traversal yes if you write the in order traversal that's uh write the in order traversal that's uh write the in order traversal that's uh that that will be 3 7 9 15 20 for this that that will be 3 7 9 15 20 for this that that will be 3 7 9 15 20 for this particular BST for this particular BST particular BST for this particular BST particular BST for this particular BST the in order traversal will be this. So the in order traversal will be this. So the in order traversal will be this. So whenever I say next so initially the whenever I say next so initially the whenever I say next so initially the pointer will be pointing to a null like pointer will be pointing to a null like pointer will be pointing to a null like it is pointing to a non-existent value it is pointing to a non-existent value it is pointing to a non-existent value the moment I say next you should be the moment I say next you should be the moment I say next you should be returning three okay next when I say returning three okay next when I say returning three okay next when I say next you should be returning seven next you should be returning seven next you should be returning seven whenever I say next 9 15 next 20 and whenever I say next 9 15 next 20 and whenever I say next 9 15 next 20 and whenever I say has next assume you're whenever I say has next assume you're whenever I say has next assume you're standing at 20 assume you were standing standing at 20 assume you were standing standing at 20 assume you were standing at 20 and if I ask has next has Next at 20 and if I ask has next has Next at 20 and if I ask has next has Next then you'll say no no no next got it then you'll say no no no next got it then you'll say no no no next got it next means initially you are starting next means initially you are starting next means initially you are starting with a non-existent next will be the with a non-existent next will be the with a non-existent next will be the inordest guy next the next inordest guy inordest guy next the next inordest guy inordest guy next the next inordest guy next the next inordest guy okay so for next the next inordest guy okay so for next the next inordest guy okay so for an example if I explain you you're given an example if I explain you you're given an example if I explain you you're given this particular binary search tree with this particular binary search tree with this particular binary search tree with the root seven the first the moment they the root seven the first the moment they the root seven the first the moment they say next it will be three because that say next it will be three because that say next it will be three because that is the first next again whenever they is the first next again whenever they is the first next again whenever they say next it'll definitely be Seven. say next it'll definitely be Seven. say next it'll definitely be Seven. Whenever they say has next, so you're Whenever they say has next, so you're Whenever they say has next, so you're currently standing at seven. Does it currently standing at seven. Does it currently standing at seven. Does it have any other next? Yes, it does have. have any other next? Yes, it does have. have any other next? Yes, it does have. So true. Now again you say next. So So true. Now again you say next. So So true. Now again you say next. So you'll be like yes. The next is nine. you'll be like yes. The next is nine. you'll be like yes. The next is nine. Has next. Yes. True. Again you're saying Has next. Yes. True. Again you're saying Has next. Yes. True. Again you're saying next. So that will be 15. Does it have next. So that will be 15. Does it have next. So that will be 15. Does it have next? Yes. next? Yes. next? Yes. What's the next? 20. Has next. False. What's the next? 20. Has next. False. What's the next? 20. Has next. False. because it does not have any next after because it does not have any next after because it does not have any next after 20 that thereby has next will be false. 20 that thereby has next will be false. 20 that thereby has next will be false. So this is what you have to design a So this is what you have to design a So this is what you have to design a class of functions such that this class of functions such that this class of functions such that this particular functions are operated. Okay. particular functions are operated. Okay. particular functions are operated. Okay. So how do you how do you operate these So how do you how do you operate these So how do you how do you operate these particular functions? any idea any sort particular functions? any idea any sort particular functions? any idea any sort of idea now the first thing that comes of idea now the first thing that comes of idea now the first thing that comes to your mind is okay driver whenever to your mind is okay driver whenever to your mind is okay driver whenever you're given BST iterator uh why don't you're given BST iterator uh why don't you're given BST iterator uh why don't we keep a vector I think yeah that makes we keep a vector I think yeah that makes we keep a vector I think yeah that makes sense uh we will keep a vector where we sense uh we will keep a vector where we sense uh we will keep a vector where we will be storing uh the inorder traversal will be storing uh the inorder traversal will be storing uh the inorder traversal okay so we're going to store all the okay so we're going to store all the okay so we're going to store all the inorder traversal and we're going to inorder traversal and we're going to inorder traversal and we're going to initially have the pointer over here initially have the pointer over here initially have the pointer over here whenever someone says next I'm going to whenever someone says next I'm going to whenever someone says next I'm going to just return it and then move the pointer just return it and then move the pointer just return it and then move the pointer ahead. Whenever someone again says next, ahead. Whenever someone again says next, ahead. Whenever someone again says next, I'm going to return it and move the I'm going to return it and move the I'm going to return it and move the pointer ahead. Has next. Is this pointer pointer ahead. Has next. Is this pointer pointer ahead. Has next. Is this pointer pointing to a value? If it is yes or pointing to a value? If it is yes or pointing to a value? If it is yes or else false. So I can store the in order else false. So I can store the in order else false. So I can store the in order and then next has net becomes has next and then next has net becomes has next and then next has net becomes has next becomes very easy. But what is the time becomes very easy. But what is the time becomes very easy. But what is the time complexity? It'll be BGO of one in order complexity? It'll be BGO of one in order complexity? It'll be BGO of one in order to return the next as well as has next. to return the next as well as has next. to return the next as well as has next. But the space complexity will be big of But the space complexity will be big of But the space complexity will be big of n because you'll be storing the entire n because you'll be storing the entire n because you'll be storing the entire in order traversal. I repeat because in order traversal. I repeat because in order traversal. I repeat because you'll be storing the entire in order you'll be storing the entire in order you'll be storing the entire in order traversal. The space complexity taken traversal. The space complexity taken traversal. The space complexity taken will be big go of n. It looks a very will be big go of n. It looks a very will be big go of n. It looks a very straightforward one like if you are straightforward one like if you are straightforward one like if you are allowed to store the in order it looks a allowed to store the in order it looks a allowed to store the in order it looks a very straightforward one. But the moment very straightforward one. But the moment very straightforward one. But the moment I say no you're not allowed to store the I say no you're not allowed to store the I say no you're not allowed to store the in order one then there is a problem. in order one then there is a problem. in order one then there is a problem. Then there lies the problem. Now if you Then there lies the problem. Now if you Then there lies the problem. Now if you remember well if you remember when uh remember well if you remember when uh remember well if you remember when uh what is in order? in order was left then what is in order? in order was left then what is in order? in order was left then node then right. That is what you always node then right. That is what you always node then right. That is what you always did like you went into the extreme left did like you went into the extreme left did like you went into the extreme left and the the moment you reach null then and the the moment you reach null then and the the moment you reach null then the first node will be your inorders the first node will be your inorders the first node will be your inorders like in order traversals first guy then like in order traversals first guy then like in order traversals first guy then right after this you moved on to it right after this you moved on to it right after this you moved on to it right and then to left that is what you right and then to left that is what you right and then to left that is what you kept on doing rights again you started kept on doing rights again you started kept on doing rights again you started going on left so can I borrow the logic going on left so can I borrow the logic going on left so can I borrow the logic from that stuff that in in recussion or from that stuff that in in recussion or from that stuff that in in recussion or in the in order traversal it was left in the in order traversal it was left in the in order traversal it was left node and then right. So basically you node and then right. So basically you node and then right. So basically you went to left first node. Okay after that went to left first node. Okay after that went to left first node. Okay after that right and the left. So we're going to right and the left. So we're going to right and the left. So we're going to borrow that logic and you're going to do borrow that logic and you're going to do borrow that logic and you're going to do the same thing because they have asked the same thing because they have asked the same thing because they have asked us to solve this problem in b of h space us to solve this problem in b of h space us to solve this problem in b of h space where h is the height of the tree and where h is the height of the tree and where h is the height of the tree and they've said key next and has next can they've said key next and has next can they've said key next and has next can be easily done in bogo of like one on be easily done in bogo of like one on be easily done in bogo of like one on average one on average sometimes it average one on average sometimes it average one on average sometimes it might take up more than one but on an might take up more than one but on an might take up more than one but on an average you have to take b of one so average you have to take b of one so average you have to take b of one so throughout it will be if you add up all throughout it will be if you add up all throughout it will be if you add up all of them it should be bogo of one. So the of them it should be bogo of one. So the of them it should be bogo of one. So the time complexity has to be this and the time complexity has to be this and the time complexity has to be this and the space complexity has to be this. You space complexity has to be this. You space complexity has to be this. You have to design an algorithm. Okay. So have to design an algorithm. Okay. So have to design an algorithm. Okay. So it's time that we think of an algorithm. it's time that we think of an algorithm. it's time that we think of an algorithm. So let's come up with an algorithm. So So let's come up with an algorithm. So So let's come up with an algorithm. So remember in order to design this remember in order to design this remember in order to design this algorithm you have to write a algorithm you have to write a algorithm you have to write a constructor. Now the constructor will be constructor. Now the constructor will be constructor. Now the constructor will be given the BST iterator and that will be given the BST iterator and that will be given the BST iterator and that will be initially the root which is as of now initially the root which is as of now initially the root which is as of now seven. So whenever that's given to you, seven. So whenever that's given to you, seven. So whenever that's given to you, what you will do is you will take a what you will do is you will take a what you will do is you will take a stack data structure. Yes, you're going stack data structure. Yes, you're going stack data structure. Yes, you're going to take a stack data structure. So what to take a stack data structure. So what to take a stack data structure. So what is a stack data structure? It is last in is a stack data structure? It is last in is a stack data structure? It is last in first out. If you remember well last in first out. If you remember well last in first out. If you remember well last in first out the guy who gets in last comes first out the guy who gets in last comes first out the guy who gets in last comes out first. So you're going to use a out first. So you're going to use a out first. So you're going to use a stack data structure. Now whenever a BST stack data structure. Now whenever a BST stack data structure. Now whenever a BST iterator of seven is given you have to iterator of seven is given you have to iterator of seven is given you have to remember you have to remember one thing remember you have to remember one thing remember you have to remember one thing that it is left node and right. So every that it is left node and right. So every that it is left node and right. So every time you go to extreme left. Okay. So if time you go to extreme left. Okay. So if time you go to extreme left. Okay. So if you're given seven, if you're given you're given seven, if you're given you're given seven, if you're given seven in the constructor, what you will seven in the constructor, what you will seven in the constructor, what you will do is you will take seven and you'll go do is you will take seven and you'll go do is you will take seven and you'll go to the extreme. Yes, I repeat, you will to the extreme. Yes, I repeat, you will to the extreme. Yes, I repeat, you will go to the extreme left and put go to the extreme left and put go to the extreme left and put everything into the stack. So let's do everything into the stack. So let's do everything into the stack. So let's do that. So seven is what I put. What is that. So seven is what I put. What is that. So seven is what I put. What is seven's left? Three. What's three is seven's left? Three. What's three is seven's left? Three. What's three is left? Two. What two is left? One. You left? Two. What two is left? One. You left? Two. What two is left? One. You take up all the elements of seven. Seven take up all the elements of seven. Seven take up all the elements of seven. Seven left and put it into the stack. That is left and put it into the stack. That is left and put it into the stack. That is what you will always do. Perfect. Next. what you will always do. Perfect. Next. what you will always do. Perfect. Next. There was assume there is a next. The There was assume there is a next. The There was assume there is a next. The moment someone says next that means in moment someone says next that means in moment someone says next that means in orders first element as of now because orders first element as of now because orders first element as of now because this is the first time next is being this is the first time next is being this is the first time next is being called. So what you will do is you will called. So what you will do is you will called. So what you will do is you will say okay who is text first element take say okay who is text first element take say okay who is text first element take it out. That will be my next. But wait it out. That will be my next. But wait it out. That will be my next. But wait what was in order? Whenever you take out what was in order? Whenever you take out what was in order? Whenever you take out note, you go to its right. You go to its note, you go to its right. You go to its note, you go to its right. You go to its right. But as of now, right of one is right. But as of now, right of one is right. But as of now, right of one is nothing. Right of one is nothing. So you nothing. Right of one is nothing. So you nothing. Right of one is nothing. So you don't take anything. Perfect. Next. don't take anything. Perfect. Next. don't take anything. Perfect. Next. Again a next is called Again a next is called Again a next is called this time stack as two. So you take out this time stack as two. So you take out this time stack as two. So you take out two. two. two. Does two have a right? No. So there is Does two have a right? No. So there is Does two have a right? No. So there is no right traversal as of now. Amazing. no right traversal as of now. Amazing. no right traversal as of now. Amazing. Next again. Next is called. This time Next again. Next is called. This time Next again. Next is called. This time you take out three. Here comes the you take out three. Here comes the you take out three. Here comes the twist. The moment you take out three, twist. The moment you take out three, twist. The moment you take out three, three is taken out. Three has a right. three is taken out. Three has a right. three is taken out. Three has a right. So you go to right and you put So you go to right and you put So you go to right and you put everything into the stack. You go to everything into the stack. You go to everything into the stack. You go to right and you put everything into the right and you put everything into the right and you put everything into the stack. So again the same way six 5 4 stack. So again the same way six 5 4 stack. So again the same way six 5 4 because right will be called that's six. because right will be called that's six. because right will be called that's six. And again the same procedure of left And again the same procedure of left And again the same procedure of left left 6 5 4 will be inserted. So if you left 6 5 4 will be inserted. So if you left 6 5 4 will be inserted. So if you observe it carefully, you're actually observe it carefully, you're actually observe it carefully, you're actually following the in order using this following the in order using this following the in order using this particular stack. So it's an iterative particular stack. So it's an iterative particular stack. So it's an iterative in order that you are currently doing. in order that you are currently doing. in order that you are currently doing. Just making sure that you only store the Just making sure that you only store the Just making sure that you only store the h the height height order elements. h the height height order elements. h the height height order elements. Perfect. Next. If someone comes up and Perfect. Next. If someone comes up and Perfect. Next. If someone comes up and says, hey, do you have an has next? Do says, hey, do you have an has next? Do says, hey, do you have an has next? Do you have next? That's very easy to you have next? That's very easy to you have next? That's very easy to answer. If your stack if your stack is answer. If your stack if your stack is answer. If your stack if your stack is non-MPT, which in this case stack has non-MPT, which in this case stack has non-MPT, which in this case stack has multiple elements. So I be like hey dude multiple elements. So I be like hey dude multiple elements. So I be like hey dude listen I still have elements. So that's listen I still have elements. So that's listen I still have elements. So that's going to be true. So the stack is empty going to be true. So the stack is empty going to be true. So the stack is empty that that becomes very simple. You say that that becomes very simple. You say that that becomes very simple. You say true. Next time whenever an call like true. Next time whenever an call like true. Next time whenever an call like next comes again very straightforward. next comes again very straightforward. next comes again very straightforward. You pick up four and you give it. Does four have a right? I don't see four four have a right? I don't see four having a right. I definitely don't see having a right. I definitely don't see having a right. I definitely don't see four having a right. So no right. Next four having a right. So no right. Next four having a right. So no right. Next you pick up five. Does five have a you pick up five. Does five have a you pick up five. Does five have a right? No. Next right? No. Next right? No. Next you pick up six. you pick up six. you pick up six. Does six have a right? No. Next Does six have a right? No. Next Does six have a right? No. Next you pick up seven. you pick up seven. you pick up seven. But does seven are right? Yes. Insert But does seven are right? Yes. Insert But does seven are right? Yes. Insert all of them. 10 9 8 inserted. Go to all of them. 10 9 8 inserted. Go to all of them. 10 9 8 inserted. Go to right. Go to right and insert all the right. Go to right and insert all the right. Go to right and insert all the left. Go to right and insert all the left. Go to right and insert all the left. Go to right and insert all the left. So if there is a right like seven left. So if there is a right like seven left. So if there is a right like seven has a right. So take all of these guys has a right. So take all of these guys has a right. So take all of these guys and insert into the stack. That is what and insert into the stack. That is what and insert into the stack. That is what you'll do because that's very obvious. you'll do because that's very obvious. you'll do because that's very obvious. Left node then right. Whenever you go to Left node then right. Whenever you go to Left node then right. Whenever you go to the right then again left. the right then again left. the right then again left. That logic is being used. Perfect. Next That logic is being used. Perfect. Next That logic is being used. Perfect. Next called so eight you got. Next called called so eight you got. Next called called so eight you got. Next called nine you got. And remember none of them nine you got. And remember none of them nine you got. And remember none of them none of them have rights. So again next none of them have rights. So again next none of them have rights. So again next called 10. Now this is the moment the called 10. Now this is the moment the called 10. Now this is the moment the stack becomes empty and if someone calls stack becomes empty and if someone calls stack becomes empty and if someone calls has next you can say false. Yes you can has next you can say false. Yes you can has next you can say false. Yes you can say false. That's how you can easily say false. That's how you can easily say false. That's how you can easily design this particular data structure. design this particular data structure. design this particular data structure. So if I talk about the time complexity So if I talk about the time complexity So if I talk about the time complexity uh I can say that space complexity is uh I can say that space complexity is uh I can say that space complexity is definitely big of h as the height of the definitely big of h as the height of the definitely big of h as the height of the tree because I'm just storing left left tree because I'm just storing left left tree because I'm just storing left left at at any instance. I'm not storing a at at any instance. I'm not storing a at at any instance. I'm not storing a lot of elements and the time complexity lot of elements and the time complexity lot of elements and the time complexity will be big go of one on average not on will be big go of one on average not on will be big go of one on average not on every call because you're pushing left every call because you're pushing left every call because you're pushing left left but sometimes you're not pushing a left but sometimes you're not pushing a left but sometimes you're not pushing a lot of times you're not pushing so if lot of times you're not pushing so if lot of times you're not pushing so if you average it out there are n elements you average it out there are n elements you average it out there are n elements there are n elements so you'll be there are n elements so you'll be there are n elements so you'll be pushing on n elements correct you'll be pushing on n elements correct you'll be pushing on n elements correct you'll be pushing on n elements in total and there pushing on n elements in total and there pushing on n elements in total and there might be n next calls there might be n might be n next calls there might be n might be n next calls there might be n next calls so n by n on average is b of next calls so n by n on average is b of next calls so n by n on average is b of one because if you're pushing n elements one because if you're pushing n elements one because if you're pushing n elements throughout out put a across all you're throughout out put a across all you're throughout out put a across all you're pushing n elements and there are n next pushing n elements and there are n next pushing n elements and there are n next calls so on average per single call it calls so on average per single call it calls so on average per single call it will be b go of one that that is that is will be b go of one that that is that is will be b go of one that that is that is the reason I can easily see the time the reason I can easily see the time the reason I can easily see the time complexity on average is b of one and complexity on average is b of one and complexity on average is b of one and the space complexity is b of h that is the space complexity is b of h that is the space complexity is b of h that is how you can easily design this bst how you can easily design this bst how you can easily design this bst iterator so it's time to discuss the C++ iterator so it's time to discuss the C++ iterator so it's time to discuss the C++ as well as the java code as usual is on as well as the java code as usual is on as well as the java code as usual is on the left and the java code is on the the left and the java code is on the the left and the java code is on the right. Both are extremely identical. So right. Both are extremely identical. So right. Both are extremely identical. So I'll just be discussing the C++. You can I'll just be discussing the C++. You can I'll just be discussing the C++. You can follow the Java code on the right. So follow the Java code on the right. So follow the Java code on the right. So what I what I've done is initially I what I what I've done is initially I what I what I've done is initially I have declared a stack. You can just have declared a stack. You can just have declared a stack. You can just declare it private so that it's a member declare it private so that it's a member declare it private so that it's a member function. So you can just declare it uh function. So you can just declare it uh function. So you can just declare it uh private. Yeah. And so I've declared a private. Yeah. And so I've declared a private. Yeah. And so I've declared a stack of tree nodes because I have to stack of tree nodes because I have to stack of tree nodes because I have to store all the tree nodes in a stack. And store all the tree nodes in a stack. And store all the tree nodes in a stack. And uh this is the constructor. Now whenever uh this is the constructor. Now whenever uh this is the constructor. Now whenever you're given root, so if you remember you're given root, so if you remember you're given root, so if you remember when I was given the root, what did I when I was given the root, what did I when I was given the root, what did I do? I took the root and every left into do? I took the root and every left into do? I took the root and every left into the stack. Remember? So I call the push the stack. Remember? So I call the push the stack. Remember? So I call the push all. Now push all's duty push all's duty all. Now push all's duty push all's duty all. Now push all's duty push all's duty is to take all the lefts and push it is to take all the lefts and push it is to take all the lefts and push it onto the stack. Stack push and all the onto the stack. Stack push and all the onto the stack. Stack push and all the lefts. Push all means I'll give him a lefts. Push all means I'll give him a lefts. Push all means I'll give him a node and I'll push all the lefts into node and I'll push all the lefts into node and I'll push all the lefts into the stack. That is what push all's duty the stack. That is what push all's duty the stack. That is what push all's duty is. So he does that whenever you're is. So he does that whenever you're is. So he does that whenever you're given the constructor. Next has next. given the constructor. Next has next. given the constructor. Next has next. How is the has next function written? How is the has next function written? How is the has next function written? It's very simple. If the stack is non- It's very simple. If the stack is non- It's very simple. If the stack is non- empty, you say I I do have elements. empty, you say I I do have elements. empty, you say I I do have elements. Simple as that. If the stack is empty, I Simple as that. If the stack is empty, I Simple as that. If the stack is empty, I don't have elements. As simple as that, don't have elements. As simple as that, don't have elements. As simple as that, right? Next one is something which is right? Next one is something which is right? Next one is something which is the stuff. I want the next guy of in the stuff. I want the next guy of in the stuff. I want the next guy of in order like the pointer is pointing to. order like the pointer is pointing to. order like the pointer is pointing to. So what I do is I know the stack top So what I do is I know the stack top So what I do is I know the stack top element is the next guy. That's for sure element is the next guy. That's for sure element is the next guy. That's for sure we discussed, right? Because if you're we discussed, right? Because if you're we discussed, right? Because if you're going left, left, left, the last guy is going left, left, left, the last guy is going left, left, left, the last guy is the smallest element. So you just pick the smallest element. So you just pick the smallest element. So you just pick it up top and then you pop it off the it up top and then you pop it off the it up top and then you pop it off the stack. Now if you remember if there does stack. Now if you remember if there does stack. Now if you remember if there does exist a right you go to the right and exist a right you go to the right and exist a right you go to the right and push all the left. Remember you go to push all the left. Remember you go to push all the left. Remember you go to the right and you push all the left. So the right and you push all the left. So the right and you push all the left. So you go to the right and push all does you go to the right and push all does you go to the right and push all does your that job pushing all the left. So your that job pushing all the left. So your that job pushing all the left. So push all will push all the left. And push all will push all the left. And push all will push all the left. And once you have done this you just needed once you have done this you just needed once you have done this you just needed the value. So the temp node that you the value. So the temp node that you the value. So the temp node that you have taken out over here you can just have taken out over here you can just have taken out over here you can just return it. As simple as that. Now this return it. As simple as that. Now this return it. As simple as that. Now this is how the C++ code will look like. And is how the C++ code will look like. And is how the C++ code will look like. And similarly is how the Java code will also similarly is how the Java code will also similarly is how the Java code will also look like. So guys, I hope you have look like. So guys, I hope you have look like. So guys, I hope you have understood the entire explanation as understood the entire explanation as understood the entire explanation as well as the C++ and the Java solution. well as the C++ and the Java solution. well as the C++ and the Java solution. Just in case you did, please please Just in case you did, please please Just in case you did, please please please make sure you like this video and please make sure you like this video and please make sure you like this video and if you are new to this channel, do if you are new to this channel, do if you are new to this channel, do consider subscribing and yeah, with this consider subscribing and yeah, with this consider subscribing and yeah, with this I'll be wrapping up this video. Let's I'll be wrapping up this video. Let's I'll be wrapping up this video. Let's meet in the next one. Bye-bye. Take meet in the next one. Bye-bye. Take meet in the next one. Bye-bye. Take care. care. care. [music]",
+  "segments": [
+    {
+      "start": 1.189,
+      "duration": 0,
+      "text": "Hey everyone, welcome back to the"
+    },
+    {
+      "start": 1.199,
+      "duration": 0,
+      "text": "Hey everyone, welcome back to the channel. I hope you guys are doing"
+    },
+    {
+      "start": 2.389,
+      "duration": 0,
+      "text": "channel. I hope you guys are doing"
+    },
+    {
+      "start": 2.399,
+      "duration": 0,
+      "text": "channel. I hope you guys are doing extremely well. So today we will be"
+    },
+    {
+      "start": 4.309,
+      "duration": 0,
+      "text": "extremely well. So today we will be"
+    },
+    {
+      "start": 4.319,
+      "duration": 0,
+      "text": "extremely well. So today we will be solving an interesting problem that is"
+    },
+    {
+      "start": 6.95,
+      "duration": 0,
+      "text": "solving an interesting problem that is"
+    },
+    {
+      "start": 6.96,
+      "duration": 0,
+      "text": "solving an interesting problem that is you have to design a BST IT trader. Now"
+    },
+    {
+      "start": 10.709,
+      "duration": 0,
+      "text": "you have to design a BST IT trader. Now"
+    },
+    {
+      "start": 10.719,
+      "duration": 0,
+      "text": "you have to design a BST IT trader. Now what is what is this uh designing BST"
+    },
+    {
+      "start": 13.669,
+      "duration": 0,
+      "text": "what is what is this uh designing BST"
+    },
+    {
+      "start": 13.679,
+      "duration": 0,
+      "text": "what is what is this uh designing BST iterator? So you'll be given uh some"
+    },
+    {
+      "start": 16.07,
+      "duration": 0,
+      "text": "iterator? So you'll be given uh some"
+    },
+    {
+      "start": 16.08,
+      "duration": 0,
+      "text": "iterator? So you'll be given uh some steps and you have to perform that. Now"
+    },
+    {
+      "start": 18.71,
+      "duration": 0,
+      "text": "steps and you have to perform that. Now"
+    },
+    {
+      "start": 18.72,
+      "duration": 0,
+      "text": "steps and you have to perform that. Now the first step the first step will be"
+    },
+    {
+      "start": 20.79,
+      "duration": 0,
+      "text": "the first step the first step will be"
+    },
+    {
+      "start": 20.8,
+      "duration": 0,
+      "text": "the first step the first step will be definitely that you'll be given a BST"
+    },
+    {
+      "start": 23.349,
+      "duration": 0,
+      "text": "definitely that you'll be given a BST"
+    },
+    {
+      "start": 23.359,
+      "duration": 0,
+      "text": "definitely that you'll be given a BST iterator with the root. So this seven"
+    },
+    {
+      "start": 27.83,
+      "duration": 0,
+      "text": "iterator with the root. So this seven"
+    },
+    {
+      "start": 27.84,
+      "duration": 0,
+      "text": "iterator with the root. So this seven will be basically a node which will be"
+    },
+    {
+      "start": 30.07,
+      "duration": 0,
+      "text": "will be basically a node which will be"
+    },
+    {
+      "start": 30.08,
+      "duration": 0,
+      "text": "will be basically a node which will be containing seven. So that represents"
+    },
+    {
+      "start": 33.27,
+      "duration": 0,
+      "text": "containing seven. So that represents"
+    },
+    {
+      "start": 33.28,
+      "duration": 0,
+      "text": "containing seven. So that represents that you have a root with a entire BST."
+    },
+    {
+      "start": 37.03,
+      "duration": 0,
+      "text": "that you have a root with a entire BST."
+    },
+    {
+      "start": 37.04,
+      "duration": 0,
+      "text": "that you have a root with a entire BST. So at the first step you'll be given"
+    },
+    {
+      "start": 38.95,
+      "duration": 0,
+      "text": "So at the first step you'll be given"
+    },
+    {
+      "start": 38.96,
+      "duration": 0,
+      "text": "So at the first step you'll be given okay you're given a root of the tree"
+    },
+    {
+      "start": 40.79,
+      "duration": 0,
+      "text": "okay you're given a root of the tree"
+    },
+    {
+      "start": 40.8,
+      "duration": 0,
+      "text": "okay you're given a root of the tree that is the binary search tree. So"
+    },
+    {
+      "start": 42.63,
+      "duration": 0,
+      "text": "that is the binary search tree. So"
+    },
+    {
+      "start": 42.64,
+      "duration": 0,
+      "text": "that is the binary search tree. So that's the first step. So you're done"
+    },
+    {
+      "start": 43.91,
+      "duration": 0,
+      "text": "that's the first step. So you're done"
+    },
+    {
+      "start": 43.92,
+      "duration": 0,
+      "text": "that's the first step. So you're done with the first step. Next you will be"
+    },
+    {
+      "start": 46.31,
+      "duration": 0,
+      "text": "with the first step. Next you will be"
+    },
+    {
+      "start": 46.32,
+      "duration": 0,
+      "text": "with the first step. Next you will be asked hey what is next? Now let me"
+    },
+    {
+      "start": 50.31,
+      "duration": 0,
+      "text": "asked hey what is next? Now let me"
+    },
+    {
+      "start": 50.32,
+      "duration": 0,
+      "text": "asked hey what is next? Now let me explain you uh the stuffs. So there'll"
+    },
+    {
+      "start": 52.63,
+      "duration": 0,
+      "text": "explain you uh the stuffs. So there'll"
+    },
+    {
+      "start": 52.64,
+      "duration": 0,
+      "text": "explain you uh the stuffs. So there'll be couple of stuffs. One is next. The"
+    },
+    {
+      "start": 54.63,
+      "duration": 0,
+      "text": "be couple of stuffs. One is next. The"
+    },
+    {
+      "start": 54.64,
+      "duration": 0,
+      "text": "be couple of stuffs. One is next. The other one is has next. So let me explain"
+    },
+    {
+      "start": 57.27,
+      "duration": 0,
+      "text": "other one is has next. So let me explain"
+    },
+    {
+      "start": 57.28,
+      "duration": 0,
+      "text": "other one is has next. So let me explain you first what does this signifies then"
+    },
+    {
+      "start": 59.99,
+      "duration": 0,
+      "text": "you first what does this signifies then"
+    },
+    {
+      "start": 60.0,
+      "duration": 0,
+      "text": "you first what does this signifies then I I can move uh forward. Now if you"
+    },
+    {
+      "start": 63.27,
+      "duration": 0,
+      "text": "I I can move uh forward. Now if you"
+    },
+    {
+      "start": 63.28,
+      "duration": 0,
+      "text": "I I can move uh forward. Now if you write the in order traversal yes if you"
+    },
+    {
+      "start": 65.109,
+      "duration": 0,
+      "text": "write the in order traversal yes if you"
+    },
+    {
+      "start": 65.119,
+      "duration": 0,
+      "text": "write the in order traversal yes if you write the in order traversal that's uh"
+    },
+    {
+      "start": 67.51,
+      "duration": 0,
+      "text": "write the in order traversal that's uh"
+    },
+    {
+      "start": 67.52,
+      "duration": 0,
+      "text": "write the in order traversal that's uh that that will be 3 7 9 15 20 for this"
+    },
+    {
+      "start": 71.67,
+      "duration": 0,
+      "text": "that that will be 3 7 9 15 20 for this"
+    },
+    {
+      "start": 71.68,
+      "duration": 0,
+      "text": "that that will be 3 7 9 15 20 for this particular BST for this particular BST"
+    },
+    {
+      "start": 74.23,
+      "duration": 0,
+      "text": "particular BST for this particular BST"
+    },
+    {
+      "start": 74.24,
+      "duration": 0,
+      "text": "particular BST for this particular BST the in order traversal will be this. So"
+    },
+    {
+      "start": 76.23,
+      "duration": 0,
+      "text": "the in order traversal will be this. So"
+    },
+    {
+      "start": 76.24,
+      "duration": 0,
+      "text": "the in order traversal will be this. So whenever I say next so initially the"
+    },
+    {
+      "start": 78.87,
+      "duration": 0,
+      "text": "whenever I say next so initially the"
+    },
+    {
+      "start": 78.88,
+      "duration": 0,
+      "text": "whenever I say next so initially the pointer will be pointing to a null like"
+    },
+    {
+      "start": 81.27,
+      "duration": 0,
+      "text": "pointer will be pointing to a null like"
+    },
+    {
+      "start": 81.28,
+      "duration": 0,
+      "text": "pointer will be pointing to a null like it is pointing to a non-existent value"
+    },
+    {
+      "start": 84.23,
+      "duration": 0,
+      "text": "it is pointing to a non-existent value"
+    },
+    {
+      "start": 84.24,
+      "duration": 0,
+      "text": "it is pointing to a non-existent value the moment I say next you should be"
+    },
+    {
+      "start": 86.39,
+      "duration": 0,
+      "text": "the moment I say next you should be"
+    },
+    {
+      "start": 86.4,
+      "duration": 0,
+      "text": "the moment I say next you should be returning three okay next when I say"
+    },
+    {
+      "start": 90.07,
+      "duration": 0,
+      "text": "returning three okay next when I say"
+    },
+    {
+      "start": 90.08,
+      "duration": 0,
+      "text": "returning three okay next when I say next you should be returning seven"
+    },
+    {
+      "start": 92.069,
+      "duration": 0,
+      "text": "next you should be returning seven"
+    },
+    {
+      "start": 92.07900000000001,
+      "duration": 0,
+      "text": "next you should be returning seven whenever I say next 9 15 next 20 and"
+    },
+    {
+      "start": 97.59,
+      "duration": 0,
+      "text": "whenever I say next 9 15 next 20 and"
+    },
+    {
+      "start": 97.6,
+      "duration": 0,
+      "text": "whenever I say next 9 15 next 20 and whenever I say has next assume you're"
+    },
+    {
+      "start": 100.149,
+      "duration": 0,
+      "text": "whenever I say has next assume you're"
+    },
+    {
+      "start": 100.15899999999999,
+      "duration": 0,
+      "text": "whenever I say has next assume you're standing at 20 assume you were standing"
+    },
+    {
+      "start": 102.31,
+      "duration": 0,
+      "text": "standing at 20 assume you were standing"
+    },
+    {
+      "start": 102.32,
+      "duration": 0,
+      "text": "standing at 20 assume you were standing at 20 and if I ask has next has Next"
+    },
+    {
+      "start": 105.91,
+      "duration": 0,
+      "text": "at 20 and if I ask has next has Next"
+    },
+    {
+      "start": 105.92,
+      "duration": 0,
+      "text": "at 20 and if I ask has next has Next then you'll say no no no next got it"
+    },
+    {
+      "start": 109.03,
+      "duration": 0,
+      "text": "then you'll say no no no next got it"
+    },
+    {
+      "start": 109.03999999999999,
+      "duration": 0,
+      "text": "then you'll say no no no next got it next means initially you are starting"
+    },
+    {
+      "start": 111.429,
+      "duration": 0,
+      "text": "next means initially you are starting"
+    },
+    {
+      "start": 111.439,
+      "duration": 0,
+      "text": "next means initially you are starting with a non-existent next will be the"
+    },
+    {
+      "start": 114.069,
+      "duration": 0,
+      "text": "with a non-existent next will be the"
+    },
+    {
+      "start": 114.07900000000001,
+      "duration": 0,
+      "text": "with a non-existent next will be the inordest guy next the next inordest guy"
+    },
+    {
+      "start": 117.27000000000001,
+      "duration": 0,
+      "text": "inordest guy next the next inordest guy"
+    },
+    {
+      "start": 117.28,
+      "duration": 0,
+      "text": "inordest guy next the next inordest guy next the next inordest guy okay so for"
+    },
+    {
+      "start": 120.789,
+      "duration": 0,
+      "text": "next the next inordest guy okay so for"
+    },
+    {
+      "start": 120.799,
+      "duration": 0,
+      "text": "next the next inordest guy okay so for an example if I explain you you're given"
+    },
+    {
+      "start": 122.87,
+      "duration": 0,
+      "text": "an example if I explain you you're given"
+    },
+    {
+      "start": 122.88,
+      "duration": 0,
+      "text": "an example if I explain you you're given this particular binary search tree with"
+    },
+    {
+      "start": 124.789,
+      "duration": 0,
+      "text": "this particular binary search tree with"
+    },
+    {
+      "start": 124.799,
+      "duration": 0,
+      "text": "this particular binary search tree with the root seven the first the moment they"
+    },
+    {
+      "start": 127.83,
+      "duration": 0,
+      "text": "the root seven the first the moment they"
+    },
+    {
+      "start": 127.84,
+      "duration": 0,
+      "text": "the root seven the first the moment they say next it will be three because that"
+    },
+    {
+      "start": 130.949,
+      "duration": 0,
+      "text": "say next it will be three because that"
+    },
+    {
+      "start": 130.959,
+      "duration": 0,
+      "text": "say next it will be three because that is the first next again whenever they"
+    },
+    {
+      "start": 133.19,
+      "duration": 0,
+      "text": "is the first next again whenever they"
+    },
+    {
+      "start": 133.2,
+      "duration": 0,
+      "text": "is the first next again whenever they say next it'll definitely be Seven."
+    },
+    {
+      "start": 135.99,
+      "duration": 0,
+      "text": "say next it'll definitely be Seven."
+    },
+    {
+      "start": 136.0,
+      "duration": 0,
+      "text": "say next it'll definitely be Seven. Whenever they say has next, so you're"
+    },
+    {
+      "start": 137.91,
+      "duration": 0,
+      "text": "Whenever they say has next, so you're"
+    },
+    {
+      "start": 137.92000000000002,
+      "duration": 0,
+      "text": "Whenever they say has next, so you're currently standing at seven. Does it"
+    },
+    {
+      "start": 139.51,
+      "duration": 0,
+      "text": "currently standing at seven. Does it"
+    },
+    {
+      "start": 139.52,
+      "duration": 0,
+      "text": "currently standing at seven. Does it have any other next? Yes, it does have."
+    },
+    {
+      "start": 142.15,
+      "duration": 0,
+      "text": "have any other next? Yes, it does have."
+    },
+    {
+      "start": 142.16,
+      "duration": 0,
+      "text": "have any other next? Yes, it does have. So true. Now again you say next. So"
+    },
+    {
+      "start": 145.35,
+      "duration": 0,
+      "text": "So true. Now again you say next. So"
+    },
+    {
+      "start": 145.36,
+      "duration": 0,
+      "text": "So true. Now again you say next. So you'll be like yes. The next is nine."
+    },
+    {
+      "start": 148.63,
+      "duration": 0,
+      "text": "you'll be like yes. The next is nine."
+    },
+    {
+      "start": 148.64,
+      "duration": 0,
+      "text": "you'll be like yes. The next is nine. Has next. Yes. True. Again you're saying"
+    },
+    {
+      "start": 152.309,
+      "duration": 0,
+      "text": "Has next. Yes. True. Again you're saying"
+    },
+    {
+      "start": 152.31900000000002,
+      "duration": 0,
+      "text": "Has next. Yes. True. Again you're saying next. So that will be 15. Does it have"
+    },
+    {
+      "start": 155.27,
+      "duration": 0,
+      "text": "next. So that will be 15. Does it have"
+    },
+    {
+      "start": 155.28,
+      "duration": 0,
+      "text": "next. So that will be 15. Does it have next? Yes."
+    },
+    {
+      "start": 157.589,
+      "duration": 0,
+      "text": "next? Yes."
+    },
+    {
+      "start": 157.599,
+      "duration": 0,
+      "text": "next? Yes. What's the next? 20. Has next. False."
+    },
+    {
+      "start": 162.15,
+      "duration": 0,
+      "text": "What's the next? 20. Has next. False."
+    },
+    {
+      "start": 162.16,
+      "duration": 0,
+      "text": "What's the next? 20. Has next. False. because it does not have any next after"
+    },
+    {
+      "start": 164.79,
+      "duration": 0,
+      "text": "because it does not have any next after"
+    },
+    {
+      "start": 164.8,
+      "duration": 0,
+      "text": "because it does not have any next after 20 that thereby has next will be false."
+    },
+    {
+      "start": 167.99,
+      "duration": 0,
+      "text": "20 that thereby has next will be false."
+    },
+    {
+      "start": 168.0,
+      "duration": 0,
+      "text": "20 that thereby has next will be false. So this is what you have to design a"
+    },
+    {
+      "start": 171.19,
+      "duration": 0,
+      "text": "So this is what you have to design a"
+    },
+    {
+      "start": 171.2,
+      "duration": 0,
+      "text": "So this is what you have to design a class of functions such that this"
+    },
+    {
+      "start": 173.82999999999998,
+      "duration": 0,
+      "text": "class of functions such that this"
+    },
+    {
+      "start": 173.84,
+      "duration": 0,
+      "text": "class of functions such that this particular functions are operated. Okay."
+    },
+    {
+      "start": 177.50900000000001,
+      "duration": 0,
+      "text": "particular functions are operated. Okay."
+    },
+    {
+      "start": 177.519,
+      "duration": 0,
+      "text": "particular functions are operated. Okay. So how do you how do you operate these"
+    },
+    {
+      "start": 179.35,
+      "duration": 0,
+      "text": "So how do you how do you operate these"
+    },
+    {
+      "start": 179.36,
+      "duration": 0,
+      "text": "So how do you how do you operate these particular functions? any idea any sort"
+    },
+    {
+      "start": 181.75,
+      "duration": 0,
+      "text": "particular functions? any idea any sort"
+    },
+    {
+      "start": 181.76,
+      "duration": 0,
+      "text": "particular functions? any idea any sort of idea now the first thing that comes"
+    },
+    {
+      "start": 183.83,
+      "duration": 0,
+      "text": "of idea now the first thing that comes"
+    },
+    {
+      "start": 183.84,
+      "duration": 0,
+      "text": "of idea now the first thing that comes to your mind is okay driver whenever"
+    },
+    {
+      "start": 186.149,
+      "duration": 0,
+      "text": "to your mind is okay driver whenever"
+    },
+    {
+      "start": 186.159,
+      "duration": 0,
+      "text": "to your mind is okay driver whenever you're given BST iterator uh why don't"
+    },
+    {
+      "start": 189.35,
+      "duration": 0,
+      "text": "you're given BST iterator uh why don't"
+    },
+    {
+      "start": 189.36,
+      "duration": 0,
+      "text": "you're given BST iterator uh why don't we keep a vector I think yeah that makes"
+    },
+    {
+      "start": 192.39,
+      "duration": 0,
+      "text": "we keep a vector I think yeah that makes"
+    },
+    {
+      "start": 192.4,
+      "duration": 0,
+      "text": "we keep a vector I think yeah that makes sense uh we will keep a vector where we"
+    },
+    {
+      "start": 194.71,
+      "duration": 0,
+      "text": "sense uh we will keep a vector where we"
+    },
+    {
+      "start": 194.72,
+      "duration": 0,
+      "text": "sense uh we will keep a vector where we will be storing uh the inorder traversal"
+    },
+    {
+      "start": 199.11,
+      "duration": 0,
+      "text": "will be storing uh the inorder traversal"
+    },
+    {
+      "start": 199.12,
+      "duration": 0,
+      "text": "will be storing uh the inorder traversal okay so we're going to store all the"
+    },
+    {
+      "start": 201.75,
+      "duration": 0,
+      "text": "okay so we're going to store all the"
+    },
+    {
+      "start": 201.76,
+      "duration": 0,
+      "text": "okay so we're going to store all the inorder traversal and we're going to"
+    },
+    {
+      "start": 203.35,
+      "duration": 0,
+      "text": "inorder traversal and we're going to"
+    },
+    {
+      "start": 203.36,
+      "duration": 0,
+      "text": "inorder traversal and we're going to initially have the pointer over here"
+    },
+    {
+      "start": 205.589,
+      "duration": 0,
+      "text": "initially have the pointer over here"
+    },
+    {
+      "start": 205.599,
+      "duration": 0,
+      "text": "initially have the pointer over here whenever someone says next I'm going to"
+    },
+    {
+      "start": 208.07,
+      "duration": 0,
+      "text": "whenever someone says next I'm going to"
+    },
+    {
+      "start": 208.07999999999998,
+      "duration": 0,
+      "text": "whenever someone says next I'm going to just return it and then move the pointer"
+    },
+    {
+      "start": 210.07,
+      "duration": 0,
+      "text": "just return it and then move the pointer"
+    },
+    {
+      "start": 210.07999999999998,
+      "duration": 0,
+      "text": "just return it and then move the pointer ahead. Whenever someone again says next,"
+    },
+    {
+      "start": 212.55,
+      "duration": 0,
+      "text": "ahead. Whenever someone again says next,"
+    },
+    {
+      "start": 212.56,
+      "duration": 0,
+      "text": "ahead. Whenever someone again says next, I'm going to return it and move the"
+    },
+    {
+      "start": 213.91,
+      "duration": 0,
+      "text": "I'm going to return it and move the"
+    },
+    {
+      "start": 213.92000000000002,
+      "duration": 0,
+      "text": "I'm going to return it and move the pointer ahead. Has next. Is this pointer"
+    },
+    {
+      "start": 216.71,
+      "duration": 0,
+      "text": "pointer ahead. Has next. Is this pointer"
+    },
+    {
+      "start": 216.72,
+      "duration": 0,
+      "text": "pointer ahead. Has next. Is this pointer pointing to a value? If it is yes or"
+    },
+    {
+      "start": 219.43,
+      "duration": 0,
+      "text": "pointing to a value? If it is yes or"
+    },
+    {
+      "start": 219.44,
+      "duration": 0,
+      "text": "pointing to a value? If it is yes or else false. So I can store the in order"
+    },
+    {
+      "start": 222.309,
+      "duration": 0,
+      "text": "else false. So I can store the in order"
+    },
+    {
+      "start": 222.31900000000002,
+      "duration": 0,
+      "text": "else false. So I can store the in order and then next has net becomes has next"
+    },
+    {
+      "start": 225.43,
+      "duration": 0,
+      "text": "and then next has net becomes has next"
+    },
+    {
+      "start": 225.44,
+      "duration": 0,
+      "text": "and then next has net becomes has next becomes very easy. But what is the time"
+    },
+    {
+      "start": 227.99,
+      "duration": 0,
+      "text": "becomes very easy. But what is the time"
+    },
+    {
+      "start": 228.0,
+      "duration": 0,
+      "text": "becomes very easy. But what is the time complexity? It'll be BGO of one in order"
+    },
+    {
+      "start": 231.99,
+      "duration": 0,
+      "text": "complexity? It'll be BGO of one in order"
+    },
+    {
+      "start": 232.0,
+      "duration": 0,
+      "text": "complexity? It'll be BGO of one in order to return the next as well as has next."
+    },
+    {
+      "start": 234.71,
+      "duration": 0,
+      "text": "to return the next as well as has next."
+    },
+    {
+      "start": 234.72,
+      "duration": 0,
+      "text": "to return the next as well as has next. But the space complexity will be big of"
+    },
+    {
+      "start": 237.11,
+      "duration": 0,
+      "text": "But the space complexity will be big of"
+    },
+    {
+      "start": 237.12,
+      "duration": 0,
+      "text": "But the space complexity will be big of n because you'll be storing the entire"
+    },
+    {
+      "start": 239.82999999999998,
+      "duration": 0,
+      "text": "n because you'll be storing the entire"
+    },
+    {
+      "start": 239.84,
+      "duration": 0,
+      "text": "n because you'll be storing the entire in order traversal. I repeat because"
+    },
+    {
+      "start": 242.71,
+      "duration": 0,
+      "text": "in order traversal. I repeat because"
+    },
+    {
+      "start": 242.72,
+      "duration": 0,
+      "text": "in order traversal. I repeat because you'll be storing the entire in order"
+    },
+    {
+      "start": 244.789,
+      "duration": 0,
+      "text": "you'll be storing the entire in order"
+    },
+    {
+      "start": 244.799,
+      "duration": 0,
+      "text": "you'll be storing the entire in order traversal. The space complexity taken"
+    },
+    {
+      "start": 247.03,
+      "duration": 0,
+      "text": "traversal. The space complexity taken"
+    },
+    {
+      "start": 247.04,
+      "duration": 0,
+      "text": "traversal. The space complexity taken will be big go of n. It looks a very"
+    },
+    {
+      "start": 249.429,
+      "duration": 0,
+      "text": "will be big go of n. It looks a very"
+    },
+    {
+      "start": 249.439,
+      "duration": 0,
+      "text": "will be big go of n. It looks a very straightforward one like if you are"
+    },
+    {
+      "start": 251.50900000000001,
+      "duration": 0,
+      "text": "straightforward one like if you are"
+    },
+    {
+      "start": 251.519,
+      "duration": 0,
+      "text": "straightforward one like if you are allowed to store the in order it looks a"
+    },
+    {
+      "start": 253.589,
+      "duration": 0,
+      "text": "allowed to store the in order it looks a"
+    },
+    {
+      "start": 253.599,
+      "duration": 0,
+      "text": "allowed to store the in order it looks a very straightforward one. But the moment"
+    },
+    {
+      "start": 255.11,
+      "duration": 0,
+      "text": "very straightforward one. But the moment"
+    },
+    {
+      "start": 255.12,
+      "duration": 0,
+      "text": "very straightforward one. But the moment I say no you're not allowed to store the"
+    },
+    {
+      "start": 257.27,
+      "duration": 0,
+      "text": "I say no you're not allowed to store the"
+    },
+    {
+      "start": 257.28,
+      "duration": 0,
+      "text": "I say no you're not allowed to store the in order one then there is a problem."
+    },
+    {
+      "start": 259.99,
+      "duration": 0,
+      "text": "in order one then there is a problem."
+    },
+    {
+      "start": 260.0,
+      "duration": 0,
+      "text": "in order one then there is a problem. Then there lies the problem. Now if you"
+    },
+    {
+      "start": 263.189,
+      "duration": 0,
+      "text": "Then there lies the problem. Now if you"
+    },
+    {
+      "start": 263.199,
+      "duration": 0,
+      "text": "Then there lies the problem. Now if you remember well if you remember when uh"
+    },
+    {
+      "start": 265.189,
+      "duration": 0,
+      "text": "remember well if you remember when uh"
+    },
+    {
+      "start": 265.199,
+      "duration": 0,
+      "text": "remember well if you remember when uh what is in order? in order was left then"
+    },
+    {
+      "start": 269.11,
+      "duration": 0,
+      "text": "what is in order? in order was left then"
+    },
+    {
+      "start": 269.12,
+      "duration": 0,
+      "text": "what is in order? in order was left then node then right. That is what you always"
+    },
+    {
+      "start": 272.71,
+      "duration": 0,
+      "text": "node then right. That is what you always"
+    },
+    {
+      "start": 272.72,
+      "duration": 0,
+      "text": "node then right. That is what you always did like you went into the extreme left"
+    },
+    {
+      "start": 276.07,
+      "duration": 0,
+      "text": "did like you went into the extreme left"
+    },
+    {
+      "start": 276.08,
+      "duration": 0,
+      "text": "did like you went into the extreme left and the the moment you reach null then"
+    },
+    {
+      "start": 278.39,
+      "duration": 0,
+      "text": "and the the moment you reach null then"
+    },
+    {
+      "start": 278.4,
+      "duration": 0,
+      "text": "and the the moment you reach null then the first node will be your inorders"
+    },
+    {
+      "start": 281.51,
+      "duration": 0,
+      "text": "the first node will be your inorders"
+    },
+    {
+      "start": 281.52,
+      "duration": 0,
+      "text": "the first node will be your inorders like in order traversals first guy then"
+    },
+    {
+      "start": 283.67,
+      "duration": 0,
+      "text": "like in order traversals first guy then"
+    },
+    {
+      "start": 283.68,
+      "duration": 0,
+      "text": "like in order traversals first guy then right after this you moved on to it"
+    },
+    {
+      "start": 285.909,
+      "duration": 0,
+      "text": "right after this you moved on to it"
+    },
+    {
+      "start": 285.919,
+      "duration": 0,
+      "text": "right after this you moved on to it right and then to left that is what you"
+    },
+    {
+      "start": 288.71,
+      "duration": 0,
+      "text": "right and then to left that is what you"
+    },
+    {
+      "start": 288.72,
+      "duration": 0,
+      "text": "right and then to left that is what you kept on doing rights again you started"
+    },
+    {
+      "start": 291.27,
+      "duration": 0,
+      "text": "kept on doing rights again you started"
+    },
+    {
+      "start": 291.28,
+      "duration": 0,
+      "text": "kept on doing rights again you started going on left so can I borrow the logic"
+    },
+    {
+      "start": 294.71,
+      "duration": 0,
+      "text": "going on left so can I borrow the logic"
+    },
+    {
+      "start": 294.72,
+      "duration": 0,
+      "text": "going on left so can I borrow the logic from that stuff that in in recussion or"
+    },
+    {
+      "start": 297.83,
+      "duration": 0,
+      "text": "from that stuff that in in recussion or"
+    },
+    {
+      "start": 297.84000000000003,
+      "duration": 0,
+      "text": "from that stuff that in in recussion or in the in order traversal it was left"
+    },
+    {
+      "start": 302.469,
+      "duration": 0,
+      "text": "in the in order traversal it was left"
+    },
+    {
+      "start": 302.479,
+      "duration": 0,
+      "text": "in the in order traversal it was left node and then right. So basically you"
+    },
+    {
+      "start": 305.35,
+      "duration": 0,
+      "text": "node and then right. So basically you"
+    },
+    {
+      "start": 305.36,
+      "duration": 0,
+      "text": "node and then right. So basically you went to left first node. Okay after that"
+    },
+    {
+      "start": 309.43,
+      "duration": 0,
+      "text": "went to left first node. Okay after that"
+    },
+    {
+      "start": 309.44,
+      "duration": 0,
+      "text": "went to left first node. Okay after that right and the left. So we're going to"
+    },
+    {
+      "start": 311.749,
+      "duration": 0,
+      "text": "right and the left. So we're going to"
+    },
+    {
+      "start": 311.759,
+      "duration": 0,
+      "text": "right and the left. So we're going to borrow that logic and you're going to do"
+    },
+    {
+      "start": 313.59,
+      "duration": 0,
+      "text": "borrow that logic and you're going to do"
+    },
+    {
+      "start": 313.6,
+      "duration": 0,
+      "text": "borrow that logic and you're going to do the same thing because they have asked"
+    },
+    {
+      "start": 316.79,
+      "duration": 0,
+      "text": "the same thing because they have asked"
+    },
+    {
+      "start": 316.8,
+      "duration": 0,
+      "text": "the same thing because they have asked us to solve this problem in b of h space"
+    },
+    {
+      "start": 320.87,
+      "duration": 0,
+      "text": "us to solve this problem in b of h space"
+    },
+    {
+      "start": 320.88,
+      "duration": 0,
+      "text": "us to solve this problem in b of h space where h is the height of the tree and"
+    },
+    {
+      "start": 323.189,
+      "duration": 0,
+      "text": "where h is the height of the tree and"
+    },
+    {
+      "start": 323.199,
+      "duration": 0,
+      "text": "where h is the height of the tree and they've said key next and has next can"
+    },
+    {
+      "start": 325.59,
+      "duration": 0,
+      "text": "they've said key next and has next can"
+    },
+    {
+      "start": 325.6,
+      "duration": 0,
+      "text": "they've said key next and has next can be easily done in bogo of like one on"
+    },
+    {
+      "start": 328.469,
+      "duration": 0,
+      "text": "be easily done in bogo of like one on"
+    },
+    {
+      "start": 328.479,
+      "duration": 0,
+      "text": "be easily done in bogo of like one on average one on average sometimes it"
+    },
+    {
+      "start": 331.189,
+      "duration": 0,
+      "text": "average one on average sometimes it"
+    },
+    {
+      "start": 331.199,
+      "duration": 0,
+      "text": "average one on average sometimes it might take up more than one but on an"
+    },
+    {
+      "start": 333.029,
+      "duration": 0,
+      "text": "might take up more than one but on an"
+    },
+    {
+      "start": 333.039,
+      "duration": 0,
+      "text": "might take up more than one but on an average you have to take b of one so"
+    },
+    {
+      "start": 335.749,
+      "duration": 0,
+      "text": "average you have to take b of one so"
+    },
+    {
+      "start": 335.759,
+      "duration": 0,
+      "text": "average you have to take b of one so throughout it will be if you add up all"
+    },
+    {
+      "start": 337.43,
+      "duration": 0,
+      "text": "throughout it will be if you add up all"
+    },
+    {
+      "start": 337.44,
+      "duration": 0,
+      "text": "throughout it will be if you add up all of them it should be bogo of one. So the"
+    },
+    {
+      "start": 340.15,
+      "duration": 0,
+      "text": "of them it should be bogo of one. So the"
+    },
+    {
+      "start": 340.15999999999997,
+      "duration": 0,
+      "text": "of them it should be bogo of one. So the time complexity has to be this and the"
+    },
+    {
+      "start": 341.749,
+      "duration": 0,
+      "text": "time complexity has to be this and the"
+    },
+    {
+      "start": 341.759,
+      "duration": 0,
+      "text": "time complexity has to be this and the space complexity has to be this. You"
+    },
+    {
+      "start": 343.27,
+      "duration": 0,
+      "text": "space complexity has to be this. You"
+    },
+    {
+      "start": 343.28,
+      "duration": 0,
+      "text": "space complexity has to be this. You have to design an algorithm. Okay. So"
+    },
+    {
+      "start": 345.189,
+      "duration": 0,
+      "text": "have to design an algorithm. Okay. So"
+    },
+    {
+      "start": 345.199,
+      "duration": 0,
+      "text": "have to design an algorithm. Okay. So it's time that we think of an algorithm."
+    },
+    {
+      "start": 347.029,
+      "duration": 0,
+      "text": "it's time that we think of an algorithm."
+    },
+    {
+      "start": 347.039,
+      "duration": 0,
+      "text": "it's time that we think of an algorithm. So let's come up with an algorithm. So"
+    },
+    {
+      "start": 348.95,
+      "duration": 0,
+      "text": "So let's come up with an algorithm. So"
+    },
+    {
+      "start": 348.96,
+      "duration": 0,
+      "text": "So let's come up with an algorithm. So remember in order to design this"
+    },
+    {
+      "start": 350.71,
+      "duration": 0,
+      "text": "remember in order to design this"
+    },
+    {
+      "start": 350.72,
+      "duration": 0,
+      "text": "remember in order to design this algorithm you have to write a"
+    },
+    {
+      "start": 352.07,
+      "duration": 0,
+      "text": "algorithm you have to write a"
+    },
+    {
+      "start": 352.08,
+      "duration": 0,
+      "text": "algorithm you have to write a constructor. Now the constructor will be"
+    },
+    {
+      "start": 354.15,
+      "duration": 0,
+      "text": "constructor. Now the constructor will be"
+    },
+    {
+      "start": 354.15999999999997,
+      "duration": 0,
+      "text": "constructor. Now the constructor will be given the BST iterator and that will be"
+    },
+    {
+      "start": 357.59000000000003,
+      "duration": 0,
+      "text": "given the BST iterator and that will be"
+    },
+    {
+      "start": 357.6,
+      "duration": 0,
+      "text": "given the BST iterator and that will be initially the root which is as of now"
+    },
+    {
+      "start": 359.83,
+      "duration": 0,
+      "text": "initially the root which is as of now"
+    },
+    {
+      "start": 359.84000000000003,
+      "duration": 0,
+      "text": "initially the root which is as of now seven. So whenever that's given to you,"
+    },
+    {
+      "start": 361.909,
+      "duration": 0,
+      "text": "seven. So whenever that's given to you,"
+    },
+    {
+      "start": 361.919,
+      "duration": 0,
+      "text": "seven. So whenever that's given to you, what you will do is you will take a"
+    },
+    {
+      "start": 363.99,
+      "duration": 0,
+      "text": "what you will do is you will take a"
+    },
+    {
+      "start": 364.0,
+      "duration": 0,
+      "text": "what you will do is you will take a stack data structure. Yes, you're going"
+    },
+    {
+      "start": 366.309,
+      "duration": 0,
+      "text": "stack data structure. Yes, you're going"
+    },
+    {
+      "start": 366.319,
+      "duration": 0,
+      "text": "stack data structure. Yes, you're going to take a stack data structure. So what"
+    },
+    {
+      "start": 368.87,
+      "duration": 0,
+      "text": "to take a stack data structure. So what"
+    },
+    {
+      "start": 368.88,
+      "duration": 0,
+      "text": "to take a stack data structure. So what is a stack data structure? It is last in"
+    },
+    {
+      "start": 371.51,
+      "duration": 0,
+      "text": "is a stack data structure? It is last in"
+    },
+    {
+      "start": 371.52,
+      "duration": 0,
+      "text": "is a stack data structure? It is last in first out. If you remember well last in"
+    },
+    {
+      "start": 373.909,
+      "duration": 0,
+      "text": "first out. If you remember well last in"
+    },
+    {
+      "start": 373.919,
+      "duration": 0,
+      "text": "first out. If you remember well last in first out the guy who gets in last comes"
+    },
+    {
+      "start": 376.79,
+      "duration": 0,
+      "text": "first out the guy who gets in last comes"
+    },
+    {
+      "start": 376.8,
+      "duration": 0,
+      "text": "first out the guy who gets in last comes out first. So you're going to use a"
+    },
+    {
+      "start": 379.189,
+      "duration": 0,
+      "text": "out first. So you're going to use a"
+    },
+    {
+      "start": 379.199,
+      "duration": 0,
+      "text": "out first. So you're going to use a stack data structure. Now whenever a BST"
+    },
+    {
+      "start": 382.309,
+      "duration": 0,
+      "text": "stack data structure. Now whenever a BST"
+    },
+    {
+      "start": 382.319,
+      "duration": 0,
+      "text": "stack data structure. Now whenever a BST iterator of seven is given you have to"
+    },
+    {
+      "start": 384.629,
+      "duration": 0,
+      "text": "iterator of seven is given you have to"
+    },
+    {
+      "start": 384.639,
+      "duration": 0,
+      "text": "iterator of seven is given you have to remember you have to remember one thing"
+    },
+    {
+      "start": 386.309,
+      "duration": 0,
+      "text": "remember you have to remember one thing"
+    },
+    {
+      "start": 386.319,
+      "duration": 0,
+      "text": "remember you have to remember one thing that it is left node and right. So every"
+    },
+    {
+      "start": 392.07,
+      "duration": 0,
+      "text": "that it is left node and right. So every"
+    },
+    {
+      "start": 392.08,
+      "duration": 0,
+      "text": "that it is left node and right. So every time you go to extreme left. Okay. So if"
+    },
+    {
+      "start": 395.67,
+      "duration": 0,
+      "text": "time you go to extreme left. Okay. So if"
+    },
+    {
+      "start": 395.68,
+      "duration": 0,
+      "text": "time you go to extreme left. Okay. So if you're given seven, if you're given"
+    },
+    {
+      "start": 397.189,
+      "duration": 0,
+      "text": "you're given seven, if you're given"
+    },
+    {
+      "start": 397.199,
+      "duration": 0,
+      "text": "you're given seven, if you're given seven in the constructor, what you will"
+    },
+    {
+      "start": 400.15,
+      "duration": 0,
+      "text": "seven in the constructor, what you will"
+    },
+    {
+      "start": 400.15999999999997,
+      "duration": 0,
+      "text": "seven in the constructor, what you will do is you will take seven and you'll go"
+    },
+    {
+      "start": 402.39,
+      "duration": 0,
+      "text": "do is you will take seven and you'll go"
+    },
+    {
+      "start": 402.4,
+      "duration": 0,
+      "text": "do is you will take seven and you'll go to the extreme. Yes, I repeat, you will"
+    },
+    {
+      "start": 404.55,
+      "duration": 0,
+      "text": "to the extreme. Yes, I repeat, you will"
+    },
+    {
+      "start": 404.56,
+      "duration": 0,
+      "text": "to the extreme. Yes, I repeat, you will go to the extreme left and put"
+    },
+    {
+      "start": 406.55,
+      "duration": 0,
+      "text": "go to the extreme left and put"
+    },
+    {
+      "start": 406.56,
+      "duration": 0,
+      "text": "go to the extreme left and put everything into the stack. So let's do"
+    },
+    {
+      "start": 409.35,
+      "duration": 0,
+      "text": "everything into the stack. So let's do"
+    },
+    {
+      "start": 409.36,
+      "duration": 0,
+      "text": "everything into the stack. So let's do that. So seven is what I put. What is"
+    },
+    {
+      "start": 412.39,
+      "duration": 0,
+      "text": "that. So seven is what I put. What is"
+    },
+    {
+      "start": 412.4,
+      "duration": 0,
+      "text": "that. So seven is what I put. What is seven's left? Three. What's three is"
+    },
+    {
+      "start": 414.469,
+      "duration": 0,
+      "text": "seven's left? Three. What's three is"
+    },
+    {
+      "start": 414.479,
+      "duration": 0,
+      "text": "seven's left? Three. What's three is left? Two. What two is left? One. You"
+    },
+    {
+      "start": 417.029,
+      "duration": 0,
+      "text": "left? Two. What two is left? One. You"
+    },
+    {
+      "start": 417.039,
+      "duration": 0,
+      "text": "left? Two. What two is left? One. You take up all the elements of seven. Seven"
+    },
+    {
+      "start": 419.67,
+      "duration": 0,
+      "text": "take up all the elements of seven. Seven"
+    },
+    {
+      "start": 419.68,
+      "duration": 0,
+      "text": "take up all the elements of seven. Seven left and put it into the stack. That is"
+    },
+    {
+      "start": 422.629,
+      "duration": 0,
+      "text": "left and put it into the stack. That is"
+    },
+    {
+      "start": 422.639,
+      "duration": 0,
+      "text": "left and put it into the stack. That is what you will always do. Perfect. Next."
+    },
+    {
+      "start": 425.99,
+      "duration": 0,
+      "text": "what you will always do. Perfect. Next."
+    },
+    {
+      "start": 426.0,
+      "duration": 0,
+      "text": "what you will always do. Perfect. Next. There was assume there is a next. The"
+    },
+    {
+      "start": 428.79,
+      "duration": 0,
+      "text": "There was assume there is a next. The"
+    },
+    {
+      "start": 428.8,
+      "duration": 0,
+      "text": "There was assume there is a next. The moment someone says next that means in"
+    },
+    {
+      "start": 431.51,
+      "duration": 0,
+      "text": "moment someone says next that means in"
+    },
+    {
+      "start": 431.52,
+      "duration": 0,
+      "text": "moment someone says next that means in orders first element as of now because"
+    },
+    {
+      "start": 433.909,
+      "duration": 0,
+      "text": "orders first element as of now because"
+    },
+    {
+      "start": 433.919,
+      "duration": 0,
+      "text": "orders first element as of now because this is the first time next is being"
+    },
+    {
+      "start": 435.83,
+      "duration": 0,
+      "text": "this is the first time next is being"
+    },
+    {
+      "start": 435.84,
+      "duration": 0,
+      "text": "this is the first time next is being called. So what you will do is you will"
+    },
+    {
+      "start": 437.83,
+      "duration": 0,
+      "text": "called. So what you will do is you will"
+    },
+    {
+      "start": 437.84,
+      "duration": 0,
+      "text": "called. So what you will do is you will say okay who is text first element take"
+    },
+    {
+      "start": 440.95,
+      "duration": 0,
+      "text": "say okay who is text first element take"
+    },
+    {
+      "start": 440.96,
+      "duration": 0,
+      "text": "say okay who is text first element take it out. That will be my next. But wait"
+    },
+    {
+      "start": 444.87,
+      "duration": 0,
+      "text": "it out. That will be my next. But wait"
+    },
+    {
+      "start": 444.88,
+      "duration": 0,
+      "text": "it out. That will be my next. But wait what was in order? Whenever you take out"
+    },
+    {
+      "start": 447.11,
+      "duration": 0,
+      "text": "what was in order? Whenever you take out"
+    },
+    {
+      "start": 447.12,
+      "duration": 0,
+      "text": "what was in order? Whenever you take out note, you go to its right. You go to its"
+    },
+    {
+      "start": 449.749,
+      "duration": 0,
+      "text": "note, you go to its right. You go to its"
+    },
+    {
+      "start": 449.759,
+      "duration": 0,
+      "text": "note, you go to its right. You go to its right. But as of now, right of one is"
+    },
+    {
+      "start": 452.71,
+      "duration": 0,
+      "text": "right. But as of now, right of one is"
+    },
+    {
+      "start": 452.72,
+      "duration": 0,
+      "text": "right. But as of now, right of one is nothing. Right of one is nothing. So you"
+    },
+    {
+      "start": 454.55,
+      "duration": 0,
+      "text": "nothing. Right of one is nothing. So you"
+    },
+    {
+      "start": 454.56,
+      "duration": 0,
+      "text": "nothing. Right of one is nothing. So you don't take anything. Perfect. Next."
+    },
+    {
+      "start": 457.83,
+      "duration": 0,
+      "text": "don't take anything. Perfect. Next."
+    },
+    {
+      "start": 457.84000000000003,
+      "duration": 0,
+      "text": "don't take anything. Perfect. Next. Again a next is called"
+    },
+    {
+      "start": 460.469,
+      "duration": 0,
+      "text": "Again a next is called"
+    },
+    {
+      "start": 460.479,
+      "duration": 0,
+      "text": "Again a next is called this time stack as two. So you take out"
+    },
+    {
+      "start": 463.189,
+      "duration": 0,
+      "text": "this time stack as two. So you take out"
+    },
+    {
+      "start": 463.199,
+      "duration": 0,
+      "text": "this time stack as two. So you take out two."
+    },
+    {
+      "start": 465.27,
+      "duration": 0,
+      "text": "two."
+    },
+    {
+      "start": 465.28,
+      "duration": 0,
+      "text": "two. Does two have a right? No. So there is"
+    },
+    {
+      "start": 467.67,
+      "duration": 0,
+      "text": "Does two have a right? No. So there is"
+    },
+    {
+      "start": 467.68,
+      "duration": 0,
+      "text": "Does two have a right? No. So there is no right traversal as of now. Amazing."
+    },
+    {
+      "start": 471.749,
+      "duration": 0,
+      "text": "no right traversal as of now. Amazing."
+    },
+    {
+      "start": 471.759,
+      "duration": 0,
+      "text": "no right traversal as of now. Amazing. Next again. Next is called. This time"
+    },
+    {
+      "start": 474.95,
+      "duration": 0,
+      "text": "Next again. Next is called. This time"
+    },
+    {
+      "start": 474.96,
+      "duration": 0,
+      "text": "Next again. Next is called. This time you take out three. Here comes the"
+    },
+    {
+      "start": 477.51,
+      "duration": 0,
+      "text": "you take out three. Here comes the"
+    },
+    {
+      "start": 477.52,
+      "duration": 0,
+      "text": "you take out three. Here comes the twist. The moment you take out three,"
+    },
+    {
+      "start": 480.15,
+      "duration": 0,
+      "text": "twist. The moment you take out three,"
+    },
+    {
+      "start": 480.16,
+      "duration": 0,
+      "text": "twist. The moment you take out three, three is taken out. Three has a right."
+    },
+    {
+      "start": 483.029,
+      "duration": 0,
+      "text": "three is taken out. Three has a right."
+    },
+    {
+      "start": 483.039,
+      "duration": 0,
+      "text": "three is taken out. Three has a right. So you go to right and you put"
+    },
+    {
+      "start": 485.189,
+      "duration": 0,
+      "text": "So you go to right and you put"
+    },
+    {
+      "start": 485.199,
+      "duration": 0,
+      "text": "So you go to right and you put everything into the stack. You go to"
+    },
+    {
+      "start": 487.11,
+      "duration": 0,
+      "text": "everything into the stack. You go to"
+    },
+    {
+      "start": 487.12,
+      "duration": 0,
+      "text": "everything into the stack. You go to right and you put everything into the"
+    },
+    {
+      "start": 488.71,
+      "duration": 0,
+      "text": "right and you put everything into the"
+    },
+    {
+      "start": 488.72,
+      "duration": 0,
+      "text": "right and you put everything into the stack. So again the same way six 5 4"
+    },
+    {
+      "start": 492.469,
+      "duration": 0,
+      "text": "stack. So again the same way six 5 4"
+    },
+    {
+      "start": 492.479,
+      "duration": 0,
+      "text": "stack. So again the same way six 5 4 because right will be called that's six."
+    },
+    {
+      "start": 495.11,
+      "duration": 0,
+      "text": "because right will be called that's six."
+    },
+    {
+      "start": 495.12,
+      "duration": 0,
+      "text": "because right will be called that's six. And again the same procedure of left"
+    },
+    {
+      "start": 497.029,
+      "duration": 0,
+      "text": "And again the same procedure of left"
+    },
+    {
+      "start": 497.039,
+      "duration": 0,
+      "text": "And again the same procedure of left left 6 5 4 will be inserted. So if you"
+    },
+    {
+      "start": 501.189,
+      "duration": 0,
+      "text": "left 6 5 4 will be inserted. So if you"
+    },
+    {
+      "start": 501.199,
+      "duration": 0,
+      "text": "left 6 5 4 will be inserted. So if you observe it carefully, you're actually"
+    },
+    {
+      "start": 503.51,
+      "duration": 0,
+      "text": "observe it carefully, you're actually"
+    },
+    {
+      "start": 503.52,
+      "duration": 0,
+      "text": "observe it carefully, you're actually following the in order using this"
+    },
+    {
+      "start": 505.51,
+      "duration": 0,
+      "text": "following the in order using this"
+    },
+    {
+      "start": 505.52,
+      "duration": 0,
+      "text": "following the in order using this particular stack. So it's an iterative"
+    },
+    {
+      "start": 507.35,
+      "duration": 0,
+      "text": "particular stack. So it's an iterative"
+    },
+    {
+      "start": 507.36,
+      "duration": 0,
+      "text": "particular stack. So it's an iterative in order that you are currently doing."
+    },
+    {
+      "start": 509.11,
+      "duration": 0,
+      "text": "in order that you are currently doing."
+    },
+    {
+      "start": 509.12,
+      "duration": 0,
+      "text": "in order that you are currently doing. Just making sure that you only store the"
+    },
+    {
+      "start": 511.749,
+      "duration": 0,
+      "text": "Just making sure that you only store the"
+    },
+    {
+      "start": 511.759,
+      "duration": 0,
+      "text": "Just making sure that you only store the h the height height order elements."
+    },
+    {
+      "start": 514.63,
+      "duration": 0,
+      "text": "h the height height order elements."
+    },
+    {
+      "start": 514.64,
+      "duration": 0,
+      "text": "h the height height order elements. Perfect. Next. If someone comes up and"
+    },
+    {
+      "start": 517.99,
+      "duration": 0,
+      "text": "Perfect. Next. If someone comes up and"
+    },
+    {
+      "start": 518.0,
+      "duration": 0,
+      "text": "Perfect. Next. If someone comes up and says, hey, do you have an has next? Do"
+    },
+    {
+      "start": 521.35,
+      "duration": 0,
+      "text": "says, hey, do you have an has next? Do"
+    },
+    {
+      "start": 521.36,
+      "duration": 0,
+      "text": "says, hey, do you have an has next? Do you have next? That's very easy to"
+    },
+    {
+      "start": 523.11,
+      "duration": 0,
+      "text": "you have next? That's very easy to"
+    },
+    {
+      "start": 523.12,
+      "duration": 0,
+      "text": "you have next? That's very easy to answer. If your stack if your stack is"
+    },
+    {
+      "start": 526.07,
+      "duration": 0,
+      "text": "answer. If your stack if your stack is"
+    },
+    {
+      "start": 526.08,
+      "duration": 0,
+      "text": "answer. If your stack if your stack is non-MPT, which in this case stack has"
+    },
+    {
+      "start": 528.87,
+      "duration": 0,
+      "text": "non-MPT, which in this case stack has"
+    },
+    {
+      "start": 528.88,
+      "duration": 0,
+      "text": "non-MPT, which in this case stack has multiple elements. So I be like hey dude"
+    },
+    {
+      "start": 531.19,
+      "duration": 0,
+      "text": "multiple elements. So I be like hey dude"
+    },
+    {
+      "start": 531.2,
+      "duration": 0,
+      "text": "multiple elements. So I be like hey dude listen I still have elements. So that's"
+    },
+    {
+      "start": 533.19,
+      "duration": 0,
+      "text": "listen I still have elements. So that's"
+    },
+    {
+      "start": 533.2,
+      "duration": 0,
+      "text": "listen I still have elements. So that's going to be true. So the stack is empty"
+    },
+    {
+      "start": 535.269,
+      "duration": 0,
+      "text": "going to be true. So the stack is empty"
+    },
+    {
+      "start": 535.279,
+      "duration": 0,
+      "text": "going to be true. So the stack is empty that that becomes very simple. You say"
+    },
+    {
+      "start": 537.19,
+      "duration": 0,
+      "text": "that that becomes very simple. You say"
+    },
+    {
+      "start": 537.2,
+      "duration": 0,
+      "text": "that that becomes very simple. You say true. Next time whenever an call like"
+    },
+    {
+      "start": 540.23,
+      "duration": 0,
+      "text": "true. Next time whenever an call like"
+    },
+    {
+      "start": 540.24,
+      "duration": 0,
+      "text": "true. Next time whenever an call like next comes again very straightforward."
+    },
+    {
+      "start": 542.87,
+      "duration": 0,
+      "text": "next comes again very straightforward."
+    },
+    {
+      "start": 542.88,
+      "duration": 0,
+      "text": "next comes again very straightforward. You pick up four and you give it. Does"
+    },
+    {
+      "start": 550.389,
+      "duration": 0,
+      "text": "four have a right? I don't see four"
+    },
+    {
+      "start": 550.399,
+      "duration": 0,
+      "text": "four have a right? I don't see four having a right. I definitely don't see"
+    },
+    {
+      "start": 552.23,
+      "duration": 0,
+      "text": "having a right. I definitely don't see"
+    },
+    {
+      "start": 552.24,
+      "duration": 0,
+      "text": "having a right. I definitely don't see four having a right. So no right. Next"
+    },
+    {
+      "start": 556.79,
+      "duration": 0,
+      "text": "four having a right. So no right. Next"
+    },
+    {
+      "start": 556.8,
+      "duration": 0,
+      "text": "four having a right. So no right. Next you pick up five. Does five have a"
+    },
+    {
+      "start": 558.79,
+      "duration": 0,
+      "text": "you pick up five. Does five have a"
+    },
+    {
+      "start": 558.8,
+      "duration": 0,
+      "text": "you pick up five. Does five have a right? No. Next"
+    },
+    {
+      "start": 561.99,
+      "duration": 0,
+      "text": "right? No. Next"
+    },
+    {
+      "start": 562.0,
+      "duration": 0,
+      "text": "right? No. Next you pick up six."
+    },
+    {
+      "start": 565.35,
+      "duration": 0,
+      "text": "you pick up six."
+    },
+    {
+      "start": 565.36,
+      "duration": 0,
+      "text": "you pick up six. Does six have a right? No. Next"
+    },
+    {
+      "start": 569.509,
+      "duration": 0,
+      "text": "Does six have a right? No. Next"
+    },
+    {
+      "start": 569.519,
+      "duration": 0,
+      "text": "Does six have a right? No. Next you pick up seven."
+    },
+    {
+      "start": 572.47,
+      "duration": 0,
+      "text": "you pick up seven."
+    },
+    {
+      "start": 572.48,
+      "duration": 0,
+      "text": "you pick up seven. But does seven are right? Yes. Insert"
+    },
+    {
+      "start": 575.67,
+      "duration": 0,
+      "text": "But does seven are right? Yes. Insert"
+    },
+    {
+      "start": 575.68,
+      "duration": 0,
+      "text": "But does seven are right? Yes. Insert all of them. 10 9 8 inserted. Go to"
+    },
+    {
+      "start": 581.35,
+      "duration": 0,
+      "text": "all of them. 10 9 8 inserted. Go to"
+    },
+    {
+      "start": 581.36,
+      "duration": 0,
+      "text": "all of them. 10 9 8 inserted. Go to right. Go to right and insert all the"
+    },
+    {
+      "start": 583.99,
+      "duration": 0,
+      "text": "right. Go to right and insert all the"
+    },
+    {
+      "start": 584.0,
+      "duration": 0,
+      "text": "right. Go to right and insert all the left. Go to right and insert all the"
+    },
+    {
+      "start": 586.31,
+      "duration": 0,
+      "text": "left. Go to right and insert all the"
+    },
+    {
+      "start": 586.32,
+      "duration": 0,
+      "text": "left. Go to right and insert all the left. So if there is a right like seven"
+    },
+    {
+      "start": 589.11,
+      "duration": 0,
+      "text": "left. So if there is a right like seven"
+    },
+    {
+      "start": 589.12,
+      "duration": 0,
+      "text": "left. So if there is a right like seven has a right. So take all of these guys"
+    },
+    {
+      "start": 591.03,
+      "duration": 0,
+      "text": "has a right. So take all of these guys"
+    },
+    {
+      "start": 591.04,
+      "duration": 0,
+      "text": "has a right. So take all of these guys and insert into the stack. That is what"
+    },
+    {
+      "start": 593.269,
+      "duration": 0,
+      "text": "and insert into the stack. That is what"
+    },
+    {
+      "start": 593.279,
+      "duration": 0,
+      "text": "and insert into the stack. That is what you'll do because that's very obvious."
+    },
+    {
+      "start": 595.35,
+      "duration": 0,
+      "text": "you'll do because that's very obvious."
+    },
+    {
+      "start": 595.36,
+      "duration": 0,
+      "text": "you'll do because that's very obvious. Left node then right. Whenever you go to"
+    },
+    {
+      "start": 597.829,
+      "duration": 0,
+      "text": "Left node then right. Whenever you go to"
+    },
+    {
+      "start": 597.8389999999999,
+      "duration": 0,
+      "text": "Left node then right. Whenever you go to the right then again left."
+    },
+    {
+      "start": 600.79,
+      "duration": 0,
+      "text": "the right then again left."
+    },
+    {
+      "start": 600.8,
+      "duration": 0,
+      "text": "the right then again left. That logic is being used. Perfect. Next"
+    },
+    {
+      "start": 605.509,
+      "duration": 0,
+      "text": "That logic is being used. Perfect. Next"
+    },
+    {
+      "start": 605.519,
+      "duration": 0,
+      "text": "That logic is being used. Perfect. Next called so eight you got. Next called"
+    },
+    {
+      "start": 608.63,
+      "duration": 0,
+      "text": "called so eight you got. Next called"
+    },
+    {
+      "start": 608.64,
+      "duration": 0,
+      "text": "called so eight you got. Next called nine you got. And remember none of them"
+    },
+    {
+      "start": 610.87,
+      "duration": 0,
+      "text": "nine you got. And remember none of them"
+    },
+    {
+      "start": 610.88,
+      "duration": 0,
+      "text": "nine you got. And remember none of them none of them have rights. So again next"
+    },
+    {
+      "start": 612.949,
+      "duration": 0,
+      "text": "none of them have rights. So again next"
+    },
+    {
+      "start": 612.959,
+      "duration": 0,
+      "text": "none of them have rights. So again next called 10. Now this is the moment the"
+    },
+    {
+      "start": 615.43,
+      "duration": 0,
+      "text": "called 10. Now this is the moment the"
+    },
+    {
+      "start": 615.44,
+      "duration": 0,
+      "text": "called 10. Now this is the moment the stack becomes empty and if someone calls"
+    },
+    {
+      "start": 617.67,
+      "duration": 0,
+      "text": "stack becomes empty and if someone calls"
+    },
+    {
+      "start": 617.68,
+      "duration": 0,
+      "text": "stack becomes empty and if someone calls has next you can say false. Yes you can"
+    },
+    {
+      "start": 620.31,
+      "duration": 0,
+      "text": "has next you can say false. Yes you can"
+    },
+    {
+      "start": 620.32,
+      "duration": 0,
+      "text": "has next you can say false. Yes you can say false. That's how you can easily"
+    },
+    {
+      "start": 623.75,
+      "duration": 0,
+      "text": "say false. That's how you can easily"
+    },
+    {
+      "start": 623.76,
+      "duration": 0,
+      "text": "say false. That's how you can easily design this particular data structure."
+    },
+    {
+      "start": 626.79,
+      "duration": 0,
+      "text": "design this particular data structure."
+    },
+    {
+      "start": 626.8,
+      "duration": 0,
+      "text": "design this particular data structure. So if I talk about the time complexity"
+    },
+    {
+      "start": 630.71,
+      "duration": 0,
+      "text": "So if I talk about the time complexity"
+    },
+    {
+      "start": 630.72,
+      "duration": 0,
+      "text": "So if I talk about the time complexity uh I can say that space complexity is"
+    },
+    {
+      "start": 633.11,
+      "duration": 0,
+      "text": "uh I can say that space complexity is"
+    },
+    {
+      "start": 633.12,
+      "duration": 0,
+      "text": "uh I can say that space complexity is definitely big of h as the height of the"
+    },
+    {
+      "start": 635.43,
+      "duration": 0,
+      "text": "definitely big of h as the height of the"
+    },
+    {
+      "start": 635.44,
+      "duration": 0,
+      "text": "definitely big of h as the height of the tree because I'm just storing left left"
+    },
+    {
+      "start": 637.75,
+      "duration": 0,
+      "text": "tree because I'm just storing left left"
+    },
+    {
+      "start": 637.76,
+      "duration": 0,
+      "text": "tree because I'm just storing left left at at any instance. I'm not storing a"
+    },
+    {
+      "start": 640.23,
+      "duration": 0,
+      "text": "at at any instance. I'm not storing a"
+    },
+    {
+      "start": 640.24,
+      "duration": 0,
+      "text": "at at any instance. I'm not storing a lot of elements and the time complexity"
+    },
+    {
+      "start": 642.71,
+      "duration": 0,
+      "text": "lot of elements and the time complexity"
+    },
+    {
+      "start": 642.72,
+      "duration": 0,
+      "text": "lot of elements and the time complexity will be big go of one on average not on"
+    },
+    {
+      "start": 645.19,
+      "duration": 0,
+      "text": "will be big go of one on average not on"
+    },
+    {
+      "start": 645.2,
+      "duration": 0,
+      "text": "will be big go of one on average not on every call because you're pushing left"
+    },
+    {
+      "start": 647.19,
+      "duration": 0,
+      "text": "every call because you're pushing left"
+    },
+    {
+      "start": 647.2,
+      "duration": 0,
+      "text": "every call because you're pushing left left but sometimes you're not pushing a"
+    },
+    {
+      "start": 649.43,
+      "duration": 0,
+      "text": "left but sometimes you're not pushing a"
+    },
+    {
+      "start": 649.44,
+      "duration": 0,
+      "text": "left but sometimes you're not pushing a lot of times you're not pushing so if"
+    },
+    {
+      "start": 651.11,
+      "duration": 0,
+      "text": "lot of times you're not pushing so if"
+    },
+    {
+      "start": 651.12,
+      "duration": 0,
+      "text": "lot of times you're not pushing so if you average it out there are n elements"
+    },
+    {
+      "start": 653.43,
+      "duration": 0,
+      "text": "you average it out there are n elements"
+    },
+    {
+      "start": 653.44,
+      "duration": 0,
+      "text": "you average it out there are n elements there are n elements so you'll be"
+    },
+    {
+      "start": 655.35,
+      "duration": 0,
+      "text": "there are n elements so you'll be"
+    },
+    {
+      "start": 655.36,
+      "duration": 0,
+      "text": "there are n elements so you'll be pushing on n elements correct you'll be"
+    },
+    {
+      "start": 657.35,
+      "duration": 0,
+      "text": "pushing on n elements correct you'll be"
+    },
+    {
+      "start": 657.36,
+      "duration": 0,
+      "text": "pushing on n elements correct you'll be pushing on n elements in total and there"
+    },
+    {
+      "start": 659.75,
+      "duration": 0,
+      "text": "pushing on n elements in total and there"
+    },
+    {
+      "start": 659.76,
+      "duration": 0,
+      "text": "pushing on n elements in total and there might be n next calls there might be n"
+    },
+    {
+      "start": 661.829,
+      "duration": 0,
+      "text": "might be n next calls there might be n"
+    },
+    {
+      "start": 661.839,
+      "duration": 0,
+      "text": "might be n next calls there might be n next calls so n by n on average is b of"
+    },
+    {
+      "start": 665.59,
+      "duration": 0,
+      "text": "next calls so n by n on average is b of"
+    },
+    {
+      "start": 665.6,
+      "duration": 0,
+      "text": "next calls so n by n on average is b of one because if you're pushing n elements"
+    },
+    {
+      "start": 668.15,
+      "duration": 0,
+      "text": "one because if you're pushing n elements"
+    },
+    {
+      "start": 668.16,
+      "duration": 0,
+      "text": "one because if you're pushing n elements throughout out put a across all you're"
+    },
+    {
+      "start": 671.67,
+      "duration": 0,
+      "text": "throughout out put a across all you're"
+    },
+    {
+      "start": 671.68,
+      "duration": 0,
+      "text": "throughout out put a across all you're pushing n elements and there are n next"
+    },
+    {
+      "start": 674.31,
+      "duration": 0,
+      "text": "pushing n elements and there are n next"
+    },
+    {
+      "start": 674.32,
+      "duration": 0,
+      "text": "pushing n elements and there are n next calls so on average per single call it"
+    },
+    {
+      "start": 677.11,
+      "duration": 0,
+      "text": "calls so on average per single call it"
+    },
+    {
+      "start": 677.12,
+      "duration": 0,
+      "text": "calls so on average per single call it will be b go of one that that is that is"
+    },
+    {
+      "start": 678.949,
+      "duration": 0,
+      "text": "will be b go of one that that is that is"
+    },
+    {
+      "start": 678.959,
+      "duration": 0,
+      "text": "will be b go of one that that is that is the reason I can easily see the time"
+    },
+    {
+      "start": 681.11,
+      "duration": 0,
+      "text": "the reason I can easily see the time"
+    },
+    {
+      "start": 681.12,
+      "duration": 0,
+      "text": "the reason I can easily see the time complexity on average is b of one and"
+    },
+    {
+      "start": 684.15,
+      "duration": 0,
+      "text": "complexity on average is b of one and"
+    },
+    {
+      "start": 684.16,
+      "duration": 0,
+      "text": "complexity on average is b of one and the space complexity is b of h that is"
+    },
+    {
+      "start": 687.75,
+      "duration": 0,
+      "text": "the space complexity is b of h that is"
+    },
+    {
+      "start": 687.76,
+      "duration": 0,
+      "text": "the space complexity is b of h that is how you can easily design this bst"
+    },
+    {
+      "start": 691.19,
+      "duration": 0,
+      "text": "how you can easily design this bst"
+    },
+    {
+      "start": 691.2,
+      "duration": 0,
+      "text": "how you can easily design this bst iterator so it's time to discuss the C++"
+    },
+    {
+      "start": 694.15,
+      "duration": 0,
+      "text": "iterator so it's time to discuss the C++"
+    },
+    {
+      "start": 694.16,
+      "duration": 0,
+      "text": "iterator so it's time to discuss the C++ as well as the java code as usual is on"
+    },
+    {
+      "start": 697.19,
+      "duration": 0,
+      "text": "as well as the java code as usual is on"
+    },
+    {
+      "start": 697.2,
+      "duration": 0,
+      "text": "as well as the java code as usual is on the left and the java code is on the"
+    },
+    {
+      "start": 698.71,
+      "duration": 0,
+      "text": "the left and the java code is on the"
+    },
+    {
+      "start": 698.72,
+      "duration": 0,
+      "text": "the left and the java code is on the right. Both are extremely identical. So"
+    },
+    {
+      "start": 700.55,
+      "duration": 0,
+      "text": "right. Both are extremely identical. So"
+    },
+    {
+      "start": 700.56,
+      "duration": 0,
+      "text": "right. Both are extremely identical. So I'll just be discussing the C++. You can"
+    },
+    {
+      "start": 702.87,
+      "duration": 0,
+      "text": "I'll just be discussing the C++. You can"
+    },
+    {
+      "start": 702.88,
+      "duration": 0,
+      "text": "I'll just be discussing the C++. You can follow the Java code on the right. So"
+    },
+    {
+      "start": 705.99,
+      "duration": 0,
+      "text": "follow the Java code on the right. So"
+    },
+    {
+      "start": 706.0,
+      "duration": 0,
+      "text": "follow the Java code on the right. So what I what I've done is initially I"
+    },
+    {
+      "start": 707.91,
+      "duration": 0,
+      "text": "what I what I've done is initially I"
+    },
+    {
+      "start": 707.92,
+      "duration": 0,
+      "text": "what I what I've done is initially I have declared a stack. You can just"
+    },
+    {
+      "start": 709.91,
+      "duration": 0,
+      "text": "have declared a stack. You can just"
+    },
+    {
+      "start": 709.92,
+      "duration": 0,
+      "text": "have declared a stack. You can just declare it private so that it's a member"
+    },
+    {
+      "start": 711.829,
+      "duration": 0,
+      "text": "declare it private so that it's a member"
+    },
+    {
+      "start": 711.8389999999999,
+      "duration": 0,
+      "text": "declare it private so that it's a member function. So you can just declare it uh"
+    },
+    {
+      "start": 713.91,
+      "duration": 0,
+      "text": "function. So you can just declare it uh"
+    },
+    {
+      "start": 713.92,
+      "duration": 0,
+      "text": "function. So you can just declare it uh private. Yeah. And so I've declared a"
+    },
+    {
+      "start": 716.31,
+      "duration": 0,
+      "text": "private. Yeah. And so I've declared a"
+    },
+    {
+      "start": 716.32,
+      "duration": 0,
+      "text": "private. Yeah. And so I've declared a stack of tree nodes because I have to"
+    },
+    {
+      "start": 718.15,
+      "duration": 0,
+      "text": "stack of tree nodes because I have to"
+    },
+    {
+      "start": 718.16,
+      "duration": 0,
+      "text": "stack of tree nodes because I have to store all the tree nodes in a stack. And"
+    },
+    {
+      "start": 720.63,
+      "duration": 0,
+      "text": "store all the tree nodes in a stack. And"
+    },
+    {
+      "start": 720.64,
+      "duration": 0,
+      "text": "store all the tree nodes in a stack. And uh this is the constructor. Now whenever"
+    },
+    {
+      "start": 722.47,
+      "duration": 0,
+      "text": "uh this is the constructor. Now whenever"
+    },
+    {
+      "start": 722.48,
+      "duration": 0,
+      "text": "uh this is the constructor. Now whenever you're given root, so if you remember"
+    },
+    {
+      "start": 724.15,
+      "duration": 0,
+      "text": "you're given root, so if you remember"
+    },
+    {
+      "start": 724.16,
+      "duration": 0,
+      "text": "you're given root, so if you remember when I was given the root, what did I"
+    },
+    {
+      "start": 725.75,
+      "duration": 0,
+      "text": "when I was given the root, what did I"
+    },
+    {
+      "start": 725.76,
+      "duration": 0,
+      "text": "when I was given the root, what did I do? I took the root and every left into"
+    },
+    {
+      "start": 728.069,
+      "duration": 0,
+      "text": "do? I took the root and every left into"
+    },
+    {
+      "start": 728.079,
+      "duration": 0,
+      "text": "do? I took the root and every left into the stack. Remember? So I call the push"
+    },
+    {
+      "start": 730.31,
+      "duration": 0,
+      "text": "the stack. Remember? So I call the push"
+    },
+    {
+      "start": 730.32,
+      "duration": 0,
+      "text": "the stack. Remember? So I call the push all. Now push all's duty push all's duty"
+    },
+    {
+      "start": 734.31,
+      "duration": 0,
+      "text": "all. Now push all's duty push all's duty"
+    },
+    {
+      "start": 734.32,
+      "duration": 0,
+      "text": "all. Now push all's duty push all's duty is to take all the lefts and push it"
+    },
+    {
+      "start": 737.11,
+      "duration": 0,
+      "text": "is to take all the lefts and push it"
+    },
+    {
+      "start": 737.12,
+      "duration": 0,
+      "text": "is to take all the lefts and push it onto the stack. Stack push and all the"
+    },
+    {
+      "start": 739.03,
+      "duration": 0,
+      "text": "onto the stack. Stack push and all the"
+    },
+    {
+      "start": 739.04,
+      "duration": 0,
+      "text": "onto the stack. Stack push and all the lefts. Push all means I'll give him a"
+    },
+    {
+      "start": 742.069,
+      "duration": 0,
+      "text": "lefts. Push all means I'll give him a"
+    },
+    {
+      "start": 742.079,
+      "duration": 0,
+      "text": "lefts. Push all means I'll give him a node and I'll push all the lefts into"
+    },
+    {
+      "start": 744.55,
+      "duration": 0,
+      "text": "node and I'll push all the lefts into"
+    },
+    {
+      "start": 744.56,
+      "duration": 0,
+      "text": "node and I'll push all the lefts into the stack. That is what push all's duty"
+    },
+    {
+      "start": 746.79,
+      "duration": 0,
+      "text": "the stack. That is what push all's duty"
+    },
+    {
+      "start": 746.8,
+      "duration": 0,
+      "text": "the stack. That is what push all's duty is. So he does that whenever you're"
+    },
+    {
+      "start": 749.03,
+      "duration": 0,
+      "text": "is. So he does that whenever you're"
+    },
+    {
+      "start": 749.04,
+      "duration": 0,
+      "text": "is. So he does that whenever you're given the constructor. Next has next."
+    },
+    {
+      "start": 752.389,
+      "duration": 0,
+      "text": "given the constructor. Next has next."
+    },
+    {
+      "start": 752.399,
+      "duration": 0,
+      "text": "given the constructor. Next has next. How is the has next function written?"
+    },
+    {
+      "start": 754.23,
+      "duration": 0,
+      "text": "How is the has next function written?"
+    },
+    {
+      "start": 754.24,
+      "duration": 0,
+      "text": "How is the has next function written? It's very simple. If the stack is non-"
+    },
+    {
+      "start": 756.069,
+      "duration": 0,
+      "text": "It's very simple. If the stack is non-"
+    },
+    {
+      "start": 756.079,
+      "duration": 0,
+      "text": "It's very simple. If the stack is non- empty, you say I I do have elements."
+    },
+    {
+      "start": 758.55,
+      "duration": 0,
+      "text": "empty, you say I I do have elements."
+    },
+    {
+      "start": 758.56,
+      "duration": 0,
+      "text": "empty, you say I I do have elements. Simple as that. If the stack is empty, I"
+    },
+    {
+      "start": 760.949,
+      "duration": 0,
+      "text": "Simple as that. If the stack is empty, I"
+    },
+    {
+      "start": 760.9590000000001,
+      "duration": 0,
+      "text": "Simple as that. If the stack is empty, I don't have elements. As simple as that,"
+    },
+    {
+      "start": 763.03,
+      "duration": 0,
+      "text": "don't have elements. As simple as that,"
+    },
+    {
+      "start": 763.04,
+      "duration": 0,
+      "text": "don't have elements. As simple as that, right? Next one is something which is"
+    },
+    {
+      "start": 766.79,
+      "duration": 0,
+      "text": "right? Next one is something which is"
+    },
+    {
+      "start": 766.8,
+      "duration": 0,
+      "text": "right? Next one is something which is the stuff. I want the next guy of in"
+    },
+    {
+      "start": 770.949,
+      "duration": 0,
+      "text": "the stuff. I want the next guy of in"
+    },
+    {
+      "start": 770.9590000000001,
+      "duration": 0,
+      "text": "the stuff. I want the next guy of in order like the pointer is pointing to."
+    },
+    {
+      "start": 772.87,
+      "duration": 0,
+      "text": "order like the pointer is pointing to."
+    },
+    {
+      "start": 772.88,
+      "duration": 0,
+      "text": "order like the pointer is pointing to. So what I do is I know the stack top"
+    },
+    {
+      "start": 775.59,
+      "duration": 0,
+      "text": "So what I do is I know the stack top"
+    },
+    {
+      "start": 775.6,
+      "duration": 0,
+      "text": "So what I do is I know the stack top element is the next guy. That's for sure"
+    },
+    {
+      "start": 777.829,
+      "duration": 0,
+      "text": "element is the next guy. That's for sure"
+    },
+    {
+      "start": 777.8389999999999,
+      "duration": 0,
+      "text": "element is the next guy. That's for sure we discussed, right? Because if you're"
+    },
+    {
+      "start": 779.67,
+      "duration": 0,
+      "text": "we discussed, right? Because if you're"
+    },
+    {
+      "start": 779.68,
+      "duration": 0,
+      "text": "we discussed, right? Because if you're going left, left, left, the last guy is"
+    },
+    {
+      "start": 781.509,
+      "duration": 0,
+      "text": "going left, left, left, the last guy is"
+    },
+    {
+      "start": 781.519,
+      "duration": 0,
+      "text": "going left, left, left, the last guy is the smallest element. So you just pick"
+    },
+    {
+      "start": 783.35,
+      "duration": 0,
+      "text": "the smallest element. So you just pick"
+    },
+    {
+      "start": 783.36,
+      "duration": 0,
+      "text": "the smallest element. So you just pick it up top and then you pop it off the"
+    },
+    {
+      "start": 785.91,
+      "duration": 0,
+      "text": "it up top and then you pop it off the"
+    },
+    {
+      "start": 785.92,
+      "duration": 0,
+      "text": "it up top and then you pop it off the stack. Now if you remember if there does"
+    },
+    {
+      "start": 788.389,
+      "duration": 0,
+      "text": "stack. Now if you remember if there does"
+    },
+    {
+      "start": 788.399,
+      "duration": 0,
+      "text": "stack. Now if you remember if there does exist a right you go to the right and"
+    },
+    {
+      "start": 790.31,
+      "duration": 0,
+      "text": "exist a right you go to the right and"
+    },
+    {
+      "start": 790.32,
+      "duration": 0,
+      "text": "exist a right you go to the right and push all the left. Remember you go to"
+    },
+    {
+      "start": 792.31,
+      "duration": 0,
+      "text": "push all the left. Remember you go to"
+    },
+    {
+      "start": 792.32,
+      "duration": 0,
+      "text": "push all the left. Remember you go to the right and you push all the left. So"
+    },
+    {
+      "start": 794.949,
+      "duration": 0,
+      "text": "the right and you push all the left. So"
+    },
+    {
+      "start": 794.959,
+      "duration": 0,
+      "text": "the right and you push all the left. So you go to the right and push all does"
+    },
+    {
+      "start": 797.43,
+      "duration": 0,
+      "text": "you go to the right and push all does"
+    },
+    {
+      "start": 797.44,
+      "duration": 0,
+      "text": "you go to the right and push all does your that job pushing all the left. So"
+    },
+    {
+      "start": 799.829,
+      "duration": 0,
+      "text": "your that job pushing all the left. So"
+    },
+    {
+      "start": 799.8389999999999,
+      "duration": 0,
+      "text": "your that job pushing all the left. So push all will push all the left. And"
+    },
+    {
+      "start": 801.75,
+      "duration": 0,
+      "text": "push all will push all the left. And"
+    },
+    {
+      "start": 801.76,
+      "duration": 0,
+      "text": "push all will push all the left. And once you have done this you just needed"
+    },
+    {
+      "start": 803.269,
+      "duration": 0,
+      "text": "once you have done this you just needed"
+    },
+    {
+      "start": 803.279,
+      "duration": 0,
+      "text": "once you have done this you just needed the value. So the temp node that you"
+    },
+    {
+      "start": 804.87,
+      "duration": 0,
+      "text": "the value. So the temp node that you"
+    },
+    {
+      "start": 804.88,
+      "duration": 0,
+      "text": "the value. So the temp node that you have taken out over here you can just"
+    },
+    {
+      "start": 806.23,
+      "duration": 0,
+      "text": "have taken out over here you can just"
+    },
+    {
+      "start": 806.24,
+      "duration": 0,
+      "text": "have taken out over here you can just return it. As simple as that. Now this"
+    },
+    {
+      "start": 808.55,
+      "duration": 0,
+      "text": "return it. As simple as that. Now this"
+    },
+    {
+      "start": 808.56,
+      "duration": 0,
+      "text": "return it. As simple as that. Now this is how the C++ code will look like. And"
+    },
+    {
+      "start": 811.11,
+      "duration": 0,
+      "text": "is how the C++ code will look like. And"
+    },
+    {
+      "start": 811.12,
+      "duration": 0,
+      "text": "is how the C++ code will look like. And similarly is how the Java code will also"
+    },
+    {
+      "start": 814.389,
+      "duration": 0,
+      "text": "similarly is how the Java code will also"
+    },
+    {
+      "start": 814.399,
+      "duration": 0,
+      "text": "similarly is how the Java code will also look like. So guys, I hope you have"
+    },
+    {
+      "start": 817.269,
+      "duration": 0,
+      "text": "look like. So guys, I hope you have"
+    },
+    {
+      "start": 817.279,
+      "duration": 0,
+      "text": "look like. So guys, I hope you have understood the entire explanation as"
+    },
+    {
+      "start": 819.35,
+      "duration": 0,
+      "text": "understood the entire explanation as"
+    },
+    {
+      "start": 819.36,
+      "duration": 0,
+      "text": "understood the entire explanation as well as the C++ and the Java solution."
+    },
+    {
+      "start": 821.59,
+      "duration": 0,
+      "text": "well as the C++ and the Java solution."
+    },
+    {
+      "start": 821.6,
+      "duration": 0,
+      "text": "well as the C++ and the Java solution. Just in case you did, please please"
+    },
+    {
+      "start": 822.949,
+      "duration": 0,
+      "text": "Just in case you did, please please"
+    },
+    {
+      "start": 822.9590000000001,
+      "duration": 0,
+      "text": "Just in case you did, please please please make sure you like this video and"
+    },
+    {
+      "start": 824.71,
+      "duration": 0,
+      "text": "please make sure you like this video and"
+    },
+    {
+      "start": 824.72,
+      "duration": 0,
+      "text": "please make sure you like this video and if you are new to this channel, do"
+    },
+    {
+      "start": 826.55,
+      "duration": 0,
+      "text": "if you are new to this channel, do"
+    },
+    {
+      "start": 826.56,
+      "duration": 0,
+      "text": "if you are new to this channel, do consider subscribing and yeah, with this"
+    },
+    {
+      "start": 828.31,
+      "duration": 0,
+      "text": "consider subscribing and yeah, with this"
+    },
+    {
+      "start": 828.32,
+      "duration": 0,
+      "text": "consider subscribing and yeah, with this I'll be wrapping up this video. Let's"
+    },
+    {
+      "start": 829.75,
+      "duration": 0,
+      "text": "I'll be wrapping up this video. Let's"
+    },
+    {
+      "start": 829.76,
+      "duration": 0,
+      "text": "I'll be wrapping up this video. Let's meet in the next one. Bye-bye. Take"
+    },
+    {
+      "start": 831.11,
+      "duration": 0,
+      "text": "meet in the next one. Bye-bye. Take"
+    },
+    {
+      "start": 831.12,
+      "duration": 0,
+      "text": "meet in the next one. Bye-bye. Take care."
+    },
+    {
+      "start": 833.159,
+      "duration": 0,
+      "text": "care."
+    },
+    {
+      "start": 833.169,
+      "duration": 0,
+      "text": "care. [music]"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:57.247934",
+  "transcript_source": "yt-dlp-auto"
+}

@@ -1,0 +1,1212 @@
+{
+  "video_id": "13Dcc8RCe2Y",
+  "title": "LeetCode 165: Compare Version Numbers | Java Solution | Two-Pointer Approach",
+  "uploader": "Code Scribbler",
+  "url": "https://www.youtube.com/watch?v=13Dcc8RCe2Y",
+  "duration": 275.0,
+  "transcript": "Hello everyone. In this video, we'll be Hello everyone. In this video, we'll be solving problem 165. Compare version solving problem 165. Compare version solving problem 165. Compare version numbers. The problem statement is we are numbers. The problem statement is we are numbers. The problem statement is we are given two version strings. Version one given two version strings. Version one given two version strings. Version one and version two. We need to compare and and version two. We need to compare and and version two. We need to compare and return appropriate output. If version return appropriate output. If version return appropriate output. If version one is less than version two, return one is less than version two, return one is less than version two, return minus one. Else return one. And if both minus one. Else return one. And if both minus one. Else return one. And if both of them are equal, then return zero. If of them are equal, then return zero. If of them are equal, then return zero. If there are multiple revisions in a given there are multiple revisions in a given there are multiple revisions in a given version number, we need to compare their version number, we need to compare their version number, we need to compare their value from left to right order. If one value from left to right order. If one value from left to right order. If one of the version string has fewer of the version string has fewer of the version string has fewer revisions, treat the missing revisions revisions, treat the missing revisions revisions, treat the missing revisions as zero. In example number one, version as zero. In example number one, version as zero. In example number one, version one is 1.2 while version 2 is 1.10. one is 1.2 while version 2 is 1.10. one is 1.2 while version 2 is 1.10. If you split the entire string using If you split the entire string using If you split the entire string using period as a separator, we'll have 1 and period as a separator, we'll have 1 and period as a separator, we'll have 1 and 1 0 on the right hand side and 1, 2 on 1 0 on the right hand side and 1, 2 on 1 0 on the right hand side and 1, 2 on the left hand side. On the left hand the left hand side. On the left hand the left hand side. On the left hand side, 1 and 1 are equal, but between 2 side, 1 and 1 are equal, but between 2 side, 1 and 1 are equal, but between 2 and 10, 10 is greater. Hence, the output and 10, 10 is greater. Hence, the output and 10, 10 is greater. Hence, the output is minus one. Let's switch to whiteboard is minus one. Let's switch to whiteboard is minus one. Let's switch to whiteboard and discuss how we can solve it. Let's and discuss how we can solve it. Let's and discuss how we can solve it. Let's use this as our example. Because we are use this as our example. Because we are use this as our example. Because we are comparing two strings, the ideal way to comparing two strings, the ideal way to comparing two strings, the ideal way to go about is to use a two pointers go about is to use a two pointers go about is to use a two pointers approach where the first pointer will be approach where the first pointer will be approach where the first pointer will be point at string one while the other point at string one while the other point at string one while the other pointer will be pointing at string two. pointer will be pointing at string two. pointer will be pointing at string two. We'll try to extract all of the values We'll try to extract all of the values We'll try to extract all of the values using period as the separator and then using period as the separator and then using period as the separator and then compare with each other. If the leftmost compare with each other. If the leftmost compare with each other. If the leftmost revision is equal between the two revision is equal between the two revision is equal between the two versions only then we'll move towards versions only then we'll move towards versions only then we'll move towards the right hand side and compare its the right hand side and compare its the right hand side and compare its corresponding values. But if one of the corresponding values. But if one of the corresponding values. But if one of the value is greater than the other one we value is greater than the other one we value is greater than the other one we do not need to move towards the right do not need to move towards the right do not need to move towards the right and we can immediately return an output. and we can immediately return an output. and we can immediately return an output. Let's do a quick dry run by splitting Let's do a quick dry run by splitting Let's do a quick dry run by splitting the entire string using period as the the entire string using period as the the entire string using period as the separator. On the left hand side the separator. On the left hand side the separator. On the left hand side the first value will be one on both of the first value will be one on both of the first value will be one on both of the strings v_sub1 and v_sub_2. As the two strings v_sub1 and v_sub_2. As the two strings v_sub1 and v_sub_2. As the two values are equal, we need to increment values are equal, we need to increment values are equal, we need to increment our pointers and look at the next our pointers and look at the next our pointers and look at the next character in the string. The next character in the string. The next character in the string. The next comparison is between the number two on comparison is between the number two on comparison is between the number two on the left hand side and number 02 on the the left hand side and number 02 on the the left hand side and number 02 on the right hand side. Ignoring the leading right hand side. Ignoring the leading right hand side. Ignoring the leading zero on the right hand side, the two zero on the right hand side, the two zero on the right hand side, the two values are still equal. So we need to values are still equal. So we need to values are still equal. So we need to increment our pointers and compare the increment our pointers and compare the increment our pointers and compare the next characters. next characters. next characters. The next segment is the last segment The next segment is the last segment The next segment is the last segment where we have three on the left hand where we have three on the left hand where we have three on the left hand side and 41 on the right hand side. as side and 41 on the right hand side. as side and 41 on the right hand side. as 41 is greater than 3 which means version 41 is greater than 3 which means version 41 is greater than 3 which means version two is greater than version one which two is greater than version one which two is greater than version one which implies that our output should be minus implies that our output should be minus implies that our output should be minus one. This is one simplest and efficient one. This is one simplest and efficient one. This is one simplest and efficient solution to solve this problem. The time solution to solve this problem. The time solution to solve this problem. The time complexity of this solution is O of max complexity of this solution is O of max complexity of this solution is O of max m where m and n are the number of m where m and n are the number of m where m and n are the number of characters in string s_sub_1 and s_ub_2. characters in string s_sub_1 and s_ub_2. characters in string s_sub_1 and s_ub_2. The reason it is max is because we are The reason it is max is because we are The reason it is max is because we are using two pointers and the maximum using two pointers and the maximum using two pointers and the maximum number of iterations we will have to do number of iterations we will have to do number of iterations we will have to do will depend on the maximum characters will depend on the maximum characters will depend on the maximum characters between the two strings. While the space between the two strings. While the space between the two strings. While the space complexity is going to be O of one as we complexity is going to be O of one as we complexity is going to be O of one as we are not using any additional memory to are not using any additional memory to are not using any additional memory to store the values. We are simply store the values. We are simply store the values. We are simply collecting the value in each of these collecting the value in each of these collecting the value in each of these segments for comparison and then segments for comparison and then segments for comparison and then replacing it with the next segment. I replacing it with the next segment. I replacing it with the next segment. I hope you are able to understand this hope you are able to understand this hope you are able to understand this explanation. Let me show you how we can explanation. Let me show you how we can explanation. Let me show you how we can implement this using Java. In this Java implement this using Java. In this Java implement this using Java. In this Java implementation, I start by initializing implementation, I start by initializing implementation, I start by initializing the two pointers I and J, which will be the two pointers I and J, which will be the two pointers I and J, which will be used in the while loops. After that, I'm used in the while loops. After that, I'm used in the while loops. After that, I'm starting a while loop to iterate through starting a while loop to iterate through starting a while loop to iterate through all of the characters in the all of the characters in the all of the characters in the corresponding strings S1 and S2. Inside corresponding strings S1 and S2. Inside corresponding strings S1 and S2. Inside this while loop, I have nested while this while loop, I have nested while this while loop, I have nested while loops to build number one and number loops to build number one and number loops to build number one and number two, which is the number of characters two, which is the number of characters two, which is the number of characters between two periods. I'm multiplying the between two periods. I'm multiplying the between two periods. I'm multiplying the number one which was calculated in the number one which was calculated in the number one which was calculated in the previous run by 10 and then adding the previous run by 10 and then adding the previous run by 10 and then adding the current character that I is pointing to current character that I is pointing to current character that I is pointing to it. So after every cycle or turn all of it. So after every cycle or turn all of it. So after every cycle or turn all of the characters in num one will be the characters in num one will be the characters in num one will be shifted towards the left as we are shifted towards the left as we are shifted towards the left as we are multiplying the total by 10. After I multiplying the total by 10. After I multiplying the total by 10. After I collected the value from num one that is collected the value from num one that is collected the value from num one that is version one string I'm repeating the version one string I'm repeating the version one string I'm repeating the same cycle for version two to get num same cycle for version two to get num same cycle for version two to get num two. Once we have both of the numbers two. Once we have both of the numbers two. Once we have both of the numbers num one and num two I'm comparing them num one and num two I'm comparing them num one and num two I'm comparing them and if one is greater than the other I'm and if one is greater than the other I'm and if one is greater than the other I'm returning appropriate output that is one returning appropriate output that is one returning appropriate output that is one or minus one. If both are equal it means or minus one. If both are equal it means or minus one. If both are equal it means we need to continue with the loop. So we need to continue with the loop. So we need to continue with the loop. So I'm incrementing both of the numbers so I'm incrementing both of the numbers so I'm incrementing both of the numbers so that we can skip the dot and repeat the that we can skip the dot and repeat the that we can skip the dot and repeat the same cycle. If the condition for the same cycle. If the condition for the same cycle. If the condition for the outer y loop is no longer suffice we'll outer y loop is no longer suffice we'll outer y loop is no longer suffice we'll jump out of the loop and return zero as jump out of the loop and return zero as jump out of the loop and return zero as the output. This code when submitted on the output. This code when submitted on the output. This code when submitted on lead code beats 100% of the submissions lead code beats 100% of the submissions lead code beats 100% of the submissions in terms of runtime and 93% in terms of in terms of runtime and 93% in terms of in terms of runtime and 93% in terms of memory. Thank you for watching this memory. Thank you for watching this memory. Thank you for watching this video. I hope you are able to understand video. I hope you are able to understand video. I hope you are able to understand the explanation. The details to access the explanation. The details to access the explanation. The details to access the source code is available in the the source code is available in the the source code is available in the description below. Feel free to check description below. Feel free to check description below. Feel free to check that out and I will see you in the next that out and I will see you in the next that out and I will see you in the next one. Thank you.",
+  "segments": [
+    {
+      "start": 2.07,
+      "duration": 0,
+      "text": "Hello everyone. In this video, we'll be"
+    },
+    {
+      "start": 2.08,
+      "duration": 0,
+      "text": "Hello everyone. In this video, we'll be solving problem 165. Compare version"
+    },
+    {
+      "start": 4.63,
+      "duration": 0,
+      "text": "solving problem 165. Compare version"
+    },
+    {
+      "start": 4.64,
+      "duration": 0,
+      "text": "solving problem 165. Compare version numbers. The problem statement is we are"
+    },
+    {
+      "start": 7.19,
+      "duration": 0,
+      "text": "numbers. The problem statement is we are"
+    },
+    {
+      "start": 7.2,
+      "duration": 0,
+      "text": "numbers. The problem statement is we are given two version strings. Version one"
+    },
+    {
+      "start": 9.35,
+      "duration": 0,
+      "text": "given two version strings. Version one"
+    },
+    {
+      "start": 9.36,
+      "duration": 0,
+      "text": "given two version strings. Version one and version two. We need to compare and"
+    },
+    {
+      "start": 11.669,
+      "duration": 0,
+      "text": "and version two. We need to compare and"
+    },
+    {
+      "start": 11.679,
+      "duration": 0,
+      "text": "and version two. We need to compare and return appropriate output. If version"
+    },
+    {
+      "start": 14.15,
+      "duration": 0,
+      "text": "return appropriate output. If version"
+    },
+    {
+      "start": 14.16,
+      "duration": 0,
+      "text": "return appropriate output. If version one is less than version two, return"
+    },
+    {
+      "start": 16.07,
+      "duration": 0,
+      "text": "one is less than version two, return"
+    },
+    {
+      "start": 16.08,
+      "duration": 0,
+      "text": "one is less than version two, return minus one. Else return one. And if both"
+    },
+    {
+      "start": 19.109,
+      "duration": 0,
+      "text": "minus one. Else return one. And if both"
+    },
+    {
+      "start": 19.119,
+      "duration": 0,
+      "text": "minus one. Else return one. And if both of them are equal, then return zero. If"
+    },
+    {
+      "start": 22.15,
+      "duration": 0,
+      "text": "of them are equal, then return zero. If"
+    },
+    {
+      "start": 22.16,
+      "duration": 0,
+      "text": "of them are equal, then return zero. If there are multiple revisions in a given"
+    },
+    {
+      "start": 24.23,
+      "duration": 0,
+      "text": "there are multiple revisions in a given"
+    },
+    {
+      "start": 24.24,
+      "duration": 0,
+      "text": "there are multiple revisions in a given version number, we need to compare their"
+    },
+    {
+      "start": 26.31,
+      "duration": 0,
+      "text": "version number, we need to compare their"
+    },
+    {
+      "start": 26.32,
+      "duration": 0,
+      "text": "version number, we need to compare their value from left to right order. If one"
+    },
+    {
+      "start": 28.95,
+      "duration": 0,
+      "text": "value from left to right order. If one"
+    },
+    {
+      "start": 28.96,
+      "duration": 0,
+      "text": "value from left to right order. If one of the version string has fewer"
+    },
+    {
+      "start": 30.71,
+      "duration": 0,
+      "text": "of the version string has fewer"
+    },
+    {
+      "start": 30.72,
+      "duration": 0,
+      "text": "of the version string has fewer revisions, treat the missing revisions"
+    },
+    {
+      "start": 32.79,
+      "duration": 0,
+      "text": "revisions, treat the missing revisions"
+    },
+    {
+      "start": 32.8,
+      "duration": 0,
+      "text": "revisions, treat the missing revisions as zero. In example number one, version"
+    },
+    {
+      "start": 35.91,
+      "duration": 0,
+      "text": "as zero. In example number one, version"
+    },
+    {
+      "start": 35.92,
+      "duration": 0,
+      "text": "as zero. In example number one, version one is 1.2 while version 2 is 1.10."
+    },
+    {
+      "start": 40.389,
+      "duration": 0,
+      "text": "one is 1.2 while version 2 is 1.10."
+    },
+    {
+      "start": 40.399,
+      "duration": 0,
+      "text": "one is 1.2 while version 2 is 1.10. If you split the entire string using"
+    },
+    {
+      "start": 42.15,
+      "duration": 0,
+      "text": "If you split the entire string using"
+    },
+    {
+      "start": 42.16,
+      "duration": 0,
+      "text": "If you split the entire string using period as a separator, we'll have 1 and"
+    },
+    {
+      "start": 45.03,
+      "duration": 0,
+      "text": "period as a separator, we'll have 1 and"
+    },
+    {
+      "start": 45.04,
+      "duration": 0,
+      "text": "period as a separator, we'll have 1 and 1 0 on the right hand side and 1, 2 on"
+    },
+    {
+      "start": 48.389,
+      "duration": 0,
+      "text": "1 0 on the right hand side and 1, 2 on"
+    },
+    {
+      "start": 48.399,
+      "duration": 0,
+      "text": "1 0 on the right hand side and 1, 2 on the left hand side. On the left hand"
+    },
+    {
+      "start": 50.31,
+      "duration": 0,
+      "text": "the left hand side. On the left hand"
+    },
+    {
+      "start": 50.32,
+      "duration": 0,
+      "text": "the left hand side. On the left hand side, 1 and 1 are equal, but between 2"
+    },
+    {
+      "start": 52.869,
+      "duration": 0,
+      "text": "side, 1 and 1 are equal, but between 2"
+    },
+    {
+      "start": 52.879,
+      "duration": 0,
+      "text": "side, 1 and 1 are equal, but between 2 and 10, 10 is greater. Hence, the output"
+    },
+    {
+      "start": 55.67,
+      "duration": 0,
+      "text": "and 10, 10 is greater. Hence, the output"
+    },
+    {
+      "start": 55.68,
+      "duration": 0,
+      "text": "and 10, 10 is greater. Hence, the output is minus one. Let's switch to whiteboard"
+    },
+    {
+      "start": 58.229,
+      "duration": 0,
+      "text": "is minus one. Let's switch to whiteboard"
+    },
+    {
+      "start": 58.239,
+      "duration": 0,
+      "text": "is minus one. Let's switch to whiteboard and discuss how we can solve it. Let's"
+    },
+    {
+      "start": 61.189,
+      "duration": 0,
+      "text": "and discuss how we can solve it. Let's"
+    },
+    {
+      "start": 61.199,
+      "duration": 0,
+      "text": "and discuss how we can solve it. Let's use this as our example. Because we are"
+    },
+    {
+      "start": 63.43,
+      "duration": 0,
+      "text": "use this as our example. Because we are"
+    },
+    {
+      "start": 63.44,
+      "duration": 0,
+      "text": "use this as our example. Because we are comparing two strings, the ideal way to"
+    },
+    {
+      "start": 65.91,
+      "duration": 0,
+      "text": "comparing two strings, the ideal way to"
+    },
+    {
+      "start": 65.92,
+      "duration": 0,
+      "text": "comparing two strings, the ideal way to go about is to use a two pointers"
+    },
+    {
+      "start": 68.07,
+      "duration": 0,
+      "text": "go about is to use a two pointers"
+    },
+    {
+      "start": 68.08,
+      "duration": 0,
+      "text": "go about is to use a two pointers approach where the first pointer will be"
+    },
+    {
+      "start": 70.31,
+      "duration": 0,
+      "text": "approach where the first pointer will be"
+    },
+    {
+      "start": 70.32,
+      "duration": 0,
+      "text": "approach where the first pointer will be point at string one while the other"
+    },
+    {
+      "start": 72.23,
+      "duration": 0,
+      "text": "point at string one while the other"
+    },
+    {
+      "start": 72.24,
+      "duration": 0,
+      "text": "point at string one while the other pointer will be pointing at string two."
+    },
+    {
+      "start": 74.31,
+      "duration": 0,
+      "text": "pointer will be pointing at string two."
+    },
+    {
+      "start": 74.32,
+      "duration": 0,
+      "text": "pointer will be pointing at string two. We'll try to extract all of the values"
+    },
+    {
+      "start": 76.789,
+      "duration": 0,
+      "text": "We'll try to extract all of the values"
+    },
+    {
+      "start": 76.799,
+      "duration": 0,
+      "text": "We'll try to extract all of the values using period as the separator and then"
+    },
+    {
+      "start": 79.10900000000001,
+      "duration": 0,
+      "text": "using period as the separator and then"
+    },
+    {
+      "start": 79.119,
+      "duration": 0,
+      "text": "using period as the separator and then compare with each other. If the leftmost"
+    },
+    {
+      "start": 81.91,
+      "duration": 0,
+      "text": "compare with each other. If the leftmost"
+    },
+    {
+      "start": 81.92,
+      "duration": 0,
+      "text": "compare with each other. If the leftmost revision is equal between the two"
+    },
+    {
+      "start": 83.83,
+      "duration": 0,
+      "text": "revision is equal between the two"
+    },
+    {
+      "start": 83.84,
+      "duration": 0,
+      "text": "revision is equal between the two versions only then we'll move towards"
+    },
+    {
+      "start": 86.07,
+      "duration": 0,
+      "text": "versions only then we'll move towards"
+    },
+    {
+      "start": 86.08,
+      "duration": 0,
+      "text": "versions only then we'll move towards the right hand side and compare its"
+    },
+    {
+      "start": 87.749,
+      "duration": 0,
+      "text": "the right hand side and compare its"
+    },
+    {
+      "start": 87.759,
+      "duration": 0,
+      "text": "the right hand side and compare its corresponding values. But if one of the"
+    },
+    {
+      "start": 90.63,
+      "duration": 0,
+      "text": "corresponding values. But if one of the"
+    },
+    {
+      "start": 90.64,
+      "duration": 0,
+      "text": "corresponding values. But if one of the value is greater than the other one we"
+    },
+    {
+      "start": 92.71000000000001,
+      "duration": 0,
+      "text": "value is greater than the other one we"
+    },
+    {
+      "start": 92.72,
+      "duration": 0,
+      "text": "value is greater than the other one we do not need to move towards the right"
+    },
+    {
+      "start": 94.39,
+      "duration": 0,
+      "text": "do not need to move towards the right"
+    },
+    {
+      "start": 94.4,
+      "duration": 0,
+      "text": "do not need to move towards the right and we can immediately return an output."
+    },
+    {
+      "start": 97.03,
+      "duration": 0,
+      "text": "and we can immediately return an output."
+    },
+    {
+      "start": 97.03999999999999,
+      "duration": 0,
+      "text": "and we can immediately return an output. Let's do a quick dry run by splitting"
+    },
+    {
+      "start": 98.95,
+      "duration": 0,
+      "text": "Let's do a quick dry run by splitting"
+    },
+    {
+      "start": 98.96000000000001,
+      "duration": 0,
+      "text": "Let's do a quick dry run by splitting the entire string using period as the"
+    },
+    {
+      "start": 101.10900000000001,
+      "duration": 0,
+      "text": "the entire string using period as the"
+    },
+    {
+      "start": 101.119,
+      "duration": 0,
+      "text": "the entire string using period as the separator. On the left hand side the"
+    },
+    {
+      "start": 103.35,
+      "duration": 0,
+      "text": "separator. On the left hand side the"
+    },
+    {
+      "start": 103.36,
+      "duration": 0,
+      "text": "separator. On the left hand side the first value will be one on both of the"
+    },
+    {
+      "start": 105.59,
+      "duration": 0,
+      "text": "first value will be one on both of the"
+    },
+    {
+      "start": 105.6,
+      "duration": 0,
+      "text": "first value will be one on both of the strings v_sub1 and v_sub_2. As the two"
+    },
+    {
+      "start": 108.38900000000001,
+      "duration": 0,
+      "text": "strings v_sub1 and v_sub_2. As the two"
+    },
+    {
+      "start": 108.399,
+      "duration": 0,
+      "text": "strings v_sub1 and v_sub_2. As the two values are equal, we need to increment"
+    },
+    {
+      "start": 110.149,
+      "duration": 0,
+      "text": "values are equal, we need to increment"
+    },
+    {
+      "start": 110.15899999999999,
+      "duration": 0,
+      "text": "values are equal, we need to increment our pointers and look at the next"
+    },
+    {
+      "start": 111.83,
+      "duration": 0,
+      "text": "our pointers and look at the next"
+    },
+    {
+      "start": 111.84,
+      "duration": 0,
+      "text": "our pointers and look at the next character in the string. The next"
+    },
+    {
+      "start": 114.22999999999999,
+      "duration": 0,
+      "text": "character in the string. The next"
+    },
+    {
+      "start": 114.24000000000001,
+      "duration": 0,
+      "text": "character in the string. The next comparison is between the number two on"
+    },
+    {
+      "start": 116.469,
+      "duration": 0,
+      "text": "comparison is between the number two on"
+    },
+    {
+      "start": 116.479,
+      "duration": 0,
+      "text": "comparison is between the number two on the left hand side and number 02 on the"
+    },
+    {
+      "start": 119.19,
+      "duration": 0,
+      "text": "the left hand side and number 02 on the"
+    },
+    {
+      "start": 119.2,
+      "duration": 0,
+      "text": "the left hand side and number 02 on the right hand side. Ignoring the leading"
+    },
+    {
+      "start": 121.749,
+      "duration": 0,
+      "text": "right hand side. Ignoring the leading"
+    },
+    {
+      "start": 121.759,
+      "duration": 0,
+      "text": "right hand side. Ignoring the leading zero on the right hand side, the two"
+    },
+    {
+      "start": 123.429,
+      "duration": 0,
+      "text": "zero on the right hand side, the two"
+    },
+    {
+      "start": 123.439,
+      "duration": 0,
+      "text": "zero on the right hand side, the two values are still equal. So we need to"
+    },
+    {
+      "start": 125.91,
+      "duration": 0,
+      "text": "values are still equal. So we need to"
+    },
+    {
+      "start": 125.92,
+      "duration": 0,
+      "text": "values are still equal. So we need to increment our pointers and compare the"
+    },
+    {
+      "start": 127.83,
+      "duration": 0,
+      "text": "increment our pointers and compare the"
+    },
+    {
+      "start": 127.84,
+      "duration": 0,
+      "text": "increment our pointers and compare the next characters."
+    },
+    {
+      "start": 129.669,
+      "duration": 0,
+      "text": "next characters."
+    },
+    {
+      "start": 129.679,
+      "duration": 0,
+      "text": "next characters. The next segment is the last segment"
+    },
+    {
+      "start": 131.51,
+      "duration": 0,
+      "text": "The next segment is the last segment"
+    },
+    {
+      "start": 131.52,
+      "duration": 0,
+      "text": "The next segment is the last segment where we have three on the left hand"
+    },
+    {
+      "start": 133.19,
+      "duration": 0,
+      "text": "where we have three on the left hand"
+    },
+    {
+      "start": 133.2,
+      "duration": 0,
+      "text": "where we have three on the left hand side and 41 on the right hand side. as"
+    },
+    {
+      "start": 136.07,
+      "duration": 0,
+      "text": "side and 41 on the right hand side. as"
+    },
+    {
+      "start": 136.07999999999998,
+      "duration": 0,
+      "text": "side and 41 on the right hand side. as 41 is greater than 3 which means version"
+    },
+    {
+      "start": 138.63,
+      "duration": 0,
+      "text": "41 is greater than 3 which means version"
+    },
+    {
+      "start": 138.64,
+      "duration": 0,
+      "text": "41 is greater than 3 which means version two is greater than version one which"
+    },
+    {
+      "start": 141.11,
+      "duration": 0,
+      "text": "two is greater than version one which"
+    },
+    {
+      "start": 141.12,
+      "duration": 0,
+      "text": "two is greater than version one which implies that our output should be minus"
+    },
+    {
+      "start": 143.19,
+      "duration": 0,
+      "text": "implies that our output should be minus"
+    },
+    {
+      "start": 143.2,
+      "duration": 0,
+      "text": "implies that our output should be minus one. This is one simplest and efficient"
+    },
+    {
+      "start": 146.39,
+      "duration": 0,
+      "text": "one. This is one simplest and efficient"
+    },
+    {
+      "start": 146.4,
+      "duration": 0,
+      "text": "one. This is one simplest and efficient solution to solve this problem. The time"
+    },
+    {
+      "start": 149.19,
+      "duration": 0,
+      "text": "solution to solve this problem. The time"
+    },
+    {
+      "start": 149.2,
+      "duration": 0,
+      "text": "solution to solve this problem. The time complexity of this solution is O of max"
+    },
+    {
+      "start": 151.91,
+      "duration": 0,
+      "text": "complexity of this solution is O of max"
+    },
+    {
+      "start": 151.92000000000002,
+      "duration": 0,
+      "text": "complexity of this solution is O of max m where m and n are the number of"
+    },
+    {
+      "start": 154.869,
+      "duration": 0,
+      "text": "m where m and n are the number of"
+    },
+    {
+      "start": 154.879,
+      "duration": 0,
+      "text": "m where m and n are the number of characters in string s_sub_1 and s_ub_2."
+    },
+    {
+      "start": 157.589,
+      "duration": 0,
+      "text": "characters in string s_sub_1 and s_ub_2."
+    },
+    {
+      "start": 157.599,
+      "duration": 0,
+      "text": "characters in string s_sub_1 and s_ub_2. The reason it is max is because we are"
+    },
+    {
+      "start": 159.50900000000001,
+      "duration": 0,
+      "text": "The reason it is max is because we are"
+    },
+    {
+      "start": 159.519,
+      "duration": 0,
+      "text": "The reason it is max is because we are using two pointers and the maximum"
+    },
+    {
+      "start": 161.589,
+      "duration": 0,
+      "text": "using two pointers and the maximum"
+    },
+    {
+      "start": 161.599,
+      "duration": 0,
+      "text": "using two pointers and the maximum number of iterations we will have to do"
+    },
+    {
+      "start": 163.75,
+      "duration": 0,
+      "text": "number of iterations we will have to do"
+    },
+    {
+      "start": 163.76,
+      "duration": 0,
+      "text": "number of iterations we will have to do will depend on the maximum characters"
+    },
+    {
+      "start": 165.75,
+      "duration": 0,
+      "text": "will depend on the maximum characters"
+    },
+    {
+      "start": 165.76,
+      "duration": 0,
+      "text": "will depend on the maximum characters between the two strings. While the space"
+    },
+    {
+      "start": 168.39,
+      "duration": 0,
+      "text": "between the two strings. While the space"
+    },
+    {
+      "start": 168.4,
+      "duration": 0,
+      "text": "between the two strings. While the space complexity is going to be O of one as we"
+    },
+    {
+      "start": 171.11,
+      "duration": 0,
+      "text": "complexity is going to be O of one as we"
+    },
+    {
+      "start": 171.12,
+      "duration": 0,
+      "text": "complexity is going to be O of one as we are not using any additional memory to"
+    },
+    {
+      "start": 173.03,
+      "duration": 0,
+      "text": "are not using any additional memory to"
+    },
+    {
+      "start": 173.04,
+      "duration": 0,
+      "text": "are not using any additional memory to store the values. We are simply"
+    },
+    {
+      "start": 174.869,
+      "duration": 0,
+      "text": "store the values. We are simply"
+    },
+    {
+      "start": 174.879,
+      "duration": 0,
+      "text": "store the values. We are simply collecting the value in each of these"
+    },
+    {
+      "start": 176.55,
+      "duration": 0,
+      "text": "collecting the value in each of these"
+    },
+    {
+      "start": 176.56,
+      "duration": 0,
+      "text": "collecting the value in each of these segments for comparison and then"
+    },
+    {
+      "start": 178.39,
+      "duration": 0,
+      "text": "segments for comparison and then"
+    },
+    {
+      "start": 178.4,
+      "duration": 0,
+      "text": "segments for comparison and then replacing it with the next segment. I"
+    },
+    {
+      "start": 180.949,
+      "duration": 0,
+      "text": "replacing it with the next segment. I"
+    },
+    {
+      "start": 180.959,
+      "duration": 0,
+      "text": "replacing it with the next segment. I hope you are able to understand this"
+    },
+    {
+      "start": 182.39,
+      "duration": 0,
+      "text": "hope you are able to understand this"
+    },
+    {
+      "start": 182.4,
+      "duration": 0,
+      "text": "hope you are able to understand this explanation. Let me show you how we can"
+    },
+    {
+      "start": 184.309,
+      "duration": 0,
+      "text": "explanation. Let me show you how we can"
+    },
+    {
+      "start": 184.319,
+      "duration": 0,
+      "text": "explanation. Let me show you how we can implement this using Java. In this Java"
+    },
+    {
+      "start": 187.03,
+      "duration": 0,
+      "text": "implement this using Java. In this Java"
+    },
+    {
+      "start": 187.04,
+      "duration": 0,
+      "text": "implement this using Java. In this Java implementation, I start by initializing"
+    },
+    {
+      "start": 189.11,
+      "duration": 0,
+      "text": "implementation, I start by initializing"
+    },
+    {
+      "start": 189.12,
+      "duration": 0,
+      "text": "implementation, I start by initializing the two pointers I and J, which will be"
+    },
+    {
+      "start": 191.11,
+      "duration": 0,
+      "text": "the two pointers I and J, which will be"
+    },
+    {
+      "start": 191.12,
+      "duration": 0,
+      "text": "the two pointers I and J, which will be used in the while loops. After that, I'm"
+    },
+    {
+      "start": 193.43,
+      "duration": 0,
+      "text": "used in the while loops. After that, I'm"
+    },
+    {
+      "start": 193.44,
+      "duration": 0,
+      "text": "used in the while loops. After that, I'm starting a while loop to iterate through"
+    },
+    {
+      "start": 195.27,
+      "duration": 0,
+      "text": "starting a while loop to iterate through"
+    },
+    {
+      "start": 195.28,
+      "duration": 0,
+      "text": "starting a while loop to iterate through all of the characters in the"
+    },
+    {
+      "start": 196.71,
+      "duration": 0,
+      "text": "all of the characters in the"
+    },
+    {
+      "start": 196.72,
+      "duration": 0,
+      "text": "all of the characters in the corresponding strings S1 and S2. Inside"
+    },
+    {
+      "start": 199.82999999999998,
+      "duration": 0,
+      "text": "corresponding strings S1 and S2. Inside"
+    },
+    {
+      "start": 199.84,
+      "duration": 0,
+      "text": "corresponding strings S1 and S2. Inside this while loop, I have nested while"
+    },
+    {
+      "start": 201.75,
+      "duration": 0,
+      "text": "this while loop, I have nested while"
+    },
+    {
+      "start": 201.76,
+      "duration": 0,
+      "text": "this while loop, I have nested while loops to build number one and number"
+    },
+    {
+      "start": 203.99,
+      "duration": 0,
+      "text": "loops to build number one and number"
+    },
+    {
+      "start": 204.0,
+      "duration": 0,
+      "text": "loops to build number one and number two, which is the number of characters"
+    },
+    {
+      "start": 206.55,
+      "duration": 0,
+      "text": "two, which is the number of characters"
+    },
+    {
+      "start": 206.56,
+      "duration": 0,
+      "text": "two, which is the number of characters between two periods. I'm multiplying the"
+    },
+    {
+      "start": 209.43,
+      "duration": 0,
+      "text": "between two periods. I'm multiplying the"
+    },
+    {
+      "start": 209.44,
+      "duration": 0,
+      "text": "between two periods. I'm multiplying the number one which was calculated in the"
+    },
+    {
+      "start": 211.35,
+      "duration": 0,
+      "text": "number one which was calculated in the"
+    },
+    {
+      "start": 211.36,
+      "duration": 0,
+      "text": "number one which was calculated in the previous run by 10 and then adding the"
+    },
+    {
+      "start": 213.50900000000001,
+      "duration": 0,
+      "text": "previous run by 10 and then adding the"
+    },
+    {
+      "start": 213.519,
+      "duration": 0,
+      "text": "previous run by 10 and then adding the current character that I is pointing to"
+    },
+    {
+      "start": 215.35,
+      "duration": 0,
+      "text": "current character that I is pointing to"
+    },
+    {
+      "start": 215.36,
+      "duration": 0,
+      "text": "current character that I is pointing to it. So after every cycle or turn all of"
+    },
+    {
+      "start": 218.309,
+      "duration": 0,
+      "text": "it. So after every cycle or turn all of"
+    },
+    {
+      "start": 218.31900000000002,
+      "duration": 0,
+      "text": "it. So after every cycle or turn all of the characters in num one will be"
+    },
+    {
+      "start": 220.39,
+      "duration": 0,
+      "text": "the characters in num one will be"
+    },
+    {
+      "start": 220.4,
+      "duration": 0,
+      "text": "the characters in num one will be shifted towards the left as we are"
+    },
+    {
+      "start": 222.309,
+      "duration": 0,
+      "text": "shifted towards the left as we are"
+    },
+    {
+      "start": 222.31900000000002,
+      "duration": 0,
+      "text": "shifted towards the left as we are multiplying the total by 10. After I"
+    },
+    {
+      "start": 224.949,
+      "duration": 0,
+      "text": "multiplying the total by 10. After I"
+    },
+    {
+      "start": 224.959,
+      "duration": 0,
+      "text": "multiplying the total by 10. After I collected the value from num one that is"
+    },
+    {
+      "start": 226.869,
+      "duration": 0,
+      "text": "collected the value from num one that is"
+    },
+    {
+      "start": 226.879,
+      "duration": 0,
+      "text": "collected the value from num one that is version one string I'm repeating the"
+    },
+    {
+      "start": 228.869,
+      "duration": 0,
+      "text": "version one string I'm repeating the"
+    },
+    {
+      "start": 228.879,
+      "duration": 0,
+      "text": "version one string I'm repeating the same cycle for version two to get num"
+    },
+    {
+      "start": 231.03,
+      "duration": 0,
+      "text": "same cycle for version two to get num"
+    },
+    {
+      "start": 231.04,
+      "duration": 0,
+      "text": "same cycle for version two to get num two. Once we have both of the numbers"
+    },
+    {
+      "start": 233.75,
+      "duration": 0,
+      "text": "two. Once we have both of the numbers"
+    },
+    {
+      "start": 233.76,
+      "duration": 0,
+      "text": "two. Once we have both of the numbers num one and num two I'm comparing them"
+    },
+    {
+      "start": 236.07,
+      "duration": 0,
+      "text": "num one and num two I'm comparing them"
+    },
+    {
+      "start": 236.07999999999998,
+      "duration": 0,
+      "text": "num one and num two I'm comparing them and if one is greater than the other I'm"
+    },
+    {
+      "start": 238.39,
+      "duration": 0,
+      "text": "and if one is greater than the other I'm"
+    },
+    {
+      "start": 238.4,
+      "duration": 0,
+      "text": "and if one is greater than the other I'm returning appropriate output that is one"
+    },
+    {
+      "start": 240.47,
+      "duration": 0,
+      "text": "returning appropriate output that is one"
+    },
+    {
+      "start": 240.48,
+      "duration": 0,
+      "text": "returning appropriate output that is one or minus one. If both are equal it means"
+    },
+    {
+      "start": 243.83,
+      "duration": 0,
+      "text": "or minus one. If both are equal it means"
+    },
+    {
+      "start": 243.84,
+      "duration": 0,
+      "text": "or minus one. If both are equal it means we need to continue with the loop. So"
+    },
+    {
+      "start": 245.67,
+      "duration": 0,
+      "text": "we need to continue with the loop. So"
+    },
+    {
+      "start": 245.68,
+      "duration": 0,
+      "text": "we need to continue with the loop. So I'm incrementing both of the numbers so"
+    },
+    {
+      "start": 247.50900000000001,
+      "duration": 0,
+      "text": "I'm incrementing both of the numbers so"
+    },
+    {
+      "start": 247.519,
+      "duration": 0,
+      "text": "I'm incrementing both of the numbers so that we can skip the dot and repeat the"
+    },
+    {
+      "start": 249.75,
+      "duration": 0,
+      "text": "that we can skip the dot and repeat the"
+    },
+    {
+      "start": 249.76,
+      "duration": 0,
+      "text": "that we can skip the dot and repeat the same cycle. If the condition for the"
+    },
+    {
+      "start": 252.22899999999998,
+      "duration": 0,
+      "text": "same cycle. If the condition for the"
+    },
+    {
+      "start": 252.239,
+      "duration": 0,
+      "text": "same cycle. If the condition for the outer y loop is no longer suffice we'll"
+    },
+    {
+      "start": 254.63,
+      "duration": 0,
+      "text": "outer y loop is no longer suffice we'll"
+    },
+    {
+      "start": 254.64,
+      "duration": 0,
+      "text": "outer y loop is no longer suffice we'll jump out of the loop and return zero as"
+    },
+    {
+      "start": 256.469,
+      "duration": 0,
+      "text": "jump out of the loop and return zero as"
+    },
+    {
+      "start": 256.479,
+      "duration": 0,
+      "text": "jump out of the loop and return zero as the output. This code when submitted on"
+    },
+    {
+      "start": 259.11,
+      "duration": 0,
+      "text": "the output. This code when submitted on"
+    },
+    {
+      "start": 259.12,
+      "duration": 0,
+      "text": "the output. This code when submitted on lead code beats 100% of the submissions"
+    },
+    {
+      "start": 261.11,
+      "duration": 0,
+      "text": "lead code beats 100% of the submissions"
+    },
+    {
+      "start": 261.12,
+      "duration": 0,
+      "text": "lead code beats 100% of the submissions in terms of runtime and 93% in terms of"
+    },
+    {
+      "start": 263.59,
+      "duration": 0,
+      "text": "in terms of runtime and 93% in terms of"
+    },
+    {
+      "start": 263.6,
+      "duration": 0,
+      "text": "in terms of runtime and 93% in terms of memory. Thank you for watching this"
+    },
+    {
+      "start": 265.35,
+      "duration": 0,
+      "text": "memory. Thank you for watching this"
+    },
+    {
+      "start": 265.36,
+      "duration": 0,
+      "text": "memory. Thank you for watching this video. I hope you are able to understand"
+    },
+    {
+      "start": 266.95,
+      "duration": 0,
+      "text": "video. I hope you are able to understand"
+    },
+    {
+      "start": 266.96,
+      "duration": 0,
+      "text": "video. I hope you are able to understand the explanation. The details to access"
+    },
+    {
+      "start": 268.95,
+      "duration": 0,
+      "text": "the explanation. The details to access"
+    },
+    {
+      "start": 268.96,
+      "duration": 0,
+      "text": "the explanation. The details to access the source code is available in the"
+    },
+    {
+      "start": 270.469,
+      "duration": 0,
+      "text": "the source code is available in the"
+    },
+    {
+      "start": 270.479,
+      "duration": 0,
+      "text": "the source code is available in the description below. Feel free to check"
+    },
+    {
+      "start": 272.07,
+      "duration": 0,
+      "text": "description below. Feel free to check"
+    },
+    {
+      "start": 272.08,
+      "duration": 0,
+      "text": "description below. Feel free to check that out and I will see you in the next"
+    },
+    {
+      "start": 273.43,
+      "duration": 0,
+      "text": "that out and I will see you in the next"
+    },
+    {
+      "start": 273.44,
+      "duration": 0,
+      "text": "that out and I will see you in the next one. Thank you."
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:22.625658",
+  "transcript_source": "yt-dlp-auto"
+}

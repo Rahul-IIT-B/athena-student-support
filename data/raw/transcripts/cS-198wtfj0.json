@@ -1,0 +1,2262 @@
+{
+  "video_id": "cS-198wtfj0",
+  "title": "DFS vs BFS, When to Use Which?",
+  "uploader": "AlgoMonster",
+  "url": "https://www.youtube.com/watch?v=cS-198wtfj0",
+  "duration": 565.0,
+  "transcript": "in this video we'll go over a highlevel in this video we'll go over a highlevel explanation of both DFS and BFS provide explanation of both DFS and BFS provide explanation of both DFS and BFS provide visual examples to understand when to visual examples to understand when to visual examples to understand when to use them and will'll also solve a leite use them and will'll also solve a leite use them and will'll also solve a leite code problem for each code problem for each code problem for each algorithm DFS starts at the root node algorithm DFS starts at the root node algorithm DFS starts at the root node and explores as far as possible along and explores as far as possible along and explores as far as possible along each branch before each branch before each branch before backtracking in this tree DFS would backtracking in this tree DFS would backtracking in this tree DFS would visit node one then go to node two move visit node one then go to node two move visit node one then go to node two move down to five and six before backtracking down to five and six before backtracking down to five and six before backtracking to two then moving to three this method to two then moving to three this method to two then moving to three this method explores depth first ensuring all explores depth first ensuring all explores depth first ensuring all descendants of a node are fully explored descendants of a node are fully explored descendants of a node are fully explored before moving to the next before moving to the next before moving to the next sibling here's an example of how DFS can sibling here's an example of how DFS can sibling here's an example of how DFS can be used to solve a maze starting from a be used to solve a maze starting from a be used to solve a maze starting from a point DFS explores each possible path point DFS explores each possible path point DFS explores each possible path diving deep into One Direction until it diving deep into One Direction until it diving deep into One Direction until it either finds the solution or hits a dead either finds the solution or hits a dead either finds the solution or hits a dead end in which case it end in which case it end in which case it backtracks in this maze DFS traces out a backtracks in this maze DFS traces out a backtracks in this maze DFS traces out a path by moving forward and then path by moving forward and then path by moving forward and then backtracking when necessary until it backtracking when necessary until it backtracking when necessary until it finds the solution solution as shown by finds the solution solution as shown by finds the solution solution as shown by the red path this approach ensures that the red path this approach ensures that the red path this approach ensures that no potential solution is left no potential solution is left no potential solution is left unexplored here is a simple unexplored here is a simple unexplored here is a simple implementation of implementation of implementation of DFS the function takes a node as input DFS the function takes a node as input DFS the function takes a node as input first it marks the node as visited to first it marks the node as visited to first it marks the node as visited to avoid revisiting it then it Loops avoid revisiting it then it Loops avoid revisiting it then it Loops through each neighbor of the current through each neighbor of the current through each neighbor of the current node if a neighbor hasn't been visited node if a neighbor hasn't been visited node if a neighbor hasn't been visited yet the DFS function is called yet the DFS function is called yet the DFS function is called recursively on that recursively on that recursively on that neighbor this process continues diving neighbor this process continues diving neighbor this process continues diving deeper until all reachable nodes from deeper until all reachable nodes from deeper until all reachable nodes from the starting node have been explored the starting node have been explored the starting node have been explored finally the function returns completing finally the function returns completing finally the function returns completing the depth first traversal BFS starts at the depth first traversal BFS starts at the depth first traversal BFS starts at the root and explores all nodes at the the root and explores all nodes at the the root and explores all nodes at the present depth level before moving on to present depth level before moving on to present depth level before moving on to the next level in this tree BFS would the next level in this tree BFS would the next level in this tree BFS would visit nodes in the order 1 2 3 then four visit nodes in the order 1 2 3 then four visit nodes in the order 1 2 3 then four 5 6 and 5 6 and 5 6 and 7 this approach is great for finding the 7 this approach is great for finding the 7 this approach is great for finding the shortest path in unweighted graphs BFS shortest path in unweighted graphs BFS shortest path in unweighted graphs BFS is perfect for finding the shortest path is perfect for finding the shortest path is perfect for finding the shortest path in a grid because it explores all in a grid because it explores all in a grid because it explores all possible routes level by level starting possible routes level by level starting possible routes level by level starting from the source BFS spreads out evenly from the source BFS spreads out evenly from the source BFS spreads out evenly checking all nodes at the current checking all nodes at the current checking all nodes at the current distance before moving on in this distance before moving on in this distance before moving on in this example each level of nodes is visited example each level of nodes is visited example each level of nodes is visited one at a time showing how BFS guarantees one at a time showing how BFS guarantees one at a time showing how BFS guarantees the shortest path by exploring all nodes the shortest path by exploring all nodes the shortest path by exploring all nodes at each level before at each level before at each level before proceeding here's an implementation of proceeding here's an implementation of proceeding here's an implementation of BFS we start by marking the start node BFS we start by marking the start node BFS we start by marking the start node as visited and creating a Q then in the as visited and creating a Q then in the as visited and creating a Q then in the start node while the que isn't empty we start node while the que isn't empty we start node while the que isn't empty we DQ the first node in the que and call it DQ the first node in the que and call it DQ the first node in the que and call it the current the current the current node then for each neighbor of the node then for each neighbor of the node then for each neighbor of the current node if the neighbor hasn't been current node if the neighbor hasn't been current node if the neighbor hasn't been visited we mark it as visited and enue visited we mark it as visited and enue visited we mark it as visited and enue it this process continues exploring all it this process continues exploring all it this process continues exploring all nodes level by level ensuring we visit nodes level by level ensuring we visit nodes level by level ensuring we visit each node at the shortest possible each node at the shortest possible each node at the shortest possible distance from the start distance from the start distance from the start node now let's take a look at two leite node now let's take a look at two leite node now let's take a look at two leite code problems code problems code problems and see when we should use DFS and when and see when we should use DFS and when and see when we should use DFS and when to use to use to use BFS this first problem is maximum depth BFS this first problem is maximum depth BFS this first problem is maximum depth of binary tree it is asking us to find of binary tree it is asking us to find of binary tree it is asking us to find the maximum number of nodes along the the maximum number of nodes along the the maximum number of nodes along the path from the root node down to the path from the root node down to the path from the root node down to the furthest Leaf node in a binary tree furthest Leaf node in a binary tree furthest Leaf node in a binary tree essentially it requires calculating the essentially it requires calculating the essentially it requires calculating the greatest depth or height of the tree greatest depth or height of the tree greatest depth or height of the tree where depth is defined as the number of where depth is defined as the number of where depth is defined as the number of edges from the root node to the deepest edges from the root node to the deepest edges from the root node to the deepest Leaf this involves exploring each path Leaf this involves exploring each path Leaf this involves exploring each path from the root to all Leaf nodes and from the root to all Leaf nodes and from the root to all Leaf nodes and determining which path is the longest determining which path is the longest determining which path is the longest the goal is to return the length of this the goal is to return the length of this the goal is to return the length of this longest path we know it's a tree problem longest path we know it's a tree problem longest path we know it's a tree problem so it will use either DFS or so it will use either DFS or so it will use either DFS or BFS so how do we decide which one to use BFS so how do we decide which one to use BFS so how do we decide which one to use do we need to explore all complete paths do we need to explore all complete paths do we need to explore all complete paths yes do we need to backtrack to explore yes do we need to backtrack to explore yes do we need to backtrack to explore different different different branches yes do we need to do a level branches yes do we need to do a level branches yes do we need to do a level order order order traversal no do we need to find the traversal no do we need to find the traversal no do we need to find the shortest path between two nodes shortest path between two nodes shortest path between two nodes no since we need to explore all complete no since we need to explore all complete no since we need to explore all complete paths and backtrack to explore different paths and backtrack to explore different paths and backtrack to explore different branches we know we will need to use branches we know we will need to use branches we know we will need to use DFS now that we have decided we want to DFS now that we have decided we want to DFS now that we have decided we want to use DFS let's write the function for use DFS let's write the function for use DFS let's write the function for it here is our max depth function let's it here is our max depth function let's it here is our max depth function let's go through it and understand how it go through it and understand how it go through it and understand how it works line by line we start by defining works line by line we start by defining works line by line we start by defining a function named max depth it takes one a function named max depth it takes one a function named max depth it takes one parameter root which represents the root parameter root which represents the root parameter root which represents the root node of a binary tree the first line inside the function the first line inside the function checks if the root is none if the root checks if the root is none if the root checks if the root is none if the root is none it means the tree is empty so is none it means the tree is empty so is none it means the tree is empty so the function returns zero this is the the function returns zero this is the the function returns zero this is the base case for our recursive function if base case for our recursive function if base case for our recursive function if we reach a leaf node's child which is we reach a leaf node's child which is we reach a leaf node's child which is none we return EO because the depth of none we return EO because the depth of none we return EO because the depth of an empty tree is zero next the function an empty tree is zero next the function an empty tree is zero next the function makes a recursive call to itself with makes a recursive call to itself with makes a recursive call to itself with root left this call computes the max root left this call computes the max root left this call computes the max maximum depth of the left sub tree of maximum depth of the left sub tree of maximum depth of the left sub tree of the current node the result is stored in the current node the result is stored in the current node the result is stored in the variable left depth similarly the the variable left depth similarly the the variable left depth similarly the function makes another recursive call to function makes another recursive call to function makes another recursive call to itself with itself with itself with root right this call computes the root right this call computes the root right this call computes the maximum depth of the right sub tree of maximum depth of the right sub tree of maximum depth of the right sub tree of the current node the result is stored in the current node the result is stored in the current node the result is stored in the variable right depth finally the the variable right depth finally the the variable right depth finally the function returns one plus Max left depth function returns one plus Max left depth function returns one plus Max left depth right depth the max left depth right right depth the max left depth right right depth the max left depth right depth part finds the greater depth depth part finds the greater depth depth part finds the greater depth between the left and right sub trees between the left and right sub trees between the left and right sub trees adding one accounts for the current adding one accounts for the current adding one accounts for the current node's depth this ensures that we count node's depth this ensures that we count node's depth this ensures that we count the current node in the total depth of the current node in the total depth of the current node in the total depth of the tree the second problem is binary the tree the second problem is binary the tree the second problem is binary tree level order traversal this problem tree level order traversal this problem tree level order traversal this problem asks us to return the level order asks us to return the level order asks us to return the level order traversal of a binary tree's nodes traversal of a binary tree's nodes traversal of a binary tree's nodes values this means we need to Traverse values this means we need to Traverse values this means we need to Traverse the tree level by level starting from the tree level by level starting from the tree level by level starting from the root and return the values of nodes the root and return the values of nodes the root and return the values of nodes at each level in a list of lists at each level in a list of lists at each level in a list of lists essentially this involves visiting all essentially this involves visiting all essentially this involves visiting all nodes at depth one then all nodes at nodes at depth one then all nodes at nodes at depth one then all nodes at depth two and so on until all levels of depth two and so on until all levels of depth two and so on until all levels of the tree have been the tree have been the tree have been traversed the goal is to return a list traversed the goal is to return a list traversed the goal is to return a list of lists where each inner list contains of lists where each inner list contains of lists where each inner list contains the values of nodes at that level of the the values of nodes at that level of the the values of nodes at that level of the tree we know this is also a tree problem tree we know this is also a tree problem tree we know this is also a tree problem so it will use either DFS or BFS so how so it will use either DFS or BFS so how so it will use either DFS or BFS so how do we decide which one to use do we need do we decide which one to use do we need do we decide which one to use do we need to explore all complete paths no do we to explore all complete paths no do we to explore all complete paths no do we need to backtrack to explore different need to backtrack to explore different need to backtrack to explore different branches no do we need to do a level branches no do we need to do a level branches no do we need to do a level order traversal yes do we need to find order traversal yes do we need to find order traversal yes do we need to find the shortest path between two the shortest path between two the shortest path between two nodes no since we need to Traverse the nodes no since we need to Traverse the nodes no since we need to Traverse the tree level by level BFS is the ideal tree level by level BFS is the ideal tree level by level BFS is the ideal choice now that we've decided on BFS choice now that we've decided on BFS choice now that we've decided on BFS let's write the function for it here is let's write the function for it here is let's write the function for it here is our level order function let's go our level order function let's go our level order function let's go through it and understand how it works through it and understand how it works through it and understand how it works line by line we start by defining a line by line we start by defining a line by line we start by defining a function named level order it takes one function named level order it takes one function named level order it takes one parameter root which represents the root parameter root which represents the root parameter root which represents the root node of a binary node of a binary node of a binary tree the first line inside the function tree the first line inside the function tree the first line inside the function checks if root is none if root is none checks if root is none if root is none checks if root is none if root is none it means the tree is empty so the it means the tree is empty so the it means the tree is empty so the function returns an empty function returns an empty function returns an empty list this is the base case that handles list this is the base case that handles list this is the base case that handles the edge condition where the tree has no the edge condition where the tree has no the edge condition where the tree has no nodes next the function initializes two nodes next the function initializes two nodes next the function initializes two important variables result and Q result important variables result and Q result important variables result and Q result is an empty list that will eventually is an empty list that will eventually is an empty list that will eventually hold the final output which is a list of hold the final output which is a list of hold the final output which is a list of lists where each list contains the lists where each list contains the lists where each list contains the values of the nodes at a particular values of the nodes at a particular values of the nodes at a particular level of the level of the level of the tree the que is initialized with the tree the que is initialized with the tree the que is initialized with the root node inside a root node inside a root node inside a day this cue will help us perform a day this cue will help us perform a day this cue will help us perform a level order traversal also known as level order traversal also known as level order traversal also known as breadth first traversal of the breadth first traversal of the breadth first traversal of the tree the function then enters a while tree the function then enters a while tree the function then enters a while loop that continues as long as there are loop that continues as long as there are loop that continues as long as there are nodes in the queue this Loop will allow nodes in the queue this Loop will allow nodes in the queue this Loop will allow us to process each level of the tree one us to process each level of the tree one us to process each level of the tree one by by by one inside the while loop we first one inside the while loop we first one inside the while loop we first determine the number of nodes at the determine the number of nodes at the determine the number of nodes at the current level by setting level size current level by setting level size current level by setting level size equal to the length of the queue this equal to the length of the queue this equal to the length of the queue this tells us how many nodes we need to tells us how many nodes we need to tells us how many nodes we need to process in the current level we also process in the current level we also process in the current level we also initialize an empty list called current initialize an empty list called current initialize an empty list called current level which will temporarily hold the level which will temporarily hold the level which will temporarily hold the values of the nodes at this level next values of the nodes at this level next values of the nodes at this level next the function enters a for Loop that runs the function enters a for Loop that runs the function enters a for Loop that runs level size level size level size times in each iteration of this Loop a times in each iteration of this Loop a times in each iteration of this Loop a node is removed from the front of the node is removed from the front of the node is removed from the front of the queue using pop left and it's value queue using pop left and it's value queue using pop left and it's value node. vow is added to the current level node. vow is added to the current level node. vow is added to the current level list this step ensures that all nodes at list this step ensures that all nodes at list this step ensures that all nodes at the current level are processed and the current level are processed and the current level are processed and their values are their values are their values are recorded the function then checks if the recorded the function then checks if the recorded the function then checks if the current node has left and right children current node has left and right children current node has left and right children if the left child exists it is added to if the left child exists it is added to if the left child exists it is added to the que similarly if the right child the que similarly if the right child the que similarly if the right child exists it is added to the que this exists it is added to the que this exists it is added to the que this ensures that all children of the current ensures that all children of the current ensures that all children of the current node will be processed in the next node will be processed in the next node will be processed in the next iteration of the while loop iteration of the while loop iteration of the while loop after all nodes at the current level after all nodes at the current level after all nodes at the current level have been processed the current level have been processed the current level have been processed the current level list is added to the result list this list is added to the result list this list is added to the result list this records the values of the nodes at this records the values of the nodes at this records the values of the nodes at this level in our final output finally once level in our final output finally once level in our final output finally once the while loop is complete and all the while loop is complete and all the while loop is complete and all levels of the tree have been processed levels of the tree have been processed levels of the tree have been processed the function Returns the result list the function Returns the result list the function Returns the result list which contains the values of the nodes which contains the values of the nodes which contains the values of the nodes in the tree level by level",
+  "segments": [
+    {
+      "start": 2.629,
+      "duration": 0,
+      "text": "in this video we'll go over a highlevel"
+    },
+    {
+      "start": 2.639,
+      "duration": 0,
+      "text": "in this video we'll go over a highlevel explanation of both DFS and BFS provide"
+    },
+    {
+      "start": 5.869,
+      "duration": 0,
+      "text": "explanation of both DFS and BFS provide"
+    },
+    {
+      "start": 5.879,
+      "duration": 0,
+      "text": "explanation of both DFS and BFS provide visual examples to understand when to"
+    },
+    {
+      "start": 7.63,
+      "duration": 0,
+      "text": "visual examples to understand when to"
+    },
+    {
+      "start": 7.64,
+      "duration": 0,
+      "text": "visual examples to understand when to use them and will'll also solve a leite"
+    },
+    {
+      "start": 10.03,
+      "duration": 0,
+      "text": "use them and will'll also solve a leite"
+    },
+    {
+      "start": 10.04,
+      "duration": 0,
+      "text": "use them and will'll also solve a leite code problem for each"
+    },
+    {
+      "start": 12.15,
+      "duration": 0,
+      "text": "code problem for each"
+    },
+    {
+      "start": 12.16,
+      "duration": 0,
+      "text": "code problem for each algorithm DFS starts at the root node"
+    },
+    {
+      "start": 14.95,
+      "duration": 0,
+      "text": "algorithm DFS starts at the root node"
+    },
+    {
+      "start": 14.96,
+      "duration": 0,
+      "text": "algorithm DFS starts at the root node and explores as far as possible along"
+    },
+    {
+      "start": 16.83,
+      "duration": 0,
+      "text": "and explores as far as possible along"
+    },
+    {
+      "start": 16.84,
+      "duration": 0,
+      "text": "and explores as far as possible along each branch before"
+    },
+    {
+      "start": 18.47,
+      "duration": 0,
+      "text": "each branch before"
+    },
+    {
+      "start": 18.48,
+      "duration": 0,
+      "text": "each branch before backtracking in this tree DFS would"
+    },
+    {
+      "start": 21.07,
+      "duration": 0,
+      "text": "backtracking in this tree DFS would"
+    },
+    {
+      "start": 21.08,
+      "duration": 0,
+      "text": "backtracking in this tree DFS would visit node one then go to node two move"
+    },
+    {
+      "start": 23.75,
+      "duration": 0,
+      "text": "visit node one then go to node two move"
+    },
+    {
+      "start": 23.76,
+      "duration": 0,
+      "text": "visit node one then go to node two move down to five and six before backtracking"
+    },
+    {
+      "start": 26.23,
+      "duration": 0,
+      "text": "down to five and six before backtracking"
+    },
+    {
+      "start": 26.24,
+      "duration": 0,
+      "text": "down to five and six before backtracking to two then moving to three this method"
+    },
+    {
+      "start": 29.55,
+      "duration": 0,
+      "text": "to two then moving to three this method"
+    },
+    {
+      "start": 29.56,
+      "duration": 0,
+      "text": "to two then moving to three this method explores depth first ensuring all"
+    },
+    {
+      "start": 31.87,
+      "duration": 0,
+      "text": "explores depth first ensuring all"
+    },
+    {
+      "start": 31.88,
+      "duration": 0,
+      "text": "explores depth first ensuring all descendants of a node are fully explored"
+    },
+    {
+      "start": 34.27,
+      "duration": 0,
+      "text": "descendants of a node are fully explored"
+    },
+    {
+      "start": 34.28,
+      "duration": 0,
+      "text": "descendants of a node are fully explored before moving to the next"
+    },
+    {
+      "start": 36.47,
+      "duration": 0,
+      "text": "before moving to the next"
+    },
+    {
+      "start": 36.48,
+      "duration": 0,
+      "text": "before moving to the next sibling here's an example of how DFS can"
+    },
+    {
+      "start": 39.03,
+      "duration": 0,
+      "text": "sibling here's an example of how DFS can"
+    },
+    {
+      "start": 39.04,
+      "duration": 0,
+      "text": "sibling here's an example of how DFS can be used to solve a maze starting from a"
+    },
+    {
+      "start": 41.67,
+      "duration": 0,
+      "text": "be used to solve a maze starting from a"
+    },
+    {
+      "start": 41.68,
+      "duration": 0,
+      "text": "be used to solve a maze starting from a point DFS explores each possible path"
+    },
+    {
+      "start": 44.79,
+      "duration": 0,
+      "text": "point DFS explores each possible path"
+    },
+    {
+      "start": 44.8,
+      "duration": 0,
+      "text": "point DFS explores each possible path diving deep into One Direction until it"
+    },
+    {
+      "start": 47.11,
+      "duration": 0,
+      "text": "diving deep into One Direction until it"
+    },
+    {
+      "start": 47.12,
+      "duration": 0,
+      "text": "diving deep into One Direction until it either finds the solution or hits a dead"
+    },
+    {
+      "start": 49.389,
+      "duration": 0,
+      "text": "either finds the solution or hits a dead"
+    },
+    {
+      "start": 49.399,
+      "duration": 0,
+      "text": "either finds the solution or hits a dead end in which case it"
+    },
+    {
+      "start": 51.83,
+      "duration": 0,
+      "text": "end in which case it"
+    },
+    {
+      "start": 51.84,
+      "duration": 0,
+      "text": "end in which case it backtracks in this maze DFS traces out a"
+    },
+    {
+      "start": 55.43,
+      "duration": 0,
+      "text": "backtracks in this maze DFS traces out a"
+    },
+    {
+      "start": 55.44,
+      "duration": 0,
+      "text": "backtracks in this maze DFS traces out a path by moving forward and then"
+    },
+    {
+      "start": 57.43,
+      "duration": 0,
+      "text": "path by moving forward and then"
+    },
+    {
+      "start": 57.44,
+      "duration": 0,
+      "text": "path by moving forward and then backtracking when necessary until it"
+    },
+    {
+      "start": 59.31,
+      "duration": 0,
+      "text": "backtracking when necessary until it"
+    },
+    {
+      "start": 59.32,
+      "duration": 0,
+      "text": "backtracking when necessary until it finds the solution solution as shown by"
+    },
+    {
+      "start": 61.349,
+      "duration": 0,
+      "text": "finds the solution solution as shown by"
+    },
+    {
+      "start": 61.359,
+      "duration": 0,
+      "text": "finds the solution solution as shown by the red path this approach ensures that"
+    },
+    {
+      "start": 64.509,
+      "duration": 0,
+      "text": "the red path this approach ensures that"
+    },
+    {
+      "start": 64.519,
+      "duration": 0,
+      "text": "the red path this approach ensures that no potential solution is left"
+    },
+    {
+      "start": 67.19,
+      "duration": 0,
+      "text": "no potential solution is left"
+    },
+    {
+      "start": 67.2,
+      "duration": 0,
+      "text": "no potential solution is left unexplored here is a simple"
+    },
+    {
+      "start": 68.91,
+      "duration": 0,
+      "text": "unexplored here is a simple"
+    },
+    {
+      "start": 68.92,
+      "duration": 0,
+      "text": "unexplored here is a simple implementation of"
+    },
+    {
+      "start": 70.27,
+      "duration": 0,
+      "text": "implementation of"
+    },
+    {
+      "start": 70.28,
+      "duration": 0,
+      "text": "implementation of DFS the function takes a node as input"
+    },
+    {
+      "start": 73.789,
+      "duration": 0,
+      "text": "DFS the function takes a node as input"
+    },
+    {
+      "start": 73.799,
+      "duration": 0,
+      "text": "DFS the function takes a node as input first it marks the node as visited to"
+    },
+    {
+      "start": 75.59,
+      "duration": 0,
+      "text": "first it marks the node as visited to"
+    },
+    {
+      "start": 75.6,
+      "duration": 0,
+      "text": "first it marks the node as visited to avoid revisiting it then it Loops"
+    },
+    {
+      "start": 78.789,
+      "duration": 0,
+      "text": "avoid revisiting it then it Loops"
+    },
+    {
+      "start": 78.799,
+      "duration": 0,
+      "text": "avoid revisiting it then it Loops through each neighbor of the current"
+    },
+    {
+      "start": 80.789,
+      "duration": 0,
+      "text": "through each neighbor of the current"
+    },
+    {
+      "start": 80.799,
+      "duration": 0,
+      "text": "through each neighbor of the current node if a neighbor hasn't been visited"
+    },
+    {
+      "start": 83.23,
+      "duration": 0,
+      "text": "node if a neighbor hasn't been visited"
+    },
+    {
+      "start": 83.24,
+      "duration": 0,
+      "text": "node if a neighbor hasn't been visited yet the DFS function is called"
+    },
+    {
+      "start": 84.87,
+      "duration": 0,
+      "text": "yet the DFS function is called"
+    },
+    {
+      "start": 84.88,
+      "duration": 0,
+      "text": "yet the DFS function is called recursively on that"
+    },
+    {
+      "start": 86.469,
+      "duration": 0,
+      "text": "recursively on that"
+    },
+    {
+      "start": 86.479,
+      "duration": 0,
+      "text": "recursively on that neighbor this process continues diving"
+    },
+    {
+      "start": 89.27,
+      "duration": 0,
+      "text": "neighbor this process continues diving"
+    },
+    {
+      "start": 89.28,
+      "duration": 0,
+      "text": "neighbor this process continues diving deeper until all reachable nodes from"
+    },
+    {
+      "start": 90.99,
+      "duration": 0,
+      "text": "deeper until all reachable nodes from"
+    },
+    {
+      "start": 91.0,
+      "duration": 0,
+      "text": "deeper until all reachable nodes from the starting node have been explored"
+    },
+    {
+      "start": 93.50999999999999,
+      "duration": 0,
+      "text": "the starting node have been explored"
+    },
+    {
+      "start": 93.52000000000001,
+      "duration": 0,
+      "text": "the starting node have been explored finally the function returns completing"
+    },
+    {
+      "start": 95.91,
+      "duration": 0,
+      "text": "finally the function returns completing"
+    },
+    {
+      "start": 95.92,
+      "duration": 0,
+      "text": "finally the function returns completing the depth first traversal BFS starts at"
+    },
+    {
+      "start": 98.83,
+      "duration": 0,
+      "text": "the depth first traversal BFS starts at"
+    },
+    {
+      "start": 98.84,
+      "duration": 0,
+      "text": "the depth first traversal BFS starts at the root and explores all nodes at the"
+    },
+    {
+      "start": 101.149,
+      "duration": 0,
+      "text": "the root and explores all nodes at the"
+    },
+    {
+      "start": 101.15899999999999,
+      "duration": 0,
+      "text": "the root and explores all nodes at the present depth level before moving on to"
+    },
+    {
+      "start": 103.069,
+      "duration": 0,
+      "text": "present depth level before moving on to"
+    },
+    {
+      "start": 103.07900000000001,
+      "duration": 0,
+      "text": "present depth level before moving on to the next level in this tree BFS would"
+    },
+    {
+      "start": 106.149,
+      "duration": 0,
+      "text": "the next level in this tree BFS would"
+    },
+    {
+      "start": 106.15899999999999,
+      "duration": 0,
+      "text": "the next level in this tree BFS would visit nodes in the order 1 2 3 then four"
+    },
+    {
+      "start": 110.50999999999999,
+      "duration": 0,
+      "text": "visit nodes in the order 1 2 3 then four"
+    },
+    {
+      "start": 110.52000000000001,
+      "duration": 0,
+      "text": "visit nodes in the order 1 2 3 then four 5 6 and"
+    },
+    {
+      "start": 112.87,
+      "duration": 0,
+      "text": "5 6 and"
+    },
+    {
+      "start": 112.88,
+      "duration": 0,
+      "text": "5 6 and 7 this approach is great for finding the"
+    },
+    {
+      "start": 115.22999999999999,
+      "duration": 0,
+      "text": "7 this approach is great for finding the"
+    },
+    {
+      "start": 115.24000000000001,
+      "duration": 0,
+      "text": "7 this approach is great for finding the shortest path in unweighted graphs BFS"
+    },
+    {
+      "start": 118.469,
+      "duration": 0,
+      "text": "shortest path in unweighted graphs BFS"
+    },
+    {
+      "start": 118.479,
+      "duration": 0,
+      "text": "shortest path in unweighted graphs BFS is perfect for finding the shortest path"
+    },
+    {
+      "start": 120.67,
+      "duration": 0,
+      "text": "is perfect for finding the shortest path"
+    },
+    {
+      "start": 120.68,
+      "duration": 0,
+      "text": "is perfect for finding the shortest path in a grid because it explores all"
+    },
+    {
+      "start": 122.87,
+      "duration": 0,
+      "text": "in a grid because it explores all"
+    },
+    {
+      "start": 122.88,
+      "duration": 0,
+      "text": "in a grid because it explores all possible routes level by level starting"
+    },
+    {
+      "start": 125.91,
+      "duration": 0,
+      "text": "possible routes level by level starting"
+    },
+    {
+      "start": 125.92,
+      "duration": 0,
+      "text": "possible routes level by level starting from the source BFS spreads out evenly"
+    },
+    {
+      "start": 128.79,
+      "duration": 0,
+      "text": "from the source BFS spreads out evenly"
+    },
+    {
+      "start": 128.8,
+      "duration": 0,
+      "text": "from the source BFS spreads out evenly checking all nodes at the current"
+    },
+    {
+      "start": 130.389,
+      "duration": 0,
+      "text": "checking all nodes at the current"
+    },
+    {
+      "start": 130.399,
+      "duration": 0,
+      "text": "checking all nodes at the current distance before moving on in this"
+    },
+    {
+      "start": 132.71,
+      "duration": 0,
+      "text": "distance before moving on in this"
+    },
+    {
+      "start": 132.72,
+      "duration": 0,
+      "text": "distance before moving on in this example each level of nodes is visited"
+    },
+    {
+      "start": 134.949,
+      "duration": 0,
+      "text": "example each level of nodes is visited"
+    },
+    {
+      "start": 134.959,
+      "duration": 0,
+      "text": "example each level of nodes is visited one at a time showing how BFS guarantees"
+    },
+    {
+      "start": 137.589,
+      "duration": 0,
+      "text": "one at a time showing how BFS guarantees"
+    },
+    {
+      "start": 137.599,
+      "duration": 0,
+      "text": "one at a time showing how BFS guarantees the shortest path by exploring all nodes"
+    },
+    {
+      "start": 139.99,
+      "duration": 0,
+      "text": "the shortest path by exploring all nodes"
+    },
+    {
+      "start": 140.0,
+      "duration": 0,
+      "text": "the shortest path by exploring all nodes at each level before"
+    },
+    {
+      "start": 142.19,
+      "duration": 0,
+      "text": "at each level before"
+    },
+    {
+      "start": 142.2,
+      "duration": 0,
+      "text": "at each level before proceeding here's an implementation of"
+    },
+    {
+      "start": 144.27,
+      "duration": 0,
+      "text": "proceeding here's an implementation of"
+    },
+    {
+      "start": 144.28,
+      "duration": 0,
+      "text": "proceeding here's an implementation of BFS we start by marking the start node"
+    },
+    {
+      "start": 146.99,
+      "duration": 0,
+      "text": "BFS we start by marking the start node"
+    },
+    {
+      "start": 147.0,
+      "duration": 0,
+      "text": "BFS we start by marking the start node as visited and creating a Q then in the"
+    },
+    {
+      "start": 150.15,
+      "duration": 0,
+      "text": "as visited and creating a Q then in the"
+    },
+    {
+      "start": 150.16,
+      "duration": 0,
+      "text": "as visited and creating a Q then in the start node while the que isn't empty we"
+    },
+    {
+      "start": 153.50900000000001,
+      "duration": 0,
+      "text": "start node while the que isn't empty we"
+    },
+    {
+      "start": 153.519,
+      "duration": 0,
+      "text": "start node while the que isn't empty we DQ the first node in the que and call it"
+    },
+    {
+      "start": 155.99,
+      "duration": 0,
+      "text": "DQ the first node in the que and call it"
+    },
+    {
+      "start": 156.0,
+      "duration": 0,
+      "text": "DQ the first node in the que and call it the current"
+    },
+    {
+      "start": 156.949,
+      "duration": 0,
+      "text": "the current"
+    },
+    {
+      "start": 156.959,
+      "duration": 0,
+      "text": "the current node then for each neighbor of the"
+    },
+    {
+      "start": 159.55,
+      "duration": 0,
+      "text": "node then for each neighbor of the"
+    },
+    {
+      "start": 159.56,
+      "duration": 0,
+      "text": "node then for each neighbor of the current node if the neighbor hasn't been"
+    },
+    {
+      "start": 161.75,
+      "duration": 0,
+      "text": "current node if the neighbor hasn't been"
+    },
+    {
+      "start": 161.76,
+      "duration": 0,
+      "text": "current node if the neighbor hasn't been visited we mark it as visited and enue"
+    },
+    {
+      "start": 165.309,
+      "duration": 0,
+      "text": "visited we mark it as visited and enue"
+    },
+    {
+      "start": 165.31900000000002,
+      "duration": 0,
+      "text": "visited we mark it as visited and enue it this process continues exploring all"
+    },
+    {
+      "start": 169.07,
+      "duration": 0,
+      "text": "it this process continues exploring all"
+    },
+    {
+      "start": 169.07999999999998,
+      "duration": 0,
+      "text": "it this process continues exploring all nodes level by level ensuring we visit"
+    },
+    {
+      "start": 172.11,
+      "duration": 0,
+      "text": "nodes level by level ensuring we visit"
+    },
+    {
+      "start": 172.12,
+      "duration": 0,
+      "text": "nodes level by level ensuring we visit each node at the shortest possible"
+    },
+    {
+      "start": 174.07,
+      "duration": 0,
+      "text": "each node at the shortest possible"
+    },
+    {
+      "start": 174.07999999999998,
+      "duration": 0,
+      "text": "each node at the shortest possible distance from the start"
+    },
+    {
+      "start": 175.47,
+      "duration": 0,
+      "text": "distance from the start"
+    },
+    {
+      "start": 175.48,
+      "duration": 0,
+      "text": "distance from the start node now let's take a look at two leite"
+    },
+    {
+      "start": 178.82999999999998,
+      "duration": 0,
+      "text": "node now let's take a look at two leite"
+    },
+    {
+      "start": 178.84,
+      "duration": 0,
+      "text": "node now let's take a look at two leite code problems"
+    },
+    {
+      "start": 180.43,
+      "duration": 0,
+      "text": "code problems"
+    },
+    {
+      "start": 180.44,
+      "duration": 0,
+      "text": "code problems and see when we should use DFS and when"
+    },
+    {
+      "start": 183.229,
+      "duration": 0,
+      "text": "and see when we should use DFS and when"
+    },
+    {
+      "start": 183.239,
+      "duration": 0,
+      "text": "and see when we should use DFS and when to use"
+    },
+    {
+      "start": 184.71,
+      "duration": 0,
+      "text": "to use"
+    },
+    {
+      "start": 184.72,
+      "duration": 0,
+      "text": "to use BFS this first problem is maximum depth"
+    },
+    {
+      "start": 187.55,
+      "duration": 0,
+      "text": "BFS this first problem is maximum depth"
+    },
+    {
+      "start": 187.56,
+      "duration": 0,
+      "text": "BFS this first problem is maximum depth of binary tree it is asking us to find"
+    },
+    {
+      "start": 190.39,
+      "duration": 0,
+      "text": "of binary tree it is asking us to find"
+    },
+    {
+      "start": 190.4,
+      "duration": 0,
+      "text": "of binary tree it is asking us to find the maximum number of nodes along the"
+    },
+    {
+      "start": 192.35,
+      "duration": 0,
+      "text": "the maximum number of nodes along the"
+    },
+    {
+      "start": 192.36,
+      "duration": 0,
+      "text": "the maximum number of nodes along the path from the root node down to the"
+    },
+    {
+      "start": 194.22899999999998,
+      "duration": 0,
+      "text": "path from the root node down to the"
+    },
+    {
+      "start": 194.239,
+      "duration": 0,
+      "text": "path from the root node down to the furthest Leaf node in a binary tree"
+    },
+    {
+      "start": 197.11,
+      "duration": 0,
+      "text": "furthest Leaf node in a binary tree"
+    },
+    {
+      "start": 197.12,
+      "duration": 0,
+      "text": "furthest Leaf node in a binary tree essentially it requires calculating the"
+    },
+    {
+      "start": 199.22899999999998,
+      "duration": 0,
+      "text": "essentially it requires calculating the"
+    },
+    {
+      "start": 199.239,
+      "duration": 0,
+      "text": "essentially it requires calculating the greatest depth or height of the tree"
+    },
+    {
+      "start": 201.11,
+      "duration": 0,
+      "text": "greatest depth or height of the tree"
+    },
+    {
+      "start": 201.12,
+      "duration": 0,
+      "text": "greatest depth or height of the tree where depth is defined as the number of"
+    },
+    {
+      "start": 202.949,
+      "duration": 0,
+      "text": "where depth is defined as the number of"
+    },
+    {
+      "start": 202.959,
+      "duration": 0,
+      "text": "where depth is defined as the number of edges from the root node to the deepest"
+    },
+    {
+      "start": 205.39,
+      "duration": 0,
+      "text": "edges from the root node to the deepest"
+    },
+    {
+      "start": 205.4,
+      "duration": 0,
+      "text": "edges from the root node to the deepest Leaf this involves exploring each path"
+    },
+    {
+      "start": 208.03,
+      "duration": 0,
+      "text": "Leaf this involves exploring each path"
+    },
+    {
+      "start": 208.04,
+      "duration": 0,
+      "text": "Leaf this involves exploring each path from the root to all Leaf nodes and"
+    },
+    {
+      "start": 210.19,
+      "duration": 0,
+      "text": "from the root to all Leaf nodes and"
+    },
+    {
+      "start": 210.2,
+      "duration": 0,
+      "text": "from the root to all Leaf nodes and determining which path is the longest"
+    },
+    {
+      "start": 212.99,
+      "duration": 0,
+      "text": "determining which path is the longest"
+    },
+    {
+      "start": 213.0,
+      "duration": 0,
+      "text": "determining which path is the longest the goal is to return the length of this"
+    },
+    {
+      "start": 214.63,
+      "duration": 0,
+      "text": "the goal is to return the length of this"
+    },
+    {
+      "start": 214.64,
+      "duration": 0,
+      "text": "the goal is to return the length of this longest path we know it's a tree problem"
+    },
+    {
+      "start": 217.75,
+      "duration": 0,
+      "text": "longest path we know it's a tree problem"
+    },
+    {
+      "start": 217.76,
+      "duration": 0,
+      "text": "longest path we know it's a tree problem so it will use either DFS or"
+    },
+    {
+      "start": 220.39,
+      "duration": 0,
+      "text": "so it will use either DFS or"
+    },
+    {
+      "start": 220.4,
+      "duration": 0,
+      "text": "so it will use either DFS or BFS so how do we decide which one to use"
+    },
+    {
+      "start": 223.869,
+      "duration": 0,
+      "text": "BFS so how do we decide which one to use"
+    },
+    {
+      "start": 223.879,
+      "duration": 0,
+      "text": "BFS so how do we decide which one to use do we need to explore all complete paths"
+    },
+    {
+      "start": 227.03,
+      "duration": 0,
+      "text": "do we need to explore all complete paths"
+    },
+    {
+      "start": 227.04,
+      "duration": 0,
+      "text": "do we need to explore all complete paths yes do we need to backtrack to explore"
+    },
+    {
+      "start": 229.589,
+      "duration": 0,
+      "text": "yes do we need to backtrack to explore"
+    },
+    {
+      "start": 229.599,
+      "duration": 0,
+      "text": "yes do we need to backtrack to explore different"
+    },
+    {
+      "start": 230.71,
+      "duration": 0,
+      "text": "different"
+    },
+    {
+      "start": 230.72,
+      "duration": 0,
+      "text": "different branches yes do we need to do a level"
+    },
+    {
+      "start": 234.11,
+      "duration": 0,
+      "text": "branches yes do we need to do a level"
+    },
+    {
+      "start": 234.12,
+      "duration": 0,
+      "text": "branches yes do we need to do a level order"
+    },
+    {
+      "start": 235.11,
+      "duration": 0,
+      "text": "order"
+    },
+    {
+      "start": 235.12,
+      "duration": 0,
+      "text": "order traversal no do we need to find the"
+    },
+    {
+      "start": 238.03,
+      "duration": 0,
+      "text": "traversal no do we need to find the"
+    },
+    {
+      "start": 238.04,
+      "duration": 0,
+      "text": "traversal no do we need to find the shortest path between two nodes"
+    },
+    {
+      "start": 240.35,
+      "duration": 0,
+      "text": "shortest path between two nodes"
+    },
+    {
+      "start": 240.36,
+      "duration": 0,
+      "text": "shortest path between two nodes no since we need to explore all complete"
+    },
+    {
+      "start": 243.19,
+      "duration": 0,
+      "text": "no since we need to explore all complete"
+    },
+    {
+      "start": 243.2,
+      "duration": 0,
+      "text": "no since we need to explore all complete paths and backtrack to explore different"
+    },
+    {
+      "start": 245.03,
+      "duration": 0,
+      "text": "paths and backtrack to explore different"
+    },
+    {
+      "start": 245.04,
+      "duration": 0,
+      "text": "paths and backtrack to explore different branches we know we will need to use"
+    },
+    {
+      "start": 248.069,
+      "duration": 0,
+      "text": "branches we know we will need to use"
+    },
+    {
+      "start": 248.079,
+      "duration": 0,
+      "text": "branches we know we will need to use DFS now that we have decided we want to"
+    },
+    {
+      "start": 250.35,
+      "duration": 0,
+      "text": "DFS now that we have decided we want to"
+    },
+    {
+      "start": 250.36,
+      "duration": 0,
+      "text": "DFS now that we have decided we want to use DFS let's write the function for"
+    },
+    {
+      "start": 254.03,
+      "duration": 0,
+      "text": "use DFS let's write the function for"
+    },
+    {
+      "start": 254.04,
+      "duration": 0,
+      "text": "use DFS let's write the function for it here is our max depth function let's"
+    },
+    {
+      "start": 257.83,
+      "duration": 0,
+      "text": "it here is our max depth function let's"
+    },
+    {
+      "start": 257.84,
+      "duration": 0,
+      "text": "it here is our max depth function let's go through it and understand how it"
+    },
+    {
+      "start": 259.349,
+      "duration": 0,
+      "text": "go through it and understand how it"
+    },
+    {
+      "start": 259.359,
+      "duration": 0,
+      "text": "go through it and understand how it works line by line we start by defining"
+    },
+    {
+      "start": 262.83,
+      "duration": 0,
+      "text": "works line by line we start by defining"
+    },
+    {
+      "start": 262.84,
+      "duration": 0,
+      "text": "works line by line we start by defining a function named max depth it takes one"
+    },
+    {
+      "start": 265.79,
+      "duration": 0,
+      "text": "a function named max depth it takes one"
+    },
+    {
+      "start": 265.8,
+      "duration": 0,
+      "text": "a function named max depth it takes one parameter root which represents the root"
+    },
+    {
+      "start": 268.35,
+      "duration": 0,
+      "text": "parameter root which represents the root"
+    },
+    {
+      "start": 268.36,
+      "duration": 0,
+      "text": "parameter root which represents the root node of a binary tree"
+    },
+    {
+      "start": 274.39,
+      "duration": 0,
+      "text": "the first line inside the function"
+    },
+    {
+      "start": 274.4,
+      "duration": 0,
+      "text": "the first line inside the function checks if the root is none if the root"
+    },
+    {
+      "start": 276.95,
+      "duration": 0,
+      "text": "checks if the root is none if the root"
+    },
+    {
+      "start": 276.96,
+      "duration": 0,
+      "text": "checks if the root is none if the root is none it means the tree is empty so"
+    },
+    {
+      "start": 279.59000000000003,
+      "duration": 0,
+      "text": "is none it means the tree is empty so"
+    },
+    {
+      "start": 279.6,
+      "duration": 0,
+      "text": "is none it means the tree is empty so the function returns zero this is the"
+    },
+    {
+      "start": 282.39,
+      "duration": 0,
+      "text": "the function returns zero this is the"
+    },
+    {
+      "start": 282.4,
+      "duration": 0,
+      "text": "the function returns zero this is the base case for our recursive function if"
+    },
+    {
+      "start": 285.11,
+      "duration": 0,
+      "text": "base case for our recursive function if"
+    },
+    {
+      "start": 285.12,
+      "duration": 0,
+      "text": "base case for our recursive function if we reach a leaf node's child which is"
+    },
+    {
+      "start": 287.189,
+      "duration": 0,
+      "text": "we reach a leaf node's child which is"
+    },
+    {
+      "start": 287.199,
+      "duration": 0,
+      "text": "we reach a leaf node's child which is none we return EO because the depth of"
+    },
+    {
+      "start": 290.43,
+      "duration": 0,
+      "text": "none we return EO because the depth of"
+    },
+    {
+      "start": 290.44,
+      "duration": 0,
+      "text": "none we return EO because the depth of an empty tree is zero next the function"
+    },
+    {
+      "start": 294.31,
+      "duration": 0,
+      "text": "an empty tree is zero next the function"
+    },
+    {
+      "start": 294.32,
+      "duration": 0,
+      "text": "an empty tree is zero next the function makes a recursive call to itself with"
+    },
+    {
+      "start": 296.189,
+      "duration": 0,
+      "text": "makes a recursive call to itself with"
+    },
+    {
+      "start": 296.199,
+      "duration": 0,
+      "text": "makes a recursive call to itself with root left this call computes the max"
+    },
+    {
+      "start": 299.67,
+      "duration": 0,
+      "text": "root left this call computes the max"
+    },
+    {
+      "start": 299.68,
+      "duration": 0,
+      "text": "root left this call computes the max maximum depth of the left sub tree of"
+    },
+    {
+      "start": 301.909,
+      "duration": 0,
+      "text": "maximum depth of the left sub tree of"
+    },
+    {
+      "start": 301.919,
+      "duration": 0,
+      "text": "maximum depth of the left sub tree of the current node the result is stored in"
+    },
+    {
+      "start": 304.59,
+      "duration": 0,
+      "text": "the current node the result is stored in"
+    },
+    {
+      "start": 304.6,
+      "duration": 0,
+      "text": "the current node the result is stored in the variable left depth similarly the"
+    },
+    {
+      "start": 308.07,
+      "duration": 0,
+      "text": "the variable left depth similarly the"
+    },
+    {
+      "start": 308.08,
+      "duration": 0,
+      "text": "the variable left depth similarly the function makes another recursive call to"
+    },
+    {
+      "start": 309.909,
+      "duration": 0,
+      "text": "function makes another recursive call to"
+    },
+    {
+      "start": 309.919,
+      "duration": 0,
+      "text": "function makes another recursive call to itself with"
+    },
+    {
+      "start": 311.39,
+      "duration": 0,
+      "text": "itself with"
+    },
+    {
+      "start": 311.4,
+      "duration": 0,
+      "text": "itself with root right this call computes the"
+    },
+    {
+      "start": 314.749,
+      "duration": 0,
+      "text": "root right this call computes the"
+    },
+    {
+      "start": 314.759,
+      "duration": 0,
+      "text": "root right this call computes the maximum depth of the right sub tree of"
+    },
+    {
+      "start": 316.79,
+      "duration": 0,
+      "text": "maximum depth of the right sub tree of"
+    },
+    {
+      "start": 316.8,
+      "duration": 0,
+      "text": "maximum depth of the right sub tree of the current node the result is stored in"
+    },
+    {
+      "start": 319.59,
+      "duration": 0,
+      "text": "the current node the result is stored in"
+    },
+    {
+      "start": 319.6,
+      "duration": 0,
+      "text": "the current node the result is stored in the variable right depth finally the"
+    },
+    {
+      "start": 322.39,
+      "duration": 0,
+      "text": "the variable right depth finally the"
+    },
+    {
+      "start": 322.4,
+      "duration": 0,
+      "text": "the variable right depth finally the function returns one plus Max left depth"
+    },
+    {
+      "start": 325.95,
+      "duration": 0,
+      "text": "function returns one plus Max left depth"
+    },
+    {
+      "start": 325.96,
+      "duration": 0,
+      "text": "function returns one plus Max left depth right depth the max left depth right"
+    },
+    {
+      "start": 329.27,
+      "duration": 0,
+      "text": "right depth the max left depth right"
+    },
+    {
+      "start": 329.28,
+      "duration": 0,
+      "text": "right depth the max left depth right depth part finds the greater depth"
+    },
+    {
+      "start": 331.39,
+      "duration": 0,
+      "text": "depth part finds the greater depth"
+    },
+    {
+      "start": 331.4,
+      "duration": 0,
+      "text": "depth part finds the greater depth between the left and right sub trees"
+    },
+    {
+      "start": 334.27,
+      "duration": 0,
+      "text": "between the left and right sub trees"
+    },
+    {
+      "start": 334.28,
+      "duration": 0,
+      "text": "between the left and right sub trees adding one accounts for the current"
+    },
+    {
+      "start": 335.67,
+      "duration": 0,
+      "text": "adding one accounts for the current"
+    },
+    {
+      "start": 335.68,
+      "duration": 0,
+      "text": "adding one accounts for the current node's depth this ensures that we count"
+    },
+    {
+      "start": 338.55,
+      "duration": 0,
+      "text": "node's depth this ensures that we count"
+    },
+    {
+      "start": 338.56,
+      "duration": 0,
+      "text": "node's depth this ensures that we count the current node in the total depth of"
+    },
+    {
+      "start": 340.469,
+      "duration": 0,
+      "text": "the current node in the total depth of"
+    },
+    {
+      "start": 340.479,
+      "duration": 0,
+      "text": "the current node in the total depth of the tree the second problem is binary"
+    },
+    {
+      "start": 343.189,
+      "duration": 0,
+      "text": "the tree the second problem is binary"
+    },
+    {
+      "start": 343.199,
+      "duration": 0,
+      "text": "the tree the second problem is binary tree level order traversal this problem"
+    },
+    {
+      "start": 346.029,
+      "duration": 0,
+      "text": "tree level order traversal this problem"
+    },
+    {
+      "start": 346.039,
+      "duration": 0,
+      "text": "tree level order traversal this problem asks us to return the level order"
+    },
+    {
+      "start": 347.67,
+      "duration": 0,
+      "text": "asks us to return the level order"
+    },
+    {
+      "start": 347.68,
+      "duration": 0,
+      "text": "asks us to return the level order traversal of a binary tree's nodes"
+    },
+    {
+      "start": 349.83,
+      "duration": 0,
+      "text": "traversal of a binary tree's nodes"
+    },
+    {
+      "start": 349.84000000000003,
+      "duration": 0,
+      "text": "traversal of a binary tree's nodes values this means we need to Traverse"
+    },
+    {
+      "start": 352.07,
+      "duration": 0,
+      "text": "values this means we need to Traverse"
+    },
+    {
+      "start": 352.08,
+      "duration": 0,
+      "text": "values this means we need to Traverse the tree level by level starting from"
+    },
+    {
+      "start": 354.23,
+      "duration": 0,
+      "text": "the tree level by level starting from"
+    },
+    {
+      "start": 354.24,
+      "duration": 0,
+      "text": "the tree level by level starting from the root and return the values of nodes"
+    },
+    {
+      "start": 356.629,
+      "duration": 0,
+      "text": "the root and return the values of nodes"
+    },
+    {
+      "start": 356.639,
+      "duration": 0,
+      "text": "the root and return the values of nodes at each level in a list of lists"
+    },
+    {
+      "start": 359.07,
+      "duration": 0,
+      "text": "at each level in a list of lists"
+    },
+    {
+      "start": 359.08,
+      "duration": 0,
+      "text": "at each level in a list of lists essentially this involves visiting all"
+    },
+    {
+      "start": 361.23,
+      "duration": 0,
+      "text": "essentially this involves visiting all"
+    },
+    {
+      "start": 361.24,
+      "duration": 0,
+      "text": "essentially this involves visiting all nodes at depth one then all nodes at"
+    },
+    {
+      "start": 363.87,
+      "duration": 0,
+      "text": "nodes at depth one then all nodes at"
+    },
+    {
+      "start": 363.88,
+      "duration": 0,
+      "text": "nodes at depth one then all nodes at depth two and so on until all levels of"
+    },
+    {
+      "start": 366.83,
+      "duration": 0,
+      "text": "depth two and so on until all levels of"
+    },
+    {
+      "start": 366.84,
+      "duration": 0,
+      "text": "depth two and so on until all levels of the tree have been"
+    },
+    {
+      "start": 368.39,
+      "duration": 0,
+      "text": "the tree have been"
+    },
+    {
+      "start": 368.4,
+      "duration": 0,
+      "text": "the tree have been traversed the goal is to return a list"
+    },
+    {
+      "start": 370.67,
+      "duration": 0,
+      "text": "traversed the goal is to return a list"
+    },
+    {
+      "start": 370.68,
+      "duration": 0,
+      "text": "traversed the goal is to return a list of lists where each inner list contains"
+    },
+    {
+      "start": 373.029,
+      "duration": 0,
+      "text": "of lists where each inner list contains"
+    },
+    {
+      "start": 373.039,
+      "duration": 0,
+      "text": "of lists where each inner list contains the values of nodes at that level of the"
+    },
+    {
+      "start": 375.43,
+      "duration": 0,
+      "text": "the values of nodes at that level of the"
+    },
+    {
+      "start": 375.44,
+      "duration": 0,
+      "text": "the values of nodes at that level of the tree we know this is also a tree problem"
+    },
+    {
+      "start": 378.35,
+      "duration": 0,
+      "text": "tree we know this is also a tree problem"
+    },
+    {
+      "start": 378.36,
+      "duration": 0,
+      "text": "tree we know this is also a tree problem so it will use either DFS or BFS so how"
+    },
+    {
+      "start": 381.51,
+      "duration": 0,
+      "text": "so it will use either DFS or BFS so how"
+    },
+    {
+      "start": 381.52,
+      "duration": 0,
+      "text": "so it will use either DFS or BFS so how do we decide which one to use do we need"
+    },
+    {
+      "start": 383.749,
+      "duration": 0,
+      "text": "do we decide which one to use do we need"
+    },
+    {
+      "start": 383.759,
+      "duration": 0,
+      "text": "do we decide which one to use do we need to explore all complete paths no do we"
+    },
+    {
+      "start": 387.309,
+      "duration": 0,
+      "text": "to explore all complete paths no do we"
+    },
+    {
+      "start": 387.319,
+      "duration": 0,
+      "text": "to explore all complete paths no do we need to backtrack to explore different"
+    },
+    {
+      "start": 389.07,
+      "duration": 0,
+      "text": "need to backtrack to explore different"
+    },
+    {
+      "start": 389.08,
+      "duration": 0,
+      "text": "need to backtrack to explore different branches no do we need to do a level"
+    },
+    {
+      "start": 391.909,
+      "duration": 0,
+      "text": "branches no do we need to do a level"
+    },
+    {
+      "start": 391.919,
+      "duration": 0,
+      "text": "branches no do we need to do a level order traversal yes do we need to find"
+    },
+    {
+      "start": 395.07,
+      "duration": 0,
+      "text": "order traversal yes do we need to find"
+    },
+    {
+      "start": 395.08,
+      "duration": 0,
+      "text": "order traversal yes do we need to find the shortest path between two"
+    },
+    {
+      "start": 397.23,
+      "duration": 0,
+      "text": "the shortest path between two"
+    },
+    {
+      "start": 397.24,
+      "duration": 0,
+      "text": "the shortest path between two nodes no since we need to Traverse the"
+    },
+    {
+      "start": 400.469,
+      "duration": 0,
+      "text": "nodes no since we need to Traverse the"
+    },
+    {
+      "start": 400.479,
+      "duration": 0,
+      "text": "nodes no since we need to Traverse the tree level by level BFS is the ideal"
+    },
+    {
+      "start": 403.55,
+      "duration": 0,
+      "text": "tree level by level BFS is the ideal"
+    },
+    {
+      "start": 403.56,
+      "duration": 0,
+      "text": "tree level by level BFS is the ideal choice now that we've decided on BFS"
+    },
+    {
+      "start": 406.51,
+      "duration": 0,
+      "text": "choice now that we've decided on BFS"
+    },
+    {
+      "start": 406.52,
+      "duration": 0,
+      "text": "choice now that we've decided on BFS let's write the function for it here is"
+    },
+    {
+      "start": 408.51,
+      "duration": 0,
+      "text": "let's write the function for it here is"
+    },
+    {
+      "start": 408.52,
+      "duration": 0,
+      "text": "let's write the function for it here is our level order function let's go"
+    },
+    {
+      "start": 410.79,
+      "duration": 0,
+      "text": "our level order function let's go"
+    },
+    {
+      "start": 410.8,
+      "duration": 0,
+      "text": "our level order function let's go through it and understand how it works"
+    },
+    {
+      "start": 412.43,
+      "duration": 0,
+      "text": "through it and understand how it works"
+    },
+    {
+      "start": 412.44,
+      "duration": 0,
+      "text": "through it and understand how it works line by line we start by defining a"
+    },
+    {
+      "start": 415.35,
+      "duration": 0,
+      "text": "line by line we start by defining a"
+    },
+    {
+      "start": 415.36,
+      "duration": 0,
+      "text": "line by line we start by defining a function named level order it takes one"
+    },
+    {
+      "start": 417.909,
+      "duration": 0,
+      "text": "function named level order it takes one"
+    },
+    {
+      "start": 417.919,
+      "duration": 0,
+      "text": "function named level order it takes one parameter root which represents the root"
+    },
+    {
+      "start": 420.629,
+      "duration": 0,
+      "text": "parameter root which represents the root"
+    },
+    {
+      "start": 420.639,
+      "duration": 0,
+      "text": "parameter root which represents the root node of a binary"
+    },
+    {
+      "start": 422.629,
+      "duration": 0,
+      "text": "node of a binary"
+    },
+    {
+      "start": 422.639,
+      "duration": 0,
+      "text": "node of a binary tree the first line inside the function"
+    },
+    {
+      "start": 425.15,
+      "duration": 0,
+      "text": "tree the first line inside the function"
+    },
+    {
+      "start": 425.16,
+      "duration": 0,
+      "text": "tree the first line inside the function checks if root is none if root is none"
+    },
+    {
+      "start": 427.71,
+      "duration": 0,
+      "text": "checks if root is none if root is none"
+    },
+    {
+      "start": 427.72,
+      "duration": 0,
+      "text": "checks if root is none if root is none it means the tree is empty so the"
+    },
+    {
+      "start": 429.71,
+      "duration": 0,
+      "text": "it means the tree is empty so the"
+    },
+    {
+      "start": 429.72,
+      "duration": 0,
+      "text": "it means the tree is empty so the function returns an empty"
+    },
+    {
+      "start": 431.909,
+      "duration": 0,
+      "text": "function returns an empty"
+    },
+    {
+      "start": 431.919,
+      "duration": 0,
+      "text": "function returns an empty list this is the base case that handles"
+    },
+    {
+      "start": 434.469,
+      "duration": 0,
+      "text": "list this is the base case that handles"
+    },
+    {
+      "start": 434.479,
+      "duration": 0,
+      "text": "list this is the base case that handles the edge condition where the tree has no"
+    },
+    {
+      "start": 437.15,
+      "duration": 0,
+      "text": "the edge condition where the tree has no"
+    },
+    {
+      "start": 437.16,
+      "duration": 0,
+      "text": "the edge condition where the tree has no nodes next the function initializes two"
+    },
+    {
+      "start": 440.51,
+      "duration": 0,
+      "text": "nodes next the function initializes two"
+    },
+    {
+      "start": 440.52,
+      "duration": 0,
+      "text": "nodes next the function initializes two important variables result and Q result"
+    },
+    {
+      "start": 444.15,
+      "duration": 0,
+      "text": "important variables result and Q result"
+    },
+    {
+      "start": 444.16,
+      "duration": 0,
+      "text": "important variables result and Q result is an empty list that will eventually"
+    },
+    {
+      "start": 446.029,
+      "duration": 0,
+      "text": "is an empty list that will eventually"
+    },
+    {
+      "start": 446.039,
+      "duration": 0,
+      "text": "is an empty list that will eventually hold the final output which is a list of"
+    },
+    {
+      "start": 448.23,
+      "duration": 0,
+      "text": "hold the final output which is a list of"
+    },
+    {
+      "start": 448.24,
+      "duration": 0,
+      "text": "hold the final output which is a list of lists where each list contains the"
+    },
+    {
+      "start": 450.83,
+      "duration": 0,
+      "text": "lists where each list contains the"
+    },
+    {
+      "start": 450.84,
+      "duration": 0,
+      "text": "lists where each list contains the values of the nodes at a particular"
+    },
+    {
+      "start": 452.55,
+      "duration": 0,
+      "text": "values of the nodes at a particular"
+    },
+    {
+      "start": 452.56,
+      "duration": 0,
+      "text": "values of the nodes at a particular level of the"
+    },
+    {
+      "start": 453.83,
+      "duration": 0,
+      "text": "level of the"
+    },
+    {
+      "start": 453.84000000000003,
+      "duration": 0,
+      "text": "level of the tree the que is initialized with the"
+    },
+    {
+      "start": 456.189,
+      "duration": 0,
+      "text": "tree the que is initialized with the"
+    },
+    {
+      "start": 456.199,
+      "duration": 0,
+      "text": "tree the que is initialized with the root node inside a"
+    },
+    {
+      "start": 457.95,
+      "duration": 0,
+      "text": "root node inside a"
+    },
+    {
+      "start": 457.96,
+      "duration": 0,
+      "text": "root node inside a day this cue will help us perform a"
+    },
+    {
+      "start": 460.469,
+      "duration": 0,
+      "text": "day this cue will help us perform a"
+    },
+    {
+      "start": 460.479,
+      "duration": 0,
+      "text": "day this cue will help us perform a level order traversal also known as"
+    },
+    {
+      "start": 462.79,
+      "duration": 0,
+      "text": "level order traversal also known as"
+    },
+    {
+      "start": 462.8,
+      "duration": 0,
+      "text": "level order traversal also known as breadth first traversal of the"
+    },
+    {
+      "start": 465.23,
+      "duration": 0,
+      "text": "breadth first traversal of the"
+    },
+    {
+      "start": 465.24,
+      "duration": 0,
+      "text": "breadth first traversal of the tree the function then enters a while"
+    },
+    {
+      "start": 468.27,
+      "duration": 0,
+      "text": "tree the function then enters a while"
+    },
+    {
+      "start": 468.28,
+      "duration": 0,
+      "text": "tree the function then enters a while loop that continues as long as there are"
+    },
+    {
+      "start": 470.149,
+      "duration": 0,
+      "text": "loop that continues as long as there are"
+    },
+    {
+      "start": 470.159,
+      "duration": 0,
+      "text": "loop that continues as long as there are nodes in the queue this Loop will allow"
+    },
+    {
+      "start": 472.95,
+      "duration": 0,
+      "text": "nodes in the queue this Loop will allow"
+    },
+    {
+      "start": 472.96,
+      "duration": 0,
+      "text": "nodes in the queue this Loop will allow us to process each level of the tree one"
+    },
+    {
+      "start": 475.43,
+      "duration": 0,
+      "text": "us to process each level of the tree one"
+    },
+    {
+      "start": 475.44,
+      "duration": 0,
+      "text": "us to process each level of the tree one by"
+    },
+    {
+      "start": 476.629,
+      "duration": 0,
+      "text": "by"
+    },
+    {
+      "start": 476.639,
+      "duration": 0,
+      "text": "by one inside the while loop we first"
+    },
+    {
+      "start": 479.79,
+      "duration": 0,
+      "text": "one inside the while loop we first"
+    },
+    {
+      "start": 479.8,
+      "duration": 0,
+      "text": "one inside the while loop we first determine the number of nodes at the"
+    },
+    {
+      "start": 481.39,
+      "duration": 0,
+      "text": "determine the number of nodes at the"
+    },
+    {
+      "start": 481.4,
+      "duration": 0,
+      "text": "determine the number of nodes at the current level by setting level size"
+    },
+    {
+      "start": 483.469,
+      "duration": 0,
+      "text": "current level by setting level size"
+    },
+    {
+      "start": 483.479,
+      "duration": 0,
+      "text": "current level by setting level size equal to the length of the queue this"
+    },
+    {
+      "start": 485.909,
+      "duration": 0,
+      "text": "equal to the length of the queue this"
+    },
+    {
+      "start": 485.919,
+      "duration": 0,
+      "text": "equal to the length of the queue this tells us how many nodes we need to"
+    },
+    {
+      "start": 487.51,
+      "duration": 0,
+      "text": "tells us how many nodes we need to"
+    },
+    {
+      "start": 487.52,
+      "duration": 0,
+      "text": "tells us how many nodes we need to process in the current level we also"
+    },
+    {
+      "start": 489.99,
+      "duration": 0,
+      "text": "process in the current level we also"
+    },
+    {
+      "start": 490.0,
+      "duration": 0,
+      "text": "process in the current level we also initialize an empty list called current"
+    },
+    {
+      "start": 492.189,
+      "duration": 0,
+      "text": "initialize an empty list called current"
+    },
+    {
+      "start": 492.199,
+      "duration": 0,
+      "text": "initialize an empty list called current level which will temporarily hold the"
+    },
+    {
+      "start": 494.469,
+      "duration": 0,
+      "text": "level which will temporarily hold the"
+    },
+    {
+      "start": 494.479,
+      "duration": 0,
+      "text": "level which will temporarily hold the values of the nodes at this level next"
+    },
+    {
+      "start": 497.79,
+      "duration": 0,
+      "text": "values of the nodes at this level next"
+    },
+    {
+      "start": 497.8,
+      "duration": 0,
+      "text": "values of the nodes at this level next the function enters a for Loop that runs"
+    },
+    {
+      "start": 500.23,
+      "duration": 0,
+      "text": "the function enters a for Loop that runs"
+    },
+    {
+      "start": 500.24,
+      "duration": 0,
+      "text": "the function enters a for Loop that runs level size"
+    },
+    {
+      "start": 502.07,
+      "duration": 0,
+      "text": "level size"
+    },
+    {
+      "start": 502.08,
+      "duration": 0,
+      "text": "level size times in each iteration of this Loop a"
+    },
+    {
+      "start": 505.11,
+      "duration": 0,
+      "text": "times in each iteration of this Loop a"
+    },
+    {
+      "start": 505.12,
+      "duration": 0,
+      "text": "times in each iteration of this Loop a node is removed from the front of the"
+    },
+    {
+      "start": 506.869,
+      "duration": 0,
+      "text": "node is removed from the front of the"
+    },
+    {
+      "start": 506.879,
+      "duration": 0,
+      "text": "node is removed from the front of the queue using pop left and it's value"
+    },
+    {
+      "start": 510.149,
+      "duration": 0,
+      "text": "queue using pop left and it's value"
+    },
+    {
+      "start": 510.159,
+      "duration": 0,
+      "text": "queue using pop left and it's value node. vow is added to the current level"
+    },
+    {
+      "start": 514.149,
+      "duration": 0,
+      "text": "node. vow is added to the current level"
+    },
+    {
+      "start": 514.159,
+      "duration": 0,
+      "text": "node. vow is added to the current level list this step ensures that all nodes at"
+    },
+    {
+      "start": 516.829,
+      "duration": 0,
+      "text": "list this step ensures that all nodes at"
+    },
+    {
+      "start": 516.8389999999999,
+      "duration": 0,
+      "text": "list this step ensures that all nodes at the current level are processed and"
+    },
+    {
+      "start": 518.7090000000001,
+      "duration": 0,
+      "text": "the current level are processed and"
+    },
+    {
+      "start": 518.719,
+      "duration": 0,
+      "text": "the current level are processed and their values are"
+    },
+    {
+      "start": 519.99,
+      "duration": 0,
+      "text": "their values are"
+    },
+    {
+      "start": 520.0,
+      "duration": 0,
+      "text": "their values are recorded the function then checks if the"
+    },
+    {
+      "start": 522.31,
+      "duration": 0,
+      "text": "recorded the function then checks if the"
+    },
+    {
+      "start": 522.32,
+      "duration": 0,
+      "text": "recorded the function then checks if the current node has left and right children"
+    },
+    {
+      "start": 525.07,
+      "duration": 0,
+      "text": "current node has left and right children"
+    },
+    {
+      "start": 525.08,
+      "duration": 0,
+      "text": "current node has left and right children if the left child exists it is added to"
+    },
+    {
+      "start": 527.47,
+      "duration": 0,
+      "text": "if the left child exists it is added to"
+    },
+    {
+      "start": 527.48,
+      "duration": 0,
+      "text": "if the left child exists it is added to the que similarly if the right child"
+    },
+    {
+      "start": 530.389,
+      "duration": 0,
+      "text": "the que similarly if the right child"
+    },
+    {
+      "start": 530.399,
+      "duration": 0,
+      "text": "the que similarly if the right child exists it is added to the que this"
+    },
+    {
+      "start": 533.63,
+      "duration": 0,
+      "text": "exists it is added to the que this"
+    },
+    {
+      "start": 533.64,
+      "duration": 0,
+      "text": "exists it is added to the que this ensures that all children of the current"
+    },
+    {
+      "start": 535.55,
+      "duration": 0,
+      "text": "ensures that all children of the current"
+    },
+    {
+      "start": 535.56,
+      "duration": 0,
+      "text": "ensures that all children of the current node will be processed in the next"
+    },
+    {
+      "start": 537.67,
+      "duration": 0,
+      "text": "node will be processed in the next"
+    },
+    {
+      "start": 537.68,
+      "duration": 0,
+      "text": "node will be processed in the next iteration of the while loop"
+    },
+    {
+      "start": 540.03,
+      "duration": 0,
+      "text": "iteration of the while loop"
+    },
+    {
+      "start": 540.04,
+      "duration": 0,
+      "text": "iteration of the while loop after all nodes at the current level"
+    },
+    {
+      "start": 542.23,
+      "duration": 0,
+      "text": "after all nodes at the current level"
+    },
+    {
+      "start": 542.24,
+      "duration": 0,
+      "text": "after all nodes at the current level have been processed the current level"
+    },
+    {
+      "start": 544.15,
+      "duration": 0,
+      "text": "have been processed the current level"
+    },
+    {
+      "start": 544.16,
+      "duration": 0,
+      "text": "have been processed the current level list is added to the result list this"
+    },
+    {
+      "start": 546.79,
+      "duration": 0,
+      "text": "list is added to the result list this"
+    },
+    {
+      "start": 546.8,
+      "duration": 0,
+      "text": "list is added to the result list this records the values of the nodes at this"
+    },
+    {
+      "start": 548.91,
+      "duration": 0,
+      "text": "records the values of the nodes at this"
+    },
+    {
+      "start": 548.92,
+      "duration": 0,
+      "text": "records the values of the nodes at this level in our final output finally once"
+    },
+    {
+      "start": 552.269,
+      "duration": 0,
+      "text": "level in our final output finally once"
+    },
+    {
+      "start": 552.279,
+      "duration": 0,
+      "text": "level in our final output finally once the while loop is complete and all"
+    },
+    {
+      "start": 554.389,
+      "duration": 0,
+      "text": "the while loop is complete and all"
+    },
+    {
+      "start": 554.399,
+      "duration": 0,
+      "text": "the while loop is complete and all levels of the tree have been processed"
+    },
+    {
+      "start": 556.63,
+      "duration": 0,
+      "text": "levels of the tree have been processed"
+    },
+    {
+      "start": 556.64,
+      "duration": 0,
+      "text": "levels of the tree have been processed the function Returns the result list"
+    },
+    {
+      "start": 558.71,
+      "duration": 0,
+      "text": "the function Returns the result list"
+    },
+    {
+      "start": 558.72,
+      "duration": 0,
+      "text": "the function Returns the result list which contains the values of the nodes"
+    },
+    {
+      "start": 560.47,
+      "duration": 0,
+      "text": "which contains the values of the nodes"
+    },
+    {
+      "start": 560.48,
+      "duration": 0,
+      "text": "which contains the values of the nodes in the tree level by level"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:05.761913",
+  "transcript_source": "yt-dlp-auto"
+}

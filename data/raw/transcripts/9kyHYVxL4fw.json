@@ -1,0 +1,4802 @@
+{
+  "video_id": "9kyHYVxL4fw",
+  "title": "Jump Game 2 (LeetCode 45) | Minimum jumps to reach end of array | Explanation with Animations",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=9kyHYVxL4fw",
+  "duration": 1159.0,
+  "transcript": "in the first problem Jump game one you in the first problem Jump game one you are given an array and you just have to are given an array and you just have to are given an array and you just have to determine if you can reach the very end determine if you can reach the very end determine if you can reach the very end or not correct or not correct or not correct this problem is almost similar you are this problem is almost similar you are this problem is almost similar you are given a certain scenario and it is given a certain scenario and it is given a certain scenario and it is guaranteed that you can reach the very guaranteed that you can reach the very guaranteed that you can reach the very end you just have to tell me what is the end you just have to tell me what is the end you just have to tell me what is the minimum number of jumps required so that minimum number of jumps required so that minimum number of jumps required so that you can start at the beginning and reach you can start at the beginning and reach you can start at the beginning and reach the very end the very end the very end so the solution will differ a little bit so the solution will differ a little bit so the solution will differ a little bit from the original approach let's see from the original approach let's see from the original approach let's see what we can do about it Hello friends what we can do about it Hello friends what we can do about it Hello friends welcome back to my channel first I will welcome back to my channel first I will welcome back to my channel first I will explain you the problem statement and we explain you the problem statement and we explain you the problem statement and we look at some practice cases going look at some practice cases going look at some practice cases going forward we will see The Brute Force forward we will see The Brute Force forward we will see The Brute Force approach Dynamic approach recursive approach Dynamic approach recursive approach Dynamic approach recursive approach and see why there's so much approach and see why there's so much approach and see why there's so much time taking time taking time taking going forward we will see a greedy going forward we will see a greedy going forward we will see a greedy approach and see why it is so efficient approach and see why it is so efficient approach and see why it is so efficient and so easy to use after that we will and so easy to use after that we will and so easy to use after that we will also do a dry run so that you can also do a dry run so that you can also do a dry run so that you can visualize how all of this is actually visualize how all of this is actually visualize how all of this is actually working in action without further Ado working in action without further Ado working in action without further Ado let's get started first of all let's try to make sure that first of all let's try to make sure that we are understanding the problem we are understanding the problem we are understanding the problem statement correctly in this problem you statement correctly in this problem you statement correctly in this problem you are given an array and each element are given an array and each element are given an array and each element represents the maximum jump possible represents the maximum jump possible represents the maximum jump possible from that particular index correct and from that particular index correct and from that particular index correct and then you just have to determine the then you just have to determine the then you just have to determine the minimum number of jumps required to minimum number of jumps required to minimum number of jumps required to reach the last index so what does this reach the last index so what does this reach the last index so what does this actually mean let us look at one of the actually mean let us look at one of the actually mean let us look at one of the test cases so for our first test is my test cases so for our first test is my test cases so for our first test is my array looks like this it simply means array looks like this it simply means array looks like this it simply means that you have some kind of a staircase that you have some kind of a staircase that you have some kind of a staircase and you're standing over here now you and you're standing over here now you and you're standing over here now you have to reach the very last index have to reach the very last index have to reach the very last index and what is the condition each of these and what is the condition each of these and what is the condition each of these elements they are telling me what if the elements they are telling me what if the elements they are telling me what if the maximum jump you can make so from this maximum jump you can make so from this maximum jump you can make so from this position either you can jump one place position either you can jump one place position either you can jump one place or you can jump two places right or you can jump two places right or you can jump two places right so how can you reach the very last index so how can you reach the very last index so how can you reach the very last index one scenario could be that okay I make one scenario could be that okay I make one scenario could be that okay I make one jump from over here right now I am one jump from over here right now I am one jump from over here right now I am at this position and now I can make a at this position and now I can make a at this position and now I can make a maximum of three jumps right so either I maximum of three jumps right so either I maximum of three jumps right so either I go here or I do this or I do this go here or I do this or I do this go here or I do this or I do this my best possible condition is if I take my best possible condition is if I take my best possible condition is if I take three jumps from the second staircase three jumps from the second staircase three jumps from the second staircase right then I will reach the last index right then I will reach the last index right then I will reach the last index so what did I do I made one jump over so what did I do I made one jump over so what did I do I made one jump over here and then one jump like this here and then one jump like this here and then one jump like this so I did a total of two jumps right so so I did a total of two jumps right so so I did a total of two jumps right so this is one case there are other wave this is one case there are other wave this is one case there are other wave also you can reach the last index for also you can reach the last index for also you can reach the last index for example one situation could be I make example one situation could be I make example one situation could be I make two jumps from over here and now I can two jumps from over here and now I can two jumps from over here and now I can just make one jump of one step so I will just make one jump of one step so I will just make one jump of one step so I will land here once again I can only make one land here once again I can only make one land here once again I can only make one jump so I will make one more jump jump so I will make one more jump jump so I will make one more jump so this way I took a total of three so this way I took a total of three so this way I took a total of three jumps correct so out of all of such jumps correct so out of all of such jumps correct so out of all of such different combinations the minimum jumps different combinations the minimum jumps different combinations the minimum jumps will come out to be two that is when you will come out to be two that is when you will come out to be two that is when you take one jump like this and the second take one jump like this and the second take one jump like this and the second jump like this jump like this jump like this so for the first test case your answer so for the first test case your answer so for the first test case your answer will be 2. similarly let us look at the will be 2. similarly let us look at the will be 2. similarly let us look at the second test case and it is a much bigger second test case and it is a much bigger second test case and it is a much bigger array this simply means that there will array this simply means that there will array this simply means that there will be a lot of different combinations just be a lot of different combinations just be a lot of different combinations just think about it if I'm at the first step think about it if I'm at the first step think about it if I'm at the first step right I can take a maximum of two jumps right I can take a maximum of two jumps right I can take a maximum of two jumps so what happens if I take two jumps I so what happens if I take two jumps I so what happens if I take two jumps I reach here then I can only take one step reach here then I can only take one step reach here then I can only take one step I make one more jump now I can make two I make one more jump now I can make two I make one more jump now I can make two let us say I make two one more again and let us say I make two one more again and let us say I make two one more again and then I will reach over here so you see I then I will reach over here so you see I then I will reach over here so you see I am taking so many jumps am taking so many jumps am taking so many jumps the best solution it will come when I am the best solution it will come when I am the best solution it will come when I am standing over here and I make one jump standing over here and I make one jump standing over here and I make one jump over here over here over here now I have a maximum of four steps right now I have a maximum of four steps right now I have a maximum of four steps right instead of 4 just take three jumps so instead of 4 just take three jumps so instead of 4 just take three jumps so you will land over here you will land over here you will land over here and this time once again you can take and this time once again you can take and this time once again you can take three jumps so take this jump and you three jumps so take this jump and you three jumps so take this jump and you reach over here so how many total jumps reach over here so how many total jumps reach over here so how many total jumps did you take you took a total of three did you take you took a total of three did you take you took a total of three jumps correct so for your second test jumps correct so for your second test jumps correct so for your second test case three will be your answer case three will be your answer case three will be your answer so basically you will have so many so basically you will have so many so basically you will have so many different combinations how you can reach different combinations how you can reach different combinations how you can reach the last index and it is guaranteed that the last index and it is guaranteed that the last index and it is guaranteed that you will be able to reach the last index you will be able to reach the last index you will be able to reach the last index in some way or the other you just have in some way or the other you just have in some way or the other you just have to tell me what is the minimum number of to tell me what is the minimum number of to tell me what is the minimum number of jumps required so if you feel that now jumps required so if you feel that now jumps required so if you feel that now this problem statement is even clear to this problem statement is even clear to this problem statement is even clear to you feel free to first try it out on you feel free to first try it out on you feel free to first try it out on your own otherwise let us dive into the your own otherwise let us dive into the your own otherwise let us dive into the solution solution solution let us start understanding the problem let us start understanding the problem let us start understanding the problem even more the most naive way and the even more the most naive way and the even more the most naive way and the Brute Force approach will be that you Brute Force approach will be that you Brute Force approach will be that you find out all the different combinations find out all the different combinations find out all the different combinations so one approach will be two four three so one approach will be two four three so one approach will be two four three and then two the other approach could be and then two the other approach could be and then two the other approach could be two one two one one again one again and two one two one one again one again and two one two one one again one again and then two and then similarly you will then two and then similarly you will then two and then similarly you will have so many different combinations of have so many different combinations of have so many different combinations of how you can reach the very end correct how you can reach the very end correct how you can reach the very end correct you just find out all of them and then you just find out all of them and then you just find out all of them and then determine that hey this is the minimum determine that hey this is the minimum determine that hey this is the minimum number of jumps required you can already number of jumps required you can already number of jumps required you can already see that it will take up a lot of time see that it will take up a lot of time see that it will take up a lot of time and it is not a correct solution and it is not a correct solution and it is not a correct solution so definitely you will want to improve so definitely you will want to improve so definitely you will want to improve so you try to think okay what other so you try to think okay what other so you try to think okay what other information do I have available information do I have available information do I have available since it is an array you also know all since it is an array you also know all since it is an array you also know all of these indices right so the first of these indices right so the first of these indices right so the first element is at zeroth index and the last element is at zeroth index and the last element is at zeroth index and the last element is at seventh index element is at seventh index element is at seventh index somehow you have to reach this last somehow you have to reach this last somehow you have to reach this last index 7 correct so you can try to index 7 correct so you can try to index 7 correct so you can try to approach this problem in a recursive way approach this problem in a recursive way approach this problem in a recursive way what happens you start at the first what happens you start at the first what happens you start at the first index that is zero correct and now how index that is zero correct and now how index that is zero correct and now how many waves you can jump you can jump a many waves you can jump you can jump a many waves you can jump you can jump a total of two ways correct total of two ways correct total of two ways correct either you will make one jump or you either you will make one jump or you either you will make one jump or you will make two jumps right will make two jumps right will make two jumps right so if you make one jump where do you so if you make one jump where do you so if you make one jump where do you land you land at four right or the first land you land at four right or the first land you land at four right or the first index index index if you make two jumps so where do you if you make two jumps so where do you if you make two jumps so where do you land you land at the second index land you land at the second index land you land at the second index now once again from both of these now once again from both of these now once again from both of these positions you can make further jumps the positions you can make further jumps the positions you can make further jumps the first index points at the element four first index points at the element four first index points at the element four that means from this position I can make that means from this position I can make that means from this position I can make four different jumps four different jumps four different jumps and with each of these jumps where do I and with each of these jumps where do I and with each of these jumps where do I land I will land at all of these four land I will land at all of these four land I will land at all of these four indices correct similarly from the indices correct similarly from the indices correct similarly from the second position how many jumps you can second position how many jumps you can second position how many jumps you can make you can only make one jump make you can only make one jump make you can only make one jump and where does this land you it lands and where does this land you it lands and where does this land you it lands you at the next position and that is you at the next position and that is you at the next position and that is position number three position number three position number three so once again what will you do now you so once again what will you do now you so once again what will you do now you have all these four positions and then have all these four positions and then have all these four positions and then you will try to see okay what can I do you will try to see okay what can I do you will try to see okay what can I do from this position too you can just make from this position too you can just make from this position too you can just make one jump one jump one jump what else you can do from this position what else you can do from this position what else you can do from this position 3 you can make two jumps what can you do 3 you can make two jumps what can you do 3 you can make two jumps what can you do from your next provision that is four from your next provision that is four from your next provision that is four you can make a total of three jumps you can make a total of three jumps you can make a total of three jumps so if you try to analyze what are we so if you try to analyze what are we so if you try to analyze what are we doing over here at every instance we are doing over here at every instance we are doing over here at every instance we are trying to determine okay where can we trying to determine okay where can we trying to determine okay where can we reach and if you see correctly this is reach and if you see correctly this is reach and if you see correctly this is kind of a recursive property right kind of a recursive property right kind of a recursive property right because what will happen next you because what will happen next you because what will happen next you already evaluated what happens at already evaluated what happens at already evaluated what happens at position number two position number two position number two and at this position you will find this and at this position you will find this and at this position you will find this exact same tree so this is a recursive exact same tree so this is a recursive exact same tree so this is a recursive property and you will keep on expanding property and you will keep on expanding property and you will keep on expanding the tree ultimately you have to reach the tree ultimately you have to reach the tree ultimately you have to reach position seven right as soon as you position seven right as soon as you position seven right as soon as you reach this last index you've talked and reach this last index you've talked and reach this last index you've talked and you determine okay what were the jumps you determine okay what were the jumps you determine okay what were the jumps needed so this was one jump needed so this was one jump needed so this was one jump then a second jump and then a third jump then a second jump and then a third jump then a second jump and then a third jump so in a total of three jumps you were so in a total of three jumps you were so in a total of three jumps you were able to reach the very last Index right able to reach the very last Index right able to reach the very last Index right so this approach is in fact correct and so this approach is in fact correct and so this approach is in fact correct and it will also give you a correct answer it will also give you a correct answer it will also give you a correct answer every time but it is so much time taking every time but it is so much time taking every time but it is so much time taking and it can become really complex if you and it can become really complex if you and it can become really complex if you try to understand this recursion if you try to understand this recursion if you try to understand this recursion if you want to optimize it what you can do is want to optimize it what you can do is want to optimize it what you can do is you can try to memorize all of these you can try to memorize all of these you can try to memorize all of these results for example you can just try to results for example you can just try to results for example you can just try to store somewhere that okay if I'm at store somewhere that okay if I'm at store somewhere that okay if I'm at position 2 what is the jumps required if position 2 what is the jumps required if position 2 what is the jumps required if I'm at provision 3 what is the minimum I'm at provision 3 what is the minimum I'm at provision 3 what is the minimum number of jumps required that way you number of jumps required that way you number of jumps required that way you don't have to solve for all of these don't have to solve for all of these don't have to solve for all of these separate conditions this will be dynamic separate conditions this will be dynamic separate conditions this will be dynamic programming and once again it will take programming and once again it will take programming and once again it will take up a lot of time up a lot of time up a lot of time so neither of these approaches is gonna so neither of these approaches is gonna so neither of these approaches is gonna work work work so we can rule out both of these so we can rule out both of these so we can rule out both of these techniques and then try a greedy techniques and then try a greedy techniques and then try a greedy approach approach approach once again I have my sample array and once again I have my sample array and once again I have my sample array and let us say I am standing over here right let us say I am standing over here right let us say I am standing over here right so when you're solving problems with a so when you're solving problems with a so when you're solving problems with a greedy approach you have to decide okay greedy approach you have to decide okay greedy approach you have to decide okay what will be your grid criteria what will be your grid criteria what will be your grid criteria I can say that okay I am being greedy so I can say that okay I am being greedy so I can say that okay I am being greedy so I will try to take the maximum amount of I will try to take the maximum amount of I will try to take the maximum amount of jump possible Right what will happen jump possible Right what will happen jump possible Right what will happen then then then you are currently at this position and you are currently at this position and you are currently at this position and you take a jump of two you take a jump of two you take a jump of two where did you reach one where did you reach one where did you reach one once again you take a maximum jump and once again you take a maximum jump and once again you take a maximum jump and you reach 2. you again take a maximum you reach 2. you again take a maximum you reach 2. you again take a maximum jump possible jump possible jump possible your reach over here your reach over here your reach over here then here and then at the very end right then here and then at the very end right then here and then at the very end right but you realize hey I jumped so many but you realize hey I jumped so many but you realize hey I jumped so many times and certainly this is not a times and certainly this is not a times and certainly this is not a correct grid criteria right correct grid criteria right correct grid criteria right so let us go back to the start position so let us go back to the start position so let us go back to the start position and think of something else and think of something else and think of something else right now you are at the very start right now you are at the very start right now you are at the very start position correct so this is the only position correct so this is the only position correct so this is the only element available to you this is your element available to you this is your element available to you this is your window you can only choose to decide window you can only choose to decide window you can only choose to decide from two jumps either you make one jump from two jumps either you make one jump from two jumps either you make one jump or you make two jumps right that is all or you make two jumps right that is all or you make two jumps right that is all you can do right now you can do right now you can do right now so what I can say is if I am at the so what I can say is if I am at the so what I can say is if I am at the starting position starting position starting position what if the far theft I can go what if the far theft I can go what if the far theft I can go the far left I can go if 2 right the far left I can go if 2 right the far left I can go if 2 right so I just make a marker and currently I so I just make a marker and currently I so I just make a marker and currently I am saying that okay if I am over here am saying that okay if I am over here am saying that okay if I am over here then this is the maximum I can reach then this is the maximum I can reach then this is the maximum I can reach right right right so what if this telling you if you jump so what if this telling you if you jump so what if this telling you if you jump from the position that you are standing from the position that you are standing from the position that you are standing how far you can go you can only go far how far you can go you can only go far how far you can go you can only go far up till this point right up till this point right up till this point right so I did my first jump and for the so I did my first jump and for the so I did my first jump and for the second jump this is my only window I can second jump this is my only window I can second jump this is my only window I can only choose element from this second only choose element from this second only choose element from this second window right I cannot choose any other window right I cannot choose any other window right I cannot choose any other elements so this tells me that okay I elements so this tells me that okay I elements so this tells me that okay I made one jump but right now I have not made one jump but right now I have not made one jump but right now I have not divided okay where am I jumping from divided okay where am I jumping from divided okay where am I jumping from next next next right now I just know that if I make my right now I just know that if I make my right now I just know that if I make my first jump this is the window that I first jump this is the window that I first jump this is the window that I will land correct now follow step by will land correct now follow step by will land correct now follow step by step once again my grid criteria if step once again my grid criteria if step once again my grid criteria if from all of my available options where from all of my available options where from all of my available options where can I jump the maximum right can I jump the maximum right can I jump the maximum right so if I am at element number four what so if I am at element number four what so if I am at element number four what is the maximum jump I can make I can is the maximum jump I can make I can is the maximum jump I can make I can make a jump of 4 and then where will I make a jump of 4 and then where will I make a jump of 4 and then where will I land I will land at this particular land I will land at this particular land I will land at this particular Index right Index right Index right so I can safely say that I can move my so I can safely say that I can move my so I can safely say that I can move my flag over here flag over here flag over here because I know for a fact that if I will because I know for a fact that if I will because I know for a fact that if I will choose an element from this window then choose an element from this window then choose an element from this window then this is the farthest I can reach right this is the farthest I can reach right this is the farthest I can reach right but you have to explore all of the other but you have to explore all of the other but you have to explore all of the other elements as well so you decide that okay elements as well so you decide that okay elements as well so you decide that okay what if if I jump from this next element what if if I jump from this next element what if if I jump from this next element how far you can go how far you can go how far you can go you can only make one jump right and you can only make one jump right and you can only make one jump right and then you will land at this index then you will land at this index then you will land at this index so either you can reach this position or so either you can reach this position or so either you can reach this position or you can reach this position what is the you can reach this position what is the you can reach this position what is the far test this is the farthest so that is far test this is the farthest so that is far test this is the farthest so that is why I have updated my maximum flag up why I have updated my maximum flag up why I have updated my maximum flag up till this point till this point till this point so out of this window you have so out of this window you have so out of this window you have determined that I will reach a maximum determined that I will reach a maximum determined that I will reach a maximum of this point correct of this point correct of this point correct so this tells me that in two jumps this so this tells me that in two jumps this so this tells me that in two jumps this is the farthest I can go so this gives is the farthest I can go so this gives is the farthest I can go so this gives you a window for your third jump you a window for your third jump you a window for your third jump basically you covered two jumps and now basically you covered two jumps and now basically you covered two jumps and now you have to decide okay where do I go you have to decide okay where do I go you have to decide okay where do I go next next next once again you will apply the same once again you will apply the same once again you will apply the same approach you see that okay what if the approach you see that okay what if the approach you see that okay what if the file depth I can go from this index you file depth I can go from this index you file depth I can go from this index you can only make two jumps right so I will can only make two jumps right so I will can only make two jumps right so I will reach here this is already available so reach here this is already available so reach here this is already available so you don't have to update it where can you don't have to update it where can you don't have to update it where can you reach if you choose your next jump you reach if you choose your next jump you reach if you choose your next jump from this index you can make a jump of from this index you can make a jump of from this index you can make a jump of three right so you can reach all the way three right so you can reach all the way three right so you can reach all the way to the very end right so what I do is I to the very end right so what I do is I to the very end right so what I do is I update my flag and I move it over here update my flag and I move it over here update my flag and I move it over here technically you can just stop over here technically you can just stop over here technically you can just stop over here because you know that hey I have reached because you know that hey I have reached because you know that hey I have reached the end but algorithmically you will the end but algorithmically you will the end but algorithmically you will want to explore all of these other want to explore all of these other want to explore all of these other indices as well so where can you go from indices as well so where can you go from indices as well so where can you go from the next index you can just go over here the next index you can just go over here the next index you can just go over here so out of all the three values either so out of all the three values either so out of all the three values either here either here or here the farthest is here either here or here the farthest is here either here or here the farthest is this Index right so I update my farthest this Index right so I update my farthest this Index right so I update my farthest index to this particular Index right index to this particular Index right index to this particular Index right and as soon as you update this for this and as soon as you update this for this and as soon as you update this for this index to your last index that is where index to your last index that is where index to your last index that is where you stop and you can say that hey this you stop and you can say that hey this you stop and you can say that hey this was the minimum jumps required so how was the minimum jumps required so how was the minimum jumps required so how many jumps did you make this was the many jumps did you make this was the many jumps did you make this was the first Jump Then This of the second jump first Jump Then This of the second jump first Jump Then This of the second jump and then this is the third jump right so and then this is the third jump right so and then this is the third jump right so the total number of jumps required is 3 the total number of jumps required is 3 the total number of jumps required is 3 and with just a finger scan and being and with just a finger scan and being and with just a finger scan and being greedy you were able to determine an greedy you were able to determine an greedy you were able to determine an optimal solution your greed criteria was optimal solution your greed criteria was optimal solution your greed criteria was that okay out of all of the available that okay out of all of the available that okay out of all of the available options what is the maximum coverage I options what is the maximum coverage I options what is the maximum coverage I can get and that led you to a optimal can get and that led you to a optimal can get and that led you to a optimal answer answer answer now let us quickly do a dry run of the now let us quickly do a dry run of the now let us quickly do a dry run of the code and see how it works in action on code and see how it works in action on code and see how it works in action on the left side of your screen you have the left side of your screen you have the left side of your screen you have the actual code to implement the the actual code to implement the the actual code to implement the solution and on the right once again I solution and on the right once again I solution and on the right once again I have an array that is passed in as an have an array that is passed in as an have an array that is passed in as an input parameter to the function jump and input parameter to the function jump and input parameter to the function jump and I have also mentioned all of these I have also mentioned all of these I have also mentioned all of these indices of the array and they will be indices of the array and they will be indices of the array and they will be helpful starting off with the dry run we helpful starting off with the dry run we helpful starting off with the dry run we initialize a few things so first of all initialize a few things so first of all initialize a few things so first of all total jumps this is gonna store how many total jumps this is gonna store how many total jumps this is gonna store how many jumps are required and right now it is jumps are required and right now it is jumps are required and right now it is initialized to zero the next thing we initialized to zero the next thing we initialized to zero the next thing we initialize is the destination that what initialize is the destination that what initialize is the destination that what is the last index that we have to reach is the last index that we have to reach is the last index that we have to reach and that will certainly be the last and that will certainly be the last and that will certainly be the last Index right that is seven so my Index right that is seven so my Index right that is seven so my destination is 7 and then we explore two destination is 7 and then we explore two destination is 7 and then we explore two more variables that is coverage that more variables that is coverage that more variables that is coverage that will tell me that okay this is how far I will tell me that okay this is how far I will tell me that okay this is how far I can go and last jump index will tell me can go and last jump index will tell me can go and last jump index will tell me that hey this was the point where I that hey this was the point where I that hey this was the point where I could reach correct so right now both of could reach correct so right now both of could reach correct so right now both of these values are 0 because currently I these values are 0 because currently I these values are 0 because currently I am just standing over here right and I am just standing over here right and I am just standing over here right and I don't have any coverage as we move ahead don't have any coverage as we move ahead don't have any coverage as we move ahead first of all we have a base case that if first of all we have a base case that if first of all we have a base case that if your array just have a single element your array just have a single element your array just have a single element then that is the final element itself then that is the final element itself then that is the final element itself right you don't have to jump anywhere so right you don't have to jump anywhere so right you don't have to jump anywhere so you simply return a zero now moving on you simply return a zero now moving on you simply return a zero now moving on with our for Loop and that is the greedy with our for Loop and that is the greedy with our for Loop and that is the greedy strategy we will try to extend our strategy we will try to extend our strategy we will try to extend our coverage as far as possible we start coverage as far as possible we start coverage as far as possible we start from the first element and then go all from the first element and then go all from the first element and then go all the way up to the very end and what do the way up to the very end and what do the way up to the very end and what do we do in this Loop first of all we try we do in this Loop first of all we try we do in this Loop first of all we try to update our coverage so the coverage to update our coverage so the coverage to update our coverage so the coverage will be the maximum value of current will be the maximum value of current will be the maximum value of current value of coverage that you have and value of coverage that you have and value of coverage that you have and wherever you are standing so I am wherever you are standing so I am wherever you are standing so I am standing at position 2 and the current standing at position 2 and the current standing at position 2 and the current value is 0. for what if the maximum value is 0. for what if the maximum value is 0. for what if the maximum coverage that will be current element coverage that will be current element coverage that will be current element plus 2 right that is exactly what we are plus 2 right that is exactly what we are plus 2 right that is exactly what we are doing over here so I update my coverage doing over here so I update my coverage doing over here so I update my coverage and now coverage F2 that is telling me and now coverage F2 that is telling me and now coverage F2 that is telling me that hey this is the farthest I can that hey this is the farthest I can that hey this is the farthest I can reach in the next if condition we check reach in the next if condition we check reach in the next if condition we check if we have traversed through all of our if we have traversed through all of our if we have traversed through all of our available options when you just started available options when you just started available options when you just started over here the only option available to over here the only option available to over here the only option available to you was just this first index that is you was just this first index that is you was just this first index that is zero right so I is currently equal to zero right so I is currently equal to zero right so I is currently equal to this last jump Index right so what do this last jump Index right so what do this last jump Index right so what do you do you will first update your last you do you will first update your last you do you will first update your last jump index and that is equal to coverage jump index and that is equal to coverage jump index and that is equal to coverage because we have determined that this is because we have determined that this is because we have determined that this is the maximum we can go right so once the maximum we can go right so once the maximum we can go right so once again in our next iteration we will try again in our next iteration we will try again in our next iteration we will try all of these possibilities and basically all of these possibilities and basically all of these possibilities and basically we have extended our window what we can we have extended our window what we can we have extended our window what we can explore and this certainly means that we explore and this certainly means that we explore and this certainly means that we made our first jump right so we do total made our first jump right so we do total made our first jump right so we do total jumps plus plus now we check have we jumps plus plus now we check have we jumps plus plus now we check have we already reached the destination no right already reached the destination no right already reached the destination no right so this Loop will now run again and what so this Loop will now run again and what so this Loop will now run again and what do you do now once again you will try to do you do now once again you will try to do you do now once again you will try to update your coverage currently I am at update your coverage currently I am at update your coverage currently I am at this first element right so I check if this first element right so I check if this first element right so I check if my coverage greater than where I can my coverage greater than where I can my coverage greater than where I can reach right so the value of coverage of reach right so the value of coverage of reach right so the value of coverage of 2 right now but I plus nums of I this 2 right now but I plus nums of I this 2 right now but I plus nums of I this will land me at this next position will land me at this next position will land me at this next position this is greater than coverage right so I this is greater than coverage right so I this is greater than coverage right so I will update my value of coverage will update my value of coverage will update my value of coverage basically I am just updating my window basically I am just updating my window basically I am just updating my window right I know that I can travel all the right I know that I can travel all the right I know that I can travel all the way up till here check this if condition way up till here check this if condition way up till here check this if condition now you are checking if I is equal to now you are checking if I is equal to now you are checking if I is equal to the last index I is not equal to the the last index I is not equal to the the last index I is not equal to the last jump index that means I have not last jump index that means I have not last jump index that means I have not explored my window completely so we explored my window completely so we explored my window completely so we ignore this and this Loop will now run ignore this and this Loop will now run ignore this and this Loop will now run again the value of I updates and once again the value of I updates and once again the value of I updates and once again we will try to update our coverage again we will try to update our coverage again we will try to update our coverage what do you see the value of coverage is what do you see the value of coverage is what do you see the value of coverage is 5 and from this position what if the 5 and from this position what if the 5 and from this position what if the maximum index that you can reach that is maximum index that you can reach that is maximum index that you can reach that is current index plus this value so I can current index plus this value so I can current index plus this value so I can only reach 3 5 is already greater so we only reach 3 5 is already greater so we only reach 3 5 is already greater so we don't update it what happens in the if don't update it what happens in the if don't update it what happens in the if Loop now I now equals to this last jump Loop now I now equals to this last jump Loop now I now equals to this last jump index that means I have covered my index that means I have covered my index that means I have covered my entire window this means that I have entire window this means that I have entire window this means that I have made one more jump and we will update made one more jump and we will update made one more jump and we will update our total jumps at the same time I have our total jumps at the same time I have our total jumps at the same time I have updated my value of last jump index to updated my value of last jump index to updated my value of last jump index to coverage this simply means that this is coverage this simply means that this is coverage this simply means that this is my next window my next window my next window up till the an index 5 so once again up till the an index 5 so once again up till the an index 5 so once again this Loop will run and you will try to this Loop will run and you will try to this Loop will run and you will try to update the coverage for all of these update the coverage for all of these update the coverage for all of these three new elements you will try to three new elements you will try to three new elements you will try to update these values and check at every update these values and check at every update these values and check at every moment if your coverage is equal to or moment if your coverage is equal to or moment if your coverage is equal to or greater than the destination at any greater than the destination at any greater than the destination at any point if you are able to reach the point if you are able to reach the point if you are able to reach the destination just simply return the total destination just simply return the total destination just simply return the total number of jumps otherwise this Loop will number of jumps otherwise this Loop will number of jumps otherwise this Loop will complete and then at the very end this complete and then at the very end this complete and then at the very end this will be returned as your answer the time will be returned as your answer the time will be returned as your answer the time complexity of this solution turns out to complexity of this solution turns out to complexity of this solution turns out to be order of n because you only do one be order of n because you only do one be order of n because you only do one iteration of the entire array and the iteration of the entire array and the iteration of the entire array and the space complexity of the solution is space complexity of the solution is space complexity of the solution is order of 1 because you do not need any order of 1 because you do not need any order of 1 because you do not need any extra space to arrive at your solution I extra space to arrive at your solution I extra space to arrive at your solution I hope I is able to simplify the problem hope I is able to simplify the problem hope I is able to simplify the problem and its solution for you as for my final and its solution for you as for my final and its solution for you as for my final thoughts I just want to say that thoughts I just want to say that thoughts I just want to say that whenever you decide that okay I will whenever you decide that okay I will whenever you decide that okay I will solve this problem using a greedy solve this problem using a greedy solve this problem using a greedy approach always first prove out the approach always first prove out the approach always first prove out the interviewer that a greedy approach will interviewer that a greedy approach will interviewer that a greedy approach will give you the correct answer and an give you the correct answer and an give you the correct answer and an optimal solution optimal solution optimal solution if you choose the incorrect grid if you choose the incorrect grid if you choose the incorrect grid criteria that can lead you to an criteria that can lead you to an criteria that can lead you to an incorrect answer think about it if you incorrect answer think about it if you incorrect answer think about it if you just choose your number based upon how just choose your number based upon how just choose your number based upon how high it is then it is not necessary that high it is then it is not necessary that high it is then it is not necessary that you will take the minimum number of you will take the minimum number of you will take the minimum number of jumps so always find your grid criteria jumps so always find your grid criteria jumps so always find your grid criteria correctly correctly correctly so by going through this problem did you so by going through this problem did you so by going through this problem did you have any doubts or have you seen any have any doubts or have you seen any have any doubts or have you seen any other such problems which were on a other such problems which were on a other such problems which were on a similar greed criteria tell me similar greed criteria tell me similar greed criteria tell me everything in the comment section below everything in the comment section below everything in the comment section below it will become a nice collection of all it will become a nice collection of all it will become a nice collection of all such similar problems and it will be such similar problems and it will be such similar problems and it will be helpful for any of us as a reminder if helpful for any of us as a reminder if helpful for any of us as a reminder if you found this video helpful please do you found this video helpful please do you found this video helpful please do consider subscribing to my channel and consider subscribing to my channel and consider subscribing to my channel and share this video with your friends this share this video with your friends this share this video with your friends this motivates me to make more and more such motivates me to make more and more such motivates me to make more and more such videos where I can simplify programming videos where I can simplify programming videos where I can simplify programming for you also a huge shout out to all the for you also a huge shout out to all the for you also a huge shout out to all the members who support my channel it really members who support my channel it really members who support my channel it really keeps me motivated until next time see keeps me motivated until next time see keeps me motivated until next time see ya",
+  "segments": [
+    {
+      "start": 2.629,
+      "duration": 0,
+      "text": "in the first problem Jump game one you"
+    },
+    {
+      "start": 2.639,
+      "duration": 0,
+      "text": "in the first problem Jump game one you are given an array and you just have to"
+    },
+    {
+      "start": 4.789,
+      "duration": 0,
+      "text": "are given an array and you just have to"
+    },
+    {
+      "start": 4.799,
+      "duration": 0,
+      "text": "are given an array and you just have to determine if you can reach the very end"
+    },
+    {
+      "start": 6.59,
+      "duration": 0,
+      "text": "determine if you can reach the very end"
+    },
+    {
+      "start": 6.6,
+      "duration": 0,
+      "text": "determine if you can reach the very end or not correct"
+    },
+    {
+      "start": 8.15,
+      "duration": 0,
+      "text": "or not correct"
+    },
+    {
+      "start": 8.16,
+      "duration": 0,
+      "text": "or not correct this problem is almost similar you are"
+    },
+    {
+      "start": 10.97,
+      "duration": 0,
+      "text": "this problem is almost similar you are"
+    },
+    {
+      "start": 10.98,
+      "duration": 0,
+      "text": "this problem is almost similar you are given a certain scenario and it is"
+    },
+    {
+      "start": 13.43,
+      "duration": 0,
+      "text": "given a certain scenario and it is"
+    },
+    {
+      "start": 13.44,
+      "duration": 0,
+      "text": "given a certain scenario and it is guaranteed that you can reach the very"
+    },
+    {
+      "start": 15.829,
+      "duration": 0,
+      "text": "guaranteed that you can reach the very"
+    },
+    {
+      "start": 15.839,
+      "duration": 0,
+      "text": "guaranteed that you can reach the very end you just have to tell me what is the"
+    },
+    {
+      "start": 18.89,
+      "duration": 0,
+      "text": "end you just have to tell me what is the"
+    },
+    {
+      "start": 18.9,
+      "duration": 0,
+      "text": "end you just have to tell me what is the minimum number of jumps required so that"
+    },
+    {
+      "start": 21.17,
+      "duration": 0,
+      "text": "minimum number of jumps required so that"
+    },
+    {
+      "start": 21.18,
+      "duration": 0,
+      "text": "minimum number of jumps required so that you can start at the beginning and reach"
+    },
+    {
+      "start": 22.97,
+      "duration": 0,
+      "text": "you can start at the beginning and reach"
+    },
+    {
+      "start": 22.98,
+      "duration": 0,
+      "text": "you can start at the beginning and reach the very end"
+    },
+    {
+      "start": 23.99,
+      "duration": 0,
+      "text": "the very end"
+    },
+    {
+      "start": 24.0,
+      "duration": 0,
+      "text": "the very end so the solution will differ a little bit"
+    },
+    {
+      "start": 26.21,
+      "duration": 0,
+      "text": "so the solution will differ a little bit"
+    },
+    {
+      "start": 26.22,
+      "duration": 0,
+      "text": "so the solution will differ a little bit from the original approach let's see"
+    },
+    {
+      "start": 28.13,
+      "duration": 0,
+      "text": "from the original approach let's see"
+    },
+    {
+      "start": 28.14,
+      "duration": 0,
+      "text": "from the original approach let's see what we can do about it Hello friends"
+    },
+    {
+      "start": 29.75,
+      "duration": 0,
+      "text": "what we can do about it Hello friends"
+    },
+    {
+      "start": 29.76,
+      "duration": 0,
+      "text": "what we can do about it Hello friends welcome back to my channel first I will"
+    },
+    {
+      "start": 32.389,
+      "duration": 0,
+      "text": "welcome back to my channel first I will"
+    },
+    {
+      "start": 32.399,
+      "duration": 0,
+      "text": "welcome back to my channel first I will explain you the problem statement and we"
+    },
+    {
+      "start": 34.01,
+      "duration": 0,
+      "text": "explain you the problem statement and we"
+    },
+    {
+      "start": 34.02,
+      "duration": 0,
+      "text": "explain you the problem statement and we look at some practice cases going"
+    },
+    {
+      "start": 36.049,
+      "duration": 0,
+      "text": "look at some practice cases going"
+    },
+    {
+      "start": 36.059,
+      "duration": 0,
+      "text": "look at some practice cases going forward we will see The Brute Force"
+    },
+    {
+      "start": 37.549,
+      "duration": 0,
+      "text": "forward we will see The Brute Force"
+    },
+    {
+      "start": 37.559,
+      "duration": 0,
+      "text": "forward we will see The Brute Force approach Dynamic approach recursive"
+    },
+    {
+      "start": 39.17,
+      "duration": 0,
+      "text": "approach Dynamic approach recursive"
+    },
+    {
+      "start": 39.18,
+      "duration": 0,
+      "text": "approach Dynamic approach recursive approach and see why there's so much"
+    },
+    {
+      "start": 41.209,
+      "duration": 0,
+      "text": "approach and see why there's so much"
+    },
+    {
+      "start": 41.219,
+      "duration": 0,
+      "text": "approach and see why there's so much time taking"
+    },
+    {
+      "start": 42.17,
+      "duration": 0,
+      "text": "time taking"
+    },
+    {
+      "start": 42.18,
+      "duration": 0,
+      "text": "time taking going forward we will see a greedy"
+    },
+    {
+      "start": 44.389,
+      "duration": 0,
+      "text": "going forward we will see a greedy"
+    },
+    {
+      "start": 44.399,
+      "duration": 0,
+      "text": "going forward we will see a greedy approach and see why it is so efficient"
+    },
+    {
+      "start": 46.61,
+      "duration": 0,
+      "text": "approach and see why it is so efficient"
+    },
+    {
+      "start": 46.62,
+      "duration": 0,
+      "text": "approach and see why it is so efficient and so easy to use after that we will"
+    },
+    {
+      "start": 49.549,
+      "duration": 0,
+      "text": "and so easy to use after that we will"
+    },
+    {
+      "start": 49.559,
+      "duration": 0,
+      "text": "and so easy to use after that we will also do a dry run so that you can"
+    },
+    {
+      "start": 51.049,
+      "duration": 0,
+      "text": "also do a dry run so that you can"
+    },
+    {
+      "start": 51.059,
+      "duration": 0,
+      "text": "also do a dry run so that you can visualize how all of this is actually"
+    },
+    {
+      "start": 52.49,
+      "duration": 0,
+      "text": "visualize how all of this is actually"
+    },
+    {
+      "start": 52.5,
+      "duration": 0,
+      "text": "visualize how all of this is actually working in action without further Ado"
+    },
+    {
+      "start": 54.47,
+      "duration": 0,
+      "text": "working in action without further Ado"
+    },
+    {
+      "start": 54.48,
+      "duration": 0,
+      "text": "working in action without further Ado let's get started"
+    },
+    {
+      "start": 61.01,
+      "duration": 0,
+      "text": "first of all let's try to make sure that"
+    },
+    {
+      "start": 61.02,
+      "duration": 0,
+      "text": "first of all let's try to make sure that we are understanding the problem"
+    },
+    {
+      "start": 62.028999999999996,
+      "duration": 0,
+      "text": "we are understanding the problem"
+    },
+    {
+      "start": 62.039,
+      "duration": 0,
+      "text": "we are understanding the problem statement correctly in this problem you"
+    },
+    {
+      "start": 64.49,
+      "duration": 0,
+      "text": "statement correctly in this problem you"
+    },
+    {
+      "start": 64.5,
+      "duration": 0,
+      "text": "statement correctly in this problem you are given an array and each element"
+    },
+    {
+      "start": 66.77,
+      "duration": 0,
+      "text": "are given an array and each element"
+    },
+    {
+      "start": 66.78,
+      "duration": 0,
+      "text": "are given an array and each element represents the maximum jump possible"
+    },
+    {
+      "start": 69.469,
+      "duration": 0,
+      "text": "represents the maximum jump possible"
+    },
+    {
+      "start": 69.479,
+      "duration": 0,
+      "text": "represents the maximum jump possible from that particular index correct and"
+    },
+    {
+      "start": 72.53,
+      "duration": 0,
+      "text": "from that particular index correct and"
+    },
+    {
+      "start": 72.53999999999999,
+      "duration": 0,
+      "text": "from that particular index correct and then you just have to determine the"
+    },
+    {
+      "start": 74.75,
+      "duration": 0,
+      "text": "then you just have to determine the"
+    },
+    {
+      "start": 74.76,
+      "duration": 0,
+      "text": "then you just have to determine the minimum number of jumps required to"
+    },
+    {
+      "start": 76.91,
+      "duration": 0,
+      "text": "minimum number of jumps required to"
+    },
+    {
+      "start": 76.92,
+      "duration": 0,
+      "text": "minimum number of jumps required to reach the last index so what does this"
+    },
+    {
+      "start": 79.60900000000001,
+      "duration": 0,
+      "text": "reach the last index so what does this"
+    },
+    {
+      "start": 79.619,
+      "duration": 0,
+      "text": "reach the last index so what does this actually mean let us look at one of the"
+    },
+    {
+      "start": 81.649,
+      "duration": 0,
+      "text": "actually mean let us look at one of the"
+    },
+    {
+      "start": 81.65899999999999,
+      "duration": 0,
+      "text": "actually mean let us look at one of the test cases so for our first test is my"
+    },
+    {
+      "start": 84.469,
+      "duration": 0,
+      "text": "test cases so for our first test is my"
+    },
+    {
+      "start": 84.479,
+      "duration": 0,
+      "text": "test cases so for our first test is my array looks like this it simply means"
+    },
+    {
+      "start": 86.69,
+      "duration": 0,
+      "text": "array looks like this it simply means"
+    },
+    {
+      "start": 86.7,
+      "duration": 0,
+      "text": "array looks like this it simply means that you have some kind of a staircase"
+    },
+    {
+      "start": 88.67,
+      "duration": 0,
+      "text": "that you have some kind of a staircase"
+    },
+    {
+      "start": 88.68,
+      "duration": 0,
+      "text": "that you have some kind of a staircase and you're standing over here now you"
+    },
+    {
+      "start": 91.31,
+      "duration": 0,
+      "text": "and you're standing over here now you"
+    },
+    {
+      "start": 91.32,
+      "duration": 0,
+      "text": "and you're standing over here now you have to reach the very last index"
+    },
+    {
+      "start": 93.89,
+      "duration": 0,
+      "text": "have to reach the very last index"
+    },
+    {
+      "start": 93.9,
+      "duration": 0,
+      "text": "have to reach the very last index and what is the condition each of these"
+    },
+    {
+      "start": 96.22999999999999,
+      "duration": 0,
+      "text": "and what is the condition each of these"
+    },
+    {
+      "start": 96.24000000000001,
+      "duration": 0,
+      "text": "and what is the condition each of these elements they are telling me what if the"
+    },
+    {
+      "start": 98.929,
+      "duration": 0,
+      "text": "elements they are telling me what if the"
+    },
+    {
+      "start": 98.939,
+      "duration": 0,
+      "text": "elements they are telling me what if the maximum jump you can make so from this"
+    },
+    {
+      "start": 101.569,
+      "duration": 0,
+      "text": "maximum jump you can make so from this"
+    },
+    {
+      "start": 101.57900000000001,
+      "duration": 0,
+      "text": "maximum jump you can make so from this position either you can jump one place"
+    },
+    {
+      "start": 103.72999999999999,
+      "duration": 0,
+      "text": "position either you can jump one place"
+    },
+    {
+      "start": 103.74000000000001,
+      "duration": 0,
+      "text": "position either you can jump one place or you can jump two places right"
+    },
+    {
+      "start": 107.39,
+      "duration": 0,
+      "text": "or you can jump two places right"
+    },
+    {
+      "start": 107.4,
+      "duration": 0,
+      "text": "or you can jump two places right so how can you reach the very last index"
+    },
+    {
+      "start": 110.21000000000001,
+      "duration": 0,
+      "text": "so how can you reach the very last index"
+    },
+    {
+      "start": 110.22,
+      "duration": 0,
+      "text": "so how can you reach the very last index one scenario could be that okay I make"
+    },
+    {
+      "start": 113.03,
+      "duration": 0,
+      "text": "one scenario could be that okay I make"
+    },
+    {
+      "start": 113.03999999999999,
+      "duration": 0,
+      "text": "one scenario could be that okay I make one jump from over here right now I am"
+    },
+    {
+      "start": 115.969,
+      "duration": 0,
+      "text": "one jump from over here right now I am"
+    },
+    {
+      "start": 115.979,
+      "duration": 0,
+      "text": "one jump from over here right now I am at this position and now I can make a"
+    },
+    {
+      "start": 118.67,
+      "duration": 0,
+      "text": "at this position and now I can make a"
+    },
+    {
+      "start": 118.68,
+      "duration": 0,
+      "text": "at this position and now I can make a maximum of three jumps right so either I"
+    },
+    {
+      "start": 121.31,
+      "duration": 0,
+      "text": "maximum of three jumps right so either I"
+    },
+    {
+      "start": 121.32,
+      "duration": 0,
+      "text": "maximum of three jumps right so either I go here or I do this or I do this"
+    },
+    {
+      "start": 125.09,
+      "duration": 0,
+      "text": "go here or I do this or I do this"
+    },
+    {
+      "start": 125.1,
+      "duration": 0,
+      "text": "go here or I do this or I do this my best possible condition is if I take"
+    },
+    {
+      "start": 127.85,
+      "duration": 0,
+      "text": "my best possible condition is if I take"
+    },
+    {
+      "start": 127.86,
+      "duration": 0,
+      "text": "my best possible condition is if I take three jumps from the second staircase"
+    },
+    {
+      "start": 130.07,
+      "duration": 0,
+      "text": "three jumps from the second staircase"
+    },
+    {
+      "start": 130.08,
+      "duration": 0,
+      "text": "three jumps from the second staircase right then I will reach the last index"
+    },
+    {
+      "start": 133.72899999999998,
+      "duration": 0,
+      "text": "right then I will reach the last index"
+    },
+    {
+      "start": 133.739,
+      "duration": 0,
+      "text": "right then I will reach the last index so what did I do I made one jump over"
+    },
+    {
+      "start": 136.49,
+      "duration": 0,
+      "text": "so what did I do I made one jump over"
+    },
+    {
+      "start": 136.5,
+      "duration": 0,
+      "text": "so what did I do I made one jump over here and then one jump like this"
+    },
+    {
+      "start": 139.13,
+      "duration": 0,
+      "text": "here and then one jump like this"
+    },
+    {
+      "start": 139.14,
+      "duration": 0,
+      "text": "here and then one jump like this so I did a total of two jumps right so"
+    },
+    {
+      "start": 142.55,
+      "duration": 0,
+      "text": "so I did a total of two jumps right so"
+    },
+    {
+      "start": 142.56,
+      "duration": 0,
+      "text": "so I did a total of two jumps right so this is one case there are other wave"
+    },
+    {
+      "start": 145.43,
+      "duration": 0,
+      "text": "this is one case there are other wave"
+    },
+    {
+      "start": 145.44,
+      "duration": 0,
+      "text": "this is one case there are other wave also you can reach the last index for"
+    },
+    {
+      "start": 147.949,
+      "duration": 0,
+      "text": "also you can reach the last index for"
+    },
+    {
+      "start": 147.959,
+      "duration": 0,
+      "text": "also you can reach the last index for example one situation could be I make"
+    },
+    {
+      "start": 150.41,
+      "duration": 0,
+      "text": "example one situation could be I make"
+    },
+    {
+      "start": 150.42000000000002,
+      "duration": 0,
+      "text": "example one situation could be I make two jumps from over here and now I can"
+    },
+    {
+      "start": 152.869,
+      "duration": 0,
+      "text": "two jumps from over here and now I can"
+    },
+    {
+      "start": 152.879,
+      "duration": 0,
+      "text": "two jumps from over here and now I can just make one jump of one step so I will"
+    },
+    {
+      "start": 155.869,
+      "duration": 0,
+      "text": "just make one jump of one step so I will"
+    },
+    {
+      "start": 155.879,
+      "duration": 0,
+      "text": "just make one jump of one step so I will land here once again I can only make one"
+    },
+    {
+      "start": 158.57,
+      "duration": 0,
+      "text": "land here once again I can only make one"
+    },
+    {
+      "start": 158.57999999999998,
+      "duration": 0,
+      "text": "land here once again I can only make one jump so I will make one more jump"
+    },
+    {
+      "start": 160.85,
+      "duration": 0,
+      "text": "jump so I will make one more jump"
+    },
+    {
+      "start": 160.86,
+      "duration": 0,
+      "text": "jump so I will make one more jump so this way I took a total of three"
+    },
+    {
+      "start": 163.79,
+      "duration": 0,
+      "text": "so this way I took a total of three"
+    },
+    {
+      "start": 163.8,
+      "duration": 0,
+      "text": "so this way I took a total of three jumps correct so out of all of such"
+    },
+    {
+      "start": 166.72899999999998,
+      "duration": 0,
+      "text": "jumps correct so out of all of such"
+    },
+    {
+      "start": 166.739,
+      "duration": 0,
+      "text": "jumps correct so out of all of such different combinations the minimum jumps"
+    },
+    {
+      "start": 169.25,
+      "duration": 0,
+      "text": "different combinations the minimum jumps"
+    },
+    {
+      "start": 169.26,
+      "duration": 0,
+      "text": "different combinations the minimum jumps will come out to be two that is when you"
+    },
+    {
+      "start": 172.13,
+      "duration": 0,
+      "text": "will come out to be two that is when you"
+    },
+    {
+      "start": 172.14,
+      "duration": 0,
+      "text": "will come out to be two that is when you take one jump like this and the second"
+    },
+    {
+      "start": 174.17000000000002,
+      "duration": 0,
+      "text": "take one jump like this and the second"
+    },
+    {
+      "start": 174.18,
+      "duration": 0,
+      "text": "take one jump like this and the second jump like this"
+    },
+    {
+      "start": 175.49,
+      "duration": 0,
+      "text": "jump like this"
+    },
+    {
+      "start": 175.5,
+      "duration": 0,
+      "text": "jump like this so for the first test case your answer"
+    },
+    {
+      "start": 178.19,
+      "duration": 0,
+      "text": "so for the first test case your answer"
+    },
+    {
+      "start": 178.2,
+      "duration": 0,
+      "text": "so for the first test case your answer will be 2. similarly let us look at the"
+    },
+    {
+      "start": 181.07,
+      "duration": 0,
+      "text": "will be 2. similarly let us look at the"
+    },
+    {
+      "start": 181.08,
+      "duration": 0,
+      "text": "will be 2. similarly let us look at the second test case and it is a much bigger"
+    },
+    {
+      "start": 182.99,
+      "duration": 0,
+      "text": "second test case and it is a much bigger"
+    },
+    {
+      "start": 183.0,
+      "duration": 0,
+      "text": "second test case and it is a much bigger array this simply means that there will"
+    },
+    {
+      "start": 185.33,
+      "duration": 0,
+      "text": "array this simply means that there will"
+    },
+    {
+      "start": 185.34,
+      "duration": 0,
+      "text": "array this simply means that there will be a lot of different combinations just"
+    },
+    {
+      "start": 187.49,
+      "duration": 0,
+      "text": "be a lot of different combinations just"
+    },
+    {
+      "start": 187.5,
+      "duration": 0,
+      "text": "be a lot of different combinations just think about it if I'm at the first step"
+    },
+    {
+      "start": 189.83,
+      "duration": 0,
+      "text": "think about it if I'm at the first step"
+    },
+    {
+      "start": 189.84,
+      "duration": 0,
+      "text": "think about it if I'm at the first step right I can take a maximum of two jumps"
+    },
+    {
+      "start": 193.19,
+      "duration": 0,
+      "text": "right I can take a maximum of two jumps"
+    },
+    {
+      "start": 193.2,
+      "duration": 0,
+      "text": "right I can take a maximum of two jumps so what happens if I take two jumps I"
+    },
+    {
+      "start": 196.07,
+      "duration": 0,
+      "text": "so what happens if I take two jumps I"
+    },
+    {
+      "start": 196.07999999999998,
+      "duration": 0,
+      "text": "so what happens if I take two jumps I reach here then I can only take one step"
+    },
+    {
+      "start": 198.82999999999998,
+      "duration": 0,
+      "text": "reach here then I can only take one step"
+    },
+    {
+      "start": 198.84,
+      "duration": 0,
+      "text": "reach here then I can only take one step I make one more jump now I can make two"
+    },
+    {
+      "start": 201.82999999999998,
+      "duration": 0,
+      "text": "I make one more jump now I can make two"
+    },
+    {
+      "start": 201.84,
+      "duration": 0,
+      "text": "I make one more jump now I can make two let us say I make two one more again and"
+    },
+    {
+      "start": 204.82999999999998,
+      "duration": 0,
+      "text": "let us say I make two one more again and"
+    },
+    {
+      "start": 204.84,
+      "duration": 0,
+      "text": "let us say I make two one more again and then I will reach over here so you see I"
+    },
+    {
+      "start": 207.17000000000002,
+      "duration": 0,
+      "text": "then I will reach over here so you see I"
+    },
+    {
+      "start": 207.18,
+      "duration": 0,
+      "text": "then I will reach over here so you see I am taking so many jumps"
+    },
+    {
+      "start": 208.91,
+      "duration": 0,
+      "text": "am taking so many jumps"
+    },
+    {
+      "start": 208.92000000000002,
+      "duration": 0,
+      "text": "am taking so many jumps the best solution it will come when I am"
+    },
+    {
+      "start": 212.089,
+      "duration": 0,
+      "text": "the best solution it will come when I am"
+    },
+    {
+      "start": 212.099,
+      "duration": 0,
+      "text": "the best solution it will come when I am standing over here and I make one jump"
+    },
+    {
+      "start": 214.85,
+      "duration": 0,
+      "text": "standing over here and I make one jump"
+    },
+    {
+      "start": 214.86,
+      "duration": 0,
+      "text": "standing over here and I make one jump over here"
+    },
+    {
+      "start": 216.17000000000002,
+      "duration": 0,
+      "text": "over here"
+    },
+    {
+      "start": 216.18,
+      "duration": 0,
+      "text": "over here now I have a maximum of four steps right"
+    },
+    {
+      "start": 220.07,
+      "duration": 0,
+      "text": "now I have a maximum of four steps right"
+    },
+    {
+      "start": 220.07999999999998,
+      "duration": 0,
+      "text": "now I have a maximum of four steps right instead of 4 just take three jumps so"
+    },
+    {
+      "start": 223.49,
+      "duration": 0,
+      "text": "instead of 4 just take three jumps so"
+    },
+    {
+      "start": 223.5,
+      "duration": 0,
+      "text": "instead of 4 just take three jumps so you will land over here"
+    },
+    {
+      "start": 225.17000000000002,
+      "duration": 0,
+      "text": "you will land over here"
+    },
+    {
+      "start": 225.18,
+      "duration": 0,
+      "text": "you will land over here and this time once again you can take"
+    },
+    {
+      "start": 227.57,
+      "duration": 0,
+      "text": "and this time once again you can take"
+    },
+    {
+      "start": 227.57999999999998,
+      "duration": 0,
+      "text": "and this time once again you can take three jumps so take this jump and you"
+    },
+    {
+      "start": 230.32999999999998,
+      "duration": 0,
+      "text": "three jumps so take this jump and you"
+    },
+    {
+      "start": 230.34,
+      "duration": 0,
+      "text": "three jumps so take this jump and you reach over here so how many total jumps"
+    },
+    {
+      "start": 232.49,
+      "duration": 0,
+      "text": "reach over here so how many total jumps"
+    },
+    {
+      "start": 232.5,
+      "duration": 0,
+      "text": "reach over here so how many total jumps did you take you took a total of three"
+    },
+    {
+      "start": 234.289,
+      "duration": 0,
+      "text": "did you take you took a total of three"
+    },
+    {
+      "start": 234.299,
+      "duration": 0,
+      "text": "did you take you took a total of three jumps correct so for your second test"
+    },
+    {
+      "start": 237.11,
+      "duration": 0,
+      "text": "jumps correct so for your second test"
+    },
+    {
+      "start": 237.12,
+      "duration": 0,
+      "text": "jumps correct so for your second test case three will be your answer"
+    },
+    {
+      "start": 239.21,
+      "duration": 0,
+      "text": "case three will be your answer"
+    },
+    {
+      "start": 239.22,
+      "duration": 0,
+      "text": "case three will be your answer so basically you will have so many"
+    },
+    {
+      "start": 241.67,
+      "duration": 0,
+      "text": "so basically you will have so many"
+    },
+    {
+      "start": 241.68,
+      "duration": 0,
+      "text": "so basically you will have so many different combinations how you can reach"
+    },
+    {
+      "start": 243.41,
+      "duration": 0,
+      "text": "different combinations how you can reach"
+    },
+    {
+      "start": 243.42,
+      "duration": 0,
+      "text": "different combinations how you can reach the last index and it is guaranteed that"
+    },
+    {
+      "start": 246.229,
+      "duration": 0,
+      "text": "the last index and it is guaranteed that"
+    },
+    {
+      "start": 246.239,
+      "duration": 0,
+      "text": "the last index and it is guaranteed that you will be able to reach the last index"
+    },
+    {
+      "start": 248.03,
+      "duration": 0,
+      "text": "you will be able to reach the last index"
+    },
+    {
+      "start": 248.04,
+      "duration": 0,
+      "text": "you will be able to reach the last index in some way or the other you just have"
+    },
+    {
+      "start": 249.949,
+      "duration": 0,
+      "text": "in some way or the other you just have"
+    },
+    {
+      "start": 249.959,
+      "duration": 0,
+      "text": "in some way or the other you just have to tell me what is the minimum number of"
+    },
+    {
+      "start": 251.75,
+      "duration": 0,
+      "text": "to tell me what is the minimum number of"
+    },
+    {
+      "start": 251.76,
+      "duration": 0,
+      "text": "to tell me what is the minimum number of jumps required so if you feel that now"
+    },
+    {
+      "start": 254.33,
+      "duration": 0,
+      "text": "jumps required so if you feel that now"
+    },
+    {
+      "start": 254.34,
+      "duration": 0,
+      "text": "jumps required so if you feel that now this problem statement is even clear to"
+    },
+    {
+      "start": 256.129,
+      "duration": 0,
+      "text": "this problem statement is even clear to"
+    },
+    {
+      "start": 256.139,
+      "duration": 0,
+      "text": "this problem statement is even clear to you feel free to first try it out on"
+    },
+    {
+      "start": 257.81,
+      "duration": 0,
+      "text": "you feel free to first try it out on"
+    },
+    {
+      "start": 257.82,
+      "duration": 0,
+      "text": "you feel free to first try it out on your own otherwise let us dive into the"
+    },
+    {
+      "start": 259.969,
+      "duration": 0,
+      "text": "your own otherwise let us dive into the"
+    },
+    {
+      "start": 259.979,
+      "duration": 0,
+      "text": "your own otherwise let us dive into the solution"
+    },
+    {
+      "start": 260.87,
+      "duration": 0,
+      "text": "solution"
+    },
+    {
+      "start": 260.88,
+      "duration": 0,
+      "text": "solution let us start understanding the problem"
+    },
+    {
+      "start": 262.73,
+      "duration": 0,
+      "text": "let us start understanding the problem"
+    },
+    {
+      "start": 262.74,
+      "duration": 0,
+      "text": "let us start understanding the problem even more the most naive way and the"
+    },
+    {
+      "start": 265.43,
+      "duration": 0,
+      "text": "even more the most naive way and the"
+    },
+    {
+      "start": 265.44,
+      "duration": 0,
+      "text": "even more the most naive way and the Brute Force approach will be that you"
+    },
+    {
+      "start": 267.53,
+      "duration": 0,
+      "text": "Brute Force approach will be that you"
+    },
+    {
+      "start": 267.54,
+      "duration": 0,
+      "text": "Brute Force approach will be that you find out all the different combinations"
+    },
+    {
+      "start": 269.15,
+      "duration": 0,
+      "text": "find out all the different combinations"
+    },
+    {
+      "start": 269.16,
+      "duration": 0,
+      "text": "find out all the different combinations so one approach will be two four three"
+    },
+    {
+      "start": 272.21,
+      "duration": 0,
+      "text": "so one approach will be two four three"
+    },
+    {
+      "start": 272.22,
+      "duration": 0,
+      "text": "so one approach will be two four three and then two the other approach could be"
+    },
+    {
+      "start": 274.49,
+      "duration": 0,
+      "text": "and then two the other approach could be"
+    },
+    {
+      "start": 274.5,
+      "duration": 0,
+      "text": "and then two the other approach could be two one two one one again one again and"
+    },
+    {
+      "start": 278.629,
+      "duration": 0,
+      "text": "two one two one one again one again and"
+    },
+    {
+      "start": 278.639,
+      "duration": 0,
+      "text": "two one two one one again one again and then two and then similarly you will"
+    },
+    {
+      "start": 281.27,
+      "duration": 0,
+      "text": "then two and then similarly you will"
+    },
+    {
+      "start": 281.28,
+      "duration": 0,
+      "text": "then two and then similarly you will have so many different combinations of"
+    },
+    {
+      "start": 283.67,
+      "duration": 0,
+      "text": "have so many different combinations of"
+    },
+    {
+      "start": 283.68,
+      "duration": 0,
+      "text": "have so many different combinations of how you can reach the very end correct"
+    },
+    {
+      "start": 286.37,
+      "duration": 0,
+      "text": "how you can reach the very end correct"
+    },
+    {
+      "start": 286.38,
+      "duration": 0,
+      "text": "how you can reach the very end correct you just find out all of them and then"
+    },
+    {
+      "start": 288.83,
+      "duration": 0,
+      "text": "you just find out all of them and then"
+    },
+    {
+      "start": 288.84000000000003,
+      "duration": 0,
+      "text": "you just find out all of them and then determine that hey this is the minimum"
+    },
+    {
+      "start": 290.45,
+      "duration": 0,
+      "text": "determine that hey this is the minimum"
+    },
+    {
+      "start": 290.46,
+      "duration": 0,
+      "text": "determine that hey this is the minimum number of jumps required you can already"
+    },
+    {
+      "start": 292.61,
+      "duration": 0,
+      "text": "number of jumps required you can already"
+    },
+    {
+      "start": 292.62,
+      "duration": 0,
+      "text": "number of jumps required you can already see that it will take up a lot of time"
+    },
+    {
+      "start": 294.23,
+      "duration": 0,
+      "text": "see that it will take up a lot of time"
+    },
+    {
+      "start": 294.24,
+      "duration": 0,
+      "text": "see that it will take up a lot of time and it is not a correct solution"
+    },
+    {
+      "start": 296.45,
+      "duration": 0,
+      "text": "and it is not a correct solution"
+    },
+    {
+      "start": 296.46,
+      "duration": 0,
+      "text": "and it is not a correct solution so definitely you will want to improve"
+    },
+    {
+      "start": 298.85,
+      "duration": 0,
+      "text": "so definitely you will want to improve"
+    },
+    {
+      "start": 298.86,
+      "duration": 0,
+      "text": "so definitely you will want to improve so you try to think okay what other"
+    },
+    {
+      "start": 301.49,
+      "duration": 0,
+      "text": "so you try to think okay what other"
+    },
+    {
+      "start": 301.5,
+      "duration": 0,
+      "text": "so you try to think okay what other information do I have available"
+    },
+    {
+      "start": 303.29,
+      "duration": 0,
+      "text": "information do I have available"
+    },
+    {
+      "start": 303.3,
+      "duration": 0,
+      "text": "information do I have available since it is an array you also know all"
+    },
+    {
+      "start": 306.05,
+      "duration": 0,
+      "text": "since it is an array you also know all"
+    },
+    {
+      "start": 306.06,
+      "duration": 0,
+      "text": "since it is an array you also know all of these indices right so the first"
+    },
+    {
+      "start": 308.629,
+      "duration": 0,
+      "text": "of these indices right so the first"
+    },
+    {
+      "start": 308.639,
+      "duration": 0,
+      "text": "of these indices right so the first element is at zeroth index and the last"
+    },
+    {
+      "start": 311.27,
+      "duration": 0,
+      "text": "element is at zeroth index and the last"
+    },
+    {
+      "start": 311.28,
+      "duration": 0,
+      "text": "element is at zeroth index and the last element is at seventh index"
+    },
+    {
+      "start": 313.43,
+      "duration": 0,
+      "text": "element is at seventh index"
+    },
+    {
+      "start": 313.44,
+      "duration": 0,
+      "text": "element is at seventh index somehow you have to reach this last"
+    },
+    {
+      "start": 315.83,
+      "duration": 0,
+      "text": "somehow you have to reach this last"
+    },
+    {
+      "start": 315.84,
+      "duration": 0,
+      "text": "somehow you have to reach this last index 7 correct so you can try to"
+    },
+    {
+      "start": 319.249,
+      "duration": 0,
+      "text": "index 7 correct so you can try to"
+    },
+    {
+      "start": 319.259,
+      "duration": 0,
+      "text": "index 7 correct so you can try to approach this problem in a recursive way"
+    },
+    {
+      "start": 321.409,
+      "duration": 0,
+      "text": "approach this problem in a recursive way"
+    },
+    {
+      "start": 321.419,
+      "duration": 0,
+      "text": "approach this problem in a recursive way what happens you start at the first"
+    },
+    {
+      "start": 324.11,
+      "duration": 0,
+      "text": "what happens you start at the first"
+    },
+    {
+      "start": 324.12,
+      "duration": 0,
+      "text": "what happens you start at the first index that is zero correct and now how"
+    },
+    {
+      "start": 327.83,
+      "duration": 0,
+      "text": "index that is zero correct and now how"
+    },
+    {
+      "start": 327.84,
+      "duration": 0,
+      "text": "index that is zero correct and now how many waves you can jump you can jump a"
+    },
+    {
+      "start": 330.23,
+      "duration": 0,
+      "text": "many waves you can jump you can jump a"
+    },
+    {
+      "start": 330.24,
+      "duration": 0,
+      "text": "many waves you can jump you can jump a total of two ways correct"
+    },
+    {
+      "start": 332.15,
+      "duration": 0,
+      "text": "total of two ways correct"
+    },
+    {
+      "start": 332.15999999999997,
+      "duration": 0,
+      "text": "total of two ways correct either you will make one jump or you"
+    },
+    {
+      "start": 334.37,
+      "duration": 0,
+      "text": "either you will make one jump or you"
+    },
+    {
+      "start": 334.38,
+      "duration": 0,
+      "text": "either you will make one jump or you will make two jumps right"
+    },
+    {
+      "start": 336.65,
+      "duration": 0,
+      "text": "will make two jumps right"
+    },
+    {
+      "start": 336.65999999999997,
+      "duration": 0,
+      "text": "will make two jumps right so if you make one jump where do you"
+    },
+    {
+      "start": 338.87,
+      "duration": 0,
+      "text": "so if you make one jump where do you"
+    },
+    {
+      "start": 338.88,
+      "duration": 0,
+      "text": "so if you make one jump where do you land you land at four right or the first"
+    },
+    {
+      "start": 341.33,
+      "duration": 0,
+      "text": "land you land at four right or the first"
+    },
+    {
+      "start": 341.34000000000003,
+      "duration": 0,
+      "text": "land you land at four right or the first index"
+    },
+    {
+      "start": 342.529,
+      "duration": 0,
+      "text": "index"
+    },
+    {
+      "start": 342.539,
+      "duration": 0,
+      "text": "index if you make two jumps so where do you"
+    },
+    {
+      "start": 344.93,
+      "duration": 0,
+      "text": "if you make two jumps so where do you"
+    },
+    {
+      "start": 344.94,
+      "duration": 0,
+      "text": "if you make two jumps so where do you land you land at the second index"
+    },
+    {
+      "start": 347.27,
+      "duration": 0,
+      "text": "land you land at the second index"
+    },
+    {
+      "start": 347.28,
+      "duration": 0,
+      "text": "land you land at the second index now once again from both of these"
+    },
+    {
+      "start": 349.969,
+      "duration": 0,
+      "text": "now once again from both of these"
+    },
+    {
+      "start": 349.979,
+      "duration": 0,
+      "text": "now once again from both of these positions you can make further jumps the"
+    },
+    {
+      "start": 353.09000000000003,
+      "duration": 0,
+      "text": "positions you can make further jumps the"
+    },
+    {
+      "start": 353.1,
+      "duration": 0,
+      "text": "positions you can make further jumps the first index points at the element four"
+    },
+    {
+      "start": 355.01,
+      "duration": 0,
+      "text": "first index points at the element four"
+    },
+    {
+      "start": 355.02,
+      "duration": 0,
+      "text": "first index points at the element four that means from this position I can make"
+    },
+    {
+      "start": 358.01,
+      "duration": 0,
+      "text": "that means from this position I can make"
+    },
+    {
+      "start": 358.02,
+      "duration": 0,
+      "text": "that means from this position I can make four different jumps"
+    },
+    {
+      "start": 359.87,
+      "duration": 0,
+      "text": "four different jumps"
+    },
+    {
+      "start": 359.88,
+      "duration": 0,
+      "text": "four different jumps and with each of these jumps where do I"
+    },
+    {
+      "start": 363.35,
+      "duration": 0,
+      "text": "and with each of these jumps where do I"
+    },
+    {
+      "start": 363.36,
+      "duration": 0,
+      "text": "and with each of these jumps where do I land I will land at all of these four"
+    },
+    {
+      "start": 366.11,
+      "duration": 0,
+      "text": "land I will land at all of these four"
+    },
+    {
+      "start": 366.12,
+      "duration": 0,
+      "text": "land I will land at all of these four indices correct similarly from the"
+    },
+    {
+      "start": 369.17,
+      "duration": 0,
+      "text": "indices correct similarly from the"
+    },
+    {
+      "start": 369.18,
+      "duration": 0,
+      "text": "indices correct similarly from the second position how many jumps you can"
+    },
+    {
+      "start": 371.15,
+      "duration": 0,
+      "text": "second position how many jumps you can"
+    },
+    {
+      "start": 371.16,
+      "duration": 0,
+      "text": "second position how many jumps you can make you can only make one jump"
+    },
+    {
+      "start": 373.79,
+      "duration": 0,
+      "text": "make you can only make one jump"
+    },
+    {
+      "start": 373.8,
+      "duration": 0,
+      "text": "make you can only make one jump and where does this land you it lands"
+    },
+    {
+      "start": 376.43,
+      "duration": 0,
+      "text": "and where does this land you it lands"
+    },
+    {
+      "start": 376.44,
+      "duration": 0,
+      "text": "and where does this land you it lands you at the next position and that is"
+    },
+    {
+      "start": 378.29,
+      "duration": 0,
+      "text": "you at the next position and that is"
+    },
+    {
+      "start": 378.3,
+      "duration": 0,
+      "text": "you at the next position and that is position number three"
+    },
+    {
+      "start": 379.61,
+      "duration": 0,
+      "text": "position number three"
+    },
+    {
+      "start": 379.62,
+      "duration": 0,
+      "text": "position number three so once again what will you do now you"
+    },
+    {
+      "start": 382.189,
+      "duration": 0,
+      "text": "so once again what will you do now you"
+    },
+    {
+      "start": 382.199,
+      "duration": 0,
+      "text": "so once again what will you do now you have all these four positions and then"
+    },
+    {
+      "start": 384.29,
+      "duration": 0,
+      "text": "have all these four positions and then"
+    },
+    {
+      "start": 384.3,
+      "duration": 0,
+      "text": "have all these four positions and then you will try to see okay what can I do"
+    },
+    {
+      "start": 386.45,
+      "duration": 0,
+      "text": "you will try to see okay what can I do"
+    },
+    {
+      "start": 386.46,
+      "duration": 0,
+      "text": "you will try to see okay what can I do from this position too you can just make"
+    },
+    {
+      "start": 389.33,
+      "duration": 0,
+      "text": "from this position too you can just make"
+    },
+    {
+      "start": 389.34,
+      "duration": 0,
+      "text": "from this position too you can just make one jump"
+    },
+    {
+      "start": 390.71,
+      "duration": 0,
+      "text": "one jump"
+    },
+    {
+      "start": 390.72,
+      "duration": 0,
+      "text": "one jump what else you can do from this position"
+    },
+    {
+      "start": 392.80899999999997,
+      "duration": 0,
+      "text": "what else you can do from this position"
+    },
+    {
+      "start": 392.819,
+      "duration": 0,
+      "text": "what else you can do from this position 3 you can make two jumps what can you do"
+    },
+    {
+      "start": 396.11,
+      "duration": 0,
+      "text": "3 you can make two jumps what can you do"
+    },
+    {
+      "start": 396.12,
+      "duration": 0,
+      "text": "3 you can make two jumps what can you do from your next provision that is four"
+    },
+    {
+      "start": 398.21,
+      "duration": 0,
+      "text": "from your next provision that is four"
+    },
+    {
+      "start": 398.22,
+      "duration": 0,
+      "text": "from your next provision that is four you can make a total of three jumps"
+    },
+    {
+      "start": 400.85,
+      "duration": 0,
+      "text": "you can make a total of three jumps"
+    },
+    {
+      "start": 400.86,
+      "duration": 0,
+      "text": "you can make a total of three jumps so if you try to analyze what are we"
+    },
+    {
+      "start": 403.129,
+      "duration": 0,
+      "text": "so if you try to analyze what are we"
+    },
+    {
+      "start": 403.139,
+      "duration": 0,
+      "text": "so if you try to analyze what are we doing over here at every instance we are"
+    },
+    {
+      "start": 406.43,
+      "duration": 0,
+      "text": "doing over here at every instance we are"
+    },
+    {
+      "start": 406.44,
+      "duration": 0,
+      "text": "doing over here at every instance we are trying to determine okay where can we"
+    },
+    {
+      "start": 408.35,
+      "duration": 0,
+      "text": "trying to determine okay where can we"
+    },
+    {
+      "start": 408.36,
+      "duration": 0,
+      "text": "trying to determine okay where can we reach and if you see correctly this is"
+    },
+    {
+      "start": 411.23,
+      "duration": 0,
+      "text": "reach and if you see correctly this is"
+    },
+    {
+      "start": 411.24,
+      "duration": 0,
+      "text": "reach and if you see correctly this is kind of a recursive property right"
+    },
+    {
+      "start": 413.21,
+      "duration": 0,
+      "text": "kind of a recursive property right"
+    },
+    {
+      "start": 413.22,
+      "duration": 0,
+      "text": "kind of a recursive property right because what will happen next you"
+    },
+    {
+      "start": 416.029,
+      "duration": 0,
+      "text": "because what will happen next you"
+    },
+    {
+      "start": 416.039,
+      "duration": 0,
+      "text": "because what will happen next you already evaluated what happens at"
+    },
+    {
+      "start": 418.01,
+      "duration": 0,
+      "text": "already evaluated what happens at"
+    },
+    {
+      "start": 418.02,
+      "duration": 0,
+      "text": "already evaluated what happens at position number two"
+    },
+    {
+      "start": 419.39,
+      "duration": 0,
+      "text": "position number two"
+    },
+    {
+      "start": 419.4,
+      "duration": 0,
+      "text": "position number two and at this position you will find this"
+    },
+    {
+      "start": 422.57,
+      "duration": 0,
+      "text": "and at this position you will find this"
+    },
+    {
+      "start": 422.58,
+      "duration": 0,
+      "text": "and at this position you will find this exact same tree so this is a recursive"
+    },
+    {
+      "start": 425.15,
+      "duration": 0,
+      "text": "exact same tree so this is a recursive"
+    },
+    {
+      "start": 425.16,
+      "duration": 0,
+      "text": "exact same tree so this is a recursive property and you will keep on expanding"
+    },
+    {
+      "start": 427.43,
+      "duration": 0,
+      "text": "property and you will keep on expanding"
+    },
+    {
+      "start": 427.44,
+      "duration": 0,
+      "text": "property and you will keep on expanding the tree ultimately you have to reach"
+    },
+    {
+      "start": 430.129,
+      "duration": 0,
+      "text": "the tree ultimately you have to reach"
+    },
+    {
+      "start": 430.139,
+      "duration": 0,
+      "text": "the tree ultimately you have to reach position seven right as soon as you"
+    },
+    {
+      "start": 432.65,
+      "duration": 0,
+      "text": "position seven right as soon as you"
+    },
+    {
+      "start": 432.66,
+      "duration": 0,
+      "text": "position seven right as soon as you reach this last index you've talked and"
+    },
+    {
+      "start": 435.05,
+      "duration": 0,
+      "text": "reach this last index you've talked and"
+    },
+    {
+      "start": 435.06,
+      "duration": 0,
+      "text": "reach this last index you've talked and you determine okay what were the jumps"
+    },
+    {
+      "start": 437.09,
+      "duration": 0,
+      "text": "you determine okay what were the jumps"
+    },
+    {
+      "start": 437.1,
+      "duration": 0,
+      "text": "you determine okay what were the jumps needed so this was one jump"
+    },
+    {
+      "start": 439.79,
+      "duration": 0,
+      "text": "needed so this was one jump"
+    },
+    {
+      "start": 439.8,
+      "duration": 0,
+      "text": "needed so this was one jump then a second jump and then a third jump"
+    },
+    {
+      "start": 442.309,
+      "duration": 0,
+      "text": "then a second jump and then a third jump"
+    },
+    {
+      "start": 442.319,
+      "duration": 0,
+      "text": "then a second jump and then a third jump so in a total of three jumps you were"
+    },
+    {
+      "start": 445.49,
+      "duration": 0,
+      "text": "so in a total of three jumps you were"
+    },
+    {
+      "start": 445.5,
+      "duration": 0,
+      "text": "so in a total of three jumps you were able to reach the very last Index right"
+    },
+    {
+      "start": 447.95,
+      "duration": 0,
+      "text": "able to reach the very last Index right"
+    },
+    {
+      "start": 447.96,
+      "duration": 0,
+      "text": "able to reach the very last Index right so this approach is in fact correct and"
+    },
+    {
+      "start": 451.43,
+      "duration": 0,
+      "text": "so this approach is in fact correct and"
+    },
+    {
+      "start": 451.44,
+      "duration": 0,
+      "text": "so this approach is in fact correct and it will also give you a correct answer"
+    },
+    {
+      "start": 452.80899999999997,
+      "duration": 0,
+      "text": "it will also give you a correct answer"
+    },
+    {
+      "start": 452.819,
+      "duration": 0,
+      "text": "it will also give you a correct answer every time but it is so much time taking"
+    },
+    {
+      "start": 455.80899999999997,
+      "duration": 0,
+      "text": "every time but it is so much time taking"
+    },
+    {
+      "start": 455.819,
+      "duration": 0,
+      "text": "every time but it is so much time taking and it can become really complex if you"
+    },
+    {
+      "start": 458.51,
+      "duration": 0,
+      "text": "and it can become really complex if you"
+    },
+    {
+      "start": 458.52,
+      "duration": 0,
+      "text": "and it can become really complex if you try to understand this recursion if you"
+    },
+    {
+      "start": 461.029,
+      "duration": 0,
+      "text": "try to understand this recursion if you"
+    },
+    {
+      "start": 461.039,
+      "duration": 0,
+      "text": "try to understand this recursion if you want to optimize it what you can do is"
+    },
+    {
+      "start": 462.89,
+      "duration": 0,
+      "text": "want to optimize it what you can do is"
+    },
+    {
+      "start": 462.9,
+      "duration": 0,
+      "text": "want to optimize it what you can do is you can try to memorize all of these"
+    },
+    {
+      "start": 464.57,
+      "duration": 0,
+      "text": "you can try to memorize all of these"
+    },
+    {
+      "start": 464.58,
+      "duration": 0,
+      "text": "you can try to memorize all of these results for example you can just try to"
+    },
+    {
+      "start": 467.27,
+      "duration": 0,
+      "text": "results for example you can just try to"
+    },
+    {
+      "start": 467.28,
+      "duration": 0,
+      "text": "results for example you can just try to store somewhere that okay if I'm at"
+    },
+    {
+      "start": 469.37,
+      "duration": 0,
+      "text": "store somewhere that okay if I'm at"
+    },
+    {
+      "start": 469.38,
+      "duration": 0,
+      "text": "store somewhere that okay if I'm at position 2 what is the jumps required if"
+    },
+    {
+      "start": 471.89,
+      "duration": 0,
+      "text": "position 2 what is the jumps required if"
+    },
+    {
+      "start": 471.9,
+      "duration": 0,
+      "text": "position 2 what is the jumps required if I'm at provision 3 what is the minimum"
+    },
+    {
+      "start": 473.80899999999997,
+      "duration": 0,
+      "text": "I'm at provision 3 what is the minimum"
+    },
+    {
+      "start": 473.819,
+      "duration": 0,
+      "text": "I'm at provision 3 what is the minimum number of jumps required that way you"
+    },
+    {
+      "start": 476.39,
+      "duration": 0,
+      "text": "number of jumps required that way you"
+    },
+    {
+      "start": 476.4,
+      "duration": 0,
+      "text": "number of jumps required that way you don't have to solve for all of these"
+    },
+    {
+      "start": 478.37,
+      "duration": 0,
+      "text": "don't have to solve for all of these"
+    },
+    {
+      "start": 478.38,
+      "duration": 0,
+      "text": "don't have to solve for all of these separate conditions this will be dynamic"
+    },
+    {
+      "start": 480.469,
+      "duration": 0,
+      "text": "separate conditions this will be dynamic"
+    },
+    {
+      "start": 480.479,
+      "duration": 0,
+      "text": "separate conditions this will be dynamic programming and once again it will take"
+    },
+    {
+      "start": 483.05,
+      "duration": 0,
+      "text": "programming and once again it will take"
+    },
+    {
+      "start": 483.06,
+      "duration": 0,
+      "text": "programming and once again it will take up a lot of time"
+    },
+    {
+      "start": 484.37,
+      "duration": 0,
+      "text": "up a lot of time"
+    },
+    {
+      "start": 484.38,
+      "duration": 0,
+      "text": "up a lot of time so neither of these approaches is gonna"
+    },
+    {
+      "start": 486.83,
+      "duration": 0,
+      "text": "so neither of these approaches is gonna"
+    },
+    {
+      "start": 486.84,
+      "duration": 0,
+      "text": "so neither of these approaches is gonna work"
+    },
+    {
+      "start": 487.67,
+      "duration": 0,
+      "text": "work"
+    },
+    {
+      "start": 487.68,
+      "duration": 0,
+      "text": "work so we can rule out both of these"
+    },
+    {
+      "start": 489.65,
+      "duration": 0,
+      "text": "so we can rule out both of these"
+    },
+    {
+      "start": 489.66,
+      "duration": 0,
+      "text": "so we can rule out both of these techniques and then try a greedy"
+    },
+    {
+      "start": 491.689,
+      "duration": 0,
+      "text": "techniques and then try a greedy"
+    },
+    {
+      "start": 491.699,
+      "duration": 0,
+      "text": "techniques and then try a greedy approach"
+    },
+    {
+      "start": 492.529,
+      "duration": 0,
+      "text": "approach"
+    },
+    {
+      "start": 492.539,
+      "duration": 0,
+      "text": "approach once again I have my sample array and"
+    },
+    {
+      "start": 495.409,
+      "duration": 0,
+      "text": "once again I have my sample array and"
+    },
+    {
+      "start": 495.419,
+      "duration": 0,
+      "text": "once again I have my sample array and let us say I am standing over here right"
+    },
+    {
+      "start": 497.65,
+      "duration": 0,
+      "text": "let us say I am standing over here right"
+    },
+    {
+      "start": 497.66,
+      "duration": 0,
+      "text": "let us say I am standing over here right so when you're solving problems with a"
+    },
+    {
+      "start": 500.21,
+      "duration": 0,
+      "text": "so when you're solving problems with a"
+    },
+    {
+      "start": 500.22,
+      "duration": 0,
+      "text": "so when you're solving problems with a greedy approach you have to decide okay"
+    },
+    {
+      "start": 502.309,
+      "duration": 0,
+      "text": "greedy approach you have to decide okay"
+    },
+    {
+      "start": 502.319,
+      "duration": 0,
+      "text": "greedy approach you have to decide okay what will be your grid criteria"
+    },
+    {
+      "start": 504.529,
+      "duration": 0,
+      "text": "what will be your grid criteria"
+    },
+    {
+      "start": 504.539,
+      "duration": 0,
+      "text": "what will be your grid criteria I can say that okay I am being greedy so"
+    },
+    {
+      "start": 507.469,
+      "duration": 0,
+      "text": "I can say that okay I am being greedy so"
+    },
+    {
+      "start": 507.479,
+      "duration": 0,
+      "text": "I can say that okay I am being greedy so I will try to take the maximum amount of"
+    },
+    {
+      "start": 510.05,
+      "duration": 0,
+      "text": "I will try to take the maximum amount of"
+    },
+    {
+      "start": 510.06,
+      "duration": 0,
+      "text": "I will try to take the maximum amount of jump possible Right what will happen"
+    },
+    {
+      "start": 512.449,
+      "duration": 0,
+      "text": "jump possible Right what will happen"
+    },
+    {
+      "start": 512.4590000000001,
+      "duration": 0,
+      "text": "jump possible Right what will happen then"
+    },
+    {
+      "start": 513.29,
+      "duration": 0,
+      "text": "then"
+    },
+    {
+      "start": 513.3,
+      "duration": 0,
+      "text": "then you are currently at this position and"
+    },
+    {
+      "start": 515.75,
+      "duration": 0,
+      "text": "you are currently at this position and"
+    },
+    {
+      "start": 515.76,
+      "duration": 0,
+      "text": "you are currently at this position and you take a jump of two"
+    },
+    {
+      "start": 517.31,
+      "duration": 0,
+      "text": "you take a jump of two"
+    },
+    {
+      "start": 517.32,
+      "duration": 0,
+      "text": "you take a jump of two where did you reach one"
+    },
+    {
+      "start": 519.17,
+      "duration": 0,
+      "text": "where did you reach one"
+    },
+    {
+      "start": 519.18,
+      "duration": 0,
+      "text": "where did you reach one once again you take a maximum jump and"
+    },
+    {
+      "start": 521.63,
+      "duration": 0,
+      "text": "once again you take a maximum jump and"
+    },
+    {
+      "start": 521.64,
+      "duration": 0,
+      "text": "once again you take a maximum jump and you reach 2. you again take a maximum"
+    },
+    {
+      "start": 524.329,
+      "duration": 0,
+      "text": "you reach 2. you again take a maximum"
+    },
+    {
+      "start": 524.3389999999999,
+      "duration": 0,
+      "text": "you reach 2. you again take a maximum jump possible"
+    },
+    {
+      "start": 525.59,
+      "duration": 0,
+      "text": "jump possible"
+    },
+    {
+      "start": 525.6,
+      "duration": 0,
+      "text": "jump possible your reach over here"
+    },
+    {
+      "start": 527.449,
+      "duration": 0,
+      "text": "your reach over here"
+    },
+    {
+      "start": 527.4590000000001,
+      "duration": 0,
+      "text": "your reach over here then here and then at the very end right"
+    },
+    {
+      "start": 529.87,
+      "duration": 0,
+      "text": "then here and then at the very end right"
+    },
+    {
+      "start": 529.88,
+      "duration": 0,
+      "text": "then here and then at the very end right but you realize hey I jumped so many"
+    },
+    {
+      "start": 533.509,
+      "duration": 0,
+      "text": "but you realize hey I jumped so many"
+    },
+    {
+      "start": 533.519,
+      "duration": 0,
+      "text": "but you realize hey I jumped so many times and certainly this is not a"
+    },
+    {
+      "start": 536.15,
+      "duration": 0,
+      "text": "times and certainly this is not a"
+    },
+    {
+      "start": 536.16,
+      "duration": 0,
+      "text": "times and certainly this is not a correct grid criteria right"
+    },
+    {
+      "start": 538.49,
+      "duration": 0,
+      "text": "correct grid criteria right"
+    },
+    {
+      "start": 538.5,
+      "duration": 0,
+      "text": "correct grid criteria right so let us go back to the start position"
+    },
+    {
+      "start": 540.61,
+      "duration": 0,
+      "text": "so let us go back to the start position"
+    },
+    {
+      "start": 540.62,
+      "duration": 0,
+      "text": "so let us go back to the start position and think of something else"
+    },
+    {
+      "start": 543.23,
+      "duration": 0,
+      "text": "and think of something else"
+    },
+    {
+      "start": 543.24,
+      "duration": 0,
+      "text": "and think of something else right now you are at the very start"
+    },
+    {
+      "start": 545.57,
+      "duration": 0,
+      "text": "right now you are at the very start"
+    },
+    {
+      "start": 545.58,
+      "duration": 0,
+      "text": "right now you are at the very start position correct so this is the only"
+    },
+    {
+      "start": 548.99,
+      "duration": 0,
+      "text": "position correct so this is the only"
+    },
+    {
+      "start": 549.0,
+      "duration": 0,
+      "text": "position correct so this is the only element available to you this is your"
+    },
+    {
+      "start": 551.269,
+      "duration": 0,
+      "text": "element available to you this is your"
+    },
+    {
+      "start": 551.279,
+      "duration": 0,
+      "text": "element available to you this is your window you can only choose to decide"
+    },
+    {
+      "start": 553.91,
+      "duration": 0,
+      "text": "window you can only choose to decide"
+    },
+    {
+      "start": 553.92,
+      "duration": 0,
+      "text": "window you can only choose to decide from two jumps either you make one jump"
+    },
+    {
+      "start": 556.25,
+      "duration": 0,
+      "text": "from two jumps either you make one jump"
+    },
+    {
+      "start": 556.26,
+      "duration": 0,
+      "text": "from two jumps either you make one jump or you make two jumps right that is all"
+    },
+    {
+      "start": 559.13,
+      "duration": 0,
+      "text": "or you make two jumps right that is all"
+    },
+    {
+      "start": 559.14,
+      "duration": 0,
+      "text": "or you make two jumps right that is all you can do right now"
+    },
+    {
+      "start": 560.81,
+      "duration": 0,
+      "text": "you can do right now"
+    },
+    {
+      "start": 560.82,
+      "duration": 0,
+      "text": "you can do right now so what I can say is if I am at the"
+    },
+    {
+      "start": 563.57,
+      "duration": 0,
+      "text": "so what I can say is if I am at the"
+    },
+    {
+      "start": 563.58,
+      "duration": 0,
+      "text": "so what I can say is if I am at the starting position"
+    },
+    {
+      "start": 564.769,
+      "duration": 0,
+      "text": "starting position"
+    },
+    {
+      "start": 564.779,
+      "duration": 0,
+      "text": "starting position what if the far theft I can go"
+    },
+    {
+      "start": 568.009,
+      "duration": 0,
+      "text": "what if the far theft I can go"
+    },
+    {
+      "start": 568.019,
+      "duration": 0,
+      "text": "what if the far theft I can go the far left I can go if 2 right"
+    },
+    {
+      "start": 571.009,
+      "duration": 0,
+      "text": "the far left I can go if 2 right"
+    },
+    {
+      "start": 571.019,
+      "duration": 0,
+      "text": "the far left I can go if 2 right so I just make a marker and currently I"
+    },
+    {
+      "start": 574.49,
+      "duration": 0,
+      "text": "so I just make a marker and currently I"
+    },
+    {
+      "start": 574.5,
+      "duration": 0,
+      "text": "so I just make a marker and currently I am saying that okay if I am over here"
+    },
+    {
+      "start": 576.85,
+      "duration": 0,
+      "text": "am saying that okay if I am over here"
+    },
+    {
+      "start": 576.86,
+      "duration": 0,
+      "text": "am saying that okay if I am over here then this is the maximum I can reach"
+    },
+    {
+      "start": 580.25,
+      "duration": 0,
+      "text": "then this is the maximum I can reach"
+    },
+    {
+      "start": 580.26,
+      "duration": 0,
+      "text": "then this is the maximum I can reach right"
+    },
+    {
+      "start": 581.509,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 581.519,
+      "duration": 0,
+      "text": "right so what if this telling you if you jump"
+    },
+    {
+      "start": 584.269,
+      "duration": 0,
+      "text": "so what if this telling you if you jump"
+    },
+    {
+      "start": 584.279,
+      "duration": 0,
+      "text": "so what if this telling you if you jump from the position that you are standing"
+    },
+    {
+      "start": 585.889,
+      "duration": 0,
+      "text": "from the position that you are standing"
+    },
+    {
+      "start": 585.899,
+      "duration": 0,
+      "text": "from the position that you are standing how far you can go you can only go far"
+    },
+    {
+      "start": 589.55,
+      "duration": 0,
+      "text": "how far you can go you can only go far"
+    },
+    {
+      "start": 589.56,
+      "duration": 0,
+      "text": "how far you can go you can only go far up till this point right"
+    },
+    {
+      "start": 591.829,
+      "duration": 0,
+      "text": "up till this point right"
+    },
+    {
+      "start": 591.8389999999999,
+      "duration": 0,
+      "text": "up till this point right so I did my first jump and for the"
+    },
+    {
+      "start": 595.37,
+      "duration": 0,
+      "text": "so I did my first jump and for the"
+    },
+    {
+      "start": 595.38,
+      "duration": 0,
+      "text": "so I did my first jump and for the second jump this is my only window I can"
+    },
+    {
+      "start": 598.61,
+      "duration": 0,
+      "text": "second jump this is my only window I can"
+    },
+    {
+      "start": 598.62,
+      "duration": 0,
+      "text": "second jump this is my only window I can only choose element from this second"
+    },
+    {
+      "start": 601.009,
+      "duration": 0,
+      "text": "only choose element from this second"
+    },
+    {
+      "start": 601.019,
+      "duration": 0,
+      "text": "only choose element from this second window right I cannot choose any other"
+    },
+    {
+      "start": 603.53,
+      "duration": 0,
+      "text": "window right I cannot choose any other"
+    },
+    {
+      "start": 603.54,
+      "duration": 0,
+      "text": "window right I cannot choose any other elements so this tells me that okay I"
+    },
+    {
+      "start": 606.829,
+      "duration": 0,
+      "text": "elements so this tells me that okay I"
+    },
+    {
+      "start": 606.839,
+      "duration": 0,
+      "text": "elements so this tells me that okay I made one jump but right now I have not"
+    },
+    {
+      "start": 609.71,
+      "duration": 0,
+      "text": "made one jump but right now I have not"
+    },
+    {
+      "start": 609.72,
+      "duration": 0,
+      "text": "made one jump but right now I have not divided okay where am I jumping from"
+    },
+    {
+      "start": 612.05,
+      "duration": 0,
+      "text": "divided okay where am I jumping from"
+    },
+    {
+      "start": 612.06,
+      "duration": 0,
+      "text": "divided okay where am I jumping from next"
+    },
+    {
+      "start": 613.07,
+      "duration": 0,
+      "text": "next"
+    },
+    {
+      "start": 613.08,
+      "duration": 0,
+      "text": "next right now I just know that if I make my"
+    },
+    {
+      "start": 616.13,
+      "duration": 0,
+      "text": "right now I just know that if I make my"
+    },
+    {
+      "start": 616.14,
+      "duration": 0,
+      "text": "right now I just know that if I make my first jump this is the window that I"
+    },
+    {
+      "start": 618.47,
+      "duration": 0,
+      "text": "first jump this is the window that I"
+    },
+    {
+      "start": 618.48,
+      "duration": 0,
+      "text": "first jump this is the window that I will land correct now follow step by"
+    },
+    {
+      "start": 620.99,
+      "duration": 0,
+      "text": "will land correct now follow step by"
+    },
+    {
+      "start": 621.0,
+      "duration": 0,
+      "text": "will land correct now follow step by step once again my grid criteria if"
+    },
+    {
+      "start": 624.829,
+      "duration": 0,
+      "text": "step once again my grid criteria if"
+    },
+    {
+      "start": 624.8389999999999,
+      "duration": 0,
+      "text": "step once again my grid criteria if from all of my available options where"
+    },
+    {
+      "start": 627.889,
+      "duration": 0,
+      "text": "from all of my available options where"
+    },
+    {
+      "start": 627.899,
+      "duration": 0,
+      "text": "from all of my available options where can I jump the maximum right"
+    },
+    {
+      "start": 630.29,
+      "duration": 0,
+      "text": "can I jump the maximum right"
+    },
+    {
+      "start": 630.3,
+      "duration": 0,
+      "text": "can I jump the maximum right so if I am at element number four what"
+    },
+    {
+      "start": 633.71,
+      "duration": 0,
+      "text": "so if I am at element number four what"
+    },
+    {
+      "start": 633.72,
+      "duration": 0,
+      "text": "so if I am at element number four what is the maximum jump I can make I can"
+    },
+    {
+      "start": 636.05,
+      "duration": 0,
+      "text": "is the maximum jump I can make I can"
+    },
+    {
+      "start": 636.06,
+      "duration": 0,
+      "text": "is the maximum jump I can make I can make a jump of 4 and then where will I"
+    },
+    {
+      "start": 638.63,
+      "duration": 0,
+      "text": "make a jump of 4 and then where will I"
+    },
+    {
+      "start": 638.64,
+      "duration": 0,
+      "text": "make a jump of 4 and then where will I land I will land at this particular"
+    },
+    {
+      "start": 641.329,
+      "duration": 0,
+      "text": "land I will land at this particular"
+    },
+    {
+      "start": 641.3389999999999,
+      "duration": 0,
+      "text": "land I will land at this particular Index right"
+    },
+    {
+      "start": 642.949,
+      "duration": 0,
+      "text": "Index right"
+    },
+    {
+      "start": 642.9590000000001,
+      "duration": 0,
+      "text": "Index right so I can safely say that I can move my"
+    },
+    {
+      "start": 646.37,
+      "duration": 0,
+      "text": "so I can safely say that I can move my"
+    },
+    {
+      "start": 646.38,
+      "duration": 0,
+      "text": "so I can safely say that I can move my flag over here"
+    },
+    {
+      "start": 647.81,
+      "duration": 0,
+      "text": "flag over here"
+    },
+    {
+      "start": 647.82,
+      "duration": 0,
+      "text": "flag over here because I know for a fact that if I will"
+    },
+    {
+      "start": 650.75,
+      "duration": 0,
+      "text": "because I know for a fact that if I will"
+    },
+    {
+      "start": 650.76,
+      "duration": 0,
+      "text": "because I know for a fact that if I will choose an element from this window then"
+    },
+    {
+      "start": 653.09,
+      "duration": 0,
+      "text": "choose an element from this window then"
+    },
+    {
+      "start": 653.1,
+      "duration": 0,
+      "text": "choose an element from this window then this is the farthest I can reach right"
+    },
+    {
+      "start": 655.81,
+      "duration": 0,
+      "text": "this is the farthest I can reach right"
+    },
+    {
+      "start": 655.82,
+      "duration": 0,
+      "text": "this is the farthest I can reach right but you have to explore all of the other"
+    },
+    {
+      "start": 658.55,
+      "duration": 0,
+      "text": "but you have to explore all of the other"
+    },
+    {
+      "start": 658.56,
+      "duration": 0,
+      "text": "but you have to explore all of the other elements as well so you decide that okay"
+    },
+    {
+      "start": 661.37,
+      "duration": 0,
+      "text": "elements as well so you decide that okay"
+    },
+    {
+      "start": 661.38,
+      "duration": 0,
+      "text": "elements as well so you decide that okay what if if I jump from this next element"
+    },
+    {
+      "start": 664.19,
+      "duration": 0,
+      "text": "what if if I jump from this next element"
+    },
+    {
+      "start": 664.2,
+      "duration": 0,
+      "text": "what if if I jump from this next element how far you can go"
+    },
+    {
+      "start": 666.05,
+      "duration": 0,
+      "text": "how far you can go"
+    },
+    {
+      "start": 666.06,
+      "duration": 0,
+      "text": "how far you can go you can only make one jump right and"
+    },
+    {
+      "start": 668.75,
+      "duration": 0,
+      "text": "you can only make one jump right and"
+    },
+    {
+      "start": 668.76,
+      "duration": 0,
+      "text": "you can only make one jump right and then you will land at this index"
+    },
+    {
+      "start": 670.85,
+      "duration": 0,
+      "text": "then you will land at this index"
+    },
+    {
+      "start": 670.86,
+      "duration": 0,
+      "text": "then you will land at this index so either you can reach this position or"
+    },
+    {
+      "start": 673.55,
+      "duration": 0,
+      "text": "so either you can reach this position or"
+    },
+    {
+      "start": 673.56,
+      "duration": 0,
+      "text": "so either you can reach this position or you can reach this position what is the"
+    },
+    {
+      "start": 675.65,
+      "duration": 0,
+      "text": "you can reach this position what is the"
+    },
+    {
+      "start": 675.66,
+      "duration": 0,
+      "text": "you can reach this position what is the far test this is the farthest so that is"
+    },
+    {
+      "start": 678.889,
+      "duration": 0,
+      "text": "far test this is the farthest so that is"
+    },
+    {
+      "start": 678.899,
+      "duration": 0,
+      "text": "far test this is the farthest so that is why I have updated my maximum flag up"
+    },
+    {
+      "start": 681.53,
+      "duration": 0,
+      "text": "why I have updated my maximum flag up"
+    },
+    {
+      "start": 681.54,
+      "duration": 0,
+      "text": "why I have updated my maximum flag up till this point"
+    },
+    {
+      "start": 682.67,
+      "duration": 0,
+      "text": "till this point"
+    },
+    {
+      "start": 682.68,
+      "duration": 0,
+      "text": "till this point so out of this window you have"
+    },
+    {
+      "start": 685.61,
+      "duration": 0,
+      "text": "so out of this window you have"
+    },
+    {
+      "start": 685.62,
+      "duration": 0,
+      "text": "so out of this window you have determined that I will reach a maximum"
+    },
+    {
+      "start": 687.889,
+      "duration": 0,
+      "text": "determined that I will reach a maximum"
+    },
+    {
+      "start": 687.899,
+      "duration": 0,
+      "text": "determined that I will reach a maximum of this point correct"
+    },
+    {
+      "start": 690.17,
+      "duration": 0,
+      "text": "of this point correct"
+    },
+    {
+      "start": 690.18,
+      "duration": 0,
+      "text": "of this point correct so this tells me that in two jumps this"
+    },
+    {
+      "start": 693.71,
+      "duration": 0,
+      "text": "so this tells me that in two jumps this"
+    },
+    {
+      "start": 693.72,
+      "duration": 0,
+      "text": "so this tells me that in two jumps this is the farthest I can go so this gives"
+    },
+    {
+      "start": 696.71,
+      "duration": 0,
+      "text": "is the farthest I can go so this gives"
+    },
+    {
+      "start": 696.72,
+      "duration": 0,
+      "text": "is the farthest I can go so this gives you a window for your third jump"
+    },
+    {
+      "start": 698.63,
+      "duration": 0,
+      "text": "you a window for your third jump"
+    },
+    {
+      "start": 698.64,
+      "duration": 0,
+      "text": "you a window for your third jump basically you covered two jumps and now"
+    },
+    {
+      "start": 701.81,
+      "duration": 0,
+      "text": "basically you covered two jumps and now"
+    },
+    {
+      "start": 701.82,
+      "duration": 0,
+      "text": "basically you covered two jumps and now you have to decide okay where do I go"
+    },
+    {
+      "start": 704.09,
+      "duration": 0,
+      "text": "you have to decide okay where do I go"
+    },
+    {
+      "start": 704.1,
+      "duration": 0,
+      "text": "you have to decide okay where do I go next"
+    },
+    {
+      "start": 705.11,
+      "duration": 0,
+      "text": "next"
+    },
+    {
+      "start": 705.12,
+      "duration": 0,
+      "text": "next once again you will apply the same"
+    },
+    {
+      "start": 706.97,
+      "duration": 0,
+      "text": "once again you will apply the same"
+    },
+    {
+      "start": 706.98,
+      "duration": 0,
+      "text": "once again you will apply the same approach you see that okay what if the"
+    },
+    {
+      "start": 709.97,
+      "duration": 0,
+      "text": "approach you see that okay what if the"
+    },
+    {
+      "start": 709.98,
+      "duration": 0,
+      "text": "approach you see that okay what if the file depth I can go from this index you"
+    },
+    {
+      "start": 712.25,
+      "duration": 0,
+      "text": "file depth I can go from this index you"
+    },
+    {
+      "start": 712.26,
+      "duration": 0,
+      "text": "file depth I can go from this index you can only make two jumps right so I will"
+    },
+    {
+      "start": 714.769,
+      "duration": 0,
+      "text": "can only make two jumps right so I will"
+    },
+    {
+      "start": 714.779,
+      "duration": 0,
+      "text": "can only make two jumps right so I will reach here this is already available so"
+    },
+    {
+      "start": 717.71,
+      "duration": 0,
+      "text": "reach here this is already available so"
+    },
+    {
+      "start": 717.72,
+      "duration": 0,
+      "text": "reach here this is already available so you don't have to update it where can"
+    },
+    {
+      "start": 720.05,
+      "duration": 0,
+      "text": "you don't have to update it where can"
+    },
+    {
+      "start": 720.06,
+      "duration": 0,
+      "text": "you don't have to update it where can you reach if you choose your next jump"
+    },
+    {
+      "start": 721.85,
+      "duration": 0,
+      "text": "you reach if you choose your next jump"
+    },
+    {
+      "start": 721.86,
+      "duration": 0,
+      "text": "you reach if you choose your next jump from this index you can make a jump of"
+    },
+    {
+      "start": 724.49,
+      "duration": 0,
+      "text": "from this index you can make a jump of"
+    },
+    {
+      "start": 724.5,
+      "duration": 0,
+      "text": "from this index you can make a jump of three right so you can reach all the way"
+    },
+    {
+      "start": 727.55,
+      "duration": 0,
+      "text": "three right so you can reach all the way"
+    },
+    {
+      "start": 727.56,
+      "duration": 0,
+      "text": "three right so you can reach all the way to the very end right so what I do is I"
+    },
+    {
+      "start": 730.85,
+      "duration": 0,
+      "text": "to the very end right so what I do is I"
+    },
+    {
+      "start": 730.86,
+      "duration": 0,
+      "text": "to the very end right so what I do is I update my flag and I move it over here"
+    },
+    {
+      "start": 733.13,
+      "duration": 0,
+      "text": "update my flag and I move it over here"
+    },
+    {
+      "start": 733.14,
+      "duration": 0,
+      "text": "update my flag and I move it over here technically you can just stop over here"
+    },
+    {
+      "start": 735.41,
+      "duration": 0,
+      "text": "technically you can just stop over here"
+    },
+    {
+      "start": 735.42,
+      "duration": 0,
+      "text": "technically you can just stop over here because you know that hey I have reached"
+    },
+    {
+      "start": 737.63,
+      "duration": 0,
+      "text": "because you know that hey I have reached"
+    },
+    {
+      "start": 737.64,
+      "duration": 0,
+      "text": "because you know that hey I have reached the end but algorithmically you will"
+    },
+    {
+      "start": 740.329,
+      "duration": 0,
+      "text": "the end but algorithmically you will"
+    },
+    {
+      "start": 740.3389999999999,
+      "duration": 0,
+      "text": "the end but algorithmically you will want to explore all of these other"
+    },
+    {
+      "start": 742.19,
+      "duration": 0,
+      "text": "want to explore all of these other"
+    },
+    {
+      "start": 742.2,
+      "duration": 0,
+      "text": "want to explore all of these other indices as well so where can you go from"
+    },
+    {
+      "start": 744.829,
+      "duration": 0,
+      "text": "indices as well so where can you go from"
+    },
+    {
+      "start": 744.8389999999999,
+      "duration": 0,
+      "text": "indices as well so where can you go from the next index you can just go over here"
+    },
+    {
+      "start": 747.35,
+      "duration": 0,
+      "text": "the next index you can just go over here"
+    },
+    {
+      "start": 747.36,
+      "duration": 0,
+      "text": "the next index you can just go over here so out of all the three values either"
+    },
+    {
+      "start": 749.63,
+      "duration": 0,
+      "text": "so out of all the three values either"
+    },
+    {
+      "start": 749.64,
+      "duration": 0,
+      "text": "so out of all the three values either here either here or here the farthest is"
+    },
+    {
+      "start": 752.87,
+      "duration": 0,
+      "text": "here either here or here the farthest is"
+    },
+    {
+      "start": 752.88,
+      "duration": 0,
+      "text": "here either here or here the farthest is this Index right so I update my farthest"
+    },
+    {
+      "start": 756.29,
+      "duration": 0,
+      "text": "this Index right so I update my farthest"
+    },
+    {
+      "start": 756.3,
+      "duration": 0,
+      "text": "this Index right so I update my farthest index to this particular Index right"
+    },
+    {
+      "start": 759.829,
+      "duration": 0,
+      "text": "index to this particular Index right"
+    },
+    {
+      "start": 759.8389999999999,
+      "duration": 0,
+      "text": "index to this particular Index right and as soon as you update this for this"
+    },
+    {
+      "start": 762.769,
+      "duration": 0,
+      "text": "and as soon as you update this for this"
+    },
+    {
+      "start": 762.779,
+      "duration": 0,
+      "text": "and as soon as you update this for this index to your last index that is where"
+    },
+    {
+      "start": 765.889,
+      "duration": 0,
+      "text": "index to your last index that is where"
+    },
+    {
+      "start": 765.899,
+      "duration": 0,
+      "text": "index to your last index that is where you stop and you can say that hey this"
+    },
+    {
+      "start": 768.35,
+      "duration": 0,
+      "text": "you stop and you can say that hey this"
+    },
+    {
+      "start": 768.36,
+      "duration": 0,
+      "text": "you stop and you can say that hey this was the minimum jumps required so how"
+    },
+    {
+      "start": 770.93,
+      "duration": 0,
+      "text": "was the minimum jumps required so how"
+    },
+    {
+      "start": 770.94,
+      "duration": 0,
+      "text": "was the minimum jumps required so how many jumps did you make this was the"
+    },
+    {
+      "start": 772.73,
+      "duration": 0,
+      "text": "many jumps did you make this was the"
+    },
+    {
+      "start": 772.74,
+      "duration": 0,
+      "text": "many jumps did you make this was the first Jump Then This of the second jump"
+    },
+    {
+      "start": 774.829,
+      "duration": 0,
+      "text": "first Jump Then This of the second jump"
+    },
+    {
+      "start": 774.8389999999999,
+      "duration": 0,
+      "text": "first Jump Then This of the second jump and then this is the third jump right so"
+    },
+    {
+      "start": 778.009,
+      "duration": 0,
+      "text": "and then this is the third jump right so"
+    },
+    {
+      "start": 778.019,
+      "duration": 0,
+      "text": "and then this is the third jump right so the total number of jumps required is 3"
+    },
+    {
+      "start": 780.35,
+      "duration": 0,
+      "text": "the total number of jumps required is 3"
+    },
+    {
+      "start": 780.36,
+      "duration": 0,
+      "text": "the total number of jumps required is 3 and with just a finger scan and being"
+    },
+    {
+      "start": 783.769,
+      "duration": 0,
+      "text": "and with just a finger scan and being"
+    },
+    {
+      "start": 783.779,
+      "duration": 0,
+      "text": "and with just a finger scan and being greedy you were able to determine an"
+    },
+    {
+      "start": 786.11,
+      "duration": 0,
+      "text": "greedy you were able to determine an"
+    },
+    {
+      "start": 786.12,
+      "duration": 0,
+      "text": "greedy you were able to determine an optimal solution your greed criteria was"
+    },
+    {
+      "start": 788.629,
+      "duration": 0,
+      "text": "optimal solution your greed criteria was"
+    },
+    {
+      "start": 788.639,
+      "duration": 0,
+      "text": "optimal solution your greed criteria was that okay out of all of the available"
+    },
+    {
+      "start": 790.73,
+      "duration": 0,
+      "text": "that okay out of all of the available"
+    },
+    {
+      "start": 790.74,
+      "duration": 0,
+      "text": "that okay out of all of the available options what is the maximum coverage I"
+    },
+    {
+      "start": 794.21,
+      "duration": 0,
+      "text": "options what is the maximum coverage I"
+    },
+    {
+      "start": 794.22,
+      "duration": 0,
+      "text": "options what is the maximum coverage I can get and that led you to a optimal"
+    },
+    {
+      "start": 797.21,
+      "duration": 0,
+      "text": "can get and that led you to a optimal"
+    },
+    {
+      "start": 797.22,
+      "duration": 0,
+      "text": "can get and that led you to a optimal answer"
+    },
+    {
+      "start": 798.11,
+      "duration": 0,
+      "text": "answer"
+    },
+    {
+      "start": 798.12,
+      "duration": 0,
+      "text": "answer now let us quickly do a dry run of the"
+    },
+    {
+      "start": 800.269,
+      "duration": 0,
+      "text": "now let us quickly do a dry run of the"
+    },
+    {
+      "start": 800.279,
+      "duration": 0,
+      "text": "now let us quickly do a dry run of the code and see how it works in action on"
+    },
+    {
+      "start": 802.55,
+      "duration": 0,
+      "text": "code and see how it works in action on"
+    },
+    {
+      "start": 802.56,
+      "duration": 0,
+      "text": "code and see how it works in action on the left side of your screen you have"
+    },
+    {
+      "start": 803.87,
+      "duration": 0,
+      "text": "the left side of your screen you have"
+    },
+    {
+      "start": 803.88,
+      "duration": 0,
+      "text": "the left side of your screen you have the actual code to implement the"
+    },
+    {
+      "start": 805.069,
+      "duration": 0,
+      "text": "the actual code to implement the"
+    },
+    {
+      "start": 805.079,
+      "duration": 0,
+      "text": "the actual code to implement the solution and on the right once again I"
+    },
+    {
+      "start": 807.65,
+      "duration": 0,
+      "text": "solution and on the right once again I"
+    },
+    {
+      "start": 807.66,
+      "duration": 0,
+      "text": "solution and on the right once again I have an array that is passed in as an"
+    },
+    {
+      "start": 809.509,
+      "duration": 0,
+      "text": "have an array that is passed in as an"
+    },
+    {
+      "start": 809.519,
+      "duration": 0,
+      "text": "have an array that is passed in as an input parameter to the function jump and"
+    },
+    {
+      "start": 811.61,
+      "duration": 0,
+      "text": "input parameter to the function jump and"
+    },
+    {
+      "start": 811.62,
+      "duration": 0,
+      "text": "input parameter to the function jump and I have also mentioned all of these"
+    },
+    {
+      "start": 813.47,
+      "duration": 0,
+      "text": "I have also mentioned all of these"
+    },
+    {
+      "start": 813.48,
+      "duration": 0,
+      "text": "I have also mentioned all of these indices of the array and they will be"
+    },
+    {
+      "start": 815.389,
+      "duration": 0,
+      "text": "indices of the array and they will be"
+    },
+    {
+      "start": 815.399,
+      "duration": 0,
+      "text": "indices of the array and they will be helpful starting off with the dry run we"
+    },
+    {
+      "start": 817.85,
+      "duration": 0,
+      "text": "helpful starting off with the dry run we"
+    },
+    {
+      "start": 817.86,
+      "duration": 0,
+      "text": "helpful starting off with the dry run we initialize a few things so first of all"
+    },
+    {
+      "start": 820.069,
+      "duration": 0,
+      "text": "initialize a few things so first of all"
+    },
+    {
+      "start": 820.079,
+      "duration": 0,
+      "text": "initialize a few things so first of all total jumps this is gonna store how many"
+    },
+    {
+      "start": 822.949,
+      "duration": 0,
+      "text": "total jumps this is gonna store how many"
+    },
+    {
+      "start": 822.9590000000001,
+      "duration": 0,
+      "text": "total jumps this is gonna store how many jumps are required and right now it is"
+    },
+    {
+      "start": 825.11,
+      "duration": 0,
+      "text": "jumps are required and right now it is"
+    },
+    {
+      "start": 825.12,
+      "duration": 0,
+      "text": "jumps are required and right now it is initialized to zero the next thing we"
+    },
+    {
+      "start": 827.389,
+      "duration": 0,
+      "text": "initialized to zero the next thing we"
+    },
+    {
+      "start": 827.399,
+      "duration": 0,
+      "text": "initialized to zero the next thing we initialize is the destination that what"
+    },
+    {
+      "start": 829.97,
+      "duration": 0,
+      "text": "initialize is the destination that what"
+    },
+    {
+      "start": 829.98,
+      "duration": 0,
+      "text": "initialize is the destination that what is the last index that we have to reach"
+    },
+    {
+      "start": 831.71,
+      "duration": 0,
+      "text": "is the last index that we have to reach"
+    },
+    {
+      "start": 831.72,
+      "duration": 0,
+      "text": "is the last index that we have to reach and that will certainly be the last"
+    },
+    {
+      "start": 834.23,
+      "duration": 0,
+      "text": "and that will certainly be the last"
+    },
+    {
+      "start": 834.24,
+      "duration": 0,
+      "text": "and that will certainly be the last Index right that is seven so my"
+    },
+    {
+      "start": 836.329,
+      "duration": 0,
+      "text": "Index right that is seven so my"
+    },
+    {
+      "start": 836.3389999999999,
+      "duration": 0,
+      "text": "Index right that is seven so my destination is 7 and then we explore two"
+    },
+    {
+      "start": 839.509,
+      "duration": 0,
+      "text": "destination is 7 and then we explore two"
+    },
+    {
+      "start": 839.519,
+      "duration": 0,
+      "text": "destination is 7 and then we explore two more variables that is coverage that"
+    },
+    {
+      "start": 841.85,
+      "duration": 0,
+      "text": "more variables that is coverage that"
+    },
+    {
+      "start": 841.86,
+      "duration": 0,
+      "text": "more variables that is coverage that will tell me that okay this is how far I"
+    },
+    {
+      "start": 844.069,
+      "duration": 0,
+      "text": "will tell me that okay this is how far I"
+    },
+    {
+      "start": 844.079,
+      "duration": 0,
+      "text": "will tell me that okay this is how far I can go and last jump index will tell me"
+    },
+    {
+      "start": 847.37,
+      "duration": 0,
+      "text": "can go and last jump index will tell me"
+    },
+    {
+      "start": 847.38,
+      "duration": 0,
+      "text": "can go and last jump index will tell me that hey this was the point where I"
+    },
+    {
+      "start": 850.19,
+      "duration": 0,
+      "text": "that hey this was the point where I"
+    },
+    {
+      "start": 850.2,
+      "duration": 0,
+      "text": "that hey this was the point where I could reach correct so right now both of"
+    },
+    {
+      "start": 853.069,
+      "duration": 0,
+      "text": "could reach correct so right now both of"
+    },
+    {
+      "start": 853.079,
+      "duration": 0,
+      "text": "could reach correct so right now both of these values are 0 because currently I"
+    },
+    {
+      "start": 855.53,
+      "duration": 0,
+      "text": "these values are 0 because currently I"
+    },
+    {
+      "start": 855.54,
+      "duration": 0,
+      "text": "these values are 0 because currently I am just standing over here right and I"
+    },
+    {
+      "start": 857.629,
+      "duration": 0,
+      "text": "am just standing over here right and I"
+    },
+    {
+      "start": 857.639,
+      "duration": 0,
+      "text": "am just standing over here right and I don't have any coverage as we move ahead"
+    },
+    {
+      "start": 859.97,
+      "duration": 0,
+      "text": "don't have any coverage as we move ahead"
+    },
+    {
+      "start": 859.98,
+      "duration": 0,
+      "text": "don't have any coverage as we move ahead first of all we have a base case that if"
+    },
+    {
+      "start": 862.73,
+      "duration": 0,
+      "text": "first of all we have a base case that if"
+    },
+    {
+      "start": 862.74,
+      "duration": 0,
+      "text": "first of all we have a base case that if your array just have a single element"
+    },
+    {
+      "start": 864.17,
+      "duration": 0,
+      "text": "your array just have a single element"
+    },
+    {
+      "start": 864.18,
+      "duration": 0,
+      "text": "your array just have a single element then that is the final element itself"
+    },
+    {
+      "start": 866.449,
+      "duration": 0,
+      "text": "then that is the final element itself"
+    },
+    {
+      "start": 866.459,
+      "duration": 0,
+      "text": "then that is the final element itself right you don't have to jump anywhere so"
+    },
+    {
+      "start": 868.79,
+      "duration": 0,
+      "text": "right you don't have to jump anywhere so"
+    },
+    {
+      "start": 868.8,
+      "duration": 0,
+      "text": "right you don't have to jump anywhere so you simply return a zero now moving on"
+    },
+    {
+      "start": 871.49,
+      "duration": 0,
+      "text": "you simply return a zero now moving on"
+    },
+    {
+      "start": 871.5,
+      "duration": 0,
+      "text": "you simply return a zero now moving on with our for Loop and that is the greedy"
+    },
+    {
+      "start": 873.889,
+      "duration": 0,
+      "text": "with our for Loop and that is the greedy"
+    },
+    {
+      "start": 873.899,
+      "duration": 0,
+      "text": "with our for Loop and that is the greedy strategy we will try to extend our"
+    },
+    {
+      "start": 876.41,
+      "duration": 0,
+      "text": "strategy we will try to extend our"
+    },
+    {
+      "start": 876.42,
+      "duration": 0,
+      "text": "strategy we will try to extend our coverage as far as possible we start"
+    },
+    {
+      "start": 878.93,
+      "duration": 0,
+      "text": "coverage as far as possible we start"
+    },
+    {
+      "start": 878.94,
+      "duration": 0,
+      "text": "coverage as far as possible we start from the first element and then go all"
+    },
+    {
+      "start": 880.91,
+      "duration": 0,
+      "text": "from the first element and then go all"
+    },
+    {
+      "start": 880.92,
+      "duration": 0,
+      "text": "from the first element and then go all the way up to the very end and what do"
+    },
+    {
+      "start": 883.129,
+      "duration": 0,
+      "text": "the way up to the very end and what do"
+    },
+    {
+      "start": 883.139,
+      "duration": 0,
+      "text": "the way up to the very end and what do we do in this Loop first of all we try"
+    },
+    {
+      "start": 885.769,
+      "duration": 0,
+      "text": "we do in this Loop first of all we try"
+    },
+    {
+      "start": 885.779,
+      "duration": 0,
+      "text": "we do in this Loop first of all we try to update our coverage so the coverage"
+    },
+    {
+      "start": 888.53,
+      "duration": 0,
+      "text": "to update our coverage so the coverage"
+    },
+    {
+      "start": 888.54,
+      "duration": 0,
+      "text": "to update our coverage so the coverage will be the maximum value of current"
+    },
+    {
+      "start": 890.93,
+      "duration": 0,
+      "text": "will be the maximum value of current"
+    },
+    {
+      "start": 890.94,
+      "duration": 0,
+      "text": "will be the maximum value of current value of coverage that you have and"
+    },
+    {
+      "start": 893.329,
+      "duration": 0,
+      "text": "value of coverage that you have and"
+    },
+    {
+      "start": 893.3389999999999,
+      "duration": 0,
+      "text": "value of coverage that you have and wherever you are standing so I am"
+    },
+    {
+      "start": 895.67,
+      "duration": 0,
+      "text": "wherever you are standing so I am"
+    },
+    {
+      "start": 895.68,
+      "duration": 0,
+      "text": "wherever you are standing so I am standing at position 2 and the current"
+    },
+    {
+      "start": 897.829,
+      "duration": 0,
+      "text": "standing at position 2 and the current"
+    },
+    {
+      "start": 897.8389999999999,
+      "duration": 0,
+      "text": "standing at position 2 and the current value is 0. for what if the maximum"
+    },
+    {
+      "start": 900.59,
+      "duration": 0,
+      "text": "value is 0. for what if the maximum"
+    },
+    {
+      "start": 900.6,
+      "duration": 0,
+      "text": "value is 0. for what if the maximum coverage that will be current element"
+    },
+    {
+      "start": 902.389,
+      "duration": 0,
+      "text": "coverage that will be current element"
+    },
+    {
+      "start": 902.399,
+      "duration": 0,
+      "text": "coverage that will be current element plus 2 right that is exactly what we are"
+    },
+    {
+      "start": 905.509,
+      "duration": 0,
+      "text": "plus 2 right that is exactly what we are"
+    },
+    {
+      "start": 905.519,
+      "duration": 0,
+      "text": "plus 2 right that is exactly what we are doing over here so I update my coverage"
+    },
+    {
+      "start": 908.629,
+      "duration": 0,
+      "text": "doing over here so I update my coverage"
+    },
+    {
+      "start": 908.639,
+      "duration": 0,
+      "text": "doing over here so I update my coverage and now coverage F2 that is telling me"
+    },
+    {
+      "start": 911.21,
+      "duration": 0,
+      "text": "and now coverage F2 that is telling me"
+    },
+    {
+      "start": 911.22,
+      "duration": 0,
+      "text": "and now coverage F2 that is telling me that hey this is the farthest I can"
+    },
+    {
+      "start": 913.43,
+      "duration": 0,
+      "text": "that hey this is the farthest I can"
+    },
+    {
+      "start": 913.44,
+      "duration": 0,
+      "text": "that hey this is the farthest I can reach in the next if condition we check"
+    },
+    {
+      "start": 916.009,
+      "duration": 0,
+      "text": "reach in the next if condition we check"
+    },
+    {
+      "start": 916.019,
+      "duration": 0,
+      "text": "reach in the next if condition we check if we have traversed through all of our"
+    },
+    {
+      "start": 917.93,
+      "duration": 0,
+      "text": "if we have traversed through all of our"
+    },
+    {
+      "start": 917.94,
+      "duration": 0,
+      "text": "if we have traversed through all of our available options when you just started"
+    },
+    {
+      "start": 920.329,
+      "duration": 0,
+      "text": "available options when you just started"
+    },
+    {
+      "start": 920.3389999999999,
+      "duration": 0,
+      "text": "available options when you just started over here the only option available to"
+    },
+    {
+      "start": 922.73,
+      "duration": 0,
+      "text": "over here the only option available to"
+    },
+    {
+      "start": 922.74,
+      "duration": 0,
+      "text": "over here the only option available to you was just this first index that is"
+    },
+    {
+      "start": 924.889,
+      "duration": 0,
+      "text": "you was just this first index that is"
+    },
+    {
+      "start": 924.899,
+      "duration": 0,
+      "text": "you was just this first index that is zero right so I is currently equal to"
+    },
+    {
+      "start": 928.069,
+      "duration": 0,
+      "text": "zero right so I is currently equal to"
+    },
+    {
+      "start": 928.079,
+      "duration": 0,
+      "text": "zero right so I is currently equal to this last jump Index right so what do"
+    },
+    {
+      "start": 931.129,
+      "duration": 0,
+      "text": "this last jump Index right so what do"
+    },
+    {
+      "start": 931.139,
+      "duration": 0,
+      "text": "this last jump Index right so what do you do you will first update your last"
+    },
+    {
+      "start": 933.47,
+      "duration": 0,
+      "text": "you do you will first update your last"
+    },
+    {
+      "start": 933.48,
+      "duration": 0,
+      "text": "you do you will first update your last jump index and that is equal to coverage"
+    },
+    {
+      "start": 935.99,
+      "duration": 0,
+      "text": "jump index and that is equal to coverage"
+    },
+    {
+      "start": 936.0,
+      "duration": 0,
+      "text": "jump index and that is equal to coverage because we have determined that this is"
+    },
+    {
+      "start": 938.87,
+      "duration": 0,
+      "text": "because we have determined that this is"
+    },
+    {
+      "start": 938.88,
+      "duration": 0,
+      "text": "because we have determined that this is the maximum we can go right so once"
+    },
+    {
+      "start": 941.629,
+      "duration": 0,
+      "text": "the maximum we can go right so once"
+    },
+    {
+      "start": 941.639,
+      "duration": 0,
+      "text": "the maximum we can go right so once again in our next iteration we will try"
+    },
+    {
+      "start": 943.49,
+      "duration": 0,
+      "text": "again in our next iteration we will try"
+    },
+    {
+      "start": 943.5,
+      "duration": 0,
+      "text": "again in our next iteration we will try all of these possibilities and basically"
+    },
+    {
+      "start": 945.65,
+      "duration": 0,
+      "text": "all of these possibilities and basically"
+    },
+    {
+      "start": 945.66,
+      "duration": 0,
+      "text": "all of these possibilities and basically we have extended our window what we can"
+    },
+    {
+      "start": 948.23,
+      "duration": 0,
+      "text": "we have extended our window what we can"
+    },
+    {
+      "start": 948.24,
+      "duration": 0,
+      "text": "we have extended our window what we can explore and this certainly means that we"
+    },
+    {
+      "start": 951.41,
+      "duration": 0,
+      "text": "explore and this certainly means that we"
+    },
+    {
+      "start": 951.42,
+      "duration": 0,
+      "text": "explore and this certainly means that we made our first jump right so we do total"
+    },
+    {
+      "start": 954.23,
+      "duration": 0,
+      "text": "made our first jump right so we do total"
+    },
+    {
+      "start": 954.24,
+      "duration": 0,
+      "text": "made our first jump right so we do total jumps plus plus now we check have we"
+    },
+    {
+      "start": 957.17,
+      "duration": 0,
+      "text": "jumps plus plus now we check have we"
+    },
+    {
+      "start": 957.18,
+      "duration": 0,
+      "text": "jumps plus plus now we check have we already reached the destination no right"
+    },
+    {
+      "start": 959.449,
+      "duration": 0,
+      "text": "already reached the destination no right"
+    },
+    {
+      "start": 959.4590000000001,
+      "duration": 0,
+      "text": "already reached the destination no right so this Loop will now run again and what"
+    },
+    {
+      "start": 962.449,
+      "duration": 0,
+      "text": "so this Loop will now run again and what"
+    },
+    {
+      "start": 962.459,
+      "duration": 0,
+      "text": "so this Loop will now run again and what do you do now once again you will try to"
+    },
+    {
+      "start": 964.97,
+      "duration": 0,
+      "text": "do you do now once again you will try to"
+    },
+    {
+      "start": 964.98,
+      "duration": 0,
+      "text": "do you do now once again you will try to update your coverage currently I am at"
+    },
+    {
+      "start": 967.43,
+      "duration": 0,
+      "text": "update your coverage currently I am at"
+    },
+    {
+      "start": 967.44,
+      "duration": 0,
+      "text": "update your coverage currently I am at this first element right so I check if"
+    },
+    {
+      "start": 970.97,
+      "duration": 0,
+      "text": "this first element right so I check if"
+    },
+    {
+      "start": 970.98,
+      "duration": 0,
+      "text": "this first element right so I check if my coverage greater than where I can"
+    },
+    {
+      "start": 973.67,
+      "duration": 0,
+      "text": "my coverage greater than where I can"
+    },
+    {
+      "start": 973.68,
+      "duration": 0,
+      "text": "my coverage greater than where I can reach right so the value of coverage of"
+    },
+    {
+      "start": 976.37,
+      "duration": 0,
+      "text": "reach right so the value of coverage of"
+    },
+    {
+      "start": 976.38,
+      "duration": 0,
+      "text": "reach right so the value of coverage of 2 right now but I plus nums of I this"
+    },
+    {
+      "start": 979.85,
+      "duration": 0,
+      "text": "2 right now but I plus nums of I this"
+    },
+    {
+      "start": 979.86,
+      "duration": 0,
+      "text": "2 right now but I plus nums of I this will land me at this next position"
+    },
+    {
+      "start": 982.43,
+      "duration": 0,
+      "text": "will land me at this next position"
+    },
+    {
+      "start": 982.44,
+      "duration": 0,
+      "text": "will land me at this next position this is greater than coverage right so I"
+    },
+    {
+      "start": 985.43,
+      "duration": 0,
+      "text": "this is greater than coverage right so I"
+    },
+    {
+      "start": 985.44,
+      "duration": 0,
+      "text": "this is greater than coverage right so I will update my value of coverage"
+    },
+    {
+      "start": 987.41,
+      "duration": 0,
+      "text": "will update my value of coverage"
+    },
+    {
+      "start": 987.42,
+      "duration": 0,
+      "text": "will update my value of coverage basically I am just updating my window"
+    },
+    {
+      "start": 989.569,
+      "duration": 0,
+      "text": "basically I am just updating my window"
+    },
+    {
+      "start": 989.579,
+      "duration": 0,
+      "text": "basically I am just updating my window right I know that I can travel all the"
+    },
+    {
+      "start": 991.97,
+      "duration": 0,
+      "text": "right I know that I can travel all the"
+    },
+    {
+      "start": 991.98,
+      "duration": 0,
+      "text": "right I know that I can travel all the way up till here check this if condition"
+    },
+    {
+      "start": 994.009,
+      "duration": 0,
+      "text": "way up till here check this if condition"
+    },
+    {
+      "start": 994.019,
+      "duration": 0,
+      "text": "way up till here check this if condition now you are checking if I is equal to"
+    },
+    {
+      "start": 996.889,
+      "duration": 0,
+      "text": "now you are checking if I is equal to"
+    },
+    {
+      "start": 996.899,
+      "duration": 0,
+      "text": "now you are checking if I is equal to the last index I is not equal to the"
+    },
+    {
+      "start": 999.71,
+      "duration": 0,
+      "text": "the last index I is not equal to the"
+    },
+    {
+      "start": 999.72,
+      "duration": 0,
+      "text": "the last index I is not equal to the last jump index that means I have not"
+    },
+    {
+      "start": 1002.29,
+      "duration": 0,
+      "text": "last jump index that means I have not"
+    },
+    {
+      "start": 1002.3,
+      "duration": 0,
+      "text": "last jump index that means I have not explored my window completely so we"
+    },
+    {
+      "start": 1004.749,
+      "duration": 0,
+      "text": "explored my window completely so we"
+    },
+    {
+      "start": 1004.759,
+      "duration": 0,
+      "text": "explored my window completely so we ignore this and this Loop will now run"
+    },
+    {
+      "start": 1007.15,
+      "duration": 0,
+      "text": "ignore this and this Loop will now run"
+    },
+    {
+      "start": 1007.16,
+      "duration": 0,
+      "text": "ignore this and this Loop will now run again the value of I updates and once"
+    },
+    {
+      "start": 1010.329,
+      "duration": 0,
+      "text": "again the value of I updates and once"
+    },
+    {
+      "start": 1010.3389999999999,
+      "duration": 0,
+      "text": "again the value of I updates and once again we will try to update our coverage"
+    },
+    {
+      "start": 1012.189,
+      "duration": 0,
+      "text": "again we will try to update our coverage"
+    },
+    {
+      "start": 1012.199,
+      "duration": 0,
+      "text": "again we will try to update our coverage what do you see the value of coverage is"
+    },
+    {
+      "start": 1014.41,
+      "duration": 0,
+      "text": "what do you see the value of coverage is"
+    },
+    {
+      "start": 1014.42,
+      "duration": 0,
+      "text": "what do you see the value of coverage is 5 and from this position what if the"
+    },
+    {
+      "start": 1017.65,
+      "duration": 0,
+      "text": "5 and from this position what if the"
+    },
+    {
+      "start": 1017.66,
+      "duration": 0,
+      "text": "5 and from this position what if the maximum index that you can reach that is"
+    },
+    {
+      "start": 1019.569,
+      "duration": 0,
+      "text": "maximum index that you can reach that is"
+    },
+    {
+      "start": 1019.579,
+      "duration": 0,
+      "text": "maximum index that you can reach that is current index plus this value so I can"
+    },
+    {
+      "start": 1022.15,
+      "duration": 0,
+      "text": "current index plus this value so I can"
+    },
+    {
+      "start": 1022.16,
+      "duration": 0,
+      "text": "current index plus this value so I can only reach 3 5 is already greater so we"
+    },
+    {
+      "start": 1025.03,
+      "duration": 0,
+      "text": "only reach 3 5 is already greater so we"
+    },
+    {
+      "start": 1025.04,
+      "duration": 0,
+      "text": "only reach 3 5 is already greater so we don't update it what happens in the if"
+    },
+    {
+      "start": 1027.13,
+      "duration": 0,
+      "text": "don't update it what happens in the if"
+    },
+    {
+      "start": 1027.14,
+      "duration": 0,
+      "text": "don't update it what happens in the if Loop now I now equals to this last jump"
+    },
+    {
+      "start": 1030.189,
+      "duration": 0,
+      "text": "Loop now I now equals to this last jump"
+    },
+    {
+      "start": 1030.199,
+      "duration": 0,
+      "text": "Loop now I now equals to this last jump index that means I have covered my"
+    },
+    {
+      "start": 1032.71,
+      "duration": 0,
+      "text": "index that means I have covered my"
+    },
+    {
+      "start": 1032.72,
+      "duration": 0,
+      "text": "index that means I have covered my entire window this means that I have"
+    },
+    {
+      "start": 1035.53,
+      "duration": 0,
+      "text": "entire window this means that I have"
+    },
+    {
+      "start": 1035.54,
+      "duration": 0,
+      "text": "entire window this means that I have made one more jump and we will update"
+    },
+    {
+      "start": 1038.23,
+      "duration": 0,
+      "text": "made one more jump and we will update"
+    },
+    {
+      "start": 1038.24,
+      "duration": 0,
+      "text": "made one more jump and we will update our total jumps at the same time I have"
+    },
+    {
+      "start": 1041.409,
+      "duration": 0,
+      "text": "our total jumps at the same time I have"
+    },
+    {
+      "start": 1041.419,
+      "duration": 0,
+      "text": "our total jumps at the same time I have updated my value of last jump index to"
+    },
+    {
+      "start": 1043.87,
+      "duration": 0,
+      "text": "updated my value of last jump index to"
+    },
+    {
+      "start": 1043.88,
+      "duration": 0,
+      "text": "updated my value of last jump index to coverage this simply means that this is"
+    },
+    {
+      "start": 1047.11,
+      "duration": 0,
+      "text": "coverage this simply means that this is"
+    },
+    {
+      "start": 1047.12,
+      "duration": 0,
+      "text": "coverage this simply means that this is my next window"
+    },
+    {
+      "start": 1048.37,
+      "duration": 0,
+      "text": "my next window"
+    },
+    {
+      "start": 1048.38,
+      "duration": 0,
+      "text": "my next window up till the an index 5 so once again"
+    },
+    {
+      "start": 1051.13,
+      "duration": 0,
+      "text": "up till the an index 5 so once again"
+    },
+    {
+      "start": 1051.14,
+      "duration": 0,
+      "text": "up till the an index 5 so once again this Loop will run and you will try to"
+    },
+    {
+      "start": 1053.289,
+      "duration": 0,
+      "text": "this Loop will run and you will try to"
+    },
+    {
+      "start": 1053.299,
+      "duration": 0,
+      "text": "this Loop will run and you will try to update the coverage for all of these"
+    },
+    {
+      "start": 1055.27,
+      "duration": 0,
+      "text": "update the coverage for all of these"
+    },
+    {
+      "start": 1055.28,
+      "duration": 0,
+      "text": "update the coverage for all of these three new elements you will try to"
+    },
+    {
+      "start": 1057.85,
+      "duration": 0,
+      "text": "three new elements you will try to"
+    },
+    {
+      "start": 1057.86,
+      "duration": 0,
+      "text": "three new elements you will try to update these values and check at every"
+    },
+    {
+      "start": 1060.49,
+      "duration": 0,
+      "text": "update these values and check at every"
+    },
+    {
+      "start": 1060.5,
+      "duration": 0,
+      "text": "update these values and check at every moment if your coverage is equal to or"
+    },
+    {
+      "start": 1063.61,
+      "duration": 0,
+      "text": "moment if your coverage is equal to or"
+    },
+    {
+      "start": 1063.62,
+      "duration": 0,
+      "text": "moment if your coverage is equal to or greater than the destination at any"
+    },
+    {
+      "start": 1065.77,
+      "duration": 0,
+      "text": "greater than the destination at any"
+    },
+    {
+      "start": 1065.78,
+      "duration": 0,
+      "text": "greater than the destination at any point if you are able to reach the"
+    },
+    {
+      "start": 1067.87,
+      "duration": 0,
+      "text": "point if you are able to reach the"
+    },
+    {
+      "start": 1067.88,
+      "duration": 0,
+      "text": "point if you are able to reach the destination just simply return the total"
+    },
+    {
+      "start": 1070.15,
+      "duration": 0,
+      "text": "destination just simply return the total"
+    },
+    {
+      "start": 1070.16,
+      "duration": 0,
+      "text": "destination just simply return the total number of jumps otherwise this Loop will"
+    },
+    {
+      "start": 1072.73,
+      "duration": 0,
+      "text": "number of jumps otherwise this Loop will"
+    },
+    {
+      "start": 1072.74,
+      "duration": 0,
+      "text": "number of jumps otherwise this Loop will complete and then at the very end this"
+    },
+    {
+      "start": 1075.25,
+      "duration": 0,
+      "text": "complete and then at the very end this"
+    },
+    {
+      "start": 1075.26,
+      "duration": 0,
+      "text": "complete and then at the very end this will be returned as your answer the time"
+    },
+    {
+      "start": 1077.47,
+      "duration": 0,
+      "text": "will be returned as your answer the time"
+    },
+    {
+      "start": 1077.48,
+      "duration": 0,
+      "text": "will be returned as your answer the time complexity of this solution turns out to"
+    },
+    {
+      "start": 1079.51,
+      "duration": 0,
+      "text": "complexity of this solution turns out to"
+    },
+    {
+      "start": 1079.52,
+      "duration": 0,
+      "text": "complexity of this solution turns out to be order of n because you only do one"
+    },
+    {
+      "start": 1082.09,
+      "duration": 0,
+      "text": "be order of n because you only do one"
+    },
+    {
+      "start": 1082.1,
+      "duration": 0,
+      "text": "be order of n because you only do one iteration of the entire array and the"
+    },
+    {
+      "start": 1084.61,
+      "duration": 0,
+      "text": "iteration of the entire array and the"
+    },
+    {
+      "start": 1084.62,
+      "duration": 0,
+      "text": "iteration of the entire array and the space complexity of the solution is"
+    },
+    {
+      "start": 1086.169,
+      "duration": 0,
+      "text": "space complexity of the solution is"
+    },
+    {
+      "start": 1086.179,
+      "duration": 0,
+      "text": "space complexity of the solution is order of 1 because you do not need any"
+    },
+    {
+      "start": 1088.75,
+      "duration": 0,
+      "text": "order of 1 because you do not need any"
+    },
+    {
+      "start": 1088.76,
+      "duration": 0,
+      "text": "order of 1 because you do not need any extra space to arrive at your solution I"
+    },
+    {
+      "start": 1091.57,
+      "duration": 0,
+      "text": "extra space to arrive at your solution I"
+    },
+    {
+      "start": 1091.58,
+      "duration": 0,
+      "text": "extra space to arrive at your solution I hope I is able to simplify the problem"
+    },
+    {
+      "start": 1093.19,
+      "duration": 0,
+      "text": "hope I is able to simplify the problem"
+    },
+    {
+      "start": 1093.2,
+      "duration": 0,
+      "text": "hope I is able to simplify the problem and its solution for you as for my final"
+    },
+    {
+      "start": 1095.47,
+      "duration": 0,
+      "text": "and its solution for you as for my final"
+    },
+    {
+      "start": 1095.48,
+      "duration": 0,
+      "text": "and its solution for you as for my final thoughts I just want to say that"
+    },
+    {
+      "start": 1097.029,
+      "duration": 0,
+      "text": "thoughts I just want to say that"
+    },
+    {
+      "start": 1097.039,
+      "duration": 0,
+      "text": "thoughts I just want to say that whenever you decide that okay I will"
+    },
+    {
+      "start": 1099.07,
+      "duration": 0,
+      "text": "whenever you decide that okay I will"
+    },
+    {
+      "start": 1099.08,
+      "duration": 0,
+      "text": "whenever you decide that okay I will solve this problem using a greedy"
+    },
+    {
+      "start": 1100.63,
+      "duration": 0,
+      "text": "solve this problem using a greedy"
+    },
+    {
+      "start": 1100.64,
+      "duration": 0,
+      "text": "solve this problem using a greedy approach always first prove out the"
+    },
+    {
+      "start": 1103.27,
+      "duration": 0,
+      "text": "approach always first prove out the"
+    },
+    {
+      "start": 1103.28,
+      "duration": 0,
+      "text": "approach always first prove out the interviewer that a greedy approach will"
+    },
+    {
+      "start": 1105.789,
+      "duration": 0,
+      "text": "interviewer that a greedy approach will"
+    },
+    {
+      "start": 1105.799,
+      "duration": 0,
+      "text": "interviewer that a greedy approach will give you the correct answer and an"
+    },
+    {
+      "start": 1107.77,
+      "duration": 0,
+      "text": "give you the correct answer and an"
+    },
+    {
+      "start": 1107.78,
+      "duration": 0,
+      "text": "give you the correct answer and an optimal solution"
+    },
+    {
+      "start": 1109.27,
+      "duration": 0,
+      "text": "optimal solution"
+    },
+    {
+      "start": 1109.28,
+      "duration": 0,
+      "text": "optimal solution if you choose the incorrect grid"
+    },
+    {
+      "start": 1111.07,
+      "duration": 0,
+      "text": "if you choose the incorrect grid"
+    },
+    {
+      "start": 1111.08,
+      "duration": 0,
+      "text": "if you choose the incorrect grid criteria that can lead you to an"
+    },
+    {
+      "start": 1113.409,
+      "duration": 0,
+      "text": "criteria that can lead you to an"
+    },
+    {
+      "start": 1113.419,
+      "duration": 0,
+      "text": "criteria that can lead you to an incorrect answer think about it if you"
+    },
+    {
+      "start": 1115.99,
+      "duration": 0,
+      "text": "incorrect answer think about it if you"
+    },
+    {
+      "start": 1116.0,
+      "duration": 0,
+      "text": "incorrect answer think about it if you just choose your number based upon how"
+    },
+    {
+      "start": 1118.51,
+      "duration": 0,
+      "text": "just choose your number based upon how"
+    },
+    {
+      "start": 1118.52,
+      "duration": 0,
+      "text": "just choose your number based upon how high it is then it is not necessary that"
+    },
+    {
+      "start": 1121.63,
+      "duration": 0,
+      "text": "high it is then it is not necessary that"
+    },
+    {
+      "start": 1121.64,
+      "duration": 0,
+      "text": "high it is then it is not necessary that you will take the minimum number of"
+    },
+    {
+      "start": 1123.13,
+      "duration": 0,
+      "text": "you will take the minimum number of"
+    },
+    {
+      "start": 1123.14,
+      "duration": 0,
+      "text": "you will take the minimum number of jumps so always find your grid criteria"
+    },
+    {
+      "start": 1126.669,
+      "duration": 0,
+      "text": "jumps so always find your grid criteria"
+    },
+    {
+      "start": 1126.679,
+      "duration": 0,
+      "text": "jumps so always find your grid criteria correctly"
+    },
+    {
+      "start": 1127.69,
+      "duration": 0,
+      "text": "correctly"
+    },
+    {
+      "start": 1127.7,
+      "duration": 0,
+      "text": "correctly so by going through this problem did you"
+    },
+    {
+      "start": 1130.029,
+      "duration": 0,
+      "text": "so by going through this problem did you"
+    },
+    {
+      "start": 1130.039,
+      "duration": 0,
+      "text": "so by going through this problem did you have any doubts or have you seen any"
+    },
+    {
+      "start": 1132.07,
+      "duration": 0,
+      "text": "have any doubts or have you seen any"
+    },
+    {
+      "start": 1132.08,
+      "duration": 0,
+      "text": "have any doubts or have you seen any other such problems which were on a"
+    },
+    {
+      "start": 1133.87,
+      "duration": 0,
+      "text": "other such problems which were on a"
+    },
+    {
+      "start": 1133.88,
+      "duration": 0,
+      "text": "other such problems which were on a similar greed criteria tell me"
+    },
+    {
+      "start": 1135.73,
+      "duration": 0,
+      "text": "similar greed criteria tell me"
+    },
+    {
+      "start": 1135.74,
+      "duration": 0,
+      "text": "similar greed criteria tell me everything in the comment section below"
+    },
+    {
+      "start": 1137.049,
+      "duration": 0,
+      "text": "everything in the comment section below"
+    },
+    {
+      "start": 1137.059,
+      "duration": 0,
+      "text": "everything in the comment section below it will become a nice collection of all"
+    },
+    {
+      "start": 1138.85,
+      "duration": 0,
+      "text": "it will become a nice collection of all"
+    },
+    {
+      "start": 1138.86,
+      "duration": 0,
+      "text": "it will become a nice collection of all such similar problems and it will be"
+    },
+    {
+      "start": 1140.529,
+      "duration": 0,
+      "text": "such similar problems and it will be"
+    },
+    {
+      "start": 1140.539,
+      "duration": 0,
+      "text": "such similar problems and it will be helpful for any of us as a reminder if"
+    },
+    {
+      "start": 1142.63,
+      "duration": 0,
+      "text": "helpful for any of us as a reminder if"
+    },
+    {
+      "start": 1142.64,
+      "duration": 0,
+      "text": "helpful for any of us as a reminder if you found this video helpful please do"
+    },
+    {
+      "start": 1144.25,
+      "duration": 0,
+      "text": "you found this video helpful please do"
+    },
+    {
+      "start": 1144.26,
+      "duration": 0,
+      "text": "you found this video helpful please do consider subscribing to my channel and"
+    },
+    {
+      "start": 1145.69,
+      "duration": 0,
+      "text": "consider subscribing to my channel and"
+    },
+    {
+      "start": 1145.7,
+      "duration": 0,
+      "text": "consider subscribing to my channel and share this video with your friends this"
+    },
+    {
+      "start": 1147.49,
+      "duration": 0,
+      "text": "share this video with your friends this"
+    },
+    {
+      "start": 1147.5,
+      "duration": 0,
+      "text": "share this video with your friends this motivates me to make more and more such"
+    },
+    {
+      "start": 1148.99,
+      "duration": 0,
+      "text": "motivates me to make more and more such"
+    },
+    {
+      "start": 1149.0,
+      "duration": 0,
+      "text": "motivates me to make more and more such videos where I can simplify programming"
+    },
+    {
+      "start": 1150.73,
+      "duration": 0,
+      "text": "videos where I can simplify programming"
+    },
+    {
+      "start": 1150.74,
+      "duration": 0,
+      "text": "videos where I can simplify programming for you also a huge shout out to all the"
+    },
+    {
+      "start": 1153.01,
+      "duration": 0,
+      "text": "for you also a huge shout out to all the"
+    },
+    {
+      "start": 1153.02,
+      "duration": 0,
+      "text": "for you also a huge shout out to all the members who support my channel it really"
+    },
+    {
+      "start": 1154.75,
+      "duration": 0,
+      "text": "members who support my channel it really"
+    },
+    {
+      "start": 1154.76,
+      "duration": 0,
+      "text": "members who support my channel it really keeps me motivated until next time see"
+    },
+    {
+      "start": 1157.39,
+      "duration": 0,
+      "text": "keeps me motivated until next time see"
+    },
+    {
+      "start": 1157.4,
+      "duration": 0,
+      "text": "keeps me motivated until next time see ya"
+    }
+  ],
+  "collected_at": "2026-01-21T16:18:04.275374",
+  "transcript_source": "yt-dlp-auto"
+}

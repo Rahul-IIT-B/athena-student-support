@@ -1,0 +1,4232 @@
+{
+  "video_id": "2fWD2mh25kU",
+  "title": "Flatten Binary Tree to Linked List | Leetcode #114",
+  "uploader": "Techdose",
+  "url": "https://www.youtube.com/watch?v=2fWD2mh25kU",
+  "duration": 943.0,
+  "transcript": "hello guys welcome back to take those hello guys welcome back to take those and in this video we will see how to and in this video we will see how to and in this video we will see how to flatten a binary to a linked list this flatten a binary to a linked list this flatten a binary to a linked list this is from tree and a linked list problem is from tree and a linked list problem is from tree and a linked list problem based on tree traversal this is from based on tree traversal this is from based on tree traversal this is from lead code number 114 we will discuss all lead code number 114 we will discuss all lead code number 114 we will discuss all the important interview follow-up the important interview follow-up the important interview follow-up problems which you might get after problems which you might get after problems which you might get after having solved this question so stay having solved this question so stay having solved this question so stay tuned till the end of the video are you tuned till the end of the video are you tuned till the end of the video are you ready to take your programming skills to ready to take your programming skills to ready to take your programming skills to the next level well you are at the right the next level well you are at the right the next level well you are at the right place Welcome to our data structures and place Welcome to our data structures and place Welcome to our data structures and algorithms live interview training algorithms live interview training algorithms live interview training program interview those get ready to program interview those get ready to program interview those get ready to dive deep into the world of efficient dive deep into the world of efficient dive deep into the world of efficient coding and problem solving in interview coding and problem solving in interview coding and problem solving in interview those you will get a solid understanding those you will get a solid understanding those you will get a solid understanding of key data structures such as array of key data structures such as array of key data structures such as array stack queue he Breeze and along with stack queue he Breeze and along with stack queue he Breeze and along with that you will also Master powerful that you will also Master powerful that you will also Master powerful algorithms based on maths geometry graph algorithms based on maths geometry graph algorithms based on maths geometry graph and dynamic programming what sets and dynamic programming what sets and dynamic programming what sets interview those apart from other courses interview those apart from other courses interview those apart from other courses is the live interactive format you won't is the live interactive format you won't is the live interactive format you won't just be watching the pre-recorded just be watching the pre-recorded just be watching the pre-recorded sessions but you will join me along with sessions but you will join me along with sessions but you will join me along with other passionate Learners in real time other passionate Learners in real time other passionate Learners in real time where we will be covering the Concepts where we will be covering the Concepts where we will be covering the Concepts together imagine having the opportunity together imagine having the opportunity together imagine having the opportunity to ask questions engage in discussion to ask questions engage in discussion to ask questions engage in discussion and collaborate with your fellow and collaborate with your fellow and collaborate with your fellow Learners it's a supportive Community Learners it's a supportive Community Learners it's a supportive Community where we all grow together but it where we all grow together but it where we all grow together but it doesn't stop there we will dive into doesn't stop there we will dive into doesn't stop there we will dive into Hands-On coding exercises solving real Hands-On coding exercises solving real Hands-On coding exercises solving real world problems and you will get to work world problems and you will get to work world problems and you will get to work with the interview assignments that will with the interview assignments that will with the interview assignments that will showcase your newfound expertise taking showcase your newfound expertise taking showcase your newfound expertise taking interview dose has already been a game interview dose has already been a game interview dose has already been a game changer for a lot of students and changer for a lot of students and changer for a lot of students and working professionals it didn't just working professionals it didn't just working professionals it didn't just help them to improve their coding skills help them to improve their coding skills help them to improve their coding skills but also boosted their confidence for but also boosted their confidence for but also boosted their confidence for tackling complex problems the live tackling complex problems the live tackling complex problems the live interactive sessions make all the interactive sessions make all the interactive sessions make all the difference unlock your coding potential difference unlock your coding potential difference unlock your coding potential by taking the first step forward contact by taking the first step forward contact by taking the first step forward contact us on WhatsApp for more details let us us on WhatsApp for more details let us us on WhatsApp for more details let us now look at the problem statement in now look at the problem statement in now look at the problem statement in this problem given the root of the this problem given the root of the this problem given the root of the binary tree flatten the tree into a binary tree flatten the tree into a binary tree flatten the tree into a linked list the link list should use the linked list the link list should use the linked list the link list should use the same tree node where the right pointer same tree node where the right pointer same tree node where the right pointer should behave like the next pointer in a should behave like the next pointer in a should behave like the next pointer in a linked list and the left pointer should linked list and the left pointer should linked list and the left pointer should always be null the linked list should be always be null the linked list should be always be null the linked list should be in the same order as the pre-order in the same order as the pre-order in the same order as the pre-order yourself so they have made it Easy by yourself so they have made it Easy by yourself so they have made it Easy by providing the tree traversal technique providing the tree traversal technique providing the tree traversal technique if we are given a tree and a example if we are given a tree and a example if we are given a tree and a example linked list then first thing we need to linked list then first thing we need to linked list then first thing we need to do is we have to identify about what is do is we have to identify about what is do is we have to identify about what is the tree traversal which we do on the the tree traversal which we do on the the tree traversal which we do on the tree so that I get the same order in the tree so that I get the same order in the tree so that I get the same order in the linked list seeing from left to right linked list seeing from left to right linked list seeing from left to right now in this problem they have made it now in this problem they have made it now in this problem they have made it Easy by saying it is a pre-order Easy by saying it is a pre-order Easy by saying it is a pre-order traversal if they had not mentioned traversal if they had not mentioned traversal if they had not mentioned about this then we had to compare the about this then we had to compare the about this then we had to compare the list by using three traversals pre-order list by using three traversals pre-order list by using three traversals pre-order in order and post order and generally in order and post order and generally in order and post order and generally the problem comes in one of these orders the problem comes in one of these orders the problem comes in one of these orders so we had to check by applying this on so we had to check by applying this on so we had to check by applying this on the tree and see if the linked list the tree and see if the linked list the tree and see if the linked list follows one of this order so the first follows one of this order so the first follows one of this order so the first step is to find out the tree traversal step is to find out the tree traversal step is to find out the tree traversal technique in this case they have given technique in this case they have given technique in this case they have given it as pre-order it as pre-order it as pre-order now once you know it is the pre-order now once you know it is the pre-order now once you know it is the pre-order then you can simply do the pre-order then you can simply do the pre-order then you can simply do the pre-order traversal on the tree let's see this so traversal on the tree let's see this so traversal on the tree let's see this so if you do the pre-order traversal you if you do the pre-order traversal you if you do the pre-order traversal you get one two three and then you get four get one two three and then you get four get one two three and then you get four and then you get five and then you get five and then you get five and after that six so whenever you reach and after that six so whenever you reach and after that six so whenever you reach a node for the first time you have to a node for the first time you have to a node for the first time you have to write it or print it I have already made write it or print it I have already made write it or print it I have already made a video on the easiest way to do three a video on the easiest way to do three a video on the easiest way to do three traversals I'll share the link in the traversals I'll share the link in the traversals I'll share the link in the description below now once you have description below now once you have description below now once you have understood about the tree traversal understood about the tree traversal understood about the tree traversal technique the second thing to do is to technique the second thing to do is to technique the second thing to do is to actually convert this tree into a linked actually convert this tree into a linked actually convert this tree into a linked list so the word flattening means you list so the word flattening means you list so the word flattening means you have to do this without taking up extra have to do this without taking up extra have to do this without taking up extra space like you do not have to make a new space like you do not have to make a new space like you do not have to make a new linked list out of this but you just linked list out of this but you just linked list out of this but you just have to convert this tree into a linked have to convert this tree into a linked have to convert this tree into a linked list structure so if you can see here list structure so if you can see here list structure so if you can see here the left pointers are in red and I have the left pointers are in red and I have the left pointers are in red and I have made all of them as null and only the made all of them as null and only the made all of them as null and only the right pointers are pointing to the next right pointers are pointing to the next right pointers are pointing to the next nodes so this is effectively a single nodes so this is effectively a single nodes so this is effectively a single linked list right it is not a double linked list right it is not a double linked list right it is not a double linked list it is a single linked list linked list it is a single linked list linked list it is a single linked list because the left pointers are useless because the left pointers are useless because the left pointers are useless here now let us look at the solution here now let us look at the solution here now let us look at the solution approach of how we should solve these approach of how we should solve these approach of how we should solve these type of problems I am taking the same type of problems I am taking the same type of problems I am taking the same example and we will have to see I mean example and we will have to see I mean example and we will have to see I mean what all variables do we need actually what all variables do we need actually what all variables do we need actually to flatten a tree now in this case first to flatten a tree now in this case first to flatten a tree now in this case first I will make the Assumption of the I will make the Assumption of the I will make the Assumption of the variables and later on after seeing the variables and later on after seeing the variables and later on after seeing the entire solution you will understand entire solution you will understand entire solution you will understand about why did we actually maintain those about why did we actually maintain those about why did we actually maintain those variables so we need a previous node variables so we need a previous node variables so we need a previous node variable we need a current node variable variable we need a current node variable variable we need a current node variable and we need a right subtree root and we need a right subtree root and we need a right subtree root variable okay so this will be named as r variable okay so this will be named as r variable okay so this will be named as r at this point of time you just assume at this point of time you just assume at this point of time you just assume that we are taking three variables even that we are taking three variables even that we are taking three variables even if you don't know you will get to know if you don't know you will get to know if you don't know you will get to know once we are done with the entire once we are done with the entire once we are done with the entire processing let's see now how to convert processing let's see now how to convert processing let's see now how to convert this structure into a linked list so this structure into a linked list so this structure into a linked list so initially your linked list is empty initially your linked list is empty initially your linked list is empty since we are maintaining pre-order the since we are maintaining pre-order the since we are maintaining pre-order the first node of the pre-order traversal is first node of the pre-order traversal is first node of the pre-order traversal is the root node hence the current will be the root node hence the current will be the root node hence the current will be 1. previous is null If the previous was 1. previous is null If the previous was 1. previous is null If the previous was a non-null variable then actually the a non-null variable then actually the a non-null variable then actually the next pointer of the previous must point next pointer of the previous must point next pointer of the previous must point to the current node so first thing which to the current node so first thing which to the current node so first thing which we need to do is to check if the we need to do is to check if the we need to do is to check if the previous is null or non-known in this previous is null or non-known in this previous is null or non-known in this case it is null so we don't do anything case it is null so we don't do anything case it is null so we don't do anything now we will just assume that this is the now we will just assume that this is the now we will just assume that this is the first node of the linked list and hence first node of the linked list and hence first node of the linked list and hence while moving on to the next node what is while moving on to the next node what is while moving on to the next node what is the next node it is the left pointer so the next node it is the left pointer so the next node it is the left pointer so you see that the left pointer is you see that the left pointer is you see that the left pointer is non-null hence the current must move to non-null hence the current must move to non-null hence the current must move to 2 2 2 now once you are moving to 2 the first now once you are moving to 2 the first now once you are moving to 2 the first thing which you need to do is the thing which you need to do is the thing which you need to do is the current node will now become the current node will now become the current node will now become the previous node so before updating the previous node so before updating the previous node so before updating the current node you will have to update the current node you will have to update the current node you will have to update the previous and assign it to the new previous and assign it to the new previous and assign it to the new current value which is 1. current value which is 1. current value which is 1. and then even before moving on to 2 we and then even before moving on to 2 we and then even before moving on to 2 we have to save this right subtree because have to save this right subtree because have to save this right subtree because if we come back to one how do we know if we come back to one how do we know if we come back to one how do we know what is the next subtree to be processed what is the next subtree to be processed what is the next subtree to be processed hence we will have to save this link as hence we will have to save this link as hence we will have to save this link as well well well so the link will be saved by using an R so the link will be saved by using an R so the link will be saved by using an R pointer and that will be the currents pointer and that will be the currents pointer and that will be the currents right node so this is R which is the right node so this is R which is the right node so this is R which is the third variable right subtree root third variable right subtree root third variable right subtree root now we have everything in place the now we have everything in place the now we have everything in place the previous node is this one the current is previous node is this one the current is previous node is this one the current is or was already one and the right is or was already one and the right is or was already one and the right is pointing to 5 now we can safely go to pointing to 5 now we can safely go to pointing to 5 now we can safely go to the left subtree node which is 2. now the left subtree node which is 2. now the left subtree node which is 2. now again we will have to repeat the process again we will have to repeat the process again we will have to repeat the process first thing you need to check is the first thing you need to check is the first thing you need to check is the previous existing yes the previous is previous existing yes the previous is previous existing yes the previous is existing right so what we need to do is existing right so what we need to do is existing right so what we need to do is the previous is Right pointer must be the previous is Right pointer must be the previous is Right pointer must be pointing to the current node because pointing to the current node because pointing to the current node because that is acting like the next pointer that is acting like the next pointer that is acting like the next pointer okay so what is the previous is Right okay so what is the previous is Right okay so what is the previous is Right node it is actually pointing to 5 so node it is actually pointing to 5 so node it is actually pointing to 5 so this will be d-linked and it will be this will be d-linked and it will be this will be d-linked and it will be re-linked to this too re-linked to this too re-linked to this too and then write the line of making this and then write the line of making this and then write the line of making this left pointer equivalent to null so this left pointer equivalent to null so this left pointer equivalent to null so this left corner will become null left corner will become null left corner will become null this is the change we are making and you this is the change we are making and you this is the change we are making and you see that if we make this kind of change see that if we make this kind of change see that if we make this kind of change then if we go back in the recursion to 1 then if we go back in the recursion to 1 then if we go back in the recursion to 1 since we have d-linked the sub tree since we have d-linked the sub tree since we have d-linked the sub tree rooted at 5 we will never be able to rooted at 5 we will never be able to rooted at 5 we will never be able to process it hence we will be using this process it hence we will be using this process it hence we will be using this third variable R which will actually third variable R which will actually third variable R which will actually save the right subtree so that even if save the right subtree so that even if save the right subtree so that even if we delink this still we will be able to we delink this still we will be able to we delink this still we will be able to come back to 5 and process the right come back to 5 and process the right come back to 5 and process the right subtree I think now it should be clear subtree I think now it should be clear subtree I think now it should be clear so once we are done processing the so once we are done processing the so once we are done processing the previous node we will have to update the previous node we will have to update the previous node we will have to update the previous node so previous will be this previous node so previous will be this previous node so previous will be this node again node again node again and again a new R pointer will be taken and again a new R pointer will be taken and again a new R pointer will be taken this R pointer is a separate one it will this R pointer is a separate one it will this R pointer is a separate one it will be made as a separate separate variable be made as a separate separate variable be made as a separate separate variable in the call stack so whenever we make a in the call stack so whenever we make a in the call stack so whenever we make a recursion call we will Define this recursion call we will Define this recursion call we will Define this variable R within the recursion call variable R within the recursion call variable R within the recursion call hence it will be created and in every hence it will be created and in every hence it will be created and in every call of recursion and those all copies call of recursion and those all copies call of recursion and those all copies will be separate so this R and this R is will be separate so this R and this R is will be separate so this R and this R is different different different now we have everything in place we have now we have everything in place we have now we have everything in place we have the previous in place now our current the previous in place now our current the previous in place now our current can go to the left node three this is can go to the left node three this is can go to the left node three this is our current node now again we will do our current node now again we will do our current node now again we will do the same kind of processing we will see the same kind of processing we will see the same kind of processing we will see if the previous node is non-null yes it if the previous node is non-null yes it if the previous node is non-null yes it is non-null so make the right pointer is non-null so make the right pointer is non-null so make the right pointer point to this current node which is 3 point to this current node which is 3 point to this current node which is 3 and hence this will be d-linked and then and hence this will be d-linked and then and hence this will be d-linked and then make the left pointer equals to null make the left pointer equals to null make the left pointer equals to null right so this will be deleted as well right so this will be deleted as well right so this will be deleted as well and now again do the same kind of update and now again do the same kind of update and now again do the same kind of update so make a r pointer come here the r so make a r pointer come here the r so make a r pointer come here the r pointer will be null make the previous pointer will be null make the previous pointer will be null make the previous pointer come to the current and then pointer come to the current and then pointer come to the current and then make the current go to this value which make the current go to this value which make the current go to this value which is null now this is the base case when is null now this is the base case when is null now this is the base case when the current is null then we will have to the current is null then we will have to the current is null then we will have to return from the recursion so we will return from the recursion so we will return from the recursion so we will have to backtrack have to backtrack have to backtrack so when we are backtracking then we will so when we are backtracking then we will so when we are backtracking then we will reach back to 3 and when we are back to reach back to 3 and when we are back to reach back to 3 and when we are back to 3 then we will be processing the r 3 then we will be processing the r 3 then we will be processing the r pointer so we will make the next pointer so we will make the next pointer so we will make the next recursion call by using R when I go to R recursion call by using R when I go to R recursion call by using R when I go to R the r is also null so again this is the r is also null so again this is the r is also null so again this is hitting the base case and we will return hitting the base case and we will return hitting the base case and we will return to 3. to 3. to 3. now we are done processing both the left now we are done processing both the left now we are done processing both the left and the right subtree hence we will go and the right subtree hence we will go and the right subtree hence we will go back in recursion and if we go back then back in recursion and if we go back then back in recursion and if we go back then we are going back to this too we are going back to this too we are going back to this too when we are at this 2 going back that is when we are at this 2 going back that is when we are at this 2 going back that is reaching to 2 for the second time then reaching to 2 for the second time then reaching to 2 for the second time then we know that the left subtree is already we know that the left subtree is already we know that the left subtree is already done hence we are reaching 2 for the done hence we are reaching 2 for the done hence we are reaching 2 for the second time now we should process the second time now we should process the second time now we should process the right subtree and I know that I had right subtree and I know that I had right subtree and I know that I had saved the right child using the r saved the right child using the r saved the right child using the r pointer so basically I'm I will be pointer so basically I'm I will be pointer so basically I'm I will be calling the same function by using R calling the same function by using R calling the same function by using R pointer so now our current will be here pointer so now our current will be here pointer so now our current will be here at 4 my previous is at this value right at 4 my previous is at this value right at 4 my previous is at this value right all these previouses were updated my all these previouses were updated my all these previouses were updated my previous is at this value there is only previous is at this value there is only previous is at this value there is only one copy of previous okay multiple one copy of previous okay multiple one copy of previous okay multiple copies are not generated multiple copies copies are not generated multiple copies copies are not generated multiple copies of R will get generated because this is of R will get generated because this is of R will get generated because this is declared inside the recursion call using declared inside the recursion call using declared inside the recursion call using a normal variable okay a normal variable okay a normal variable okay in this case you will have to check if in this case you will have to check if in this case you will have to check if the previous is non-null yes it is the previous is non-null yes it is the previous is non-null yes it is non-null so make the right pointer point non-null so make the right pointer point non-null so make the right pointer point to this node make the left pointer null to this node make the left pointer null to this node make the left pointer null as it is given as it is given as it is given and now you update the previous node to and now you update the previous node to and now you update the previous node to this node which is the current node and this node which is the current node and this node which is the current node and you have to save the r pointer here you have to save the r pointer here you have to save the r pointer here again and make the current go to the again and make the current go to the again and make the current go to the left side so this is where the current left side so this is where the current left side so this is where the current will be right so you see that this is will be right so you see that this is will be right so you see that this is becoming a little clumsy but I hope you becoming a little clumsy but I hope you becoming a little clumsy but I hope you will be able to understand will be able to understand will be able to understand now what we need to do again the current now what we need to do again the current now what we need to do again the current is hitting a base case so you will is hitting a base case so you will is hitting a base case so you will return back to 4 process this R again return back to 4 process this R again return back to 4 process this R again this will hit the base case because this this will hit the base case because this this will hit the base case because this is now so return back to 4. and then go is now so return back to 4. and then go is now so return back to 4. and then go back to 2 Go back to 1. now one has been back to 2 Go back to 1. now one has been back to 2 Go back to 1. now one has been reached for the second time hence you reached for the second time hence you reached for the second time hence you will recur and make the call for R so will recur and make the call for R so will recur and make the call for R so here you have current now at 5. your here you have current now at 5. your here you have current now at 5. your previous is at four now check if the previous is at four now check if the previous is at four now check if the previous is null no it is not null so previous is null no it is not null so previous is null no it is not null so make the right pointer point to this make the right pointer point to this make the right pointer point to this five five five okay and make the left corner null it is okay and make the left corner null it is okay and make the left corner null it is already null already null already null and now you update the previous to this and now you update the previous to this and now you update the previous to this Note 5 and save R here create an r and Note 5 and save R here create an r and Note 5 and save R here create an r and save this six and make the current to save this six and make the current to save this six and make the current to the left call so the left call is the left call so the left call is the left call so the left call is already null hence you will return back already null hence you will return back already null hence you will return back from here and make a call to the right from here and make a call to the right from here and make a call to the right side so now your current will be here side so now your current will be here side so now your current will be here and again you repeat the same process and again you repeat the same process and again you repeat the same process the previous is null no it is not null the previous is null no it is not null the previous is null no it is not null so make the right pointer point to this so make the right pointer point to this so make the right pointer point to this 6 yes it is already pointing to 6 make 6 yes it is already pointing to 6 make 6 yes it is already pointing to 6 make the left pointer null it is null the left pointer null it is null the left pointer null it is null and now make the previous as this node and now make the previous as this node and now make the previous as this node make here R which is null and now make make here R which is null and now make make here R which is null and now make current go to the left side so this is current go to the left side so this is current go to the left side so this is null so it will return back make a call null so it will return back make a call null so it will return back make a call to R it will return back to 6 it will go to R it will return back to 6 it will go to R it will return back to 6 it will go back to five go back to 1 and you are back to five go back to 1 and you are back to five go back to 1 and you are done if you see how the structure has done if you see how the structure has done if you see how the structure has changed then you see that the first node changed then you see that the first node changed then you see that the first node will be 1. and then you have the left will be 1. and then you have the left will be 1. and then you have the left pointer as null right pointer is pointer as null right pointer is pointer as null right pointer is pointing to two its left pointer is null pointing to two its left pointer is null pointing to two its left pointer is null the right pointer is pointing to 3 its the right pointer is pointing to 3 its the right pointer is pointing to 3 its left monitor is also null as you can see left monitor is also null as you can see left monitor is also null as you can see here the right pointer of this is here the right pointer of this is here the right pointer of this is pointing to 4 its left corner is null pointing to 4 its left corner is null pointing to 4 its left corner is null right right right now the force right pointer is pointing now the force right pointer is pointing now the force right pointer is pointing to 5 its left corner is again null to 5 its left corner is again null to 5 its left corner is again null pointing to six this left Point original pointing to six this left Point original pointing to six this left Point original and this right pointer is also null this and this right pointer is also null this and this right pointer is also null this is the expected structure which we is the expected structure which we is the expected structure which we wanted and these are the three variables wanted and these are the three variables wanted and these are the three variables which actually helped me to get the which actually helped me to get the which actually helped me to get the single linked list in the pre-order single linked list in the pre-order single linked list in the pre-order traversal so I hope you must have traversal so I hope you must have traversal so I hope you must have understood about why do we need all understood about why do we need all understood about why do we need all these variables I think the code will these variables I think the code will these variables I think the code will clarify all your doubts you must have clarify all your doubts you must have clarify all your doubts you must have understood that previous node is understood that previous node is understood that previous node is required just to link all the nodes in required just to link all the nodes in required just to link all the nodes in the given pre-order then the current the given pre-order then the current the given pre-order then the current node will actually tell you what node node will actually tell you what node node will actually tell you what node are we looking at in the given pre-order are we looking at in the given pre-order are we looking at in the given pre-order and then the right subtree root is and then the right subtree root is and then the right subtree root is important because once we are going to important because once we are going to important because once we are going to the left subtree then maybe the right the left subtree then maybe the right the left subtree then maybe the right pointer will get changed and it will pointer will get changed and it will pointer will get changed and it will make a new structure hence the right make a new structure hence the right make a new structure hence the right subtree can be totally d-linked so we subtree can be totally d-linked so we subtree can be totally d-linked so we will have to save it so that once we will have to save it so that once we will have to save it so that once we reach back in recursion we can actually reach back in recursion we can actually reach back in recursion we can actually process the right subtree so all these process the right subtree so all these process the right subtree so all these variables are very important now the variables are very important now the variables are very important now the time complexity is order of n since we time complexity is order of n since we time complexity is order of n since we are reaching to node three times maximum are reaching to node three times maximum are reaching to node three times maximum and the space complexity is order of n and the space complexity is order of n and the space complexity is order of n because we are solving this by recursion because we are solving this by recursion because we are solving this by recursion and the tree can be a skew tree now let and the tree can be a skew tree now let and the tree can be a skew tree now let us look at the code and once we come us look at the code and once we come us look at the code and once we come back we will look at all possible back we will look at all possible back we will look at all possible follow-up problems this is the code for follow-up problems this is the code for follow-up problems this is the code for our given problem we are given the root our given problem we are given the root our given problem we are given the root node node node I am defining the previous as null so if I am defining the previous as null so if I am defining the previous as null so if this is having just a single copy it is this is having just a single copy it is this is having just a single copy it is not like previous will be created in not like previous will be created in not like previous will be created in every recursion call no it just has a every recursion call no it just has a every recursion call no it just has a single copy we are making the pre-order single copy we are making the pre-order single copy we are making the pre-order Call and in the pre-order you see that Call and in the pre-order you see that Call and in the pre-order you see that the root node I mean the right pointer the root node I mean the right pointer the root node I mean the right pointer node is always getting created this node is always getting created this node is always getting created this means every recursion call will have a means every recursion call will have a means every recursion call will have a separate R pointer which will be separate R pointer which will be separate R pointer which will be pointing to the right child okay so the pointing to the right child okay so the pointing to the right child okay so the first line is if the current is null first line is if the current is null first line is if the current is null then basically you return this is the then basically you return this is the then basically you return this is the base case second case is If the previous base case second case is If the previous base case second case is If the previous exists that means if the current is not exists that means if the current is not exists that means if the current is not the first node then the previous is the first node then the previous is the first node then the previous is Right pointer must point to the current Right pointer must point to the current Right pointer must point to the current node and the previous is left pointer node and the previous is left pointer node and the previous is left pointer must be made null so this is the update must be made null so this is the update must be made null so this is the update we need to make and then once we are at we need to make and then once we are at we need to make and then once we are at a current node we will have to save the a current node we will have to save the a current node we will have to save the right pointer in R so that we can go to right pointer in R so that we can go to right pointer in R so that we can go to the left subtree and start processing the left subtree and start processing the left subtree and start processing and your previous must also be updated and your previous must also be updated and your previous must also be updated with the current value because current with the current value because current with the current value because current will now get an updated value and it will now get an updated value and it will now get an updated value and it will go to the left and once we return will go to the left and once we return will go to the left and once we return back in recursion line number 24 will back in recursion line number 24 will back in recursion line number 24 will hit and then we will move to the r hit and then we will move to the r hit and then we will move to the r pointer which is the right side and pointer which is the right side and pointer which is the right side and start processing the right subtree start processing the right subtree start processing the right subtree rooted at this current node so this is rooted at this current node so this is rooted at this current node so this is the entire code for the problem let us the entire code for the problem let us the entire code for the problem let us now look at all possible follow-up now look at all possible follow-up now look at all possible follow-up problems so the first possible follow-up problems so the first possible follow-up problems so the first possible follow-up problem can be flat in a binary tree to problem can be flat in a binary tree to problem can be flat in a binary tree to a linked list using in order traversal a linked list using in order traversal a linked list using in order traversal so this is a single linked list question so this is a single linked list question so this is a single linked list question we were asked using the pre-order but we were asked using the pre-order but we were asked using the pre-order but you can be asked using in order you can be asked using in order you can be asked using in order traversal or post order traversal and traversal or post order traversal and traversal or post order traversal and even the traversal order may not be even the traversal order may not be even the traversal order may not be mentioned but an example will be given mentioned but an example will be given mentioned but an example will be given and you have to figure out what kind of and you have to figure out what kind of and you have to figure out what kind of traversal is used the next type of traversal is used the next type of traversal is used the next type of question can be you can be asked to question can be you can be asked to question can be you can be asked to flatten a binary tree to a doubly linked flatten a binary tree to a doubly linked flatten a binary tree to a doubly linked list where the left pointer will be at list where the left pointer will be at list where the left pointer will be at the previous pointer and the right the previous pointer and the right the previous pointer and the right pointer will be the next pointer pointer will be the next pointer pointer will be the next pointer or you can be asked to make a circular or you can be asked to make a circular or you can be asked to make a circular linked list now in this example if you linked list now in this example if you linked list now in this example if you wanted to make it a circular linked list wanted to make it a circular linked list wanted to make it a circular linked list you can make the next pointer of the you can make the next pointer of the you can make the next pointer of the tail point to the Head node and this is tail point to the Head node and this is tail point to the Head node and this is how you can make a circular linked list how you can make a circular linked list how you can make a circular linked list so that was a circular uh single linked so that was a circular uh single linked so that was a circular uh single linked list but you can be also asked to make list but you can be also asked to make list but you can be also asked to make circular doubly linked list circular doubly linked list circular doubly linked list and you can combine this with all these and you can combine this with all these and you can combine this with all these different type of traversals in order different type of traversals in order different type of traversals in order pre-order post or anything right pre-order post or anything right pre-order post or anything right so I have already given some of the so I have already given some of the so I have already given some of the diagrams in order linked list post order diagrams in order linked list post order diagrams in order linked list post order link list how they will look like and link list how they will look like and link list how they will look like and doubly linked list right so you can go doubly linked list right so you can go doubly linked list right so you can go through them these are the important through them these are the important through them these are the important possible follow-up problems if you need possible follow-up problems if you need possible follow-up problems if you need the PDF of this video lecture then do the PDF of this video lecture then do the PDF of this video lecture then do follow us on telegram we will share the follow us on telegram we will share the follow us on telegram we will share the PDF on telegram do follow us on PDF on telegram do follow us on PDF on telegram do follow us on Instagram to get interview tips and Instagram to get interview tips and Instagram to get interview tips and strategies on how to crack top companies strategies on how to crack top companies strategies on how to crack top companies see you guys in the next video thank you",
+  "segments": [
+    {
+      "start": 3.949,
+      "duration": 0,
+      "text": "hello guys welcome back to take those"
+    },
+    {
+      "start": 3.959,
+      "duration": 0,
+      "text": "hello guys welcome back to take those and in this video we will see how to"
+    },
+    {
+      "start": 5.45,
+      "duration": 0,
+      "text": "and in this video we will see how to"
+    },
+    {
+      "start": 5.46,
+      "duration": 0,
+      "text": "and in this video we will see how to flatten a binary to a linked list this"
+    },
+    {
+      "start": 7.909,
+      "duration": 0,
+      "text": "flatten a binary to a linked list this"
+    },
+    {
+      "start": 7.919,
+      "duration": 0,
+      "text": "flatten a binary to a linked list this is from tree and a linked list problem"
+    },
+    {
+      "start": 9.95,
+      "duration": 0,
+      "text": "is from tree and a linked list problem"
+    },
+    {
+      "start": 9.96,
+      "duration": 0,
+      "text": "is from tree and a linked list problem based on tree traversal this is from"
+    },
+    {
+      "start": 12.049,
+      "duration": 0,
+      "text": "based on tree traversal this is from"
+    },
+    {
+      "start": 12.059,
+      "duration": 0,
+      "text": "based on tree traversal this is from lead code number 114 we will discuss all"
+    },
+    {
+      "start": 14.93,
+      "duration": 0,
+      "text": "lead code number 114 we will discuss all"
+    },
+    {
+      "start": 14.94,
+      "duration": 0,
+      "text": "lead code number 114 we will discuss all the important interview follow-up"
+    },
+    {
+      "start": 16.609,
+      "duration": 0,
+      "text": "the important interview follow-up"
+    },
+    {
+      "start": 16.619,
+      "duration": 0,
+      "text": "the important interview follow-up problems which you might get after"
+    },
+    {
+      "start": 18.47,
+      "duration": 0,
+      "text": "problems which you might get after"
+    },
+    {
+      "start": 18.48,
+      "duration": 0,
+      "text": "problems which you might get after having solved this question so stay"
+    },
+    {
+      "start": 20.81,
+      "duration": 0,
+      "text": "having solved this question so stay"
+    },
+    {
+      "start": 20.82,
+      "duration": 0,
+      "text": "having solved this question so stay tuned till the end of the video are you"
+    },
+    {
+      "start": 22.67,
+      "duration": 0,
+      "text": "tuned till the end of the video are you"
+    },
+    {
+      "start": 22.68,
+      "duration": 0,
+      "text": "tuned till the end of the video are you ready to take your programming skills to"
+    },
+    {
+      "start": 24.41,
+      "duration": 0,
+      "text": "ready to take your programming skills to"
+    },
+    {
+      "start": 24.42,
+      "duration": 0,
+      "text": "ready to take your programming skills to the next level well you are at the right"
+    },
+    {
+      "start": 26.029,
+      "duration": 0,
+      "text": "the next level well you are at the right"
+    },
+    {
+      "start": 26.039,
+      "duration": 0,
+      "text": "the next level well you are at the right place Welcome to our data structures and"
+    },
+    {
+      "start": 28.009,
+      "duration": 0,
+      "text": "place Welcome to our data structures and"
+    },
+    {
+      "start": 28.019,
+      "duration": 0,
+      "text": "place Welcome to our data structures and algorithms live interview training"
+    },
+    {
+      "start": 29.75,
+      "duration": 0,
+      "text": "algorithms live interview training"
+    },
+    {
+      "start": 29.76,
+      "duration": 0,
+      "text": "algorithms live interview training program interview those get ready to"
+    },
+    {
+      "start": 31.55,
+      "duration": 0,
+      "text": "program interview those get ready to"
+    },
+    {
+      "start": 31.56,
+      "duration": 0,
+      "text": "program interview those get ready to dive deep into the world of efficient"
+    },
+    {
+      "start": 33.47,
+      "duration": 0,
+      "text": "dive deep into the world of efficient"
+    },
+    {
+      "start": 33.48,
+      "duration": 0,
+      "text": "dive deep into the world of efficient coding and problem solving in interview"
+    },
+    {
+      "start": 35.15,
+      "duration": 0,
+      "text": "coding and problem solving in interview"
+    },
+    {
+      "start": 35.16,
+      "duration": 0,
+      "text": "coding and problem solving in interview those you will get a solid understanding"
+    },
+    {
+      "start": 36.95,
+      "duration": 0,
+      "text": "those you will get a solid understanding"
+    },
+    {
+      "start": 36.96,
+      "duration": 0,
+      "text": "those you will get a solid understanding of key data structures such as array"
+    },
+    {
+      "start": 39.47,
+      "duration": 0,
+      "text": "of key data structures such as array"
+    },
+    {
+      "start": 39.48,
+      "duration": 0,
+      "text": "of key data structures such as array stack queue he Breeze and along with"
+    },
+    {
+      "start": 42.229,
+      "duration": 0,
+      "text": "stack queue he Breeze and along with"
+    },
+    {
+      "start": 42.239,
+      "duration": 0,
+      "text": "stack queue he Breeze and along with that you will also Master powerful"
+    },
+    {
+      "start": 43.91,
+      "duration": 0,
+      "text": "that you will also Master powerful"
+    },
+    {
+      "start": 43.92,
+      "duration": 0,
+      "text": "that you will also Master powerful algorithms based on maths geometry graph"
+    },
+    {
+      "start": 46.91,
+      "duration": 0,
+      "text": "algorithms based on maths geometry graph"
+    },
+    {
+      "start": 46.92,
+      "duration": 0,
+      "text": "algorithms based on maths geometry graph and dynamic programming what sets"
+    },
+    {
+      "start": 48.65,
+      "duration": 0,
+      "text": "and dynamic programming what sets"
+    },
+    {
+      "start": 48.66,
+      "duration": 0,
+      "text": "and dynamic programming what sets interview those apart from other courses"
+    },
+    {
+      "start": 50.569,
+      "duration": 0,
+      "text": "interview those apart from other courses"
+    },
+    {
+      "start": 50.579,
+      "duration": 0,
+      "text": "interview those apart from other courses is the live interactive format you won't"
+    },
+    {
+      "start": 52.729,
+      "duration": 0,
+      "text": "is the live interactive format you won't"
+    },
+    {
+      "start": 52.739,
+      "duration": 0,
+      "text": "is the live interactive format you won't just be watching the pre-recorded"
+    },
+    {
+      "start": 54.41,
+      "duration": 0,
+      "text": "just be watching the pre-recorded"
+    },
+    {
+      "start": 54.42,
+      "duration": 0,
+      "text": "just be watching the pre-recorded sessions but you will join me along with"
+    },
+    {
+      "start": 56.689,
+      "duration": 0,
+      "text": "sessions but you will join me along with"
+    },
+    {
+      "start": 56.699,
+      "duration": 0,
+      "text": "sessions but you will join me along with other passionate Learners in real time"
+    },
+    {
+      "start": 58.79,
+      "duration": 0,
+      "text": "other passionate Learners in real time"
+    },
+    {
+      "start": 58.8,
+      "duration": 0,
+      "text": "other passionate Learners in real time where we will be covering the Concepts"
+    },
+    {
+      "start": 60.83,
+      "duration": 0,
+      "text": "where we will be covering the Concepts"
+    },
+    {
+      "start": 60.84,
+      "duration": 0,
+      "text": "where we will be covering the Concepts together imagine having the opportunity"
+    },
+    {
+      "start": 62.63,
+      "duration": 0,
+      "text": "together imagine having the opportunity"
+    },
+    {
+      "start": 62.64,
+      "duration": 0,
+      "text": "together imagine having the opportunity to ask questions engage in discussion"
+    },
+    {
+      "start": 65.03,
+      "duration": 0,
+      "text": "to ask questions engage in discussion"
+    },
+    {
+      "start": 65.04,
+      "duration": 0,
+      "text": "to ask questions engage in discussion and collaborate with your fellow"
+    },
+    {
+      "start": 66.469,
+      "duration": 0,
+      "text": "and collaborate with your fellow"
+    },
+    {
+      "start": 66.479,
+      "duration": 0,
+      "text": "and collaborate with your fellow Learners it's a supportive Community"
+    },
+    {
+      "start": 68.149,
+      "duration": 0,
+      "text": "Learners it's a supportive Community"
+    },
+    {
+      "start": 68.159,
+      "duration": 0,
+      "text": "Learners it's a supportive Community where we all grow together but it"
+    },
+    {
+      "start": 70.31,
+      "duration": 0,
+      "text": "where we all grow together but it"
+    },
+    {
+      "start": 70.32,
+      "duration": 0,
+      "text": "where we all grow together but it doesn't stop there we will dive into"
+    },
+    {
+      "start": 71.99,
+      "duration": 0,
+      "text": "doesn't stop there we will dive into"
+    },
+    {
+      "start": 72.0,
+      "duration": 0,
+      "text": "doesn't stop there we will dive into Hands-On coding exercises solving real"
+    },
+    {
+      "start": 74.27,
+      "duration": 0,
+      "text": "Hands-On coding exercises solving real"
+    },
+    {
+      "start": 74.28,
+      "duration": 0,
+      "text": "Hands-On coding exercises solving real world problems and you will get to work"
+    },
+    {
+      "start": 76.429,
+      "duration": 0,
+      "text": "world problems and you will get to work"
+    },
+    {
+      "start": 76.439,
+      "duration": 0,
+      "text": "world problems and you will get to work with the interview assignments that will"
+    },
+    {
+      "start": 78.23,
+      "duration": 0,
+      "text": "with the interview assignments that will"
+    },
+    {
+      "start": 78.24,
+      "duration": 0,
+      "text": "with the interview assignments that will showcase your newfound expertise taking"
+    },
+    {
+      "start": 80.21000000000001,
+      "duration": 0,
+      "text": "showcase your newfound expertise taking"
+    },
+    {
+      "start": 80.22,
+      "duration": 0,
+      "text": "showcase your newfound expertise taking interview dose has already been a game"
+    },
+    {
+      "start": 82.249,
+      "duration": 0,
+      "text": "interview dose has already been a game"
+    },
+    {
+      "start": 82.259,
+      "duration": 0,
+      "text": "interview dose has already been a game changer for a lot of students and"
+    },
+    {
+      "start": 83.99,
+      "duration": 0,
+      "text": "changer for a lot of students and"
+    },
+    {
+      "start": 84.0,
+      "duration": 0,
+      "text": "changer for a lot of students and working professionals it didn't just"
+    },
+    {
+      "start": 85.67,
+      "duration": 0,
+      "text": "working professionals it didn't just"
+    },
+    {
+      "start": 85.68,
+      "duration": 0,
+      "text": "working professionals it didn't just help them to improve their coding skills"
+    },
+    {
+      "start": 87.77,
+      "duration": 0,
+      "text": "help them to improve their coding skills"
+    },
+    {
+      "start": 87.78,
+      "duration": 0,
+      "text": "help them to improve their coding skills but also boosted their confidence for"
+    },
+    {
+      "start": 90.289,
+      "duration": 0,
+      "text": "but also boosted their confidence for"
+    },
+    {
+      "start": 90.299,
+      "duration": 0,
+      "text": "but also boosted their confidence for tackling complex problems the live"
+    },
+    {
+      "start": 92.27000000000001,
+      "duration": 0,
+      "text": "tackling complex problems the live"
+    },
+    {
+      "start": 92.28,
+      "duration": 0,
+      "text": "tackling complex problems the live interactive sessions make all the"
+    },
+    {
+      "start": 93.89,
+      "duration": 0,
+      "text": "interactive sessions make all the"
+    },
+    {
+      "start": 93.9,
+      "duration": 0,
+      "text": "interactive sessions make all the difference unlock your coding potential"
+    },
+    {
+      "start": 95.69,
+      "duration": 0,
+      "text": "difference unlock your coding potential"
+    },
+    {
+      "start": 95.7,
+      "duration": 0,
+      "text": "difference unlock your coding potential by taking the first step forward contact"
+    },
+    {
+      "start": 97.72999999999999,
+      "duration": 0,
+      "text": "by taking the first step forward contact"
+    },
+    {
+      "start": 97.74000000000001,
+      "duration": 0,
+      "text": "by taking the first step forward contact us on WhatsApp for more details let us"
+    },
+    {
+      "start": 100.13,
+      "duration": 0,
+      "text": "us on WhatsApp for more details let us"
+    },
+    {
+      "start": 100.14,
+      "duration": 0,
+      "text": "us on WhatsApp for more details let us now look at the problem statement in"
+    },
+    {
+      "start": 102.05,
+      "duration": 0,
+      "text": "now look at the problem statement in"
+    },
+    {
+      "start": 102.06,
+      "duration": 0,
+      "text": "now look at the problem statement in this problem given the root of the"
+    },
+    {
+      "start": 104.09,
+      "duration": 0,
+      "text": "this problem given the root of the"
+    },
+    {
+      "start": 104.1,
+      "duration": 0,
+      "text": "this problem given the root of the binary tree flatten the tree into a"
+    },
+    {
+      "start": 105.89,
+      "duration": 0,
+      "text": "binary tree flatten the tree into a"
+    },
+    {
+      "start": 105.9,
+      "duration": 0,
+      "text": "binary tree flatten the tree into a linked list the link list should use the"
+    },
+    {
+      "start": 107.63,
+      "duration": 0,
+      "text": "linked list the link list should use the"
+    },
+    {
+      "start": 107.64,
+      "duration": 0,
+      "text": "linked list the link list should use the same tree node where the right pointer"
+    },
+    {
+      "start": 109.85,
+      "duration": 0,
+      "text": "same tree node where the right pointer"
+    },
+    {
+      "start": 109.86,
+      "duration": 0,
+      "text": "same tree node where the right pointer should behave like the next pointer in a"
+    },
+    {
+      "start": 112.67,
+      "duration": 0,
+      "text": "should behave like the next pointer in a"
+    },
+    {
+      "start": 112.68,
+      "duration": 0,
+      "text": "should behave like the next pointer in a linked list and the left pointer should"
+    },
+    {
+      "start": 115.249,
+      "duration": 0,
+      "text": "linked list and the left pointer should"
+    },
+    {
+      "start": 115.259,
+      "duration": 0,
+      "text": "linked list and the left pointer should always be null the linked list should be"
+    },
+    {
+      "start": 117.649,
+      "duration": 0,
+      "text": "always be null the linked list should be"
+    },
+    {
+      "start": 117.65899999999999,
+      "duration": 0,
+      "text": "always be null the linked list should be in the same order as the pre-order"
+    },
+    {
+      "start": 119.87,
+      "duration": 0,
+      "text": "in the same order as the pre-order"
+    },
+    {
+      "start": 119.88,
+      "duration": 0,
+      "text": "in the same order as the pre-order yourself so they have made it Easy by"
+    },
+    {
+      "start": 122.389,
+      "duration": 0,
+      "text": "yourself so they have made it Easy by"
+    },
+    {
+      "start": 122.399,
+      "duration": 0,
+      "text": "yourself so they have made it Easy by providing the tree traversal technique"
+    },
+    {
+      "start": 124.609,
+      "duration": 0,
+      "text": "providing the tree traversal technique"
+    },
+    {
+      "start": 124.619,
+      "duration": 0,
+      "text": "providing the tree traversal technique if we are given a tree and a example"
+    },
+    {
+      "start": 127.31,
+      "duration": 0,
+      "text": "if we are given a tree and a example"
+    },
+    {
+      "start": 127.32,
+      "duration": 0,
+      "text": "if we are given a tree and a example linked list then first thing we need to"
+    },
+    {
+      "start": 129.589,
+      "duration": 0,
+      "text": "linked list then first thing we need to"
+    },
+    {
+      "start": 129.599,
+      "duration": 0,
+      "text": "linked list then first thing we need to do is we have to identify about what is"
+    },
+    {
+      "start": 132.47,
+      "duration": 0,
+      "text": "do is we have to identify about what is"
+    },
+    {
+      "start": 132.48,
+      "duration": 0,
+      "text": "do is we have to identify about what is the tree traversal which we do on the"
+    },
+    {
+      "start": 134.27,
+      "duration": 0,
+      "text": "the tree traversal which we do on the"
+    },
+    {
+      "start": 134.28,
+      "duration": 0,
+      "text": "the tree traversal which we do on the tree so that I get the same order in the"
+    },
+    {
+      "start": 137.15,
+      "duration": 0,
+      "text": "tree so that I get the same order in the"
+    },
+    {
+      "start": 137.16,
+      "duration": 0,
+      "text": "tree so that I get the same order in the linked list seeing from left to right"
+    },
+    {
+      "start": 139.07,
+      "duration": 0,
+      "text": "linked list seeing from left to right"
+    },
+    {
+      "start": 139.07999999999998,
+      "duration": 0,
+      "text": "linked list seeing from left to right now in this problem they have made it"
+    },
+    {
+      "start": 141.71,
+      "duration": 0,
+      "text": "now in this problem they have made it"
+    },
+    {
+      "start": 141.72,
+      "duration": 0,
+      "text": "now in this problem they have made it Easy by saying it is a pre-order"
+    },
+    {
+      "start": 143.39,
+      "duration": 0,
+      "text": "Easy by saying it is a pre-order"
+    },
+    {
+      "start": 143.4,
+      "duration": 0,
+      "text": "Easy by saying it is a pre-order traversal if they had not mentioned"
+    },
+    {
+      "start": 145.19,
+      "duration": 0,
+      "text": "traversal if they had not mentioned"
+    },
+    {
+      "start": 145.2,
+      "duration": 0,
+      "text": "traversal if they had not mentioned about this then we had to compare the"
+    },
+    {
+      "start": 147.65,
+      "duration": 0,
+      "text": "about this then we had to compare the"
+    },
+    {
+      "start": 147.66,
+      "duration": 0,
+      "text": "about this then we had to compare the list by using three traversals pre-order"
+    },
+    {
+      "start": 150.47,
+      "duration": 0,
+      "text": "list by using three traversals pre-order"
+    },
+    {
+      "start": 150.48,
+      "duration": 0,
+      "text": "list by using three traversals pre-order in order and post order and generally"
+    },
+    {
+      "start": 152.03,
+      "duration": 0,
+      "text": "in order and post order and generally"
+    },
+    {
+      "start": 152.04,
+      "duration": 0,
+      "text": "in order and post order and generally the problem comes in one of these orders"
+    },
+    {
+      "start": 153.89,
+      "duration": 0,
+      "text": "the problem comes in one of these orders"
+    },
+    {
+      "start": 153.9,
+      "duration": 0,
+      "text": "the problem comes in one of these orders so we had to check by applying this on"
+    },
+    {
+      "start": 156.949,
+      "duration": 0,
+      "text": "so we had to check by applying this on"
+    },
+    {
+      "start": 156.959,
+      "duration": 0,
+      "text": "so we had to check by applying this on the tree and see if the linked list"
+    },
+    {
+      "start": 158.75,
+      "duration": 0,
+      "text": "the tree and see if the linked list"
+    },
+    {
+      "start": 158.76,
+      "duration": 0,
+      "text": "the tree and see if the linked list follows one of this order so the first"
+    },
+    {
+      "start": 161.15,
+      "duration": 0,
+      "text": "follows one of this order so the first"
+    },
+    {
+      "start": 161.16,
+      "duration": 0,
+      "text": "follows one of this order so the first step is to find out the tree traversal"
+    },
+    {
+      "start": 163.61,
+      "duration": 0,
+      "text": "step is to find out the tree traversal"
+    },
+    {
+      "start": 163.62,
+      "duration": 0,
+      "text": "step is to find out the tree traversal technique in this case they have given"
+    },
+    {
+      "start": 165.22899999999998,
+      "duration": 0,
+      "text": "technique in this case they have given"
+    },
+    {
+      "start": 165.239,
+      "duration": 0,
+      "text": "technique in this case they have given it as pre-order"
+    },
+    {
+      "start": 166.72899999999998,
+      "duration": 0,
+      "text": "it as pre-order"
+    },
+    {
+      "start": 166.739,
+      "duration": 0,
+      "text": "it as pre-order now once you know it is the pre-order"
+    },
+    {
+      "start": 168.89,
+      "duration": 0,
+      "text": "now once you know it is the pre-order"
+    },
+    {
+      "start": 168.9,
+      "duration": 0,
+      "text": "now once you know it is the pre-order then you can simply do the pre-order"
+    },
+    {
+      "start": 170.99,
+      "duration": 0,
+      "text": "then you can simply do the pre-order"
+    },
+    {
+      "start": 171.0,
+      "duration": 0,
+      "text": "then you can simply do the pre-order traversal on the tree let's see this so"
+    },
+    {
+      "start": 173.75,
+      "duration": 0,
+      "text": "traversal on the tree let's see this so"
+    },
+    {
+      "start": 173.76,
+      "duration": 0,
+      "text": "traversal on the tree let's see this so if you do the pre-order traversal you"
+    },
+    {
+      "start": 175.49,
+      "duration": 0,
+      "text": "if you do the pre-order traversal you"
+    },
+    {
+      "start": 175.5,
+      "duration": 0,
+      "text": "if you do the pre-order traversal you get one two three and then you get four"
+    },
+    {
+      "start": 178.91,
+      "duration": 0,
+      "text": "get one two three and then you get four"
+    },
+    {
+      "start": 178.92000000000002,
+      "duration": 0,
+      "text": "get one two three and then you get four and then you get five"
+    },
+    {
+      "start": 181.91,
+      "duration": 0,
+      "text": "and then you get five"
+    },
+    {
+      "start": 181.92,
+      "duration": 0,
+      "text": "and then you get five and after that six so whenever you reach"
+    },
+    {
+      "start": 184.61,
+      "duration": 0,
+      "text": "and after that six so whenever you reach"
+    },
+    {
+      "start": 184.62,
+      "duration": 0,
+      "text": "and after that six so whenever you reach a node for the first time you have to"
+    },
+    {
+      "start": 186.89,
+      "duration": 0,
+      "text": "a node for the first time you have to"
+    },
+    {
+      "start": 186.9,
+      "duration": 0,
+      "text": "a node for the first time you have to write it or print it I have already made"
+    },
+    {
+      "start": 188.99,
+      "duration": 0,
+      "text": "write it or print it I have already made"
+    },
+    {
+      "start": 189.0,
+      "duration": 0,
+      "text": "write it or print it I have already made a video on the easiest way to do three"
+    },
+    {
+      "start": 191.39,
+      "duration": 0,
+      "text": "a video on the easiest way to do three"
+    },
+    {
+      "start": 191.4,
+      "duration": 0,
+      "text": "a video on the easiest way to do three traversals I'll share the link in the"
+    },
+    {
+      "start": 193.25,
+      "duration": 0,
+      "text": "traversals I'll share the link in the"
+    },
+    {
+      "start": 193.26,
+      "duration": 0,
+      "text": "traversals I'll share the link in the description below now once you have"
+    },
+    {
+      "start": 194.869,
+      "duration": 0,
+      "text": "description below now once you have"
+    },
+    {
+      "start": 194.879,
+      "duration": 0,
+      "text": "description below now once you have understood about the tree traversal"
+    },
+    {
+      "start": 196.55,
+      "duration": 0,
+      "text": "understood about the tree traversal"
+    },
+    {
+      "start": 196.56,
+      "duration": 0,
+      "text": "understood about the tree traversal technique the second thing to do is to"
+    },
+    {
+      "start": 199.13,
+      "duration": 0,
+      "text": "technique the second thing to do is to"
+    },
+    {
+      "start": 199.14,
+      "duration": 0,
+      "text": "technique the second thing to do is to actually convert this tree into a linked"
+    },
+    {
+      "start": 202.07,
+      "duration": 0,
+      "text": "actually convert this tree into a linked"
+    },
+    {
+      "start": 202.07999999999998,
+      "duration": 0,
+      "text": "actually convert this tree into a linked list so the word flattening means you"
+    },
+    {
+      "start": 205.07,
+      "duration": 0,
+      "text": "list so the word flattening means you"
+    },
+    {
+      "start": 205.07999999999998,
+      "duration": 0,
+      "text": "list so the word flattening means you have to do this without taking up extra"
+    },
+    {
+      "start": 207.82999999999998,
+      "duration": 0,
+      "text": "have to do this without taking up extra"
+    },
+    {
+      "start": 207.84,
+      "duration": 0,
+      "text": "have to do this without taking up extra space like you do not have to make a new"
+    },
+    {
+      "start": 210.29,
+      "duration": 0,
+      "text": "space like you do not have to make a new"
+    },
+    {
+      "start": 210.3,
+      "duration": 0,
+      "text": "space like you do not have to make a new linked list out of this but you just"
+    },
+    {
+      "start": 212.449,
+      "duration": 0,
+      "text": "linked list out of this but you just"
+    },
+    {
+      "start": 212.459,
+      "duration": 0,
+      "text": "linked list out of this but you just have to convert this tree into a linked"
+    },
+    {
+      "start": 215.39,
+      "duration": 0,
+      "text": "have to convert this tree into a linked"
+    },
+    {
+      "start": 215.4,
+      "duration": 0,
+      "text": "have to convert this tree into a linked list structure so if you can see here"
+    },
+    {
+      "start": 217.49,
+      "duration": 0,
+      "text": "list structure so if you can see here"
+    },
+    {
+      "start": 217.5,
+      "duration": 0,
+      "text": "list structure so if you can see here the left pointers are in red and I have"
+    },
+    {
+      "start": 220.25,
+      "duration": 0,
+      "text": "the left pointers are in red and I have"
+    },
+    {
+      "start": 220.26,
+      "duration": 0,
+      "text": "the left pointers are in red and I have made all of them as null and only the"
+    },
+    {
+      "start": 222.41,
+      "duration": 0,
+      "text": "made all of them as null and only the"
+    },
+    {
+      "start": 222.42000000000002,
+      "duration": 0,
+      "text": "made all of them as null and only the right pointers are pointing to the next"
+    },
+    {
+      "start": 224.21,
+      "duration": 0,
+      "text": "right pointers are pointing to the next"
+    },
+    {
+      "start": 224.22,
+      "duration": 0,
+      "text": "right pointers are pointing to the next nodes so this is effectively a single"
+    },
+    {
+      "start": 227.21,
+      "duration": 0,
+      "text": "nodes so this is effectively a single"
+    },
+    {
+      "start": 227.22,
+      "duration": 0,
+      "text": "nodes so this is effectively a single linked list right it is not a double"
+    },
+    {
+      "start": 228.949,
+      "duration": 0,
+      "text": "linked list right it is not a double"
+    },
+    {
+      "start": 228.959,
+      "duration": 0,
+      "text": "linked list right it is not a double linked list it is a single linked list"
+    },
+    {
+      "start": 230.39,
+      "duration": 0,
+      "text": "linked list it is a single linked list"
+    },
+    {
+      "start": 230.4,
+      "duration": 0,
+      "text": "linked list it is a single linked list because the left pointers are useless"
+    },
+    {
+      "start": 232.72899999999998,
+      "duration": 0,
+      "text": "because the left pointers are useless"
+    },
+    {
+      "start": 232.739,
+      "duration": 0,
+      "text": "because the left pointers are useless here now let us look at the solution"
+    },
+    {
+      "start": 234.949,
+      "duration": 0,
+      "text": "here now let us look at the solution"
+    },
+    {
+      "start": 234.959,
+      "duration": 0,
+      "text": "here now let us look at the solution approach of how we should solve these"
+    },
+    {
+      "start": 237.17000000000002,
+      "duration": 0,
+      "text": "approach of how we should solve these"
+    },
+    {
+      "start": 237.18,
+      "duration": 0,
+      "text": "approach of how we should solve these type of problems I am taking the same"
+    },
+    {
+      "start": 239.449,
+      "duration": 0,
+      "text": "type of problems I am taking the same"
+    },
+    {
+      "start": 239.459,
+      "duration": 0,
+      "text": "type of problems I am taking the same example and we will have to see I mean"
+    },
+    {
+      "start": 243.53,
+      "duration": 0,
+      "text": "example and we will have to see I mean"
+    },
+    {
+      "start": 243.54,
+      "duration": 0,
+      "text": "example and we will have to see I mean what all variables do we need actually"
+    },
+    {
+      "start": 245.449,
+      "duration": 0,
+      "text": "what all variables do we need actually"
+    },
+    {
+      "start": 245.459,
+      "duration": 0,
+      "text": "what all variables do we need actually to flatten a tree now in this case first"
+    },
+    {
+      "start": 249.11,
+      "duration": 0,
+      "text": "to flatten a tree now in this case first"
+    },
+    {
+      "start": 249.12,
+      "duration": 0,
+      "text": "to flatten a tree now in this case first I will make the Assumption of the"
+    },
+    {
+      "start": 251.27,
+      "duration": 0,
+      "text": "I will make the Assumption of the"
+    },
+    {
+      "start": 251.28,
+      "duration": 0,
+      "text": "I will make the Assumption of the variables and later on after seeing the"
+    },
+    {
+      "start": 253.789,
+      "duration": 0,
+      "text": "variables and later on after seeing the"
+    },
+    {
+      "start": 253.799,
+      "duration": 0,
+      "text": "variables and later on after seeing the entire solution you will understand"
+    },
+    {
+      "start": 255.11,
+      "duration": 0,
+      "text": "entire solution you will understand"
+    },
+    {
+      "start": 255.12,
+      "duration": 0,
+      "text": "entire solution you will understand about why did we actually maintain those"
+    },
+    {
+      "start": 257.689,
+      "duration": 0,
+      "text": "about why did we actually maintain those"
+    },
+    {
+      "start": 257.699,
+      "duration": 0,
+      "text": "about why did we actually maintain those variables so we need a previous node"
+    },
+    {
+      "start": 259.849,
+      "duration": 0,
+      "text": "variables so we need a previous node"
+    },
+    {
+      "start": 259.859,
+      "duration": 0,
+      "text": "variables so we need a previous node variable we need a current node variable"
+    },
+    {
+      "start": 262.31,
+      "duration": 0,
+      "text": "variable we need a current node variable"
+    },
+    {
+      "start": 262.32,
+      "duration": 0,
+      "text": "variable we need a current node variable and we need a right subtree root"
+    },
+    {
+      "start": 265.189,
+      "duration": 0,
+      "text": "and we need a right subtree root"
+    },
+    {
+      "start": 265.199,
+      "duration": 0,
+      "text": "and we need a right subtree root variable okay so this will be named as r"
+    },
+    {
+      "start": 267.83,
+      "duration": 0,
+      "text": "variable okay so this will be named as r"
+    },
+    {
+      "start": 267.84,
+      "duration": 0,
+      "text": "variable okay so this will be named as r at this point of time you just assume"
+    },
+    {
+      "start": 270.23,
+      "duration": 0,
+      "text": "at this point of time you just assume"
+    },
+    {
+      "start": 270.24,
+      "duration": 0,
+      "text": "at this point of time you just assume that we are taking three variables even"
+    },
+    {
+      "start": 272.15,
+      "duration": 0,
+      "text": "that we are taking three variables even"
+    },
+    {
+      "start": 272.15999999999997,
+      "duration": 0,
+      "text": "that we are taking three variables even if you don't know you will get to know"
+    },
+    {
+      "start": 274.67,
+      "duration": 0,
+      "text": "if you don't know you will get to know"
+    },
+    {
+      "start": 274.68,
+      "duration": 0,
+      "text": "if you don't know you will get to know once we are done with the entire"
+    },
+    {
+      "start": 276.35,
+      "duration": 0,
+      "text": "once we are done with the entire"
+    },
+    {
+      "start": 276.36,
+      "duration": 0,
+      "text": "once we are done with the entire processing let's see now how to convert"
+    },
+    {
+      "start": 278.39,
+      "duration": 0,
+      "text": "processing let's see now how to convert"
+    },
+    {
+      "start": 278.4,
+      "duration": 0,
+      "text": "processing let's see now how to convert this structure into a linked list so"
+    },
+    {
+      "start": 279.83,
+      "duration": 0,
+      "text": "this structure into a linked list so"
+    },
+    {
+      "start": 279.84000000000003,
+      "duration": 0,
+      "text": "this structure into a linked list so initially your linked list is empty"
+    },
+    {
+      "start": 281.39,
+      "duration": 0,
+      "text": "initially your linked list is empty"
+    },
+    {
+      "start": 281.4,
+      "duration": 0,
+      "text": "initially your linked list is empty since we are maintaining pre-order the"
+    },
+    {
+      "start": 284.21,
+      "duration": 0,
+      "text": "since we are maintaining pre-order the"
+    },
+    {
+      "start": 284.22,
+      "duration": 0,
+      "text": "since we are maintaining pre-order the first node of the pre-order traversal is"
+    },
+    {
+      "start": 286.85,
+      "duration": 0,
+      "text": "first node of the pre-order traversal is"
+    },
+    {
+      "start": 286.86,
+      "duration": 0,
+      "text": "first node of the pre-order traversal is the root node hence the current will be"
+    },
+    {
+      "start": 288.409,
+      "duration": 0,
+      "text": "the root node hence the current will be"
+    },
+    {
+      "start": 288.419,
+      "duration": 0,
+      "text": "the root node hence the current will be 1. previous is null If the previous was"
+    },
+    {
+      "start": 291.35,
+      "duration": 0,
+      "text": "1. previous is null If the previous was"
+    },
+    {
+      "start": 291.36,
+      "duration": 0,
+      "text": "1. previous is null If the previous was a non-null variable then actually the"
+    },
+    {
+      "start": 294.23,
+      "duration": 0,
+      "text": "a non-null variable then actually the"
+    },
+    {
+      "start": 294.24,
+      "duration": 0,
+      "text": "a non-null variable then actually the next pointer of the previous must point"
+    },
+    {
+      "start": 296.45,
+      "duration": 0,
+      "text": "next pointer of the previous must point"
+    },
+    {
+      "start": 296.46,
+      "duration": 0,
+      "text": "next pointer of the previous must point to the current node so first thing which"
+    },
+    {
+      "start": 298.31,
+      "duration": 0,
+      "text": "to the current node so first thing which"
+    },
+    {
+      "start": 298.32,
+      "duration": 0,
+      "text": "to the current node so first thing which we need to do is to check if the"
+    },
+    {
+      "start": 300.409,
+      "duration": 0,
+      "text": "we need to do is to check if the"
+    },
+    {
+      "start": 300.419,
+      "duration": 0,
+      "text": "we need to do is to check if the previous is null or non-known in this"
+    },
+    {
+      "start": 302.27,
+      "duration": 0,
+      "text": "previous is null or non-known in this"
+    },
+    {
+      "start": 302.28,
+      "duration": 0,
+      "text": "previous is null or non-known in this case it is null so we don't do anything"
+    },
+    {
+      "start": 303.95,
+      "duration": 0,
+      "text": "case it is null so we don't do anything"
+    },
+    {
+      "start": 303.96,
+      "duration": 0,
+      "text": "case it is null so we don't do anything now we will just assume that this is the"
+    },
+    {
+      "start": 306.59,
+      "duration": 0,
+      "text": "now we will just assume that this is the"
+    },
+    {
+      "start": 306.6,
+      "duration": 0,
+      "text": "now we will just assume that this is the first node of the linked list and hence"
+    },
+    {
+      "start": 308.39,
+      "duration": 0,
+      "text": "first node of the linked list and hence"
+    },
+    {
+      "start": 308.4,
+      "duration": 0,
+      "text": "first node of the linked list and hence while moving on to the next node what is"
+    },
+    {
+      "start": 311.39,
+      "duration": 0,
+      "text": "while moving on to the next node what is"
+    },
+    {
+      "start": 311.4,
+      "duration": 0,
+      "text": "while moving on to the next node what is the next node it is the left pointer so"
+    },
+    {
+      "start": 313.49,
+      "duration": 0,
+      "text": "the next node it is the left pointer so"
+    },
+    {
+      "start": 313.5,
+      "duration": 0,
+      "text": "the next node it is the left pointer so you see that the left pointer is"
+    },
+    {
+      "start": 314.87,
+      "duration": 0,
+      "text": "you see that the left pointer is"
+    },
+    {
+      "start": 314.88,
+      "duration": 0,
+      "text": "you see that the left pointer is non-null hence the current must move to"
+    },
+    {
+      "start": 317.39,
+      "duration": 0,
+      "text": "non-null hence the current must move to"
+    },
+    {
+      "start": 317.4,
+      "duration": 0,
+      "text": "non-null hence the current must move to 2"
+    },
+    {
+      "start": 318.23,
+      "duration": 0,
+      "text": "2"
+    },
+    {
+      "start": 318.24,
+      "duration": 0,
+      "text": "2 now once you are moving to 2 the first"
+    },
+    {
+      "start": 320.57,
+      "duration": 0,
+      "text": "now once you are moving to 2 the first"
+    },
+    {
+      "start": 320.58,
+      "duration": 0,
+      "text": "now once you are moving to 2 the first thing which you need to do is the"
+    },
+    {
+      "start": 322.07,
+      "duration": 0,
+      "text": "thing which you need to do is the"
+    },
+    {
+      "start": 322.08,
+      "duration": 0,
+      "text": "thing which you need to do is the current node will now become the"
+    },
+    {
+      "start": 323.57,
+      "duration": 0,
+      "text": "current node will now become the"
+    },
+    {
+      "start": 323.58,
+      "duration": 0,
+      "text": "current node will now become the previous node so before updating the"
+    },
+    {
+      "start": 326.39,
+      "duration": 0,
+      "text": "previous node so before updating the"
+    },
+    {
+      "start": 326.4,
+      "duration": 0,
+      "text": "previous node so before updating the current node you will have to update the"
+    },
+    {
+      "start": 328.07,
+      "duration": 0,
+      "text": "current node you will have to update the"
+    },
+    {
+      "start": 328.08,
+      "duration": 0,
+      "text": "current node you will have to update the previous and assign it to the new"
+    },
+    {
+      "start": 329.629,
+      "duration": 0,
+      "text": "previous and assign it to the new"
+    },
+    {
+      "start": 329.639,
+      "duration": 0,
+      "text": "previous and assign it to the new current value which is 1."
+    },
+    {
+      "start": 331.73,
+      "duration": 0,
+      "text": "current value which is 1."
+    },
+    {
+      "start": 331.74,
+      "duration": 0,
+      "text": "current value which is 1. and then even before moving on to 2 we"
+    },
+    {
+      "start": 335.27,
+      "duration": 0,
+      "text": "and then even before moving on to 2 we"
+    },
+    {
+      "start": 335.28,
+      "duration": 0,
+      "text": "and then even before moving on to 2 we have to save this right subtree because"
+    },
+    {
+      "start": 337.55,
+      "duration": 0,
+      "text": "have to save this right subtree because"
+    },
+    {
+      "start": 337.56,
+      "duration": 0,
+      "text": "have to save this right subtree because if we come back to one how do we know"
+    },
+    {
+      "start": 340.07,
+      "duration": 0,
+      "text": "if we come back to one how do we know"
+    },
+    {
+      "start": 340.08,
+      "duration": 0,
+      "text": "if we come back to one how do we know what is the next subtree to be processed"
+    },
+    {
+      "start": 342.83,
+      "duration": 0,
+      "text": "what is the next subtree to be processed"
+    },
+    {
+      "start": 342.84000000000003,
+      "duration": 0,
+      "text": "what is the next subtree to be processed hence we will have to save this link as"
+    },
+    {
+      "start": 345.11,
+      "duration": 0,
+      "text": "hence we will have to save this link as"
+    },
+    {
+      "start": 345.12,
+      "duration": 0,
+      "text": "hence we will have to save this link as well"
+    },
+    {
+      "start": 345.83,
+      "duration": 0,
+      "text": "well"
+    },
+    {
+      "start": 345.84000000000003,
+      "duration": 0,
+      "text": "well so the link will be saved by using an R"
+    },
+    {
+      "start": 348.29,
+      "duration": 0,
+      "text": "so the link will be saved by using an R"
+    },
+    {
+      "start": 348.3,
+      "duration": 0,
+      "text": "so the link will be saved by using an R pointer and that will be the currents"
+    },
+    {
+      "start": 350.51,
+      "duration": 0,
+      "text": "pointer and that will be the currents"
+    },
+    {
+      "start": 350.52,
+      "duration": 0,
+      "text": "pointer and that will be the currents right node so this is R which is the"
+    },
+    {
+      "start": 352.55,
+      "duration": 0,
+      "text": "right node so this is R which is the"
+    },
+    {
+      "start": 352.56,
+      "duration": 0,
+      "text": "right node so this is R which is the third variable right subtree root"
+    },
+    {
+      "start": 355.01,
+      "duration": 0,
+      "text": "third variable right subtree root"
+    },
+    {
+      "start": 355.02,
+      "duration": 0,
+      "text": "third variable right subtree root now we have everything in place the"
+    },
+    {
+      "start": 357.05,
+      "duration": 0,
+      "text": "now we have everything in place the"
+    },
+    {
+      "start": 357.06,
+      "duration": 0,
+      "text": "now we have everything in place the previous node is this one the current is"
+    },
+    {
+      "start": 359.27,
+      "duration": 0,
+      "text": "previous node is this one the current is"
+    },
+    {
+      "start": 359.28,
+      "duration": 0,
+      "text": "previous node is this one the current is or was already one and the right is"
+    },
+    {
+      "start": 361.969,
+      "duration": 0,
+      "text": "or was already one and the right is"
+    },
+    {
+      "start": 361.979,
+      "duration": 0,
+      "text": "or was already one and the right is pointing to 5 now we can safely go to"
+    },
+    {
+      "start": 364.969,
+      "duration": 0,
+      "text": "pointing to 5 now we can safely go to"
+    },
+    {
+      "start": 364.979,
+      "duration": 0,
+      "text": "pointing to 5 now we can safely go to the left subtree node which is 2. now"
+    },
+    {
+      "start": 368.33,
+      "duration": 0,
+      "text": "the left subtree node which is 2. now"
+    },
+    {
+      "start": 368.34,
+      "duration": 0,
+      "text": "the left subtree node which is 2. now again we will have to repeat the process"
+    },
+    {
+      "start": 369.95,
+      "duration": 0,
+      "text": "again we will have to repeat the process"
+    },
+    {
+      "start": 369.96,
+      "duration": 0,
+      "text": "again we will have to repeat the process first thing you need to check is the"
+    },
+    {
+      "start": 371.749,
+      "duration": 0,
+      "text": "first thing you need to check is the"
+    },
+    {
+      "start": 371.759,
+      "duration": 0,
+      "text": "first thing you need to check is the previous existing yes the previous is"
+    },
+    {
+      "start": 374.21,
+      "duration": 0,
+      "text": "previous existing yes the previous is"
+    },
+    {
+      "start": 374.22,
+      "duration": 0,
+      "text": "previous existing yes the previous is existing right so what we need to do is"
+    },
+    {
+      "start": 376.79,
+      "duration": 0,
+      "text": "existing right so what we need to do is"
+    },
+    {
+      "start": 376.8,
+      "duration": 0,
+      "text": "existing right so what we need to do is the previous is Right pointer must be"
+    },
+    {
+      "start": 380.45,
+      "duration": 0,
+      "text": "the previous is Right pointer must be"
+    },
+    {
+      "start": 380.46,
+      "duration": 0,
+      "text": "the previous is Right pointer must be pointing to the current node because"
+    },
+    {
+      "start": 382.129,
+      "duration": 0,
+      "text": "pointing to the current node because"
+    },
+    {
+      "start": 382.139,
+      "duration": 0,
+      "text": "pointing to the current node because that is acting like the next pointer"
+    },
+    {
+      "start": 384.35,
+      "duration": 0,
+      "text": "that is acting like the next pointer"
+    },
+    {
+      "start": 384.36,
+      "duration": 0,
+      "text": "that is acting like the next pointer okay so what is the previous is Right"
+    },
+    {
+      "start": 386.749,
+      "duration": 0,
+      "text": "okay so what is the previous is Right"
+    },
+    {
+      "start": 386.759,
+      "duration": 0,
+      "text": "okay so what is the previous is Right node it is actually pointing to 5 so"
+    },
+    {
+      "start": 389.749,
+      "duration": 0,
+      "text": "node it is actually pointing to 5 so"
+    },
+    {
+      "start": 389.759,
+      "duration": 0,
+      "text": "node it is actually pointing to 5 so this will be d-linked and it will be"
+    },
+    {
+      "start": 391.43,
+      "duration": 0,
+      "text": "this will be d-linked and it will be"
+    },
+    {
+      "start": 391.44,
+      "duration": 0,
+      "text": "this will be d-linked and it will be re-linked to this too"
+    },
+    {
+      "start": 393.11,
+      "duration": 0,
+      "text": "re-linked to this too"
+    },
+    {
+      "start": 393.12,
+      "duration": 0,
+      "text": "re-linked to this too and then write the line of making this"
+    },
+    {
+      "start": 395.689,
+      "duration": 0,
+      "text": "and then write the line of making this"
+    },
+    {
+      "start": 395.699,
+      "duration": 0,
+      "text": "and then write the line of making this left pointer equivalent to null so this"
+    },
+    {
+      "start": 397.909,
+      "duration": 0,
+      "text": "left pointer equivalent to null so this"
+    },
+    {
+      "start": 397.919,
+      "duration": 0,
+      "text": "left pointer equivalent to null so this left corner will become null"
+    },
+    {
+      "start": 399.89,
+      "duration": 0,
+      "text": "left corner will become null"
+    },
+    {
+      "start": 399.9,
+      "duration": 0,
+      "text": "left corner will become null this is the change we are making and you"
+    },
+    {
+      "start": 402.23,
+      "duration": 0,
+      "text": "this is the change we are making and you"
+    },
+    {
+      "start": 402.24,
+      "duration": 0,
+      "text": "this is the change we are making and you see that if we make this kind of change"
+    },
+    {
+      "start": 404.15,
+      "duration": 0,
+      "text": "see that if we make this kind of change"
+    },
+    {
+      "start": 404.15999999999997,
+      "duration": 0,
+      "text": "see that if we make this kind of change then if we go back in the recursion to 1"
+    },
+    {
+      "start": 406.49,
+      "duration": 0,
+      "text": "then if we go back in the recursion to 1"
+    },
+    {
+      "start": 406.5,
+      "duration": 0,
+      "text": "then if we go back in the recursion to 1 since we have d-linked the sub tree"
+    },
+    {
+      "start": 409.249,
+      "duration": 0,
+      "text": "since we have d-linked the sub tree"
+    },
+    {
+      "start": 409.259,
+      "duration": 0,
+      "text": "since we have d-linked the sub tree rooted at 5 we will never be able to"
+    },
+    {
+      "start": 411.409,
+      "duration": 0,
+      "text": "rooted at 5 we will never be able to"
+    },
+    {
+      "start": 411.419,
+      "duration": 0,
+      "text": "rooted at 5 we will never be able to process it hence we will be using this"
+    },
+    {
+      "start": 414.17,
+      "duration": 0,
+      "text": "process it hence we will be using this"
+    },
+    {
+      "start": 414.18,
+      "duration": 0,
+      "text": "process it hence we will be using this third variable R which will actually"
+    },
+    {
+      "start": 415.969,
+      "duration": 0,
+      "text": "third variable R which will actually"
+    },
+    {
+      "start": 415.979,
+      "duration": 0,
+      "text": "third variable R which will actually save the right subtree so that even if"
+    },
+    {
+      "start": 418.55,
+      "duration": 0,
+      "text": "save the right subtree so that even if"
+    },
+    {
+      "start": 418.56,
+      "duration": 0,
+      "text": "save the right subtree so that even if we delink this still we will be able to"
+    },
+    {
+      "start": 420.71,
+      "duration": 0,
+      "text": "we delink this still we will be able to"
+    },
+    {
+      "start": 420.72,
+      "duration": 0,
+      "text": "we delink this still we will be able to come back to 5 and process the right"
+    },
+    {
+      "start": 422.33,
+      "duration": 0,
+      "text": "come back to 5 and process the right"
+    },
+    {
+      "start": 422.34,
+      "duration": 0,
+      "text": "come back to 5 and process the right subtree I think now it should be clear"
+    },
+    {
+      "start": 424.309,
+      "duration": 0,
+      "text": "subtree I think now it should be clear"
+    },
+    {
+      "start": 424.319,
+      "duration": 0,
+      "text": "subtree I think now it should be clear so once we are done processing the"
+    },
+    {
+      "start": 426.11,
+      "duration": 0,
+      "text": "so once we are done processing the"
+    },
+    {
+      "start": 426.12,
+      "duration": 0,
+      "text": "so once we are done processing the previous node we will have to update the"
+    },
+    {
+      "start": 428.689,
+      "duration": 0,
+      "text": "previous node we will have to update the"
+    },
+    {
+      "start": 428.699,
+      "duration": 0,
+      "text": "previous node we will have to update the previous node so previous will be this"
+    },
+    {
+      "start": 431.15,
+      "duration": 0,
+      "text": "previous node so previous will be this"
+    },
+    {
+      "start": 431.16,
+      "duration": 0,
+      "text": "previous node so previous will be this node again"
+    },
+    {
+      "start": 432.23,
+      "duration": 0,
+      "text": "node again"
+    },
+    {
+      "start": 432.24,
+      "duration": 0,
+      "text": "node again and again a new R pointer will be taken"
+    },
+    {
+      "start": 435.71,
+      "duration": 0,
+      "text": "and again a new R pointer will be taken"
+    },
+    {
+      "start": 435.72,
+      "duration": 0,
+      "text": "and again a new R pointer will be taken this R pointer is a separate one it will"
+    },
+    {
+      "start": 438.29,
+      "duration": 0,
+      "text": "this R pointer is a separate one it will"
+    },
+    {
+      "start": 438.3,
+      "duration": 0,
+      "text": "this R pointer is a separate one it will be made as a separate separate variable"
+    },
+    {
+      "start": 440.629,
+      "duration": 0,
+      "text": "be made as a separate separate variable"
+    },
+    {
+      "start": 440.639,
+      "duration": 0,
+      "text": "be made as a separate separate variable in the call stack so whenever we make a"
+    },
+    {
+      "start": 443.029,
+      "duration": 0,
+      "text": "in the call stack so whenever we make a"
+    },
+    {
+      "start": 443.039,
+      "duration": 0,
+      "text": "in the call stack so whenever we make a recursion call we will Define this"
+    },
+    {
+      "start": 445.249,
+      "duration": 0,
+      "text": "recursion call we will Define this"
+    },
+    {
+      "start": 445.259,
+      "duration": 0,
+      "text": "recursion call we will Define this variable R within the recursion call"
+    },
+    {
+      "start": 447.35,
+      "duration": 0,
+      "text": "variable R within the recursion call"
+    },
+    {
+      "start": 447.36,
+      "duration": 0,
+      "text": "variable R within the recursion call hence it will be created and in every"
+    },
+    {
+      "start": 450.89,
+      "duration": 0,
+      "text": "hence it will be created and in every"
+    },
+    {
+      "start": 450.9,
+      "duration": 0,
+      "text": "hence it will be created and in every call of recursion and those all copies"
+    },
+    {
+      "start": 453.11,
+      "duration": 0,
+      "text": "call of recursion and those all copies"
+    },
+    {
+      "start": 453.12,
+      "duration": 0,
+      "text": "call of recursion and those all copies will be separate so this R and this R is"
+    },
+    {
+      "start": 455.80899999999997,
+      "duration": 0,
+      "text": "will be separate so this R and this R is"
+    },
+    {
+      "start": 455.819,
+      "duration": 0,
+      "text": "will be separate so this R and this R is different"
+    },
+    {
+      "start": 456.589,
+      "duration": 0,
+      "text": "different"
+    },
+    {
+      "start": 456.599,
+      "duration": 0,
+      "text": "different now we have everything in place we have"
+    },
+    {
+      "start": 459.05,
+      "duration": 0,
+      "text": "now we have everything in place we have"
+    },
+    {
+      "start": 459.06,
+      "duration": 0,
+      "text": "now we have everything in place we have the previous in place now our current"
+    },
+    {
+      "start": 460.909,
+      "duration": 0,
+      "text": "the previous in place now our current"
+    },
+    {
+      "start": 460.919,
+      "duration": 0,
+      "text": "the previous in place now our current can go to the left node three this is"
+    },
+    {
+      "start": 463.129,
+      "duration": 0,
+      "text": "can go to the left node three this is"
+    },
+    {
+      "start": 463.139,
+      "duration": 0,
+      "text": "can go to the left node three this is our current node now again we will do"
+    },
+    {
+      "start": 465.65,
+      "duration": 0,
+      "text": "our current node now again we will do"
+    },
+    {
+      "start": 465.65999999999997,
+      "duration": 0,
+      "text": "our current node now again we will do the same kind of processing we will see"
+    },
+    {
+      "start": 468.11,
+      "duration": 0,
+      "text": "the same kind of processing we will see"
+    },
+    {
+      "start": 468.12,
+      "duration": 0,
+      "text": "the same kind of processing we will see if the previous node is non-null yes it"
+    },
+    {
+      "start": 470.15,
+      "duration": 0,
+      "text": "if the previous node is non-null yes it"
+    },
+    {
+      "start": 470.15999999999997,
+      "duration": 0,
+      "text": "if the previous node is non-null yes it is non-null so make the right pointer"
+    },
+    {
+      "start": 472.01,
+      "duration": 0,
+      "text": "is non-null so make the right pointer"
+    },
+    {
+      "start": 472.02,
+      "duration": 0,
+      "text": "is non-null so make the right pointer point to this current node which is 3"
+    },
+    {
+      "start": 473.93,
+      "duration": 0,
+      "text": "point to this current node which is 3"
+    },
+    {
+      "start": 473.94,
+      "duration": 0,
+      "text": "point to this current node which is 3 and hence this will be d-linked and then"
+    },
+    {
+      "start": 476.57,
+      "duration": 0,
+      "text": "and hence this will be d-linked and then"
+    },
+    {
+      "start": 476.58,
+      "duration": 0,
+      "text": "and hence this will be d-linked and then make the left pointer equals to null"
+    },
+    {
+      "start": 478.43,
+      "duration": 0,
+      "text": "make the left pointer equals to null"
+    },
+    {
+      "start": 478.44,
+      "duration": 0,
+      "text": "make the left pointer equals to null right so this will be deleted as well"
+    },
+    {
+      "start": 481.37,
+      "duration": 0,
+      "text": "right so this will be deleted as well"
+    },
+    {
+      "start": 481.38,
+      "duration": 0,
+      "text": "right so this will be deleted as well and now again do the same kind of update"
+    },
+    {
+      "start": 483.95,
+      "duration": 0,
+      "text": "and now again do the same kind of update"
+    },
+    {
+      "start": 483.96,
+      "duration": 0,
+      "text": "and now again do the same kind of update so make a r pointer come here the r"
+    },
+    {
+      "start": 486.71,
+      "duration": 0,
+      "text": "so make a r pointer come here the r"
+    },
+    {
+      "start": 486.72,
+      "duration": 0,
+      "text": "so make a r pointer come here the r pointer will be null make the previous"
+    },
+    {
+      "start": 488.809,
+      "duration": 0,
+      "text": "pointer will be null make the previous"
+    },
+    {
+      "start": 488.819,
+      "duration": 0,
+      "text": "pointer will be null make the previous pointer come to the current and then"
+    },
+    {
+      "start": 491.27,
+      "duration": 0,
+      "text": "pointer come to the current and then"
+    },
+    {
+      "start": 491.28,
+      "duration": 0,
+      "text": "pointer come to the current and then make the current go to this value which"
+    },
+    {
+      "start": 493.249,
+      "duration": 0,
+      "text": "make the current go to this value which"
+    },
+    {
+      "start": 493.259,
+      "duration": 0,
+      "text": "make the current go to this value which is null now this is the base case when"
+    },
+    {
+      "start": 495.529,
+      "duration": 0,
+      "text": "is null now this is the base case when"
+    },
+    {
+      "start": 495.539,
+      "duration": 0,
+      "text": "is null now this is the base case when the current is null then we will have to"
+    },
+    {
+      "start": 497.39,
+      "duration": 0,
+      "text": "the current is null then we will have to"
+    },
+    {
+      "start": 497.4,
+      "duration": 0,
+      "text": "the current is null then we will have to return from the recursion so we will"
+    },
+    {
+      "start": 499.49,
+      "duration": 0,
+      "text": "return from the recursion so we will"
+    },
+    {
+      "start": 499.5,
+      "duration": 0,
+      "text": "return from the recursion so we will have to backtrack"
+    },
+    {
+      "start": 500.809,
+      "duration": 0,
+      "text": "have to backtrack"
+    },
+    {
+      "start": 500.819,
+      "duration": 0,
+      "text": "have to backtrack so when we are backtracking then we will"
+    },
+    {
+      "start": 502.909,
+      "duration": 0,
+      "text": "so when we are backtracking then we will"
+    },
+    {
+      "start": 502.919,
+      "duration": 0,
+      "text": "so when we are backtracking then we will reach back to 3 and when we are back to"
+    },
+    {
+      "start": 505.85,
+      "duration": 0,
+      "text": "reach back to 3 and when we are back to"
+    },
+    {
+      "start": 505.86,
+      "duration": 0,
+      "text": "reach back to 3 and when we are back to 3 then we will be processing the r"
+    },
+    {
+      "start": 508.249,
+      "duration": 0,
+      "text": "3 then we will be processing the r"
+    },
+    {
+      "start": 508.259,
+      "duration": 0,
+      "text": "3 then we will be processing the r pointer so we will make the next"
+    },
+    {
+      "start": 510.11,
+      "duration": 0,
+      "text": "pointer so we will make the next"
+    },
+    {
+      "start": 510.12,
+      "duration": 0,
+      "text": "pointer so we will make the next recursion call by using R when I go to R"
+    },
+    {
+      "start": 513.7090000000001,
+      "duration": 0,
+      "text": "recursion call by using R when I go to R"
+    },
+    {
+      "start": 513.719,
+      "duration": 0,
+      "text": "recursion call by using R when I go to R the r is also null so again this is"
+    },
+    {
+      "start": 515.87,
+      "duration": 0,
+      "text": "the r is also null so again this is"
+    },
+    {
+      "start": 515.88,
+      "duration": 0,
+      "text": "the r is also null so again this is hitting the base case and we will return"
+    },
+    {
+      "start": 517.49,
+      "duration": 0,
+      "text": "hitting the base case and we will return"
+    },
+    {
+      "start": 517.5,
+      "duration": 0,
+      "text": "hitting the base case and we will return to 3."
+    },
+    {
+      "start": 518.75,
+      "duration": 0,
+      "text": "to 3."
+    },
+    {
+      "start": 518.76,
+      "duration": 0,
+      "text": "to 3. now we are done processing both the left"
+    },
+    {
+      "start": 520.85,
+      "duration": 0,
+      "text": "now we are done processing both the left"
+    },
+    {
+      "start": 520.86,
+      "duration": 0,
+      "text": "now we are done processing both the left and the right subtree hence we will go"
+    },
+    {
+      "start": 522.949,
+      "duration": 0,
+      "text": "and the right subtree hence we will go"
+    },
+    {
+      "start": 522.9590000000001,
+      "duration": 0,
+      "text": "and the right subtree hence we will go back in recursion and if we go back then"
+    },
+    {
+      "start": 525.35,
+      "duration": 0,
+      "text": "back in recursion and if we go back then"
+    },
+    {
+      "start": 525.36,
+      "duration": 0,
+      "text": "back in recursion and if we go back then we are going back to this too"
+    },
+    {
+      "start": 527.329,
+      "duration": 0,
+      "text": "we are going back to this too"
+    },
+    {
+      "start": 527.3389999999999,
+      "duration": 0,
+      "text": "we are going back to this too when we are at this 2 going back that is"
+    },
+    {
+      "start": 529.97,
+      "duration": 0,
+      "text": "when we are at this 2 going back that is"
+    },
+    {
+      "start": 529.98,
+      "duration": 0,
+      "text": "when we are at this 2 going back that is reaching to 2 for the second time then"
+    },
+    {
+      "start": 531.65,
+      "duration": 0,
+      "text": "reaching to 2 for the second time then"
+    },
+    {
+      "start": 531.66,
+      "duration": 0,
+      "text": "reaching to 2 for the second time then we know that the left subtree is already"
+    },
+    {
+      "start": 533.329,
+      "duration": 0,
+      "text": "we know that the left subtree is already"
+    },
+    {
+      "start": 533.3389999999999,
+      "duration": 0,
+      "text": "we know that the left subtree is already done hence we are reaching 2 for the"
+    },
+    {
+      "start": 535.49,
+      "duration": 0,
+      "text": "done hence we are reaching 2 for the"
+    },
+    {
+      "start": 535.5,
+      "duration": 0,
+      "text": "done hence we are reaching 2 for the second time now we should process the"
+    },
+    {
+      "start": 537.71,
+      "duration": 0,
+      "text": "second time now we should process the"
+    },
+    {
+      "start": 537.72,
+      "duration": 0,
+      "text": "second time now we should process the right subtree and I know that I had"
+    },
+    {
+      "start": 539.69,
+      "duration": 0,
+      "text": "right subtree and I know that I had"
+    },
+    {
+      "start": 539.7,
+      "duration": 0,
+      "text": "right subtree and I know that I had saved the right child using the r"
+    },
+    {
+      "start": 542.21,
+      "duration": 0,
+      "text": "saved the right child using the r"
+    },
+    {
+      "start": 542.22,
+      "duration": 0,
+      "text": "saved the right child using the r pointer so basically I'm I will be"
+    },
+    {
+      "start": 544.79,
+      "duration": 0,
+      "text": "pointer so basically I'm I will be"
+    },
+    {
+      "start": 544.8,
+      "duration": 0,
+      "text": "pointer so basically I'm I will be calling the same function by using R"
+    },
+    {
+      "start": 547.31,
+      "duration": 0,
+      "text": "calling the same function by using R"
+    },
+    {
+      "start": 547.32,
+      "duration": 0,
+      "text": "calling the same function by using R pointer so now our current will be here"
+    },
+    {
+      "start": 550.43,
+      "duration": 0,
+      "text": "pointer so now our current will be here"
+    },
+    {
+      "start": 550.44,
+      "duration": 0,
+      "text": "pointer so now our current will be here at 4 my previous is at this value right"
+    },
+    {
+      "start": 553.85,
+      "duration": 0,
+      "text": "at 4 my previous is at this value right"
+    },
+    {
+      "start": 553.86,
+      "duration": 0,
+      "text": "at 4 my previous is at this value right all these previouses were updated my"
+    },
+    {
+      "start": 556.55,
+      "duration": 0,
+      "text": "all these previouses were updated my"
+    },
+    {
+      "start": 556.56,
+      "duration": 0,
+      "text": "all these previouses were updated my previous is at this value there is only"
+    },
+    {
+      "start": 558.41,
+      "duration": 0,
+      "text": "previous is at this value there is only"
+    },
+    {
+      "start": 558.42,
+      "duration": 0,
+      "text": "previous is at this value there is only one copy of previous okay multiple"
+    },
+    {
+      "start": 560.63,
+      "duration": 0,
+      "text": "one copy of previous okay multiple"
+    },
+    {
+      "start": 560.64,
+      "duration": 0,
+      "text": "one copy of previous okay multiple copies are not generated multiple copies"
+    },
+    {
+      "start": 563.269,
+      "duration": 0,
+      "text": "copies are not generated multiple copies"
+    },
+    {
+      "start": 563.279,
+      "duration": 0,
+      "text": "copies are not generated multiple copies of R will get generated because this is"
+    },
+    {
+      "start": 565.79,
+      "duration": 0,
+      "text": "of R will get generated because this is"
+    },
+    {
+      "start": 565.8,
+      "duration": 0,
+      "text": "of R will get generated because this is declared inside the recursion call using"
+    },
+    {
+      "start": 568.07,
+      "duration": 0,
+      "text": "declared inside the recursion call using"
+    },
+    {
+      "start": 568.08,
+      "duration": 0,
+      "text": "declared inside the recursion call using a normal variable okay"
+    },
+    {
+      "start": 570.41,
+      "duration": 0,
+      "text": "a normal variable okay"
+    },
+    {
+      "start": 570.42,
+      "duration": 0,
+      "text": "a normal variable okay in this case you will have to check if"
+    },
+    {
+      "start": 571.97,
+      "duration": 0,
+      "text": "in this case you will have to check if"
+    },
+    {
+      "start": 571.98,
+      "duration": 0,
+      "text": "in this case you will have to check if the previous is non-null yes it is"
+    },
+    {
+      "start": 574.009,
+      "duration": 0,
+      "text": "the previous is non-null yes it is"
+    },
+    {
+      "start": 574.019,
+      "duration": 0,
+      "text": "the previous is non-null yes it is non-null so make the right pointer point"
+    },
+    {
+      "start": 576.23,
+      "duration": 0,
+      "text": "non-null so make the right pointer point"
+    },
+    {
+      "start": 576.24,
+      "duration": 0,
+      "text": "non-null so make the right pointer point to this node make the left pointer null"
+    },
+    {
+      "start": 578.69,
+      "duration": 0,
+      "text": "to this node make the left pointer null"
+    },
+    {
+      "start": 578.7,
+      "duration": 0,
+      "text": "to this node make the left pointer null as it is given"
+    },
+    {
+      "start": 580.19,
+      "duration": 0,
+      "text": "as it is given"
+    },
+    {
+      "start": 580.2,
+      "duration": 0,
+      "text": "as it is given and now you update the previous node to"
+    },
+    {
+      "start": 583.25,
+      "duration": 0,
+      "text": "and now you update the previous node to"
+    },
+    {
+      "start": 583.26,
+      "duration": 0,
+      "text": "and now you update the previous node to this node which is the current node and"
+    },
+    {
+      "start": 585.41,
+      "duration": 0,
+      "text": "this node which is the current node and"
+    },
+    {
+      "start": 585.42,
+      "duration": 0,
+      "text": "this node which is the current node and you have to save the r pointer here"
+    },
+    {
+      "start": 587.99,
+      "duration": 0,
+      "text": "you have to save the r pointer here"
+    },
+    {
+      "start": 588.0,
+      "duration": 0,
+      "text": "you have to save the r pointer here again and make the current go to the"
+    },
+    {
+      "start": 591.23,
+      "duration": 0,
+      "text": "again and make the current go to the"
+    },
+    {
+      "start": 591.24,
+      "duration": 0,
+      "text": "again and make the current go to the left side so this is where the current"
+    },
+    {
+      "start": 593.269,
+      "duration": 0,
+      "text": "left side so this is where the current"
+    },
+    {
+      "start": 593.279,
+      "duration": 0,
+      "text": "left side so this is where the current will be right so you see that this is"
+    },
+    {
+      "start": 595.37,
+      "duration": 0,
+      "text": "will be right so you see that this is"
+    },
+    {
+      "start": 595.38,
+      "duration": 0,
+      "text": "will be right so you see that this is becoming a little clumsy but I hope you"
+    },
+    {
+      "start": 598.009,
+      "duration": 0,
+      "text": "becoming a little clumsy but I hope you"
+    },
+    {
+      "start": 598.019,
+      "duration": 0,
+      "text": "becoming a little clumsy but I hope you will be able to understand"
+    },
+    {
+      "start": 599.87,
+      "duration": 0,
+      "text": "will be able to understand"
+    },
+    {
+      "start": 599.88,
+      "duration": 0,
+      "text": "will be able to understand now what we need to do again the current"
+    },
+    {
+      "start": 601.85,
+      "duration": 0,
+      "text": "now what we need to do again the current"
+    },
+    {
+      "start": 601.86,
+      "duration": 0,
+      "text": "now what we need to do again the current is hitting a base case so you will"
+    },
+    {
+      "start": 603.53,
+      "duration": 0,
+      "text": "is hitting a base case so you will"
+    },
+    {
+      "start": 603.54,
+      "duration": 0,
+      "text": "is hitting a base case so you will return back to 4 process this R again"
+    },
+    {
+      "start": 606.05,
+      "duration": 0,
+      "text": "return back to 4 process this R again"
+    },
+    {
+      "start": 606.06,
+      "duration": 0,
+      "text": "return back to 4 process this R again this will hit the base case because this"
+    },
+    {
+      "start": 607.85,
+      "duration": 0,
+      "text": "this will hit the base case because this"
+    },
+    {
+      "start": 607.86,
+      "duration": 0,
+      "text": "this will hit the base case because this is now so return back to 4. and then go"
+    },
+    {
+      "start": 610.67,
+      "duration": 0,
+      "text": "is now so return back to 4. and then go"
+    },
+    {
+      "start": 610.68,
+      "duration": 0,
+      "text": "is now so return back to 4. and then go back to 2 Go back to 1. now one has been"
+    },
+    {
+      "start": 613.67,
+      "duration": 0,
+      "text": "back to 2 Go back to 1. now one has been"
+    },
+    {
+      "start": 613.68,
+      "duration": 0,
+      "text": "back to 2 Go back to 1. now one has been reached for the second time hence you"
+    },
+    {
+      "start": 615.17,
+      "duration": 0,
+      "text": "reached for the second time hence you"
+    },
+    {
+      "start": 615.18,
+      "duration": 0,
+      "text": "reached for the second time hence you will recur and make the call for R so"
+    },
+    {
+      "start": 617.389,
+      "duration": 0,
+      "text": "will recur and make the call for R so"
+    },
+    {
+      "start": 617.399,
+      "duration": 0,
+      "text": "will recur and make the call for R so here you have current now at 5. your"
+    },
+    {
+      "start": 620.21,
+      "duration": 0,
+      "text": "here you have current now at 5. your"
+    },
+    {
+      "start": 620.22,
+      "duration": 0,
+      "text": "here you have current now at 5. your previous is at four now check if the"
+    },
+    {
+      "start": 622.55,
+      "duration": 0,
+      "text": "previous is at four now check if the"
+    },
+    {
+      "start": 622.56,
+      "duration": 0,
+      "text": "previous is at four now check if the previous is null no it is not null so"
+    },
+    {
+      "start": 624.35,
+      "duration": 0,
+      "text": "previous is null no it is not null so"
+    },
+    {
+      "start": 624.36,
+      "duration": 0,
+      "text": "previous is null no it is not null so make the right pointer point to this"
+    },
+    {
+      "start": 625.97,
+      "duration": 0,
+      "text": "make the right pointer point to this"
+    },
+    {
+      "start": 625.98,
+      "duration": 0,
+      "text": "make the right pointer point to this five"
+    },
+    {
+      "start": 626.81,
+      "duration": 0,
+      "text": "five"
+    },
+    {
+      "start": 626.82,
+      "duration": 0,
+      "text": "five okay and make the left corner null it is"
+    },
+    {
+      "start": 629.269,
+      "duration": 0,
+      "text": "okay and make the left corner null it is"
+    },
+    {
+      "start": 629.279,
+      "duration": 0,
+      "text": "okay and make the left corner null it is already null"
+    },
+    {
+      "start": 630.41,
+      "duration": 0,
+      "text": "already null"
+    },
+    {
+      "start": 630.42,
+      "duration": 0,
+      "text": "already null and now you update the previous to this"
+    },
+    {
+      "start": 632.449,
+      "duration": 0,
+      "text": "and now you update the previous to this"
+    },
+    {
+      "start": 632.4590000000001,
+      "duration": 0,
+      "text": "and now you update the previous to this Note 5 and save R here create an r and"
+    },
+    {
+      "start": 636.71,
+      "duration": 0,
+      "text": "Note 5 and save R here create an r and"
+    },
+    {
+      "start": 636.72,
+      "duration": 0,
+      "text": "Note 5 and save R here create an r and save this six and make the current to"
+    },
+    {
+      "start": 639.29,
+      "duration": 0,
+      "text": "save this six and make the current to"
+    },
+    {
+      "start": 639.3,
+      "duration": 0,
+      "text": "save this six and make the current to the left call so the left call is"
+    },
+    {
+      "start": 641.329,
+      "duration": 0,
+      "text": "the left call so the left call is"
+    },
+    {
+      "start": 641.3389999999999,
+      "duration": 0,
+      "text": "the left call so the left call is already null hence you will return back"
+    },
+    {
+      "start": 643.49,
+      "duration": 0,
+      "text": "already null hence you will return back"
+    },
+    {
+      "start": 643.5,
+      "duration": 0,
+      "text": "already null hence you will return back from here and make a call to the right"
+    },
+    {
+      "start": 645.47,
+      "duration": 0,
+      "text": "from here and make a call to the right"
+    },
+    {
+      "start": 645.48,
+      "duration": 0,
+      "text": "from here and make a call to the right side so now your current will be here"
+    },
+    {
+      "start": 648.41,
+      "duration": 0,
+      "text": "side so now your current will be here"
+    },
+    {
+      "start": 648.42,
+      "duration": 0,
+      "text": "side so now your current will be here and again you repeat the same process"
+    },
+    {
+      "start": 650.63,
+      "duration": 0,
+      "text": "and again you repeat the same process"
+    },
+    {
+      "start": 650.64,
+      "duration": 0,
+      "text": "and again you repeat the same process the previous is null no it is not null"
+    },
+    {
+      "start": 652.85,
+      "duration": 0,
+      "text": "the previous is null no it is not null"
+    },
+    {
+      "start": 652.86,
+      "duration": 0,
+      "text": "the previous is null no it is not null so make the right pointer point to this"
+    },
+    {
+      "start": 654.41,
+      "duration": 0,
+      "text": "so make the right pointer point to this"
+    },
+    {
+      "start": 654.42,
+      "duration": 0,
+      "text": "so make the right pointer point to this 6 yes it is already pointing to 6 make"
+    },
+    {
+      "start": 656.69,
+      "duration": 0,
+      "text": "6 yes it is already pointing to 6 make"
+    },
+    {
+      "start": 656.7,
+      "duration": 0,
+      "text": "6 yes it is already pointing to 6 make the left pointer null it is null"
+    },
+    {
+      "start": 658.85,
+      "duration": 0,
+      "text": "the left pointer null it is null"
+    },
+    {
+      "start": 658.86,
+      "duration": 0,
+      "text": "the left pointer null it is null and now make the previous as this node"
+    },
+    {
+      "start": 661.49,
+      "duration": 0,
+      "text": "and now make the previous as this node"
+    },
+    {
+      "start": 661.5,
+      "duration": 0,
+      "text": "and now make the previous as this node make here R which is null and now make"
+    },
+    {
+      "start": 665.03,
+      "duration": 0,
+      "text": "make here R which is null and now make"
+    },
+    {
+      "start": 665.04,
+      "duration": 0,
+      "text": "make here R which is null and now make current go to the left side so this is"
+    },
+    {
+      "start": 667.25,
+      "duration": 0,
+      "text": "current go to the left side so this is"
+    },
+    {
+      "start": 667.26,
+      "duration": 0,
+      "text": "current go to the left side so this is null so it will return back make a call"
+    },
+    {
+      "start": 669.23,
+      "duration": 0,
+      "text": "null so it will return back make a call"
+    },
+    {
+      "start": 669.24,
+      "duration": 0,
+      "text": "null so it will return back make a call to R it will return back to 6 it will go"
+    },
+    {
+      "start": 671.509,
+      "duration": 0,
+      "text": "to R it will return back to 6 it will go"
+    },
+    {
+      "start": 671.519,
+      "duration": 0,
+      "text": "to R it will return back to 6 it will go back to five go back to 1 and you are"
+    },
+    {
+      "start": 673.31,
+      "duration": 0,
+      "text": "back to five go back to 1 and you are"
+    },
+    {
+      "start": 673.32,
+      "duration": 0,
+      "text": "back to five go back to 1 and you are done if you see how the structure has"
+    },
+    {
+      "start": 675.829,
+      "duration": 0,
+      "text": "done if you see how the structure has"
+    },
+    {
+      "start": 675.839,
+      "duration": 0,
+      "text": "done if you see how the structure has changed then you see that the first node"
+    },
+    {
+      "start": 677.93,
+      "duration": 0,
+      "text": "changed then you see that the first node"
+    },
+    {
+      "start": 677.94,
+      "duration": 0,
+      "text": "changed then you see that the first node will be 1. and then you have the left"
+    },
+    {
+      "start": 680.509,
+      "duration": 0,
+      "text": "will be 1. and then you have the left"
+    },
+    {
+      "start": 680.519,
+      "duration": 0,
+      "text": "will be 1. and then you have the left pointer as null right pointer is"
+    },
+    {
+      "start": 682.91,
+      "duration": 0,
+      "text": "pointer as null right pointer is"
+    },
+    {
+      "start": 682.92,
+      "duration": 0,
+      "text": "pointer as null right pointer is pointing to two its left pointer is null"
+    },
+    {
+      "start": 685.37,
+      "duration": 0,
+      "text": "pointing to two its left pointer is null"
+    },
+    {
+      "start": 685.38,
+      "duration": 0,
+      "text": "pointing to two its left pointer is null the right pointer is pointing to 3 its"
+    },
+    {
+      "start": 688.31,
+      "duration": 0,
+      "text": "the right pointer is pointing to 3 its"
+    },
+    {
+      "start": 688.32,
+      "duration": 0,
+      "text": "the right pointer is pointing to 3 its left monitor is also null as you can see"
+    },
+    {
+      "start": 690.05,
+      "duration": 0,
+      "text": "left monitor is also null as you can see"
+    },
+    {
+      "start": 690.06,
+      "duration": 0,
+      "text": "left monitor is also null as you can see here the right pointer of this is"
+    },
+    {
+      "start": 692.269,
+      "duration": 0,
+      "text": "here the right pointer of this is"
+    },
+    {
+      "start": 692.279,
+      "duration": 0,
+      "text": "here the right pointer of this is pointing to 4 its left corner is null"
+    },
+    {
+      "start": 695.03,
+      "duration": 0,
+      "text": "pointing to 4 its left corner is null"
+    },
+    {
+      "start": 695.04,
+      "duration": 0,
+      "text": "pointing to 4 its left corner is null right"
+    },
+    {
+      "start": 696.11,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 696.12,
+      "duration": 0,
+      "text": "right now the force right pointer is pointing"
+    },
+    {
+      "start": 698.15,
+      "duration": 0,
+      "text": "now the force right pointer is pointing"
+    },
+    {
+      "start": 698.16,
+      "duration": 0,
+      "text": "now the force right pointer is pointing to 5 its left corner is again null"
+    },
+    {
+      "start": 700.73,
+      "duration": 0,
+      "text": "to 5 its left corner is again null"
+    },
+    {
+      "start": 700.74,
+      "duration": 0,
+      "text": "to 5 its left corner is again null pointing to six this left Point original"
+    },
+    {
+      "start": 702.829,
+      "duration": 0,
+      "text": "pointing to six this left Point original"
+    },
+    {
+      "start": 702.8389999999999,
+      "duration": 0,
+      "text": "pointing to six this left Point original and this right pointer is also null this"
+    },
+    {
+      "start": 705.829,
+      "duration": 0,
+      "text": "and this right pointer is also null this"
+    },
+    {
+      "start": 705.8389999999999,
+      "duration": 0,
+      "text": "and this right pointer is also null this is the expected structure which we"
+    },
+    {
+      "start": 707.87,
+      "duration": 0,
+      "text": "is the expected structure which we"
+    },
+    {
+      "start": 707.88,
+      "duration": 0,
+      "text": "is the expected structure which we wanted and these are the three variables"
+    },
+    {
+      "start": 710.93,
+      "duration": 0,
+      "text": "wanted and these are the three variables"
+    },
+    {
+      "start": 710.94,
+      "duration": 0,
+      "text": "wanted and these are the three variables which actually helped me to get the"
+    },
+    {
+      "start": 713.329,
+      "duration": 0,
+      "text": "which actually helped me to get the"
+    },
+    {
+      "start": 713.3389999999999,
+      "duration": 0,
+      "text": "which actually helped me to get the single linked list in the pre-order"
+    },
+    {
+      "start": 715.91,
+      "duration": 0,
+      "text": "single linked list in the pre-order"
+    },
+    {
+      "start": 715.92,
+      "duration": 0,
+      "text": "single linked list in the pre-order traversal so I hope you must have"
+    },
+    {
+      "start": 719.21,
+      "duration": 0,
+      "text": "traversal so I hope you must have"
+    },
+    {
+      "start": 719.22,
+      "duration": 0,
+      "text": "traversal so I hope you must have understood about why do we need all"
+    },
+    {
+      "start": 720.829,
+      "duration": 0,
+      "text": "understood about why do we need all"
+    },
+    {
+      "start": 720.839,
+      "duration": 0,
+      "text": "understood about why do we need all these variables I think the code will"
+    },
+    {
+      "start": 722.75,
+      "duration": 0,
+      "text": "these variables I think the code will"
+    },
+    {
+      "start": 722.76,
+      "duration": 0,
+      "text": "these variables I think the code will clarify all your doubts you must have"
+    },
+    {
+      "start": 724.85,
+      "duration": 0,
+      "text": "clarify all your doubts you must have"
+    },
+    {
+      "start": 724.86,
+      "duration": 0,
+      "text": "clarify all your doubts you must have understood that previous node is"
+    },
+    {
+      "start": 726.59,
+      "duration": 0,
+      "text": "understood that previous node is"
+    },
+    {
+      "start": 726.6,
+      "duration": 0,
+      "text": "understood that previous node is required just to link all the nodes in"
+    },
+    {
+      "start": 728.99,
+      "duration": 0,
+      "text": "required just to link all the nodes in"
+    },
+    {
+      "start": 729.0,
+      "duration": 0,
+      "text": "required just to link all the nodes in the given pre-order then the current"
+    },
+    {
+      "start": 731.03,
+      "duration": 0,
+      "text": "the given pre-order then the current"
+    },
+    {
+      "start": 731.04,
+      "duration": 0,
+      "text": "the given pre-order then the current node will actually tell you what node"
+    },
+    {
+      "start": 733.069,
+      "duration": 0,
+      "text": "node will actually tell you what node"
+    },
+    {
+      "start": 733.079,
+      "duration": 0,
+      "text": "node will actually tell you what node are we looking at in the given pre-order"
+    },
+    {
+      "start": 735.65,
+      "duration": 0,
+      "text": "are we looking at in the given pre-order"
+    },
+    {
+      "start": 735.66,
+      "duration": 0,
+      "text": "are we looking at in the given pre-order and then the right subtree root is"
+    },
+    {
+      "start": 737.75,
+      "duration": 0,
+      "text": "and then the right subtree root is"
+    },
+    {
+      "start": 737.76,
+      "duration": 0,
+      "text": "and then the right subtree root is important because once we are going to"
+    },
+    {
+      "start": 739.91,
+      "duration": 0,
+      "text": "important because once we are going to"
+    },
+    {
+      "start": 739.92,
+      "duration": 0,
+      "text": "important because once we are going to the left subtree then maybe the right"
+    },
+    {
+      "start": 742.25,
+      "duration": 0,
+      "text": "the left subtree then maybe the right"
+    },
+    {
+      "start": 742.26,
+      "duration": 0,
+      "text": "the left subtree then maybe the right pointer will get changed and it will"
+    },
+    {
+      "start": 744.59,
+      "duration": 0,
+      "text": "pointer will get changed and it will"
+    },
+    {
+      "start": 744.6,
+      "duration": 0,
+      "text": "pointer will get changed and it will make a new structure hence the right"
+    },
+    {
+      "start": 746.93,
+      "duration": 0,
+      "text": "make a new structure hence the right"
+    },
+    {
+      "start": 746.94,
+      "duration": 0,
+      "text": "make a new structure hence the right subtree can be totally d-linked so we"
+    },
+    {
+      "start": 749.63,
+      "duration": 0,
+      "text": "subtree can be totally d-linked so we"
+    },
+    {
+      "start": 749.64,
+      "duration": 0,
+      "text": "subtree can be totally d-linked so we will have to save it so that once we"
+    },
+    {
+      "start": 751.25,
+      "duration": 0,
+      "text": "will have to save it so that once we"
+    },
+    {
+      "start": 751.26,
+      "duration": 0,
+      "text": "will have to save it so that once we reach back in recursion we can actually"
+    },
+    {
+      "start": 753.29,
+      "duration": 0,
+      "text": "reach back in recursion we can actually"
+    },
+    {
+      "start": 753.3,
+      "duration": 0,
+      "text": "reach back in recursion we can actually process the right subtree so all these"
+    },
+    {
+      "start": 755.99,
+      "duration": 0,
+      "text": "process the right subtree so all these"
+    },
+    {
+      "start": 756.0,
+      "duration": 0,
+      "text": "process the right subtree so all these variables are very important now the"
+    },
+    {
+      "start": 758.75,
+      "duration": 0,
+      "text": "variables are very important now the"
+    },
+    {
+      "start": 758.76,
+      "duration": 0,
+      "text": "variables are very important now the time complexity is order of n since we"
+    },
+    {
+      "start": 760.73,
+      "duration": 0,
+      "text": "time complexity is order of n since we"
+    },
+    {
+      "start": 760.74,
+      "duration": 0,
+      "text": "time complexity is order of n since we are reaching to node three times maximum"
+    },
+    {
+      "start": 762.829,
+      "duration": 0,
+      "text": "are reaching to node three times maximum"
+    },
+    {
+      "start": 762.8389999999999,
+      "duration": 0,
+      "text": "are reaching to node three times maximum and the space complexity is order of n"
+    },
+    {
+      "start": 764.81,
+      "duration": 0,
+      "text": "and the space complexity is order of n"
+    },
+    {
+      "start": 764.82,
+      "duration": 0,
+      "text": "and the space complexity is order of n because we are solving this by recursion"
+    },
+    {
+      "start": 766.61,
+      "duration": 0,
+      "text": "because we are solving this by recursion"
+    },
+    {
+      "start": 766.62,
+      "duration": 0,
+      "text": "because we are solving this by recursion and the tree can be a skew tree now let"
+    },
+    {
+      "start": 770.21,
+      "duration": 0,
+      "text": "and the tree can be a skew tree now let"
+    },
+    {
+      "start": 770.22,
+      "duration": 0,
+      "text": "and the tree can be a skew tree now let us look at the code and once we come"
+    },
+    {
+      "start": 771.889,
+      "duration": 0,
+      "text": "us look at the code and once we come"
+    },
+    {
+      "start": 771.899,
+      "duration": 0,
+      "text": "us look at the code and once we come back we will look at all possible"
+    },
+    {
+      "start": 773.569,
+      "duration": 0,
+      "text": "back we will look at all possible"
+    },
+    {
+      "start": 773.579,
+      "duration": 0,
+      "text": "back we will look at all possible follow-up problems this is the code for"
+    },
+    {
+      "start": 775.73,
+      "duration": 0,
+      "text": "follow-up problems this is the code for"
+    },
+    {
+      "start": 775.74,
+      "duration": 0,
+      "text": "follow-up problems this is the code for our given problem we are given the root"
+    },
+    {
+      "start": 777.949,
+      "duration": 0,
+      "text": "our given problem we are given the root"
+    },
+    {
+      "start": 777.9590000000001,
+      "duration": 0,
+      "text": "our given problem we are given the root node"
+    },
+    {
+      "start": 778.73,
+      "duration": 0,
+      "text": "node"
+    },
+    {
+      "start": 778.74,
+      "duration": 0,
+      "text": "node I am defining the previous as null so if"
+    },
+    {
+      "start": 781.85,
+      "duration": 0,
+      "text": "I am defining the previous as null so if"
+    },
+    {
+      "start": 781.86,
+      "duration": 0,
+      "text": "I am defining the previous as null so if this is having just a single copy it is"
+    },
+    {
+      "start": 784.009,
+      "duration": 0,
+      "text": "this is having just a single copy it is"
+    },
+    {
+      "start": 784.019,
+      "duration": 0,
+      "text": "this is having just a single copy it is not like previous will be created in"
+    },
+    {
+      "start": 785.99,
+      "duration": 0,
+      "text": "not like previous will be created in"
+    },
+    {
+      "start": 786.0,
+      "duration": 0,
+      "text": "not like previous will be created in every recursion call no it just has a"
+    },
+    {
+      "start": 788.329,
+      "duration": 0,
+      "text": "every recursion call no it just has a"
+    },
+    {
+      "start": 788.339,
+      "duration": 0,
+      "text": "every recursion call no it just has a single copy we are making the pre-order"
+    },
+    {
+      "start": 790.73,
+      "duration": 0,
+      "text": "single copy we are making the pre-order"
+    },
+    {
+      "start": 790.74,
+      "duration": 0,
+      "text": "single copy we are making the pre-order Call and in the pre-order you see that"
+    },
+    {
+      "start": 793.37,
+      "duration": 0,
+      "text": "Call and in the pre-order you see that"
+    },
+    {
+      "start": 793.38,
+      "duration": 0,
+      "text": "Call and in the pre-order you see that the root node I mean the right pointer"
+    },
+    {
+      "start": 795.71,
+      "duration": 0,
+      "text": "the root node I mean the right pointer"
+    },
+    {
+      "start": 795.72,
+      "duration": 0,
+      "text": "the root node I mean the right pointer node is always getting created this"
+    },
+    {
+      "start": 798.11,
+      "duration": 0,
+      "text": "node is always getting created this"
+    },
+    {
+      "start": 798.12,
+      "duration": 0,
+      "text": "node is always getting created this means every recursion call will have a"
+    },
+    {
+      "start": 800.87,
+      "duration": 0,
+      "text": "means every recursion call will have a"
+    },
+    {
+      "start": 800.88,
+      "duration": 0,
+      "text": "means every recursion call will have a separate R pointer which will be"
+    },
+    {
+      "start": 802.49,
+      "duration": 0,
+      "text": "separate R pointer which will be"
+    },
+    {
+      "start": 802.5,
+      "duration": 0,
+      "text": "separate R pointer which will be pointing to the right child okay so the"
+    },
+    {
+      "start": 805.37,
+      "duration": 0,
+      "text": "pointing to the right child okay so the"
+    },
+    {
+      "start": 805.38,
+      "duration": 0,
+      "text": "pointing to the right child okay so the first line is if the current is null"
+    },
+    {
+      "start": 808.19,
+      "duration": 0,
+      "text": "first line is if the current is null"
+    },
+    {
+      "start": 808.2,
+      "duration": 0,
+      "text": "first line is if the current is null then basically you return this is the"
+    },
+    {
+      "start": 809.75,
+      "duration": 0,
+      "text": "then basically you return this is the"
+    },
+    {
+      "start": 809.76,
+      "duration": 0,
+      "text": "then basically you return this is the base case second case is If the previous"
+    },
+    {
+      "start": 812.03,
+      "duration": 0,
+      "text": "base case second case is If the previous"
+    },
+    {
+      "start": 812.04,
+      "duration": 0,
+      "text": "base case second case is If the previous exists that means if the current is not"
+    },
+    {
+      "start": 814.43,
+      "duration": 0,
+      "text": "exists that means if the current is not"
+    },
+    {
+      "start": 814.44,
+      "duration": 0,
+      "text": "exists that means if the current is not the first node then the previous is"
+    },
+    {
+      "start": 816.41,
+      "duration": 0,
+      "text": "the first node then the previous is"
+    },
+    {
+      "start": 816.42,
+      "duration": 0,
+      "text": "the first node then the previous is Right pointer must point to the current"
+    },
+    {
+      "start": 818.69,
+      "duration": 0,
+      "text": "Right pointer must point to the current"
+    },
+    {
+      "start": 818.7,
+      "duration": 0,
+      "text": "Right pointer must point to the current node and the previous is left pointer"
+    },
+    {
+      "start": 821.03,
+      "duration": 0,
+      "text": "node and the previous is left pointer"
+    },
+    {
+      "start": 821.04,
+      "duration": 0,
+      "text": "node and the previous is left pointer must be made null so this is the update"
+    },
+    {
+      "start": 824.03,
+      "duration": 0,
+      "text": "must be made null so this is the update"
+    },
+    {
+      "start": 824.04,
+      "duration": 0,
+      "text": "must be made null so this is the update we need to make and then once we are at"
+    },
+    {
+      "start": 827.03,
+      "duration": 0,
+      "text": "we need to make and then once we are at"
+    },
+    {
+      "start": 827.04,
+      "duration": 0,
+      "text": "we need to make and then once we are at a current node we will have to save the"
+    },
+    {
+      "start": 829.79,
+      "duration": 0,
+      "text": "a current node we will have to save the"
+    },
+    {
+      "start": 829.8,
+      "duration": 0,
+      "text": "a current node we will have to save the right pointer in R so that we can go to"
+    },
+    {
+      "start": 833.81,
+      "duration": 0,
+      "text": "right pointer in R so that we can go to"
+    },
+    {
+      "start": 833.82,
+      "duration": 0,
+      "text": "right pointer in R so that we can go to the left subtree and start processing"
+    },
+    {
+      "start": 835.55,
+      "duration": 0,
+      "text": "the left subtree and start processing"
+    },
+    {
+      "start": 835.56,
+      "duration": 0,
+      "text": "the left subtree and start processing and your previous must also be updated"
+    },
+    {
+      "start": 838.009,
+      "duration": 0,
+      "text": "and your previous must also be updated"
+    },
+    {
+      "start": 838.019,
+      "duration": 0,
+      "text": "and your previous must also be updated with the current value because current"
+    },
+    {
+      "start": 840.11,
+      "duration": 0,
+      "text": "with the current value because current"
+    },
+    {
+      "start": 840.12,
+      "duration": 0,
+      "text": "with the current value because current will now get an updated value and it"
+    },
+    {
+      "start": 842.03,
+      "duration": 0,
+      "text": "will now get an updated value and it"
+    },
+    {
+      "start": 842.04,
+      "duration": 0,
+      "text": "will now get an updated value and it will go to the left and once we return"
+    },
+    {
+      "start": 843.53,
+      "duration": 0,
+      "text": "will go to the left and once we return"
+    },
+    {
+      "start": 843.54,
+      "duration": 0,
+      "text": "will go to the left and once we return back in recursion line number 24 will"
+    },
+    {
+      "start": 845.75,
+      "duration": 0,
+      "text": "back in recursion line number 24 will"
+    },
+    {
+      "start": 845.76,
+      "duration": 0,
+      "text": "back in recursion line number 24 will hit and then we will move to the r"
+    },
+    {
+      "start": 848.389,
+      "duration": 0,
+      "text": "hit and then we will move to the r"
+    },
+    {
+      "start": 848.399,
+      "duration": 0,
+      "text": "hit and then we will move to the r pointer which is the right side and"
+    },
+    {
+      "start": 850.129,
+      "duration": 0,
+      "text": "pointer which is the right side and"
+    },
+    {
+      "start": 850.139,
+      "duration": 0,
+      "text": "pointer which is the right side and start processing the right subtree"
+    },
+    {
+      "start": 851.81,
+      "duration": 0,
+      "text": "start processing the right subtree"
+    },
+    {
+      "start": 851.82,
+      "duration": 0,
+      "text": "start processing the right subtree rooted at this current node so this is"
+    },
+    {
+      "start": 855.05,
+      "duration": 0,
+      "text": "rooted at this current node so this is"
+    },
+    {
+      "start": 855.06,
+      "duration": 0,
+      "text": "rooted at this current node so this is the entire code for the problem let us"
+    },
+    {
+      "start": 857.269,
+      "duration": 0,
+      "text": "the entire code for the problem let us"
+    },
+    {
+      "start": 857.279,
+      "duration": 0,
+      "text": "the entire code for the problem let us now look at all possible follow-up"
+    },
+    {
+      "start": 858.829,
+      "duration": 0,
+      "text": "now look at all possible follow-up"
+    },
+    {
+      "start": 858.8389999999999,
+      "duration": 0,
+      "text": "now look at all possible follow-up problems so the first possible follow-up"
+    },
+    {
+      "start": 862.069,
+      "duration": 0,
+      "text": "problems so the first possible follow-up"
+    },
+    {
+      "start": 862.079,
+      "duration": 0,
+      "text": "problems so the first possible follow-up problem can be flat in a binary tree to"
+    },
+    {
+      "start": 864.23,
+      "duration": 0,
+      "text": "problem can be flat in a binary tree to"
+    },
+    {
+      "start": 864.24,
+      "duration": 0,
+      "text": "problem can be flat in a binary tree to a linked list using in order traversal"
+    },
+    {
+      "start": 866.329,
+      "duration": 0,
+      "text": "a linked list using in order traversal"
+    },
+    {
+      "start": 866.3389999999999,
+      "duration": 0,
+      "text": "a linked list using in order traversal so this is a single linked list question"
+    },
+    {
+      "start": 868.37,
+      "duration": 0,
+      "text": "so this is a single linked list question"
+    },
+    {
+      "start": 868.38,
+      "duration": 0,
+      "text": "so this is a single linked list question we were asked using the pre-order but"
+    },
+    {
+      "start": 870.71,
+      "duration": 0,
+      "text": "we were asked using the pre-order but"
+    },
+    {
+      "start": 870.72,
+      "duration": 0,
+      "text": "we were asked using the pre-order but you can be asked using in order"
+    },
+    {
+      "start": 872.21,
+      "duration": 0,
+      "text": "you can be asked using in order"
+    },
+    {
+      "start": 872.22,
+      "duration": 0,
+      "text": "you can be asked using in order traversal or post order traversal and"
+    },
+    {
+      "start": 874.25,
+      "duration": 0,
+      "text": "traversal or post order traversal and"
+    },
+    {
+      "start": 874.26,
+      "duration": 0,
+      "text": "traversal or post order traversal and even the traversal order may not be"
+    },
+    {
+      "start": 876.71,
+      "duration": 0,
+      "text": "even the traversal order may not be"
+    },
+    {
+      "start": 876.72,
+      "duration": 0,
+      "text": "even the traversal order may not be mentioned but an example will be given"
+    },
+    {
+      "start": 878.81,
+      "duration": 0,
+      "text": "mentioned but an example will be given"
+    },
+    {
+      "start": 878.82,
+      "duration": 0,
+      "text": "mentioned but an example will be given and you have to figure out what kind of"
+    },
+    {
+      "start": 880.55,
+      "duration": 0,
+      "text": "and you have to figure out what kind of"
+    },
+    {
+      "start": 880.56,
+      "duration": 0,
+      "text": "and you have to figure out what kind of traversal is used the next type of"
+    },
+    {
+      "start": 882.829,
+      "duration": 0,
+      "text": "traversal is used the next type of"
+    },
+    {
+      "start": 882.8389999999999,
+      "duration": 0,
+      "text": "traversal is used the next type of question can be you can be asked to"
+    },
+    {
+      "start": 884.569,
+      "duration": 0,
+      "text": "question can be you can be asked to"
+    },
+    {
+      "start": 884.579,
+      "duration": 0,
+      "text": "question can be you can be asked to flatten a binary tree to a doubly linked"
+    },
+    {
+      "start": 886.67,
+      "duration": 0,
+      "text": "flatten a binary tree to a doubly linked"
+    },
+    {
+      "start": 886.68,
+      "duration": 0,
+      "text": "flatten a binary tree to a doubly linked list where the left pointer will be at"
+    },
+    {
+      "start": 888.59,
+      "duration": 0,
+      "text": "list where the left pointer will be at"
+    },
+    {
+      "start": 888.6,
+      "duration": 0,
+      "text": "list where the left pointer will be at the previous pointer and the right"
+    },
+    {
+      "start": 890.449,
+      "duration": 0,
+      "text": "the previous pointer and the right"
+    },
+    {
+      "start": 890.4590000000001,
+      "duration": 0,
+      "text": "the previous pointer and the right pointer will be the next pointer"
+    },
+    {
+      "start": 892.61,
+      "duration": 0,
+      "text": "pointer will be the next pointer"
+    },
+    {
+      "start": 892.62,
+      "duration": 0,
+      "text": "pointer will be the next pointer or you can be asked to make a circular"
+    },
+    {
+      "start": 895.129,
+      "duration": 0,
+      "text": "or you can be asked to make a circular"
+    },
+    {
+      "start": 895.139,
+      "duration": 0,
+      "text": "or you can be asked to make a circular linked list now in this example if you"
+    },
+    {
+      "start": 897.65,
+      "duration": 0,
+      "text": "linked list now in this example if you"
+    },
+    {
+      "start": 897.66,
+      "duration": 0,
+      "text": "linked list now in this example if you wanted to make it a circular linked list"
+    },
+    {
+      "start": 899.329,
+      "duration": 0,
+      "text": "wanted to make it a circular linked list"
+    },
+    {
+      "start": 899.3389999999999,
+      "duration": 0,
+      "text": "wanted to make it a circular linked list you can make the next pointer of the"
+    },
+    {
+      "start": 901.55,
+      "duration": 0,
+      "text": "you can make the next pointer of the"
+    },
+    {
+      "start": 901.56,
+      "duration": 0,
+      "text": "you can make the next pointer of the tail point to the Head node and this is"
+    },
+    {
+      "start": 904.069,
+      "duration": 0,
+      "text": "tail point to the Head node and this is"
+    },
+    {
+      "start": 904.079,
+      "duration": 0,
+      "text": "tail point to the Head node and this is how you can make a circular linked list"
+    },
+    {
+      "start": 906.17,
+      "duration": 0,
+      "text": "how you can make a circular linked list"
+    },
+    {
+      "start": 906.18,
+      "duration": 0,
+      "text": "how you can make a circular linked list so that was a circular uh single linked"
+    },
+    {
+      "start": 908.93,
+      "duration": 0,
+      "text": "so that was a circular uh single linked"
+    },
+    {
+      "start": 908.94,
+      "duration": 0,
+      "text": "so that was a circular uh single linked list but you can be also asked to make"
+    },
+    {
+      "start": 910.61,
+      "duration": 0,
+      "text": "list but you can be also asked to make"
+    },
+    {
+      "start": 910.62,
+      "duration": 0,
+      "text": "list but you can be also asked to make circular doubly linked list"
+    },
+    {
+      "start": 912.29,
+      "duration": 0,
+      "text": "circular doubly linked list"
+    },
+    {
+      "start": 912.3,
+      "duration": 0,
+      "text": "circular doubly linked list and you can combine this with all these"
+    },
+    {
+      "start": 914.689,
+      "duration": 0,
+      "text": "and you can combine this with all these"
+    },
+    {
+      "start": 914.699,
+      "duration": 0,
+      "text": "and you can combine this with all these different type of traversals in order"
+    },
+    {
+      "start": 916.67,
+      "duration": 0,
+      "text": "different type of traversals in order"
+    },
+    {
+      "start": 916.68,
+      "duration": 0,
+      "text": "different type of traversals in order pre-order post or anything right"
+    },
+    {
+      "start": 919.009,
+      "duration": 0,
+      "text": "pre-order post or anything right"
+    },
+    {
+      "start": 919.019,
+      "duration": 0,
+      "text": "pre-order post or anything right so I have already given some of the"
+    },
+    {
+      "start": 921.11,
+      "duration": 0,
+      "text": "so I have already given some of the"
+    },
+    {
+      "start": 921.12,
+      "duration": 0,
+      "text": "so I have already given some of the diagrams in order linked list post order"
+    },
+    {
+      "start": 922.91,
+      "duration": 0,
+      "text": "diagrams in order linked list post order"
+    },
+    {
+      "start": 922.92,
+      "duration": 0,
+      "text": "diagrams in order linked list post order link list how they will look like and"
+    },
+    {
+      "start": 924.71,
+      "duration": 0,
+      "text": "link list how they will look like and"
+    },
+    {
+      "start": 924.72,
+      "duration": 0,
+      "text": "link list how they will look like and doubly linked list right so you can go"
+    },
+    {
+      "start": 927.23,
+      "duration": 0,
+      "text": "doubly linked list right so you can go"
+    },
+    {
+      "start": 927.24,
+      "duration": 0,
+      "text": "doubly linked list right so you can go through them these are the important"
+    },
+    {
+      "start": 928.73,
+      "duration": 0,
+      "text": "through them these are the important"
+    },
+    {
+      "start": 928.74,
+      "duration": 0,
+      "text": "through them these are the important possible follow-up problems if you need"
+    },
+    {
+      "start": 930.53,
+      "duration": 0,
+      "text": "possible follow-up problems if you need"
+    },
+    {
+      "start": 930.54,
+      "duration": 0,
+      "text": "possible follow-up problems if you need the PDF of this video lecture then do"
+    },
+    {
+      "start": 932.689,
+      "duration": 0,
+      "text": "the PDF of this video lecture then do"
+    },
+    {
+      "start": 932.699,
+      "duration": 0,
+      "text": "the PDF of this video lecture then do follow us on telegram we will share the"
+    },
+    {
+      "start": 934.73,
+      "duration": 0,
+      "text": "follow us on telegram we will share the"
+    },
+    {
+      "start": 934.74,
+      "duration": 0,
+      "text": "follow us on telegram we will share the PDF on telegram do follow us on"
+    },
+    {
+      "start": 936.829,
+      "duration": 0,
+      "text": "PDF on telegram do follow us on"
+    },
+    {
+      "start": 936.8389999999999,
+      "duration": 0,
+      "text": "PDF on telegram do follow us on Instagram to get interview tips and"
+    },
+    {
+      "start": 938.81,
+      "duration": 0,
+      "text": "Instagram to get interview tips and"
+    },
+    {
+      "start": 938.82,
+      "duration": 0,
+      "text": "Instagram to get interview tips and strategies on how to crack top companies"
+    },
+    {
+      "start": 941.21,
+      "duration": 0,
+      "text": "strategies on how to crack top companies"
+    },
+    {
+      "start": 941.22,
+      "duration": 0,
+      "text": "strategies on how to crack top companies see you guys in the next video thank you"
+    }
+  ],
+  "collected_at": "2026-01-21T16:18:07.451893",
+  "transcript_source": "yt-dlp-auto"
+}

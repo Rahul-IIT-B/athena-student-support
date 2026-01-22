@@ -1,0 +1,4332 @@
+{
+  "video_id": "bvaYNDKp830",
+  "title": "First and Last Position of Element Sorted Array (LeetCode 34) | Full Solution | Study Algorithms",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=bvaYNDKp830",
+  "duration": 948.0,
+  "transcript": "you must be wondering why there are so you must be wondering why there are so many programming questions that revolve many programming questions that revolve many programming questions that revolve around finding a certain element based around finding a certain element based around finding a certain element based upon some certain conditions upon some certain conditions upon some certain conditions well that is because when you are well that is because when you are well that is because when you are writing code at a very large scale let writing code at a very large scale let writing code at a very large scale let us say you are joining a company and you us say you are joining a company and you us say you are joining a company and you have to write a code for a very small have to write a code for a very small have to write a code for a very small module module module then then then these fast searching techniques help you these fast searching techniques help you these fast searching techniques help you to write some better code to write some better code to write some better code based upon this idea we have a based upon this idea we have a based upon this idea we have a programming question available on lead programming question available on lead programming question available on lead code code code you are given a sorted array and a you are given a sorted array and a you are given a sorted array and a target element target element target element and you need to return the first and the and you need to return the first and the and you need to return the first and the last index of this element last index of this element last index of this element let me give you a hint this can be let me give you a hint this can be let me give you a hint this can be easily done via binary search easily done via binary search easily done via binary search if you want a quick solution and just if you want a quick solution and just if you want a quick solution and just want to see the code refer to the link want to see the code refer to the link want to see the code refer to the link in the description below to my github in the description below to my github in the description below to my github profile profile profile however if you want to see some however if you want to see some however if you want to see some animations and visuals about how i came animations and visuals about how i came animations and visuals about how i came up with that solution stick with me a up with that solution stick with me a up with that solution stick with me a little longer hello friends welcome back little longer hello friends welcome back little longer hello friends welcome back to my channel a place where we explore to my channel a place where we explore to my channel a place where we explore technology and make programming fun and technology and make programming fun and technology and make programming fun and easy to learn easy to learn easy to learn first i will explain you the problem first i will explain you the problem first i will explain you the problem statement and show you some sample test statement and show you some sample test statement and show you some sample test cases cases cases next we will try to come up with a brute next we will try to come up with a brute next we will try to come up with a brute force relation to the problem and see force relation to the problem and see force relation to the problem and see where it fails where it fails where it fails going forward we will try to come up going forward we will try to come up going forward we will try to come up with an efficient solution to the with an efficient solution to the with an efficient solution to the problem followed by a dry run of the problem followed by a dry run of the problem followed by a dry run of the code without further ado let's get code without further ado let's get code without further ado let's get started the best way to understand any new the best way to understand any new problem is to understand the given problem is to understand the given problem is to understand the given sample test cases sample test cases sample test cases in this problem you are given a sorted in this problem you are given a sorted in this problem you are given a sorted array nums array nums array nums and you are given a target value 8. and you are given a target value 8. and you are given a target value 8. what you need to find out is what you need to find out is what you need to find out is in this array find the first occurrence in this array find the first occurrence in this array find the first occurrence of 8 and the last occurrence of 8 of 8 and the last occurrence of 8 of 8 and the last occurrence of 8 and you have to return the indices of and you have to return the indices of and you have to return the indices of these these these you all know that array has a 0 based you all know that array has a 0 based you all know that array has a 0 based indexing right so in this area the indexing right so in this area the indexing right so in this area the indexes would be 0 1 2 3 4 and 5 right indexes would be 0 1 2 3 4 and 5 right indexes would be 0 1 2 3 4 and 5 right if you try to find out the occurrences if you try to find out the occurrences if you try to find out the occurrences of 8 of 8 of 8 this is the first occurrence and index 4 this is the first occurrence and index 4 this is the first occurrence and index 4 is the last occurrence right is the last occurrence right is the last occurrence right so in this case your answer should be 3 so in this case your answer should be 3 so in this case your answer should be 3 comma 4. correct comma 4. correct comma 4. correct similarly let us look at our test case similarly let us look at our test case similarly let us look at our test case number 2. number 2. number 2. you have the nums array that is sorted you have the nums array that is sorted you have the nums array that is sorted and you are given a target value of 6. and you are given a target value of 6. and you are given a target value of 6. you cannot find out 6 anywhere in this you cannot find out 6 anywhere in this you cannot find out 6 anywhere in this array right array right array right so as per the question so as per the question so as per the question in this case you need to return -1 and in this case you need to return -1 and in this case you need to return -1 and minus 1 as your answer minus 1 as your answer minus 1 as your answer that means you were unable to find out that means you were unable to find out that means you were unable to find out the element the element the element similarly let us take up one more test similarly let us take up one more test similarly let us take up one more test case case case now this is a kind of edge case now this is a kind of edge case now this is a kind of edge case you are again given a sorted array and you are again given a sorted array and you are again given a sorted array and you have a target value you have a target value you have a target value but but but this time all the values of the array this time all the values of the array this time all the values of the array are same as the target value are same as the target value are same as the target value and you again have to return the first and you again have to return the first and you again have to return the first index and the last index index and the last index index and the last index if you look at the indices of the array if you look at the indices of the array if you look at the indices of the array what is the first index of 3 that is 0 what is the first index of 3 that is 0 what is the first index of 3 that is 0 correct and what is the last index that correct and what is the last index that correct and what is the last index that is 4 right is 4 right is 4 right so your answer should be 0 comma 4 so your answer should be 0 comma 4 so your answer should be 0 comma 4 now if you have understood the problem now if you have understood the problem now if you have understood the problem statement correctly feel free to try it statement correctly feel free to try it statement correctly feel free to try it out on your own otherwise let us dive out on your own otherwise let us dive out on your own otherwise let us dive into the solution into the solution into the solution to make sure that we have understood the to make sure that we have understood the to make sure that we have understood the problem correctly let us try to come up problem correctly let us try to come up problem correctly let us try to come up with a brute force solution with a brute force solution with a brute force solution a good developer always tries to do that a good developer always tries to do that a good developer always tries to do that because that can help you to ensure that because that can help you to ensure that because that can help you to ensure that hey a solution to this problem exists hey a solution to this problem exists hey a solution to this problem exists so let us say we are given this sample so let us say we are given this sample so let us say we are given this sample array that is sorted and you have a array that is sorted and you have a array that is sorted and you have a target value of 4 right target value of 4 right target value of 4 right now to start off first let me just label now to start off first let me just label now to start off first let me just label the indices of each element of the array so now you know the index of each so now you know the index of each element for example the index of this element for example the index of this element for example the index of this element 4 is 2 and the index of this element 4 is 2 and the index of this element 4 is 2 and the index of this element 6 is 7 right element 6 is 7 right element 6 is 7 right now let us look at a target value that now let us look at a target value that now let us look at a target value that is 4. is 4. is 4. one way to approach this problem would one way to approach this problem would one way to approach this problem would be to start from the beginning and be to start from the beginning and be to start from the beginning and compare if you have found the target compare if you have found the target compare if you have found the target value value value so you start off with the first value so you start off with the first value so you start off with the first value that is 2 that does not equal to 4 right that is 2 that does not equal to 4 right that is 2 that does not equal to 4 right so you move ahead 3 does not equal to 4 so you move ahead 3 does not equal to 4 so you move ahead 3 does not equal to 4 so you again move ahead so you again move ahead so you again move ahead and then you find a 4. as soon as you and then you find a 4. as soon as you and then you find a 4. as soon as you find a 4 that means this is the starting find a 4 that means this is the starting find a 4 that means this is the starting index right index right index right so what you can do is you can store the so what you can do is you can store the so what you can do is you can store the starting index at some place so i stored starting index at some place so i stored starting index at some place so i stored the position 2. the position 2. the position 2. now what you can do is you can again now what you can do is you can again now what you can do is you can again start to move ahead start to move ahead start to move ahead i move on to my next element and that is i move on to my next element and that is i move on to my next element and that is again a 4. again a 4. again a 4. this could be the last element but we this could be the last element but we this could be the last element but we still have to keep exploring ahead still have to keep exploring ahead still have to keep exploring ahead i move ahead and i again see a 4. now i move ahead and i again see a 4. now i move ahead and i again see a 4. now this could also be the last element this could also be the last element this could also be the last element and to confirm this i will go on to my and to confirm this i will go on to my and to confirm this i will go on to my next element once again and this time i next element once again and this time i next element once again and this time i see a 5. see a 5. see a 5. 5 is not equal to our target element 5 is not equal to our target element 5 is not equal to our target element that is 4 and hence this 4 is my last that is 4 and hence this 4 is my last that is 4 and hence this 4 is my last position of the target element and look position of the target element and look position of the target element and look at the index of it it is 4 right at the index of it it is 4 right at the index of it it is 4 right so you can write down 4 as your last so you can write down 4 as your last so you can write down 4 as your last index index index and that's it you do not need to travel and that's it you do not need to travel and that's it you do not need to travel any further ahead because it is a sorted any further ahead because it is a sorted any further ahead because it is a sorted array and all the elements would be array and all the elements would be array and all the elements would be greater than 4 right greater than 4 right greater than 4 right so now you can conclude that hey this is so now you can conclude that hey this is so now you can conclude that hey this is my answer my answer my answer and in fact this is the correct answer and in fact this is the correct answer and in fact this is the correct answer but do you see the problem with this but do you see the problem with this but do you see the problem with this approach approach approach this was a very small array and still this was a very small array and still this was a very small array and still you had to compare each element right you had to compare each element right you had to compare each element right what if your array was very large let us what if your array was very large let us what if your array was very large let us say you have 100 000 elements say you have 100 000 elements say you have 100 000 elements and the range of the target value is and the range of the target value is and the range of the target value is somewhere between starting and the somewhere between starting and the somewhere between starting and the beginning beginning beginning so you will have to keep on comparing so you will have to keep on comparing so you will have to keep on comparing each value to the target value each value to the target value each value to the target value and this will take up a lot of time and this will take up a lot of time and this will take up a lot of time this complexity would turn out to be this complexity would turn out to be this complexity would turn out to be order of n order of n order of n and we can supposedly do faster than it and we can supposedly do faster than it and we can supposedly do faster than it if you realize we never take any if you realize we never take any if you realize we never take any advantage of the fact that this array is advantage of the fact that this array is advantage of the fact that this array is already sorted that means there could be already sorted that means there could be already sorted that means there could be an efficient solution out there let us an efficient solution out there let us an efficient solution out there let us try to find it out try to find it out try to find it out when you start to think about an when you start to think about an when you start to think about an efficient solution efficient solution efficient solution first try to think about the areas that first try to think about the areas that first try to think about the areas that you can improve upon you can improve upon you can improve upon if you look at the brute force solution if you look at the brute force solution if you look at the brute force solution the space complexity was just order of 1 the space complexity was just order of 1 the space complexity was just order of 1 right because we were not taking any right because we were not taking any right because we were not taking any extra space extra space extra space so you cannot improve over there so you cannot improve over there so you cannot improve over there but the time complexity of order of n but the time complexity of order of n but the time complexity of order of n so that is where we can make some so that is where we can make some so that is where we can make some improvements improvements improvements let us say you are given this sample let us say you are given this sample let us say you are given this sample sorted array right sorted array right sorted array right and i ask you that okay find me the and i ask you that okay find me the and i ask you that okay find me the position of element number three in this position of element number three in this position of element number three in this what would you do straight away what would you do straight away what would you do straight away binary first has a time complexity of binary first has a time complexity of binary first has a time complexity of order of log n order of log n order of log n and you will try to apply that right and you will try to apply that right and you will try to apply that right so first of all what you're going to do so first of all what you're going to do so first of all what you're going to do is you will divide this array in two is you will divide this array in two is you will divide this array in two parts right parts right parts right you see that hey 3 is smaller than my you see that hey 3 is smaller than my you see that hey 3 is smaller than my middle element 5. middle element 5. middle element 5. so i need to search in the left half of so i need to search in the left half of so i need to search in the left half of this array this array this array you take up this array and once again you take up this array and once again you take up this array and once again you will try to split it up into two you will try to split it up into two you will try to split it up into two parts parts parts now you will look at the target element now you will look at the target element now you will look at the target element and the middle element one and two and the middle element one and two and the middle element one and two the target element is greater right the target element is greater right the target element is greater right so this time you will look at the right so this time you will look at the right so this time you will look at the right half of this array and i get my new half of this array and i get my new half of this array and i get my new array array array you can again apply binary search and you can again apply binary search and you can again apply binary search and divide this array in two parts divide this array in two parts divide this array in two parts and this time when you look at the and this time when you look at the and this time when you look at the middle element you will find the value 3 middle element you will find the value 3 middle element you will find the value 3 right right right and viola you were able to find the and viola you were able to find the and viola you were able to find the target element 3 in log and time target element 3 in log and time target element 3 in log and time so so so based upon this idea maybe we can find based upon this idea maybe we can find based upon this idea maybe we can find out the first and last occurrence of the out the first and last occurrence of the out the first and last occurrence of the same element in log and time as well same element in log and time as well same element in log and time as well let us look at our array once again let us look at our array once again let us look at our array once again so you see we have the same array in so you see we have the same array in so you see we have the same array in front of us front of us front of us but this time instead of finding the but this time instead of finding the but this time instead of finding the target element 3 let us try to find out target element 3 let us try to find out target element 3 let us try to find out the target element 5. the target element 5. the target element 5. if you look in this array closely you if you look in this array closely you if you look in this array closely you can see that 5 does not exist just once can see that 5 does not exist just once can see that 5 does not exist just once but it exists a lot of times right but it exists a lot of times right but it exists a lot of times right and as per the problem statement and as per the problem statement and as per the problem statement this would be your first occurrence of this would be your first occurrence of this would be your first occurrence of the element 5 and this would be a last the element 5 and this would be a last the element 5 and this would be a last occurrence of the element 5 occurrence of the element 5 occurrence of the element 5 and you have to return both of these and you have to return both of these and you have to return both of these indices correct indices correct indices correct once again try to think back about once again try to think back about once again try to think back about binary search binary search binary search if you had to apply the binary search if you had to apply the binary search if you had to apply the binary search algorithm over here algorithm over here algorithm over here what would you do first of all you would what would you do first of all you would what would you do first of all you would divide this array into half right divide this array into half right divide this array into half right and then you would be looking at the and then you would be looking at the and then you would be looking at the middle element middle element middle element as soon as you look at the middle as soon as you look at the middle as soon as you look at the middle element you see that hey it is 5 element you see that hey it is 5 element you see that hey it is 5 so what do you do next you could be so what do you do next you could be so what do you do next you could be confused confused confused but this is a sorted array right so try but this is a sorted array right so try but this is a sorted array right so try to think for a while to think for a while to think for a while you need to find the element 5 you need to find the element 5 you need to find the element 5 but but but you need to find its first and last you need to find its first and last you need to find its first and last occurrences occurrences occurrences both of these elements will have some both of these elements will have some both of these elements will have some special properties special properties special properties the first occurrence would have a value the first occurrence would have a value the first occurrence would have a value to the left that would be smaller right to the left that would be smaller right to the left that would be smaller right and the last occurrence would have a and the last occurrence would have a and the last occurrence would have a value to the right that would be greater value to the right that would be greater value to the right that would be greater than a target element right than a target element right than a target element right so in your binary search algorithm when so in your binary search algorithm when so in your binary search algorithm when you are searching that hey if my middle you are searching that hey if my middle you are searching that hey if my middle element equal to the target element element equal to the target element element equal to the target element you also need to search you also need to search you also need to search if your left element is smaller if your left element is smaller if your left element is smaller if your left element is smaller then you if your left element is smaller then you if your left element is smaller then you are at the correct starting position are at the correct starting position are at the correct starting position and if your right element is larger then and if your right element is larger then and if your right element is larger then you are at the correct ending position you are at the correct ending position you are at the correct ending position so what you can simply do is you can so what you can simply do is you can so what you can simply do is you can apply the binary search algorithm two apply the binary search algorithm two apply the binary search algorithm two times times times first to find the first occurrence of first to find the first occurrence of first to find the first occurrence of your target element and then once again your target element and then once again your target element and then once again to find the last occurrence of a target to find the last occurrence of a target to find the last occurrence of a target element element element for example in this case i will apply for example in this case i will apply for example in this case i will apply the binary search algorithm on this part the binary search algorithm on this part the binary search algorithm on this part and i will find out that hey and i will find out that hey and i will find out that hey this is my first occurrence this is my first occurrence this is my first occurrence once again what i will do is i will once again what i will do is i will once again what i will do is i will apply the binary search algorithm on apply the binary search algorithm on apply the binary search algorithm on this second half this second half this second half and in the second half i will find out and in the second half i will find out and in the second half i will find out that hey that hey that hey this is my last occurrence of the target this is my last occurrence of the target this is my last occurrence of the target element element element so after two binary searches you can so after two binary searches you can so after two binary searches you can find out the first occurrence of the find out the first occurrence of the find out the first occurrence of the target element and you can find out the target element and you can find out the target element and you can find out the last occurrence of the target element last occurrence of the target element last occurrence of the target element and this will give you your answer and this will give you your answer and this will give you your answer now let us try to do a dry run of the now let us try to do a dry run of the now let us try to do a dry run of the code and see how it works in action code and see how it works in action code and see how it works in action on the left side of your screen you have on the left side of your screen you have on the left side of your screen you have the code to implement the solution the code to implement the solution the code to implement the solution and on the right let us take up a sample and on the right let us take up a sample and on the right let us take up a sample sorted array and a target value 7. sorted array and a target value 7. sorted array and a target value 7. now both of these parameters are passed now both of these parameters are passed now both of these parameters are passed in as an input argument to the function in as an input argument to the function in as an input argument to the function right right right next what we are going to do is we will next what we are going to do is we will next what we are going to do is we will find out the left bound of the target find out the left bound of the target find out the left bound of the target element and the right bound of the element and the right bound of the element and the right bound of the target element target element target element and once we have found out both of these and once we have found out both of these and once we have found out both of these indices we simply return our answer indices we simply return our answer indices we simply return our answer right so far so good right so far so good right so far so good let us now actually look into one of the let us now actually look into one of the let us now actually look into one of the functions functions functions let us look at the find left bound let us look at the find left bound let us look at the find left bound function function function now this method is supposed to find the now this method is supposed to find the now this method is supposed to find the left most occurrence of the target left most occurrence of the target left most occurrence of the target element so let us go step by step we element so let us go step by step we element so let us go step by step we have the variable index that will have the variable index that will have the variable index that will actually return the index of the actually return the index of the actually return the index of the leftmost occurrence currently it is set leftmost occurrence currently it is set leftmost occurrence currently it is set to -1 to -1 to -1 then we have our standard variables that then we have our standard variables that then we have our standard variables that we need for a binary search the low and we need for a binary search the low and we need for a binary search the low and the high the high the high what we do next is we start our standard what we do next is we start our standard what we do next is we start our standard binary first procedure binary first procedure binary first procedure we find the middle element we find the middle element we find the middle element and then we will try to see that hey is and then we will try to see that hey is and then we will try to see that hey is my middle element equal to the target my middle element equal to the target my middle element equal to the target element element element if you look at this particular test case if you look at this particular test case if you look at this particular test case the middle value is 7 right the middle value is 7 right the middle value is 7 right and this value 7 is equal to the target and this value 7 is equal to the target and this value 7 is equal to the target element element element so what do we do you don't stop over so what do we do you don't stop over so what do we do you don't stop over here here here what we're going to do is we will store what we're going to do is we will store what we're going to do is we will store this index somewhere and then what we this index somewhere and then what we this index somewhere and then what we will say is will say is will say is let us search our element in the left let us search our element in the left let us search our element in the left half of the array so i will mark my half of the array so i will mark my half of the array so i will mark my value of high to be mid minus 1 value of high to be mid minus 1 value of high to be mid minus 1 that means i will be only looking in that means i will be only looking in that means i will be only looking in first half of the array correct first half of the array correct first half of the array correct and after that it is a standard binary and after that it is a standard binary and after that it is a standard binary search procedure what will happen again search procedure what will happen again search procedure what will happen again is you will again look at the middle is you will again look at the middle is you will again look at the middle value value value this time when you will try to find the this time when you will try to find the this time when you will try to find the middle value you will land at middle value you will land at middle value you will land at this 7 this 7 this 7 and this will again point to the target and this will again point to the target and this will again point to the target value you will again update your index value you will again update your index value you will again update your index and you will again try to find in the and you will again try to find in the and you will again try to find in the left half of the array left half of the array left half of the array you won't find it any further you won't find it any further you won't find it any further once this iteration of binary search once this iteration of binary search once this iteration of binary search completes you will find out that the completes you will find out that the completes you will find out that the value of left would be equal to 1 that value of left would be equal to 1 that value of left would be equal to 1 that is the leftmost index right is the leftmost index right is the leftmost index right and once this is done and once this is done and once this is done what we are doing next we are finding what we are doing next we are finding what we are doing next we are finding the value of right the value of right the value of right let me show you the function find right let me show you the function find right let me show you the function find right bound really quick bound really quick bound really quick so once again if you see we have a so once again if you see we have a so once again if you see we have a variable index that will return the variable index that will return the variable index that will return the actual index of the rightmost occurrence actual index of the rightmost occurrence actual index of the rightmost occurrence and then once again you have your and then once again you have your and then once again you have your standard variables for performing the standard variables for performing the standard variables for performing the binary search binary search binary search next you start your standard binary next you start your standard binary next you start your standard binary search you find out the middle element search you find out the middle element search you find out the middle element and once again you will try to match if and once again you will try to match if and once again you will try to match if your middle element is equal to the your middle element is equal to the your middle element is equal to the target right target right target right this time again the middle value will this time again the middle value will this time again the middle value will match right match right match right and what we do is we simply store this and what we do is we simply store this and what we do is we simply store this index index index but at the same time what we also do is but at the same time what we also do is but at the same time what we also do is we will do low equals to mid plus one we will do low equals to mid plus one we will do low equals to mid plus one that means we will look in the right that means we will look in the right that means we will look in the right most part of your array now most part of your array now most part of your array now this loop will run again the iteration this loop will run again the iteration this loop will run again the iteration will happen again and you will try to will happen again and you will try to will happen again and you will try to perform binary search in this second perform binary search in this second perform binary search in this second half half half once this loop ends you will find out once this loop ends you will find out once this loop ends you will find out the value of right would be equal to 3 the value of right would be equal to 3 the value of right would be equal to 3 and ultimately 1 comma 3 would be your and ultimately 1 comma 3 would be your and ultimately 1 comma 3 would be your answer answer answer so you see we just performed binary so you see we just performed binary so you see we just performed binary search two times that is a time search two times that is a time search two times that is a time complexity of order of log n plus log n complexity of order of log n plus log n complexity of order of log n plus log n so eventually the total time complexity so eventually the total time complexity so eventually the total time complexity of this solution would be just order of of this solution would be just order of of this solution would be just order of log n log n log n and this is certainly an improvement and this is certainly an improvement and this is certainly an improvement over the brute force approach right over the brute force approach right over the brute force approach right i hope i was able to simplify the i hope i was able to simplify the i hope i was able to simplify the problem and its solution for you problem and its solution for you problem and its solution for you as per my final thoughts take a moment as per my final thoughts take a moment as per my final thoughts take a moment to think how we were able to cleverly to think how we were able to cleverly to think how we were able to cleverly use binary search over here use binary search over here use binary search over here sure when you learn and study about the sure when you learn and study about the sure when you learn and study about the binary search algorithm you are only binary search algorithm you are only binary search algorithm you are only looking to find a certain element right looking to find a certain element right looking to find a certain element right but it is always a good idea to think a but it is always a good idea to think a but it is always a good idea to think a little broad and derive new solutions little broad and derive new solutions little broad and derive new solutions that can help you to solve these kind of that can help you to solve these kind of that can help you to solve these kind of problems problems problems just as a rule of thumb whenever you see just as a rule of thumb whenever you see just as a rule of thumb whenever you see the term sorted array and you have to the term sorted array and you have to the term sorted array and you have to find some elements binary search should find some elements binary search should find some elements binary search should be the first thing that comes to your be the first thing that comes to your be the first thing that comes to your mind because it gives you a runtime mind because it gives you a runtime mind because it gives you a runtime complexity of order of log n complexity of order of log n complexity of order of log n and it is always a good idea to write and it is always a good idea to write and it is always a good idea to write fast code right fast code right fast code right where else have you found binary search where else have you found binary search where else have you found binary search to be useful to be useful to be useful what other methods did you try to solve what other methods did you try to solve what other methods did you try to solve the problem the problem the problem let me know everything in the comments let me know everything in the comments let me know everything in the comments section below and i would love to section below and i would love to section below and i would love to discuss all of them with you you would discuss all of them with you you would discuss all of them with you you would be also glad to know that a text-based be also glad to know that a text-based be also glad to know that a text-based explanation to this content is available explanation to this content is available explanation to this content is available on the website studyalgorithms.com on the website studyalgorithms.com on the website studyalgorithms.com a pretty handy website for your a pretty handy website for your a pretty handy website for your programming needs you can find a link in programming needs you can find a link in programming needs you can find a link in the description below as a reminder if the description below as a reminder if the description below as a reminder if you found this video helpful please do you found this video helpful please do you found this video helpful please do consider subscribing to my channel and consider subscribing to my channel and consider subscribing to my channel and share this video with your friends this share this video with your friends this share this video with your friends this motivates me to make more and more such motivates me to make more and more such motivates me to make more and more such videos where i can simplify programming videos where i can simplify programming videos where i can simplify programming for you also let me know what problem do for you also let me know what problem do for you also let me know what problem do you want me to solve next or rather what you want me to solve next or rather what you want me to solve next or rather what do you want to learn next until then see do you want to learn next until then see do you want to learn next until then see ya",
+  "segments": [
+    {
+      "start": 2.629,
+      "duration": 0,
+      "text": "you must be wondering why there are so"
+    },
+    {
+      "start": 2.639,
+      "duration": 0,
+      "text": "you must be wondering why there are so many programming questions that revolve"
+    },
+    {
+      "start": 4.95,
+      "duration": 0,
+      "text": "many programming questions that revolve"
+    },
+    {
+      "start": 4.96,
+      "duration": 0,
+      "text": "many programming questions that revolve around finding a certain element based"
+    },
+    {
+      "start": 7.59,
+      "duration": 0,
+      "text": "around finding a certain element based"
+    },
+    {
+      "start": 7.6,
+      "duration": 0,
+      "text": "around finding a certain element based upon some certain conditions"
+    },
+    {
+      "start": 9.75,
+      "duration": 0,
+      "text": "upon some certain conditions"
+    },
+    {
+      "start": 9.76,
+      "duration": 0,
+      "text": "upon some certain conditions well that is because when you are"
+    },
+    {
+      "start": 11.43,
+      "duration": 0,
+      "text": "well that is because when you are"
+    },
+    {
+      "start": 11.44,
+      "duration": 0,
+      "text": "well that is because when you are writing code at a very large scale let"
+    },
+    {
+      "start": 13.91,
+      "duration": 0,
+      "text": "writing code at a very large scale let"
+    },
+    {
+      "start": 13.92,
+      "duration": 0,
+      "text": "writing code at a very large scale let us say you are joining a company and you"
+    },
+    {
+      "start": 15.669,
+      "duration": 0,
+      "text": "us say you are joining a company and you"
+    },
+    {
+      "start": 15.679,
+      "duration": 0,
+      "text": "us say you are joining a company and you have to write a code for a very small"
+    },
+    {
+      "start": 17.75,
+      "duration": 0,
+      "text": "have to write a code for a very small"
+    },
+    {
+      "start": 17.76,
+      "duration": 0,
+      "text": "have to write a code for a very small module"
+    },
+    {
+      "start": 18.79,
+      "duration": 0,
+      "text": "module"
+    },
+    {
+      "start": 18.8,
+      "duration": 0,
+      "text": "module then"
+    },
+    {
+      "start": 19.59,
+      "duration": 0,
+      "text": "then"
+    },
+    {
+      "start": 19.6,
+      "duration": 0,
+      "text": "then these fast searching techniques help you"
+    },
+    {
+      "start": 21.91,
+      "duration": 0,
+      "text": "these fast searching techniques help you"
+    },
+    {
+      "start": 21.92,
+      "duration": 0,
+      "text": "these fast searching techniques help you to write some better code"
+    },
+    {
+      "start": 23.75,
+      "duration": 0,
+      "text": "to write some better code"
+    },
+    {
+      "start": 23.76,
+      "duration": 0,
+      "text": "to write some better code based upon this idea we have a"
+    },
+    {
+      "start": 25.589,
+      "duration": 0,
+      "text": "based upon this idea we have a"
+    },
+    {
+      "start": 25.599,
+      "duration": 0,
+      "text": "based upon this idea we have a programming question available on lead"
+    },
+    {
+      "start": 27.269,
+      "duration": 0,
+      "text": "programming question available on lead"
+    },
+    {
+      "start": 27.279,
+      "duration": 0,
+      "text": "programming question available on lead code"
+    },
+    {
+      "start": 28.15,
+      "duration": 0,
+      "text": "code"
+    },
+    {
+      "start": 28.16,
+      "duration": 0,
+      "text": "code you are given a sorted array and a"
+    },
+    {
+      "start": 30.07,
+      "duration": 0,
+      "text": "you are given a sorted array and a"
+    },
+    {
+      "start": 30.08,
+      "duration": 0,
+      "text": "you are given a sorted array and a target element"
+    },
+    {
+      "start": 31.429,
+      "duration": 0,
+      "text": "target element"
+    },
+    {
+      "start": 31.439,
+      "duration": 0,
+      "text": "target element and you need to return the first and the"
+    },
+    {
+      "start": 33.91,
+      "duration": 0,
+      "text": "and you need to return the first and the"
+    },
+    {
+      "start": 33.92,
+      "duration": 0,
+      "text": "and you need to return the first and the last index of this element"
+    },
+    {
+      "start": 35.99,
+      "duration": 0,
+      "text": "last index of this element"
+    },
+    {
+      "start": 36.0,
+      "duration": 0,
+      "text": "last index of this element let me give you a hint this can be"
+    },
+    {
+      "start": 37.91,
+      "duration": 0,
+      "text": "let me give you a hint this can be"
+    },
+    {
+      "start": 37.92,
+      "duration": 0,
+      "text": "let me give you a hint this can be easily done via binary search"
+    },
+    {
+      "start": 39.99,
+      "duration": 0,
+      "text": "easily done via binary search"
+    },
+    {
+      "start": 40.0,
+      "duration": 0,
+      "text": "easily done via binary search if you want a quick solution and just"
+    },
+    {
+      "start": 41.83,
+      "duration": 0,
+      "text": "if you want a quick solution and just"
+    },
+    {
+      "start": 41.84,
+      "duration": 0,
+      "text": "if you want a quick solution and just want to see the code refer to the link"
+    },
+    {
+      "start": 43.67,
+      "duration": 0,
+      "text": "want to see the code refer to the link"
+    },
+    {
+      "start": 43.68,
+      "duration": 0,
+      "text": "want to see the code refer to the link in the description below to my github"
+    },
+    {
+      "start": 45.19,
+      "duration": 0,
+      "text": "in the description below to my github"
+    },
+    {
+      "start": 45.2,
+      "duration": 0,
+      "text": "in the description below to my github profile"
+    },
+    {
+      "start": 46.069,
+      "duration": 0,
+      "text": "profile"
+    },
+    {
+      "start": 46.079,
+      "duration": 0,
+      "text": "profile however if you want to see some"
+    },
+    {
+      "start": 47.67,
+      "duration": 0,
+      "text": "however if you want to see some"
+    },
+    {
+      "start": 47.68,
+      "duration": 0,
+      "text": "however if you want to see some animations and visuals about how i came"
+    },
+    {
+      "start": 49.99,
+      "duration": 0,
+      "text": "animations and visuals about how i came"
+    },
+    {
+      "start": 50.0,
+      "duration": 0,
+      "text": "animations and visuals about how i came up with that solution stick with me a"
+    },
+    {
+      "start": 51.67,
+      "duration": 0,
+      "text": "up with that solution stick with me a"
+    },
+    {
+      "start": 51.68,
+      "duration": 0,
+      "text": "up with that solution stick with me a little longer hello friends welcome back"
+    },
+    {
+      "start": 54.229,
+      "duration": 0,
+      "text": "little longer hello friends welcome back"
+    },
+    {
+      "start": 54.239,
+      "duration": 0,
+      "text": "little longer hello friends welcome back to my channel a place where we explore"
+    },
+    {
+      "start": 56.63,
+      "duration": 0,
+      "text": "to my channel a place where we explore"
+    },
+    {
+      "start": 56.64,
+      "duration": 0,
+      "text": "to my channel a place where we explore technology and make programming fun and"
+    },
+    {
+      "start": 58.869,
+      "duration": 0,
+      "text": "technology and make programming fun and"
+    },
+    {
+      "start": 58.879,
+      "duration": 0,
+      "text": "technology and make programming fun and easy to learn"
+    },
+    {
+      "start": 60.069,
+      "duration": 0,
+      "text": "easy to learn"
+    },
+    {
+      "start": 60.079,
+      "duration": 0,
+      "text": "easy to learn first i will explain you the problem"
+    },
+    {
+      "start": 61.91,
+      "duration": 0,
+      "text": "first i will explain you the problem"
+    },
+    {
+      "start": 61.92,
+      "duration": 0,
+      "text": "first i will explain you the problem statement and show you some sample test"
+    },
+    {
+      "start": 63.91,
+      "duration": 0,
+      "text": "statement and show you some sample test"
+    },
+    {
+      "start": 63.92,
+      "duration": 0,
+      "text": "statement and show you some sample test cases"
+    },
+    {
+      "start": 64.95,
+      "duration": 0,
+      "text": "cases"
+    },
+    {
+      "start": 64.96,
+      "duration": 0,
+      "text": "cases next we will try to come up with a brute"
+    },
+    {
+      "start": 66.95,
+      "duration": 0,
+      "text": "next we will try to come up with a brute"
+    },
+    {
+      "start": 66.96,
+      "duration": 0,
+      "text": "next we will try to come up with a brute force relation to the problem and see"
+    },
+    {
+      "start": 68.87,
+      "duration": 0,
+      "text": "force relation to the problem and see"
+    },
+    {
+      "start": 68.88,
+      "duration": 0,
+      "text": "force relation to the problem and see where it fails"
+    },
+    {
+      "start": 70.469,
+      "duration": 0,
+      "text": "where it fails"
+    },
+    {
+      "start": 70.479,
+      "duration": 0,
+      "text": "where it fails going forward we will try to come up"
+    },
+    {
+      "start": 72.149,
+      "duration": 0,
+      "text": "going forward we will try to come up"
+    },
+    {
+      "start": 72.159,
+      "duration": 0,
+      "text": "going forward we will try to come up with an efficient solution to the"
+    },
+    {
+      "start": 73.51,
+      "duration": 0,
+      "text": "with an efficient solution to the"
+    },
+    {
+      "start": 73.52,
+      "duration": 0,
+      "text": "with an efficient solution to the problem followed by a dry run of the"
+    },
+    {
+      "start": 75.51,
+      "duration": 0,
+      "text": "problem followed by a dry run of the"
+    },
+    {
+      "start": 75.52,
+      "duration": 0,
+      "text": "problem followed by a dry run of the code without further ado let's get"
+    },
+    {
+      "start": 77.749,
+      "duration": 0,
+      "text": "code without further ado let's get"
+    },
+    {
+      "start": 77.759,
+      "duration": 0,
+      "text": "code without further ado let's get started"
+    },
+    {
+      "start": 83.91,
+      "duration": 0,
+      "text": "the best way to understand any new"
+    },
+    {
+      "start": 83.92,
+      "duration": 0,
+      "text": "the best way to understand any new problem is to understand the given"
+    },
+    {
+      "start": 85.59,
+      "duration": 0,
+      "text": "problem is to understand the given"
+    },
+    {
+      "start": 85.6,
+      "duration": 0,
+      "text": "problem is to understand the given sample test cases"
+    },
+    {
+      "start": 87.51,
+      "duration": 0,
+      "text": "sample test cases"
+    },
+    {
+      "start": 87.52,
+      "duration": 0,
+      "text": "sample test cases in this problem you are given a sorted"
+    },
+    {
+      "start": 89.99,
+      "duration": 0,
+      "text": "in this problem you are given a sorted"
+    },
+    {
+      "start": 90.0,
+      "duration": 0,
+      "text": "in this problem you are given a sorted array nums"
+    },
+    {
+      "start": 91.27,
+      "duration": 0,
+      "text": "array nums"
+    },
+    {
+      "start": 91.28,
+      "duration": 0,
+      "text": "array nums and you are given a target value 8."
+    },
+    {
+      "start": 94.22999999999999,
+      "duration": 0,
+      "text": "and you are given a target value 8."
+    },
+    {
+      "start": 94.24000000000001,
+      "duration": 0,
+      "text": "and you are given a target value 8. what you need to find out is"
+    },
+    {
+      "start": 96.069,
+      "duration": 0,
+      "text": "what you need to find out is"
+    },
+    {
+      "start": 96.07900000000001,
+      "duration": 0,
+      "text": "what you need to find out is in this array find the first occurrence"
+    },
+    {
+      "start": 98.63,
+      "duration": 0,
+      "text": "in this array find the first occurrence"
+    },
+    {
+      "start": 98.64,
+      "duration": 0,
+      "text": "in this array find the first occurrence of 8 and the last occurrence of 8"
+    },
+    {
+      "start": 101.67,
+      "duration": 0,
+      "text": "of 8 and the last occurrence of 8"
+    },
+    {
+      "start": 101.68,
+      "duration": 0,
+      "text": "of 8 and the last occurrence of 8 and you have to return the indices of"
+    },
+    {
+      "start": 103.91,
+      "duration": 0,
+      "text": "and you have to return the indices of"
+    },
+    {
+      "start": 103.92,
+      "duration": 0,
+      "text": "and you have to return the indices of these"
+    },
+    {
+      "start": 104.95,
+      "duration": 0,
+      "text": "these"
+    },
+    {
+      "start": 104.96000000000001,
+      "duration": 0,
+      "text": "these you all know that array has a 0 based"
+    },
+    {
+      "start": 107.35,
+      "duration": 0,
+      "text": "you all know that array has a 0 based"
+    },
+    {
+      "start": 107.36,
+      "duration": 0,
+      "text": "you all know that array has a 0 based indexing right so in this area the"
+    },
+    {
+      "start": 109.67,
+      "duration": 0,
+      "text": "indexing right so in this area the"
+    },
+    {
+      "start": 109.68,
+      "duration": 0,
+      "text": "indexing right so in this area the indexes would be 0 1 2 3 4 and 5 right"
+    },
+    {
+      "start": 114.95,
+      "duration": 0,
+      "text": "indexes would be 0 1 2 3 4 and 5 right"
+    },
+    {
+      "start": 114.96000000000001,
+      "duration": 0,
+      "text": "indexes would be 0 1 2 3 4 and 5 right if you try to find out the occurrences"
+    },
+    {
+      "start": 116.87,
+      "duration": 0,
+      "text": "if you try to find out the occurrences"
+    },
+    {
+      "start": 116.88,
+      "duration": 0,
+      "text": "if you try to find out the occurrences of 8"
+    },
+    {
+      "start": 118.069,
+      "duration": 0,
+      "text": "of 8"
+    },
+    {
+      "start": 118.07900000000001,
+      "duration": 0,
+      "text": "of 8 this is the first occurrence and index 4"
+    },
+    {
+      "start": 121.03,
+      "duration": 0,
+      "text": "this is the first occurrence and index 4"
+    },
+    {
+      "start": 121.04,
+      "duration": 0,
+      "text": "this is the first occurrence and index 4 is the last occurrence right"
+    },
+    {
+      "start": 123.109,
+      "duration": 0,
+      "text": "is the last occurrence right"
+    },
+    {
+      "start": 123.119,
+      "duration": 0,
+      "text": "is the last occurrence right so in this case your answer should be 3"
+    },
+    {
+      "start": 126.23,
+      "duration": 0,
+      "text": "so in this case your answer should be 3"
+    },
+    {
+      "start": 126.24,
+      "duration": 0,
+      "text": "so in this case your answer should be 3 comma 4. correct"
+    },
+    {
+      "start": 129.27,
+      "duration": 0,
+      "text": "comma 4. correct"
+    },
+    {
+      "start": 129.28,
+      "duration": 0,
+      "text": "comma 4. correct similarly let us look at our test case"
+    },
+    {
+      "start": 131.589,
+      "duration": 0,
+      "text": "similarly let us look at our test case"
+    },
+    {
+      "start": 131.599,
+      "duration": 0,
+      "text": "similarly let us look at our test case number 2."
+    },
+    {
+      "start": 132.869,
+      "duration": 0,
+      "text": "number 2."
+    },
+    {
+      "start": 132.879,
+      "duration": 0,
+      "text": "number 2. you have the nums array that is sorted"
+    },
+    {
+      "start": 135.43,
+      "duration": 0,
+      "text": "you have the nums array that is sorted"
+    },
+    {
+      "start": 135.44,
+      "duration": 0,
+      "text": "you have the nums array that is sorted and you are given a target value of 6."
+    },
+    {
+      "start": 138.869,
+      "duration": 0,
+      "text": "and you are given a target value of 6."
+    },
+    {
+      "start": 138.879,
+      "duration": 0,
+      "text": "and you are given a target value of 6. you cannot find out 6 anywhere in this"
+    },
+    {
+      "start": 141.11,
+      "duration": 0,
+      "text": "you cannot find out 6 anywhere in this"
+    },
+    {
+      "start": 141.12,
+      "duration": 0,
+      "text": "you cannot find out 6 anywhere in this array right"
+    },
+    {
+      "start": 142.55,
+      "duration": 0,
+      "text": "array right"
+    },
+    {
+      "start": 142.56,
+      "duration": 0,
+      "text": "array right so as per the question"
+    },
+    {
+      "start": 144.55,
+      "duration": 0,
+      "text": "so as per the question"
+    },
+    {
+      "start": 144.56,
+      "duration": 0,
+      "text": "so as per the question in this case you need to return -1 and"
+    },
+    {
+      "start": 147.43,
+      "duration": 0,
+      "text": "in this case you need to return -1 and"
+    },
+    {
+      "start": 147.44,
+      "duration": 0,
+      "text": "in this case you need to return -1 and minus 1 as your answer"
+    },
+    {
+      "start": 149.19,
+      "duration": 0,
+      "text": "minus 1 as your answer"
+    },
+    {
+      "start": 149.2,
+      "duration": 0,
+      "text": "minus 1 as your answer that means you were unable to find out"
+    },
+    {
+      "start": 150.869,
+      "duration": 0,
+      "text": "that means you were unable to find out"
+    },
+    {
+      "start": 150.879,
+      "duration": 0,
+      "text": "that means you were unable to find out the element"
+    },
+    {
+      "start": 152.22899999999998,
+      "duration": 0,
+      "text": "the element"
+    },
+    {
+      "start": 152.239,
+      "duration": 0,
+      "text": "the element similarly let us take up one more test"
+    },
+    {
+      "start": 154.55,
+      "duration": 0,
+      "text": "similarly let us take up one more test"
+    },
+    {
+      "start": 154.56,
+      "duration": 0,
+      "text": "similarly let us take up one more test case"
+    },
+    {
+      "start": 155.35,
+      "duration": 0,
+      "text": "case"
+    },
+    {
+      "start": 155.36,
+      "duration": 0,
+      "text": "case now this is a kind of edge case"
+    },
+    {
+      "start": 158.309,
+      "duration": 0,
+      "text": "now this is a kind of edge case"
+    },
+    {
+      "start": 158.31900000000002,
+      "duration": 0,
+      "text": "now this is a kind of edge case you are again given a sorted array and"
+    },
+    {
+      "start": 160.949,
+      "duration": 0,
+      "text": "you are again given a sorted array and"
+    },
+    {
+      "start": 160.959,
+      "duration": 0,
+      "text": "you are again given a sorted array and you have a target value"
+    },
+    {
+      "start": 162.949,
+      "duration": 0,
+      "text": "you have a target value"
+    },
+    {
+      "start": 162.959,
+      "duration": 0,
+      "text": "you have a target value but"
+    },
+    {
+      "start": 163.67000000000002,
+      "duration": 0,
+      "text": "but"
+    },
+    {
+      "start": 163.68,
+      "duration": 0,
+      "text": "but this time all the values of the array"
+    },
+    {
+      "start": 166.15,
+      "duration": 0,
+      "text": "this time all the values of the array"
+    },
+    {
+      "start": 166.16,
+      "duration": 0,
+      "text": "this time all the values of the array are same as the target value"
+    },
+    {
+      "start": 168.55,
+      "duration": 0,
+      "text": "are same as the target value"
+    },
+    {
+      "start": 168.56,
+      "duration": 0,
+      "text": "are same as the target value and you again have to return the first"
+    },
+    {
+      "start": 171.03,
+      "duration": 0,
+      "text": "and you again have to return the first"
+    },
+    {
+      "start": 171.04,
+      "duration": 0,
+      "text": "and you again have to return the first index and the last index"
+    },
+    {
+      "start": 172.949,
+      "duration": 0,
+      "text": "index and the last index"
+    },
+    {
+      "start": 172.959,
+      "duration": 0,
+      "text": "index and the last index if you look at the indices of the array"
+    },
+    {
+      "start": 174.79,
+      "duration": 0,
+      "text": "if you look at the indices of the array"
+    },
+    {
+      "start": 174.8,
+      "duration": 0,
+      "text": "if you look at the indices of the array what is the first index of 3 that is 0"
+    },
+    {
+      "start": 177.43,
+      "duration": 0,
+      "text": "what is the first index of 3 that is 0"
+    },
+    {
+      "start": 177.44,
+      "duration": 0,
+      "text": "what is the first index of 3 that is 0 correct and what is the last index that"
+    },
+    {
+      "start": 180.149,
+      "duration": 0,
+      "text": "correct and what is the last index that"
+    },
+    {
+      "start": 180.159,
+      "duration": 0,
+      "text": "correct and what is the last index that is 4 right"
+    },
+    {
+      "start": 181.99,
+      "duration": 0,
+      "text": "is 4 right"
+    },
+    {
+      "start": 182.0,
+      "duration": 0,
+      "text": "is 4 right so your answer should be 0 comma 4"
+    },
+    {
+      "start": 185.35,
+      "duration": 0,
+      "text": "so your answer should be 0 comma 4"
+    },
+    {
+      "start": 185.36,
+      "duration": 0,
+      "text": "so your answer should be 0 comma 4 now if you have understood the problem"
+    },
+    {
+      "start": 187.11,
+      "duration": 0,
+      "text": "now if you have understood the problem"
+    },
+    {
+      "start": 187.12,
+      "duration": 0,
+      "text": "now if you have understood the problem statement correctly feel free to try it"
+    },
+    {
+      "start": 189.11,
+      "duration": 0,
+      "text": "statement correctly feel free to try it"
+    },
+    {
+      "start": 189.12,
+      "duration": 0,
+      "text": "statement correctly feel free to try it out on your own otherwise let us dive"
+    },
+    {
+      "start": 191.11,
+      "duration": 0,
+      "text": "out on your own otherwise let us dive"
+    },
+    {
+      "start": 191.12,
+      "duration": 0,
+      "text": "out on your own otherwise let us dive into the solution"
+    },
+    {
+      "start": 192.47,
+      "duration": 0,
+      "text": "into the solution"
+    },
+    {
+      "start": 192.48,
+      "duration": 0,
+      "text": "into the solution to make sure that we have understood the"
+    },
+    {
+      "start": 194.55,
+      "duration": 0,
+      "text": "to make sure that we have understood the"
+    },
+    {
+      "start": 194.56,
+      "duration": 0,
+      "text": "to make sure that we have understood the problem correctly let us try to come up"
+    },
+    {
+      "start": 196.71,
+      "duration": 0,
+      "text": "problem correctly let us try to come up"
+    },
+    {
+      "start": 196.72,
+      "duration": 0,
+      "text": "problem correctly let us try to come up with a brute force solution"
+    },
+    {
+      "start": 198.39,
+      "duration": 0,
+      "text": "with a brute force solution"
+    },
+    {
+      "start": 198.4,
+      "duration": 0,
+      "text": "with a brute force solution a good developer always tries to do that"
+    },
+    {
+      "start": 200.79,
+      "duration": 0,
+      "text": "a good developer always tries to do that"
+    },
+    {
+      "start": 200.8,
+      "duration": 0,
+      "text": "a good developer always tries to do that because that can help you to ensure that"
+    },
+    {
+      "start": 203.67000000000002,
+      "duration": 0,
+      "text": "because that can help you to ensure that"
+    },
+    {
+      "start": 203.68,
+      "duration": 0,
+      "text": "because that can help you to ensure that hey a solution to this problem exists"
+    },
+    {
+      "start": 207.03,
+      "duration": 0,
+      "text": "hey a solution to this problem exists"
+    },
+    {
+      "start": 207.04,
+      "duration": 0,
+      "text": "hey a solution to this problem exists so let us say we are given this sample"
+    },
+    {
+      "start": 209.19,
+      "duration": 0,
+      "text": "so let us say we are given this sample"
+    },
+    {
+      "start": 209.2,
+      "duration": 0,
+      "text": "so let us say we are given this sample array that is sorted and you have a"
+    },
+    {
+      "start": 211.75,
+      "duration": 0,
+      "text": "array that is sorted and you have a"
+    },
+    {
+      "start": 211.76,
+      "duration": 0,
+      "text": "array that is sorted and you have a target value of 4 right"
+    },
+    {
+      "start": 214.309,
+      "duration": 0,
+      "text": "target value of 4 right"
+    },
+    {
+      "start": 214.31900000000002,
+      "duration": 0,
+      "text": "target value of 4 right now to start off first let me just label"
+    },
+    {
+      "start": 217.03,
+      "duration": 0,
+      "text": "now to start off first let me just label"
+    },
+    {
+      "start": 217.04,
+      "duration": 0,
+      "text": "now to start off first let me just label the indices of each element of the array"
+    },
+    {
+      "start": 223.43,
+      "duration": 0,
+      "text": "so now you know the index of each"
+    },
+    {
+      "start": 223.44,
+      "duration": 0,
+      "text": "so now you know the index of each element for example the index of this"
+    },
+    {
+      "start": 226.07,
+      "duration": 0,
+      "text": "element for example the index of this"
+    },
+    {
+      "start": 226.07999999999998,
+      "duration": 0,
+      "text": "element for example the index of this element 4 is 2 and the index of this"
+    },
+    {
+      "start": 228.39,
+      "duration": 0,
+      "text": "element 4 is 2 and the index of this"
+    },
+    {
+      "start": 228.4,
+      "duration": 0,
+      "text": "element 4 is 2 and the index of this element 6 is 7 right"
+    },
+    {
+      "start": 230.55,
+      "duration": 0,
+      "text": "element 6 is 7 right"
+    },
+    {
+      "start": 230.56,
+      "duration": 0,
+      "text": "element 6 is 7 right now let us look at a target value that"
+    },
+    {
+      "start": 233.11,
+      "duration": 0,
+      "text": "now let us look at a target value that"
+    },
+    {
+      "start": 233.12,
+      "duration": 0,
+      "text": "now let us look at a target value that is 4."
+    },
+    {
+      "start": 234.71,
+      "duration": 0,
+      "text": "is 4."
+    },
+    {
+      "start": 234.72,
+      "duration": 0,
+      "text": "is 4. one way to approach this problem would"
+    },
+    {
+      "start": 236.869,
+      "duration": 0,
+      "text": "one way to approach this problem would"
+    },
+    {
+      "start": 236.879,
+      "duration": 0,
+      "text": "one way to approach this problem would be to start from the beginning and"
+    },
+    {
+      "start": 239.429,
+      "duration": 0,
+      "text": "be to start from the beginning and"
+    },
+    {
+      "start": 239.439,
+      "duration": 0,
+      "text": "be to start from the beginning and compare if you have found the target"
+    },
+    {
+      "start": 241.509,
+      "duration": 0,
+      "text": "compare if you have found the target"
+    },
+    {
+      "start": 241.519,
+      "duration": 0,
+      "text": "compare if you have found the target value"
+    },
+    {
+      "start": 242.39,
+      "duration": 0,
+      "text": "value"
+    },
+    {
+      "start": 242.4,
+      "duration": 0,
+      "text": "value so you start off with the first value"
+    },
+    {
+      "start": 244.229,
+      "duration": 0,
+      "text": "so you start off with the first value"
+    },
+    {
+      "start": 244.239,
+      "duration": 0,
+      "text": "so you start off with the first value that is 2 that does not equal to 4 right"
+    },
+    {
+      "start": 246.789,
+      "duration": 0,
+      "text": "that is 2 that does not equal to 4 right"
+    },
+    {
+      "start": 246.799,
+      "duration": 0,
+      "text": "that is 2 that does not equal to 4 right so you move ahead 3 does not equal to 4"
+    },
+    {
+      "start": 249.83,
+      "duration": 0,
+      "text": "so you move ahead 3 does not equal to 4"
+    },
+    {
+      "start": 249.84,
+      "duration": 0,
+      "text": "so you move ahead 3 does not equal to 4 so you again move ahead"
+    },
+    {
+      "start": 251.75,
+      "duration": 0,
+      "text": "so you again move ahead"
+    },
+    {
+      "start": 251.76,
+      "duration": 0,
+      "text": "so you again move ahead and then you find a 4. as soon as you"
+    },
+    {
+      "start": 254.789,
+      "duration": 0,
+      "text": "and then you find a 4. as soon as you"
+    },
+    {
+      "start": 254.799,
+      "duration": 0,
+      "text": "and then you find a 4. as soon as you find a 4 that means this is the starting"
+    },
+    {
+      "start": 257.749,
+      "duration": 0,
+      "text": "find a 4 that means this is the starting"
+    },
+    {
+      "start": 257.759,
+      "duration": 0,
+      "text": "find a 4 that means this is the starting index right"
+    },
+    {
+      "start": 259.59,
+      "duration": 0,
+      "text": "index right"
+    },
+    {
+      "start": 259.6,
+      "duration": 0,
+      "text": "index right so what you can do is you can store the"
+    },
+    {
+      "start": 262.069,
+      "duration": 0,
+      "text": "so what you can do is you can store the"
+    },
+    {
+      "start": 262.079,
+      "duration": 0,
+      "text": "so what you can do is you can store the starting index at some place so i stored"
+    },
+    {
+      "start": 265.189,
+      "duration": 0,
+      "text": "starting index at some place so i stored"
+    },
+    {
+      "start": 265.199,
+      "duration": 0,
+      "text": "starting index at some place so i stored the position 2."
+    },
+    {
+      "start": 266.87,
+      "duration": 0,
+      "text": "the position 2."
+    },
+    {
+      "start": 266.88,
+      "duration": 0,
+      "text": "the position 2. now what you can do is you can again"
+    },
+    {
+      "start": 268.629,
+      "duration": 0,
+      "text": "now what you can do is you can again"
+    },
+    {
+      "start": 268.639,
+      "duration": 0,
+      "text": "now what you can do is you can again start to move ahead"
+    },
+    {
+      "start": 270.15,
+      "duration": 0,
+      "text": "start to move ahead"
+    },
+    {
+      "start": 270.16,
+      "duration": 0,
+      "text": "start to move ahead i move on to my next element and that is"
+    },
+    {
+      "start": 272.07,
+      "duration": 0,
+      "text": "i move on to my next element and that is"
+    },
+    {
+      "start": 272.08,
+      "duration": 0,
+      "text": "i move on to my next element and that is again a 4."
+    },
+    {
+      "start": 273.35,
+      "duration": 0,
+      "text": "again a 4."
+    },
+    {
+      "start": 273.36,
+      "duration": 0,
+      "text": "again a 4. this could be the last element but we"
+    },
+    {
+      "start": 275.67,
+      "duration": 0,
+      "text": "this could be the last element but we"
+    },
+    {
+      "start": 275.68,
+      "duration": 0,
+      "text": "this could be the last element but we still have to keep exploring ahead"
+    },
+    {
+      "start": 277.909,
+      "duration": 0,
+      "text": "still have to keep exploring ahead"
+    },
+    {
+      "start": 277.919,
+      "duration": 0,
+      "text": "still have to keep exploring ahead i move ahead and i again see a 4. now"
+    },
+    {
+      "start": 280.39,
+      "duration": 0,
+      "text": "i move ahead and i again see a 4. now"
+    },
+    {
+      "start": 280.4,
+      "duration": 0,
+      "text": "i move ahead and i again see a 4. now this could also be the last element"
+    },
+    {
+      "start": 282.39,
+      "duration": 0,
+      "text": "this could also be the last element"
+    },
+    {
+      "start": 282.4,
+      "duration": 0,
+      "text": "this could also be the last element and to confirm this i will go on to my"
+    },
+    {
+      "start": 285.03,
+      "duration": 0,
+      "text": "and to confirm this i will go on to my"
+    },
+    {
+      "start": 285.04,
+      "duration": 0,
+      "text": "and to confirm this i will go on to my next element once again and this time i"
+    },
+    {
+      "start": 287.67,
+      "duration": 0,
+      "text": "next element once again and this time i"
+    },
+    {
+      "start": 287.68,
+      "duration": 0,
+      "text": "next element once again and this time i see a 5."
+    },
+    {
+      "start": 289.11,
+      "duration": 0,
+      "text": "see a 5."
+    },
+    {
+      "start": 289.12,
+      "duration": 0,
+      "text": "see a 5. 5 is not equal to our target element"
+    },
+    {
+      "start": 291.27,
+      "duration": 0,
+      "text": "5 is not equal to our target element"
+    },
+    {
+      "start": 291.28,
+      "duration": 0,
+      "text": "5 is not equal to our target element that is 4 and hence this 4 is my last"
+    },
+    {
+      "start": 295.189,
+      "duration": 0,
+      "text": "that is 4 and hence this 4 is my last"
+    },
+    {
+      "start": 295.199,
+      "duration": 0,
+      "text": "that is 4 and hence this 4 is my last position of the target element and look"
+    },
+    {
+      "start": 297.27,
+      "duration": 0,
+      "text": "position of the target element and look"
+    },
+    {
+      "start": 297.28,
+      "duration": 0,
+      "text": "position of the target element and look at the index of it it is 4 right"
+    },
+    {
+      "start": 300.55,
+      "duration": 0,
+      "text": "at the index of it it is 4 right"
+    },
+    {
+      "start": 300.56,
+      "duration": 0,
+      "text": "at the index of it it is 4 right so you can write down 4 as your last"
+    },
+    {
+      "start": 303.35,
+      "duration": 0,
+      "text": "so you can write down 4 as your last"
+    },
+    {
+      "start": 303.36,
+      "duration": 0,
+      "text": "so you can write down 4 as your last index"
+    },
+    {
+      "start": 304.629,
+      "duration": 0,
+      "text": "index"
+    },
+    {
+      "start": 304.639,
+      "duration": 0,
+      "text": "index and that's it you do not need to travel"
+    },
+    {
+      "start": 306.79,
+      "duration": 0,
+      "text": "and that's it you do not need to travel"
+    },
+    {
+      "start": 306.8,
+      "duration": 0,
+      "text": "and that's it you do not need to travel any further ahead because it is a sorted"
+    },
+    {
+      "start": 309.189,
+      "duration": 0,
+      "text": "any further ahead because it is a sorted"
+    },
+    {
+      "start": 309.199,
+      "duration": 0,
+      "text": "any further ahead because it is a sorted array and all the elements would be"
+    },
+    {
+      "start": 311.189,
+      "duration": 0,
+      "text": "array and all the elements would be"
+    },
+    {
+      "start": 311.199,
+      "duration": 0,
+      "text": "array and all the elements would be greater than 4 right"
+    },
+    {
+      "start": 313.27,
+      "duration": 0,
+      "text": "greater than 4 right"
+    },
+    {
+      "start": 313.28,
+      "duration": 0,
+      "text": "greater than 4 right so now you can conclude that hey this is"
+    },
+    {
+      "start": 315.909,
+      "duration": 0,
+      "text": "so now you can conclude that hey this is"
+    },
+    {
+      "start": 315.919,
+      "duration": 0,
+      "text": "so now you can conclude that hey this is my answer"
+    },
+    {
+      "start": 317.749,
+      "duration": 0,
+      "text": "my answer"
+    },
+    {
+      "start": 317.759,
+      "duration": 0,
+      "text": "my answer and in fact this is the correct answer"
+    },
+    {
+      "start": 320.469,
+      "duration": 0,
+      "text": "and in fact this is the correct answer"
+    },
+    {
+      "start": 320.479,
+      "duration": 0,
+      "text": "and in fact this is the correct answer but do you see the problem with this"
+    },
+    {
+      "start": 322.31,
+      "duration": 0,
+      "text": "but do you see the problem with this"
+    },
+    {
+      "start": 322.32,
+      "duration": 0,
+      "text": "but do you see the problem with this approach"
+    },
+    {
+      "start": 323.83,
+      "duration": 0,
+      "text": "approach"
+    },
+    {
+      "start": 323.84,
+      "duration": 0,
+      "text": "approach this was a very small array and still"
+    },
+    {
+      "start": 326.629,
+      "duration": 0,
+      "text": "this was a very small array and still"
+    },
+    {
+      "start": 326.639,
+      "duration": 0,
+      "text": "this was a very small array and still you had to compare each element right"
+    },
+    {
+      "start": 329.189,
+      "duration": 0,
+      "text": "you had to compare each element right"
+    },
+    {
+      "start": 329.199,
+      "duration": 0,
+      "text": "you had to compare each element right what if your array was very large let us"
+    },
+    {
+      "start": 331.51,
+      "duration": 0,
+      "text": "what if your array was very large let us"
+    },
+    {
+      "start": 331.52,
+      "duration": 0,
+      "text": "what if your array was very large let us say you have 100 000 elements"
+    },
+    {
+      "start": 334.15,
+      "duration": 0,
+      "text": "say you have 100 000 elements"
+    },
+    {
+      "start": 334.15999999999997,
+      "duration": 0,
+      "text": "say you have 100 000 elements and the range of the target value is"
+    },
+    {
+      "start": 336.469,
+      "duration": 0,
+      "text": "and the range of the target value is"
+    },
+    {
+      "start": 336.479,
+      "duration": 0,
+      "text": "and the range of the target value is somewhere between starting and the"
+    },
+    {
+      "start": 337.99,
+      "duration": 0,
+      "text": "somewhere between starting and the"
+    },
+    {
+      "start": 338.0,
+      "duration": 0,
+      "text": "somewhere between starting and the beginning"
+    },
+    {
+      "start": 338.95,
+      "duration": 0,
+      "text": "beginning"
+    },
+    {
+      "start": 338.96,
+      "duration": 0,
+      "text": "beginning so you will have to keep on comparing"
+    },
+    {
+      "start": 341.35,
+      "duration": 0,
+      "text": "so you will have to keep on comparing"
+    },
+    {
+      "start": 341.36,
+      "duration": 0,
+      "text": "so you will have to keep on comparing each value to the target value"
+    },
+    {
+      "start": 343.43,
+      "duration": 0,
+      "text": "each value to the target value"
+    },
+    {
+      "start": 343.44,
+      "duration": 0,
+      "text": "each value to the target value and this will take up a lot of time"
+    },
+    {
+      "start": 346.31,
+      "duration": 0,
+      "text": "and this will take up a lot of time"
+    },
+    {
+      "start": 346.32,
+      "duration": 0,
+      "text": "and this will take up a lot of time this complexity would turn out to be"
+    },
+    {
+      "start": 347.909,
+      "duration": 0,
+      "text": "this complexity would turn out to be"
+    },
+    {
+      "start": 347.919,
+      "duration": 0,
+      "text": "this complexity would turn out to be order of n"
+    },
+    {
+      "start": 349.43,
+      "duration": 0,
+      "text": "order of n"
+    },
+    {
+      "start": 349.44,
+      "duration": 0,
+      "text": "order of n and we can supposedly do faster than it"
+    },
+    {
+      "start": 352.71,
+      "duration": 0,
+      "text": "and we can supposedly do faster than it"
+    },
+    {
+      "start": 352.72,
+      "duration": 0,
+      "text": "and we can supposedly do faster than it if you realize we never take any"
+    },
+    {
+      "start": 354.71,
+      "duration": 0,
+      "text": "if you realize we never take any"
+    },
+    {
+      "start": 354.72,
+      "duration": 0,
+      "text": "if you realize we never take any advantage of the fact that this array is"
+    },
+    {
+      "start": 357.189,
+      "duration": 0,
+      "text": "advantage of the fact that this array is"
+    },
+    {
+      "start": 357.199,
+      "duration": 0,
+      "text": "advantage of the fact that this array is already sorted that means there could be"
+    },
+    {
+      "start": 359.83,
+      "duration": 0,
+      "text": "already sorted that means there could be"
+    },
+    {
+      "start": 359.84000000000003,
+      "duration": 0,
+      "text": "already sorted that means there could be an efficient solution out there let us"
+    },
+    {
+      "start": 361.749,
+      "duration": 0,
+      "text": "an efficient solution out there let us"
+    },
+    {
+      "start": 361.759,
+      "duration": 0,
+      "text": "an efficient solution out there let us try to find it out"
+    },
+    {
+      "start": 364.07,
+      "duration": 0,
+      "text": "try to find it out"
+    },
+    {
+      "start": 364.08,
+      "duration": 0,
+      "text": "try to find it out when you start to think about an"
+    },
+    {
+      "start": 365.51,
+      "duration": 0,
+      "text": "when you start to think about an"
+    },
+    {
+      "start": 365.52,
+      "duration": 0,
+      "text": "when you start to think about an efficient solution"
+    },
+    {
+      "start": 366.95,
+      "duration": 0,
+      "text": "efficient solution"
+    },
+    {
+      "start": 366.96,
+      "duration": 0,
+      "text": "efficient solution first try to think about the areas that"
+    },
+    {
+      "start": 368.87,
+      "duration": 0,
+      "text": "first try to think about the areas that"
+    },
+    {
+      "start": 368.88,
+      "duration": 0,
+      "text": "first try to think about the areas that you can improve upon"
+    },
+    {
+      "start": 370.629,
+      "duration": 0,
+      "text": "you can improve upon"
+    },
+    {
+      "start": 370.639,
+      "duration": 0,
+      "text": "you can improve upon if you look at the brute force solution"
+    },
+    {
+      "start": 372.469,
+      "duration": 0,
+      "text": "if you look at the brute force solution"
+    },
+    {
+      "start": 372.479,
+      "duration": 0,
+      "text": "if you look at the brute force solution the space complexity was just order of 1"
+    },
+    {
+      "start": 374.95,
+      "duration": 0,
+      "text": "the space complexity was just order of 1"
+    },
+    {
+      "start": 374.96,
+      "duration": 0,
+      "text": "the space complexity was just order of 1 right because we were not taking any"
+    },
+    {
+      "start": 376.79,
+      "duration": 0,
+      "text": "right because we were not taking any"
+    },
+    {
+      "start": 376.8,
+      "duration": 0,
+      "text": "right because we were not taking any extra space"
+    },
+    {
+      "start": 377.99,
+      "duration": 0,
+      "text": "extra space"
+    },
+    {
+      "start": 378.0,
+      "duration": 0,
+      "text": "extra space so you cannot improve over there"
+    },
+    {
+      "start": 380.55,
+      "duration": 0,
+      "text": "so you cannot improve over there"
+    },
+    {
+      "start": 380.56,
+      "duration": 0,
+      "text": "so you cannot improve over there but the time complexity of order of n"
+    },
+    {
+      "start": 383.67,
+      "duration": 0,
+      "text": "but the time complexity of order of n"
+    },
+    {
+      "start": 383.68,
+      "duration": 0,
+      "text": "but the time complexity of order of n so that is where we can make some"
+    },
+    {
+      "start": 385.749,
+      "duration": 0,
+      "text": "so that is where we can make some"
+    },
+    {
+      "start": 385.759,
+      "duration": 0,
+      "text": "so that is where we can make some improvements"
+    },
+    {
+      "start": 387.35,
+      "duration": 0,
+      "text": "improvements"
+    },
+    {
+      "start": 387.36,
+      "duration": 0,
+      "text": "improvements let us say you are given this sample"
+    },
+    {
+      "start": 389.35,
+      "duration": 0,
+      "text": "let us say you are given this sample"
+    },
+    {
+      "start": 389.36,
+      "duration": 0,
+      "text": "let us say you are given this sample sorted array right"
+    },
+    {
+      "start": 391.189,
+      "duration": 0,
+      "text": "sorted array right"
+    },
+    {
+      "start": 391.199,
+      "duration": 0,
+      "text": "sorted array right and i ask you that okay find me the"
+    },
+    {
+      "start": 394.23,
+      "duration": 0,
+      "text": "and i ask you that okay find me the"
+    },
+    {
+      "start": 394.24,
+      "duration": 0,
+      "text": "and i ask you that okay find me the position of element number three in this"
+    },
+    {
+      "start": 396.79,
+      "duration": 0,
+      "text": "position of element number three in this"
+    },
+    {
+      "start": 396.8,
+      "duration": 0,
+      "text": "position of element number three in this what would you do straight away"
+    },
+    {
+      "start": 398.55,
+      "duration": 0,
+      "text": "what would you do straight away"
+    },
+    {
+      "start": 398.56,
+      "duration": 0,
+      "text": "what would you do straight away binary first has a time complexity of"
+    },
+    {
+      "start": 400.629,
+      "duration": 0,
+      "text": "binary first has a time complexity of"
+    },
+    {
+      "start": 400.639,
+      "duration": 0,
+      "text": "binary first has a time complexity of order of log n"
+    },
+    {
+      "start": 402.15,
+      "duration": 0,
+      "text": "order of log n"
+    },
+    {
+      "start": 402.15999999999997,
+      "duration": 0,
+      "text": "order of log n and you will try to apply that right"
+    },
+    {
+      "start": 405.11,
+      "duration": 0,
+      "text": "and you will try to apply that right"
+    },
+    {
+      "start": 405.12,
+      "duration": 0,
+      "text": "and you will try to apply that right so first of all what you're going to do"
+    },
+    {
+      "start": 407.189,
+      "duration": 0,
+      "text": "so first of all what you're going to do"
+    },
+    {
+      "start": 407.199,
+      "duration": 0,
+      "text": "so first of all what you're going to do is you will divide this array in two"
+    },
+    {
+      "start": 408.87,
+      "duration": 0,
+      "text": "is you will divide this array in two"
+    },
+    {
+      "start": 408.88,
+      "duration": 0,
+      "text": "is you will divide this array in two parts right"
+    },
+    {
+      "start": 410.469,
+      "duration": 0,
+      "text": "parts right"
+    },
+    {
+      "start": 410.479,
+      "duration": 0,
+      "text": "parts right you see that hey 3 is smaller than my"
+    },
+    {
+      "start": 413.029,
+      "duration": 0,
+      "text": "you see that hey 3 is smaller than my"
+    },
+    {
+      "start": 413.039,
+      "duration": 0,
+      "text": "you see that hey 3 is smaller than my middle element 5."
+    },
+    {
+      "start": 414.87,
+      "duration": 0,
+      "text": "middle element 5."
+    },
+    {
+      "start": 414.88,
+      "duration": 0,
+      "text": "middle element 5. so i need to search in the left half of"
+    },
+    {
+      "start": 417.029,
+      "duration": 0,
+      "text": "so i need to search in the left half of"
+    },
+    {
+      "start": 417.039,
+      "duration": 0,
+      "text": "so i need to search in the left half of this array"
+    },
+    {
+      "start": 418.71,
+      "duration": 0,
+      "text": "this array"
+    },
+    {
+      "start": 418.72,
+      "duration": 0,
+      "text": "this array you take up this array and once again"
+    },
+    {
+      "start": 421.51,
+      "duration": 0,
+      "text": "you take up this array and once again"
+    },
+    {
+      "start": 421.52,
+      "duration": 0,
+      "text": "you take up this array and once again you will try to split it up into two"
+    },
+    {
+      "start": 423.27,
+      "duration": 0,
+      "text": "you will try to split it up into two"
+    },
+    {
+      "start": 423.28,
+      "duration": 0,
+      "text": "you will try to split it up into two parts"
+    },
+    {
+      "start": 424.71,
+      "duration": 0,
+      "text": "parts"
+    },
+    {
+      "start": 424.72,
+      "duration": 0,
+      "text": "parts now you will look at the target element"
+    },
+    {
+      "start": 427.029,
+      "duration": 0,
+      "text": "now you will look at the target element"
+    },
+    {
+      "start": 427.039,
+      "duration": 0,
+      "text": "now you will look at the target element and the middle element one and two"
+    },
+    {
+      "start": 429.589,
+      "duration": 0,
+      "text": "and the middle element one and two"
+    },
+    {
+      "start": 429.599,
+      "duration": 0,
+      "text": "and the middle element one and two the target element is greater right"
+    },
+    {
+      "start": 432.71,
+      "duration": 0,
+      "text": "the target element is greater right"
+    },
+    {
+      "start": 432.72,
+      "duration": 0,
+      "text": "the target element is greater right so this time you will look at the right"
+    },
+    {
+      "start": 435.749,
+      "duration": 0,
+      "text": "so this time you will look at the right"
+    },
+    {
+      "start": 435.759,
+      "duration": 0,
+      "text": "so this time you will look at the right half of this array and i get my new"
+    },
+    {
+      "start": 438.469,
+      "duration": 0,
+      "text": "half of this array and i get my new"
+    },
+    {
+      "start": 438.479,
+      "duration": 0,
+      "text": "half of this array and i get my new array"
+    },
+    {
+      "start": 439.51,
+      "duration": 0,
+      "text": "array"
+    },
+    {
+      "start": 439.52,
+      "duration": 0,
+      "text": "array you can again apply binary search and"
+    },
+    {
+      "start": 441.83,
+      "duration": 0,
+      "text": "you can again apply binary search and"
+    },
+    {
+      "start": 441.84,
+      "duration": 0,
+      "text": "you can again apply binary search and divide this array in two parts"
+    },
+    {
+      "start": 443.909,
+      "duration": 0,
+      "text": "divide this array in two parts"
+    },
+    {
+      "start": 443.919,
+      "duration": 0,
+      "text": "divide this array in two parts and this time when you look at the"
+    },
+    {
+      "start": 445.51,
+      "duration": 0,
+      "text": "and this time when you look at the"
+    },
+    {
+      "start": 445.52,
+      "duration": 0,
+      "text": "and this time when you look at the middle element you will find the value 3"
+    },
+    {
+      "start": 448.23,
+      "duration": 0,
+      "text": "middle element you will find the value 3"
+    },
+    {
+      "start": 448.24,
+      "duration": 0,
+      "text": "middle element you will find the value 3 right"
+    },
+    {
+      "start": 449.11,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 449.12,
+      "duration": 0,
+      "text": "right and viola you were able to find the"
+    },
+    {
+      "start": 451.27,
+      "duration": 0,
+      "text": "and viola you were able to find the"
+    },
+    {
+      "start": 451.28,
+      "duration": 0,
+      "text": "and viola you were able to find the target element 3 in log and time"
+    },
+    {
+      "start": 453.749,
+      "duration": 0,
+      "text": "target element 3 in log and time"
+    },
+    {
+      "start": 453.759,
+      "duration": 0,
+      "text": "target element 3 in log and time so"
+    },
+    {
+      "start": 454.469,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 454.479,
+      "duration": 0,
+      "text": "so based upon this idea maybe we can find"
+    },
+    {
+      "start": 457.11,
+      "duration": 0,
+      "text": "based upon this idea maybe we can find"
+    },
+    {
+      "start": 457.12,
+      "duration": 0,
+      "text": "based upon this idea maybe we can find out the first and last occurrence of the"
+    },
+    {
+      "start": 459.35,
+      "duration": 0,
+      "text": "out the first and last occurrence of the"
+    },
+    {
+      "start": 459.36,
+      "duration": 0,
+      "text": "out the first and last occurrence of the same element in log and time as well"
+    },
+    {
+      "start": 462.15,
+      "duration": 0,
+      "text": "same element in log and time as well"
+    },
+    {
+      "start": 462.15999999999997,
+      "duration": 0,
+      "text": "same element in log and time as well let us look at our array once again"
+    },
+    {
+      "start": 465.51,
+      "duration": 0,
+      "text": "let us look at our array once again"
+    },
+    {
+      "start": 465.52,
+      "duration": 0,
+      "text": "let us look at our array once again so you see we have the same array in"
+    },
+    {
+      "start": 467.43,
+      "duration": 0,
+      "text": "so you see we have the same array in"
+    },
+    {
+      "start": 467.44,
+      "duration": 0,
+      "text": "so you see we have the same array in front of us"
+    },
+    {
+      "start": 468.95,
+      "duration": 0,
+      "text": "front of us"
+    },
+    {
+      "start": 468.96,
+      "duration": 0,
+      "text": "front of us but this time instead of finding the"
+    },
+    {
+      "start": 471.51,
+      "duration": 0,
+      "text": "but this time instead of finding the"
+    },
+    {
+      "start": 471.52,
+      "duration": 0,
+      "text": "but this time instead of finding the target element 3 let us try to find out"
+    },
+    {
+      "start": 474.23,
+      "duration": 0,
+      "text": "target element 3 let us try to find out"
+    },
+    {
+      "start": 474.24,
+      "duration": 0,
+      "text": "target element 3 let us try to find out the target element 5."
+    },
+    {
+      "start": 476.79,
+      "duration": 0,
+      "text": "the target element 5."
+    },
+    {
+      "start": 476.8,
+      "duration": 0,
+      "text": "the target element 5. if you look in this array closely you"
+    },
+    {
+      "start": 479.11,
+      "duration": 0,
+      "text": "if you look in this array closely you"
+    },
+    {
+      "start": 479.12,
+      "duration": 0,
+      "text": "if you look in this array closely you can see that 5 does not exist just once"
+    },
+    {
+      "start": 482.309,
+      "duration": 0,
+      "text": "can see that 5 does not exist just once"
+    },
+    {
+      "start": 482.319,
+      "duration": 0,
+      "text": "can see that 5 does not exist just once but it exists a lot of times right"
+    },
+    {
+      "start": 485.67,
+      "duration": 0,
+      "text": "but it exists a lot of times right"
+    },
+    {
+      "start": 485.68,
+      "duration": 0,
+      "text": "but it exists a lot of times right and as per the problem statement"
+    },
+    {
+      "start": 488.869,
+      "duration": 0,
+      "text": "and as per the problem statement"
+    },
+    {
+      "start": 488.879,
+      "duration": 0,
+      "text": "and as per the problem statement this would be your first occurrence of"
+    },
+    {
+      "start": 490.71,
+      "duration": 0,
+      "text": "this would be your first occurrence of"
+    },
+    {
+      "start": 490.72,
+      "duration": 0,
+      "text": "this would be your first occurrence of the element 5 and this would be a last"
+    },
+    {
+      "start": 493.909,
+      "duration": 0,
+      "text": "the element 5 and this would be a last"
+    },
+    {
+      "start": 493.919,
+      "duration": 0,
+      "text": "the element 5 and this would be a last occurrence of the element 5"
+    },
+    {
+      "start": 496.23,
+      "duration": 0,
+      "text": "occurrence of the element 5"
+    },
+    {
+      "start": 496.24,
+      "duration": 0,
+      "text": "occurrence of the element 5 and you have to return both of these"
+    },
+    {
+      "start": 498.309,
+      "duration": 0,
+      "text": "and you have to return both of these"
+    },
+    {
+      "start": 498.319,
+      "duration": 0,
+      "text": "and you have to return both of these indices correct"
+    },
+    {
+      "start": 500.309,
+      "duration": 0,
+      "text": "indices correct"
+    },
+    {
+      "start": 500.319,
+      "duration": 0,
+      "text": "indices correct once again try to think back about"
+    },
+    {
+      "start": 502.55,
+      "duration": 0,
+      "text": "once again try to think back about"
+    },
+    {
+      "start": 502.56,
+      "duration": 0,
+      "text": "once again try to think back about binary search"
+    },
+    {
+      "start": 504.39,
+      "duration": 0,
+      "text": "binary search"
+    },
+    {
+      "start": 504.4,
+      "duration": 0,
+      "text": "binary search if you had to apply the binary search"
+    },
+    {
+      "start": 506.23,
+      "duration": 0,
+      "text": "if you had to apply the binary search"
+    },
+    {
+      "start": 506.24,
+      "duration": 0,
+      "text": "if you had to apply the binary search algorithm over here"
+    },
+    {
+      "start": 507.909,
+      "duration": 0,
+      "text": "algorithm over here"
+    },
+    {
+      "start": 507.919,
+      "duration": 0,
+      "text": "algorithm over here what would you do first of all you would"
+    },
+    {
+      "start": 509.909,
+      "duration": 0,
+      "text": "what would you do first of all you would"
+    },
+    {
+      "start": 509.919,
+      "duration": 0,
+      "text": "what would you do first of all you would divide this array into half right"
+    },
+    {
+      "start": 512.949,
+      "duration": 0,
+      "text": "divide this array into half right"
+    },
+    {
+      "start": 512.9590000000001,
+      "duration": 0,
+      "text": "divide this array into half right and then you would be looking at the"
+    },
+    {
+      "start": 514.79,
+      "duration": 0,
+      "text": "and then you would be looking at the"
+    },
+    {
+      "start": 514.8,
+      "duration": 0,
+      "text": "and then you would be looking at the middle element"
+    },
+    {
+      "start": 516.63,
+      "duration": 0,
+      "text": "middle element"
+    },
+    {
+      "start": 516.64,
+      "duration": 0,
+      "text": "middle element as soon as you look at the middle"
+    },
+    {
+      "start": 517.909,
+      "duration": 0,
+      "text": "as soon as you look at the middle"
+    },
+    {
+      "start": 517.919,
+      "duration": 0,
+      "text": "as soon as you look at the middle element you see that hey it is 5"
+    },
+    {
+      "start": 520.949,
+      "duration": 0,
+      "text": "element you see that hey it is 5"
+    },
+    {
+      "start": 520.9590000000001,
+      "duration": 0,
+      "text": "element you see that hey it is 5 so what do you do next you could be"
+    },
+    {
+      "start": 522.79,
+      "duration": 0,
+      "text": "so what do you do next you could be"
+    },
+    {
+      "start": 522.8,
+      "duration": 0,
+      "text": "so what do you do next you could be confused"
+    },
+    {
+      "start": 523.99,
+      "duration": 0,
+      "text": "confused"
+    },
+    {
+      "start": 524.0,
+      "duration": 0,
+      "text": "confused but this is a sorted array right so try"
+    },
+    {
+      "start": 527.35,
+      "duration": 0,
+      "text": "but this is a sorted array right so try"
+    },
+    {
+      "start": 527.36,
+      "duration": 0,
+      "text": "but this is a sorted array right so try to think for a while"
+    },
+    {
+      "start": 528.79,
+      "duration": 0,
+      "text": "to think for a while"
+    },
+    {
+      "start": 528.8,
+      "duration": 0,
+      "text": "to think for a while you need to find the element 5"
+    },
+    {
+      "start": 531.67,
+      "duration": 0,
+      "text": "you need to find the element 5"
+    },
+    {
+      "start": 531.68,
+      "duration": 0,
+      "text": "you need to find the element 5 but"
+    },
+    {
+      "start": 532.389,
+      "duration": 0,
+      "text": "but"
+    },
+    {
+      "start": 532.399,
+      "duration": 0,
+      "text": "but you need to find its first and last"
+    },
+    {
+      "start": 534.23,
+      "duration": 0,
+      "text": "you need to find its first and last"
+    },
+    {
+      "start": 534.24,
+      "duration": 0,
+      "text": "you need to find its first and last occurrences"
+    },
+    {
+      "start": 535.75,
+      "duration": 0,
+      "text": "occurrences"
+    },
+    {
+      "start": 535.76,
+      "duration": 0,
+      "text": "occurrences both of these elements will have some"
+    },
+    {
+      "start": 537.67,
+      "duration": 0,
+      "text": "both of these elements will have some"
+    },
+    {
+      "start": 537.68,
+      "duration": 0,
+      "text": "both of these elements will have some special properties"
+    },
+    {
+      "start": 539.509,
+      "duration": 0,
+      "text": "special properties"
+    },
+    {
+      "start": 539.519,
+      "duration": 0,
+      "text": "special properties the first occurrence would have a value"
+    },
+    {
+      "start": 542.71,
+      "duration": 0,
+      "text": "the first occurrence would have a value"
+    },
+    {
+      "start": 542.72,
+      "duration": 0,
+      "text": "the first occurrence would have a value to the left that would be smaller right"
+    },
+    {
+      "start": 545.67,
+      "duration": 0,
+      "text": "to the left that would be smaller right"
+    },
+    {
+      "start": 545.68,
+      "duration": 0,
+      "text": "to the left that would be smaller right and the last occurrence would have a"
+    },
+    {
+      "start": 548.71,
+      "duration": 0,
+      "text": "and the last occurrence would have a"
+    },
+    {
+      "start": 548.72,
+      "duration": 0,
+      "text": "and the last occurrence would have a value to the right that would be greater"
+    },
+    {
+      "start": 550.79,
+      "duration": 0,
+      "text": "value to the right that would be greater"
+    },
+    {
+      "start": 550.8,
+      "duration": 0,
+      "text": "value to the right that would be greater than a target element right"
+    },
+    {
+      "start": 553.35,
+      "duration": 0,
+      "text": "than a target element right"
+    },
+    {
+      "start": 553.36,
+      "duration": 0,
+      "text": "than a target element right so in your binary search algorithm when"
+    },
+    {
+      "start": 556.389,
+      "duration": 0,
+      "text": "so in your binary search algorithm when"
+    },
+    {
+      "start": 556.399,
+      "duration": 0,
+      "text": "so in your binary search algorithm when you are searching that hey if my middle"
+    },
+    {
+      "start": 559.03,
+      "duration": 0,
+      "text": "you are searching that hey if my middle"
+    },
+    {
+      "start": 559.04,
+      "duration": 0,
+      "text": "you are searching that hey if my middle element equal to the target element"
+    },
+    {
+      "start": 561.43,
+      "duration": 0,
+      "text": "element equal to the target element"
+    },
+    {
+      "start": 561.44,
+      "duration": 0,
+      "text": "element equal to the target element you also need to search"
+    },
+    {
+      "start": 563.509,
+      "duration": 0,
+      "text": "you also need to search"
+    },
+    {
+      "start": 563.519,
+      "duration": 0,
+      "text": "you also need to search if your left element is smaller"
+    },
+    {
+      "start": 566.47,
+      "duration": 0,
+      "text": "if your left element is smaller"
+    },
+    {
+      "start": 566.48,
+      "duration": 0,
+      "text": "if your left element is smaller if your left element is smaller then you"
+    },
+    {
+      "start": 568.87,
+      "duration": 0,
+      "text": "if your left element is smaller then you"
+    },
+    {
+      "start": 568.88,
+      "duration": 0,
+      "text": "if your left element is smaller then you are at the correct starting position"
+    },
+    {
+      "start": 571.43,
+      "duration": 0,
+      "text": "are at the correct starting position"
+    },
+    {
+      "start": 571.44,
+      "duration": 0,
+      "text": "are at the correct starting position and if your right element is larger then"
+    },
+    {
+      "start": 574.63,
+      "duration": 0,
+      "text": "and if your right element is larger then"
+    },
+    {
+      "start": 574.64,
+      "duration": 0,
+      "text": "and if your right element is larger then you are at the correct ending position"
+    },
+    {
+      "start": 577.509,
+      "duration": 0,
+      "text": "you are at the correct ending position"
+    },
+    {
+      "start": 577.519,
+      "duration": 0,
+      "text": "you are at the correct ending position so what you can simply do is you can"
+    },
+    {
+      "start": 579.99,
+      "duration": 0,
+      "text": "so what you can simply do is you can"
+    },
+    {
+      "start": 580.0,
+      "duration": 0,
+      "text": "so what you can simply do is you can apply the binary search algorithm two"
+    },
+    {
+      "start": 581.99,
+      "duration": 0,
+      "text": "apply the binary search algorithm two"
+    },
+    {
+      "start": 582.0,
+      "duration": 0,
+      "text": "apply the binary search algorithm two times"
+    },
+    {
+      "start": 583.11,
+      "duration": 0,
+      "text": "times"
+    },
+    {
+      "start": 583.12,
+      "duration": 0,
+      "text": "times first to find the first occurrence of"
+    },
+    {
+      "start": 585.35,
+      "duration": 0,
+      "text": "first to find the first occurrence of"
+    },
+    {
+      "start": 585.36,
+      "duration": 0,
+      "text": "first to find the first occurrence of your target element and then once again"
+    },
+    {
+      "start": 588.07,
+      "duration": 0,
+      "text": "your target element and then once again"
+    },
+    {
+      "start": 588.08,
+      "duration": 0,
+      "text": "your target element and then once again to find the last occurrence of a target"
+    },
+    {
+      "start": 589.829,
+      "duration": 0,
+      "text": "to find the last occurrence of a target"
+    },
+    {
+      "start": 589.8389999999999,
+      "duration": 0,
+      "text": "to find the last occurrence of a target element"
+    },
+    {
+      "start": 591.11,
+      "duration": 0,
+      "text": "element"
+    },
+    {
+      "start": 591.12,
+      "duration": 0,
+      "text": "element for example in this case i will apply"
+    },
+    {
+      "start": 593.829,
+      "duration": 0,
+      "text": "for example in this case i will apply"
+    },
+    {
+      "start": 593.8389999999999,
+      "duration": 0,
+      "text": "for example in this case i will apply the binary search algorithm on this part"
+    },
+    {
+      "start": 597.35,
+      "duration": 0,
+      "text": "the binary search algorithm on this part"
+    },
+    {
+      "start": 597.36,
+      "duration": 0,
+      "text": "the binary search algorithm on this part and i will find out that hey"
+    },
+    {
+      "start": 599.99,
+      "duration": 0,
+      "text": "and i will find out that hey"
+    },
+    {
+      "start": 600.0,
+      "duration": 0,
+      "text": "and i will find out that hey this is my first occurrence"
+    },
+    {
+      "start": 602.63,
+      "duration": 0,
+      "text": "this is my first occurrence"
+    },
+    {
+      "start": 602.64,
+      "duration": 0,
+      "text": "this is my first occurrence once again what i will do is i will"
+    },
+    {
+      "start": 604.63,
+      "duration": 0,
+      "text": "once again what i will do is i will"
+    },
+    {
+      "start": 604.64,
+      "duration": 0,
+      "text": "once again what i will do is i will apply the binary search algorithm on"
+    },
+    {
+      "start": 606.55,
+      "duration": 0,
+      "text": "apply the binary search algorithm on"
+    },
+    {
+      "start": 606.56,
+      "duration": 0,
+      "text": "apply the binary search algorithm on this second half"
+    },
+    {
+      "start": 608.31,
+      "duration": 0,
+      "text": "this second half"
+    },
+    {
+      "start": 608.32,
+      "duration": 0,
+      "text": "this second half and in the second half i will find out"
+    },
+    {
+      "start": 610.79,
+      "duration": 0,
+      "text": "and in the second half i will find out"
+    },
+    {
+      "start": 610.8,
+      "duration": 0,
+      "text": "and in the second half i will find out that hey"
+    },
+    {
+      "start": 611.75,
+      "duration": 0,
+      "text": "that hey"
+    },
+    {
+      "start": 611.76,
+      "duration": 0,
+      "text": "that hey this is my last occurrence of the target"
+    },
+    {
+      "start": 614.069,
+      "duration": 0,
+      "text": "this is my last occurrence of the target"
+    },
+    {
+      "start": 614.079,
+      "duration": 0,
+      "text": "this is my last occurrence of the target element"
+    },
+    {
+      "start": 615.269,
+      "duration": 0,
+      "text": "element"
+    },
+    {
+      "start": 615.279,
+      "duration": 0,
+      "text": "element so after two binary searches you can"
+    },
+    {
+      "start": 617.75,
+      "duration": 0,
+      "text": "so after two binary searches you can"
+    },
+    {
+      "start": 617.76,
+      "duration": 0,
+      "text": "so after two binary searches you can find out the first occurrence of the"
+    },
+    {
+      "start": 619.19,
+      "duration": 0,
+      "text": "find out the first occurrence of the"
+    },
+    {
+      "start": 619.2,
+      "duration": 0,
+      "text": "find out the first occurrence of the target element and you can find out the"
+    },
+    {
+      "start": 621.19,
+      "duration": 0,
+      "text": "target element and you can find out the"
+    },
+    {
+      "start": 621.2,
+      "duration": 0,
+      "text": "target element and you can find out the last occurrence of the target element"
+    },
+    {
+      "start": 623.509,
+      "duration": 0,
+      "text": "last occurrence of the target element"
+    },
+    {
+      "start": 623.519,
+      "duration": 0,
+      "text": "last occurrence of the target element and this will give you your answer"
+    },
+    {
+      "start": 625.829,
+      "duration": 0,
+      "text": "and this will give you your answer"
+    },
+    {
+      "start": 625.8389999999999,
+      "duration": 0,
+      "text": "and this will give you your answer now let us try to do a dry run of the"
+    },
+    {
+      "start": 627.829,
+      "duration": 0,
+      "text": "now let us try to do a dry run of the"
+    },
+    {
+      "start": 627.8389999999999,
+      "duration": 0,
+      "text": "now let us try to do a dry run of the code and see how it works in action"
+    },
+    {
+      "start": 631.35,
+      "duration": 0,
+      "text": "code and see how it works in action"
+    },
+    {
+      "start": 631.36,
+      "duration": 0,
+      "text": "code and see how it works in action on the left side of your screen you have"
+    },
+    {
+      "start": 633.269,
+      "duration": 0,
+      "text": "on the left side of your screen you have"
+    },
+    {
+      "start": 633.279,
+      "duration": 0,
+      "text": "on the left side of your screen you have the code to implement the solution"
+    },
+    {
+      "start": 635.509,
+      "duration": 0,
+      "text": "the code to implement the solution"
+    },
+    {
+      "start": 635.519,
+      "duration": 0,
+      "text": "the code to implement the solution and on the right let us take up a sample"
+    },
+    {
+      "start": 638.23,
+      "duration": 0,
+      "text": "and on the right let us take up a sample"
+    },
+    {
+      "start": 638.24,
+      "duration": 0,
+      "text": "and on the right let us take up a sample sorted array and a target value 7."
+    },
+    {
+      "start": 641.43,
+      "duration": 0,
+      "text": "sorted array and a target value 7."
+    },
+    {
+      "start": 641.44,
+      "duration": 0,
+      "text": "sorted array and a target value 7. now both of these parameters are passed"
+    },
+    {
+      "start": 644.31,
+      "duration": 0,
+      "text": "now both of these parameters are passed"
+    },
+    {
+      "start": 644.32,
+      "duration": 0,
+      "text": "now both of these parameters are passed in as an input argument to the function"
+    },
+    {
+      "start": 646.47,
+      "duration": 0,
+      "text": "in as an input argument to the function"
+    },
+    {
+      "start": 646.48,
+      "duration": 0,
+      "text": "in as an input argument to the function right"
+    },
+    {
+      "start": 647.91,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 647.92,
+      "duration": 0,
+      "text": "right next what we are going to do is we will"
+    },
+    {
+      "start": 650.55,
+      "duration": 0,
+      "text": "next what we are going to do is we will"
+    },
+    {
+      "start": 650.56,
+      "duration": 0,
+      "text": "next what we are going to do is we will find out the left bound of the target"
+    },
+    {
+      "start": 652.79,
+      "duration": 0,
+      "text": "find out the left bound of the target"
+    },
+    {
+      "start": 652.8,
+      "duration": 0,
+      "text": "find out the left bound of the target element and the right bound of the"
+    },
+    {
+      "start": 654.87,
+      "duration": 0,
+      "text": "element and the right bound of the"
+    },
+    {
+      "start": 654.88,
+      "duration": 0,
+      "text": "element and the right bound of the target element"
+    },
+    {
+      "start": 656.47,
+      "duration": 0,
+      "text": "target element"
+    },
+    {
+      "start": 656.48,
+      "duration": 0,
+      "text": "target element and once we have found out both of these"
+    },
+    {
+      "start": 658.79,
+      "duration": 0,
+      "text": "and once we have found out both of these"
+    },
+    {
+      "start": 658.8,
+      "duration": 0,
+      "text": "and once we have found out both of these indices we simply return our answer"
+    },
+    {
+      "start": 661.509,
+      "duration": 0,
+      "text": "indices we simply return our answer"
+    },
+    {
+      "start": 661.519,
+      "duration": 0,
+      "text": "indices we simply return our answer right so far so good"
+    },
+    {
+      "start": 663.99,
+      "duration": 0,
+      "text": "right so far so good"
+    },
+    {
+      "start": 664.0,
+      "duration": 0,
+      "text": "right so far so good let us now actually look into one of the"
+    },
+    {
+      "start": 666.47,
+      "duration": 0,
+      "text": "let us now actually look into one of the"
+    },
+    {
+      "start": 666.48,
+      "duration": 0,
+      "text": "let us now actually look into one of the functions"
+    },
+    {
+      "start": 667.99,
+      "duration": 0,
+      "text": "functions"
+    },
+    {
+      "start": 668.0,
+      "duration": 0,
+      "text": "functions let us look at the find left bound"
+    },
+    {
+      "start": 670.15,
+      "duration": 0,
+      "text": "let us look at the find left bound"
+    },
+    {
+      "start": 670.16,
+      "duration": 0,
+      "text": "let us look at the find left bound function"
+    },
+    {
+      "start": 671.67,
+      "duration": 0,
+      "text": "function"
+    },
+    {
+      "start": 671.68,
+      "duration": 0,
+      "text": "function now this method is supposed to find the"
+    },
+    {
+      "start": 675.269,
+      "duration": 0,
+      "text": "now this method is supposed to find the"
+    },
+    {
+      "start": 675.279,
+      "duration": 0,
+      "text": "now this method is supposed to find the left most occurrence of the target"
+    },
+    {
+      "start": 677.35,
+      "duration": 0,
+      "text": "left most occurrence of the target"
+    },
+    {
+      "start": 677.36,
+      "duration": 0,
+      "text": "left most occurrence of the target element so let us go step by step we"
+    },
+    {
+      "start": 680.069,
+      "duration": 0,
+      "text": "element so let us go step by step we"
+    },
+    {
+      "start": 680.079,
+      "duration": 0,
+      "text": "element so let us go step by step we have the variable index that will"
+    },
+    {
+      "start": 682.23,
+      "duration": 0,
+      "text": "have the variable index that will"
+    },
+    {
+      "start": 682.24,
+      "duration": 0,
+      "text": "have the variable index that will actually return the index of the"
+    },
+    {
+      "start": 684.71,
+      "duration": 0,
+      "text": "actually return the index of the"
+    },
+    {
+      "start": 684.72,
+      "duration": 0,
+      "text": "actually return the index of the leftmost occurrence currently it is set"
+    },
+    {
+      "start": 687.11,
+      "duration": 0,
+      "text": "leftmost occurrence currently it is set"
+    },
+    {
+      "start": 687.12,
+      "duration": 0,
+      "text": "leftmost occurrence currently it is set to -1"
+    },
+    {
+      "start": 688.87,
+      "duration": 0,
+      "text": "to -1"
+    },
+    {
+      "start": 688.88,
+      "duration": 0,
+      "text": "to -1 then we have our standard variables that"
+    },
+    {
+      "start": 691.19,
+      "duration": 0,
+      "text": "then we have our standard variables that"
+    },
+    {
+      "start": 691.2,
+      "duration": 0,
+      "text": "then we have our standard variables that we need for a binary search the low and"
+    },
+    {
+      "start": 693.43,
+      "duration": 0,
+      "text": "we need for a binary search the low and"
+    },
+    {
+      "start": 693.44,
+      "duration": 0,
+      "text": "we need for a binary search the low and the high"
+    },
+    {
+      "start": 694.55,
+      "duration": 0,
+      "text": "the high"
+    },
+    {
+      "start": 694.56,
+      "duration": 0,
+      "text": "the high what we do next is we start our standard"
+    },
+    {
+      "start": 697.43,
+      "duration": 0,
+      "text": "what we do next is we start our standard"
+    },
+    {
+      "start": 697.44,
+      "duration": 0,
+      "text": "what we do next is we start our standard binary first procedure"
+    },
+    {
+      "start": 699.269,
+      "duration": 0,
+      "text": "binary first procedure"
+    },
+    {
+      "start": 699.279,
+      "duration": 0,
+      "text": "binary first procedure we find the middle element"
+    },
+    {
+      "start": 701.67,
+      "duration": 0,
+      "text": "we find the middle element"
+    },
+    {
+      "start": 701.68,
+      "duration": 0,
+      "text": "we find the middle element and then we will try to see that hey is"
+    },
+    {
+      "start": 704.949,
+      "duration": 0,
+      "text": "and then we will try to see that hey is"
+    },
+    {
+      "start": 704.9590000000001,
+      "duration": 0,
+      "text": "and then we will try to see that hey is my middle element equal to the target"
+    },
+    {
+      "start": 706.79,
+      "duration": 0,
+      "text": "my middle element equal to the target"
+    },
+    {
+      "start": 706.8,
+      "duration": 0,
+      "text": "my middle element equal to the target element"
+    },
+    {
+      "start": 708.069,
+      "duration": 0,
+      "text": "element"
+    },
+    {
+      "start": 708.079,
+      "duration": 0,
+      "text": "element if you look at this particular test case"
+    },
+    {
+      "start": 710.15,
+      "duration": 0,
+      "text": "if you look at this particular test case"
+    },
+    {
+      "start": 710.16,
+      "duration": 0,
+      "text": "if you look at this particular test case the middle value is 7 right"
+    },
+    {
+      "start": 712.629,
+      "duration": 0,
+      "text": "the middle value is 7 right"
+    },
+    {
+      "start": 712.639,
+      "duration": 0,
+      "text": "the middle value is 7 right and this value 7 is equal to the target"
+    },
+    {
+      "start": 715.35,
+      "duration": 0,
+      "text": "and this value 7 is equal to the target"
+    },
+    {
+      "start": 715.36,
+      "duration": 0,
+      "text": "and this value 7 is equal to the target element"
+    },
+    {
+      "start": 716.71,
+      "duration": 0,
+      "text": "element"
+    },
+    {
+      "start": 716.72,
+      "duration": 0,
+      "text": "element so what do we do you don't stop over"
+    },
+    {
+      "start": 719.19,
+      "duration": 0,
+      "text": "so what do we do you don't stop over"
+    },
+    {
+      "start": 719.2,
+      "duration": 0,
+      "text": "so what do we do you don't stop over here"
+    },
+    {
+      "start": 720.069,
+      "duration": 0,
+      "text": "here"
+    },
+    {
+      "start": 720.079,
+      "duration": 0,
+      "text": "here what we're going to do is we will store"
+    },
+    {
+      "start": 722.23,
+      "duration": 0,
+      "text": "what we're going to do is we will store"
+    },
+    {
+      "start": 722.24,
+      "duration": 0,
+      "text": "what we're going to do is we will store this index somewhere and then what we"
+    },
+    {
+      "start": 725.03,
+      "duration": 0,
+      "text": "this index somewhere and then what we"
+    },
+    {
+      "start": 725.04,
+      "duration": 0,
+      "text": "this index somewhere and then what we will say is"
+    },
+    {
+      "start": 726.15,
+      "duration": 0,
+      "text": "will say is"
+    },
+    {
+      "start": 726.16,
+      "duration": 0,
+      "text": "will say is let us search our element in the left"
+    },
+    {
+      "start": 728.87,
+      "duration": 0,
+      "text": "let us search our element in the left"
+    },
+    {
+      "start": 728.88,
+      "duration": 0,
+      "text": "let us search our element in the left half of the array so i will mark my"
+    },
+    {
+      "start": 731.75,
+      "duration": 0,
+      "text": "half of the array so i will mark my"
+    },
+    {
+      "start": 731.76,
+      "duration": 0,
+      "text": "half of the array so i will mark my value of high to be mid minus 1"
+    },
+    {
+      "start": 734.629,
+      "duration": 0,
+      "text": "value of high to be mid minus 1"
+    },
+    {
+      "start": 734.639,
+      "duration": 0,
+      "text": "value of high to be mid minus 1 that means i will be only looking in"
+    },
+    {
+      "start": 737.509,
+      "duration": 0,
+      "text": "that means i will be only looking in"
+    },
+    {
+      "start": 737.519,
+      "duration": 0,
+      "text": "that means i will be only looking in first half of the array correct"
+    },
+    {
+      "start": 740.15,
+      "duration": 0,
+      "text": "first half of the array correct"
+    },
+    {
+      "start": 740.16,
+      "duration": 0,
+      "text": "first half of the array correct and after that it is a standard binary"
+    },
+    {
+      "start": 742.389,
+      "duration": 0,
+      "text": "and after that it is a standard binary"
+    },
+    {
+      "start": 742.399,
+      "duration": 0,
+      "text": "and after that it is a standard binary search procedure what will happen again"
+    },
+    {
+      "start": 744.949,
+      "duration": 0,
+      "text": "search procedure what will happen again"
+    },
+    {
+      "start": 744.959,
+      "duration": 0,
+      "text": "search procedure what will happen again is you will again look at the middle"
+    },
+    {
+      "start": 746.629,
+      "duration": 0,
+      "text": "is you will again look at the middle"
+    },
+    {
+      "start": 746.639,
+      "duration": 0,
+      "text": "is you will again look at the middle value"
+    },
+    {
+      "start": 747.829,
+      "duration": 0,
+      "text": "value"
+    },
+    {
+      "start": 747.8389999999999,
+      "duration": 0,
+      "text": "value this time when you will try to find the"
+    },
+    {
+      "start": 749.59,
+      "duration": 0,
+      "text": "this time when you will try to find the"
+    },
+    {
+      "start": 749.6,
+      "duration": 0,
+      "text": "this time when you will try to find the middle value you will land at"
+    },
+    {
+      "start": 752.31,
+      "duration": 0,
+      "text": "middle value you will land at"
+    },
+    {
+      "start": 752.32,
+      "duration": 0,
+      "text": "middle value you will land at this 7"
+    },
+    {
+      "start": 753.509,
+      "duration": 0,
+      "text": "this 7"
+    },
+    {
+      "start": 753.519,
+      "duration": 0,
+      "text": "this 7 and this will again point to the target"
+    },
+    {
+      "start": 755.59,
+      "duration": 0,
+      "text": "and this will again point to the target"
+    },
+    {
+      "start": 755.6,
+      "duration": 0,
+      "text": "and this will again point to the target value you will again update your index"
+    },
+    {
+      "start": 758.71,
+      "duration": 0,
+      "text": "value you will again update your index"
+    },
+    {
+      "start": 758.72,
+      "duration": 0,
+      "text": "value you will again update your index and you will again try to find in the"
+    },
+    {
+      "start": 760.71,
+      "duration": 0,
+      "text": "and you will again try to find in the"
+    },
+    {
+      "start": 760.72,
+      "duration": 0,
+      "text": "and you will again try to find in the left half of the array"
+    },
+    {
+      "start": 762.389,
+      "duration": 0,
+      "text": "left half of the array"
+    },
+    {
+      "start": 762.399,
+      "duration": 0,
+      "text": "left half of the array you won't find it any further"
+    },
+    {
+      "start": 764.87,
+      "duration": 0,
+      "text": "you won't find it any further"
+    },
+    {
+      "start": 764.88,
+      "duration": 0,
+      "text": "you won't find it any further once this iteration of binary search"
+    },
+    {
+      "start": 766.629,
+      "duration": 0,
+      "text": "once this iteration of binary search"
+    },
+    {
+      "start": 766.639,
+      "duration": 0,
+      "text": "once this iteration of binary search completes you will find out that the"
+    },
+    {
+      "start": 769.03,
+      "duration": 0,
+      "text": "completes you will find out that the"
+    },
+    {
+      "start": 769.04,
+      "duration": 0,
+      "text": "completes you will find out that the value of left would be equal to 1 that"
+    },
+    {
+      "start": 772.069,
+      "duration": 0,
+      "text": "value of left would be equal to 1 that"
+    },
+    {
+      "start": 772.079,
+      "duration": 0,
+      "text": "value of left would be equal to 1 that is the leftmost index right"
+    },
+    {
+      "start": 775.35,
+      "duration": 0,
+      "text": "is the leftmost index right"
+    },
+    {
+      "start": 775.36,
+      "duration": 0,
+      "text": "is the leftmost index right and once this is done"
+    },
+    {
+      "start": 777.43,
+      "duration": 0,
+      "text": "and once this is done"
+    },
+    {
+      "start": 777.44,
+      "duration": 0,
+      "text": "and once this is done what we are doing next we are finding"
+    },
+    {
+      "start": 779.67,
+      "duration": 0,
+      "text": "what we are doing next we are finding"
+    },
+    {
+      "start": 779.68,
+      "duration": 0,
+      "text": "what we are doing next we are finding the value of right"
+    },
+    {
+      "start": 781.75,
+      "duration": 0,
+      "text": "the value of right"
+    },
+    {
+      "start": 781.76,
+      "duration": 0,
+      "text": "the value of right let me show you the function find right"
+    },
+    {
+      "start": 784.23,
+      "duration": 0,
+      "text": "let me show you the function find right"
+    },
+    {
+      "start": 784.24,
+      "duration": 0,
+      "text": "let me show you the function find right bound really quick"
+    },
+    {
+      "start": 787.509,
+      "duration": 0,
+      "text": "bound really quick"
+    },
+    {
+      "start": 787.519,
+      "duration": 0,
+      "text": "bound really quick so once again if you see we have a"
+    },
+    {
+      "start": 789.829,
+      "duration": 0,
+      "text": "so once again if you see we have a"
+    },
+    {
+      "start": 789.839,
+      "duration": 0,
+      "text": "so once again if you see we have a variable index that will return the"
+    },
+    {
+      "start": 791.91,
+      "duration": 0,
+      "text": "variable index that will return the"
+    },
+    {
+      "start": 791.92,
+      "duration": 0,
+      "text": "variable index that will return the actual index of the rightmost occurrence"
+    },
+    {
+      "start": 795.03,
+      "duration": 0,
+      "text": "actual index of the rightmost occurrence"
+    },
+    {
+      "start": 795.04,
+      "duration": 0,
+      "text": "actual index of the rightmost occurrence and then once again you have your"
+    },
+    {
+      "start": 796.71,
+      "duration": 0,
+      "text": "and then once again you have your"
+    },
+    {
+      "start": 796.72,
+      "duration": 0,
+      "text": "and then once again you have your standard variables for performing the"
+    },
+    {
+      "start": 798.15,
+      "duration": 0,
+      "text": "standard variables for performing the"
+    },
+    {
+      "start": 798.16,
+      "duration": 0,
+      "text": "standard variables for performing the binary search"
+    },
+    {
+      "start": 799.67,
+      "duration": 0,
+      "text": "binary search"
+    },
+    {
+      "start": 799.68,
+      "duration": 0,
+      "text": "binary search next you start your standard binary"
+    },
+    {
+      "start": 801.67,
+      "duration": 0,
+      "text": "next you start your standard binary"
+    },
+    {
+      "start": 801.68,
+      "duration": 0,
+      "text": "next you start your standard binary search you find out the middle element"
+    },
+    {
+      "start": 803.91,
+      "duration": 0,
+      "text": "search you find out the middle element"
+    },
+    {
+      "start": 803.92,
+      "duration": 0,
+      "text": "search you find out the middle element and once again you will try to match if"
+    },
+    {
+      "start": 806.47,
+      "duration": 0,
+      "text": "and once again you will try to match if"
+    },
+    {
+      "start": 806.48,
+      "duration": 0,
+      "text": "and once again you will try to match if your middle element is equal to the"
+    },
+    {
+      "start": 807.91,
+      "duration": 0,
+      "text": "your middle element is equal to the"
+    },
+    {
+      "start": 807.92,
+      "duration": 0,
+      "text": "your middle element is equal to the target right"
+    },
+    {
+      "start": 809.35,
+      "duration": 0,
+      "text": "target right"
+    },
+    {
+      "start": 809.36,
+      "duration": 0,
+      "text": "target right this time again the middle value will"
+    },
+    {
+      "start": 811.19,
+      "duration": 0,
+      "text": "this time again the middle value will"
+    },
+    {
+      "start": 811.2,
+      "duration": 0,
+      "text": "this time again the middle value will match right"
+    },
+    {
+      "start": 812.71,
+      "duration": 0,
+      "text": "match right"
+    },
+    {
+      "start": 812.72,
+      "duration": 0,
+      "text": "match right and what we do is we simply store this"
+    },
+    {
+      "start": 814.71,
+      "duration": 0,
+      "text": "and what we do is we simply store this"
+    },
+    {
+      "start": 814.72,
+      "duration": 0,
+      "text": "and what we do is we simply store this index"
+    },
+    {
+      "start": 815.75,
+      "duration": 0,
+      "text": "index"
+    },
+    {
+      "start": 815.76,
+      "duration": 0,
+      "text": "index but at the same time what we also do is"
+    },
+    {
+      "start": 818.87,
+      "duration": 0,
+      "text": "but at the same time what we also do is"
+    },
+    {
+      "start": 818.88,
+      "duration": 0,
+      "text": "but at the same time what we also do is we will do low equals to mid plus one"
+    },
+    {
+      "start": 821.99,
+      "duration": 0,
+      "text": "we will do low equals to mid plus one"
+    },
+    {
+      "start": 822.0,
+      "duration": 0,
+      "text": "we will do low equals to mid plus one that means we will look in the right"
+    },
+    {
+      "start": 824.87,
+      "duration": 0,
+      "text": "that means we will look in the right"
+    },
+    {
+      "start": 824.88,
+      "duration": 0,
+      "text": "that means we will look in the right most part of your array now"
+    },
+    {
+      "start": 827.35,
+      "duration": 0,
+      "text": "most part of your array now"
+    },
+    {
+      "start": 827.36,
+      "duration": 0,
+      "text": "most part of your array now this loop will run again the iteration"
+    },
+    {
+      "start": 829.59,
+      "duration": 0,
+      "text": "this loop will run again the iteration"
+    },
+    {
+      "start": 829.6,
+      "duration": 0,
+      "text": "this loop will run again the iteration will happen again and you will try to"
+    },
+    {
+      "start": 831.99,
+      "duration": 0,
+      "text": "will happen again and you will try to"
+    },
+    {
+      "start": 832.0,
+      "duration": 0,
+      "text": "will happen again and you will try to perform binary search in this second"
+    },
+    {
+      "start": 834.069,
+      "duration": 0,
+      "text": "perform binary search in this second"
+    },
+    {
+      "start": 834.079,
+      "duration": 0,
+      "text": "perform binary search in this second half"
+    },
+    {
+      "start": 835.189,
+      "duration": 0,
+      "text": "half"
+    },
+    {
+      "start": 835.199,
+      "duration": 0,
+      "text": "half once this loop ends you will find out"
+    },
+    {
+      "start": 837.509,
+      "duration": 0,
+      "text": "once this loop ends you will find out"
+    },
+    {
+      "start": 837.519,
+      "duration": 0,
+      "text": "once this loop ends you will find out the value of right would be equal to 3"
+    },
+    {
+      "start": 840.31,
+      "duration": 0,
+      "text": "the value of right would be equal to 3"
+    },
+    {
+      "start": 840.32,
+      "duration": 0,
+      "text": "the value of right would be equal to 3 and ultimately 1 comma 3 would be your"
+    },
+    {
+      "start": 843.269,
+      "duration": 0,
+      "text": "and ultimately 1 comma 3 would be your"
+    },
+    {
+      "start": 843.279,
+      "duration": 0,
+      "text": "and ultimately 1 comma 3 would be your answer"
+    },
+    {
+      "start": 844.79,
+      "duration": 0,
+      "text": "answer"
+    },
+    {
+      "start": 844.8,
+      "duration": 0,
+      "text": "answer so you see we just performed binary"
+    },
+    {
+      "start": 846.87,
+      "duration": 0,
+      "text": "so you see we just performed binary"
+    },
+    {
+      "start": 846.88,
+      "duration": 0,
+      "text": "so you see we just performed binary search two times that is a time"
+    },
+    {
+      "start": 849.11,
+      "duration": 0,
+      "text": "search two times that is a time"
+    },
+    {
+      "start": 849.12,
+      "duration": 0,
+      "text": "search two times that is a time complexity of order of log n plus log n"
+    },
+    {
+      "start": 851.91,
+      "duration": 0,
+      "text": "complexity of order of log n plus log n"
+    },
+    {
+      "start": 851.92,
+      "duration": 0,
+      "text": "complexity of order of log n plus log n so eventually the total time complexity"
+    },
+    {
+      "start": 854.47,
+      "duration": 0,
+      "text": "so eventually the total time complexity"
+    },
+    {
+      "start": 854.48,
+      "duration": 0,
+      "text": "so eventually the total time complexity of this solution would be just order of"
+    },
+    {
+      "start": 856.31,
+      "duration": 0,
+      "text": "of this solution would be just order of"
+    },
+    {
+      "start": 856.32,
+      "duration": 0,
+      "text": "of this solution would be just order of log n"
+    },
+    {
+      "start": 857.43,
+      "duration": 0,
+      "text": "log n"
+    },
+    {
+      "start": 857.44,
+      "duration": 0,
+      "text": "log n and this is certainly an improvement"
+    },
+    {
+      "start": 859.509,
+      "duration": 0,
+      "text": "and this is certainly an improvement"
+    },
+    {
+      "start": 859.519,
+      "duration": 0,
+      "text": "and this is certainly an improvement over the brute force approach right"
+    },
+    {
+      "start": 862.79,
+      "duration": 0,
+      "text": "over the brute force approach right"
+    },
+    {
+      "start": 862.8,
+      "duration": 0,
+      "text": "over the brute force approach right i hope i was able to simplify the"
+    },
+    {
+      "start": 864.87,
+      "duration": 0,
+      "text": "i hope i was able to simplify the"
+    },
+    {
+      "start": 864.88,
+      "duration": 0,
+      "text": "i hope i was able to simplify the problem and its solution for you"
+    },
+    {
+      "start": 867.11,
+      "duration": 0,
+      "text": "problem and its solution for you"
+    },
+    {
+      "start": 867.12,
+      "duration": 0,
+      "text": "problem and its solution for you as per my final thoughts take a moment"
+    },
+    {
+      "start": 869.43,
+      "duration": 0,
+      "text": "as per my final thoughts take a moment"
+    },
+    {
+      "start": 869.44,
+      "duration": 0,
+      "text": "as per my final thoughts take a moment to think how we were able to cleverly"
+    },
+    {
+      "start": 871.59,
+      "duration": 0,
+      "text": "to think how we were able to cleverly"
+    },
+    {
+      "start": 871.6,
+      "duration": 0,
+      "text": "to think how we were able to cleverly use binary search over here"
+    },
+    {
+      "start": 873.509,
+      "duration": 0,
+      "text": "use binary search over here"
+    },
+    {
+      "start": 873.519,
+      "duration": 0,
+      "text": "use binary search over here sure when you learn and study about the"
+    },
+    {
+      "start": 875.67,
+      "duration": 0,
+      "text": "sure when you learn and study about the"
+    },
+    {
+      "start": 875.68,
+      "duration": 0,
+      "text": "sure when you learn and study about the binary search algorithm you are only"
+    },
+    {
+      "start": 877.99,
+      "duration": 0,
+      "text": "binary search algorithm you are only"
+    },
+    {
+      "start": 878.0,
+      "duration": 0,
+      "text": "binary search algorithm you are only looking to find a certain element right"
+    },
+    {
+      "start": 880.949,
+      "duration": 0,
+      "text": "looking to find a certain element right"
+    },
+    {
+      "start": 880.9590000000001,
+      "duration": 0,
+      "text": "looking to find a certain element right but it is always a good idea to think a"
+    },
+    {
+      "start": 884.069,
+      "duration": 0,
+      "text": "but it is always a good idea to think a"
+    },
+    {
+      "start": 884.079,
+      "duration": 0,
+      "text": "but it is always a good idea to think a little broad and derive new solutions"
+    },
+    {
+      "start": 887.11,
+      "duration": 0,
+      "text": "little broad and derive new solutions"
+    },
+    {
+      "start": 887.12,
+      "duration": 0,
+      "text": "little broad and derive new solutions that can help you to solve these kind of"
+    },
+    {
+      "start": 888.71,
+      "duration": 0,
+      "text": "that can help you to solve these kind of"
+    },
+    {
+      "start": 888.72,
+      "duration": 0,
+      "text": "that can help you to solve these kind of problems"
+    },
+    {
+      "start": 890.23,
+      "duration": 0,
+      "text": "problems"
+    },
+    {
+      "start": 890.24,
+      "duration": 0,
+      "text": "problems just as a rule of thumb whenever you see"
+    },
+    {
+      "start": 892.47,
+      "duration": 0,
+      "text": "just as a rule of thumb whenever you see"
+    },
+    {
+      "start": 892.48,
+      "duration": 0,
+      "text": "just as a rule of thumb whenever you see the term sorted array and you have to"
+    },
+    {
+      "start": 894.71,
+      "duration": 0,
+      "text": "the term sorted array and you have to"
+    },
+    {
+      "start": 894.72,
+      "duration": 0,
+      "text": "the term sorted array and you have to find some elements binary search should"
+    },
+    {
+      "start": 897.189,
+      "duration": 0,
+      "text": "find some elements binary search should"
+    },
+    {
+      "start": 897.199,
+      "duration": 0,
+      "text": "find some elements binary search should be the first thing that comes to your"
+    },
+    {
+      "start": 898.629,
+      "duration": 0,
+      "text": "be the first thing that comes to your"
+    },
+    {
+      "start": 898.639,
+      "duration": 0,
+      "text": "be the first thing that comes to your mind because it gives you a runtime"
+    },
+    {
+      "start": 901.03,
+      "duration": 0,
+      "text": "mind because it gives you a runtime"
+    },
+    {
+      "start": 901.04,
+      "duration": 0,
+      "text": "mind because it gives you a runtime complexity of order of log n"
+    },
+    {
+      "start": 903.509,
+      "duration": 0,
+      "text": "complexity of order of log n"
+    },
+    {
+      "start": 903.519,
+      "duration": 0,
+      "text": "complexity of order of log n and it is always a good idea to write"
+    },
+    {
+      "start": 905.509,
+      "duration": 0,
+      "text": "and it is always a good idea to write"
+    },
+    {
+      "start": 905.519,
+      "duration": 0,
+      "text": "and it is always a good idea to write fast code right"
+    },
+    {
+      "start": 907.189,
+      "duration": 0,
+      "text": "fast code right"
+    },
+    {
+      "start": 907.199,
+      "duration": 0,
+      "text": "fast code right where else have you found binary search"
+    },
+    {
+      "start": 908.79,
+      "duration": 0,
+      "text": "where else have you found binary search"
+    },
+    {
+      "start": 908.8,
+      "duration": 0,
+      "text": "where else have you found binary search to be useful"
+    },
+    {
+      "start": 909.99,
+      "duration": 0,
+      "text": "to be useful"
+    },
+    {
+      "start": 910.0,
+      "duration": 0,
+      "text": "to be useful what other methods did you try to solve"
+    },
+    {
+      "start": 911.509,
+      "duration": 0,
+      "text": "what other methods did you try to solve"
+    },
+    {
+      "start": 911.519,
+      "duration": 0,
+      "text": "what other methods did you try to solve the problem"
+    },
+    {
+      "start": 912.389,
+      "duration": 0,
+      "text": "the problem"
+    },
+    {
+      "start": 912.399,
+      "duration": 0,
+      "text": "the problem let me know everything in the comments"
+    },
+    {
+      "start": 913.91,
+      "duration": 0,
+      "text": "let me know everything in the comments"
+    },
+    {
+      "start": 913.92,
+      "duration": 0,
+      "text": "let me know everything in the comments section below and i would love to"
+    },
+    {
+      "start": 915.11,
+      "duration": 0,
+      "text": "section below and i would love to"
+    },
+    {
+      "start": 915.12,
+      "duration": 0,
+      "text": "section below and i would love to discuss all of them with you you would"
+    },
+    {
+      "start": 917.03,
+      "duration": 0,
+      "text": "discuss all of them with you you would"
+    },
+    {
+      "start": 917.04,
+      "duration": 0,
+      "text": "discuss all of them with you you would be also glad to know that a text-based"
+    },
+    {
+      "start": 919.269,
+      "duration": 0,
+      "text": "be also glad to know that a text-based"
+    },
+    {
+      "start": 919.279,
+      "duration": 0,
+      "text": "be also glad to know that a text-based explanation to this content is available"
+    },
+    {
+      "start": 921.03,
+      "duration": 0,
+      "text": "explanation to this content is available"
+    },
+    {
+      "start": 921.04,
+      "duration": 0,
+      "text": "explanation to this content is available on the website studyalgorithms.com"
+    },
+    {
+      "start": 923.509,
+      "duration": 0,
+      "text": "on the website studyalgorithms.com"
+    },
+    {
+      "start": 923.519,
+      "duration": 0,
+      "text": "on the website studyalgorithms.com a pretty handy website for your"
+    },
+    {
+      "start": 924.79,
+      "duration": 0,
+      "text": "a pretty handy website for your"
+    },
+    {
+      "start": 924.8,
+      "duration": 0,
+      "text": "a pretty handy website for your programming needs you can find a link in"
+    },
+    {
+      "start": 926.87,
+      "duration": 0,
+      "text": "programming needs you can find a link in"
+    },
+    {
+      "start": 926.88,
+      "duration": 0,
+      "text": "programming needs you can find a link in the description below as a reminder if"
+    },
+    {
+      "start": 929.35,
+      "duration": 0,
+      "text": "the description below as a reminder if"
+    },
+    {
+      "start": 929.36,
+      "duration": 0,
+      "text": "the description below as a reminder if you found this video helpful please do"
+    },
+    {
+      "start": 931.03,
+      "duration": 0,
+      "text": "you found this video helpful please do"
+    },
+    {
+      "start": 931.04,
+      "duration": 0,
+      "text": "you found this video helpful please do consider subscribing to my channel and"
+    },
+    {
+      "start": 932.629,
+      "duration": 0,
+      "text": "consider subscribing to my channel and"
+    },
+    {
+      "start": 932.639,
+      "duration": 0,
+      "text": "consider subscribing to my channel and share this video with your friends this"
+    },
+    {
+      "start": 934.629,
+      "duration": 0,
+      "text": "share this video with your friends this"
+    },
+    {
+      "start": 934.639,
+      "duration": 0,
+      "text": "share this video with your friends this motivates me to make more and more such"
+    },
+    {
+      "start": 936.389,
+      "duration": 0,
+      "text": "motivates me to make more and more such"
+    },
+    {
+      "start": 936.399,
+      "duration": 0,
+      "text": "motivates me to make more and more such videos where i can simplify programming"
+    },
+    {
+      "start": 938.23,
+      "duration": 0,
+      "text": "videos where i can simplify programming"
+    },
+    {
+      "start": 938.24,
+      "duration": 0,
+      "text": "videos where i can simplify programming for you also let me know what problem do"
+    },
+    {
+      "start": 940.55,
+      "duration": 0,
+      "text": "for you also let me know what problem do"
+    },
+    {
+      "start": 940.56,
+      "duration": 0,
+      "text": "for you also let me know what problem do you want me to solve next or rather what"
+    },
+    {
+      "start": 942.71,
+      "duration": 0,
+      "text": "you want me to solve next or rather what"
+    },
+    {
+      "start": 942.72,
+      "duration": 0,
+      "text": "you want me to solve next or rather what do you want to learn next until then see"
+    },
+    {
+      "start": 945.03,
+      "duration": 0,
+      "text": "do you want to learn next until then see"
+    },
+    {
+      "start": 945.04,
+      "duration": 0,
+      "text": "do you want to learn next until then see ya"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:57.600455",
+  "transcript_source": "yt-dlp-auto"
+}

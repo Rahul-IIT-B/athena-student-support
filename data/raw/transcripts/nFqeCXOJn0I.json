@@ -1,0 +1,4432 @@
+{
+  "video_id": "nFqeCXOJn0I",
+  "title": "Pascal's Triangle (LeetCode 118) | Full solution w/ implementation | Fun patterns | Hidden insights",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=nFqeCXOJn0I",
+  "duration": 1095.0,
+  "transcript": "you will often encounter problems on you will often encounter problems on Pascal's triangles in your early coding Pascal's triangles in your early coding Pascal's triangles in your early coding days and sometimes you would find them days and sometimes you would find them days and sometimes you would find them in your initial coding grounds as well in your initial coding grounds as well in your initial coding grounds as well correct and trust me it is not just a correct and trust me it is not just a correct and trust me it is not just a random arrangement of numbers in a random arrangement of numbers in a random arrangement of numbers in a triangle there are a lot more insights triangle there are a lot more insights triangle there are a lot more insights and hidden patterns which you can find and hidden patterns which you can find and hidden patterns which you can find from a Pascal's triangle so in this from a Pascal's triangle so in this from a Pascal's triangle so in this video we will not only look at the code video we will not only look at the code video we will not only look at the code and its implementation but we will and its implementation but we will and its implementation but we will devote some time to find out all of devote some time to find out all of devote some time to find out all of these patterns and see what information these patterns and see what information these patterns and see what information that we can derive you will be certainly that we can derive you will be certainly that we can derive you will be certainly amazed so let's find it out Hello amazed so let's find it out Hello amazed so let's find it out Hello friends welcome back to my channel first friends welcome back to my channel first friends welcome back to my channel first we will look at a look at sample problem we will look at a look at sample problem we will look at a look at sample problem and it and it and it and it's going forward I will tell you and it's going forward I will tell you and it's going forward I will tell you step by step how you can make an step by step how you can make an step by step how you can make an implementation and then we will go on to implementation and then we will go on to implementation and then we will go on to the fun part we will look at some of the fun part we will look at some of the fun part we will look at some of these hidden patterns and how you can these hidden patterns and how you can these hidden patterns and how you can derive them what all information can you derive them what all information can you derive them what all information can you find it out so without further Ado let's find it out so without further Ado let's find it out so without further Ado let's get started first of all let's try to take a look at first of all let's try to take a look at a genetic problem that you will find on a genetic problem that you will find on a genetic problem that you will find on a Pascal's triangle so you are given an a Pascal's triangle so you are given an a Pascal's triangle so you are given an integer n and you have to generate the integer n and you have to generate the integer n and you have to generate the first n roof of a Pascal's triangle so first n roof of a Pascal's triangle so first n roof of a Pascal's triangle so for this particular example the value of for this particular example the value of for this particular example the value of ns6 now what does this mean it means ns6 now what does this mean it means ns6 now what does this mean it means that this Pascal's triangle will have that this Pascal's triangle will have that this Pascal's triangle will have six rows so how do you go about creating six rows so how do you go about creating six rows so how do you go about creating a Pascal's triangle so this is how you a Pascal's triangle so this is how you a Pascal's triangle so this is how you first of all lay out all of your six first of all lay out all of your six first of all lay out all of your six rows correct now to begin filling this rows correct now to begin filling this rows correct now to begin filling this Pascal's triangle you always start with Pascal's triangle you always start with Pascal's triangle you always start with the element one the element one the element one and then for all the subsequent rows the and then for all the subsequent rows the and then for all the subsequent rows the first element and the last element will first element and the last element will first element and the last element will always be one so for every row I can always be one so for every row I can always be one so for every row I can fill out the first element and the last fill out the first element and the last fill out the first element and the last element to be one itself element to be one itself element to be one itself now as you can see this first row is now as you can see this first row is now as you can see this first row is complete the second row is also Complete complete the second row is also Complete complete the second row is also Complete because you only had the first element because you only had the first element because you only had the first element and the last element and the last element and the last element now look at the third row for this third now look at the third row for this third now look at the third row for this third row you filled out the first element and row you filled out the first element and row you filled out the first element and the last element but how do you derive the last element but how do you derive the last element but how do you derive what will be the middle element to find what will be the middle element to find what will be the middle element to find the middle element just take a sum of the middle element just take a sum of the middle element just take a sum of the top two elements so if you have to the top two elements so if you have to the top two elements so if you have to fill this out the sum of 1 and 1 that fill this out the sum of 1 and 1 that fill this out the sum of 1 and 1 that will be two so you write down 2 over will be two so you write down 2 over will be two so you write down 2 over here now your third row is also complete here now your third row is also complete here now your third row is also complete moving on to the fourth row you added moving on to the fourth row you added moving on to the fourth row you added one at the beginning at the end you have one at the beginning at the end you have one at the beginning at the end you have to fill out this cell right and its to fill out this cell right and its to fill out this cell right and its value will be the sum of two cells above value will be the sum of two cells above value will be the sum of two cells above it so one plus two what does that give it so one plus two what does that give it so one plus two what does that give you three you three you three for this next cell similarly you will for this next cell similarly you will for this next cell similarly you will add up 2 and 1 and you get a 3 again add up 2 and 1 and you get a 3 again add up 2 and 1 and you get a 3 again so this is how you can go about filling so this is how you can go about filling so this is how you can go about filling each of the row in your Pascal's each of the row in your Pascal's each of the row in your Pascal's triangle similarly you can fill down all triangle similarly you can fill down all triangle similarly you can fill down all of these two rows as well so adding 1 of these two rows as well so adding 1 of these two rows as well so adding 1 and 3 gives me 4 then adding 3 and 3 and 3 gives me 4 then adding 3 and 3 and 3 gives me 4 then adding 3 and 3 gives a 6 adding 3 and 1 give a 4. and gives a 6 adding 3 and 1 give a 4. and gives a 6 adding 3 and 1 give a 4. and similarly the last row also similarly the last row also similarly the last row also so this is how you create a Pascal's so this is how you create a Pascal's so this is how you create a Pascal's triangle and for the value of n equals triangle and for the value of n equals triangle and for the value of n equals to 6 you have created these six rows for to 6 you have created these six rows for to 6 you have created these six rows for this particular test this entire list of this particular test this entire list of this particular test this entire list of rows this will be your answer rows this will be your answer rows this will be your answer so this is how a pastor's triangle is so this is how a pastor's triangle is so this is how a pastor's triangle is actually created actually created actually created before you begin with the implementation before you begin with the implementation before you begin with the implementation just take a moment and try to realize just take a moment and try to realize just take a moment and try to realize how you can approach this problem for how you can approach this problem for how you can approach this problem for example I have this Pascal's triangle in example I have this Pascal's triangle in example I have this Pascal's triangle in front of me right once again it has six front of me right once again it has six front of me right once again it has six rows so what you need to do is you need rows so what you need to do is you need rows so what you need to do is you need to return me a list of all of these rows to return me a list of all of these rows to return me a list of all of these rows correct so you can say that it will be a correct so you can say that it will be a correct so you can say that it will be a list of all several different lifts as list of all several different lifts as list of all several different lifts as well this is a lift then you have the well this is a lift then you have the well this is a lift then you have the second list third list fourth list fifth second list third list fourth list fifth second list third list fourth list fifth list and a sixth list and all of these list and a sixth list and all of these list and a sixth list and all of these lists can be in a form of a lift itself lists can be in a form of a lift itself lists can be in a form of a lift itself so it will be a list of lifts and you so it will be a list of lifts and you so it will be a list of lifts and you just have to populate all of them just have to populate all of them just have to populate all of them so one thing is very obvious for every so one thing is very obvious for every so one thing is very obvious for every lift the first element and the last lift the first element and the last lift the first element and the last element will always be one element will always be one element will always be one so except the first row for every other so except the first row for every other so except the first row for every other row row row you can just add one as your initial you can just add one as your initial you can just add one as your initial element and one as the last element element and one as the last element element and one as the last element and this is true for every row correct and this is true for every row correct and this is true for every row correct so this takes care of one of the major so this takes care of one of the major so this takes care of one of the major parts of your Pascal's triangle right parts of your Pascal's triangle right parts of your Pascal's triangle right now the remaining part is to fill out now the remaining part is to fill out now the remaining part is to fill out all of these elements all of these elements all of these elements and if you notice how are we filling up and if you notice how are we filling up and if you notice how are we filling up each of these elements for example to each of these elements for example to each of these elements for example to get this element 2 I am adding these get this element 2 I am adding these get this element 2 I am adding these above two elements correct above two elements correct above two elements correct and similarly to get this element 4 once and similarly to get this element 4 once and similarly to get this element 4 once again I am adding the top two elements again I am adding the top two elements again I am adding the top two elements now try to think now try to think now try to think to get a particular element let us say to get a particular element let us say to get a particular element let us say you have to get the second element of you have to get the second element of you have to get the second element of your third row right what were you your third row right what were you your third row right what were you adding you add the first element of your adding you add the first element of your adding you add the first element of your previous row and the second element of previous row and the second element of previous row and the second element of your previous row right your previous row right your previous row right once again once again once again to get the third element of your third to get the third element of your third to get the third element of your third row which elements are you adding you row which elements are you adding you row which elements are you adding you are adding the second element of your are adding the second element of your are adding the second element of your previous row and the third element of previous row and the third element of previous row and the third element of your previous row your previous row your previous row so in a way what we are doing we are so in a way what we are doing we are so in a way what we are doing we are saying that to get the ith element just saying that to get the ith element just saying that to get the ith element just add the ith element of previous row and add the ith element of previous row and add the ith element of previous row and I minus oneth element of previous row I minus oneth element of previous row I minus oneth element of previous row so this is the basic formula that we so this is the basic formula that we so this is the basic formula that we will use to achieve all of our results will use to achieve all of our results will use to achieve all of our results for example if you have to get this for example if you have to get this for example if you have to get this fourth element of your sixth row what fourth element of your sixth row what fourth element of your sixth row what two elements do you add you add 4 minus two elements do you add you add 4 minus two elements do you add you add 4 minus 1 that is the third element and the 1 that is the third element and the 1 that is the third element and the fourth element of your previous row this fourth element of your previous row this fourth element of your previous row this is your previous row what are the third is your previous row what are the third is your previous row what are the third and fourth elements this is the third and fourth elements this is the third and fourth elements this is the third element and this is the fourth element element and this is the fourth element element and this is the fourth element you add them up and then you get your you add them up and then you get your you add them up and then you get your fourth element of your next row so this fourth element of your next row so this fourth element of your next row so this is the basic idea that we will be using is the basic idea that we will be using is the basic idea that we will be using to to to strangle strangle strangle let us go step by step now and try to let us go step by step now and try to let us go step by step now and try to implement this thought so over here I implement this thought so over here I implement this thought so over here I have a function generate this function have a function generate this function have a function generate this function is taking in a parameter number of rows is taking in a parameter number of rows is taking in a parameter number of rows so that is how I know that okay I need so that is how I know that okay I need so that is how I know that okay I need to generate five rows of a Pascal's to generate five rows of a Pascal's to generate five rows of a Pascal's triangle the next thing that we do is we triangle the next thing that we do is we triangle the next thing that we do is we create a list of list and that is result create a list of list and that is result create a list of list and that is result and this result is ultimately returned and this result is ultimately returned and this result is ultimately returned correct for this variable will hold all correct for this variable will hold all correct for this variable will hold all of my lists and it is a list itself so of my lists and it is a list itself so of my lists and it is a list itself so it will be holding my Pascal's triangle it will be holding my Pascal's triangle it will be holding my Pascal's triangle Right Moving ahead first of all I have Right Moving ahead first of all I have Right Moving ahead first of all I have some base conditions that if you don't some base conditions that if you don't some base conditions that if you don't have any rows just simply return this have any rows just simply return this have any rows just simply return this result because it will be empty Right result because it will be empty Right result because it will be empty Right Moving on you know that the first row is Moving on you know that the first row is Moving on you know that the first row is very special you just have one element very special you just have one element very special you just have one element four I create a first row element that four I create a first row element that four I create a first row element that is again a list and then I add just a is again a list and then I add just a is again a list and then I add just a single integer that is one to it this is single integer that is one to it this is single integer that is one to it this is added so I get my first element of the added so I get my first element of the added so I get my first element of the Pascal's triangle and once I add this Pascal's triangle and once I add this Pascal's triangle and once I add this row just add this row to your final row just add this row to your final row just add this row to your final result so you do revert dot add and then result so you do revert dot add and then result so you do revert dot add and then you put on your first row correct so you you put on your first row correct so you you put on your first row correct so you see how we are about to populate this see how we are about to populate this see how we are about to populate this entire list moving ahead we take care of entire list moving ahead we take care of entire list moving ahead we take care of one other Edge case what happens is the one other Edge case what happens is the one other Edge case what happens is the number of rows is only one if the number number of rows is only one if the number number of rows is only one if the number of rows is one simply return the result of rows is one simply return the result of rows is one simply return the result over here because this is your final over here because this is your final over here because this is your final Pascal triangle you won't have any other Pascal triangle you won't have any other Pascal triangle you won't have any other elements right but right now the number elements right but right now the number elements right but right now the number of rows is 5 so you have to repeat a of rows is 5 so you have to repeat a of rows is 5 so you have to repeat a certain process four number of times certain process four number of times certain process four number of times correct so that is where I start a for correct so that is where I start a for correct so that is where I start a for Loop and this for Loop will run four Loop and this for Loop will run four Loop and this for Loop will run four times and it will populate each of the times and it will populate each of the times and it will populate each of the individual rows of the Pascal's triangle individual rows of the Pascal's triangle individual rows of the Pascal's triangle how do you go about doing it if you how do you go about doing it if you how do you go about doing it if you remember to get all the elements we need remember to get all the elements we need remember to get all the elements we need to look back at our previous row correct to look back at our previous row correct to look back at our previous row correct so I create an element preview row where so I create an element preview row where so I create an element preview row where I am just storing that okay this is my I am just storing that okay this is my I am just storing that okay this is my previous list now moving ahead I start a previous list now moving ahead I start a previous list now moving ahead I start a variable row and this will hold my new variable row and this will hold my new variable row and this will hold my new list and what do you do over here list and what do you do over here list and what do you do over here first of all you add a one so in my new first of all you add a one so in my new first of all you add a one so in my new list what I do I add a 1 in the list what I do I add a 1 in the list what I do I add a 1 in the beginning beginning beginning and then I start a loop for I minus 1 and then I start a loop for I minus 1 and then I start a loop for I minus 1 you know that the second row will not you know that the second row will not you know that the second row will not have any elements correct so this Loop have any elements correct so this Loop have any elements correct so this Loop will not run at all will not run at all will not run at all and then what do we do we once again add and then what do we do we once again add and then what do we do we once again add a 1. so this one gets added once again a 1. so this one gets added once again a 1. so this one gets added once again to my list so I have completed a row and to my list so I have completed a row and to my list so I have completed a row and what I do is I will add this row to my what I do is I will add this row to my what I do is I will add this row to my final set final set final set so this is how my triangle is starting so this is how my triangle is starting so this is how my triangle is starting to construct right just look at one more to construct right just look at one more to construct right just look at one more iteration and things will become a lot iteration and things will become a lot iteration and things will become a lot more clearer so what happens now this more clearer so what happens now this more clearer so what happens now this Loop runs again and once again I capture Loop runs again and once again I capture Loop runs again and once again I capture my previous row this time previous row my previous row this time previous row my previous row this time previous row is pointing to row number two correct is pointing to row number two correct is pointing to row number two correct you start the next row once again you start the next row once again you start the next row once again first of all you add the element 1 to it first of all you add the element 1 to it first of all you add the element 1 to it I added a 1 correct now you have to I added a 1 correct now you have to I added a 1 correct now you have to populate all of the remaining elements populate all of the remaining elements populate all of the remaining elements this time the value of I if2 so this this time the value of I if2 so this this time the value of I if2 so this Loop will run once and to get the value Loop will run once and to get the value Loop will run once and to get the value what do you do you take the previous row what do you do you take the previous row what do you do you take the previous row and add its two elements so to fill out and add its two elements so to fill out and add its two elements so to fill out this value you will add these two this value you will add these two this value you will add these two elements so this time I add a 2 over elements so this time I add a 2 over elements so this time I add a 2 over here and that's it this Loop now ends here and that's it this Loop now ends here and that's it this Loop now ends and once again I will add a 1 over here and once again I will add a 1 over here and once again I will add a 1 over here so one gets added to my list so one gets added to my list so one gets added to my list and once again this new list is added to and once again this new list is added to and once again this new list is added to my final set my final set my final set 4 my triangle becomes a little more 4 my triangle becomes a little more 4 my triangle becomes a little more larger right once again this Loop will larger right once again this Loop will larger right once again this Loop will run again and this time you will have run again and this time you will have run again and this time you will have one more list you once again add a one one more list you once again add a one one more list you once again add a one this Loop will now run two times so this Loop will now run two times so this Loop will now run two times so first of all what you will do is you first of all what you will do is you first of all what you will do is you will add these two elements will add these two elements will add these two elements and I will get a three and I will get a three and I will get a three for the next iteration you will add for the next iteration you will add for the next iteration you will add these two elements and once again you these two elements and once again you these two elements and once again you get a 3 over here this Loop will now be get a 3 over here this Loop will now be get a 3 over here this Loop will now be over and as a final step you will add 1 over and as a final step you will add 1 over and as a final step you will add 1 in the end so this is how your Pascal's in the end so this is how your Pascal's in the end so this is how your Pascal's triangle will keep on getting triangle will keep on getting triangle will keep on getting constructed and you will add a new row constructed and you will add a new row constructed and you will add a new row to your final set at every iteration to your final set at every iteration to your final set at every iteration once this Loop is complete you simply once this Loop is complete you simply once this Loop is complete you simply return this result and this time your return this result and this time your return this result and this time your result will have the complete pascals result will have the complete pascals result will have the complete pascals triangle the time complexity of this triangle the time complexity of this triangle the time complexity of this solution if order of n Square because as solution if order of n Square because as solution if order of n Square because as you assumed downwards in the Pascal you assumed downwards in the Pascal you assumed downwards in the Pascal triangle your number of elements will triangle your number of elements will triangle your number of elements will keep on increasing and your for Loop keep on increasing and your for Loop keep on increasing and your for Loop will run more and more times right and will run more and more times right and will run more and more times right and the space complexity of the solution is the space complexity of the solution is the space complexity of the solution is also order of n Square because you need also order of n Square because you need also order of n Square because you need all of that extra space to store all of all of that extra space to store all of all of that extra space to store all of your increasing elements of your your increasing elements of your your increasing elements of your tasker's triangle right so this is how tasker's triangle right so this is how tasker's triangle right so this is how the code and implementation of a the code and implementation of a the code and implementation of a Pascal's triangle looks like but what Pascal's triangle looks like but what Pascal's triangle looks like but what are all the other fun things that you are all the other fun things that you are all the other fun things that you can do with it let's find them out can do with it let's find them out can do with it let's find them out what we will basically do is we will what we will basically do is we will what we will basically do is we will have a Pascal's triangle in front of us have a Pascal's triangle in front of us have a Pascal's triangle in front of us and then we will try to find out some and then we will try to find out some and then we will try to find out some patterns so as you know a pascal patterns so as you know a pascal patterns so as you know a pascal triangle has a lot of rows what happens triangle has a lot of rows what happens triangle has a lot of rows what happens when you add all the elements of each of when you add all the elements of each of when you add all the elements of each of the roof for example in this Pascal's the roof for example in this Pascal's the roof for example in this Pascal's triangle I have my first row then I have triangle I have my first row then I have triangle I have my first row then I have my second row then the third and so on my second row then the third and so on my second row then the third and so on just try to add all of these elements so just try to add all of these elements so just try to add all of these elements so for the first row if you add you will for the first row if you add you will for the first row if you add you will get a one for the second row one plus get a one for the second row one plus get a one for the second row one plus one this will give you a two the third one this will give you a two the third one this will give you a two the third row one plus two plus one this will give row one plus two plus one this will give row one plus two plus one this will give you a four one three three and one add you a four one three three and one add you a four one three three and one add them up and it will give you a 8 and so them up and it will give you a 8 and so them up and it will give you a 8 and so on and if you notice what are all of on and if you notice what are all of on and if you notice what are all of these numbers these numbers these numbers all of these numbers are actually powers all of these numbers are actually powers all of these numbers are actually powers of two so one is actually 2 to the power of two so one is actually 2 to the power of two so one is actually 2 to the power of 0 then you have 2 to the power of 1 of 0 then you have 2 to the power of 1 of 0 then you have 2 to the power of 1 then 2 to the power of 2 then 2 to power then 2 to the power of 2 then 2 to power then 2 to the power of 2 then 2 to power of 3 and so on so basically you are of 3 and so on so basically you are of 3 and so on so basically you are getting powers of 2 when you add up each getting powers of 2 when you add up each getting powers of 2 when you add up each of the rows of your Pascal's triangle of the rows of your Pascal's triangle of the rows of your Pascal's triangle right you just for how on adding each of right you just for how on adding each of right you just for how on adding each of the rows you get powers of 2. similarly the rows you get powers of 2. similarly the rows you get powers of 2. similarly you can derive binomial expansions as you can derive binomial expansions as you can derive binomial expansions as well for example take a look at this well for example take a look at this well for example take a look at this Pascal's character and over here I have Pascal's character and over here I have Pascal's character and over here I have all of my formulas if you remember when all of my formulas if you remember when all of my formulas if you remember when we expanded these what did we used to we expanded these what did we used to we expanded these what did we used to get so a plus b to the power of 0 will get so a plus b to the power of 0 will get so a plus b to the power of 0 will simply be 1 then a plus b is simply a simply be 1 then a plus b is simply a simply be 1 then a plus b is simply a plus b if you remember a plus b whole plus b if you remember a plus b whole plus b if you remember a plus b whole Square what was that that was a square Square what was that that was a square Square what was that that was a square plus 2 a B plus of b square so what is plus 2 a B plus of b square so what is plus 2 a B plus of b square so what is actually happening over here this is a 1 actually happening over here this is a 1 actually happening over here this is a 1 this is a 2 and this is one once again this is a 2 and this is one once again this is a 2 and this is one once again so what do you find 1 2 and 1 and this so what do you find 1 2 and 1 and this so what do you find 1 2 and 1 and this is synonymous is synonymous is synonymous similarly if you try to look at a plus b similarly if you try to look at a plus b similarly if you try to look at a plus b whole Cube you can see that it will be a whole Cube you can see that it will be a whole Cube you can see that it will be a cube plus of 3 A square B plus of 3 a b cube plus of 3 A square B plus of 3 a b cube plus of 3 A square B plus of 3 a b square plus of B Cube once again you can square plus of B Cube once again you can square plus of B Cube once again you can find out the elements of the Pascal's find out the elements of the Pascal's find out the elements of the Pascal's triangle over here one three three and a triangle over here one three three and a triangle over here one three three and a one and they are the same one and they are the same one and they are the same for now you know if you have to find out for now you know if you have to find out for now you know if you have to find out the next expansion what will it be that the next expansion what will it be that the next expansion what will it be that will be a to the power of 4 plus 4 a to will be a to the power of 4 plus 4 a to will be a to the power of 4 plus 4 a to the power of 3 B plus 6 A square B the power of 3 B plus 6 A square B the power of 3 B plus 6 A square B square plus 4 a b Cube plus of B to the square plus 4 a b Cube plus of B to the square plus 4 a b Cube plus of B to the power of 4 so once again I am using my power of 4 so once again I am using my power of 4 so once again I am using my elements of the Pascal's triangle to elements of the Pascal's triangle to elements of the Pascal's triangle to arrive at my complete expansion try to arrive at my complete expansion try to arrive at my complete expansion try to do this last part as an exercise on your do this last part as an exercise on your do this last part as an exercise on your own own own so this is how you can derive binomial so this is how you can derive binomial so this is how you can derive binomial expansions also from your Pascal's expansions also from your Pascal's expansions also from your Pascal's triangle the next interesting part is a triangle the next interesting part is a triangle the next interesting part is a Fibonacci series did you remember how Fibonacci series did you remember how Fibonacci series did you remember how did we add all of the elements in a did we add all of the elements in a did we add all of the elements in a single row correct what happens if you single row correct what happens if you single row correct what happens if you try to look at all of the diagonals in a try to look at all of the diagonals in a try to look at all of the diagonals in a Pascal's triangle let us have a look for Pascal's triangle let us have a look for Pascal's triangle let us have a look for I have this Pascal's triangle in front I have this Pascal's triangle in front I have this Pascal's triangle in front of me correct now to find out the of me correct now to find out the of me correct now to find out the Fibonacci numbers what you can do is try Fibonacci numbers what you can do is try Fibonacci numbers what you can do is try to add up elements that you are getting to add up elements that you are getting to add up elements that you are getting from diagonals how do you find these from diagonals how do you find these from diagonals how do you find these diagonals so start off from here diagonals so start off from here diagonals so start off from here what element did you get over here you what element did you get over here you what element did you get over here you only got a 1 in here right so you got only got a 1 in here right so you got only got a 1 in here right so you got the first element of Fibonacci series the first element of Fibonacci series the first element of Fibonacci series that is one now to obtain the second that is one now to obtain the second that is one now to obtain the second element element element start from over here you get a one start from over here you get a one start from over here you get a one then you get a 1 again and you get the then you get a 1 again and you get the then you get a 1 again and you get the next element that is 2. next element that is 2. next element that is 2. moving on you start with this Edge you moving on you start with this Edge you moving on you start with this Edge you get a 1 then you get a two get a 1 then you get a two get a 1 then you get a two so one plus two and that gives you a 3. so one plus two and that gives you a 3. so one plus two and that gives you a 3. move on to the next one you get a 1 3 move on to the next one you get a 1 3 move on to the next one you get a 1 3 1. so add them and you get a five 1. so add them and you get a five 1. so add them and you get a five similarly if you keep moving ahead one similarly if you keep moving ahead one similarly if you keep moving ahead one four and three four and three four and three and that gives you a 8. so you can see and that gives you a 8. so you can see and that gives you a 8. so you can see that if you keep on hydrating through that if you keep on hydrating through that if you keep on hydrating through every diagonal then you will keep on every diagonal then you will keep on every diagonal then you will keep on obtaining the next element of your obtaining the next element of your obtaining the next element of your Fibonacci series another fun thing that Fibonacci series another fun thing that Fibonacci series another fun thing that you can do with the pascals triangle but you can do with the pascals triangle but you can do with the pascals triangle but wait the fun does not end here if you wait the fun does not end here if you wait the fun does not end here if you remember you had combinations in remember you had combinations in remember you had combinations in mathematics right mathematics right mathematics right where the value of NCR where the value of NCR where the value of NCR that used to be n factorial divided by R that used to be n factorial divided by R that used to be n factorial divided by R factorial multiplied by n minus r factorial multiplied by n minus r factorial multiplied by n minus r factorial and if you look at the factorial and if you look at the factorial and if you look at the Pascal's triangle so I have this Pascal's triangle so I have this Pascal's triangle so I have this triangle in front of me right and if you triangle in front of me right and if you triangle in front of me right and if you start off with the zero based indexing start off with the zero based indexing start off with the zero based indexing so you have your zero throw first row so you have your zero throw first row so you have your zero throw first row second third fourth and fifth now every second third fourth and fifth now every second third fourth and fifth now every element of the pascals triangle element of the pascals triangle element of the pascals triangle represents a combination represents a combination represents a combination for example look at this element this is for example look at this element this is for example look at this element this is in Row 2 and it is the first element in Row 2 and it is the first element in Row 2 and it is the first element right based upon a zero based indexing right based upon a zero based indexing right based upon a zero based indexing so this value is actually 2 c 1 where 2 so this value is actually 2 c 1 where 2 so this value is actually 2 c 1 where 2 is the row number and C is the element is the row number and C is the element is the row number and C is the element number so the second row and the first number so the second row and the first number so the second row and the first element based upon a zero based indexing element based upon a zero based indexing element based upon a zero based indexing similarly if you look at one more similarly if you look at one more similarly if you look at one more element let's look at this so this element let's look at this so this element let's look at this so this should be should be should be fourth row C and then the first element fourth row C and then the first element fourth row C and then the first element for 4c1 for 4c1 for 4c1 if you look ahead you have this element if you look ahead you have this element if you look ahead you have this element 10 what should this be 10 what should this be 10 what should this be this will be 5 C 3 based upon a zero this will be 5 C 3 based upon a zero this will be 5 C 3 based upon a zero based indexing so once again every based indexing so once again every based indexing so once again every element of your Pascal's grinder that element of your Pascal's grinder that element of your Pascal's grinder that can be represented as a combinatorics as can be represented as a combinatorics as can be represented as a combinatorics as well and once again this gives you an well and once again this gives you an well and once again this gives you an edge if you are trying to solve problems edge if you are trying to solve problems edge if you are trying to solve problems which involve this particular concept which involve this particular concept which involve this particular concept one last thing that I want to talk about one last thing that I want to talk about one last thing that I want to talk about in a Pascal's triangle is perfect square in a Pascal's triangle is perfect square in a Pascal's triangle is perfect square so let us say you have this Pascal so let us say you have this Pascal so let us say you have this Pascal triangle in front of you right and what triangle in front of you right and what triangle in front of you right and what if you write it in a different format so if you write it in a different format so if you write it in a different format so you can see that I have written this you can see that I have written this you can see that I have written this Pascal's triangle in a separate format Pascal's triangle in a separate format Pascal's triangle in a separate format and once again this gives you some and once again this gives you some and once again this gives you some insights just look at this element too insights just look at this element too insights just look at this element too what if the value of 2 squared so 2 what if the value of 2 squared so 2 what if the value of 2 squared so 2 squared is actually 1 plus 3. similarly squared is actually 1 plus 3. similarly squared is actually 1 plus 3. similarly 3 Square will be 3 plus 6. 3 Square will be 3 plus 6. 3 Square will be 3 plus 6. and then 4 Square will be 6 Plus 10. and then 4 Square will be 6 Plus 10. and then 4 Square will be 6 Plus 10. so what you can say is that from the so what you can say is that from the so what you can say is that from the second column of your Pascal's triangle second column of your Pascal's triangle second column of your Pascal's triangle you get all of these perfect squares you get all of these perfect squares you get all of these perfect squares and as you keep moving bottom towards and as you keep moving bottom towards and as you keep moving bottom towards more and more rows you will find this more and more rows you will find this more and more rows you will find this property true for every other row there property true for every other row there property true for every other row there are a lot more hidden patterns which you are a lot more hidden patterns which you are a lot more hidden patterns which you can keep on exploring but from a can keep on exploring but from a can keep on exploring but from a programming point of view what I have programming point of view what I have programming point of view what I have seen is these are the most important seen is these are the most important seen is these are the most important Concepts that will come in handy Concepts that will come in handy Concepts that will come in handy some of the amazing things that you can some of the amazing things that you can some of the amazing things that you can derive from a Pascal's triangle as per derive from a Pascal's triangle as per derive from a Pascal's triangle as per my final thoughts I just want to see my final thoughts I just want to see my final thoughts I just want to see that whenever you see problems on that whenever you see problems on that whenever you see problems on Pascal's triangle being asked in an Pascal's triangle being asked in an Pascal's triangle being asked in an interview then there is a very high interview then there is a very high interview then there is a very high chance that you will have some follow-up chance that you will have some follow-up chance that you will have some follow-up questions as well and then try to see if questions as well and then try to see if questions as well and then try to see if you can derive those rewards from the you can derive those rewards from the you can derive those rewards from the Pascal's triangle that we have just Pascal's triangle that we have just Pascal's triangle that we have just created because in an interview you are created because in an interview you are created because in an interview you are expected that you can think ahead and expected that you can think ahead and expected that you can think ahead and derive solutions from what have been derive solutions from what have been derive solutions from what have been already offered to you trust me your already offered to you trust me your already offered to you trust me your interviewer will be very happy if you interviewer will be very happy if you interviewer will be very happy if you can come up with such Solutions so have can come up with such Solutions so have can come up with such Solutions so have you found out any other applications of you found out any other applications of you found out any other applications of a Pascal's triangle as well have you a Pascal's triangle as well have you a Pascal's triangle as well have you found out in interviews have you faced found out in interviews have you faced found out in interviews have you faced any problems while going throughout this any problems while going throughout this any problems while going throughout this entire video tell me everything in the entire video tell me everything in the entire video tell me everything in the comment section below and I would love comment section below and I would love comment section below and I would love to discuss all of it with you as a to discuss all of it with you as a to discuss all of it with you as a reminder if you found this video helpful reminder if you found this video helpful reminder if you found this video helpful please do consider subscribing to my please do consider subscribing to my please do consider subscribing to my channel and share this video with your channel and share this video with your channel and share this video with your friends this motivates me to make more friends this motivates me to make more friends this motivates me to make more and more such videos where smb5 and more such videos where smb5 and more such videos where smb5 programming for you also let me know programming for you also let me know programming for you also let me know what other problems do you want me to what other problems do you want me to what other problems do you want me to solve next until then see ya",
+  "segments": [
+    {
+      "start": 2.21,
+      "duration": 0,
+      "text": "you will often encounter problems on"
+    },
+    {
+      "start": 2.22,
+      "duration": 0,
+      "text": "you will often encounter problems on Pascal's triangles in your early coding"
+    },
+    {
+      "start": 4.19,
+      "duration": 0,
+      "text": "Pascal's triangles in your early coding"
+    },
+    {
+      "start": 4.2,
+      "duration": 0,
+      "text": "Pascal's triangles in your early coding days and sometimes you would find them"
+    },
+    {
+      "start": 6.289,
+      "duration": 0,
+      "text": "days and sometimes you would find them"
+    },
+    {
+      "start": 6.299,
+      "duration": 0,
+      "text": "days and sometimes you would find them in your initial coding grounds as well"
+    },
+    {
+      "start": 7.97,
+      "duration": 0,
+      "text": "in your initial coding grounds as well"
+    },
+    {
+      "start": 7.98,
+      "duration": 0,
+      "text": "in your initial coding grounds as well correct and trust me it is not just a"
+    },
+    {
+      "start": 10.85,
+      "duration": 0,
+      "text": "correct and trust me it is not just a"
+    },
+    {
+      "start": 10.86,
+      "duration": 0,
+      "text": "correct and trust me it is not just a random arrangement of numbers in a"
+    },
+    {
+      "start": 12.47,
+      "duration": 0,
+      "text": "random arrangement of numbers in a"
+    },
+    {
+      "start": 12.48,
+      "duration": 0,
+      "text": "random arrangement of numbers in a triangle there are a lot more insights"
+    },
+    {
+      "start": 15.11,
+      "duration": 0,
+      "text": "triangle there are a lot more insights"
+    },
+    {
+      "start": 15.12,
+      "duration": 0,
+      "text": "triangle there are a lot more insights and hidden patterns which you can find"
+    },
+    {
+      "start": 17.33,
+      "duration": 0,
+      "text": "and hidden patterns which you can find"
+    },
+    {
+      "start": 17.34,
+      "duration": 0,
+      "text": "and hidden patterns which you can find from a Pascal's triangle so in this"
+    },
+    {
+      "start": 20.029,
+      "duration": 0,
+      "text": "from a Pascal's triangle so in this"
+    },
+    {
+      "start": 20.039,
+      "duration": 0,
+      "text": "from a Pascal's triangle so in this video we will not only look at the code"
+    },
+    {
+      "start": 21.71,
+      "duration": 0,
+      "text": "video we will not only look at the code"
+    },
+    {
+      "start": 21.72,
+      "duration": 0,
+      "text": "video we will not only look at the code and its implementation but we will"
+    },
+    {
+      "start": 23.87,
+      "duration": 0,
+      "text": "and its implementation but we will"
+    },
+    {
+      "start": 23.88,
+      "duration": 0,
+      "text": "and its implementation but we will devote some time to find out all of"
+    },
+    {
+      "start": 25.97,
+      "duration": 0,
+      "text": "devote some time to find out all of"
+    },
+    {
+      "start": 25.98,
+      "duration": 0,
+      "text": "devote some time to find out all of these patterns and see what information"
+    },
+    {
+      "start": 27.589,
+      "duration": 0,
+      "text": "these patterns and see what information"
+    },
+    {
+      "start": 27.599,
+      "duration": 0,
+      "text": "these patterns and see what information that we can derive you will be certainly"
+    },
+    {
+      "start": 29.57,
+      "duration": 0,
+      "text": "that we can derive you will be certainly"
+    },
+    {
+      "start": 29.58,
+      "duration": 0,
+      "text": "that we can derive you will be certainly amazed so let's find it out Hello"
+    },
+    {
+      "start": 31.429,
+      "duration": 0,
+      "text": "amazed so let's find it out Hello"
+    },
+    {
+      "start": 31.439,
+      "duration": 0,
+      "text": "amazed so let's find it out Hello friends welcome back to my channel first"
+    },
+    {
+      "start": 33.709,
+      "duration": 0,
+      "text": "friends welcome back to my channel first"
+    },
+    {
+      "start": 33.719,
+      "duration": 0,
+      "text": "friends welcome back to my channel first we will look at a look at sample problem"
+    },
+    {
+      "start": 35.09,
+      "duration": 0,
+      "text": "we will look at a look at sample problem"
+    },
+    {
+      "start": 35.1,
+      "duration": 0,
+      "text": "we will look at a look at sample problem and it"
+    },
+    {
+      "start": 36.41,
+      "duration": 0,
+      "text": "and it"
+    },
+    {
+      "start": 36.42,
+      "duration": 0,
+      "text": "and it and it's going forward I will tell you"
+    },
+    {
+      "start": 38.09,
+      "duration": 0,
+      "text": "and it's going forward I will tell you"
+    },
+    {
+      "start": 38.1,
+      "duration": 0,
+      "text": "and it's going forward I will tell you step by step how you can make an"
+    },
+    {
+      "start": 39.709,
+      "duration": 0,
+      "text": "step by step how you can make an"
+    },
+    {
+      "start": 39.719,
+      "duration": 0,
+      "text": "step by step how you can make an implementation and then we will go on to"
+    },
+    {
+      "start": 41.63,
+      "duration": 0,
+      "text": "implementation and then we will go on to"
+    },
+    {
+      "start": 41.64,
+      "duration": 0,
+      "text": "implementation and then we will go on to the fun part we will look at some of"
+    },
+    {
+      "start": 43.43,
+      "duration": 0,
+      "text": "the fun part we will look at some of"
+    },
+    {
+      "start": 43.44,
+      "duration": 0,
+      "text": "the fun part we will look at some of these hidden patterns and how you can"
+    },
+    {
+      "start": 45.35,
+      "duration": 0,
+      "text": "these hidden patterns and how you can"
+    },
+    {
+      "start": 45.36,
+      "duration": 0,
+      "text": "these hidden patterns and how you can derive them what all information can you"
+    },
+    {
+      "start": 47.569,
+      "duration": 0,
+      "text": "derive them what all information can you"
+    },
+    {
+      "start": 47.579,
+      "duration": 0,
+      "text": "derive them what all information can you find it out so without further Ado let's"
+    },
+    {
+      "start": 50.029,
+      "duration": 0,
+      "text": "find it out so without further Ado let's"
+    },
+    {
+      "start": 50.039,
+      "duration": 0,
+      "text": "find it out so without further Ado let's get started"
+    },
+    {
+      "start": 56.33,
+      "duration": 0,
+      "text": "first of all let's try to take a look at"
+    },
+    {
+      "start": 56.34,
+      "duration": 0,
+      "text": "first of all let's try to take a look at a genetic problem that you will find on"
+    },
+    {
+      "start": 58.49,
+      "duration": 0,
+      "text": "a genetic problem that you will find on"
+    },
+    {
+      "start": 58.5,
+      "duration": 0,
+      "text": "a genetic problem that you will find on a Pascal's triangle so you are given an"
+    },
+    {
+      "start": 61.31,
+      "duration": 0,
+      "text": "a Pascal's triangle so you are given an"
+    },
+    {
+      "start": 61.32,
+      "duration": 0,
+      "text": "a Pascal's triangle so you are given an integer n and you have to generate the"
+    },
+    {
+      "start": 64.189,
+      "duration": 0,
+      "text": "integer n and you have to generate the"
+    },
+    {
+      "start": 64.199,
+      "duration": 0,
+      "text": "integer n and you have to generate the first n roof of a Pascal's triangle so"
+    },
+    {
+      "start": 67.429,
+      "duration": 0,
+      "text": "first n roof of a Pascal's triangle so"
+    },
+    {
+      "start": 67.439,
+      "duration": 0,
+      "text": "first n roof of a Pascal's triangle so for this particular example the value of"
+    },
+    {
+      "start": 69.649,
+      "duration": 0,
+      "text": "for this particular example the value of"
+    },
+    {
+      "start": 69.659,
+      "duration": 0,
+      "text": "for this particular example the value of ns6 now what does this mean it means"
+    },
+    {
+      "start": 73.25,
+      "duration": 0,
+      "text": "ns6 now what does this mean it means"
+    },
+    {
+      "start": 73.26,
+      "duration": 0,
+      "text": "ns6 now what does this mean it means that this Pascal's triangle will have"
+    },
+    {
+      "start": 75.35,
+      "duration": 0,
+      "text": "that this Pascal's triangle will have"
+    },
+    {
+      "start": 75.36,
+      "duration": 0,
+      "text": "that this Pascal's triangle will have six rows so how do you go about creating"
+    },
+    {
+      "start": 78.35,
+      "duration": 0,
+      "text": "six rows so how do you go about creating"
+    },
+    {
+      "start": 78.36,
+      "duration": 0,
+      "text": "six rows so how do you go about creating a Pascal's triangle so this is how you"
+    },
+    {
+      "start": 81.35,
+      "duration": 0,
+      "text": "a Pascal's triangle so this is how you"
+    },
+    {
+      "start": 81.36,
+      "duration": 0,
+      "text": "a Pascal's triangle so this is how you first of all lay out all of your six"
+    },
+    {
+      "start": 83.149,
+      "duration": 0,
+      "text": "first of all lay out all of your six"
+    },
+    {
+      "start": 83.15899999999999,
+      "duration": 0,
+      "text": "first of all lay out all of your six rows correct now to begin filling this"
+    },
+    {
+      "start": 86.39,
+      "duration": 0,
+      "text": "rows correct now to begin filling this"
+    },
+    {
+      "start": 86.4,
+      "duration": 0,
+      "text": "rows correct now to begin filling this Pascal's triangle you always start with"
+    },
+    {
+      "start": 88.85,
+      "duration": 0,
+      "text": "Pascal's triangle you always start with"
+    },
+    {
+      "start": 88.86,
+      "duration": 0,
+      "text": "Pascal's triangle you always start with the element one"
+    },
+    {
+      "start": 90.41,
+      "duration": 0,
+      "text": "the element one"
+    },
+    {
+      "start": 90.42,
+      "duration": 0,
+      "text": "the element one and then for all the subsequent rows the"
+    },
+    {
+      "start": 93.83,
+      "duration": 0,
+      "text": "and then for all the subsequent rows the"
+    },
+    {
+      "start": 93.84,
+      "duration": 0,
+      "text": "and then for all the subsequent rows the first element and the last element will"
+    },
+    {
+      "start": 95.87,
+      "duration": 0,
+      "text": "first element and the last element will"
+    },
+    {
+      "start": 95.88,
+      "duration": 0,
+      "text": "first element and the last element will always be one so for every row I can"
+    },
+    {
+      "start": 98.69,
+      "duration": 0,
+      "text": "always be one so for every row I can"
+    },
+    {
+      "start": 98.7,
+      "duration": 0,
+      "text": "always be one so for every row I can fill out the first element and the last"
+    },
+    {
+      "start": 100.49000000000001,
+      "duration": 0,
+      "text": "fill out the first element and the last"
+    },
+    {
+      "start": 100.5,
+      "duration": 0,
+      "text": "fill out the first element and the last element to be one itself"
+    },
+    {
+      "start": 102.89,
+      "duration": 0,
+      "text": "element to be one itself"
+    },
+    {
+      "start": 102.9,
+      "duration": 0,
+      "text": "element to be one itself now as you can see this first row is"
+    },
+    {
+      "start": 105.89,
+      "duration": 0,
+      "text": "now as you can see this first row is"
+    },
+    {
+      "start": 105.9,
+      "duration": 0,
+      "text": "now as you can see this first row is complete the second row is also Complete"
+    },
+    {
+      "start": 108.05,
+      "duration": 0,
+      "text": "complete the second row is also Complete"
+    },
+    {
+      "start": 108.06,
+      "duration": 0,
+      "text": "complete the second row is also Complete because you only had the first element"
+    },
+    {
+      "start": 109.67,
+      "duration": 0,
+      "text": "because you only had the first element"
+    },
+    {
+      "start": 109.68,
+      "duration": 0,
+      "text": "because you only had the first element and the last element"
+    },
+    {
+      "start": 111.17,
+      "duration": 0,
+      "text": "and the last element"
+    },
+    {
+      "start": 111.18,
+      "duration": 0,
+      "text": "and the last element now look at the third row for this third"
+    },
+    {
+      "start": 113.87,
+      "duration": 0,
+      "text": "now look at the third row for this third"
+    },
+    {
+      "start": 113.88,
+      "duration": 0,
+      "text": "now look at the third row for this third row you filled out the first element and"
+    },
+    {
+      "start": 115.67,
+      "duration": 0,
+      "text": "row you filled out the first element and"
+    },
+    {
+      "start": 115.68,
+      "duration": 0,
+      "text": "row you filled out the first element and the last element but how do you derive"
+    },
+    {
+      "start": 118.31,
+      "duration": 0,
+      "text": "the last element but how do you derive"
+    },
+    {
+      "start": 118.32,
+      "duration": 0,
+      "text": "the last element but how do you derive what will be the middle element to find"
+    },
+    {
+      "start": 121.069,
+      "duration": 0,
+      "text": "what will be the middle element to find"
+    },
+    {
+      "start": 121.079,
+      "duration": 0,
+      "text": "what will be the middle element to find the middle element just take a sum of"
+    },
+    {
+      "start": 123.71,
+      "duration": 0,
+      "text": "the middle element just take a sum of"
+    },
+    {
+      "start": 123.72,
+      "duration": 0,
+      "text": "the middle element just take a sum of the top two elements so if you have to"
+    },
+    {
+      "start": 126.53,
+      "duration": 0,
+      "text": "the top two elements so if you have to"
+    },
+    {
+      "start": 126.54,
+      "duration": 0,
+      "text": "the top two elements so if you have to fill this out the sum of 1 and 1 that"
+    },
+    {
+      "start": 129.889,
+      "duration": 0,
+      "text": "fill this out the sum of 1 and 1 that"
+    },
+    {
+      "start": 129.899,
+      "duration": 0,
+      "text": "fill this out the sum of 1 and 1 that will be two so you write down 2 over"
+    },
+    {
+      "start": 132.17,
+      "duration": 0,
+      "text": "will be two so you write down 2 over"
+    },
+    {
+      "start": 132.18,
+      "duration": 0,
+      "text": "will be two so you write down 2 over here now your third row is also complete"
+    },
+    {
+      "start": 135.01,
+      "duration": 0,
+      "text": "here now your third row is also complete"
+    },
+    {
+      "start": 135.02,
+      "duration": 0,
+      "text": "here now your third row is also complete moving on to the fourth row you added"
+    },
+    {
+      "start": 137.869,
+      "duration": 0,
+      "text": "moving on to the fourth row you added"
+    },
+    {
+      "start": 137.879,
+      "duration": 0,
+      "text": "moving on to the fourth row you added one at the beginning at the end you have"
+    },
+    {
+      "start": 140.089,
+      "duration": 0,
+      "text": "one at the beginning at the end you have"
+    },
+    {
+      "start": 140.099,
+      "duration": 0,
+      "text": "one at the beginning at the end you have to fill out this cell right and its"
+    },
+    {
+      "start": 142.49,
+      "duration": 0,
+      "text": "to fill out this cell right and its"
+    },
+    {
+      "start": 142.5,
+      "duration": 0,
+      "text": "to fill out this cell right and its value will be the sum of two cells above"
+    },
+    {
+      "start": 145.61,
+      "duration": 0,
+      "text": "value will be the sum of two cells above"
+    },
+    {
+      "start": 145.62,
+      "duration": 0,
+      "text": "value will be the sum of two cells above it so one plus two what does that give"
+    },
+    {
+      "start": 148.13,
+      "duration": 0,
+      "text": "it so one plus two what does that give"
+    },
+    {
+      "start": 148.14,
+      "duration": 0,
+      "text": "it so one plus two what does that give you three"
+    },
+    {
+      "start": 149.449,
+      "duration": 0,
+      "text": "you three"
+    },
+    {
+      "start": 149.459,
+      "duration": 0,
+      "text": "you three for this next cell similarly you will"
+    },
+    {
+      "start": 151.61,
+      "duration": 0,
+      "text": "for this next cell similarly you will"
+    },
+    {
+      "start": 151.62,
+      "duration": 0,
+      "text": "for this next cell similarly you will add up 2 and 1 and you get a 3 again"
+    },
+    {
+      "start": 154.61,
+      "duration": 0,
+      "text": "add up 2 and 1 and you get a 3 again"
+    },
+    {
+      "start": 154.62,
+      "duration": 0,
+      "text": "add up 2 and 1 and you get a 3 again so this is how you can go about filling"
+    },
+    {
+      "start": 156.949,
+      "duration": 0,
+      "text": "so this is how you can go about filling"
+    },
+    {
+      "start": 156.959,
+      "duration": 0,
+      "text": "so this is how you can go about filling each of the row in your Pascal's"
+    },
+    {
+      "start": 158.69,
+      "duration": 0,
+      "text": "each of the row in your Pascal's"
+    },
+    {
+      "start": 158.7,
+      "duration": 0,
+      "text": "each of the row in your Pascal's triangle similarly you can fill down all"
+    },
+    {
+      "start": 161.32999999999998,
+      "duration": 0,
+      "text": "triangle similarly you can fill down all"
+    },
+    {
+      "start": 161.34,
+      "duration": 0,
+      "text": "triangle similarly you can fill down all of these two rows as well so adding 1"
+    },
+    {
+      "start": 163.85,
+      "duration": 0,
+      "text": "of these two rows as well so adding 1"
+    },
+    {
+      "start": 163.86,
+      "duration": 0,
+      "text": "of these two rows as well so adding 1 and 3 gives me 4 then adding 3 and 3"
+    },
+    {
+      "start": 167.21,
+      "duration": 0,
+      "text": "and 3 gives me 4 then adding 3 and 3"
+    },
+    {
+      "start": 167.22,
+      "duration": 0,
+      "text": "and 3 gives me 4 then adding 3 and 3 gives a 6 adding 3 and 1 give a 4. and"
+    },
+    {
+      "start": 171.949,
+      "duration": 0,
+      "text": "gives a 6 adding 3 and 1 give a 4. and"
+    },
+    {
+      "start": 171.959,
+      "duration": 0,
+      "text": "gives a 6 adding 3 and 1 give a 4. and similarly the last row also"
+    },
+    {
+      "start": 174.29,
+      "duration": 0,
+      "text": "similarly the last row also"
+    },
+    {
+      "start": 174.3,
+      "duration": 0,
+      "text": "similarly the last row also so this is how you create a Pascal's"
+    },
+    {
+      "start": 176.809,
+      "duration": 0,
+      "text": "so this is how you create a Pascal's"
+    },
+    {
+      "start": 176.81900000000002,
+      "duration": 0,
+      "text": "so this is how you create a Pascal's triangle and for the value of n equals"
+    },
+    {
+      "start": 179.089,
+      "duration": 0,
+      "text": "triangle and for the value of n equals"
+    },
+    {
+      "start": 179.099,
+      "duration": 0,
+      "text": "triangle and for the value of n equals to 6 you have created these six rows for"
+    },
+    {
+      "start": 182.75,
+      "duration": 0,
+      "text": "to 6 you have created these six rows for"
+    },
+    {
+      "start": 182.76,
+      "duration": 0,
+      "text": "to 6 you have created these six rows for this particular test this entire list of"
+    },
+    {
+      "start": 185.089,
+      "duration": 0,
+      "text": "this particular test this entire list of"
+    },
+    {
+      "start": 185.099,
+      "duration": 0,
+      "text": "this particular test this entire list of rows this will be your answer"
+    },
+    {
+      "start": 187.19,
+      "duration": 0,
+      "text": "rows this will be your answer"
+    },
+    {
+      "start": 187.2,
+      "duration": 0,
+      "text": "rows this will be your answer so this is how a pastor's triangle is"
+    },
+    {
+      "start": 189.65,
+      "duration": 0,
+      "text": "so this is how a pastor's triangle is"
+    },
+    {
+      "start": 189.66,
+      "duration": 0,
+      "text": "so this is how a pastor's triangle is actually created"
+    },
+    {
+      "start": 190.85,
+      "duration": 0,
+      "text": "actually created"
+    },
+    {
+      "start": 190.86,
+      "duration": 0,
+      "text": "actually created before you begin with the implementation"
+    },
+    {
+      "start": 192.71,
+      "duration": 0,
+      "text": "before you begin with the implementation"
+    },
+    {
+      "start": 192.72,
+      "duration": 0,
+      "text": "before you begin with the implementation just take a moment and try to realize"
+    },
+    {
+      "start": 195.649,
+      "duration": 0,
+      "text": "just take a moment and try to realize"
+    },
+    {
+      "start": 195.659,
+      "duration": 0,
+      "text": "just take a moment and try to realize how you can approach this problem for"
+    },
+    {
+      "start": 198.11,
+      "duration": 0,
+      "text": "how you can approach this problem for"
+    },
+    {
+      "start": 198.12,
+      "duration": 0,
+      "text": "how you can approach this problem for example I have this Pascal's triangle in"
+    },
+    {
+      "start": 200.27,
+      "duration": 0,
+      "text": "example I have this Pascal's triangle in"
+    },
+    {
+      "start": 200.28,
+      "duration": 0,
+      "text": "example I have this Pascal's triangle in front of me right once again it has six"
+    },
+    {
+      "start": 203.03,
+      "duration": 0,
+      "text": "front of me right once again it has six"
+    },
+    {
+      "start": 203.04,
+      "duration": 0,
+      "text": "front of me right once again it has six rows so what you need to do is you need"
+    },
+    {
+      "start": 206.149,
+      "duration": 0,
+      "text": "rows so what you need to do is you need"
+    },
+    {
+      "start": 206.159,
+      "duration": 0,
+      "text": "rows so what you need to do is you need to return me a list of all of these rows"
+    },
+    {
+      "start": 209.149,
+      "duration": 0,
+      "text": "to return me a list of all of these rows"
+    },
+    {
+      "start": 209.159,
+      "duration": 0,
+      "text": "to return me a list of all of these rows correct so you can say that it will be a"
+    },
+    {
+      "start": 212.149,
+      "duration": 0,
+      "text": "correct so you can say that it will be a"
+    },
+    {
+      "start": 212.159,
+      "duration": 0,
+      "text": "correct so you can say that it will be a list of all several different lifts as"
+    },
+    {
+      "start": 214.49,
+      "duration": 0,
+      "text": "list of all several different lifts as"
+    },
+    {
+      "start": 214.5,
+      "duration": 0,
+      "text": "list of all several different lifts as well this is a lift then you have the"
+    },
+    {
+      "start": 216.89,
+      "duration": 0,
+      "text": "well this is a lift then you have the"
+    },
+    {
+      "start": 216.9,
+      "duration": 0,
+      "text": "well this is a lift then you have the second list third list fourth list fifth"
+    },
+    {
+      "start": 218.869,
+      "duration": 0,
+      "text": "second list third list fourth list fifth"
+    },
+    {
+      "start": 218.879,
+      "duration": 0,
+      "text": "second list third list fourth list fifth list and a sixth list and all of these"
+    },
+    {
+      "start": 221.449,
+      "duration": 0,
+      "text": "list and a sixth list and all of these"
+    },
+    {
+      "start": 221.459,
+      "duration": 0,
+      "text": "list and a sixth list and all of these lists can be in a form of a lift itself"
+    },
+    {
+      "start": 224.089,
+      "duration": 0,
+      "text": "lists can be in a form of a lift itself"
+    },
+    {
+      "start": 224.099,
+      "duration": 0,
+      "text": "lists can be in a form of a lift itself so it will be a list of lifts and you"
+    },
+    {
+      "start": 227.93,
+      "duration": 0,
+      "text": "so it will be a list of lifts and you"
+    },
+    {
+      "start": 227.94,
+      "duration": 0,
+      "text": "so it will be a list of lifts and you just have to populate all of them"
+    },
+    {
+      "start": 229.85,
+      "duration": 0,
+      "text": "just have to populate all of them"
+    },
+    {
+      "start": 229.86,
+      "duration": 0,
+      "text": "just have to populate all of them so one thing is very obvious for every"
+    },
+    {
+      "start": 232.55,
+      "duration": 0,
+      "text": "so one thing is very obvious for every"
+    },
+    {
+      "start": 232.56,
+      "duration": 0,
+      "text": "so one thing is very obvious for every lift the first element and the last"
+    },
+    {
+      "start": 234.53,
+      "duration": 0,
+      "text": "lift the first element and the last"
+    },
+    {
+      "start": 234.54,
+      "duration": 0,
+      "text": "lift the first element and the last element will always be one"
+    },
+    {
+      "start": 236.39,
+      "duration": 0,
+      "text": "element will always be one"
+    },
+    {
+      "start": 236.4,
+      "duration": 0,
+      "text": "element will always be one so except the first row for every other"
+    },
+    {
+      "start": 239.63,
+      "duration": 0,
+      "text": "so except the first row for every other"
+    },
+    {
+      "start": 239.64,
+      "duration": 0,
+      "text": "so except the first row for every other row"
+    },
+    {
+      "start": 240.71,
+      "duration": 0,
+      "text": "row"
+    },
+    {
+      "start": 240.72,
+      "duration": 0,
+      "text": "row you can just add one as your initial"
+    },
+    {
+      "start": 243.289,
+      "duration": 0,
+      "text": "you can just add one as your initial"
+    },
+    {
+      "start": 243.299,
+      "duration": 0,
+      "text": "you can just add one as your initial element and one as the last element"
+    },
+    {
+      "start": 245.75,
+      "duration": 0,
+      "text": "element and one as the last element"
+    },
+    {
+      "start": 245.76,
+      "duration": 0,
+      "text": "element and one as the last element and this is true for every row correct"
+    },
+    {
+      "start": 249.11,
+      "duration": 0,
+      "text": "and this is true for every row correct"
+    },
+    {
+      "start": 249.12,
+      "duration": 0,
+      "text": "and this is true for every row correct so this takes care of one of the major"
+    },
+    {
+      "start": 251.809,
+      "duration": 0,
+      "text": "so this takes care of one of the major"
+    },
+    {
+      "start": 251.819,
+      "duration": 0,
+      "text": "so this takes care of one of the major parts of your Pascal's triangle right"
+    },
+    {
+      "start": 254.57,
+      "duration": 0,
+      "text": "parts of your Pascal's triangle right"
+    },
+    {
+      "start": 254.58,
+      "duration": 0,
+      "text": "parts of your Pascal's triangle right now the remaining part is to fill out"
+    },
+    {
+      "start": 257.39,
+      "duration": 0,
+      "text": "now the remaining part is to fill out"
+    },
+    {
+      "start": 257.4,
+      "duration": 0,
+      "text": "now the remaining part is to fill out all of these elements"
+    },
+    {
+      "start": 259.189,
+      "duration": 0,
+      "text": "all of these elements"
+    },
+    {
+      "start": 259.199,
+      "duration": 0,
+      "text": "all of these elements and if you notice how are we filling up"
+    },
+    {
+      "start": 262.25,
+      "duration": 0,
+      "text": "and if you notice how are we filling up"
+    },
+    {
+      "start": 262.26,
+      "duration": 0,
+      "text": "and if you notice how are we filling up each of these elements for example to"
+    },
+    {
+      "start": 265.07,
+      "duration": 0,
+      "text": "each of these elements for example to"
+    },
+    {
+      "start": 265.08,
+      "duration": 0,
+      "text": "each of these elements for example to get this element 2 I am adding these"
+    },
+    {
+      "start": 267.95,
+      "duration": 0,
+      "text": "get this element 2 I am adding these"
+    },
+    {
+      "start": 267.96,
+      "duration": 0,
+      "text": "get this element 2 I am adding these above two elements correct"
+    },
+    {
+      "start": 269.99,
+      "duration": 0,
+      "text": "above two elements correct"
+    },
+    {
+      "start": 270.0,
+      "duration": 0,
+      "text": "above two elements correct and similarly to get this element 4 once"
+    },
+    {
+      "start": 273.59000000000003,
+      "duration": 0,
+      "text": "and similarly to get this element 4 once"
+    },
+    {
+      "start": 273.6,
+      "duration": 0,
+      "text": "and similarly to get this element 4 once again I am adding the top two elements"
+    },
+    {
+      "start": 276.53,
+      "duration": 0,
+      "text": "again I am adding the top two elements"
+    },
+    {
+      "start": 276.54,
+      "duration": 0,
+      "text": "again I am adding the top two elements now try to think"
+    },
+    {
+      "start": 278.27,
+      "duration": 0,
+      "text": "now try to think"
+    },
+    {
+      "start": 278.28,
+      "duration": 0,
+      "text": "now try to think to get a particular element let us say"
+    },
+    {
+      "start": 281.27,
+      "duration": 0,
+      "text": "to get a particular element let us say"
+    },
+    {
+      "start": 281.28,
+      "duration": 0,
+      "text": "to get a particular element let us say you have to get the second element of"
+    },
+    {
+      "start": 283.61,
+      "duration": 0,
+      "text": "you have to get the second element of"
+    },
+    {
+      "start": 283.62,
+      "duration": 0,
+      "text": "you have to get the second element of your third row right what were you"
+    },
+    {
+      "start": 286.249,
+      "duration": 0,
+      "text": "your third row right what were you"
+    },
+    {
+      "start": 286.259,
+      "duration": 0,
+      "text": "your third row right what were you adding you add the first element of your"
+    },
+    {
+      "start": 289.55,
+      "duration": 0,
+      "text": "adding you add the first element of your"
+    },
+    {
+      "start": 289.56,
+      "duration": 0,
+      "text": "adding you add the first element of your previous row and the second element of"
+    },
+    {
+      "start": 291.65,
+      "duration": 0,
+      "text": "previous row and the second element of"
+    },
+    {
+      "start": 291.65999999999997,
+      "duration": 0,
+      "text": "previous row and the second element of your previous row right"
+    },
+    {
+      "start": 293.689,
+      "duration": 0,
+      "text": "your previous row right"
+    },
+    {
+      "start": 293.699,
+      "duration": 0,
+      "text": "your previous row right once again"
+    },
+    {
+      "start": 295.31,
+      "duration": 0,
+      "text": "once again"
+    },
+    {
+      "start": 295.32,
+      "duration": 0,
+      "text": "once again to get the third element of your third"
+    },
+    {
+      "start": 297.59000000000003,
+      "duration": 0,
+      "text": "to get the third element of your third"
+    },
+    {
+      "start": 297.6,
+      "duration": 0,
+      "text": "to get the third element of your third row which elements are you adding you"
+    },
+    {
+      "start": 300.409,
+      "duration": 0,
+      "text": "row which elements are you adding you"
+    },
+    {
+      "start": 300.419,
+      "duration": 0,
+      "text": "row which elements are you adding you are adding the second element of your"
+    },
+    {
+      "start": 302.33,
+      "duration": 0,
+      "text": "are adding the second element of your"
+    },
+    {
+      "start": 302.34,
+      "duration": 0,
+      "text": "are adding the second element of your previous row and the third element of"
+    },
+    {
+      "start": 304.189,
+      "duration": 0,
+      "text": "previous row and the third element of"
+    },
+    {
+      "start": 304.199,
+      "duration": 0,
+      "text": "previous row and the third element of your previous row"
+    },
+    {
+      "start": 305.45,
+      "duration": 0,
+      "text": "your previous row"
+    },
+    {
+      "start": 305.46,
+      "duration": 0,
+      "text": "your previous row so in a way what we are doing we are"
+    },
+    {
+      "start": 308.33,
+      "duration": 0,
+      "text": "so in a way what we are doing we are"
+    },
+    {
+      "start": 308.34,
+      "duration": 0,
+      "text": "so in a way what we are doing we are saying that to get the ith element just"
+    },
+    {
+      "start": 311.27,
+      "duration": 0,
+      "text": "saying that to get the ith element just"
+    },
+    {
+      "start": 311.28,
+      "duration": 0,
+      "text": "saying that to get the ith element just add the ith element of previous row and"
+    },
+    {
+      "start": 314.749,
+      "duration": 0,
+      "text": "add the ith element of previous row and"
+    },
+    {
+      "start": 314.759,
+      "duration": 0,
+      "text": "add the ith element of previous row and I minus oneth element of previous row"
+    },
+    {
+      "start": 318.23,
+      "duration": 0,
+      "text": "I minus oneth element of previous row"
+    },
+    {
+      "start": 318.24,
+      "duration": 0,
+      "text": "I minus oneth element of previous row so this is the basic formula that we"
+    },
+    {
+      "start": 320.99,
+      "duration": 0,
+      "text": "so this is the basic formula that we"
+    },
+    {
+      "start": 321.0,
+      "duration": 0,
+      "text": "so this is the basic formula that we will use to achieve all of our results"
+    },
+    {
+      "start": 323.629,
+      "duration": 0,
+      "text": "will use to achieve all of our results"
+    },
+    {
+      "start": 323.639,
+      "duration": 0,
+      "text": "will use to achieve all of our results for example if you have to get this"
+    },
+    {
+      "start": 326.09,
+      "duration": 0,
+      "text": "for example if you have to get this"
+    },
+    {
+      "start": 326.1,
+      "duration": 0,
+      "text": "for example if you have to get this fourth element of your sixth row what"
+    },
+    {
+      "start": 328.61,
+      "duration": 0,
+      "text": "fourth element of your sixth row what"
+    },
+    {
+      "start": 328.62,
+      "duration": 0,
+      "text": "fourth element of your sixth row what two elements do you add you add 4 minus"
+    },
+    {
+      "start": 331.55,
+      "duration": 0,
+      "text": "two elements do you add you add 4 minus"
+    },
+    {
+      "start": 331.56,
+      "duration": 0,
+      "text": "two elements do you add you add 4 minus 1 that is the third element and the"
+    },
+    {
+      "start": 334.189,
+      "duration": 0,
+      "text": "1 that is the third element and the"
+    },
+    {
+      "start": 334.199,
+      "duration": 0,
+      "text": "1 that is the third element and the fourth element of your previous row this"
+    },
+    {
+      "start": 336.529,
+      "duration": 0,
+      "text": "fourth element of your previous row this"
+    },
+    {
+      "start": 336.539,
+      "duration": 0,
+      "text": "fourth element of your previous row this is your previous row what are the third"
+    },
+    {
+      "start": 338.57,
+      "duration": 0,
+      "text": "is your previous row what are the third"
+    },
+    {
+      "start": 338.58,
+      "duration": 0,
+      "text": "is your previous row what are the third and fourth elements this is the third"
+    },
+    {
+      "start": 340.55,
+      "duration": 0,
+      "text": "and fourth elements this is the third"
+    },
+    {
+      "start": 340.56,
+      "duration": 0,
+      "text": "and fourth elements this is the third element and this is the fourth element"
+    },
+    {
+      "start": 341.93,
+      "duration": 0,
+      "text": "element and this is the fourth element"
+    },
+    {
+      "start": 341.94,
+      "duration": 0,
+      "text": "element and this is the fourth element you add them up and then you get your"
+    },
+    {
+      "start": 344.27,
+      "duration": 0,
+      "text": "you add them up and then you get your"
+    },
+    {
+      "start": 344.28,
+      "duration": 0,
+      "text": "you add them up and then you get your fourth element of your next row so this"
+    },
+    {
+      "start": 347.39,
+      "duration": 0,
+      "text": "fourth element of your next row so this"
+    },
+    {
+      "start": 347.4,
+      "duration": 0,
+      "text": "fourth element of your next row so this is the basic idea that we will be using"
+    },
+    {
+      "start": 349.49,
+      "duration": 0,
+      "text": "is the basic idea that we will be using"
+    },
+    {
+      "start": 349.5,
+      "duration": 0,
+      "text": "is the basic idea that we will be using to"
+    },
+    {
+      "start": 350.749,
+      "duration": 0,
+      "text": "to"
+    },
+    {
+      "start": 350.759,
+      "duration": 0,
+      "text": "to strangle"
+    },
+    {
+      "start": 352.07,
+      "duration": 0,
+      "text": "strangle"
+    },
+    {
+      "start": 352.08,
+      "duration": 0,
+      "text": "strangle let us go step by step now and try to"
+    },
+    {
+      "start": 354.529,
+      "duration": 0,
+      "text": "let us go step by step now and try to"
+    },
+    {
+      "start": 354.539,
+      "duration": 0,
+      "text": "let us go step by step now and try to implement this thought so over here I"
+    },
+    {
+      "start": 357.05,
+      "duration": 0,
+      "text": "implement this thought so over here I"
+    },
+    {
+      "start": 357.06,
+      "duration": 0,
+      "text": "implement this thought so over here I have a function generate this function"
+    },
+    {
+      "start": 359.27,
+      "duration": 0,
+      "text": "have a function generate this function"
+    },
+    {
+      "start": 359.28,
+      "duration": 0,
+      "text": "have a function generate this function is taking in a parameter number of rows"
+    },
+    {
+      "start": 361.249,
+      "duration": 0,
+      "text": "is taking in a parameter number of rows"
+    },
+    {
+      "start": 361.259,
+      "duration": 0,
+      "text": "is taking in a parameter number of rows so that is how I know that okay I need"
+    },
+    {
+      "start": 363.59,
+      "duration": 0,
+      "text": "so that is how I know that okay I need"
+    },
+    {
+      "start": 363.6,
+      "duration": 0,
+      "text": "so that is how I know that okay I need to generate five rows of a Pascal's"
+    },
+    {
+      "start": 365.51,
+      "duration": 0,
+      "text": "to generate five rows of a Pascal's"
+    },
+    {
+      "start": 365.52,
+      "duration": 0,
+      "text": "to generate five rows of a Pascal's triangle the next thing that we do is we"
+    },
+    {
+      "start": 368.029,
+      "duration": 0,
+      "text": "triangle the next thing that we do is we"
+    },
+    {
+      "start": 368.039,
+      "duration": 0,
+      "text": "triangle the next thing that we do is we create a list of list and that is result"
+    },
+    {
+      "start": 370.21,
+      "duration": 0,
+      "text": "create a list of list and that is result"
+    },
+    {
+      "start": 370.22,
+      "duration": 0,
+      "text": "create a list of list and that is result and this result is ultimately returned"
+    },
+    {
+      "start": 373.129,
+      "duration": 0,
+      "text": "and this result is ultimately returned"
+    },
+    {
+      "start": 373.139,
+      "duration": 0,
+      "text": "and this result is ultimately returned correct for this variable will hold all"
+    },
+    {
+      "start": 376.31,
+      "duration": 0,
+      "text": "correct for this variable will hold all"
+    },
+    {
+      "start": 376.32,
+      "duration": 0,
+      "text": "correct for this variable will hold all of my lists and it is a list itself so"
+    },
+    {
+      "start": 379.55,
+      "duration": 0,
+      "text": "of my lists and it is a list itself so"
+    },
+    {
+      "start": 379.56,
+      "duration": 0,
+      "text": "of my lists and it is a list itself so it will be holding my Pascal's triangle"
+    },
+    {
+      "start": 381.59,
+      "duration": 0,
+      "text": "it will be holding my Pascal's triangle"
+    },
+    {
+      "start": 381.6,
+      "duration": 0,
+      "text": "it will be holding my Pascal's triangle Right Moving ahead first of all I have"
+    },
+    {
+      "start": 383.809,
+      "duration": 0,
+      "text": "Right Moving ahead first of all I have"
+    },
+    {
+      "start": 383.819,
+      "duration": 0,
+      "text": "Right Moving ahead first of all I have some base conditions that if you don't"
+    },
+    {
+      "start": 386.15,
+      "duration": 0,
+      "text": "some base conditions that if you don't"
+    },
+    {
+      "start": 386.16,
+      "duration": 0,
+      "text": "some base conditions that if you don't have any rows just simply return this"
+    },
+    {
+      "start": 388.189,
+      "duration": 0,
+      "text": "have any rows just simply return this"
+    },
+    {
+      "start": 388.199,
+      "duration": 0,
+      "text": "have any rows just simply return this result because it will be empty Right"
+    },
+    {
+      "start": 390.249,
+      "duration": 0,
+      "text": "result because it will be empty Right"
+    },
+    {
+      "start": 390.259,
+      "duration": 0,
+      "text": "result because it will be empty Right Moving on you know that the first row is"
+    },
+    {
+      "start": 393.71,
+      "duration": 0,
+      "text": "Moving on you know that the first row is"
+    },
+    {
+      "start": 393.72,
+      "duration": 0,
+      "text": "Moving on you know that the first row is very special you just have one element"
+    },
+    {
+      "start": 395.529,
+      "duration": 0,
+      "text": "very special you just have one element"
+    },
+    {
+      "start": 395.539,
+      "duration": 0,
+      "text": "very special you just have one element four I create a first row element that"
+    },
+    {
+      "start": 399.05,
+      "duration": 0,
+      "text": "four I create a first row element that"
+    },
+    {
+      "start": 399.06,
+      "duration": 0,
+      "text": "four I create a first row element that is again a list and then I add just a"
+    },
+    {
+      "start": 402.11,
+      "duration": 0,
+      "text": "is again a list and then I add just a"
+    },
+    {
+      "start": 402.12,
+      "duration": 0,
+      "text": "is again a list and then I add just a single integer that is one to it this is"
+    },
+    {
+      "start": 404.51,
+      "duration": 0,
+      "text": "single integer that is one to it this is"
+    },
+    {
+      "start": 404.52,
+      "duration": 0,
+      "text": "single integer that is one to it this is added so I get my first element of the"
+    },
+    {
+      "start": 407.029,
+      "duration": 0,
+      "text": "added so I get my first element of the"
+    },
+    {
+      "start": 407.039,
+      "duration": 0,
+      "text": "added so I get my first element of the Pascal's triangle and once I add this"
+    },
+    {
+      "start": 409.79,
+      "duration": 0,
+      "text": "Pascal's triangle and once I add this"
+    },
+    {
+      "start": 409.8,
+      "duration": 0,
+      "text": "Pascal's triangle and once I add this row just add this row to your final"
+    },
+    {
+      "start": 412.55,
+      "duration": 0,
+      "text": "row just add this row to your final"
+    },
+    {
+      "start": 412.56,
+      "duration": 0,
+      "text": "row just add this row to your final result so you do revert dot add and then"
+    },
+    {
+      "start": 415.85,
+      "duration": 0,
+      "text": "result so you do revert dot add and then"
+    },
+    {
+      "start": 415.86,
+      "duration": 0,
+      "text": "result so you do revert dot add and then you put on your first row correct so you"
+    },
+    {
+      "start": 418.67,
+      "duration": 0,
+      "text": "you put on your first row correct so you"
+    },
+    {
+      "start": 418.68,
+      "duration": 0,
+      "text": "you put on your first row correct so you see how we are about to populate this"
+    },
+    {
+      "start": 420.71,
+      "duration": 0,
+      "text": "see how we are about to populate this"
+    },
+    {
+      "start": 420.72,
+      "duration": 0,
+      "text": "see how we are about to populate this entire list moving ahead we take care of"
+    },
+    {
+      "start": 423.77,
+      "duration": 0,
+      "text": "entire list moving ahead we take care of"
+    },
+    {
+      "start": 423.78,
+      "duration": 0,
+      "text": "entire list moving ahead we take care of one other Edge case what happens is the"
+    },
+    {
+      "start": 426.29,
+      "duration": 0,
+      "text": "one other Edge case what happens is the"
+    },
+    {
+      "start": 426.3,
+      "duration": 0,
+      "text": "one other Edge case what happens is the number of rows is only one if the number"
+    },
+    {
+      "start": 428.87,
+      "duration": 0,
+      "text": "number of rows is only one if the number"
+    },
+    {
+      "start": 428.88,
+      "duration": 0,
+      "text": "number of rows is only one if the number of rows is one simply return the result"
+    },
+    {
+      "start": 431.029,
+      "duration": 0,
+      "text": "of rows is one simply return the result"
+    },
+    {
+      "start": 431.039,
+      "duration": 0,
+      "text": "of rows is one simply return the result over here because this is your final"
+    },
+    {
+      "start": 433.55,
+      "duration": 0,
+      "text": "over here because this is your final"
+    },
+    {
+      "start": 433.56,
+      "duration": 0,
+      "text": "over here because this is your final Pascal triangle you won't have any other"
+    },
+    {
+      "start": 435.59,
+      "duration": 0,
+      "text": "Pascal triangle you won't have any other"
+    },
+    {
+      "start": 435.6,
+      "duration": 0,
+      "text": "Pascal triangle you won't have any other elements right but right now the number"
+    },
+    {
+      "start": 438.59,
+      "duration": 0,
+      "text": "elements right but right now the number"
+    },
+    {
+      "start": 438.6,
+      "duration": 0,
+      "text": "elements right but right now the number of rows is 5 so you have to repeat a"
+    },
+    {
+      "start": 441.95,
+      "duration": 0,
+      "text": "of rows is 5 so you have to repeat a"
+    },
+    {
+      "start": 441.96,
+      "duration": 0,
+      "text": "of rows is 5 so you have to repeat a certain process four number of times"
+    },
+    {
+      "start": 443.99,
+      "duration": 0,
+      "text": "certain process four number of times"
+    },
+    {
+      "start": 444.0,
+      "duration": 0,
+      "text": "certain process four number of times correct so that is where I start a for"
+    },
+    {
+      "start": 446.87,
+      "duration": 0,
+      "text": "correct so that is where I start a for"
+    },
+    {
+      "start": 446.88,
+      "duration": 0,
+      "text": "correct so that is where I start a for Loop and this for Loop will run four"
+    },
+    {
+      "start": 449.93,
+      "duration": 0,
+      "text": "Loop and this for Loop will run four"
+    },
+    {
+      "start": 449.94,
+      "duration": 0,
+      "text": "Loop and this for Loop will run four times and it will populate each of the"
+    },
+    {
+      "start": 452.629,
+      "duration": 0,
+      "text": "times and it will populate each of the"
+    },
+    {
+      "start": 452.639,
+      "duration": 0,
+      "text": "times and it will populate each of the individual rows of the Pascal's triangle"
+    },
+    {
+      "start": 455.33,
+      "duration": 0,
+      "text": "individual rows of the Pascal's triangle"
+    },
+    {
+      "start": 455.34000000000003,
+      "duration": 0,
+      "text": "individual rows of the Pascal's triangle how do you go about doing it if you"
+    },
+    {
+      "start": 457.49,
+      "duration": 0,
+      "text": "how do you go about doing it if you"
+    },
+    {
+      "start": 457.5,
+      "duration": 0,
+      "text": "how do you go about doing it if you remember to get all the elements we need"
+    },
+    {
+      "start": 460.07,
+      "duration": 0,
+      "text": "remember to get all the elements we need"
+    },
+    {
+      "start": 460.08,
+      "duration": 0,
+      "text": "remember to get all the elements we need to look back at our previous row correct"
+    },
+    {
+      "start": 462.17,
+      "duration": 0,
+      "text": "to look back at our previous row correct"
+    },
+    {
+      "start": 462.18,
+      "duration": 0,
+      "text": "to look back at our previous row correct so I create an element preview row where"
+    },
+    {
+      "start": 465.23,
+      "duration": 0,
+      "text": "so I create an element preview row where"
+    },
+    {
+      "start": 465.24,
+      "duration": 0,
+      "text": "so I create an element preview row where I am just storing that okay this is my"
+    },
+    {
+      "start": 467.51,
+      "duration": 0,
+      "text": "I am just storing that okay this is my"
+    },
+    {
+      "start": 467.52,
+      "duration": 0,
+      "text": "I am just storing that okay this is my previous list now moving ahead I start a"
+    },
+    {
+      "start": 470.749,
+      "duration": 0,
+      "text": "previous list now moving ahead I start a"
+    },
+    {
+      "start": 470.759,
+      "duration": 0,
+      "text": "previous list now moving ahead I start a variable row and this will hold my new"
+    },
+    {
+      "start": 473.21,
+      "duration": 0,
+      "text": "variable row and this will hold my new"
+    },
+    {
+      "start": 473.22,
+      "duration": 0,
+      "text": "variable row and this will hold my new list and what do you do over here"
+    },
+    {
+      "start": 475.79,
+      "duration": 0,
+      "text": "list and what do you do over here"
+    },
+    {
+      "start": 475.8,
+      "duration": 0,
+      "text": "list and what do you do over here first of all you add a one so in my new"
+    },
+    {
+      "start": 479.15,
+      "duration": 0,
+      "text": "first of all you add a one so in my new"
+    },
+    {
+      "start": 479.15999999999997,
+      "duration": 0,
+      "text": "first of all you add a one so in my new list what I do I add a 1 in the"
+    },
+    {
+      "start": 481.79,
+      "duration": 0,
+      "text": "list what I do I add a 1 in the"
+    },
+    {
+      "start": 481.8,
+      "duration": 0,
+      "text": "list what I do I add a 1 in the beginning"
+    },
+    {
+      "start": 482.689,
+      "duration": 0,
+      "text": "beginning"
+    },
+    {
+      "start": 482.699,
+      "duration": 0,
+      "text": "beginning and then I start a loop for I minus 1"
+    },
+    {
+      "start": 486.23,
+      "duration": 0,
+      "text": "and then I start a loop for I minus 1"
+    },
+    {
+      "start": 486.24,
+      "duration": 0,
+      "text": "and then I start a loop for I minus 1 you know that the second row will not"
+    },
+    {
+      "start": 488.749,
+      "duration": 0,
+      "text": "you know that the second row will not"
+    },
+    {
+      "start": 488.759,
+      "duration": 0,
+      "text": "you know that the second row will not have any elements correct so this Loop"
+    },
+    {
+      "start": 491.39,
+      "duration": 0,
+      "text": "have any elements correct so this Loop"
+    },
+    {
+      "start": 491.4,
+      "duration": 0,
+      "text": "have any elements correct so this Loop will not run at all"
+    },
+    {
+      "start": 493.01,
+      "duration": 0,
+      "text": "will not run at all"
+    },
+    {
+      "start": 493.02,
+      "duration": 0,
+      "text": "will not run at all and then what do we do we once again add"
+    },
+    {
+      "start": 495.77,
+      "duration": 0,
+      "text": "and then what do we do we once again add"
+    },
+    {
+      "start": 495.78,
+      "duration": 0,
+      "text": "and then what do we do we once again add a 1. so this one gets added once again"
+    },
+    {
+      "start": 499.01,
+      "duration": 0,
+      "text": "a 1. so this one gets added once again"
+    },
+    {
+      "start": 499.02,
+      "duration": 0,
+      "text": "a 1. so this one gets added once again to my list so I have completed a row and"
+    },
+    {
+      "start": 502.49,
+      "duration": 0,
+      "text": "to my list so I have completed a row and"
+    },
+    {
+      "start": 502.5,
+      "duration": 0,
+      "text": "to my list so I have completed a row and what I do is I will add this row to my"
+    },
+    {
+      "start": 505.249,
+      "duration": 0,
+      "text": "what I do is I will add this row to my"
+    },
+    {
+      "start": 505.259,
+      "duration": 0,
+      "text": "what I do is I will add this row to my final set"
+    },
+    {
+      "start": 506.27,
+      "duration": 0,
+      "text": "final set"
+    },
+    {
+      "start": 506.28,
+      "duration": 0,
+      "text": "final set so this is how my triangle is starting"
+    },
+    {
+      "start": 508.43,
+      "duration": 0,
+      "text": "so this is how my triangle is starting"
+    },
+    {
+      "start": 508.44,
+      "duration": 0,
+      "text": "so this is how my triangle is starting to construct right just look at one more"
+    },
+    {
+      "start": 511.189,
+      "duration": 0,
+      "text": "to construct right just look at one more"
+    },
+    {
+      "start": 511.199,
+      "duration": 0,
+      "text": "to construct right just look at one more iteration and things will become a lot"
+    },
+    {
+      "start": 512.93,
+      "duration": 0,
+      "text": "iteration and things will become a lot"
+    },
+    {
+      "start": 512.94,
+      "duration": 0,
+      "text": "iteration and things will become a lot more clearer so what happens now this"
+    },
+    {
+      "start": 515.69,
+      "duration": 0,
+      "text": "more clearer so what happens now this"
+    },
+    {
+      "start": 515.7,
+      "duration": 0,
+      "text": "more clearer so what happens now this Loop runs again and once again I capture"
+    },
+    {
+      "start": 518.63,
+      "duration": 0,
+      "text": "Loop runs again and once again I capture"
+    },
+    {
+      "start": 518.64,
+      "duration": 0,
+      "text": "Loop runs again and once again I capture my previous row this time previous row"
+    },
+    {
+      "start": 521.269,
+      "duration": 0,
+      "text": "my previous row this time previous row"
+    },
+    {
+      "start": 521.279,
+      "duration": 0,
+      "text": "my previous row this time previous row is pointing to row number two correct"
+    },
+    {
+      "start": 523.79,
+      "duration": 0,
+      "text": "is pointing to row number two correct"
+    },
+    {
+      "start": 523.8,
+      "duration": 0,
+      "text": "is pointing to row number two correct you start the next row once again"
+    },
+    {
+      "start": 526.49,
+      "duration": 0,
+      "text": "you start the next row once again"
+    },
+    {
+      "start": 526.5,
+      "duration": 0,
+      "text": "you start the next row once again first of all you add the element 1 to it"
+    },
+    {
+      "start": 528.829,
+      "duration": 0,
+      "text": "first of all you add the element 1 to it"
+    },
+    {
+      "start": 528.8389999999999,
+      "duration": 0,
+      "text": "first of all you add the element 1 to it I added a 1 correct now you have to"
+    },
+    {
+      "start": 532.31,
+      "duration": 0,
+      "text": "I added a 1 correct now you have to"
+    },
+    {
+      "start": 532.32,
+      "duration": 0,
+      "text": "I added a 1 correct now you have to populate all of the remaining elements"
+    },
+    {
+      "start": 533.99,
+      "duration": 0,
+      "text": "populate all of the remaining elements"
+    },
+    {
+      "start": 534.0,
+      "duration": 0,
+      "text": "populate all of the remaining elements this time the value of I if2 so this"
+    },
+    {
+      "start": 538.25,
+      "duration": 0,
+      "text": "this time the value of I if2 so this"
+    },
+    {
+      "start": 538.26,
+      "duration": 0,
+      "text": "this time the value of I if2 so this Loop will run once and to get the value"
+    },
+    {
+      "start": 541.55,
+      "duration": 0,
+      "text": "Loop will run once and to get the value"
+    },
+    {
+      "start": 541.56,
+      "duration": 0,
+      "text": "Loop will run once and to get the value what do you do you take the previous row"
+    },
+    {
+      "start": 544.25,
+      "duration": 0,
+      "text": "what do you do you take the previous row"
+    },
+    {
+      "start": 544.26,
+      "duration": 0,
+      "text": "what do you do you take the previous row and add its two elements so to fill out"
+    },
+    {
+      "start": 547.55,
+      "duration": 0,
+      "text": "and add its two elements so to fill out"
+    },
+    {
+      "start": 547.56,
+      "duration": 0,
+      "text": "and add its two elements so to fill out this value you will add these two"
+    },
+    {
+      "start": 549.23,
+      "duration": 0,
+      "text": "this value you will add these two"
+    },
+    {
+      "start": 549.24,
+      "duration": 0,
+      "text": "this value you will add these two elements so this time I add a 2 over"
+    },
+    {
+      "start": 551.69,
+      "duration": 0,
+      "text": "elements so this time I add a 2 over"
+    },
+    {
+      "start": 551.7,
+      "duration": 0,
+      "text": "elements so this time I add a 2 over here and that's it this Loop now ends"
+    },
+    {
+      "start": 554.75,
+      "duration": 0,
+      "text": "here and that's it this Loop now ends"
+    },
+    {
+      "start": 554.76,
+      "duration": 0,
+      "text": "here and that's it this Loop now ends and once again I will add a 1 over here"
+    },
+    {
+      "start": 557.15,
+      "duration": 0,
+      "text": "and once again I will add a 1 over here"
+    },
+    {
+      "start": 557.16,
+      "duration": 0,
+      "text": "and once again I will add a 1 over here so one gets added to my list"
+    },
+    {
+      "start": 560.15,
+      "duration": 0,
+      "text": "so one gets added to my list"
+    },
+    {
+      "start": 560.16,
+      "duration": 0,
+      "text": "so one gets added to my list and once again this new list is added to"
+    },
+    {
+      "start": 563.21,
+      "duration": 0,
+      "text": "and once again this new list is added to"
+    },
+    {
+      "start": 563.22,
+      "duration": 0,
+      "text": "and once again this new list is added to my final set"
+    },
+    {
+      "start": 564.35,
+      "duration": 0,
+      "text": "my final set"
+    },
+    {
+      "start": 564.36,
+      "duration": 0,
+      "text": "my final set 4 my triangle becomes a little more"
+    },
+    {
+      "start": 567.11,
+      "duration": 0,
+      "text": "4 my triangle becomes a little more"
+    },
+    {
+      "start": 567.12,
+      "duration": 0,
+      "text": "4 my triangle becomes a little more larger right once again this Loop will"
+    },
+    {
+      "start": 570.05,
+      "duration": 0,
+      "text": "larger right once again this Loop will"
+    },
+    {
+      "start": 570.06,
+      "duration": 0,
+      "text": "larger right once again this Loop will run again and this time you will have"
+    },
+    {
+      "start": 572.69,
+      "duration": 0,
+      "text": "run again and this time you will have"
+    },
+    {
+      "start": 572.7,
+      "duration": 0,
+      "text": "run again and this time you will have one more list you once again add a one"
+    },
+    {
+      "start": 575.23,
+      "duration": 0,
+      "text": "one more list you once again add a one"
+    },
+    {
+      "start": 575.24,
+      "duration": 0,
+      "text": "one more list you once again add a one this Loop will now run two times so"
+    },
+    {
+      "start": 578.09,
+      "duration": 0,
+      "text": "this Loop will now run two times so"
+    },
+    {
+      "start": 578.1,
+      "duration": 0,
+      "text": "this Loop will now run two times so first of all what you will do is you"
+    },
+    {
+      "start": 579.65,
+      "duration": 0,
+      "text": "first of all what you will do is you"
+    },
+    {
+      "start": 579.66,
+      "duration": 0,
+      "text": "first of all what you will do is you will add these two elements"
+    },
+    {
+      "start": 581.389,
+      "duration": 0,
+      "text": "will add these two elements"
+    },
+    {
+      "start": 581.399,
+      "duration": 0,
+      "text": "will add these two elements and I will get a three"
+    },
+    {
+      "start": 583.13,
+      "duration": 0,
+      "text": "and I will get a three"
+    },
+    {
+      "start": 583.14,
+      "duration": 0,
+      "text": "and I will get a three for the next iteration you will add"
+    },
+    {
+      "start": 585.41,
+      "duration": 0,
+      "text": "for the next iteration you will add"
+    },
+    {
+      "start": 585.42,
+      "duration": 0,
+      "text": "for the next iteration you will add these two elements and once again you"
+    },
+    {
+      "start": 587.449,
+      "duration": 0,
+      "text": "these two elements and once again you"
+    },
+    {
+      "start": 587.4590000000001,
+      "duration": 0,
+      "text": "these two elements and once again you get a 3 over here this Loop will now be"
+    },
+    {
+      "start": 589.85,
+      "duration": 0,
+      "text": "get a 3 over here this Loop will now be"
+    },
+    {
+      "start": 589.86,
+      "duration": 0,
+      "text": "get a 3 over here this Loop will now be over and as a final step you will add 1"
+    },
+    {
+      "start": 592.67,
+      "duration": 0,
+      "text": "over and as a final step you will add 1"
+    },
+    {
+      "start": 592.68,
+      "duration": 0,
+      "text": "over and as a final step you will add 1 in the end so this is how your Pascal's"
+    },
+    {
+      "start": 595.31,
+      "duration": 0,
+      "text": "in the end so this is how your Pascal's"
+    },
+    {
+      "start": 595.32,
+      "duration": 0,
+      "text": "in the end so this is how your Pascal's triangle will keep on getting"
+    },
+    {
+      "start": 596.63,
+      "duration": 0,
+      "text": "triangle will keep on getting"
+    },
+    {
+      "start": 596.64,
+      "duration": 0,
+      "text": "triangle will keep on getting constructed and you will add a new row"
+    },
+    {
+      "start": 599.69,
+      "duration": 0,
+      "text": "constructed and you will add a new row"
+    },
+    {
+      "start": 599.7,
+      "duration": 0,
+      "text": "constructed and you will add a new row to your final set at every iteration"
+    },
+    {
+      "start": 602.509,
+      "duration": 0,
+      "text": "to your final set at every iteration"
+    },
+    {
+      "start": 602.519,
+      "duration": 0,
+      "text": "to your final set at every iteration once this Loop is complete you simply"
+    },
+    {
+      "start": 604.79,
+      "duration": 0,
+      "text": "once this Loop is complete you simply"
+    },
+    {
+      "start": 604.8,
+      "duration": 0,
+      "text": "once this Loop is complete you simply return this result and this time your"
+    },
+    {
+      "start": 606.829,
+      "duration": 0,
+      "text": "return this result and this time your"
+    },
+    {
+      "start": 606.839,
+      "duration": 0,
+      "text": "return this result and this time your result will have the complete pascals"
+    },
+    {
+      "start": 608.69,
+      "duration": 0,
+      "text": "result will have the complete pascals"
+    },
+    {
+      "start": 608.7,
+      "duration": 0,
+      "text": "result will have the complete pascals triangle the time complexity of this"
+    },
+    {
+      "start": 610.91,
+      "duration": 0,
+      "text": "triangle the time complexity of this"
+    },
+    {
+      "start": 610.92,
+      "duration": 0,
+      "text": "triangle the time complexity of this solution if order of n Square because as"
+    },
+    {
+      "start": 613.49,
+      "duration": 0,
+      "text": "solution if order of n Square because as"
+    },
+    {
+      "start": 613.5,
+      "duration": 0,
+      "text": "solution if order of n Square because as you assumed downwards in the Pascal"
+    },
+    {
+      "start": 615.17,
+      "duration": 0,
+      "text": "you assumed downwards in the Pascal"
+    },
+    {
+      "start": 615.18,
+      "duration": 0,
+      "text": "you assumed downwards in the Pascal triangle your number of elements will"
+    },
+    {
+      "start": 617.21,
+      "duration": 0,
+      "text": "triangle your number of elements will"
+    },
+    {
+      "start": 617.22,
+      "duration": 0,
+      "text": "triangle your number of elements will keep on increasing and your for Loop"
+    },
+    {
+      "start": 619.61,
+      "duration": 0,
+      "text": "keep on increasing and your for Loop"
+    },
+    {
+      "start": 619.62,
+      "duration": 0,
+      "text": "keep on increasing and your for Loop will run more and more times right and"
+    },
+    {
+      "start": 622.31,
+      "duration": 0,
+      "text": "will run more and more times right and"
+    },
+    {
+      "start": 622.32,
+      "duration": 0,
+      "text": "will run more and more times right and the space complexity of the solution is"
+    },
+    {
+      "start": 624.23,
+      "duration": 0,
+      "text": "the space complexity of the solution is"
+    },
+    {
+      "start": 624.24,
+      "duration": 0,
+      "text": "the space complexity of the solution is also order of n Square because you need"
+    },
+    {
+      "start": 626.63,
+      "duration": 0,
+      "text": "also order of n Square because you need"
+    },
+    {
+      "start": 626.64,
+      "duration": 0,
+      "text": "also order of n Square because you need all of that extra space to store all of"
+    },
+    {
+      "start": 629.329,
+      "duration": 0,
+      "text": "all of that extra space to store all of"
+    },
+    {
+      "start": 629.3389999999999,
+      "duration": 0,
+      "text": "all of that extra space to store all of your increasing elements of your"
+    },
+    {
+      "start": 630.71,
+      "duration": 0,
+      "text": "your increasing elements of your"
+    },
+    {
+      "start": 630.72,
+      "duration": 0,
+      "text": "your increasing elements of your tasker's triangle right so this is how"
+    },
+    {
+      "start": 633.829,
+      "duration": 0,
+      "text": "tasker's triangle right so this is how"
+    },
+    {
+      "start": 633.8389999999999,
+      "duration": 0,
+      "text": "tasker's triangle right so this is how the code and implementation of a"
+    },
+    {
+      "start": 635.69,
+      "duration": 0,
+      "text": "the code and implementation of a"
+    },
+    {
+      "start": 635.7,
+      "duration": 0,
+      "text": "the code and implementation of a Pascal's triangle looks like but what"
+    },
+    {
+      "start": 638.449,
+      "duration": 0,
+      "text": "Pascal's triangle looks like but what"
+    },
+    {
+      "start": 638.4590000000001,
+      "duration": 0,
+      "text": "Pascal's triangle looks like but what are all the other fun things that you"
+    },
+    {
+      "start": 640.19,
+      "duration": 0,
+      "text": "are all the other fun things that you"
+    },
+    {
+      "start": 640.2,
+      "duration": 0,
+      "text": "are all the other fun things that you can do with it let's find them out"
+    },
+    {
+      "start": 642.65,
+      "duration": 0,
+      "text": "can do with it let's find them out"
+    },
+    {
+      "start": 642.66,
+      "duration": 0,
+      "text": "can do with it let's find them out what we will basically do is we will"
+    },
+    {
+      "start": 644.75,
+      "duration": 0,
+      "text": "what we will basically do is we will"
+    },
+    {
+      "start": 644.76,
+      "duration": 0,
+      "text": "what we will basically do is we will have a Pascal's triangle in front of us"
+    },
+    {
+      "start": 646.67,
+      "duration": 0,
+      "text": "have a Pascal's triangle in front of us"
+    },
+    {
+      "start": 646.68,
+      "duration": 0,
+      "text": "have a Pascal's triangle in front of us and then we will try to find out some"
+    },
+    {
+      "start": 648.829,
+      "duration": 0,
+      "text": "and then we will try to find out some"
+    },
+    {
+      "start": 648.8389999999999,
+      "duration": 0,
+      "text": "and then we will try to find out some patterns so as you know a pascal"
+    },
+    {
+      "start": 651.59,
+      "duration": 0,
+      "text": "patterns so as you know a pascal"
+    },
+    {
+      "start": 651.6,
+      "duration": 0,
+      "text": "patterns so as you know a pascal triangle has a lot of rows what happens"
+    },
+    {
+      "start": 654.35,
+      "duration": 0,
+      "text": "triangle has a lot of rows what happens"
+    },
+    {
+      "start": 654.36,
+      "duration": 0,
+      "text": "triangle has a lot of rows what happens when you add all the elements of each of"
+    },
+    {
+      "start": 656.87,
+      "duration": 0,
+      "text": "when you add all the elements of each of"
+    },
+    {
+      "start": 656.88,
+      "duration": 0,
+      "text": "when you add all the elements of each of the roof for example in this Pascal's"
+    },
+    {
+      "start": 659.269,
+      "duration": 0,
+      "text": "the roof for example in this Pascal's"
+    },
+    {
+      "start": 659.279,
+      "duration": 0,
+      "text": "the roof for example in this Pascal's triangle I have my first row then I have"
+    },
+    {
+      "start": 662.21,
+      "duration": 0,
+      "text": "triangle I have my first row then I have"
+    },
+    {
+      "start": 662.22,
+      "duration": 0,
+      "text": "triangle I have my first row then I have my second row then the third and so on"
+    },
+    {
+      "start": 665.93,
+      "duration": 0,
+      "text": "my second row then the third and so on"
+    },
+    {
+      "start": 665.94,
+      "duration": 0,
+      "text": "my second row then the third and so on just try to add all of these elements so"
+    },
+    {
+      "start": 668.81,
+      "duration": 0,
+      "text": "just try to add all of these elements so"
+    },
+    {
+      "start": 668.82,
+      "duration": 0,
+      "text": "just try to add all of these elements so for the first row if you add you will"
+    },
+    {
+      "start": 670.73,
+      "duration": 0,
+      "text": "for the first row if you add you will"
+    },
+    {
+      "start": 670.74,
+      "duration": 0,
+      "text": "for the first row if you add you will get a one for the second row one plus"
+    },
+    {
+      "start": 672.829,
+      "duration": 0,
+      "text": "get a one for the second row one plus"
+    },
+    {
+      "start": 672.839,
+      "duration": 0,
+      "text": "get a one for the second row one plus one this will give you a two the third"
+    },
+    {
+      "start": 674.93,
+      "duration": 0,
+      "text": "one this will give you a two the third"
+    },
+    {
+      "start": 674.94,
+      "duration": 0,
+      "text": "one this will give you a two the third row one plus two plus one this will give"
+    },
+    {
+      "start": 676.91,
+      "duration": 0,
+      "text": "row one plus two plus one this will give"
+    },
+    {
+      "start": 676.92,
+      "duration": 0,
+      "text": "row one plus two plus one this will give you a four one three three and one add"
+    },
+    {
+      "start": 679.79,
+      "duration": 0,
+      "text": "you a four one three three and one add"
+    },
+    {
+      "start": 679.8,
+      "duration": 0,
+      "text": "you a four one three three and one add them up and it will give you a 8 and so"
+    },
+    {
+      "start": 681.769,
+      "duration": 0,
+      "text": "them up and it will give you a 8 and so"
+    },
+    {
+      "start": 681.779,
+      "duration": 0,
+      "text": "them up and it will give you a 8 and so on and if you notice what are all of"
+    },
+    {
+      "start": 684.59,
+      "duration": 0,
+      "text": "on and if you notice what are all of"
+    },
+    {
+      "start": 684.6,
+      "duration": 0,
+      "text": "on and if you notice what are all of these numbers"
+    },
+    {
+      "start": 685.55,
+      "duration": 0,
+      "text": "these numbers"
+    },
+    {
+      "start": 685.56,
+      "duration": 0,
+      "text": "these numbers all of these numbers are actually powers"
+    },
+    {
+      "start": 687.889,
+      "duration": 0,
+      "text": "all of these numbers are actually powers"
+    },
+    {
+      "start": 687.899,
+      "duration": 0,
+      "text": "all of these numbers are actually powers of two so one is actually 2 to the power"
+    },
+    {
+      "start": 690.949,
+      "duration": 0,
+      "text": "of two so one is actually 2 to the power"
+    },
+    {
+      "start": 690.959,
+      "duration": 0,
+      "text": "of two so one is actually 2 to the power of 0 then you have 2 to the power of 1"
+    },
+    {
+      "start": 693.11,
+      "duration": 0,
+      "text": "of 0 then you have 2 to the power of 1"
+    },
+    {
+      "start": 693.12,
+      "duration": 0,
+      "text": "of 0 then you have 2 to the power of 1 then 2 to the power of 2 then 2 to power"
+    },
+    {
+      "start": 696.17,
+      "duration": 0,
+      "text": "then 2 to the power of 2 then 2 to power"
+    },
+    {
+      "start": 696.18,
+      "duration": 0,
+      "text": "then 2 to the power of 2 then 2 to power of 3 and so on so basically you are"
+    },
+    {
+      "start": 699.41,
+      "duration": 0,
+      "text": "of 3 and so on so basically you are"
+    },
+    {
+      "start": 699.42,
+      "duration": 0,
+      "text": "of 3 and so on so basically you are getting powers of 2 when you add up each"
+    },
+    {
+      "start": 702.29,
+      "duration": 0,
+      "text": "getting powers of 2 when you add up each"
+    },
+    {
+      "start": 702.3,
+      "duration": 0,
+      "text": "getting powers of 2 when you add up each of the rows of your Pascal's triangle"
+    },
+    {
+      "start": 704.09,
+      "duration": 0,
+      "text": "of the rows of your Pascal's triangle"
+    },
+    {
+      "start": 704.1,
+      "duration": 0,
+      "text": "of the rows of your Pascal's triangle right you just for how on adding each of"
+    },
+    {
+      "start": 707.269,
+      "duration": 0,
+      "text": "right you just for how on adding each of"
+    },
+    {
+      "start": 707.279,
+      "duration": 0,
+      "text": "right you just for how on adding each of the rows you get powers of 2. similarly"
+    },
+    {
+      "start": 710.09,
+      "duration": 0,
+      "text": "the rows you get powers of 2. similarly"
+    },
+    {
+      "start": 710.1,
+      "duration": 0,
+      "text": "the rows you get powers of 2. similarly you can derive binomial expansions as"
+    },
+    {
+      "start": 712.25,
+      "duration": 0,
+      "text": "you can derive binomial expansions as"
+    },
+    {
+      "start": 712.26,
+      "duration": 0,
+      "text": "you can derive binomial expansions as well for example take a look at this"
+    },
+    {
+      "start": 714.769,
+      "duration": 0,
+      "text": "well for example take a look at this"
+    },
+    {
+      "start": 714.779,
+      "duration": 0,
+      "text": "well for example take a look at this Pascal's character and over here I have"
+    },
+    {
+      "start": 717.65,
+      "duration": 0,
+      "text": "Pascal's character and over here I have"
+    },
+    {
+      "start": 717.66,
+      "duration": 0,
+      "text": "Pascal's character and over here I have all of my formulas if you remember when"
+    },
+    {
+      "start": 720.53,
+      "duration": 0,
+      "text": "all of my formulas if you remember when"
+    },
+    {
+      "start": 720.54,
+      "duration": 0,
+      "text": "all of my formulas if you remember when we expanded these what did we used to"
+    },
+    {
+      "start": 722.569,
+      "duration": 0,
+      "text": "we expanded these what did we used to"
+    },
+    {
+      "start": 722.579,
+      "duration": 0,
+      "text": "we expanded these what did we used to get so a plus b to the power of 0 will"
+    },
+    {
+      "start": 724.97,
+      "duration": 0,
+      "text": "get so a plus b to the power of 0 will"
+    },
+    {
+      "start": 724.98,
+      "duration": 0,
+      "text": "get so a plus b to the power of 0 will simply be 1 then a plus b is simply a"
+    },
+    {
+      "start": 728.03,
+      "duration": 0,
+      "text": "simply be 1 then a plus b is simply a"
+    },
+    {
+      "start": 728.04,
+      "duration": 0,
+      "text": "simply be 1 then a plus b is simply a plus b if you remember a plus b whole"
+    },
+    {
+      "start": 730.61,
+      "duration": 0,
+      "text": "plus b if you remember a plus b whole"
+    },
+    {
+      "start": 730.62,
+      "duration": 0,
+      "text": "plus b if you remember a plus b whole Square what was that that was a square"
+    },
+    {
+      "start": 733.25,
+      "duration": 0,
+      "text": "Square what was that that was a square"
+    },
+    {
+      "start": 733.26,
+      "duration": 0,
+      "text": "Square what was that that was a square plus 2 a B plus of b square so what is"
+    },
+    {
+      "start": 737.269,
+      "duration": 0,
+      "text": "plus 2 a B plus of b square so what is"
+    },
+    {
+      "start": 737.279,
+      "duration": 0,
+      "text": "plus 2 a B plus of b square so what is actually happening over here this is a 1"
+    },
+    {
+      "start": 739.73,
+      "duration": 0,
+      "text": "actually happening over here this is a 1"
+    },
+    {
+      "start": 739.74,
+      "duration": 0,
+      "text": "actually happening over here this is a 1 this is a 2 and this is one once again"
+    },
+    {
+      "start": 742.73,
+      "duration": 0,
+      "text": "this is a 2 and this is one once again"
+    },
+    {
+      "start": 742.74,
+      "duration": 0,
+      "text": "this is a 2 and this is one once again so what do you find 1 2 and 1 and this"
+    },
+    {
+      "start": 747.05,
+      "duration": 0,
+      "text": "so what do you find 1 2 and 1 and this"
+    },
+    {
+      "start": 747.06,
+      "duration": 0,
+      "text": "so what do you find 1 2 and 1 and this is synonymous"
+    },
+    {
+      "start": 748.43,
+      "duration": 0,
+      "text": "is synonymous"
+    },
+    {
+      "start": 748.44,
+      "duration": 0,
+      "text": "is synonymous similarly if you try to look at a plus b"
+    },
+    {
+      "start": 751.19,
+      "duration": 0,
+      "text": "similarly if you try to look at a plus b"
+    },
+    {
+      "start": 751.2,
+      "duration": 0,
+      "text": "similarly if you try to look at a plus b whole Cube you can see that it will be a"
+    },
+    {
+      "start": 754.069,
+      "duration": 0,
+      "text": "whole Cube you can see that it will be a"
+    },
+    {
+      "start": 754.079,
+      "duration": 0,
+      "text": "whole Cube you can see that it will be a cube plus of 3 A square B plus of 3 a b"
+    },
+    {
+      "start": 758.269,
+      "duration": 0,
+      "text": "cube plus of 3 A square B plus of 3 a b"
+    },
+    {
+      "start": 758.279,
+      "duration": 0,
+      "text": "cube plus of 3 A square B plus of 3 a b square plus of B Cube once again you can"
+    },
+    {
+      "start": 761.75,
+      "duration": 0,
+      "text": "square plus of B Cube once again you can"
+    },
+    {
+      "start": 761.76,
+      "duration": 0,
+      "text": "square plus of B Cube once again you can find out the elements of the Pascal's"
+    },
+    {
+      "start": 763.67,
+      "duration": 0,
+      "text": "find out the elements of the Pascal's"
+    },
+    {
+      "start": 763.68,
+      "duration": 0,
+      "text": "find out the elements of the Pascal's triangle over here one three three and a"
+    },
+    {
+      "start": 766.79,
+      "duration": 0,
+      "text": "triangle over here one three three and a"
+    },
+    {
+      "start": 766.8,
+      "duration": 0,
+      "text": "triangle over here one three three and a one and they are the same"
+    },
+    {
+      "start": 769.25,
+      "duration": 0,
+      "text": "one and they are the same"
+    },
+    {
+      "start": 769.26,
+      "duration": 0,
+      "text": "one and they are the same for now you know if you have to find out"
+    },
+    {
+      "start": 771.65,
+      "duration": 0,
+      "text": "for now you know if you have to find out"
+    },
+    {
+      "start": 771.66,
+      "duration": 0,
+      "text": "for now you know if you have to find out the next expansion what will it be that"
+    },
+    {
+      "start": 774.35,
+      "duration": 0,
+      "text": "the next expansion what will it be that"
+    },
+    {
+      "start": 774.36,
+      "duration": 0,
+      "text": "the next expansion what will it be that will be a to the power of 4 plus 4 a to"
+    },
+    {
+      "start": 778.31,
+      "duration": 0,
+      "text": "will be a to the power of 4 plus 4 a to"
+    },
+    {
+      "start": 778.32,
+      "duration": 0,
+      "text": "will be a to the power of 4 plus 4 a to the power of 3 B plus 6 A square B"
+    },
+    {
+      "start": 782.09,
+      "duration": 0,
+      "text": "the power of 3 B plus 6 A square B"
+    },
+    {
+      "start": 782.1,
+      "duration": 0,
+      "text": "the power of 3 B plus 6 A square B square plus 4 a b Cube plus of B to the"
+    },
+    {
+      "start": 786.35,
+      "duration": 0,
+      "text": "square plus 4 a b Cube plus of B to the"
+    },
+    {
+      "start": 786.36,
+      "duration": 0,
+      "text": "square plus 4 a b Cube plus of B to the power of 4 so once again I am using my"
+    },
+    {
+      "start": 789.23,
+      "duration": 0,
+      "text": "power of 4 so once again I am using my"
+    },
+    {
+      "start": 789.24,
+      "duration": 0,
+      "text": "power of 4 so once again I am using my elements of the Pascal's triangle to"
+    },
+    {
+      "start": 791.449,
+      "duration": 0,
+      "text": "elements of the Pascal's triangle to"
+    },
+    {
+      "start": 791.459,
+      "duration": 0,
+      "text": "elements of the Pascal's triangle to arrive at my complete expansion try to"
+    },
+    {
+      "start": 794.75,
+      "duration": 0,
+      "text": "arrive at my complete expansion try to"
+    },
+    {
+      "start": 794.76,
+      "duration": 0,
+      "text": "arrive at my complete expansion try to do this last part as an exercise on your"
+    },
+    {
+      "start": 796.85,
+      "duration": 0,
+      "text": "do this last part as an exercise on your"
+    },
+    {
+      "start": 796.86,
+      "duration": 0,
+      "text": "do this last part as an exercise on your own"
+    },
+    {
+      "start": 798.829,
+      "duration": 0,
+      "text": "own"
+    },
+    {
+      "start": 798.8389999999999,
+      "duration": 0,
+      "text": "own so this is how you can derive binomial"
+    },
+    {
+      "start": 801.35,
+      "duration": 0,
+      "text": "so this is how you can derive binomial"
+    },
+    {
+      "start": 801.36,
+      "duration": 0,
+      "text": "so this is how you can derive binomial expansions also from your Pascal's"
+    },
+    {
+      "start": 803.329,
+      "duration": 0,
+      "text": "expansions also from your Pascal's"
+    },
+    {
+      "start": 803.3389999999999,
+      "duration": 0,
+      "text": "expansions also from your Pascal's triangle the next interesting part is a"
+    },
+    {
+      "start": 805.49,
+      "duration": 0,
+      "text": "triangle the next interesting part is a"
+    },
+    {
+      "start": 805.5,
+      "duration": 0,
+      "text": "triangle the next interesting part is a Fibonacci series did you remember how"
+    },
+    {
+      "start": 807.949,
+      "duration": 0,
+      "text": "Fibonacci series did you remember how"
+    },
+    {
+      "start": 807.959,
+      "duration": 0,
+      "text": "Fibonacci series did you remember how did we add all of the elements in a"
+    },
+    {
+      "start": 809.99,
+      "duration": 0,
+      "text": "did we add all of the elements in a"
+    },
+    {
+      "start": 810.0,
+      "duration": 0,
+      "text": "did we add all of the elements in a single row correct what happens if you"
+    },
+    {
+      "start": 812.449,
+      "duration": 0,
+      "text": "single row correct what happens if you"
+    },
+    {
+      "start": 812.4590000000001,
+      "duration": 0,
+      "text": "single row correct what happens if you try to look at all of the diagonals in a"
+    },
+    {
+      "start": 814.79,
+      "duration": 0,
+      "text": "try to look at all of the diagonals in a"
+    },
+    {
+      "start": 814.8,
+      "duration": 0,
+      "text": "try to look at all of the diagonals in a Pascal's triangle let us have a look for"
+    },
+    {
+      "start": 817.73,
+      "duration": 0,
+      "text": "Pascal's triangle let us have a look for"
+    },
+    {
+      "start": 817.74,
+      "duration": 0,
+      "text": "Pascal's triangle let us have a look for I have this Pascal's triangle in front"
+    },
+    {
+      "start": 819.47,
+      "duration": 0,
+      "text": "I have this Pascal's triangle in front"
+    },
+    {
+      "start": 819.48,
+      "duration": 0,
+      "text": "I have this Pascal's triangle in front of me correct now to find out the"
+    },
+    {
+      "start": 821.99,
+      "duration": 0,
+      "text": "of me correct now to find out the"
+    },
+    {
+      "start": 822.0,
+      "duration": 0,
+      "text": "of me correct now to find out the Fibonacci numbers what you can do is try"
+    },
+    {
+      "start": 824.569,
+      "duration": 0,
+      "text": "Fibonacci numbers what you can do is try"
+    },
+    {
+      "start": 824.579,
+      "duration": 0,
+      "text": "Fibonacci numbers what you can do is try to add up elements that you are getting"
+    },
+    {
+      "start": 826.55,
+      "duration": 0,
+      "text": "to add up elements that you are getting"
+    },
+    {
+      "start": 826.56,
+      "duration": 0,
+      "text": "to add up elements that you are getting from diagonals how do you find these"
+    },
+    {
+      "start": 828.71,
+      "duration": 0,
+      "text": "from diagonals how do you find these"
+    },
+    {
+      "start": 828.72,
+      "duration": 0,
+      "text": "from diagonals how do you find these diagonals so start off from here"
+    },
+    {
+      "start": 831.769,
+      "duration": 0,
+      "text": "diagonals so start off from here"
+    },
+    {
+      "start": 831.779,
+      "duration": 0,
+      "text": "diagonals so start off from here what element did you get over here you"
+    },
+    {
+      "start": 833.75,
+      "duration": 0,
+      "text": "what element did you get over here you"
+    },
+    {
+      "start": 833.76,
+      "duration": 0,
+      "text": "what element did you get over here you only got a 1 in here right so you got"
+    },
+    {
+      "start": 836.569,
+      "duration": 0,
+      "text": "only got a 1 in here right so you got"
+    },
+    {
+      "start": 836.579,
+      "duration": 0,
+      "text": "only got a 1 in here right so you got the first element of Fibonacci series"
+    },
+    {
+      "start": 838.129,
+      "duration": 0,
+      "text": "the first element of Fibonacci series"
+    },
+    {
+      "start": 838.139,
+      "duration": 0,
+      "text": "the first element of Fibonacci series that is one now to obtain the second"
+    },
+    {
+      "start": 841.009,
+      "duration": 0,
+      "text": "that is one now to obtain the second"
+    },
+    {
+      "start": 841.019,
+      "duration": 0,
+      "text": "that is one now to obtain the second element"
+    },
+    {
+      "start": 841.85,
+      "duration": 0,
+      "text": "element"
+    },
+    {
+      "start": 841.86,
+      "duration": 0,
+      "text": "element start from over here you get a one"
+    },
+    {
+      "start": 844.55,
+      "duration": 0,
+      "text": "start from over here you get a one"
+    },
+    {
+      "start": 844.56,
+      "duration": 0,
+      "text": "start from over here you get a one then you get a 1 again and you get the"
+    },
+    {
+      "start": 847.069,
+      "duration": 0,
+      "text": "then you get a 1 again and you get the"
+    },
+    {
+      "start": 847.079,
+      "duration": 0,
+      "text": "then you get a 1 again and you get the next element that is 2."
+    },
+    {
+      "start": 848.87,
+      "duration": 0,
+      "text": "next element that is 2."
+    },
+    {
+      "start": 848.88,
+      "duration": 0,
+      "text": "next element that is 2. moving on you start with this Edge you"
+    },
+    {
+      "start": 851.69,
+      "duration": 0,
+      "text": "moving on you start with this Edge you"
+    },
+    {
+      "start": 851.7,
+      "duration": 0,
+      "text": "moving on you start with this Edge you get a 1 then you get a two"
+    },
+    {
+      "start": 854.329,
+      "duration": 0,
+      "text": "get a 1 then you get a two"
+    },
+    {
+      "start": 854.339,
+      "duration": 0,
+      "text": "get a 1 then you get a two so one plus two and that gives you a 3."
+    },
+    {
+      "start": 857.509,
+      "duration": 0,
+      "text": "so one plus two and that gives you a 3."
+    },
+    {
+      "start": 857.519,
+      "duration": 0,
+      "text": "so one plus two and that gives you a 3. move on to the next one you get a 1 3"
+    },
+    {
+      "start": 861.17,
+      "duration": 0,
+      "text": "move on to the next one you get a 1 3"
+    },
+    {
+      "start": 861.18,
+      "duration": 0,
+      "text": "move on to the next one you get a 1 3 1. so add them and you get a five"
+    },
+    {
+      "start": 864.49,
+      "duration": 0,
+      "text": "1. so add them and you get a five"
+    },
+    {
+      "start": 864.5,
+      "duration": 0,
+      "text": "1. so add them and you get a five similarly if you keep moving ahead one"
+    },
+    {
+      "start": 866.93,
+      "duration": 0,
+      "text": "similarly if you keep moving ahead one"
+    },
+    {
+      "start": 866.94,
+      "duration": 0,
+      "text": "similarly if you keep moving ahead one four and three"
+    },
+    {
+      "start": 868.79,
+      "duration": 0,
+      "text": "four and three"
+    },
+    {
+      "start": 868.8,
+      "duration": 0,
+      "text": "four and three and that gives you a 8. so you can see"
+    },
+    {
+      "start": 872.09,
+      "duration": 0,
+      "text": "and that gives you a 8. so you can see"
+    },
+    {
+      "start": 872.1,
+      "duration": 0,
+      "text": "and that gives you a 8. so you can see that if you keep on hydrating through"
+    },
+    {
+      "start": 874.61,
+      "duration": 0,
+      "text": "that if you keep on hydrating through"
+    },
+    {
+      "start": 874.62,
+      "duration": 0,
+      "text": "that if you keep on hydrating through every diagonal then you will keep on"
+    },
+    {
+      "start": 877.129,
+      "duration": 0,
+      "text": "every diagonal then you will keep on"
+    },
+    {
+      "start": 877.139,
+      "duration": 0,
+      "text": "every diagonal then you will keep on obtaining the next element of your"
+    },
+    {
+      "start": 878.87,
+      "duration": 0,
+      "text": "obtaining the next element of your"
+    },
+    {
+      "start": 878.88,
+      "duration": 0,
+      "text": "obtaining the next element of your Fibonacci series another fun thing that"
+    },
+    {
+      "start": 881.689,
+      "duration": 0,
+      "text": "Fibonacci series another fun thing that"
+    },
+    {
+      "start": 881.699,
+      "duration": 0,
+      "text": "Fibonacci series another fun thing that you can do with the pascals triangle but"
+    },
+    {
+      "start": 884.09,
+      "duration": 0,
+      "text": "you can do with the pascals triangle but"
+    },
+    {
+      "start": 884.1,
+      "duration": 0,
+      "text": "you can do with the pascals triangle but wait the fun does not end here if you"
+    },
+    {
+      "start": 886.79,
+      "duration": 0,
+      "text": "wait the fun does not end here if you"
+    },
+    {
+      "start": 886.8,
+      "duration": 0,
+      "text": "wait the fun does not end here if you remember you had combinations in"
+    },
+    {
+      "start": 888.889,
+      "duration": 0,
+      "text": "remember you had combinations in"
+    },
+    {
+      "start": 888.899,
+      "duration": 0,
+      "text": "remember you had combinations in mathematics right"
+    },
+    {
+      "start": 890.449,
+      "duration": 0,
+      "text": "mathematics right"
+    },
+    {
+      "start": 890.4590000000001,
+      "duration": 0,
+      "text": "mathematics right where the value of NCR"
+    },
+    {
+      "start": 893.449,
+      "duration": 0,
+      "text": "where the value of NCR"
+    },
+    {
+      "start": 893.4590000000001,
+      "duration": 0,
+      "text": "where the value of NCR that used to be n factorial divided by R"
+    },
+    {
+      "start": 896.509,
+      "duration": 0,
+      "text": "that used to be n factorial divided by R"
+    },
+    {
+      "start": 896.519,
+      "duration": 0,
+      "text": "that used to be n factorial divided by R factorial multiplied by n minus r"
+    },
+    {
+      "start": 898.67,
+      "duration": 0,
+      "text": "factorial multiplied by n minus r"
+    },
+    {
+      "start": 898.68,
+      "duration": 0,
+      "text": "factorial multiplied by n minus r factorial and if you look at the"
+    },
+    {
+      "start": 901.31,
+      "duration": 0,
+      "text": "factorial and if you look at the"
+    },
+    {
+      "start": 901.32,
+      "duration": 0,
+      "text": "factorial and if you look at the Pascal's triangle so I have this"
+    },
+    {
+      "start": 903.53,
+      "duration": 0,
+      "text": "Pascal's triangle so I have this"
+    },
+    {
+      "start": 903.54,
+      "duration": 0,
+      "text": "Pascal's triangle so I have this triangle in front of me right and if you"
+    },
+    {
+      "start": 906.11,
+      "duration": 0,
+      "text": "triangle in front of me right and if you"
+    },
+    {
+      "start": 906.12,
+      "duration": 0,
+      "text": "triangle in front of me right and if you start off with the zero based indexing"
+    },
+    {
+      "start": 907.67,
+      "duration": 0,
+      "text": "start off with the zero based indexing"
+    },
+    {
+      "start": 907.68,
+      "duration": 0,
+      "text": "start off with the zero based indexing so you have your zero throw first row"
+    },
+    {
+      "start": 909.47,
+      "duration": 0,
+      "text": "so you have your zero throw first row"
+    },
+    {
+      "start": 909.48,
+      "duration": 0,
+      "text": "so you have your zero throw first row second third fourth and fifth now every"
+    },
+    {
+      "start": 912.47,
+      "duration": 0,
+      "text": "second third fourth and fifth now every"
+    },
+    {
+      "start": 912.48,
+      "duration": 0,
+      "text": "second third fourth and fifth now every element of the pascals triangle"
+    },
+    {
+      "start": 914.17,
+      "duration": 0,
+      "text": "element of the pascals triangle"
+    },
+    {
+      "start": 914.18,
+      "duration": 0,
+      "text": "element of the pascals triangle represents a combination"
+    },
+    {
+      "start": 916.31,
+      "duration": 0,
+      "text": "represents a combination"
+    },
+    {
+      "start": 916.32,
+      "duration": 0,
+      "text": "represents a combination for example look at this element this is"
+    },
+    {
+      "start": 919.49,
+      "duration": 0,
+      "text": "for example look at this element this is"
+    },
+    {
+      "start": 919.5,
+      "duration": 0,
+      "text": "for example look at this element this is in Row 2 and it is the first element"
+    },
+    {
+      "start": 921.769,
+      "duration": 0,
+      "text": "in Row 2 and it is the first element"
+    },
+    {
+      "start": 921.779,
+      "duration": 0,
+      "text": "in Row 2 and it is the first element right based upon a zero based indexing"
+    },
+    {
+      "start": 924.29,
+      "duration": 0,
+      "text": "right based upon a zero based indexing"
+    },
+    {
+      "start": 924.3,
+      "duration": 0,
+      "text": "right based upon a zero based indexing so this value is actually 2 c 1 where 2"
+    },
+    {
+      "start": 929.389,
+      "duration": 0,
+      "text": "so this value is actually 2 c 1 where 2"
+    },
+    {
+      "start": 929.399,
+      "duration": 0,
+      "text": "so this value is actually 2 c 1 where 2 is the row number and C is the element"
+    },
+    {
+      "start": 931.43,
+      "duration": 0,
+      "text": "is the row number and C is the element"
+    },
+    {
+      "start": 931.44,
+      "duration": 0,
+      "text": "is the row number and C is the element number so the second row and the first"
+    },
+    {
+      "start": 934.67,
+      "duration": 0,
+      "text": "number so the second row and the first"
+    },
+    {
+      "start": 934.68,
+      "duration": 0,
+      "text": "number so the second row and the first element based upon a zero based indexing"
+    },
+    {
+      "start": 937.67,
+      "duration": 0,
+      "text": "element based upon a zero based indexing"
+    },
+    {
+      "start": 937.68,
+      "duration": 0,
+      "text": "element based upon a zero based indexing similarly if you look at one more"
+    },
+    {
+      "start": 939.41,
+      "duration": 0,
+      "text": "similarly if you look at one more"
+    },
+    {
+      "start": 939.42,
+      "duration": 0,
+      "text": "similarly if you look at one more element let's look at this so this"
+    },
+    {
+      "start": 942.769,
+      "duration": 0,
+      "text": "element let's look at this so this"
+    },
+    {
+      "start": 942.779,
+      "duration": 0,
+      "text": "element let's look at this so this should be"
+    },
+    {
+      "start": 943.85,
+      "duration": 0,
+      "text": "should be"
+    },
+    {
+      "start": 943.86,
+      "duration": 0,
+      "text": "should be fourth row C and then the first element"
+    },
+    {
+      "start": 947.21,
+      "duration": 0,
+      "text": "fourth row C and then the first element"
+    },
+    {
+      "start": 947.22,
+      "duration": 0,
+      "text": "fourth row C and then the first element for 4c1"
+    },
+    {
+      "start": 949.43,
+      "duration": 0,
+      "text": "for 4c1"
+    },
+    {
+      "start": 949.44,
+      "duration": 0,
+      "text": "for 4c1 if you look ahead you have this element"
+    },
+    {
+      "start": 951.769,
+      "duration": 0,
+      "text": "if you look ahead you have this element"
+    },
+    {
+      "start": 951.779,
+      "duration": 0,
+      "text": "if you look ahead you have this element 10 what should this be"
+    },
+    {
+      "start": 954.11,
+      "duration": 0,
+      "text": "10 what should this be"
+    },
+    {
+      "start": 954.12,
+      "duration": 0,
+      "text": "10 what should this be this will be 5 C 3 based upon a zero"
+    },
+    {
+      "start": 958.43,
+      "duration": 0,
+      "text": "this will be 5 C 3 based upon a zero"
+    },
+    {
+      "start": 958.44,
+      "duration": 0,
+      "text": "this will be 5 C 3 based upon a zero based indexing so once again every"
+    },
+    {
+      "start": 961.189,
+      "duration": 0,
+      "text": "based indexing so once again every"
+    },
+    {
+      "start": 961.199,
+      "duration": 0,
+      "text": "based indexing so once again every element of your Pascal's grinder that"
+    },
+    {
+      "start": 963.47,
+      "duration": 0,
+      "text": "element of your Pascal's grinder that"
+    },
+    {
+      "start": 963.48,
+      "duration": 0,
+      "text": "element of your Pascal's grinder that can be represented as a combinatorics as"
+    },
+    {
+      "start": 965.689,
+      "duration": 0,
+      "text": "can be represented as a combinatorics as"
+    },
+    {
+      "start": 965.699,
+      "duration": 0,
+      "text": "can be represented as a combinatorics as well and once again this gives you an"
+    },
+    {
+      "start": 968.509,
+      "duration": 0,
+      "text": "well and once again this gives you an"
+    },
+    {
+      "start": 968.519,
+      "duration": 0,
+      "text": "well and once again this gives you an edge if you are trying to solve problems"
+    },
+    {
+      "start": 970.97,
+      "duration": 0,
+      "text": "edge if you are trying to solve problems"
+    },
+    {
+      "start": 970.98,
+      "duration": 0,
+      "text": "edge if you are trying to solve problems which involve this particular concept"
+    },
+    {
+      "start": 974.21,
+      "duration": 0,
+      "text": "which involve this particular concept"
+    },
+    {
+      "start": 974.22,
+      "duration": 0,
+      "text": "which involve this particular concept one last thing that I want to talk about"
+    },
+    {
+      "start": 976.069,
+      "duration": 0,
+      "text": "one last thing that I want to talk about"
+    },
+    {
+      "start": 976.079,
+      "duration": 0,
+      "text": "one last thing that I want to talk about in a Pascal's triangle is perfect square"
+    },
+    {
+      "start": 978.35,
+      "duration": 0,
+      "text": "in a Pascal's triangle is perfect square"
+    },
+    {
+      "start": 978.36,
+      "duration": 0,
+      "text": "in a Pascal's triangle is perfect square so let us say you have this Pascal"
+    },
+    {
+      "start": 980.689,
+      "duration": 0,
+      "text": "so let us say you have this Pascal"
+    },
+    {
+      "start": 980.699,
+      "duration": 0,
+      "text": "so let us say you have this Pascal triangle in front of you right and what"
+    },
+    {
+      "start": 983.389,
+      "duration": 0,
+      "text": "triangle in front of you right and what"
+    },
+    {
+      "start": 983.399,
+      "duration": 0,
+      "text": "triangle in front of you right and what if you write it in a different format so"
+    },
+    {
+      "start": 985.97,
+      "duration": 0,
+      "text": "if you write it in a different format so"
+    },
+    {
+      "start": 985.98,
+      "duration": 0,
+      "text": "if you write it in a different format so you can see that I have written this"
+    },
+    {
+      "start": 987.41,
+      "duration": 0,
+      "text": "you can see that I have written this"
+    },
+    {
+      "start": 987.42,
+      "duration": 0,
+      "text": "you can see that I have written this Pascal's triangle in a separate format"
+    },
+    {
+      "start": 989.75,
+      "duration": 0,
+      "text": "Pascal's triangle in a separate format"
+    },
+    {
+      "start": 989.76,
+      "duration": 0,
+      "text": "Pascal's triangle in a separate format and once again this gives you some"
+    },
+    {
+      "start": 992.569,
+      "duration": 0,
+      "text": "and once again this gives you some"
+    },
+    {
+      "start": 992.579,
+      "duration": 0,
+      "text": "and once again this gives you some insights just look at this element too"
+    },
+    {
+      "start": 995.81,
+      "duration": 0,
+      "text": "insights just look at this element too"
+    },
+    {
+      "start": 995.82,
+      "duration": 0,
+      "text": "insights just look at this element too what if the value of 2 squared so 2"
+    },
+    {
+      "start": 998.81,
+      "duration": 0,
+      "text": "what if the value of 2 squared so 2"
+    },
+    {
+      "start": 998.82,
+      "duration": 0,
+      "text": "what if the value of 2 squared so 2 squared is actually 1 plus 3. similarly"
+    },
+    {
+      "start": 1001.81,
+      "duration": 0,
+      "text": "squared is actually 1 plus 3. similarly"
+    },
+    {
+      "start": 1001.82,
+      "duration": 0,
+      "text": "squared is actually 1 plus 3. similarly 3 Square will be 3 plus 6."
+    },
+    {
+      "start": 1004.93,
+      "duration": 0,
+      "text": "3 Square will be 3 plus 6."
+    },
+    {
+      "start": 1004.94,
+      "duration": 0,
+      "text": "3 Square will be 3 plus 6. and then 4 Square will be 6 Plus 10."
+    },
+    {
+      "start": 1008.769,
+      "duration": 0,
+      "text": "and then 4 Square will be 6 Plus 10."
+    },
+    {
+      "start": 1008.779,
+      "duration": 0,
+      "text": "and then 4 Square will be 6 Plus 10. so what you can say is that from the"
+    },
+    {
+      "start": 1011.829,
+      "duration": 0,
+      "text": "so what you can say is that from the"
+    },
+    {
+      "start": 1011.8389999999999,
+      "duration": 0,
+      "text": "so what you can say is that from the second column of your Pascal's triangle"
+    },
+    {
+      "start": 1014.41,
+      "duration": 0,
+      "text": "second column of your Pascal's triangle"
+    },
+    {
+      "start": 1014.42,
+      "duration": 0,
+      "text": "second column of your Pascal's triangle you get all of these perfect squares"
+    },
+    {
+      "start": 1017.71,
+      "duration": 0,
+      "text": "you get all of these perfect squares"
+    },
+    {
+      "start": 1017.72,
+      "duration": 0,
+      "text": "you get all of these perfect squares and as you keep moving bottom towards"
+    },
+    {
+      "start": 1019.87,
+      "duration": 0,
+      "text": "and as you keep moving bottom towards"
+    },
+    {
+      "start": 1019.88,
+      "duration": 0,
+      "text": "and as you keep moving bottom towards more and more rows you will find this"
+    },
+    {
+      "start": 1022.03,
+      "duration": 0,
+      "text": "more and more rows you will find this"
+    },
+    {
+      "start": 1022.04,
+      "duration": 0,
+      "text": "more and more rows you will find this property true for every other row there"
+    },
+    {
+      "start": 1024.789,
+      "duration": 0,
+      "text": "property true for every other row there"
+    },
+    {
+      "start": 1024.799,
+      "duration": 0,
+      "text": "property true for every other row there are a lot more hidden patterns which you"
+    },
+    {
+      "start": 1026.47,
+      "duration": 0,
+      "text": "are a lot more hidden patterns which you"
+    },
+    {
+      "start": 1026.48,
+      "duration": 0,
+      "text": "are a lot more hidden patterns which you can keep on exploring but from a"
+    },
+    {
+      "start": 1028.75,
+      "duration": 0,
+      "text": "can keep on exploring but from a"
+    },
+    {
+      "start": 1028.76,
+      "duration": 0,
+      "text": "can keep on exploring but from a programming point of view what I have"
+    },
+    {
+      "start": 1030.61,
+      "duration": 0,
+      "text": "programming point of view what I have"
+    },
+    {
+      "start": 1030.62,
+      "duration": 0,
+      "text": "programming point of view what I have seen is these are the most important"
+    },
+    {
+      "start": 1032.65,
+      "duration": 0,
+      "text": "seen is these are the most important"
+    },
+    {
+      "start": 1032.66,
+      "duration": 0,
+      "text": "seen is these are the most important Concepts that will come in handy"
+    },
+    {
+      "start": 1035.189,
+      "duration": 0,
+      "text": "Concepts that will come in handy"
+    },
+    {
+      "start": 1035.199,
+      "duration": 0,
+      "text": "Concepts that will come in handy some of the amazing things that you can"
+    },
+    {
+      "start": 1037.87,
+      "duration": 0,
+      "text": "some of the amazing things that you can"
+    },
+    {
+      "start": 1037.88,
+      "duration": 0,
+      "text": "some of the amazing things that you can derive from a Pascal's triangle as per"
+    },
+    {
+      "start": 1040.09,
+      "duration": 0,
+      "text": "derive from a Pascal's triangle as per"
+    },
+    {
+      "start": 1040.1,
+      "duration": 0,
+      "text": "derive from a Pascal's triangle as per my final thoughts I just want to see"
+    },
+    {
+      "start": 1041.77,
+      "duration": 0,
+      "text": "my final thoughts I just want to see"
+    },
+    {
+      "start": 1041.78,
+      "duration": 0,
+      "text": "my final thoughts I just want to see that whenever you see problems on"
+    },
+    {
+      "start": 1043.449,
+      "duration": 0,
+      "text": "that whenever you see problems on"
+    },
+    {
+      "start": 1043.459,
+      "duration": 0,
+      "text": "that whenever you see problems on Pascal's triangle being asked in an"
+    },
+    {
+      "start": 1045.189,
+      "duration": 0,
+      "text": "Pascal's triangle being asked in an"
+    },
+    {
+      "start": 1045.199,
+      "duration": 0,
+      "text": "Pascal's triangle being asked in an interview then there is a very high"
+    },
+    {
+      "start": 1047.409,
+      "duration": 0,
+      "text": "interview then there is a very high"
+    },
+    {
+      "start": 1047.419,
+      "duration": 0,
+      "text": "interview then there is a very high chance that you will have some follow-up"
+    },
+    {
+      "start": 1049.39,
+      "duration": 0,
+      "text": "chance that you will have some follow-up"
+    },
+    {
+      "start": 1049.4,
+      "duration": 0,
+      "text": "chance that you will have some follow-up questions as well and then try to see if"
+    },
+    {
+      "start": 1052.51,
+      "duration": 0,
+      "text": "questions as well and then try to see if"
+    },
+    {
+      "start": 1052.52,
+      "duration": 0,
+      "text": "questions as well and then try to see if you can derive those rewards from the"
+    },
+    {
+      "start": 1054.31,
+      "duration": 0,
+      "text": "you can derive those rewards from the"
+    },
+    {
+      "start": 1054.32,
+      "duration": 0,
+      "text": "you can derive those rewards from the Pascal's triangle that we have just"
+    },
+    {
+      "start": 1055.87,
+      "duration": 0,
+      "text": "Pascal's triangle that we have just"
+    },
+    {
+      "start": 1055.88,
+      "duration": 0,
+      "text": "Pascal's triangle that we have just created because in an interview you are"
+    },
+    {
+      "start": 1058.93,
+      "duration": 0,
+      "text": "created because in an interview you are"
+    },
+    {
+      "start": 1058.94,
+      "duration": 0,
+      "text": "created because in an interview you are expected that you can think ahead and"
+    },
+    {
+      "start": 1061.029,
+      "duration": 0,
+      "text": "expected that you can think ahead and"
+    },
+    {
+      "start": 1061.039,
+      "duration": 0,
+      "text": "expected that you can think ahead and derive solutions from what have been"
+    },
+    {
+      "start": 1063.43,
+      "duration": 0,
+      "text": "derive solutions from what have been"
+    },
+    {
+      "start": 1063.44,
+      "duration": 0,
+      "text": "derive solutions from what have been already offered to you trust me your"
+    },
+    {
+      "start": 1065.77,
+      "duration": 0,
+      "text": "already offered to you trust me your"
+    },
+    {
+      "start": 1065.78,
+      "duration": 0,
+      "text": "already offered to you trust me your interviewer will be very happy if you"
+    },
+    {
+      "start": 1067.51,
+      "duration": 0,
+      "text": "interviewer will be very happy if you"
+    },
+    {
+      "start": 1067.52,
+      "duration": 0,
+      "text": "interviewer will be very happy if you can come up with such Solutions so have"
+    },
+    {
+      "start": 1069.669,
+      "duration": 0,
+      "text": "can come up with such Solutions so have"
+    },
+    {
+      "start": 1069.679,
+      "duration": 0,
+      "text": "can come up with such Solutions so have you found out any other applications of"
+    },
+    {
+      "start": 1071.47,
+      "duration": 0,
+      "text": "you found out any other applications of"
+    },
+    {
+      "start": 1071.48,
+      "duration": 0,
+      "text": "you found out any other applications of a Pascal's triangle as well have you"
+    },
+    {
+      "start": 1073.33,
+      "duration": 0,
+      "text": "a Pascal's triangle as well have you"
+    },
+    {
+      "start": 1073.34,
+      "duration": 0,
+      "text": "a Pascal's triangle as well have you found out in interviews have you faced"
+    },
+    {
+      "start": 1075.25,
+      "duration": 0,
+      "text": "found out in interviews have you faced"
+    },
+    {
+      "start": 1075.26,
+      "duration": 0,
+      "text": "found out in interviews have you faced any problems while going throughout this"
+    },
+    {
+      "start": 1076.57,
+      "duration": 0,
+      "text": "any problems while going throughout this"
+    },
+    {
+      "start": 1076.58,
+      "duration": 0,
+      "text": "any problems while going throughout this entire video tell me everything in the"
+    },
+    {
+      "start": 1078.43,
+      "duration": 0,
+      "text": "entire video tell me everything in the"
+    },
+    {
+      "start": 1078.44,
+      "duration": 0,
+      "text": "entire video tell me everything in the comment section below and I would love"
+    },
+    {
+      "start": 1079.75,
+      "duration": 0,
+      "text": "comment section below and I would love"
+    },
+    {
+      "start": 1079.76,
+      "duration": 0,
+      "text": "comment section below and I would love to discuss all of it with you as a"
+    },
+    {
+      "start": 1081.73,
+      "duration": 0,
+      "text": "to discuss all of it with you as a"
+    },
+    {
+      "start": 1081.74,
+      "duration": 0,
+      "text": "to discuss all of it with you as a reminder if you found this video helpful"
+    },
+    {
+      "start": 1083.289,
+      "duration": 0,
+      "text": "reminder if you found this video helpful"
+    },
+    {
+      "start": 1083.299,
+      "duration": 0,
+      "text": "reminder if you found this video helpful please do consider subscribing to my"
+    },
+    {
+      "start": 1084.97,
+      "duration": 0,
+      "text": "please do consider subscribing to my"
+    },
+    {
+      "start": 1084.98,
+      "duration": 0,
+      "text": "please do consider subscribing to my channel and share this video with your"
+    },
+    {
+      "start": 1086.11,
+      "duration": 0,
+      "text": "channel and share this video with your"
+    },
+    {
+      "start": 1086.12,
+      "duration": 0,
+      "text": "channel and share this video with your friends this motivates me to make more"
+    },
+    {
+      "start": 1087.97,
+      "duration": 0,
+      "text": "friends this motivates me to make more"
+    },
+    {
+      "start": 1087.98,
+      "duration": 0,
+      "text": "friends this motivates me to make more and more such videos where smb5"
+    },
+    {
+      "start": 1089.71,
+      "duration": 0,
+      "text": "and more such videos where smb5"
+    },
+    {
+      "start": 1089.72,
+      "duration": 0,
+      "text": "and more such videos where smb5 programming for you also let me know"
+    },
+    {
+      "start": 1091.45,
+      "duration": 0,
+      "text": "programming for you also let me know"
+    },
+    {
+      "start": 1091.46,
+      "duration": 0,
+      "text": "programming for you also let me know what other problems do you want me to"
+    },
+    {
+      "start": 1092.89,
+      "duration": 0,
+      "text": "what other problems do you want me to"
+    },
+    {
+      "start": 1092.9,
+      "duration": 0,
+      "text": "what other problems do you want me to solve next until then see ya"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:13.663225",
+  "transcript_source": "yt-dlp-auto"
+}

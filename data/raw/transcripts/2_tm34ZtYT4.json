@@ -1,0 +1,2832 @@
+{
+  "video_id": "2_tm34ZtYT4",
+  "title": "Binary Tree Level Order Traversal (BFS) - Leetcode 102 - Trees (Python)",
+  "uploader": "Greg Hogg",
+  "url": "https://www.youtube.com/watch?v=2_tm34ZtYT4",
+  "duration": 589.0,
+  "transcript": "hey guys Greg here let's solve binary hey guys Greg here let's solve binary tree level order traversal Le code 102 tree level order traversal Le code 102 tree level order traversal Le code 102 so we're given the root of a binary tree so we're given the root of a binary tree so we're given the root of a binary tree and we want to return simply the level and we want to return simply the level and we want to return simply the level order traversal of its noes values which order traversal of its noes values which order traversal of its noes values which is basically saying from left to right is basically saying from left to right is basically saying from left to right level by level so in this example it level by level so in this example it level by level so in this example it would be 3 9 20 157 so that level order would be 3 9 20 157 so that level order would be 3 9 20 157 so that level order traversal down left to right that is traversal down left to right that is traversal down left to right that is exactly going to be the output uh but as exactly going to be the output uh but as exactly going to be the output uh but as you notice here they actually group up you notice here they actually group up you notice here they actually group up the levels by a list so the first level the levels by a list so the first level the levels by a list so the first level is the list of three the second level is is the list of three the second level is is the list of three the second level is the list of 920 then the third level is the list of 920 then the third level is the list of 920 then the third level is the list of 157 so we don't include the the list of 157 so we don't include the the list of 157 so we don't include the nulles here we simply just include the nulles here we simply just include the nulles here we simply just include the node values separated by their level so node values separated by their level so node values separated by their level so the level order traversal of doing it the level order traversal of doing it the level order traversal of doing it like this is basically just bread first like this is basically just bread first like this is basically just bread first search in a tree so it's a BFS and that search in a tree so it's a BFS and that search in a tree so it's a BFS and that means when we look at a node here well means when we look at a node here well means when we look at a node here well we're going to start with the root as we we're going to start with the root as we we're going to start with the root as we always do in a tree uh we're going to always do in a tree uh we're going to always do in a tree uh we're going to explore its breadth first so the next explore its breadth first so the next explore its breadth first so the next two nodes we're going to visit are both two nodes we're going to visit are both two nodes we're going to visit are both of its two neighbors so we're going to of its two neighbors so we're going to of its two neighbors so we're going to see its left which is two and then it's see its left which is two and then it's see its left which is two and then it's right which is three that is different right which is three that is different right which is three that is different than a depth first search where in a DFS than a depth first search where in a DFS than a depth first search where in a DFS we'd likely do something like this where we'd likely do something like this where we'd likely do something like this where we started to go down to two and then we we started to go down to two and then we we started to go down to two and then we would explore further down this way but would explore further down this way but would explore further down this way but that is prioritizing depth AKA going that is prioritizing depth AKA going that is prioritizing depth AKA going down the height here we are going to down the height here we are going to down the height here we are going to prioritize breadth and so we see here prioritize breadth and so we see here prioritize breadth and so we see here and then we go over here then we'll see and then we go over here then we'll see and then we go over here then we'll see here and then we'll see here and then here and then we'll see here and then here and then we'll see here and then we'll see here so the way to implement we'll see here so the way to implement we'll see here so the way to implement this BFS in a tree is by using a q here this BFS in a tree is by using a q here this BFS in a tree is by using a q here okay so normally we use a stack or okay so normally we use a stack or okay so normally we use a stack or recursion which stack and recursion are recursion which stack and recursion are recursion which stack and recursion are the same same thing we have a call stack the same same thing we have a call stack the same same thing we have a call stack so really they're doing the same thing so really they're doing the same thing so really they're doing the same thing we would use a q we first put the root we would use a q we first put the root we would use a q we first put the root on the Q and so we'd have a Q it's going on the Q and so we'd have a Q it's going on the Q and so we'd have a Q it's going to append on the right side and it's to append on the right side and it's to append on the right side and it's going to pop from the left side we'll going to pop from the left side we'll going to pop from the left side we'll see that in a moment so we put the root see that in a moment so we put the root see that in a moment so we put the root on the Q and then we immediately take on the Q and then we immediately take on the Q and then we immediately take that off as we process it now when we're that off as we process it now when we're that off as we process it now when we're processing this one here we'll also keep processing this one here we'll also keep processing this one here we'll also keep track of another variable we'll just track of another variable we'll just track of another variable we'll just call it R this is the thing we're going call it R this is the thing we're going call it R this is the thing we're going to return so this is going to be a list to return so this is going to be a list to return so this is going to be a list and for now I'm not going to worry about and for now I'm not going to worry about and for now I'm not going to worry about those inner lists we're just going to those inner lists we're just going to those inner lists we're just going to keep the order right so we'd put one keep the order right so we'd put one keep the order right so we'd put one here because we saw that first and then here because we saw that first and then here because we saw that first and then to finish off the processing of this to finish off the processing of this to finish off the processing of this node we need to queue up its neighbors node we need to queue up its neighbors node we need to queue up its neighbors and I'm saying neighbors now cuz I'm and I'm saying neighbors now cuz I'm and I'm saying neighbors now cuz I'm thinking about this as a graph a tree is thinking about this as a graph a tree is thinking about this as a graph a tree is a graph and if you haven't done graphs a graph and if you haven't done graphs a graph and if you haven't done graphs that's totally okay but this thing has that's totally okay but this thing has that's totally okay but this thing has neighbors it has a left neighbor and it neighbors it has a left neighbor and it neighbors it has a left neighbor and it has a right neighbor so it has a left has a right neighbor so it has a left has a right neighbor so it has a left since it has a left we are going to since it has a left we are going to since it has a left we are going to append that to the queue to use it next append that to the queue to use it next append that to the queue to use it next now does it have a right yes it does now does it have a right yes it does now does it have a right yes it does we're going to put that Noe on the que we're going to put that Noe on the que we're going to put that Noe on the que and by the way over here in our Q these and by the way over here in our Q these and by the way over here in our Q these are actually node references here so you are actually node references here so you are actually node references here so you could picture these more as like it's could picture these more as like it's could picture these more as like it's the reference to these nodes not the the reference to these nodes not the the reference to these nodes not the number over here we just want the number number over here we just want the number number over here we just want the number because we're returning that over here because we're returning that over here because we're returning that over here we'd want the actual node references so we'd want the actual node references so we'd want the actual node references so we can work with those nodes but I'm not we can work with those nodes but I'm not we can work with those nodes but I'm not going to keep the circles just know going to keep the circles just know going to keep the circles just know these are the references now since this these are the references now since this these are the references now since this is a q we are going to pop from the left is a q we are going to pop from the left is a q we are going to pop from the left so we do that there's actually a way to so we do that there's actually a way to so we do that there's actually a way to do that in O of one time as long as you do that in O of one time as long as you do that in O of one time as long as you use a dedicated object for that that's use a dedicated object for that that's use a dedicated object for that that's usually implemented as a linked list you usually implemented as a linked list you usually implemented as a linked list you can do that in o one we're actually can do that in o one we're actually can do that in o one we're actually going to use the DQ object in Python for going to use the DQ object in Python for going to use the DQ object in Python for that but we popped that two there and so that but we popped that two there and so that but we popped that two there and so that's what we are processing next so we that's what we are processing next so we that's what we are processing next so we process this node here and we are going process this node here and we are going process this node here and we are going to immediately add it to our return list to immediately add it to our return list to immediately add it to our return list now if this node has a left we'd want to now if this node has a left we'd want to now if this node has a left we'd want to cue that up but it doesn't if this node cue that up but it doesn't if this node cue that up but it doesn't if this node has a right we'd want to queue it up it has a right we'd want to queue it up it has a right we'd want to queue it up it does so we actually add that to our Quee does so we actually add that to our Quee does so we actually add that to our Quee here and now we need to process the next here and now we need to process the next here and now we need to process the next thing and it's going to pop from the thing and it's going to pop from the thing and it's going to pop from the left so we take this one out so that is left so we take this one out so that is left so we take this one out so that is what forces the level order traversal or what forces the level order traversal or what forces the level order traversal or otherwise known as a breath first search otherwise known as a breath first search otherwise known as a breath first search we just force to go this way exploring we just force to go this way exploring we just force to go this way exploring the bread first using a q so it's the the bread first using a q so it's the the bread first using a q so it's the que that's getting this done okay so I'm que that's getting this done okay so I'm que that's getting this done okay so I'm just going to do this quickly I think just going to do this quickly I think just going to do this quickly I think you get the idea here we have the three you get the idea here we have the three you get the idea here we have the three we're going to process that by putting we're going to process that by putting we're going to process that by putting it over here in our return we're going it over here in our return we're going it over here in our return we're going to queue up its neighbors whatever it to queue up its neighbors whatever it to queue up its neighbors whatever it has it has the five and so we're going has it has the five and so we're going has it has the five and so we're going to queue up the five we're going to to queue up the five we're going to to queue up the five we're going to process the four next that's going to process the four next that's going to process the four next that's going to put a four over here and it doesn't have put a four over here and it doesn't have put a four over here and it doesn't have anything so it's not going to queue anything so it's not going to queue anything so it's not going to queue anything up over here we go over to the anything up over here we go over to the anything up over here we go over to the five because we process the next node five because we process the next node five because we process the next node here it has no neighbors as well so all here it has no neighbors as well so all here it has no neighbors as well so all we do is we have this list of stuff and we do is we have this list of stuff and we do is we have this list of stuff and we'd end up doing this we' do this Loop we'd end up doing this we' do this Loop we'd end up doing this we' do this Loop basically of what we've been doing we do basically of what we've been doing we do basically of what we've been doing we do that while we have a que and you can that while we have a que and you can that while we have a que and you can actually write that in most languages actually write that in most languages actually write that in most languages while we have a queue meaning while the while we have a queue meaning while the while we have a queue meaning while the queue is not empty this is the stuff queue is not empty this is the stuff queue is not empty this is the stuff that we're going to do and so this will that we're going to do and so this will that we're going to do and so this will finish this Loop will finish when we run finish this Loop will finish when we run finish this Loop will finish when we run out of elements as in when we Traverse out of elements as in when we Traverse out of elements as in when we Traverse the whole tree because we didn't cue the whole tree because we didn't cue the whole tree because we didn't cue anything else up so now we are complete anything else up so now we are complete anything else up so now we are complete so we'd be able to return this list so we'd be able to return this list so we'd be able to return this list right here now this is 99% of the way right here now this is 99% of the way right here now this is 99% of the way there but this isn't quite what the there but this isn't quite what the there but this isn't quite what the answer was looking for it actually would answer was looking for it actually would answer was looking for it actually would have been looking for this here so these have been looking for this here so these have been looking for this here so these are going to be inner lists so it are going to be inner lists so it are going to be inner lists so it actually wanted it to look like this the actually wanted it to look like this the actually wanted it to look like this the list of one the list of two three the list of one the list of two three the list of one the list of two three the list of four five here so it's doing it list of four five here so it's doing it list of four five here so it's doing it level by level it wants those separated level by level it wants those separated level by level it wants those separated by the list now it's not really worth by the list now it's not really worth by the list now it's not really worth explaining this in the visualization I explaining this in the visualization I explaining this in the visualization I think it's better to show that in the think it's better to show that in the think it's better to show that in the code so we're good to go so firstly if code so we're good to go so firstly if code so we're good to go so firstly if the root is none so if we were given an the root is none so if we were given an the root is none so if we were given an empty route here this is simply for just empty route here this is simply for just empty route here this is simply for just the one base case of if we were given a the one base case of if we were given a the one base case of if we were given a basically a tree with no nodes because basically a tree with no nodes because basically a tree with no nodes because that's allowed if that is the case you'd that's allowed if that is the case you'd that's allowed if that is the case you'd want to return none now to use a q you'd want to return none now to use a q you'd want to return none now to use a q you'd want to use Q is equal to a DQ watch the want to use Q is equal to a DQ watch the want to use Q is equal to a DQ watch the spelling it's very particular this DQ is spelling it's very particular this DQ is spelling it's very particular this DQ is coming from collections we'll import DQ coming from collections we'll import DQ coming from collections we'll import DQ okay so it's from that so now we are okay so it's from that so now we are okay so it's from that so now we are able to use it here technically in the able to use it here technically in the able to use it here technically in the elite code environment you wouldn't have elite code environment you wouldn't have elite code environment you wouldn't have to import it but if you're in your own to import it but if you're in your own to import it but if you're in your own python environment or you're in a coding python environment or you're in a coding python environment or you're in a coding interview you would definitely want to interview you would definitely want to interview you would definitely want to show where you're importing it okay so show where you're importing it okay so show where you're importing it okay so we would want to do a q. append the root we would want to do a q. append the root we would want to do a q. append the root so we will start by just putting the so we will start by just putting the so we will start by just putting the root on there and we know the root is a root on there and we know the root is a root on there and we know the root is a valid node because it's not none we valid node because it's not none we valid node because it's not none we already checked that so then we are also already checked that so then we are also already checked that so then we are also going to get our answer array this is going to get our answer array this is going to get our answer array this is the thing I called it R in the the thing I called it R in the the thing I called it R in the visualization but here we're going to visualization but here we're going to visualization but here we're going to call it answer now we have while we have call it answer now we have while we have call it answer now we have while we have a Q so this is going to run while our Q a Q so this is going to run while our Q a Q so this is going to run while our Q is not empty here so we are going to is not empty here so we are going to is not empty here so we are going to first establish our level so the level first establish our level so the level first establish our level so the level is going to be our inner list here so we is going to be our inner list here so we is going to be our inner list here so we need to have these inner lists here need to have these inner lists here need to have these inner lists here we're going to build up level and then we're going to build up level and then we're going to build up level and then we'll end up appending level to the we'll end up appending level to the we'll end up appending level to the answer array so that answer is a list of answer array so that answer is a list of answer array so that answer is a list of lists and now the clever part is to get lists and now the clever part is to get lists and now the clever part is to get n is equal to the length of the Q so n n is equal to the length of the Q so n n is equal to the length of the Q so n is the length of the upcoming level so is the length of the upcoming level so is the length of the upcoming level so at the first iteration n is going to be at the first iteration n is going to be at the first iteration n is going to be one because we see that the root has one because we see that the root has one because we see that the root has been queed up there n would be two the been queed up there n would be two the been queed up there n would be two the second time here because there's two second time here because there's two second time here because there's two nodes that will be there after nodes that will be there after nodes that will be there after processing the first level and then processing the first level and then processing the first level and then after the Next Level it'll have after the Next Level it'll have after the Next Level it'll have processed everything so don't worry if processed everything so don't worry if processed everything so don't worry if that doesn't make sense yet it will in a that doesn't make sense yet it will in a that doesn't make sense yet it will in a moment so then we can do for I in the moment so then we can do for I in the moment so then we can do for I in the range of n here so we want this to run range of n here so we want this to run range of n here so we want this to run end times and we don't even really need end times and we don't even really need end times and we don't even really need the index here we're purposely just the index here we're purposely just the index here we're purposely just running this end times we'll completely running this end times we'll completely running this end times we'll completely have finished the current level because have finished the current level because have finished the current level because if n is equal to 1 well then this is if n is equal to 1 well then this is if n is equal to 1 well then this is going to run once so after this for Loop going to run once so after this for Loop going to run once so after this for Loop completes we know we've done the first completes we know we've done the first completes we know we've done the first level the second time it'll run twice level the second time it'll run twice level the second time it'll run twice because n will be two and so after we because n will be two and so after we because n will be two and so after we run it twice we know that we've run it twice we know that we've run it twice we know that we've processed the second level and so on so processed the second level and so on so processed the second level and so on so this four Loop is going to process one this four Loop is going to process one this four Loop is going to process one level hence at the end of this our level level hence at the end of this our level level hence at the end of this our level array is going to be built up so we'll array is going to be built up so we'll array is going to be built up so we'll get node is equal to q.p left so this is get node is equal to q.p left so this is get node is equal to q.p left so this is a DQ function here where we pop from the a DQ function here where we pop from the a DQ function here where we pop from the left normally on an array if you just left normally on an array if you just left normally on an array if you just call pop that is kind of an assumed call pop that is kind of an assumed call pop that is kind of an assumed popping from the right that would be a popping from the right that would be a popping from the right that would be a stack and so we need to pop from the stack and so we need to pop from the stack and so we need to pop from the left that way it is a Q and so this is left that way it is a Q and so this is left that way it is a Q and so this is the current node that we're processing the current node that we're processing the current node that we're processing we'll get level. append the node value we'll get level. append the node value we'll get level. append the node value so we are going to add that to our so we are going to add that to our so we are going to add that to our current level here here and if we have a current level here here and if we have a current level here here and if we have a node. left well then we want to q. node. left well then we want to q. node. left well then we want to q. append the node. left and I'm just kind append the node. left and I'm just kind append the node. left and I'm just kind of writing it on the same line here of writing it on the same line here of writing it on the same line here you're welcome to do this if you'd you're welcome to do this if you'd you're welcome to do this if you'd prefer okay so if it has a left we want prefer okay so if it has a left we want prefer okay so if it has a left we want to ceue up the node reference on the to ceue up the node reference on the to ceue up the node reference on the left side and if the node has a right left side and if the node has a right left side and if the node has a right well then we want to q. append the node. well then we want to q. append the node. well then we want to q. append the node. right okay so we're only putting these right okay so we're only putting these right okay so we're only putting these things on the Q if they actually exist things on the Q if they actually exist things on the Q if they actually exist if they are null like over here we don't if they are null like over here we don't if they are null like over here we don't want nulles on there so we're only going want nulles on there so we're only going want nulles on there so we're only going to put valid node references at the end to put valid node references at the end to put valid node references at the end of this for Loop we are actually of this for Loop we are actually of this for Loop we are actually completed that current level so what we completed that current level so what we completed that current level so what we can do is answer. append the level so can do is answer. append the level so can do is answer. append the level so level would have been fully built up level would have been fully built up level would have been fully built up because of this for Loop and we append because of this for Loop and we append because of this for Loop and we append that current level so that we start to that current level so that we start to that current level so that we start to get our list of lists here okay and get our list of lists here okay and get our list of lists here okay and that's actually all of the code here so that's actually all of the code here so that's actually all of the code here so we simply can just return our answer and we simply can just return our answer and we simply can just return our answer and if we were to run that that would work if we were to run that that would work if we were to run that that would work now what is the time complexity of this now what is the time complexity of this now what is the time complexity of this well basically we are just kind of well basically we are just kind of well basically we are just kind of processing all of the nodes here don't processing all of the nodes here don't processing all of the nodes here don't get too wrapped up in the fact that we get too wrapped up in the fact that we get too wrapped up in the fact that we have a while loop and we also have a for have a while loop and we also have a for have a while loop and we also have a for Loop inside of that we don't have some Loop inside of that we don't have some Loop inside of that we don't have some squared relationship here no matter how squared relationship here no matter how squared relationship here no matter how we're doing this we're still going to we're doing this we're still going to we're doing this we're still going to complete this stuff once we've processed complete this stuff once we've processed complete this stuff once we've processed all of the nodes at every single level all of the nodes at every single level all of the nodes at every single level this just kind of helps us organize it this just kind of helps us organize it this just kind of helps us organize it per level so we're processing every per level so we're processing every per level so we're processing every single node and so if you have n nodes single node and so if you have n nodes single node and so if you have n nodes in the tree then that is going to be in the tree then that is going to be in the tree then that is going to be considered in oven the space complexity considered in oven the space complexity considered in oven the space complexity of this is dependent on our que so we of this is dependent on our que so we of this is dependent on our que so we have no recursion so their call Stacks have no recursion so their call Stacks have no recursion so their call Stacks not taking up any space here but how not taking up any space here but how not taking up any space here but how many things could get stored in the cube many things could get stored in the cube many things could get stored in the cube well basically at some point at the very well basically at some point at the very well basically at some point at the very second last level you're going to have second last level you're going to have second last level you're going to have the entire bottom level stored in the the entire bottom level stored in the the entire bottom level stored in the tree and because it's a binary tree it's tree and because it's a binary tree it's tree and because it's a binary tree it's actually going to get possibly doubled actually going to get possibly doubled actually going to get possibly doubled the amount of nodes at every step here the amount of nodes at every step here the amount of nodes at every step here so we have one at the beginning that's so we have one at the beginning that's so we have one at the beginning that's two to the zero here you could have two two to the zero here you could have two two to the zero here you could have two to the 1 which is two here you could to the 1 which is two here you could to the 1 which is two here you could have two to the two which is four the have two to the two which is four the have two to the two which is four the second last level could be something second last level could be something second last level could be something like 2 to the 31 and the last level like 2 to the 31 and the last level like 2 to the 31 and the last level could be like 2 to 32 basically the last could be like 2 to 32 basically the last could be like 2 to 32 basically the last level of the tree could store sadly level of the tree could store sadly level of the tree could store sadly approximately o of n many nodes in the approximately o of n many nodes in the approximately o of n many nodes in the queue here so the last level of the tree queue here so the last level of the tree queue here so the last level of the tree it's almost half half the size of the it's almost half half the size of the it's almost half half the size of the other parts of the tree all combined I other parts of the tree all combined I other parts of the tree all combined I know that's kind of crazy but that's know that's kind of crazy but that's know that's kind of crazy but that's your doubling effect for you that's your doubling effect for you that's your doubling effect for you that's what's going to happen so because of what's going to happen so because of what's going to happen so because of that you have so many nodes in the that you have so many nodes in the that you have so many nodes in the bottom level you're going to have those bottom level you're going to have those bottom level you're going to have those put on the Queue at some point that is put on the Queue at some point that is put on the Queue at some point that is going to store of of N Things okay so I going to store of of N Things okay so I going to store of of N Things okay so I hope this was helpful guys drop a like hope this was helpful guys drop a like hope this was helpful guys drop a like if it was and have a great day bye-bye",
+  "segments": [
+    {
+      "start": 1.87,
+      "duration": 0,
+      "text": "hey guys Greg here let's solve binary"
+    },
+    {
+      "start": 1.88,
+      "duration": 0,
+      "text": "hey guys Greg here let's solve binary tree level order traversal Le code 102"
+    },
+    {
+      "start": 4.749,
+      "duration": 0,
+      "text": "tree level order traversal Le code 102"
+    },
+    {
+      "start": 4.759,
+      "duration": 0,
+      "text": "tree level order traversal Le code 102 so we're given the root of a binary tree"
+    },
+    {
+      "start": 6.95,
+      "duration": 0,
+      "text": "so we're given the root of a binary tree"
+    },
+    {
+      "start": 6.96,
+      "duration": 0,
+      "text": "so we're given the root of a binary tree and we want to return simply the level"
+    },
+    {
+      "start": 8.83,
+      "duration": 0,
+      "text": "and we want to return simply the level"
+    },
+    {
+      "start": 8.84,
+      "duration": 0,
+      "text": "and we want to return simply the level order traversal of its noes values which"
+    },
+    {
+      "start": 11.23,
+      "duration": 0,
+      "text": "order traversal of its noes values which"
+    },
+    {
+      "start": 11.24,
+      "duration": 0,
+      "text": "order traversal of its noes values which is basically saying from left to right"
+    },
+    {
+      "start": 13.27,
+      "duration": 0,
+      "text": "is basically saying from left to right"
+    },
+    {
+      "start": 13.28,
+      "duration": 0,
+      "text": "is basically saying from left to right level by level so in this example it"
+    },
+    {
+      "start": 15.39,
+      "duration": 0,
+      "text": "level by level so in this example it"
+    },
+    {
+      "start": 15.4,
+      "duration": 0,
+      "text": "level by level so in this example it would be 3 9 20 157 so that level order"
+    },
+    {
+      "start": 19.51,
+      "duration": 0,
+      "text": "would be 3 9 20 157 so that level order"
+    },
+    {
+      "start": 19.52,
+      "duration": 0,
+      "text": "would be 3 9 20 157 so that level order traversal down left to right that is"
+    },
+    {
+      "start": 21.67,
+      "duration": 0,
+      "text": "traversal down left to right that is"
+    },
+    {
+      "start": 21.68,
+      "duration": 0,
+      "text": "traversal down left to right that is exactly going to be the output uh but as"
+    },
+    {
+      "start": 23.79,
+      "duration": 0,
+      "text": "exactly going to be the output uh but as"
+    },
+    {
+      "start": 23.8,
+      "duration": 0,
+      "text": "exactly going to be the output uh but as you notice here they actually group up"
+    },
+    {
+      "start": 25.39,
+      "duration": 0,
+      "text": "you notice here they actually group up"
+    },
+    {
+      "start": 25.4,
+      "duration": 0,
+      "text": "you notice here they actually group up the levels by a list so the first level"
+    },
+    {
+      "start": 27.87,
+      "duration": 0,
+      "text": "the levels by a list so the first level"
+    },
+    {
+      "start": 27.88,
+      "duration": 0,
+      "text": "the levels by a list so the first level is the list of three the second level is"
+    },
+    {
+      "start": 30.269,
+      "duration": 0,
+      "text": "is the list of three the second level is"
+    },
+    {
+      "start": 30.279,
+      "duration": 0,
+      "text": "is the list of three the second level is the list of 920 then the third level is"
+    },
+    {
+      "start": 32.749,
+      "duration": 0,
+      "text": "the list of 920 then the third level is"
+    },
+    {
+      "start": 32.759,
+      "duration": 0,
+      "text": "the list of 920 then the third level is the list of 157 so we don't include the"
+    },
+    {
+      "start": 35.229,
+      "duration": 0,
+      "text": "the list of 157 so we don't include the"
+    },
+    {
+      "start": 35.239,
+      "duration": 0,
+      "text": "the list of 157 so we don't include the nulles here we simply just include the"
+    },
+    {
+      "start": 37.549,
+      "duration": 0,
+      "text": "nulles here we simply just include the"
+    },
+    {
+      "start": 37.559,
+      "duration": 0,
+      "text": "nulles here we simply just include the node values separated by their level so"
+    },
+    {
+      "start": 39.79,
+      "duration": 0,
+      "text": "node values separated by their level so"
+    },
+    {
+      "start": 39.8,
+      "duration": 0,
+      "text": "node values separated by their level so the level order traversal of doing it"
+    },
+    {
+      "start": 41.83,
+      "duration": 0,
+      "text": "the level order traversal of doing it"
+    },
+    {
+      "start": 41.84,
+      "duration": 0,
+      "text": "the level order traversal of doing it like this is basically just bread first"
+    },
+    {
+      "start": 44.069,
+      "duration": 0,
+      "text": "like this is basically just bread first"
+    },
+    {
+      "start": 44.079,
+      "duration": 0,
+      "text": "like this is basically just bread first search in a tree so it's a BFS and that"
+    },
+    {
+      "start": 46.95,
+      "duration": 0,
+      "text": "search in a tree so it's a BFS and that"
+    },
+    {
+      "start": 46.96,
+      "duration": 0,
+      "text": "search in a tree so it's a BFS and that means when we look at a node here well"
+    },
+    {
+      "start": 48.75,
+      "duration": 0,
+      "text": "means when we look at a node here well"
+    },
+    {
+      "start": 48.76,
+      "duration": 0,
+      "text": "means when we look at a node here well we're going to start with the root as we"
+    },
+    {
+      "start": 50.11,
+      "duration": 0,
+      "text": "we're going to start with the root as we"
+    },
+    {
+      "start": 50.12,
+      "duration": 0,
+      "text": "we're going to start with the root as we always do in a tree uh we're going to"
+    },
+    {
+      "start": 51.79,
+      "duration": 0,
+      "text": "always do in a tree uh we're going to"
+    },
+    {
+      "start": 51.8,
+      "duration": 0,
+      "text": "always do in a tree uh we're going to explore its breadth first so the next"
+    },
+    {
+      "start": 53.95,
+      "duration": 0,
+      "text": "explore its breadth first so the next"
+    },
+    {
+      "start": 53.96,
+      "duration": 0,
+      "text": "explore its breadth first so the next two nodes we're going to visit are both"
+    },
+    {
+      "start": 55.67,
+      "duration": 0,
+      "text": "two nodes we're going to visit are both"
+    },
+    {
+      "start": 55.68,
+      "duration": 0,
+      "text": "two nodes we're going to visit are both of its two neighbors so we're going to"
+    },
+    {
+      "start": 57.549,
+      "duration": 0,
+      "text": "of its two neighbors so we're going to"
+    },
+    {
+      "start": 57.559,
+      "duration": 0,
+      "text": "of its two neighbors so we're going to see its left which is two and then it's"
+    },
+    {
+      "start": 59.67,
+      "duration": 0,
+      "text": "see its left which is two and then it's"
+    },
+    {
+      "start": 59.68,
+      "duration": 0,
+      "text": "see its left which is two and then it's right which is three that is different"
+    },
+    {
+      "start": 61.509,
+      "duration": 0,
+      "text": "right which is three that is different"
+    },
+    {
+      "start": 61.519,
+      "duration": 0,
+      "text": "right which is three that is different than a depth first search where in a DFS"
+    },
+    {
+      "start": 63.99,
+      "duration": 0,
+      "text": "than a depth first search where in a DFS"
+    },
+    {
+      "start": 64.0,
+      "duration": 0,
+      "text": "than a depth first search where in a DFS we'd likely do something like this where"
+    },
+    {
+      "start": 65.63,
+      "duration": 0,
+      "text": "we'd likely do something like this where"
+    },
+    {
+      "start": 65.64,
+      "duration": 0,
+      "text": "we'd likely do something like this where we started to go down to two and then we"
+    },
+    {
+      "start": 67.51,
+      "duration": 0,
+      "text": "we started to go down to two and then we"
+    },
+    {
+      "start": 67.52,
+      "duration": 0,
+      "text": "we started to go down to two and then we would explore further down this way but"
+    },
+    {
+      "start": 69.63,
+      "duration": 0,
+      "text": "would explore further down this way but"
+    },
+    {
+      "start": 69.64,
+      "duration": 0,
+      "text": "would explore further down this way but that is prioritizing depth AKA going"
+    },
+    {
+      "start": 71.83,
+      "duration": 0,
+      "text": "that is prioritizing depth AKA going"
+    },
+    {
+      "start": 71.84,
+      "duration": 0,
+      "text": "that is prioritizing depth AKA going down the height here we are going to"
+    },
+    {
+      "start": 73.469,
+      "duration": 0,
+      "text": "down the height here we are going to"
+    },
+    {
+      "start": 73.479,
+      "duration": 0,
+      "text": "down the height here we are going to prioritize breadth and so we see here"
+    },
+    {
+      "start": 76.03,
+      "duration": 0,
+      "text": "prioritize breadth and so we see here"
+    },
+    {
+      "start": 76.03999999999999,
+      "duration": 0,
+      "text": "prioritize breadth and so we see here and then we go over here then we'll see"
+    },
+    {
+      "start": 77.87,
+      "duration": 0,
+      "text": "and then we go over here then we'll see"
+    },
+    {
+      "start": 77.88,
+      "duration": 0,
+      "text": "and then we go over here then we'll see here and then we'll see here and then"
+    },
+    {
+      "start": 80.03,
+      "duration": 0,
+      "text": "here and then we'll see here and then"
+    },
+    {
+      "start": 80.03999999999999,
+      "duration": 0,
+      "text": "here and then we'll see here and then we'll see here so the way to implement"
+    },
+    {
+      "start": 81.95,
+      "duration": 0,
+      "text": "we'll see here so the way to implement"
+    },
+    {
+      "start": 81.96000000000001,
+      "duration": 0,
+      "text": "we'll see here so the way to implement this BFS in a tree is by using a q here"
+    },
+    {
+      "start": 85.31,
+      "duration": 0,
+      "text": "this BFS in a tree is by using a q here"
+    },
+    {
+      "start": 85.32,
+      "duration": 0,
+      "text": "this BFS in a tree is by using a q here okay so normally we use a stack or"
+    },
+    {
+      "start": 87.63,
+      "duration": 0,
+      "text": "okay so normally we use a stack or"
+    },
+    {
+      "start": 87.64,
+      "duration": 0,
+      "text": "okay so normally we use a stack or recursion which stack and recursion are"
+    },
+    {
+      "start": 89.63,
+      "duration": 0,
+      "text": "recursion which stack and recursion are"
+    },
+    {
+      "start": 89.64,
+      "duration": 0,
+      "text": "recursion which stack and recursion are the same same thing we have a call stack"
+    },
+    {
+      "start": 91.67,
+      "duration": 0,
+      "text": "the same same thing we have a call stack"
+    },
+    {
+      "start": 91.68,
+      "duration": 0,
+      "text": "the same same thing we have a call stack so really they're doing the same thing"
+    },
+    {
+      "start": 93.27000000000001,
+      "duration": 0,
+      "text": "so really they're doing the same thing"
+    },
+    {
+      "start": 93.28,
+      "duration": 0,
+      "text": "so really they're doing the same thing we would use a q we first put the root"
+    },
+    {
+      "start": 95.63,
+      "duration": 0,
+      "text": "we would use a q we first put the root"
+    },
+    {
+      "start": 95.64,
+      "duration": 0,
+      "text": "we would use a q we first put the root on the Q and so we'd have a Q it's going"
+    },
+    {
+      "start": 98.149,
+      "duration": 0,
+      "text": "on the Q and so we'd have a Q it's going"
+    },
+    {
+      "start": 98.15899999999999,
+      "duration": 0,
+      "text": "on the Q and so we'd have a Q it's going to append on the right side and it's"
+    },
+    {
+      "start": 100.50999999999999,
+      "duration": 0,
+      "text": "to append on the right side and it's"
+    },
+    {
+      "start": 100.52000000000001,
+      "duration": 0,
+      "text": "to append on the right side and it's going to pop from the left side we'll"
+    },
+    {
+      "start": 102.22999999999999,
+      "duration": 0,
+      "text": "going to pop from the left side we'll"
+    },
+    {
+      "start": 102.24000000000001,
+      "duration": 0,
+      "text": "going to pop from the left side we'll see that in a moment so we put the root"
+    },
+    {
+      "start": 104.069,
+      "duration": 0,
+      "text": "see that in a moment so we put the root"
+    },
+    {
+      "start": 104.07900000000001,
+      "duration": 0,
+      "text": "see that in a moment so we put the root on the Q and then we immediately take"
+    },
+    {
+      "start": 105.99000000000001,
+      "duration": 0,
+      "text": "on the Q and then we immediately take"
+    },
+    {
+      "start": 106.0,
+      "duration": 0,
+      "text": "on the Q and then we immediately take that off as we process it now when we're"
+    },
+    {
+      "start": 107.99000000000001,
+      "duration": 0,
+      "text": "that off as we process it now when we're"
+    },
+    {
+      "start": 108.0,
+      "duration": 0,
+      "text": "that off as we process it now when we're processing this one here we'll also keep"
+    },
+    {
+      "start": 110.069,
+      "duration": 0,
+      "text": "processing this one here we'll also keep"
+    },
+    {
+      "start": 110.07900000000001,
+      "duration": 0,
+      "text": "processing this one here we'll also keep track of another variable we'll just"
+    },
+    {
+      "start": 111.83,
+      "duration": 0,
+      "text": "track of another variable we'll just"
+    },
+    {
+      "start": 111.84,
+      "duration": 0,
+      "text": "track of another variable we'll just call it R this is the thing we're going"
+    },
+    {
+      "start": 113.55,
+      "duration": 0,
+      "text": "call it R this is the thing we're going"
+    },
+    {
+      "start": 113.56,
+      "duration": 0,
+      "text": "call it R this is the thing we're going to return so this is going to be a list"
+    },
+    {
+      "start": 116.22999999999999,
+      "duration": 0,
+      "text": "to return so this is going to be a list"
+    },
+    {
+      "start": 116.24000000000001,
+      "duration": 0,
+      "text": "to return so this is going to be a list and for now I'm not going to worry about"
+    },
+    {
+      "start": 117.63,
+      "duration": 0,
+      "text": "and for now I'm not going to worry about"
+    },
+    {
+      "start": 117.64,
+      "duration": 0,
+      "text": "and for now I'm not going to worry about those inner lists we're just going to"
+    },
+    {
+      "start": 119.31,
+      "duration": 0,
+      "text": "those inner lists we're just going to"
+    },
+    {
+      "start": 119.32,
+      "duration": 0,
+      "text": "those inner lists we're just going to keep the order right so we'd put one"
+    },
+    {
+      "start": 121.55,
+      "duration": 0,
+      "text": "keep the order right so we'd put one"
+    },
+    {
+      "start": 121.56,
+      "duration": 0,
+      "text": "keep the order right so we'd put one here because we saw that first and then"
+    },
+    {
+      "start": 123.429,
+      "duration": 0,
+      "text": "here because we saw that first and then"
+    },
+    {
+      "start": 123.439,
+      "duration": 0,
+      "text": "here because we saw that first and then to finish off the processing of this"
+    },
+    {
+      "start": 125.109,
+      "duration": 0,
+      "text": "to finish off the processing of this"
+    },
+    {
+      "start": 125.119,
+      "duration": 0,
+      "text": "to finish off the processing of this node we need to queue up its neighbors"
+    },
+    {
+      "start": 127.27,
+      "duration": 0,
+      "text": "node we need to queue up its neighbors"
+    },
+    {
+      "start": 127.28,
+      "duration": 0,
+      "text": "node we need to queue up its neighbors and I'm saying neighbors now cuz I'm"
+    },
+    {
+      "start": 128.83,
+      "duration": 0,
+      "text": "and I'm saying neighbors now cuz I'm"
+    },
+    {
+      "start": 128.84,
+      "duration": 0,
+      "text": "and I'm saying neighbors now cuz I'm thinking about this as a graph a tree is"
+    },
+    {
+      "start": 131.22899999999998,
+      "duration": 0,
+      "text": "thinking about this as a graph a tree is"
+    },
+    {
+      "start": 131.239,
+      "duration": 0,
+      "text": "thinking about this as a graph a tree is a graph and if you haven't done graphs"
+    },
+    {
+      "start": 133.07,
+      "duration": 0,
+      "text": "a graph and if you haven't done graphs"
+    },
+    {
+      "start": 133.08,
+      "duration": 0,
+      "text": "a graph and if you haven't done graphs that's totally okay but this thing has"
+    },
+    {
+      "start": 135.03,
+      "duration": 0,
+      "text": "that's totally okay but this thing has"
+    },
+    {
+      "start": 135.04,
+      "duration": 0,
+      "text": "that's totally okay but this thing has neighbors it has a left neighbor and it"
+    },
+    {
+      "start": 137.22899999999998,
+      "duration": 0,
+      "text": "neighbors it has a left neighbor and it"
+    },
+    {
+      "start": 137.239,
+      "duration": 0,
+      "text": "neighbors it has a left neighbor and it has a right neighbor so it has a left"
+    },
+    {
+      "start": 139.82999999999998,
+      "duration": 0,
+      "text": "has a right neighbor so it has a left"
+    },
+    {
+      "start": 139.84,
+      "duration": 0,
+      "text": "has a right neighbor so it has a left since it has a left we are going to"
+    },
+    {
+      "start": 141.91,
+      "duration": 0,
+      "text": "since it has a left we are going to"
+    },
+    {
+      "start": 141.92000000000002,
+      "duration": 0,
+      "text": "since it has a left we are going to append that to the queue to use it next"
+    },
+    {
+      "start": 144.11,
+      "duration": 0,
+      "text": "append that to the queue to use it next"
+    },
+    {
+      "start": 144.12,
+      "duration": 0,
+      "text": "append that to the queue to use it next now does it have a right yes it does"
+    },
+    {
+      "start": 146.11,
+      "duration": 0,
+      "text": "now does it have a right yes it does"
+    },
+    {
+      "start": 146.12,
+      "duration": 0,
+      "text": "now does it have a right yes it does we're going to put that Noe on the que"
+    },
+    {
+      "start": 148.07,
+      "duration": 0,
+      "text": "we're going to put that Noe on the que"
+    },
+    {
+      "start": 148.07999999999998,
+      "duration": 0,
+      "text": "we're going to put that Noe on the que and by the way over here in our Q these"
+    },
+    {
+      "start": 150.47,
+      "duration": 0,
+      "text": "and by the way over here in our Q these"
+    },
+    {
+      "start": 150.48,
+      "duration": 0,
+      "text": "and by the way over here in our Q these are actually node references here so you"
+    },
+    {
+      "start": 152.589,
+      "duration": 0,
+      "text": "are actually node references here so you"
+    },
+    {
+      "start": 152.599,
+      "duration": 0,
+      "text": "are actually node references here so you could picture these more as like it's"
+    },
+    {
+      "start": 154.309,
+      "duration": 0,
+      "text": "could picture these more as like it's"
+    },
+    {
+      "start": 154.31900000000002,
+      "duration": 0,
+      "text": "could picture these more as like it's the reference to these nodes not the"
+    },
+    {
+      "start": 156.39,
+      "duration": 0,
+      "text": "the reference to these nodes not the"
+    },
+    {
+      "start": 156.4,
+      "duration": 0,
+      "text": "the reference to these nodes not the number over here we just want the number"
+    },
+    {
+      "start": 158.71,
+      "duration": 0,
+      "text": "number over here we just want the number"
+    },
+    {
+      "start": 158.72,
+      "duration": 0,
+      "text": "number over here we just want the number because we're returning that over here"
+    },
+    {
+      "start": 160.50900000000001,
+      "duration": 0,
+      "text": "because we're returning that over here"
+    },
+    {
+      "start": 160.519,
+      "duration": 0,
+      "text": "because we're returning that over here we'd want the actual node references so"
+    },
+    {
+      "start": 162.589,
+      "duration": 0,
+      "text": "we'd want the actual node references so"
+    },
+    {
+      "start": 162.599,
+      "duration": 0,
+      "text": "we'd want the actual node references so we can work with those nodes but I'm not"
+    },
+    {
+      "start": 164.149,
+      "duration": 0,
+      "text": "we can work with those nodes but I'm not"
+    },
+    {
+      "start": 164.159,
+      "duration": 0,
+      "text": "we can work with those nodes but I'm not going to keep the circles just know"
+    },
+    {
+      "start": 165.55,
+      "duration": 0,
+      "text": "going to keep the circles just know"
+    },
+    {
+      "start": 165.56,
+      "duration": 0,
+      "text": "going to keep the circles just know these are the references now since this"
+    },
+    {
+      "start": 167.27,
+      "duration": 0,
+      "text": "these are the references now since this"
+    },
+    {
+      "start": 167.28,
+      "duration": 0,
+      "text": "these are the references now since this is a q we are going to pop from the left"
+    },
+    {
+      "start": 170.149,
+      "duration": 0,
+      "text": "is a q we are going to pop from the left"
+    },
+    {
+      "start": 170.159,
+      "duration": 0,
+      "text": "is a q we are going to pop from the left so we do that there's actually a way to"
+    },
+    {
+      "start": 171.91,
+      "duration": 0,
+      "text": "so we do that there's actually a way to"
+    },
+    {
+      "start": 171.92000000000002,
+      "duration": 0,
+      "text": "so we do that there's actually a way to do that in O of one time as long as you"
+    },
+    {
+      "start": 174.47,
+      "duration": 0,
+      "text": "do that in O of one time as long as you"
+    },
+    {
+      "start": 174.48,
+      "duration": 0,
+      "text": "do that in O of one time as long as you use a dedicated object for that that's"
+    },
+    {
+      "start": 176.63,
+      "duration": 0,
+      "text": "use a dedicated object for that that's"
+    },
+    {
+      "start": 176.64,
+      "duration": 0,
+      "text": "use a dedicated object for that that's usually implemented as a linked list you"
+    },
+    {
+      "start": 178.75,
+      "duration": 0,
+      "text": "usually implemented as a linked list you"
+    },
+    {
+      "start": 178.76,
+      "duration": 0,
+      "text": "usually implemented as a linked list you can do that in o one we're actually"
+    },
+    {
+      "start": 180.509,
+      "duration": 0,
+      "text": "can do that in o one we're actually"
+    },
+    {
+      "start": 180.519,
+      "duration": 0,
+      "text": "can do that in o one we're actually going to use the DQ object in Python for"
+    },
+    {
+      "start": 183.309,
+      "duration": 0,
+      "text": "going to use the DQ object in Python for"
+    },
+    {
+      "start": 183.319,
+      "duration": 0,
+      "text": "going to use the DQ object in Python for that but we popped that two there and so"
+    },
+    {
+      "start": 185.50900000000001,
+      "duration": 0,
+      "text": "that but we popped that two there and so"
+    },
+    {
+      "start": 185.519,
+      "duration": 0,
+      "text": "that but we popped that two there and so that's what we are processing next so we"
+    },
+    {
+      "start": 187.43,
+      "duration": 0,
+      "text": "that's what we are processing next so we"
+    },
+    {
+      "start": 187.44,
+      "duration": 0,
+      "text": "that's what we are processing next so we process this node here and we are going"
+    },
+    {
+      "start": 189.309,
+      "duration": 0,
+      "text": "process this node here and we are going"
+    },
+    {
+      "start": 189.319,
+      "duration": 0,
+      "text": "process this node here and we are going to immediately add it to our return list"
+    },
+    {
+      "start": 191.789,
+      "duration": 0,
+      "text": "to immediately add it to our return list"
+    },
+    {
+      "start": 191.799,
+      "duration": 0,
+      "text": "to immediately add it to our return list now if this node has a left we'd want to"
+    },
+    {
+      "start": 193.71,
+      "duration": 0,
+      "text": "now if this node has a left we'd want to"
+    },
+    {
+      "start": 193.72,
+      "duration": 0,
+      "text": "now if this node has a left we'd want to cue that up but it doesn't if this node"
+    },
+    {
+      "start": 195.869,
+      "duration": 0,
+      "text": "cue that up but it doesn't if this node"
+    },
+    {
+      "start": 195.879,
+      "duration": 0,
+      "text": "cue that up but it doesn't if this node has a right we'd want to queue it up it"
+    },
+    {
+      "start": 197.99,
+      "duration": 0,
+      "text": "has a right we'd want to queue it up it"
+    },
+    {
+      "start": 198.0,
+      "duration": 0,
+      "text": "has a right we'd want to queue it up it does so we actually add that to our Quee"
+    },
+    {
+      "start": 200.39,
+      "duration": 0,
+      "text": "does so we actually add that to our Quee"
+    },
+    {
+      "start": 200.4,
+      "duration": 0,
+      "text": "does so we actually add that to our Quee here and now we need to process the next"
+    },
+    {
+      "start": 202.869,
+      "duration": 0,
+      "text": "here and now we need to process the next"
+    },
+    {
+      "start": 202.879,
+      "duration": 0,
+      "text": "here and now we need to process the next thing and it's going to pop from the"
+    },
+    {
+      "start": 204.99,
+      "duration": 0,
+      "text": "thing and it's going to pop from the"
+    },
+    {
+      "start": 205.0,
+      "duration": 0,
+      "text": "thing and it's going to pop from the left so we take this one out so that is"
+    },
+    {
+      "start": 207.789,
+      "duration": 0,
+      "text": "left so we take this one out so that is"
+    },
+    {
+      "start": 207.799,
+      "duration": 0,
+      "text": "left so we take this one out so that is what forces the level order traversal or"
+    },
+    {
+      "start": 210.75,
+      "duration": 0,
+      "text": "what forces the level order traversal or"
+    },
+    {
+      "start": 210.76,
+      "duration": 0,
+      "text": "what forces the level order traversal or otherwise known as a breath first search"
+    },
+    {
+      "start": 212.869,
+      "duration": 0,
+      "text": "otherwise known as a breath first search"
+    },
+    {
+      "start": 212.879,
+      "duration": 0,
+      "text": "otherwise known as a breath first search we just force to go this way exploring"
+    },
+    {
+      "start": 215.429,
+      "duration": 0,
+      "text": "we just force to go this way exploring"
+    },
+    {
+      "start": 215.439,
+      "duration": 0,
+      "text": "we just force to go this way exploring the bread first using a q so it's the"
+    },
+    {
+      "start": 218.03,
+      "duration": 0,
+      "text": "the bread first using a q so it's the"
+    },
+    {
+      "start": 218.04,
+      "duration": 0,
+      "text": "the bread first using a q so it's the que that's getting this done okay so I'm"
+    },
+    {
+      "start": 219.75,
+      "duration": 0,
+      "text": "que that's getting this done okay so I'm"
+    },
+    {
+      "start": 219.76,
+      "duration": 0,
+      "text": "que that's getting this done okay so I'm just going to do this quickly I think"
+    },
+    {
+      "start": 221.03,
+      "duration": 0,
+      "text": "just going to do this quickly I think"
+    },
+    {
+      "start": 221.04,
+      "duration": 0,
+      "text": "just going to do this quickly I think you get the idea here we have the three"
+    },
+    {
+      "start": 223.19,
+      "duration": 0,
+      "text": "you get the idea here we have the three"
+    },
+    {
+      "start": 223.2,
+      "duration": 0,
+      "text": "you get the idea here we have the three we're going to process that by putting"
+    },
+    {
+      "start": 225.07,
+      "duration": 0,
+      "text": "we're going to process that by putting"
+    },
+    {
+      "start": 225.07999999999998,
+      "duration": 0,
+      "text": "we're going to process that by putting it over here in our return we're going"
+    },
+    {
+      "start": 226.99,
+      "duration": 0,
+      "text": "it over here in our return we're going"
+    },
+    {
+      "start": 227.0,
+      "duration": 0,
+      "text": "it over here in our return we're going to queue up its neighbors whatever it"
+    },
+    {
+      "start": 228.869,
+      "duration": 0,
+      "text": "to queue up its neighbors whatever it"
+    },
+    {
+      "start": 228.879,
+      "duration": 0,
+      "text": "to queue up its neighbors whatever it has it has the five and so we're going"
+    },
+    {
+      "start": 230.99,
+      "duration": 0,
+      "text": "has it has the five and so we're going"
+    },
+    {
+      "start": 231.0,
+      "duration": 0,
+      "text": "has it has the five and so we're going to queue up the five we're going to"
+    },
+    {
+      "start": 233.11,
+      "duration": 0,
+      "text": "to queue up the five we're going to"
+    },
+    {
+      "start": 233.12,
+      "duration": 0,
+      "text": "to queue up the five we're going to process the four next that's going to"
+    },
+    {
+      "start": 235.03,
+      "duration": 0,
+      "text": "process the four next that's going to"
+    },
+    {
+      "start": 235.04,
+      "duration": 0,
+      "text": "process the four next that's going to put a four over here and it doesn't have"
+    },
+    {
+      "start": 237.589,
+      "duration": 0,
+      "text": "put a four over here and it doesn't have"
+    },
+    {
+      "start": 237.599,
+      "duration": 0,
+      "text": "put a four over here and it doesn't have anything so it's not going to queue"
+    },
+    {
+      "start": 239.27,
+      "duration": 0,
+      "text": "anything so it's not going to queue"
+    },
+    {
+      "start": 239.28,
+      "duration": 0,
+      "text": "anything so it's not going to queue anything up over here we go over to the"
+    },
+    {
+      "start": 241.509,
+      "duration": 0,
+      "text": "anything up over here we go over to the"
+    },
+    {
+      "start": 241.519,
+      "duration": 0,
+      "text": "anything up over here we go over to the five because we process the next node"
+    },
+    {
+      "start": 243.91,
+      "duration": 0,
+      "text": "five because we process the next node"
+    },
+    {
+      "start": 243.92,
+      "duration": 0,
+      "text": "five because we process the next node here it has no neighbors as well so all"
+    },
+    {
+      "start": 246.27,
+      "duration": 0,
+      "text": "here it has no neighbors as well so all"
+    },
+    {
+      "start": 246.28,
+      "duration": 0,
+      "text": "here it has no neighbors as well so all we do is we have this list of stuff and"
+    },
+    {
+      "start": 248.50900000000001,
+      "duration": 0,
+      "text": "we do is we have this list of stuff and"
+    },
+    {
+      "start": 248.519,
+      "duration": 0,
+      "text": "we do is we have this list of stuff and we'd end up doing this we' do this Loop"
+    },
+    {
+      "start": 250.83,
+      "duration": 0,
+      "text": "we'd end up doing this we' do this Loop"
+    },
+    {
+      "start": 250.84,
+      "duration": 0,
+      "text": "we'd end up doing this we' do this Loop basically of what we've been doing we do"
+    },
+    {
+      "start": 252.75,
+      "duration": 0,
+      "text": "basically of what we've been doing we do"
+    },
+    {
+      "start": 252.76,
+      "duration": 0,
+      "text": "basically of what we've been doing we do that while we have a que and you can"
+    },
+    {
+      "start": 254.67,
+      "duration": 0,
+      "text": "that while we have a que and you can"
+    },
+    {
+      "start": 254.68,
+      "duration": 0,
+      "text": "that while we have a que and you can actually write that in most languages"
+    },
+    {
+      "start": 256.55,
+      "duration": 0,
+      "text": "actually write that in most languages"
+    },
+    {
+      "start": 256.56,
+      "duration": 0,
+      "text": "actually write that in most languages while we have a queue meaning while the"
+    },
+    {
+      "start": 258.189,
+      "duration": 0,
+      "text": "while we have a queue meaning while the"
+    },
+    {
+      "start": 258.199,
+      "duration": 0,
+      "text": "while we have a queue meaning while the queue is not empty this is the stuff"
+    },
+    {
+      "start": 260.03,
+      "duration": 0,
+      "text": "queue is not empty this is the stuff"
+    },
+    {
+      "start": 260.04,
+      "duration": 0,
+      "text": "queue is not empty this is the stuff that we're going to do and so this will"
+    },
+    {
+      "start": 261.83,
+      "duration": 0,
+      "text": "that we're going to do and so this will"
+    },
+    {
+      "start": 261.84,
+      "duration": 0,
+      "text": "that we're going to do and so this will finish this Loop will finish when we run"
+    },
+    {
+      "start": 263.99,
+      "duration": 0,
+      "text": "finish this Loop will finish when we run"
+    },
+    {
+      "start": 264.0,
+      "duration": 0,
+      "text": "finish this Loop will finish when we run out of elements as in when we Traverse"
+    },
+    {
+      "start": 266.07,
+      "duration": 0,
+      "text": "out of elements as in when we Traverse"
+    },
+    {
+      "start": 266.08,
+      "duration": 0,
+      "text": "out of elements as in when we Traverse the whole tree because we didn't cue"
+    },
+    {
+      "start": 267.95,
+      "duration": 0,
+      "text": "the whole tree because we didn't cue"
+    },
+    {
+      "start": 267.96,
+      "duration": 0,
+      "text": "the whole tree because we didn't cue anything else up so now we are complete"
+    },
+    {
+      "start": 270.11,
+      "duration": 0,
+      "text": "anything else up so now we are complete"
+    },
+    {
+      "start": 270.12,
+      "duration": 0,
+      "text": "anything else up so now we are complete so we'd be able to return this list"
+    },
+    {
+      "start": 272.07,
+      "duration": 0,
+      "text": "so we'd be able to return this list"
+    },
+    {
+      "start": 272.08,
+      "duration": 0,
+      "text": "so we'd be able to return this list right here now this is 99% of the way"
+    },
+    {
+      "start": 274.51,
+      "duration": 0,
+      "text": "right here now this is 99% of the way"
+    },
+    {
+      "start": 274.52,
+      "duration": 0,
+      "text": "right here now this is 99% of the way there but this isn't quite what the"
+    },
+    {
+      "start": 276.39,
+      "duration": 0,
+      "text": "there but this isn't quite what the"
+    },
+    {
+      "start": 276.4,
+      "duration": 0,
+      "text": "there but this isn't quite what the answer was looking for it actually would"
+    },
+    {
+      "start": 278.189,
+      "duration": 0,
+      "text": "answer was looking for it actually would"
+    },
+    {
+      "start": 278.199,
+      "duration": 0,
+      "text": "answer was looking for it actually would have been looking for this here so these"
+    },
+    {
+      "start": 280.55,
+      "duration": 0,
+      "text": "have been looking for this here so these"
+    },
+    {
+      "start": 280.56,
+      "duration": 0,
+      "text": "have been looking for this here so these are going to be inner lists so it"
+    },
+    {
+      "start": 283.11,
+      "duration": 0,
+      "text": "are going to be inner lists so it"
+    },
+    {
+      "start": 283.12,
+      "duration": 0,
+      "text": "are going to be inner lists so it actually wanted it to look like this the"
+    },
+    {
+      "start": 285.15,
+      "duration": 0,
+      "text": "actually wanted it to look like this the"
+    },
+    {
+      "start": 285.15999999999997,
+      "duration": 0,
+      "text": "actually wanted it to look like this the list of one the list of two three the"
+    },
+    {
+      "start": 286.99,
+      "duration": 0,
+      "text": "list of one the list of two three the"
+    },
+    {
+      "start": 287.0,
+      "duration": 0,
+      "text": "list of one the list of two three the list of four five here so it's doing it"
+    },
+    {
+      "start": 288.79,
+      "duration": 0,
+      "text": "list of four five here so it's doing it"
+    },
+    {
+      "start": 288.8,
+      "duration": 0,
+      "text": "list of four five here so it's doing it level by level it wants those separated"
+    },
+    {
+      "start": 290.749,
+      "duration": 0,
+      "text": "level by level it wants those separated"
+    },
+    {
+      "start": 290.759,
+      "duration": 0,
+      "text": "level by level it wants those separated by the list now it's not really worth"
+    },
+    {
+      "start": 292.629,
+      "duration": 0,
+      "text": "by the list now it's not really worth"
+    },
+    {
+      "start": 292.639,
+      "duration": 0,
+      "text": "by the list now it's not really worth explaining this in the visualization I"
+    },
+    {
+      "start": 294.469,
+      "duration": 0,
+      "text": "explaining this in the visualization I"
+    },
+    {
+      "start": 294.479,
+      "duration": 0,
+      "text": "explaining this in the visualization I think it's better to show that in the"
+    },
+    {
+      "start": 295.71,
+      "duration": 0,
+      "text": "think it's better to show that in the"
+    },
+    {
+      "start": 295.72,
+      "duration": 0,
+      "text": "think it's better to show that in the code so we're good to go so firstly if"
+    },
+    {
+      "start": 297.749,
+      "duration": 0,
+      "text": "code so we're good to go so firstly if"
+    },
+    {
+      "start": 297.759,
+      "duration": 0,
+      "text": "code so we're good to go so firstly if the root is none so if we were given an"
+    },
+    {
+      "start": 300.39,
+      "duration": 0,
+      "text": "the root is none so if we were given an"
+    },
+    {
+      "start": 300.4,
+      "duration": 0,
+      "text": "the root is none so if we were given an empty route here this is simply for just"
+    },
+    {
+      "start": 302.79,
+      "duration": 0,
+      "text": "empty route here this is simply for just"
+    },
+    {
+      "start": 302.8,
+      "duration": 0,
+      "text": "empty route here this is simply for just the one base case of if we were given a"
+    },
+    {
+      "start": 305.469,
+      "duration": 0,
+      "text": "the one base case of if we were given a"
+    },
+    {
+      "start": 305.479,
+      "duration": 0,
+      "text": "the one base case of if we were given a basically a tree with no nodes because"
+    },
+    {
+      "start": 307.23,
+      "duration": 0,
+      "text": "basically a tree with no nodes because"
+    },
+    {
+      "start": 307.24,
+      "duration": 0,
+      "text": "basically a tree with no nodes because that's allowed if that is the case you'd"
+    },
+    {
+      "start": 308.99,
+      "duration": 0,
+      "text": "that's allowed if that is the case you'd"
+    },
+    {
+      "start": 309.0,
+      "duration": 0,
+      "text": "that's allowed if that is the case you'd want to return none now to use a q you'd"
+    },
+    {
+      "start": 311.51,
+      "duration": 0,
+      "text": "want to return none now to use a q you'd"
+    },
+    {
+      "start": 311.52,
+      "duration": 0,
+      "text": "want to return none now to use a q you'd want to use Q is equal to a DQ watch the"
+    },
+    {
+      "start": 314.95,
+      "duration": 0,
+      "text": "want to use Q is equal to a DQ watch the"
+    },
+    {
+      "start": 314.96,
+      "duration": 0,
+      "text": "want to use Q is equal to a DQ watch the spelling it's very particular this DQ is"
+    },
+    {
+      "start": 317.39,
+      "duration": 0,
+      "text": "spelling it's very particular this DQ is"
+    },
+    {
+      "start": 317.4,
+      "duration": 0,
+      "text": "spelling it's very particular this DQ is coming from collections we'll import DQ"
+    },
+    {
+      "start": 320.629,
+      "duration": 0,
+      "text": "coming from collections we'll import DQ"
+    },
+    {
+      "start": 320.639,
+      "duration": 0,
+      "text": "coming from collections we'll import DQ okay so it's from that so now we are"
+    },
+    {
+      "start": 322.59,
+      "duration": 0,
+      "text": "okay so it's from that so now we are"
+    },
+    {
+      "start": 322.6,
+      "duration": 0,
+      "text": "okay so it's from that so now we are able to use it here technically in the"
+    },
+    {
+      "start": 324.15,
+      "duration": 0,
+      "text": "able to use it here technically in the"
+    },
+    {
+      "start": 324.16,
+      "duration": 0,
+      "text": "able to use it here technically in the elite code environment you wouldn't have"
+    },
+    {
+      "start": 325.71,
+      "duration": 0,
+      "text": "elite code environment you wouldn't have"
+    },
+    {
+      "start": 325.72,
+      "duration": 0,
+      "text": "elite code environment you wouldn't have to import it but if you're in your own"
+    },
+    {
+      "start": 327.51,
+      "duration": 0,
+      "text": "to import it but if you're in your own"
+    },
+    {
+      "start": 327.52,
+      "duration": 0,
+      "text": "to import it but if you're in your own python environment or you're in a coding"
+    },
+    {
+      "start": 329.23,
+      "duration": 0,
+      "text": "python environment or you're in a coding"
+    },
+    {
+      "start": 329.24,
+      "duration": 0,
+      "text": "python environment or you're in a coding interview you would definitely want to"
+    },
+    {
+      "start": 330.87,
+      "duration": 0,
+      "text": "interview you would definitely want to"
+    },
+    {
+      "start": 330.88,
+      "duration": 0,
+      "text": "interview you would definitely want to show where you're importing it okay so"
+    },
+    {
+      "start": 332.83,
+      "duration": 0,
+      "text": "show where you're importing it okay so"
+    },
+    {
+      "start": 332.84000000000003,
+      "duration": 0,
+      "text": "show where you're importing it okay so we would want to do a q. append the root"
+    },
+    {
+      "start": 336.59000000000003,
+      "duration": 0,
+      "text": "we would want to do a q. append the root"
+    },
+    {
+      "start": 336.6,
+      "duration": 0,
+      "text": "we would want to do a q. append the root so we will start by just putting the"
+    },
+    {
+      "start": 338.39,
+      "duration": 0,
+      "text": "so we will start by just putting the"
+    },
+    {
+      "start": 338.4,
+      "duration": 0,
+      "text": "so we will start by just putting the root on there and we know the root is a"
+    },
+    {
+      "start": 340.43,
+      "duration": 0,
+      "text": "root on there and we know the root is a"
+    },
+    {
+      "start": 340.44,
+      "duration": 0,
+      "text": "root on there and we know the root is a valid node because it's not none we"
+    },
+    {
+      "start": 342.55,
+      "duration": 0,
+      "text": "valid node because it's not none we"
+    },
+    {
+      "start": 342.56,
+      "duration": 0,
+      "text": "valid node because it's not none we already checked that so then we are also"
+    },
+    {
+      "start": 344.39,
+      "duration": 0,
+      "text": "already checked that so then we are also"
+    },
+    {
+      "start": 344.4,
+      "duration": 0,
+      "text": "already checked that so then we are also going to get our answer array this is"
+    },
+    {
+      "start": 346.59000000000003,
+      "duration": 0,
+      "text": "going to get our answer array this is"
+    },
+    {
+      "start": 346.6,
+      "duration": 0,
+      "text": "going to get our answer array this is the thing I called it R in the"
+    },
+    {
+      "start": 348.23,
+      "duration": 0,
+      "text": "the thing I called it R in the"
+    },
+    {
+      "start": 348.24,
+      "duration": 0,
+      "text": "the thing I called it R in the visualization but here we're going to"
+    },
+    {
+      "start": 349.71,
+      "duration": 0,
+      "text": "visualization but here we're going to"
+    },
+    {
+      "start": 349.72,
+      "duration": 0,
+      "text": "visualization but here we're going to call it answer now we have while we have"
+    },
+    {
+      "start": 351.749,
+      "duration": 0,
+      "text": "call it answer now we have while we have"
+    },
+    {
+      "start": 351.759,
+      "duration": 0,
+      "text": "call it answer now we have while we have a Q so this is going to run while our Q"
+    },
+    {
+      "start": 354.35,
+      "duration": 0,
+      "text": "a Q so this is going to run while our Q"
+    },
+    {
+      "start": 354.36,
+      "duration": 0,
+      "text": "a Q so this is going to run while our Q is not empty here so we are going to"
+    },
+    {
+      "start": 356.71,
+      "duration": 0,
+      "text": "is not empty here so we are going to"
+    },
+    {
+      "start": 356.72,
+      "duration": 0,
+      "text": "is not empty here so we are going to first establish our level so the level"
+    },
+    {
+      "start": 359.39,
+      "duration": 0,
+      "text": "first establish our level so the level"
+    },
+    {
+      "start": 359.4,
+      "duration": 0,
+      "text": "first establish our level so the level is going to be our inner list here so we"
+    },
+    {
+      "start": 361.95,
+      "duration": 0,
+      "text": "is going to be our inner list here so we"
+    },
+    {
+      "start": 361.96,
+      "duration": 0,
+      "text": "is going to be our inner list here so we need to have these inner lists here"
+    },
+    {
+      "start": 363.71,
+      "duration": 0,
+      "text": "need to have these inner lists here"
+    },
+    {
+      "start": 363.72,
+      "duration": 0,
+      "text": "need to have these inner lists here we're going to build up level and then"
+    },
+    {
+      "start": 365.35,
+      "duration": 0,
+      "text": "we're going to build up level and then"
+    },
+    {
+      "start": 365.36,
+      "duration": 0,
+      "text": "we're going to build up level and then we'll end up appending level to the"
+    },
+    {
+      "start": 367.589,
+      "duration": 0,
+      "text": "we'll end up appending level to the"
+    },
+    {
+      "start": 367.599,
+      "duration": 0,
+      "text": "we'll end up appending level to the answer array so that answer is a list of"
+    },
+    {
+      "start": 369.79,
+      "duration": 0,
+      "text": "answer array so that answer is a list of"
+    },
+    {
+      "start": 369.8,
+      "duration": 0,
+      "text": "answer array so that answer is a list of lists and now the clever part is to get"
+    },
+    {
+      "start": 371.83,
+      "duration": 0,
+      "text": "lists and now the clever part is to get"
+    },
+    {
+      "start": 371.84,
+      "duration": 0,
+      "text": "lists and now the clever part is to get n is equal to the length of the Q so n"
+    },
+    {
+      "start": 374.909,
+      "duration": 0,
+      "text": "n is equal to the length of the Q so n"
+    },
+    {
+      "start": 374.919,
+      "duration": 0,
+      "text": "n is equal to the length of the Q so n is the length of the upcoming level so"
+    },
+    {
+      "start": 377.51,
+      "duration": 0,
+      "text": "is the length of the upcoming level so"
+    },
+    {
+      "start": 377.52,
+      "duration": 0,
+      "text": "is the length of the upcoming level so at the first iteration n is going to be"
+    },
+    {
+      "start": 379.629,
+      "duration": 0,
+      "text": "at the first iteration n is going to be"
+    },
+    {
+      "start": 379.639,
+      "duration": 0,
+      "text": "at the first iteration n is going to be one because we see that the root has"
+    },
+    {
+      "start": 381.629,
+      "duration": 0,
+      "text": "one because we see that the root has"
+    },
+    {
+      "start": 381.639,
+      "duration": 0,
+      "text": "one because we see that the root has been queed up there n would be two the"
+    },
+    {
+      "start": 383.99,
+      "duration": 0,
+      "text": "been queed up there n would be two the"
+    },
+    {
+      "start": 384.0,
+      "duration": 0,
+      "text": "been queed up there n would be two the second time here because there's two"
+    },
+    {
+      "start": 385.909,
+      "duration": 0,
+      "text": "second time here because there's two"
+    },
+    {
+      "start": 385.919,
+      "duration": 0,
+      "text": "second time here because there's two nodes that will be there after"
+    },
+    {
+      "start": 387.67,
+      "duration": 0,
+      "text": "nodes that will be there after"
+    },
+    {
+      "start": 387.68,
+      "duration": 0,
+      "text": "nodes that will be there after processing the first level and then"
+    },
+    {
+      "start": 389.189,
+      "duration": 0,
+      "text": "processing the first level and then"
+    },
+    {
+      "start": 389.199,
+      "duration": 0,
+      "text": "processing the first level and then after the Next Level it'll have"
+    },
+    {
+      "start": 390.67,
+      "duration": 0,
+      "text": "after the Next Level it'll have"
+    },
+    {
+      "start": 390.68,
+      "duration": 0,
+      "text": "after the Next Level it'll have processed everything so don't worry if"
+    },
+    {
+      "start": 392.15,
+      "duration": 0,
+      "text": "processed everything so don't worry if"
+    },
+    {
+      "start": 392.15999999999997,
+      "duration": 0,
+      "text": "processed everything so don't worry if that doesn't make sense yet it will in a"
+    },
+    {
+      "start": 393.87,
+      "duration": 0,
+      "text": "that doesn't make sense yet it will in a"
+    },
+    {
+      "start": 393.88,
+      "duration": 0,
+      "text": "that doesn't make sense yet it will in a moment so then we can do for I in the"
+    },
+    {
+      "start": 396.189,
+      "duration": 0,
+      "text": "moment so then we can do for I in the"
+    },
+    {
+      "start": 396.199,
+      "duration": 0,
+      "text": "moment so then we can do for I in the range of n here so we want this to run"
+    },
+    {
+      "start": 398.83,
+      "duration": 0,
+      "text": "range of n here so we want this to run"
+    },
+    {
+      "start": 398.84000000000003,
+      "duration": 0,
+      "text": "range of n here so we want this to run end times and we don't even really need"
+    },
+    {
+      "start": 400.55,
+      "duration": 0,
+      "text": "end times and we don't even really need"
+    },
+    {
+      "start": 400.56,
+      "duration": 0,
+      "text": "end times and we don't even really need the index here we're purposely just"
+    },
+    {
+      "start": 402.189,
+      "duration": 0,
+      "text": "the index here we're purposely just"
+    },
+    {
+      "start": 402.199,
+      "duration": 0,
+      "text": "the index here we're purposely just running this end times we'll completely"
+    },
+    {
+      "start": 404.39,
+      "duration": 0,
+      "text": "running this end times we'll completely"
+    },
+    {
+      "start": 404.4,
+      "duration": 0,
+      "text": "running this end times we'll completely have finished the current level because"
+    },
+    {
+      "start": 405.99,
+      "duration": 0,
+      "text": "have finished the current level because"
+    },
+    {
+      "start": 406.0,
+      "duration": 0,
+      "text": "have finished the current level because if n is equal to 1 well then this is"
+    },
+    {
+      "start": 408.029,
+      "duration": 0,
+      "text": "if n is equal to 1 well then this is"
+    },
+    {
+      "start": 408.039,
+      "duration": 0,
+      "text": "if n is equal to 1 well then this is going to run once so after this for Loop"
+    },
+    {
+      "start": 410.35,
+      "duration": 0,
+      "text": "going to run once so after this for Loop"
+    },
+    {
+      "start": 410.36,
+      "duration": 0,
+      "text": "going to run once so after this for Loop completes we know we've done the first"
+    },
+    {
+      "start": 412.029,
+      "duration": 0,
+      "text": "completes we know we've done the first"
+    },
+    {
+      "start": 412.039,
+      "duration": 0,
+      "text": "completes we know we've done the first level the second time it'll run twice"
+    },
+    {
+      "start": 414.30899999999997,
+      "duration": 0,
+      "text": "level the second time it'll run twice"
+    },
+    {
+      "start": 414.319,
+      "duration": 0,
+      "text": "level the second time it'll run twice because n will be two and so after we"
+    },
+    {
+      "start": 416.27,
+      "duration": 0,
+      "text": "because n will be two and so after we"
+    },
+    {
+      "start": 416.28,
+      "duration": 0,
+      "text": "because n will be two and so after we run it twice we know that we've"
+    },
+    {
+      "start": 417.71,
+      "duration": 0,
+      "text": "run it twice we know that we've"
+    },
+    {
+      "start": 417.72,
+      "duration": 0,
+      "text": "run it twice we know that we've processed the second level and so on so"
+    },
+    {
+      "start": 419.71,
+      "duration": 0,
+      "text": "processed the second level and so on so"
+    },
+    {
+      "start": 419.72,
+      "duration": 0,
+      "text": "processed the second level and so on so this four Loop is going to process one"
+    },
+    {
+      "start": 422.07,
+      "duration": 0,
+      "text": "this four Loop is going to process one"
+    },
+    {
+      "start": 422.08,
+      "duration": 0,
+      "text": "this four Loop is going to process one level hence at the end of this our level"
+    },
+    {
+      "start": 424.71,
+      "duration": 0,
+      "text": "level hence at the end of this our level"
+    },
+    {
+      "start": 424.72,
+      "duration": 0,
+      "text": "level hence at the end of this our level array is going to be built up so we'll"
+    },
+    {
+      "start": 426.869,
+      "duration": 0,
+      "text": "array is going to be built up so we'll"
+    },
+    {
+      "start": 426.879,
+      "duration": 0,
+      "text": "array is going to be built up so we'll get node is equal to q.p left so this is"
+    },
+    {
+      "start": 430.55,
+      "duration": 0,
+      "text": "get node is equal to q.p left so this is"
+    },
+    {
+      "start": 430.56,
+      "duration": 0,
+      "text": "get node is equal to q.p left so this is a DQ function here where we pop from the"
+    },
+    {
+      "start": 432.909,
+      "duration": 0,
+      "text": "a DQ function here where we pop from the"
+    },
+    {
+      "start": 432.919,
+      "duration": 0,
+      "text": "a DQ function here where we pop from the left normally on an array if you just"
+    },
+    {
+      "start": 434.869,
+      "duration": 0,
+      "text": "left normally on an array if you just"
+    },
+    {
+      "start": 434.879,
+      "duration": 0,
+      "text": "left normally on an array if you just call pop that is kind of an assumed"
+    },
+    {
+      "start": 436.71,
+      "duration": 0,
+      "text": "call pop that is kind of an assumed"
+    },
+    {
+      "start": 436.72,
+      "duration": 0,
+      "text": "call pop that is kind of an assumed popping from the right that would be a"
+    },
+    {
+      "start": 438.309,
+      "duration": 0,
+      "text": "popping from the right that would be a"
+    },
+    {
+      "start": 438.319,
+      "duration": 0,
+      "text": "popping from the right that would be a stack and so we need to pop from the"
+    },
+    {
+      "start": 440.029,
+      "duration": 0,
+      "text": "stack and so we need to pop from the"
+    },
+    {
+      "start": 440.039,
+      "duration": 0,
+      "text": "stack and so we need to pop from the left that way it is a Q and so this is"
+    },
+    {
+      "start": 442.11,
+      "duration": 0,
+      "text": "left that way it is a Q and so this is"
+    },
+    {
+      "start": 442.12,
+      "duration": 0,
+      "text": "left that way it is a Q and so this is the current node that we're processing"
+    },
+    {
+      "start": 443.749,
+      "duration": 0,
+      "text": "the current node that we're processing"
+    },
+    {
+      "start": 443.759,
+      "duration": 0,
+      "text": "the current node that we're processing we'll get level. append the node value"
+    },
+    {
+      "start": 446.869,
+      "duration": 0,
+      "text": "we'll get level. append the node value"
+    },
+    {
+      "start": 446.879,
+      "duration": 0,
+      "text": "we'll get level. append the node value so we are going to add that to our"
+    },
+    {
+      "start": 448.749,
+      "duration": 0,
+      "text": "so we are going to add that to our"
+    },
+    {
+      "start": 448.759,
+      "duration": 0,
+      "text": "so we are going to add that to our current level here here and if we have a"
+    },
+    {
+      "start": 450.79,
+      "duration": 0,
+      "text": "current level here here and if we have a"
+    },
+    {
+      "start": 450.8,
+      "duration": 0,
+      "text": "current level here here and if we have a node. left well then we want to q."
+    },
+    {
+      "start": 453.55,
+      "duration": 0,
+      "text": "node. left well then we want to q."
+    },
+    {
+      "start": 453.56,
+      "duration": 0,
+      "text": "node. left well then we want to q. append the node. left and I'm just kind"
+    },
+    {
+      "start": 455.71,
+      "duration": 0,
+      "text": "append the node. left and I'm just kind"
+    },
+    {
+      "start": 455.72,
+      "duration": 0,
+      "text": "append the node. left and I'm just kind of writing it on the same line here"
+    },
+    {
+      "start": 457.23,
+      "duration": 0,
+      "text": "of writing it on the same line here"
+    },
+    {
+      "start": 457.24,
+      "duration": 0,
+      "text": "of writing it on the same line here you're welcome to do this if you'd"
+    },
+    {
+      "start": 458.95,
+      "duration": 0,
+      "text": "you're welcome to do this if you'd"
+    },
+    {
+      "start": 458.96,
+      "duration": 0,
+      "text": "you're welcome to do this if you'd prefer okay so if it has a left we want"
+    },
+    {
+      "start": 461.11,
+      "duration": 0,
+      "text": "prefer okay so if it has a left we want"
+    },
+    {
+      "start": 461.12,
+      "duration": 0,
+      "text": "prefer okay so if it has a left we want to ceue up the node reference on the"
+    },
+    {
+      "start": 463.43,
+      "duration": 0,
+      "text": "to ceue up the node reference on the"
+    },
+    {
+      "start": 463.44,
+      "duration": 0,
+      "text": "to ceue up the node reference on the left side and if the node has a right"
+    },
+    {
+      "start": 465.79,
+      "duration": 0,
+      "text": "left side and if the node has a right"
+    },
+    {
+      "start": 465.8,
+      "duration": 0,
+      "text": "left side and if the node has a right well then we want to q. append the node."
+    },
+    {
+      "start": 468.99,
+      "duration": 0,
+      "text": "well then we want to q. append the node."
+    },
+    {
+      "start": 469.0,
+      "duration": 0,
+      "text": "well then we want to q. append the node. right okay so we're only putting these"
+    },
+    {
+      "start": 470.869,
+      "duration": 0,
+      "text": "right okay so we're only putting these"
+    },
+    {
+      "start": 470.879,
+      "duration": 0,
+      "text": "right okay so we're only putting these things on the Q if they actually exist"
+    },
+    {
+      "start": 473.07,
+      "duration": 0,
+      "text": "things on the Q if they actually exist"
+    },
+    {
+      "start": 473.08,
+      "duration": 0,
+      "text": "things on the Q if they actually exist if they are null like over here we don't"
+    },
+    {
+      "start": 475.029,
+      "duration": 0,
+      "text": "if they are null like over here we don't"
+    },
+    {
+      "start": 475.039,
+      "duration": 0,
+      "text": "if they are null like over here we don't want nulles on there so we're only going"
+    },
+    {
+      "start": 476.43,
+      "duration": 0,
+      "text": "want nulles on there so we're only going"
+    },
+    {
+      "start": 476.44,
+      "duration": 0,
+      "text": "want nulles on there so we're only going to put valid node references at the end"
+    },
+    {
+      "start": 478.55,
+      "duration": 0,
+      "text": "to put valid node references at the end"
+    },
+    {
+      "start": 478.56,
+      "duration": 0,
+      "text": "to put valid node references at the end of this for Loop we are actually"
+    },
+    {
+      "start": 480.309,
+      "duration": 0,
+      "text": "of this for Loop we are actually"
+    },
+    {
+      "start": 480.319,
+      "duration": 0,
+      "text": "of this for Loop we are actually completed that current level so what we"
+    },
+    {
+      "start": 482.189,
+      "duration": 0,
+      "text": "completed that current level so what we"
+    },
+    {
+      "start": 482.199,
+      "duration": 0,
+      "text": "completed that current level so what we can do is answer. append the level so"
+    },
+    {
+      "start": 485.67,
+      "duration": 0,
+      "text": "can do is answer. append the level so"
+    },
+    {
+      "start": 485.68,
+      "duration": 0,
+      "text": "can do is answer. append the level so level would have been fully built up"
+    },
+    {
+      "start": 487.35,
+      "duration": 0,
+      "text": "level would have been fully built up"
+    },
+    {
+      "start": 487.36,
+      "duration": 0,
+      "text": "level would have been fully built up because of this for Loop and we append"
+    },
+    {
+      "start": 489.67,
+      "duration": 0,
+      "text": "because of this for Loop and we append"
+    },
+    {
+      "start": 489.68,
+      "duration": 0,
+      "text": "because of this for Loop and we append that current level so that we start to"
+    },
+    {
+      "start": 491.35,
+      "duration": 0,
+      "text": "that current level so that we start to"
+    },
+    {
+      "start": 491.36,
+      "duration": 0,
+      "text": "that current level so that we start to get our list of lists here okay and"
+    },
+    {
+      "start": 493.51,
+      "duration": 0,
+      "text": "get our list of lists here okay and"
+    },
+    {
+      "start": 493.52,
+      "duration": 0,
+      "text": "get our list of lists here okay and that's actually all of the code here so"
+    },
+    {
+      "start": 495.23,
+      "duration": 0,
+      "text": "that's actually all of the code here so"
+    },
+    {
+      "start": 495.24,
+      "duration": 0,
+      "text": "that's actually all of the code here so we simply can just return our answer and"
+    },
+    {
+      "start": 497.99,
+      "duration": 0,
+      "text": "we simply can just return our answer and"
+    },
+    {
+      "start": 498.0,
+      "duration": 0,
+      "text": "we simply can just return our answer and if we were to run that that would work"
+    },
+    {
+      "start": 499.55,
+      "duration": 0,
+      "text": "if we were to run that that would work"
+    },
+    {
+      "start": 499.56,
+      "duration": 0,
+      "text": "if we were to run that that would work now what is the time complexity of this"
+    },
+    {
+      "start": 501.43,
+      "duration": 0,
+      "text": "now what is the time complexity of this"
+    },
+    {
+      "start": 501.44,
+      "duration": 0,
+      "text": "now what is the time complexity of this well basically we are just kind of"
+    },
+    {
+      "start": 503.469,
+      "duration": 0,
+      "text": "well basically we are just kind of"
+    },
+    {
+      "start": 503.479,
+      "duration": 0,
+      "text": "well basically we are just kind of processing all of the nodes here don't"
+    },
+    {
+      "start": 505.39,
+      "duration": 0,
+      "text": "processing all of the nodes here don't"
+    },
+    {
+      "start": 505.4,
+      "duration": 0,
+      "text": "processing all of the nodes here don't get too wrapped up in the fact that we"
+    },
+    {
+      "start": 506.95,
+      "duration": 0,
+      "text": "get too wrapped up in the fact that we"
+    },
+    {
+      "start": 506.96,
+      "duration": 0,
+      "text": "get too wrapped up in the fact that we have a while loop and we also have a for"
+    },
+    {
+      "start": 508.95,
+      "duration": 0,
+      "text": "have a while loop and we also have a for"
+    },
+    {
+      "start": 508.96,
+      "duration": 0,
+      "text": "have a while loop and we also have a for Loop inside of that we don't have some"
+    },
+    {
+      "start": 510.469,
+      "duration": 0,
+      "text": "Loop inside of that we don't have some"
+    },
+    {
+      "start": 510.479,
+      "duration": 0,
+      "text": "Loop inside of that we don't have some squared relationship here no matter how"
+    },
+    {
+      "start": 512.389,
+      "duration": 0,
+      "text": "squared relationship here no matter how"
+    },
+    {
+      "start": 512.399,
+      "duration": 0,
+      "text": "squared relationship here no matter how we're doing this we're still going to"
+    },
+    {
+      "start": 514.029,
+      "duration": 0,
+      "text": "we're doing this we're still going to"
+    },
+    {
+      "start": 514.039,
+      "duration": 0,
+      "text": "we're doing this we're still going to complete this stuff once we've processed"
+    },
+    {
+      "start": 515.99,
+      "duration": 0,
+      "text": "complete this stuff once we've processed"
+    },
+    {
+      "start": 516.0,
+      "duration": 0,
+      "text": "complete this stuff once we've processed all of the nodes at every single level"
+    },
+    {
+      "start": 518.07,
+      "duration": 0,
+      "text": "all of the nodes at every single level"
+    },
+    {
+      "start": 518.08,
+      "duration": 0,
+      "text": "all of the nodes at every single level this just kind of helps us organize it"
+    },
+    {
+      "start": 519.79,
+      "duration": 0,
+      "text": "this just kind of helps us organize it"
+    },
+    {
+      "start": 519.8,
+      "duration": 0,
+      "text": "this just kind of helps us organize it per level so we're processing every"
+    },
+    {
+      "start": 521.509,
+      "duration": 0,
+      "text": "per level so we're processing every"
+    },
+    {
+      "start": 521.519,
+      "duration": 0,
+      "text": "per level so we're processing every single node and so if you have n nodes"
+    },
+    {
+      "start": 523.469,
+      "duration": 0,
+      "text": "single node and so if you have n nodes"
+    },
+    {
+      "start": 523.479,
+      "duration": 0,
+      "text": "single node and so if you have n nodes in the tree then that is going to be"
+    },
+    {
+      "start": 524.99,
+      "duration": 0,
+      "text": "in the tree then that is going to be"
+    },
+    {
+      "start": 525.0,
+      "duration": 0,
+      "text": "in the tree then that is going to be considered in oven the space complexity"
+    },
+    {
+      "start": 527.19,
+      "duration": 0,
+      "text": "considered in oven the space complexity"
+    },
+    {
+      "start": 527.2,
+      "duration": 0,
+      "text": "considered in oven the space complexity of this is dependent on our que so we"
+    },
+    {
+      "start": 529.949,
+      "duration": 0,
+      "text": "of this is dependent on our que so we"
+    },
+    {
+      "start": 529.9590000000001,
+      "duration": 0,
+      "text": "of this is dependent on our que so we have no recursion so their call Stacks"
+    },
+    {
+      "start": 531.91,
+      "duration": 0,
+      "text": "have no recursion so their call Stacks"
+    },
+    {
+      "start": 531.92,
+      "duration": 0,
+      "text": "have no recursion so their call Stacks not taking up any space here but how"
+    },
+    {
+      "start": 533.75,
+      "duration": 0,
+      "text": "not taking up any space here but how"
+    },
+    {
+      "start": 533.76,
+      "duration": 0,
+      "text": "not taking up any space here but how many things could get stored in the cube"
+    },
+    {
+      "start": 535.79,
+      "duration": 0,
+      "text": "many things could get stored in the cube"
+    },
+    {
+      "start": 535.8,
+      "duration": 0,
+      "text": "many things could get stored in the cube well basically at some point at the very"
+    },
+    {
+      "start": 538.31,
+      "duration": 0,
+      "text": "well basically at some point at the very"
+    },
+    {
+      "start": 538.32,
+      "duration": 0,
+      "text": "well basically at some point at the very second last level you're going to have"
+    },
+    {
+      "start": 540.389,
+      "duration": 0,
+      "text": "second last level you're going to have"
+    },
+    {
+      "start": 540.399,
+      "duration": 0,
+      "text": "second last level you're going to have the entire bottom level stored in the"
+    },
+    {
+      "start": 542.71,
+      "duration": 0,
+      "text": "the entire bottom level stored in the"
+    },
+    {
+      "start": 542.72,
+      "duration": 0,
+      "text": "the entire bottom level stored in the tree and because it's a binary tree it's"
+    },
+    {
+      "start": 545.23,
+      "duration": 0,
+      "text": "tree and because it's a binary tree it's"
+    },
+    {
+      "start": 545.24,
+      "duration": 0,
+      "text": "tree and because it's a binary tree it's actually going to get possibly doubled"
+    },
+    {
+      "start": 547.03,
+      "duration": 0,
+      "text": "actually going to get possibly doubled"
+    },
+    {
+      "start": 547.04,
+      "duration": 0,
+      "text": "actually going to get possibly doubled the amount of nodes at every step here"
+    },
+    {
+      "start": 549.03,
+      "duration": 0,
+      "text": "the amount of nodes at every step here"
+    },
+    {
+      "start": 549.04,
+      "duration": 0,
+      "text": "the amount of nodes at every step here so we have one at the beginning that's"
+    },
+    {
+      "start": 550.31,
+      "duration": 0,
+      "text": "so we have one at the beginning that's"
+    },
+    {
+      "start": 550.32,
+      "duration": 0,
+      "text": "so we have one at the beginning that's two to the zero here you could have two"
+    },
+    {
+      "start": 551.91,
+      "duration": 0,
+      "text": "two to the zero here you could have two"
+    },
+    {
+      "start": 551.92,
+      "duration": 0,
+      "text": "two to the zero here you could have two to the 1 which is two here you could"
+    },
+    {
+      "start": 553.35,
+      "duration": 0,
+      "text": "to the 1 which is two here you could"
+    },
+    {
+      "start": 553.36,
+      "duration": 0,
+      "text": "to the 1 which is two here you could have two to the two which is four the"
+    },
+    {
+      "start": 554.99,
+      "duration": 0,
+      "text": "have two to the two which is four the"
+    },
+    {
+      "start": 555.0,
+      "duration": 0,
+      "text": "have two to the two which is four the second last level could be something"
+    },
+    {
+      "start": 556.43,
+      "duration": 0,
+      "text": "second last level could be something"
+    },
+    {
+      "start": 556.44,
+      "duration": 0,
+      "text": "second last level could be something like 2 to the 31 and the last level"
+    },
+    {
+      "start": 558.55,
+      "duration": 0,
+      "text": "like 2 to the 31 and the last level"
+    },
+    {
+      "start": 558.56,
+      "duration": 0,
+      "text": "like 2 to the 31 and the last level could be like 2 to 32 basically the last"
+    },
+    {
+      "start": 560.91,
+      "duration": 0,
+      "text": "could be like 2 to 32 basically the last"
+    },
+    {
+      "start": 560.92,
+      "duration": 0,
+      "text": "could be like 2 to 32 basically the last level of the tree could store sadly"
+    },
+    {
+      "start": 563.59,
+      "duration": 0,
+      "text": "level of the tree could store sadly"
+    },
+    {
+      "start": 563.6,
+      "duration": 0,
+      "text": "level of the tree could store sadly approximately o of n many nodes in the"
+    },
+    {
+      "start": 565.91,
+      "duration": 0,
+      "text": "approximately o of n many nodes in the"
+    },
+    {
+      "start": 565.92,
+      "duration": 0,
+      "text": "approximately o of n many nodes in the queue here so the last level of the tree"
+    },
+    {
+      "start": 568.47,
+      "duration": 0,
+      "text": "queue here so the last level of the tree"
+    },
+    {
+      "start": 568.48,
+      "duration": 0,
+      "text": "queue here so the last level of the tree it's almost half half the size of the"
+    },
+    {
+      "start": 570.75,
+      "duration": 0,
+      "text": "it's almost half half the size of the"
+    },
+    {
+      "start": 570.76,
+      "duration": 0,
+      "text": "it's almost half half the size of the other parts of the tree all combined I"
+    },
+    {
+      "start": 572.91,
+      "duration": 0,
+      "text": "other parts of the tree all combined I"
+    },
+    {
+      "start": 572.92,
+      "duration": 0,
+      "text": "other parts of the tree all combined I know that's kind of crazy but that's"
+    },
+    {
+      "start": 574.19,
+      "duration": 0,
+      "text": "know that's kind of crazy but that's"
+    },
+    {
+      "start": 574.2,
+      "duration": 0,
+      "text": "know that's kind of crazy but that's your doubling effect for you that's"
+    },
+    {
+      "start": 575.79,
+      "duration": 0,
+      "text": "your doubling effect for you that's"
+    },
+    {
+      "start": 575.8,
+      "duration": 0,
+      "text": "your doubling effect for you that's what's going to happen so because of"
+    },
+    {
+      "start": 577.71,
+      "duration": 0,
+      "text": "what's going to happen so because of"
+    },
+    {
+      "start": 577.72,
+      "duration": 0,
+      "text": "what's going to happen so because of that you have so many nodes in the"
+    },
+    {
+      "start": 579.23,
+      "duration": 0,
+      "text": "that you have so many nodes in the"
+    },
+    {
+      "start": 579.24,
+      "duration": 0,
+      "text": "that you have so many nodes in the bottom level you're going to have those"
+    },
+    {
+      "start": 581.19,
+      "duration": 0,
+      "text": "bottom level you're going to have those"
+    },
+    {
+      "start": 581.2,
+      "duration": 0,
+      "text": "bottom level you're going to have those put on the Queue at some point that is"
+    },
+    {
+      "start": 583.069,
+      "duration": 0,
+      "text": "put on the Queue at some point that is"
+    },
+    {
+      "start": 583.079,
+      "duration": 0,
+      "text": "put on the Queue at some point that is going to store of of N Things okay so I"
+    },
+    {
+      "start": 585.43,
+      "duration": 0,
+      "text": "going to store of of N Things okay so I"
+    },
+    {
+      "start": 585.44,
+      "duration": 0,
+      "text": "going to store of of N Things okay so I hope this was helpful guys drop a like"
+    },
+    {
+      "start": 587.03,
+      "duration": 0,
+      "text": "hope this was helpful guys drop a like"
+    },
+    {
+      "start": 587.04,
+      "duration": 0,
+      "text": "hope this was helpful guys drop a like if it was and have a great day bye-bye"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:18.939933",
+  "transcript_source": "yt-dlp-auto"
+}

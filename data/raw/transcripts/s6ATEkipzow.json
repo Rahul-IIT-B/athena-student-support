@@ -1,0 +1,2762 @@
+{
+  "video_id": "s6ATEkipzow",
+  "title": "Validate Binary Search Tree - Depth First Search - Leetcode 98",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=s6ATEkipzow",
+  "duration": 596.0,
+  "transcript": "everyone welcome back and let's write everyone welcome back and let's write some more neat code today some more neat code today some more neat code today solving validate binary search a very solving validate binary search a very solving validate binary search a very good question for practicing binary good question for practicing binary good question for practicing binary search tree questions we're just given a search tree questions we're just given a search tree questions we're just given a root of a binary search tree and we just root of a binary search tree and we just root of a binary search tree and we just want to determine want to determine want to determine is it a valid binary search tree or not is it a valid binary search tree or not is it a valid binary search tree or not and from learning data structures and and from learning data structures and and from learning data structures and algorithms you might know that a valid algorithms you might know that a valid algorithms you might know that a valid binary search tree binary search tree binary search tree is such that we have a node is such that we have a node is such that we have a node like two and every every like two and every every like two and every every single node in the left subtree one single node in the left subtree one single node in the left subtree one and if it possibly had other children is and if it possibly had other children is and if it possibly had other children is going to be going to be going to be less than two right so one is going to less than two right so one is going to less than two right so one is going to be be be less than two and similarly every single less than two and similarly every single less than two and similarly every single value in the right subtree three value in the right subtree three value in the right subtree three including three's potential children's including three's potential children's including three's potential children's if it had any if it had any if it had any are going to be greater than are going to be greater than are going to be greater than two not greater or equal strictly two not greater or equal strictly two not greater or equal strictly greater and we know this is a recursive greater and we know this is a recursive greater and we know this is a recursive definition so if definition so if definition so if we had three and it had some children we had three and it had some children we had three and it had some children like like like five and maybe four over here we see five and maybe four over here we see five and maybe four over here we see that it's not that it's not that it's not a binary search tree because four a binary search tree because four a binary search tree because four should be less than three four should be should be less than three four should be should be less than three four should be less than three but it's not less than three but it's not less than three but it's not so this is not a binary search tree so so this is not a binary search tree so so this is not a binary search tree so we need to do we need to do we need to do a recursive depth first search to solve a recursive depth first search to solve a recursive depth first search to solve this problem this problem this problem but let me show you what you might try but let me show you what you might try but let me show you what you might try you might just try you might just try you might just try a simple solution like hey five we have a simple solution like hey five we have a simple solution like hey five we have five is the root five is the root five is the root let's check its child okay three is less let's check its child okay three is less let's check its child okay three is less than five that's good than five that's good than five that's good okay let's check the right child okay okay let's check the right child okay okay let's check the right child okay seven is greater than five that's good seven is greater than five that's good seven is greater than five that's good right right right okay let's now let's check seven because okay let's now let's check seven because okay let's now let's check seven because we see three we see three we see three it doesn't have any children that's good it doesn't have any children that's good it doesn't have any children that's good for us we don't have to check anything for us we don't have to check anything for us we don't have to check anything but but but seven has a left child it has four as a seven has a left child it has four as a seven has a left child it has four as a left child well left child well left child well that's good four is less than seven that's good four is less than seven that's good four is less than seven and it has a right child eight that's and it has a right child eight that's and it has a right child eight that's good good good eight is greater than seven so is this a eight is greater than seven so is this a eight is greater than seven so is this a binary search tree binary search tree binary search tree the answer is no because the answer is no because the answer is no because it's really easy to miss we have a 5 as it's really easy to miss we have a 5 as it's really easy to miss we have a 5 as the root the root the root we have a right subtree over here and we we have a right subtree over here and we we have a right subtree over here and we have a have a have a 4 in the right subtree 4 in the right subtree 4 in the right subtree but we know 5 is not less than 4 but we know 5 is not less than 4 but we know 5 is not less than 4 that's not true so we need a better that's not true so we need a better that's not true so we need a better algorithm algorithm algorithm and it requires depth first search we and it requires depth first search we and it requires depth first search we can't can't can't just check the neighbors so our brute just check the neighbors so our brute just check the neighbors so our brute force approach would be force approach would be force approach would be for five check every value in its left for five check every value in its left for five check every value in its left subtree make sure that it's subtree make sure that it's subtree make sure that it's every value is less than five and then every value is less than five and then every value is less than five and then check every value check every value check every value in the right subtree make sure five is in the right subtree make sure five is in the right subtree make sure five is less than every value in the right less than every value in the right less than every value in the right subtree subtree subtree and so we would need n comparisons to do and so we would need n comparisons to do and so we would need n comparisons to do that right that right that right o of n and then we'd have to repeat that o of n and then we'd have to repeat that o of n and then we'd have to repeat that process for process for process for every sub tree so seven we got to repeat every sub tree so seven we got to repeat every sub tree so seven we got to repeat that compare it to that compare it to that compare it to every potential descendant of itself every potential descendant of itself every potential descendant of itself which is going to be o of n and the time which is going to be o of n and the time which is going to be o of n and the time complexity of that complexity of that complexity of that overall is going to be o n squared so overall is going to be o n squared so overall is going to be o n squared so can we do can we do can we do better than o of n squared so one better than o of n squared so one better than o of n squared so one thing to notice is the root value can be thing to notice is the root value can be thing to notice is the root value can be any value right there's no restrictions any value right there's no restrictions any value right there's no restrictions on what the value can be on what the value can be on what the value can be because it doesn't have any parents so because it doesn't have any parents so because it doesn't have any parents so we can say that we can say that we can say that it can be any value between negative it can be any value between negative it can be any value between negative infinity infinity infinity and positive infinity and as long as and positive infinity and as long as and positive infinity and as long as that's the case five is okay we don't that's the case five is okay we don't that's the case five is okay we don't have to make have to make have to make any other comparisons five is between any other comparisons five is between any other comparisons five is between negative infinity and positive infinity negative infinity and positive infinity negative infinity and positive infinity okay and then okay and then okay and then when we go down to the left subtree we when we go down to the left subtree we when we go down to the left subtree we know five is good we don't even have to know five is good we don't even have to know five is good we don't even have to check it anymore check it anymore check it anymore but when we go down to the left subtree but when we go down to the left subtree but when we go down to the left subtree what do we have to what do we have to what do we have to check all we have to check is that 3 check all we have to check is that 3 check all we have to check is that 3 is less than 5 so in other words is less than 5 so in other words is less than 5 so in other words we just want to make sure three is we just want to make sure three is we just want to make sure three is greater than a negative infinity which greater than a negative infinity which greater than a negative infinity which of course it is of course it is of course it is and we're adding one more condition we and we're adding one more condition we and we're adding one more condition we want to make sure want to make sure want to make sure it's less than five so it's less than five so it's less than five so our left boundary stayed the same but we our left boundary stayed the same but we our left boundary stayed the same but we had to update had to update had to update our right boundary from up here our right boundary from up here our right boundary from up here right and so we're done with that and of right and so we're done with that and of right and so we're done with that and of course we don't have any children course we don't have any children course we don't have any children for three and five of course we don't for three and five of course we don't for three and five of course we don't have any children for three so have any children for three so have any children for three so we are done checking three next we are done checking three next we are done checking three next we want to also determine that the right we want to also determine that the right we want to also determine that the right subtree subtree subtree is a binary search tree so we want to is a binary search tree so we want to is a binary search tree so we want to make sure seven make sure seven make sure seven is greater than five but is there an is greater than five but is there an is greater than five but is there an upper boundary for seven like this could upper boundary for seven like this could upper boundary for seven like this could have been a hundred have been a hundred have been a hundred or could have been anything so there's or could have been anything so there's or could have been anything so there's no upper boundary yet no upper boundary yet no upper boundary yet so we just need to check that seven is so we just need to check that seven is so we just need to check that seven is less than infinity less than infinity less than infinity meaning that this is the right boundary meaning that this is the right boundary meaning that this is the right boundary and it's greater than and it's greater than and it's greater than 5 so we had to update the left boundary 5 so we had to update the left boundary 5 so we had to update the left boundary over here when we went over here when we went over here when we went here we only had to update the right here we only had to update the right here we only had to update the right boundary boundary boundary and this condition is true so and this condition is true so and this condition is true so we are done checking 7 it is satisfied we are done checking 7 it is satisfied we are done checking 7 it is satisfied and when we go to the right child 8 and when we go to the right child 8 and when we go to the right child 8 we're going to do the same thing we only we're going to do the same thing we only we're going to do the same thing we only have to have to have to update the left boundary so we have to update the left boundary so we have to update the left boundary so we have to make sure that 8 is at least make sure that 8 is at least make sure that 8 is at least greater than 7 but it could be greater than 7 but it could be greater than 7 but it could be anything so it's less than infinity so anything so it's less than infinity so anything so it's less than infinity so that's good that's good that's good 8 is a binary search tree 8 is a binary search tree 8 is a binary search tree but now we get to the value that but now we get to the value that but now we get to the value that actually actually actually breaks our binary search tree and let's breaks our binary search tree and let's breaks our binary search tree and let's see what our algorithm see what our algorithm see what our algorithm does so we know since set four is the does so we know since set four is the does so we know since set four is the left child of seven left child of seven left child of seven it should be less than seven it should be less than seven it should be less than seven four is less than seven four is less than seven four is less than seven we have to update the right boundary for we have to update the right boundary for we have to update the right boundary for four four four but the left boundary stays the same but the left boundary stays the same but the left boundary stays the same so we're getting the left boundary from so we're getting the left boundary from so we're getting the left boundary from over here we're borrowing it from its over here we're borrowing it from its over here we're borrowing it from its parent parent parent because if seven is greater than 5 because if seven is greater than 5 because if seven is greater than 5 then it's left child and 4 is a part of then it's left child and 4 is a part of then it's left child and 4 is a part of the sub tree 4 must the sub tree 4 must the sub tree 4 must also be greater than 5 so the left also be greater than 5 so the left also be greater than 5 so the left boundary is 5. now boundary is 5. now boundary is 5. now does this condition hold it does does this condition hold it does does this condition hold it does not 4 is not between not 4 is not between not 4 is not between 7 and 5 so this value breaks 7 and 5 so this value breaks 7 and 5 so this value breaks our binary search tree so therefore this our binary search tree so therefore this our binary search tree so therefore this is not a binary search tree is not a binary search tree is not a binary search tree it's false we're returning false and it's false we're returning false and it's false we're returning false and with this algorithm since for each with this algorithm since for each with this algorithm since for each node all we're really doing is making a node all we're really doing is making a node all we're really doing is making a comparison comparison comparison we're making a single or rather two we're making a single or rather two we're making a single or rather two comparisons this is going to be comparisons this is going to be comparisons this is going to be big o of n or uh 2n big o of n or uh 2n big o of n or uh 2n which we know is still linear so we can which we know is still linear so we can which we know is still linear so we can just call it big just call it big just call it big o of n so now it's actually time to o of n so now it's actually time to o of n so now it's actually time to write the algorithm and the best way to write the algorithm and the best way to write the algorithm and the best way to do this do this do this is recursively so that's what i'm going is recursively so that's what i'm going is recursively so that's what i'm going to do i'm going to write a helper to do i'm going to write a helper to do i'm going to write a helper function function function nested inside of this helper or inside nested inside of this helper or inside nested inside of this helper or inside of our original of our original of our original function we'll call it valid we know we function we'll call it valid we know we function we'll call it valid we know we need to pass need to pass need to pass in the node since we are going to do in the node since we are going to do in the node since we are going to do this recursively and we're going to have this recursively and we're going to have this recursively and we're going to have two boundaries two boundaries two boundaries left and right boundaries like any left and right boundaries like any left and right boundaries like any binary search recursive function binary search recursive function binary search recursive function if we reach a null node we can just if we reach a null node we can just if we reach a null node we can just return what are we going to return return what are we going to return return what are we going to return we're going to return true because we're going to return true because we're going to return true because technically an empty binary search tree technically an empty binary search tree technically an empty binary search tree is still a binary search tree and then is still a binary search tree and then is still a binary search tree and then we want to check we want to check we want to check we want to make sure that node value is we want to make sure that node value is we want to make sure that node value is less than the right boundary less than the right boundary less than the right boundary and node value is greater than the left and node value is greater than the left and node value is greater than the left boundary boundary boundary but we know if this is not true if but we know if this is not true if but we know if this is not true if these conditions do not satisfy then these conditions do not satisfy then these conditions do not satisfy then we have to return false because we found we have to return false because we found we have to return false because we found a node that a node that a node that broke our binary search tree and now broke our binary search tree and now broke our binary search tree and now it's time to make it's time to make it's time to make our recursive call so we want to make our recursive call so we want to make our recursive call so we want to make sure that the left subtree of node sure that the left subtree of node sure that the left subtree of node is valid so we can pass node.left and is valid so we can pass node.left and is valid so we can pass node.left and what's going to be the boundary what's going to be the boundary what's going to be the boundary for these well since we are going left for these well since we are going left for these well since we are going left we can leave the left boundary the same we can leave the left boundary the same we can leave the left boundary the same but we're going to but we're going to but we're going to update the right boundary to the node's update the right boundary to the node's update the right boundary to the node's value because we know value because we know value because we know that a left sub tree has to be less than that a left sub tree has to be less than that a left sub tree has to be less than every value we know every value in the every value we know every value in the every value we know every value in the left sub tree has to be left sub tree has to be left sub tree has to be less than the parent and so the parent less than the parent and so the parent less than the parent and so the parent is going to be set is going to be set is going to be set to the right boundary because we need we to the right boundary because we need we to the right boundary because we need we need to make sure that this is going to need to make sure that this is going to need to make sure that this is going to be be be less than that so we want to make sure less than that so we want to make sure less than that so we want to make sure that the left sub tree is valid we that the left sub tree is valid we that the left sub tree is valid we also want to make sure that the right also want to make sure that the right also want to make sure that the right subtree subtree subtree is valid and in this case we're going to is valid and in this case we're going to is valid and in this case we're going to do the opposite of what we just did do the opposite of what we just did do the opposite of what we just did so the left boundary is going to be so the left boundary is going to be so the left boundary is going to be updated updated updated and the right boundary is going to stay and the right boundary is going to stay and the right boundary is going to stay the same because we know the same because we know the same because we know every value in a right subtree has to be every value in a right subtree has to be every value in a right subtree has to be greater than the root or the parent node greater than the root or the parent node greater than the root or the parent node which is the left boundary and if both which is the left boundary and if both which is the left boundary and if both of these return true of these return true of these return true then we can return true if they both then we can return true if they both then we can return true if they both return false return false return false then we can return false so what we can then we can return false so what we can then we can return false so what we can do is just do is just do is just return the result of this so whatever return the result of this so whatever return the result of this so whatever this evaluates to this evaluates to this evaluates to is going to be our result we don't is going to be our result we don't is going to be our result we don't really need any variables really need any variables really need any variables and now we just need to call the and now we just need to call the and now we just need to call the function that we just defined function that we just defined function that we just defined valid we'll pass in the root we want to valid we'll pass in the root we want to valid we'll pass in the root we want to make sure that this is a binary search make sure that this is a binary search make sure that this is a binary search tree tree tree initially the left boundary can be set initially the left boundary can be set initially the left boundary can be set to negative infinity to negative infinity to negative infinity and the right boundary can be set to and the right boundary can be set to and the right boundary can be set to positive infinity because positive infinity because positive infinity because the root value could be anything there's the root value could be anything there's the root value could be anything there's no restrictions on what the root value no restrictions on what the root value no restrictions on what the root value can be can be can be and as you can see this is a super and as you can see this is a super and as you can see this is a super efficient solution efficient solution efficient solution beats 97 percent and it doesn't take beats 97 percent and it doesn't take beats 97 percent and it doesn't take very much code either so i hope this was very much code either so i hope this was very much code either so i hope this was helpful helpful helpful if you enjoyed please like and subscribe if you enjoyed please like and subscribe if you enjoyed please like and subscribe and support the channel a lot and i'll and support the channel a lot and i'll and support the channel a lot and i'll hopefully hopefully hopefully see you pretty soon",
+  "segments": [
+    {
+      "start": 1.67,
+      "duration": 0,
+      "text": "everyone welcome back and let's write"
+    },
+    {
+      "start": 1.68,
+      "duration": 0,
+      "text": "everyone welcome back and let's write some more neat code today"
+    },
+    {
+      "start": 3.11,
+      "duration": 0,
+      "text": "some more neat code today"
+    },
+    {
+      "start": 3.12,
+      "duration": 0,
+      "text": "some more neat code today solving validate binary search a very"
+    },
+    {
+      "start": 6.389,
+      "duration": 0,
+      "text": "solving validate binary search a very"
+    },
+    {
+      "start": 6.399,
+      "duration": 0,
+      "text": "solving validate binary search a very good question for practicing binary"
+    },
+    {
+      "start": 9.589,
+      "duration": 0,
+      "text": "good question for practicing binary"
+    },
+    {
+      "start": 9.599,
+      "duration": 0,
+      "text": "good question for practicing binary search tree questions we're just given a"
+    },
+    {
+      "start": 12.07,
+      "duration": 0,
+      "text": "search tree questions we're just given a"
+    },
+    {
+      "start": 12.08,
+      "duration": 0,
+      "text": "search tree questions we're just given a root of a binary search tree and we just"
+    },
+    {
+      "start": 14.07,
+      "duration": 0,
+      "text": "root of a binary search tree and we just"
+    },
+    {
+      "start": 14.08,
+      "duration": 0,
+      "text": "root of a binary search tree and we just want to determine"
+    },
+    {
+      "start": 15.03,
+      "duration": 0,
+      "text": "want to determine"
+    },
+    {
+      "start": 15.04,
+      "duration": 0,
+      "text": "want to determine is it a valid binary search tree or not"
+    },
+    {
+      "start": 18.23,
+      "duration": 0,
+      "text": "is it a valid binary search tree or not"
+    },
+    {
+      "start": 18.24,
+      "duration": 0,
+      "text": "is it a valid binary search tree or not and from learning data structures and"
+    },
+    {
+      "start": 20.55,
+      "duration": 0,
+      "text": "and from learning data structures and"
+    },
+    {
+      "start": 20.56,
+      "duration": 0,
+      "text": "and from learning data structures and algorithms you might know that a valid"
+    },
+    {
+      "start": 22.63,
+      "duration": 0,
+      "text": "algorithms you might know that a valid"
+    },
+    {
+      "start": 22.64,
+      "duration": 0,
+      "text": "algorithms you might know that a valid binary search tree"
+    },
+    {
+      "start": 23.91,
+      "duration": 0,
+      "text": "binary search tree"
+    },
+    {
+      "start": 23.92,
+      "duration": 0,
+      "text": "binary search tree is such that we have a node"
+    },
+    {
+      "start": 27.109,
+      "duration": 0,
+      "text": "is such that we have a node"
+    },
+    {
+      "start": 27.119,
+      "duration": 0,
+      "text": "is such that we have a node like two and every every"
+    },
+    {
+      "start": 30.39,
+      "duration": 0,
+      "text": "like two and every every"
+    },
+    {
+      "start": 30.4,
+      "duration": 0,
+      "text": "like two and every every single node in the left subtree one"
+    },
+    {
+      "start": 33.67,
+      "duration": 0,
+      "text": "single node in the left subtree one"
+    },
+    {
+      "start": 33.68,
+      "duration": 0,
+      "text": "single node in the left subtree one and if it possibly had other children is"
+    },
+    {
+      "start": 36.229,
+      "duration": 0,
+      "text": "and if it possibly had other children is"
+    },
+    {
+      "start": 36.239,
+      "duration": 0,
+      "text": "and if it possibly had other children is going to be"
+    },
+    {
+      "start": 37.35,
+      "duration": 0,
+      "text": "going to be"
+    },
+    {
+      "start": 37.36,
+      "duration": 0,
+      "text": "going to be less than two right so one is going to"
+    },
+    {
+      "start": 40.15,
+      "duration": 0,
+      "text": "less than two right so one is going to"
+    },
+    {
+      "start": 40.16,
+      "duration": 0,
+      "text": "less than two right so one is going to be"
+    },
+    {
+      "start": 40.47,
+      "duration": 0,
+      "text": "be"
+    },
+    {
+      "start": 40.48,
+      "duration": 0,
+      "text": "be less than two and similarly every single"
+    },
+    {
+      "start": 44.47,
+      "duration": 0,
+      "text": "less than two and similarly every single"
+    },
+    {
+      "start": 44.48,
+      "duration": 0,
+      "text": "less than two and similarly every single value in the right subtree three"
+    },
+    {
+      "start": 47.59,
+      "duration": 0,
+      "text": "value in the right subtree three"
+    },
+    {
+      "start": 47.6,
+      "duration": 0,
+      "text": "value in the right subtree three including three's potential children's"
+    },
+    {
+      "start": 50.15,
+      "duration": 0,
+      "text": "including three's potential children's"
+    },
+    {
+      "start": 50.16,
+      "duration": 0,
+      "text": "including three's potential children's if it had any"
+    },
+    {
+      "start": 51.35,
+      "duration": 0,
+      "text": "if it had any"
+    },
+    {
+      "start": 51.36,
+      "duration": 0,
+      "text": "if it had any are going to be greater than"
+    },
+    {
+      "start": 54.709,
+      "duration": 0,
+      "text": "are going to be greater than"
+    },
+    {
+      "start": 54.719,
+      "duration": 0,
+      "text": "are going to be greater than two not greater or equal strictly"
+    },
+    {
+      "start": 58.63,
+      "duration": 0,
+      "text": "two not greater or equal strictly"
+    },
+    {
+      "start": 58.64,
+      "duration": 0,
+      "text": "two not greater or equal strictly greater and we know this is a recursive"
+    },
+    {
+      "start": 61.51,
+      "duration": 0,
+      "text": "greater and we know this is a recursive"
+    },
+    {
+      "start": 61.52,
+      "duration": 0,
+      "text": "greater and we know this is a recursive definition so if"
+    },
+    {
+      "start": 63.028999999999996,
+      "duration": 0,
+      "text": "definition so if"
+    },
+    {
+      "start": 63.039,
+      "duration": 0,
+      "text": "definition so if we had three and it had some children"
+    },
+    {
+      "start": 65.83,
+      "duration": 0,
+      "text": "we had three and it had some children"
+    },
+    {
+      "start": 65.84,
+      "duration": 0,
+      "text": "we had three and it had some children like"
+    },
+    {
+      "start": 66.55,
+      "duration": 0,
+      "text": "like"
+    },
+    {
+      "start": 66.56,
+      "duration": 0,
+      "text": "like five and maybe four over here we see"
+    },
+    {
+      "start": 69.91,
+      "duration": 0,
+      "text": "five and maybe four over here we see"
+    },
+    {
+      "start": 69.92,
+      "duration": 0,
+      "text": "five and maybe four over here we see that it's not"
+    },
+    {
+      "start": 71.03,
+      "duration": 0,
+      "text": "that it's not"
+    },
+    {
+      "start": 71.03999999999999,
+      "duration": 0,
+      "text": "that it's not a binary search tree because four"
+    },
+    {
+      "start": 74.07,
+      "duration": 0,
+      "text": "a binary search tree because four"
+    },
+    {
+      "start": 74.08,
+      "duration": 0,
+      "text": "a binary search tree because four should be less than three four should be"
+    },
+    {
+      "start": 76.789,
+      "duration": 0,
+      "text": "should be less than three four should be"
+    },
+    {
+      "start": 76.799,
+      "duration": 0,
+      "text": "should be less than three four should be less than three but it's not"
+    },
+    {
+      "start": 78.71000000000001,
+      "duration": 0,
+      "text": "less than three but it's not"
+    },
+    {
+      "start": 78.72,
+      "duration": 0,
+      "text": "less than three but it's not so this is not a binary search tree so"
+    },
+    {
+      "start": 81.19,
+      "duration": 0,
+      "text": "so this is not a binary search tree so"
+    },
+    {
+      "start": 81.2,
+      "duration": 0,
+      "text": "so this is not a binary search tree so we need to do"
+    },
+    {
+      "start": 82.55,
+      "duration": 0,
+      "text": "we need to do"
+    },
+    {
+      "start": 82.56,
+      "duration": 0,
+      "text": "we need to do a recursive depth first search to solve"
+    },
+    {
+      "start": 84.87,
+      "duration": 0,
+      "text": "a recursive depth first search to solve"
+    },
+    {
+      "start": 84.88,
+      "duration": 0,
+      "text": "a recursive depth first search to solve this problem"
+    },
+    {
+      "start": 85.67,
+      "duration": 0,
+      "text": "this problem"
+    },
+    {
+      "start": 85.68,
+      "duration": 0,
+      "text": "this problem but let me show you what you might try"
+    },
+    {
+      "start": 87.749,
+      "duration": 0,
+      "text": "but let me show you what you might try"
+    },
+    {
+      "start": 87.759,
+      "duration": 0,
+      "text": "but let me show you what you might try you might just try"
+    },
+    {
+      "start": 89.19,
+      "duration": 0,
+      "text": "you might just try"
+    },
+    {
+      "start": 89.2,
+      "duration": 0,
+      "text": "you might just try a simple solution like hey five we have"
+    },
+    {
+      "start": 91.749,
+      "duration": 0,
+      "text": "a simple solution like hey five we have"
+    },
+    {
+      "start": 91.759,
+      "duration": 0,
+      "text": "a simple solution like hey five we have five is the root"
+    },
+    {
+      "start": 92.71000000000001,
+      "duration": 0,
+      "text": "five is the root"
+    },
+    {
+      "start": 92.72,
+      "duration": 0,
+      "text": "five is the root let's check its child okay three is less"
+    },
+    {
+      "start": 95.59,
+      "duration": 0,
+      "text": "let's check its child okay three is less"
+    },
+    {
+      "start": 95.6,
+      "duration": 0,
+      "text": "let's check its child okay three is less than five that's good"
+    },
+    {
+      "start": 97.19,
+      "duration": 0,
+      "text": "than five that's good"
+    },
+    {
+      "start": 97.2,
+      "duration": 0,
+      "text": "than five that's good okay let's check the right child okay"
+    },
+    {
+      "start": 100.22999999999999,
+      "duration": 0,
+      "text": "okay let's check the right child okay"
+    },
+    {
+      "start": 100.24000000000001,
+      "duration": 0,
+      "text": "okay let's check the right child okay seven is greater than five that's good"
+    },
+    {
+      "start": 103.83,
+      "duration": 0,
+      "text": "seven is greater than five that's good"
+    },
+    {
+      "start": 103.84,
+      "duration": 0,
+      "text": "seven is greater than five that's good right"
+    },
+    {
+      "start": 104.31,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 104.32,
+      "duration": 0,
+      "text": "right okay let's now let's check seven because"
+    },
+    {
+      "start": 106.55,
+      "duration": 0,
+      "text": "okay let's now let's check seven because"
+    },
+    {
+      "start": 106.56,
+      "duration": 0,
+      "text": "okay let's now let's check seven because we see three"
+    },
+    {
+      "start": 107.50999999999999,
+      "duration": 0,
+      "text": "we see three"
+    },
+    {
+      "start": 107.52000000000001,
+      "duration": 0,
+      "text": "we see three it doesn't have any children that's good"
+    },
+    {
+      "start": 109.50999999999999,
+      "duration": 0,
+      "text": "it doesn't have any children that's good"
+    },
+    {
+      "start": 109.52000000000001,
+      "duration": 0,
+      "text": "it doesn't have any children that's good for us we don't have to check anything"
+    },
+    {
+      "start": 110.95,
+      "duration": 0,
+      "text": "for us we don't have to check anything"
+    },
+    {
+      "start": 110.96000000000001,
+      "duration": 0,
+      "text": "for us we don't have to check anything but"
+    },
+    {
+      "start": 111.27000000000001,
+      "duration": 0,
+      "text": "but"
+    },
+    {
+      "start": 111.28,
+      "duration": 0,
+      "text": "but seven has a left child it has four as a"
+    },
+    {
+      "start": 114.63,
+      "duration": 0,
+      "text": "seven has a left child it has four as a"
+    },
+    {
+      "start": 114.64,
+      "duration": 0,
+      "text": "seven has a left child it has four as a left child well"
+    },
+    {
+      "start": 115.91,
+      "duration": 0,
+      "text": "left child well"
+    },
+    {
+      "start": 115.92,
+      "duration": 0,
+      "text": "left child well that's good four is less than seven"
+    },
+    {
+      "start": 118.95,
+      "duration": 0,
+      "text": "that's good four is less than seven"
+    },
+    {
+      "start": 118.96000000000001,
+      "duration": 0,
+      "text": "that's good four is less than seven and it has a right child eight that's"
+    },
+    {
+      "start": 121.59,
+      "duration": 0,
+      "text": "and it has a right child eight that's"
+    },
+    {
+      "start": 121.6,
+      "duration": 0,
+      "text": "and it has a right child eight that's good"
+    },
+    {
+      "start": 122.389,
+      "duration": 0,
+      "text": "good"
+    },
+    {
+      "start": 122.399,
+      "duration": 0,
+      "text": "good eight is greater than seven so is this a"
+    },
+    {
+      "start": 125.59,
+      "duration": 0,
+      "text": "eight is greater than seven so is this a"
+    },
+    {
+      "start": 125.6,
+      "duration": 0,
+      "text": "eight is greater than seven so is this a binary search tree"
+    },
+    {
+      "start": 127.03,
+      "duration": 0,
+      "text": "binary search tree"
+    },
+    {
+      "start": 127.04,
+      "duration": 0,
+      "text": "binary search tree the answer is no because"
+    },
+    {
+      "start": 130.309,
+      "duration": 0,
+      "text": "the answer is no because"
+    },
+    {
+      "start": 130.319,
+      "duration": 0,
+      "text": "the answer is no because it's really easy to miss we have a 5 as"
+    },
+    {
+      "start": 132.949,
+      "duration": 0,
+      "text": "it's really easy to miss we have a 5 as"
+    },
+    {
+      "start": 132.959,
+      "duration": 0,
+      "text": "it's really easy to miss we have a 5 as the root"
+    },
+    {
+      "start": 133.75,
+      "duration": 0,
+      "text": "the root"
+    },
+    {
+      "start": 133.76,
+      "duration": 0,
+      "text": "the root we have a right subtree over here and we"
+    },
+    {
+      "start": 137.11,
+      "duration": 0,
+      "text": "we have a right subtree over here and we"
+    },
+    {
+      "start": 137.12,
+      "duration": 0,
+      "text": "we have a right subtree over here and we have a"
+    },
+    {
+      "start": 137.82999999999998,
+      "duration": 0,
+      "text": "have a"
+    },
+    {
+      "start": 137.84,
+      "duration": 0,
+      "text": "have a 4 in the right subtree"
+    },
+    {
+      "start": 140.949,
+      "duration": 0,
+      "text": "4 in the right subtree"
+    },
+    {
+      "start": 140.959,
+      "duration": 0,
+      "text": "4 in the right subtree but we know 5 is not less than 4"
+    },
+    {
+      "start": 145.03,
+      "duration": 0,
+      "text": "but we know 5 is not less than 4"
+    },
+    {
+      "start": 145.04,
+      "duration": 0,
+      "text": "but we know 5 is not less than 4 that's not true so we need a better"
+    },
+    {
+      "start": 147.75,
+      "duration": 0,
+      "text": "that's not true so we need a better"
+    },
+    {
+      "start": 147.76,
+      "duration": 0,
+      "text": "that's not true so we need a better algorithm"
+    },
+    {
+      "start": 148.47,
+      "duration": 0,
+      "text": "algorithm"
+    },
+    {
+      "start": 148.48,
+      "duration": 0,
+      "text": "algorithm and it requires depth first search we"
+    },
+    {
+      "start": 150.949,
+      "duration": 0,
+      "text": "and it requires depth first search we"
+    },
+    {
+      "start": 150.959,
+      "duration": 0,
+      "text": "and it requires depth first search we can't"
+    },
+    {
+      "start": 151.50900000000001,
+      "duration": 0,
+      "text": "can't"
+    },
+    {
+      "start": 151.519,
+      "duration": 0,
+      "text": "can't just check the neighbors so our brute"
+    },
+    {
+      "start": 154.71,
+      "duration": 0,
+      "text": "just check the neighbors so our brute"
+    },
+    {
+      "start": 154.72,
+      "duration": 0,
+      "text": "just check the neighbors so our brute force approach would be"
+    },
+    {
+      "start": 155.99,
+      "duration": 0,
+      "text": "force approach would be"
+    },
+    {
+      "start": 156.0,
+      "duration": 0,
+      "text": "force approach would be for five check every value in its left"
+    },
+    {
+      "start": 158.869,
+      "duration": 0,
+      "text": "for five check every value in its left"
+    },
+    {
+      "start": 158.879,
+      "duration": 0,
+      "text": "for five check every value in its left subtree make sure that it's"
+    },
+    {
+      "start": 160.71,
+      "duration": 0,
+      "text": "subtree make sure that it's"
+    },
+    {
+      "start": 160.72,
+      "duration": 0,
+      "text": "subtree make sure that it's every value is less than five and then"
+    },
+    {
+      "start": 162.47,
+      "duration": 0,
+      "text": "every value is less than five and then"
+    },
+    {
+      "start": 162.48,
+      "duration": 0,
+      "text": "every value is less than five and then check every value"
+    },
+    {
+      "start": 163.91,
+      "duration": 0,
+      "text": "check every value"
+    },
+    {
+      "start": 163.92000000000002,
+      "duration": 0,
+      "text": "check every value in the right subtree make sure five is"
+    },
+    {
+      "start": 166.55,
+      "duration": 0,
+      "text": "in the right subtree make sure five is"
+    },
+    {
+      "start": 166.56,
+      "duration": 0,
+      "text": "in the right subtree make sure five is less than every value in the right"
+    },
+    {
+      "start": 167.91,
+      "duration": 0,
+      "text": "less than every value in the right"
+    },
+    {
+      "start": 167.92000000000002,
+      "duration": 0,
+      "text": "less than every value in the right subtree"
+    },
+    {
+      "start": 168.71,
+      "duration": 0,
+      "text": "subtree"
+    },
+    {
+      "start": 168.72,
+      "duration": 0,
+      "text": "subtree and so we would need n comparisons to do"
+    },
+    {
+      "start": 171.43,
+      "duration": 0,
+      "text": "and so we would need n comparisons to do"
+    },
+    {
+      "start": 171.44,
+      "duration": 0,
+      "text": "and so we would need n comparisons to do that right"
+    },
+    {
+      "start": 172.07,
+      "duration": 0,
+      "text": "that right"
+    },
+    {
+      "start": 172.07999999999998,
+      "duration": 0,
+      "text": "that right o of n and then we'd have to repeat that"
+    },
+    {
+      "start": 174.55,
+      "duration": 0,
+      "text": "o of n and then we'd have to repeat that"
+    },
+    {
+      "start": 174.56,
+      "duration": 0,
+      "text": "o of n and then we'd have to repeat that process for"
+    },
+    {
+      "start": 175.35,
+      "duration": 0,
+      "text": "process for"
+    },
+    {
+      "start": 175.36,
+      "duration": 0,
+      "text": "process for every sub tree so seven we got to repeat"
+    },
+    {
+      "start": 177.67000000000002,
+      "duration": 0,
+      "text": "every sub tree so seven we got to repeat"
+    },
+    {
+      "start": 177.68,
+      "duration": 0,
+      "text": "every sub tree so seven we got to repeat that compare it to"
+    },
+    {
+      "start": 178.79,
+      "duration": 0,
+      "text": "that compare it to"
+    },
+    {
+      "start": 178.8,
+      "duration": 0,
+      "text": "that compare it to every potential descendant of itself"
+    },
+    {
+      "start": 182.55,
+      "duration": 0,
+      "text": "every potential descendant of itself"
+    },
+    {
+      "start": 182.56,
+      "duration": 0,
+      "text": "every potential descendant of itself which is going to be o of n and the time"
+    },
+    {
+      "start": 184.79,
+      "duration": 0,
+      "text": "which is going to be o of n and the time"
+    },
+    {
+      "start": 184.8,
+      "duration": 0,
+      "text": "which is going to be o of n and the time complexity of that"
+    },
+    {
+      "start": 185.99,
+      "duration": 0,
+      "text": "complexity of that"
+    },
+    {
+      "start": 186.0,
+      "duration": 0,
+      "text": "complexity of that overall is going to be o n squared so"
+    },
+    {
+      "start": 188.63,
+      "duration": 0,
+      "text": "overall is going to be o n squared so"
+    },
+    {
+      "start": 188.64,
+      "duration": 0,
+      "text": "overall is going to be o n squared so can we do"
+    },
+    {
+      "start": 189.43,
+      "duration": 0,
+      "text": "can we do"
+    },
+    {
+      "start": 189.44,
+      "duration": 0,
+      "text": "can we do better than o of n squared so one"
+    },
+    {
+      "start": 192.47,
+      "duration": 0,
+      "text": "better than o of n squared so one"
+    },
+    {
+      "start": 192.48,
+      "duration": 0,
+      "text": "better than o of n squared so one thing to notice is the root value can be"
+    },
+    {
+      "start": 195.75,
+      "duration": 0,
+      "text": "thing to notice is the root value can be"
+    },
+    {
+      "start": 195.76,
+      "duration": 0,
+      "text": "thing to notice is the root value can be any value right there's no restrictions"
+    },
+    {
+      "start": 198.63,
+      "duration": 0,
+      "text": "any value right there's no restrictions"
+    },
+    {
+      "start": 198.64,
+      "duration": 0,
+      "text": "any value right there's no restrictions on what the value can be"
+    },
+    {
+      "start": 200.149,
+      "duration": 0,
+      "text": "on what the value can be"
+    },
+    {
+      "start": 200.159,
+      "duration": 0,
+      "text": "on what the value can be because it doesn't have any parents so"
+    },
+    {
+      "start": 202.39,
+      "duration": 0,
+      "text": "because it doesn't have any parents so"
+    },
+    {
+      "start": 202.4,
+      "duration": 0,
+      "text": "because it doesn't have any parents so we can say that"
+    },
+    {
+      "start": 203.67000000000002,
+      "duration": 0,
+      "text": "we can say that"
+    },
+    {
+      "start": 203.68,
+      "duration": 0,
+      "text": "we can say that it can be any value between negative"
+    },
+    {
+      "start": 206.55,
+      "duration": 0,
+      "text": "it can be any value between negative"
+    },
+    {
+      "start": 206.56,
+      "duration": 0,
+      "text": "it can be any value between negative infinity"
+    },
+    {
+      "start": 207.50900000000001,
+      "duration": 0,
+      "text": "infinity"
+    },
+    {
+      "start": 207.519,
+      "duration": 0,
+      "text": "infinity and positive infinity and as long as"
+    },
+    {
+      "start": 210.869,
+      "duration": 0,
+      "text": "and positive infinity and as long as"
+    },
+    {
+      "start": 210.879,
+      "duration": 0,
+      "text": "and positive infinity and as long as that's the case five is okay we don't"
+    },
+    {
+      "start": 213.35,
+      "duration": 0,
+      "text": "that's the case five is okay we don't"
+    },
+    {
+      "start": 213.36,
+      "duration": 0,
+      "text": "that's the case five is okay we don't have to make"
+    },
+    {
+      "start": 213.91,
+      "duration": 0,
+      "text": "have to make"
+    },
+    {
+      "start": 213.92000000000002,
+      "duration": 0,
+      "text": "have to make any other comparisons five is between"
+    },
+    {
+      "start": 217.50900000000001,
+      "duration": 0,
+      "text": "any other comparisons five is between"
+    },
+    {
+      "start": 217.519,
+      "duration": 0,
+      "text": "any other comparisons five is between negative infinity and positive infinity"
+    },
+    {
+      "start": 220.39,
+      "duration": 0,
+      "text": "negative infinity and positive infinity"
+    },
+    {
+      "start": 220.4,
+      "duration": 0,
+      "text": "negative infinity and positive infinity okay and then"
+    },
+    {
+      "start": 221.67000000000002,
+      "duration": 0,
+      "text": "okay and then"
+    },
+    {
+      "start": 221.68,
+      "duration": 0,
+      "text": "okay and then when we go down to the left subtree we"
+    },
+    {
+      "start": 224.22899999999998,
+      "duration": 0,
+      "text": "when we go down to the left subtree we"
+    },
+    {
+      "start": 224.239,
+      "duration": 0,
+      "text": "when we go down to the left subtree we know five is good we don't even have to"
+    },
+    {
+      "start": 226.22899999999998,
+      "duration": 0,
+      "text": "know five is good we don't even have to"
+    },
+    {
+      "start": 226.239,
+      "duration": 0,
+      "text": "know five is good we don't even have to check it anymore"
+    },
+    {
+      "start": 227.27,
+      "duration": 0,
+      "text": "check it anymore"
+    },
+    {
+      "start": 227.28,
+      "duration": 0,
+      "text": "check it anymore but when we go down to the left subtree"
+    },
+    {
+      "start": 229.91,
+      "duration": 0,
+      "text": "but when we go down to the left subtree"
+    },
+    {
+      "start": 229.92000000000002,
+      "duration": 0,
+      "text": "but when we go down to the left subtree what do we have to"
+    },
+    {
+      "start": 230.949,
+      "duration": 0,
+      "text": "what do we have to"
+    },
+    {
+      "start": 230.959,
+      "duration": 0,
+      "text": "what do we have to check all we have to check is that 3"
+    },
+    {
+      "start": 234.63,
+      "duration": 0,
+      "text": "check all we have to check is that 3"
+    },
+    {
+      "start": 234.64,
+      "duration": 0,
+      "text": "check all we have to check is that 3 is less than 5 so in other words"
+    },
+    {
+      "start": 237.99,
+      "duration": 0,
+      "text": "is less than 5 so in other words"
+    },
+    {
+      "start": 238.0,
+      "duration": 0,
+      "text": "is less than 5 so in other words we just want to make sure three is"
+    },
+    {
+      "start": 241.11,
+      "duration": 0,
+      "text": "we just want to make sure three is"
+    },
+    {
+      "start": 241.12,
+      "duration": 0,
+      "text": "we just want to make sure three is greater than a negative infinity which"
+    },
+    {
+      "start": 243.83,
+      "duration": 0,
+      "text": "greater than a negative infinity which"
+    },
+    {
+      "start": 243.84,
+      "duration": 0,
+      "text": "greater than a negative infinity which of course it is"
+    },
+    {
+      "start": 245.03,
+      "duration": 0,
+      "text": "of course it is"
+    },
+    {
+      "start": 245.04,
+      "duration": 0,
+      "text": "of course it is and we're adding one more condition we"
+    },
+    {
+      "start": 247.83,
+      "duration": 0,
+      "text": "and we're adding one more condition we"
+    },
+    {
+      "start": 247.84,
+      "duration": 0,
+      "text": "and we're adding one more condition we want to make sure"
+    },
+    {
+      "start": 249.03,
+      "duration": 0,
+      "text": "want to make sure"
+    },
+    {
+      "start": 249.04,
+      "duration": 0,
+      "text": "want to make sure it's less than five so"
+    },
+    {
+      "start": 252.309,
+      "duration": 0,
+      "text": "it's less than five so"
+    },
+    {
+      "start": 252.319,
+      "duration": 0,
+      "text": "it's less than five so our left boundary stayed the same but we"
+    },
+    {
+      "start": 254.63,
+      "duration": 0,
+      "text": "our left boundary stayed the same but we"
+    },
+    {
+      "start": 254.64,
+      "duration": 0,
+      "text": "our left boundary stayed the same but we had to update"
+    },
+    {
+      "start": 255.67,
+      "duration": 0,
+      "text": "had to update"
+    },
+    {
+      "start": 255.68,
+      "duration": 0,
+      "text": "had to update our right boundary from up here"
+    },
+    {
+      "start": 258.789,
+      "duration": 0,
+      "text": "our right boundary from up here"
+    },
+    {
+      "start": 258.799,
+      "duration": 0,
+      "text": "our right boundary from up here right and so we're done with that and of"
+    },
+    {
+      "start": 261.509,
+      "duration": 0,
+      "text": "right and so we're done with that and of"
+    },
+    {
+      "start": 261.519,
+      "duration": 0,
+      "text": "right and so we're done with that and of course we don't have any children"
+    },
+    {
+      "start": 263.27,
+      "duration": 0,
+      "text": "course we don't have any children"
+    },
+    {
+      "start": 263.28,
+      "duration": 0,
+      "text": "course we don't have any children for three and five of course we don't"
+    },
+    {
+      "start": 265.59,
+      "duration": 0,
+      "text": "for three and five of course we don't"
+    },
+    {
+      "start": 265.6,
+      "duration": 0,
+      "text": "for three and five of course we don't have any children for three so"
+    },
+    {
+      "start": 267.59,
+      "duration": 0,
+      "text": "have any children for three so"
+    },
+    {
+      "start": 267.6,
+      "duration": 0,
+      "text": "have any children for three so we are done checking three next"
+    },
+    {
+      "start": 270.79,
+      "duration": 0,
+      "text": "we are done checking three next"
+    },
+    {
+      "start": 270.8,
+      "duration": 0,
+      "text": "we are done checking three next we want to also determine that the right"
+    },
+    {
+      "start": 273.67,
+      "duration": 0,
+      "text": "we want to also determine that the right"
+    },
+    {
+      "start": 273.68,
+      "duration": 0,
+      "text": "we want to also determine that the right subtree"
+    },
+    {
+      "start": 274.629,
+      "duration": 0,
+      "text": "subtree"
+    },
+    {
+      "start": 274.639,
+      "duration": 0,
+      "text": "subtree is a binary search tree so we want to"
+    },
+    {
+      "start": 276.71,
+      "duration": 0,
+      "text": "is a binary search tree so we want to"
+    },
+    {
+      "start": 276.72,
+      "duration": 0,
+      "text": "is a binary search tree so we want to make sure seven"
+    },
+    {
+      "start": 277.83,
+      "duration": 0,
+      "text": "make sure seven"
+    },
+    {
+      "start": 277.84000000000003,
+      "duration": 0,
+      "text": "make sure seven is greater than five but is there an"
+    },
+    {
+      "start": 281.35,
+      "duration": 0,
+      "text": "is greater than five but is there an"
+    },
+    {
+      "start": 281.36,
+      "duration": 0,
+      "text": "is greater than five but is there an upper boundary for seven like this could"
+    },
+    {
+      "start": 283.27,
+      "duration": 0,
+      "text": "upper boundary for seven like this could"
+    },
+    {
+      "start": 283.28,
+      "duration": 0,
+      "text": "upper boundary for seven like this could have been a hundred"
+    },
+    {
+      "start": 284.55,
+      "duration": 0,
+      "text": "have been a hundred"
+    },
+    {
+      "start": 284.56,
+      "duration": 0,
+      "text": "have been a hundred or could have been anything so there's"
+    },
+    {
+      "start": 286.469,
+      "duration": 0,
+      "text": "or could have been anything so there's"
+    },
+    {
+      "start": 286.479,
+      "duration": 0,
+      "text": "or could have been anything so there's no upper boundary yet"
+    },
+    {
+      "start": 288.07,
+      "duration": 0,
+      "text": "no upper boundary yet"
+    },
+    {
+      "start": 288.08,
+      "duration": 0,
+      "text": "no upper boundary yet so we just need to check that seven is"
+    },
+    {
+      "start": 291.03,
+      "duration": 0,
+      "text": "so we just need to check that seven is"
+    },
+    {
+      "start": 291.04,
+      "duration": 0,
+      "text": "so we just need to check that seven is less than infinity"
+    },
+    {
+      "start": 292.31,
+      "duration": 0,
+      "text": "less than infinity"
+    },
+    {
+      "start": 292.32,
+      "duration": 0,
+      "text": "less than infinity meaning that this is the right boundary"
+    },
+    {
+      "start": 294.79,
+      "duration": 0,
+      "text": "meaning that this is the right boundary"
+    },
+    {
+      "start": 294.8,
+      "duration": 0,
+      "text": "meaning that this is the right boundary and it's greater than"
+    },
+    {
+      "start": 297.51,
+      "duration": 0,
+      "text": "and it's greater than"
+    },
+    {
+      "start": 297.52,
+      "duration": 0,
+      "text": "and it's greater than 5 so we had to update the left boundary"
+    },
+    {
+      "start": 300.71,
+      "duration": 0,
+      "text": "5 so we had to update the left boundary"
+    },
+    {
+      "start": 300.72,
+      "duration": 0,
+      "text": "5 so we had to update the left boundary over here when we went"
+    },
+    {
+      "start": 302.07,
+      "duration": 0,
+      "text": "over here when we went"
+    },
+    {
+      "start": 302.08,
+      "duration": 0,
+      "text": "over here when we went here we only had to update the right"
+    },
+    {
+      "start": 304.71,
+      "duration": 0,
+      "text": "here we only had to update the right"
+    },
+    {
+      "start": 304.72,
+      "duration": 0,
+      "text": "here we only had to update the right boundary"
+    },
+    {
+      "start": 305.59,
+      "duration": 0,
+      "text": "boundary"
+    },
+    {
+      "start": 305.6,
+      "duration": 0,
+      "text": "boundary and this condition is true so"
+    },
+    {
+      "start": 309.029,
+      "duration": 0,
+      "text": "and this condition is true so"
+    },
+    {
+      "start": 309.039,
+      "duration": 0,
+      "text": "and this condition is true so we are done checking 7 it is satisfied"
+    },
+    {
+      "start": 312.87,
+      "duration": 0,
+      "text": "we are done checking 7 it is satisfied"
+    },
+    {
+      "start": 312.88,
+      "duration": 0,
+      "text": "we are done checking 7 it is satisfied and when we go to the right child 8"
+    },
+    {
+      "start": 315.27,
+      "duration": 0,
+      "text": "and when we go to the right child 8"
+    },
+    {
+      "start": 315.28,
+      "duration": 0,
+      "text": "and when we go to the right child 8 we're going to do the same thing we only"
+    },
+    {
+      "start": 316.95,
+      "duration": 0,
+      "text": "we're going to do the same thing we only"
+    },
+    {
+      "start": 316.96,
+      "duration": 0,
+      "text": "we're going to do the same thing we only have to"
+    },
+    {
+      "start": 317.51,
+      "duration": 0,
+      "text": "have to"
+    },
+    {
+      "start": 317.52,
+      "duration": 0,
+      "text": "have to update the left boundary so we have to"
+    },
+    {
+      "start": 319.59,
+      "duration": 0,
+      "text": "update the left boundary so we have to"
+    },
+    {
+      "start": 319.6,
+      "duration": 0,
+      "text": "update the left boundary so we have to make sure that 8 is at least"
+    },
+    {
+      "start": 321.59,
+      "duration": 0,
+      "text": "make sure that 8 is at least"
+    },
+    {
+      "start": 321.6,
+      "duration": 0,
+      "text": "make sure that 8 is at least greater than 7 but it could be"
+    },
+    {
+      "start": 324.629,
+      "duration": 0,
+      "text": "greater than 7 but it could be"
+    },
+    {
+      "start": 324.639,
+      "duration": 0,
+      "text": "greater than 7 but it could be anything so it's less than infinity so"
+    },
+    {
+      "start": 327.51,
+      "duration": 0,
+      "text": "anything so it's less than infinity so"
+    },
+    {
+      "start": 327.52,
+      "duration": 0,
+      "text": "anything so it's less than infinity so that's good"
+    },
+    {
+      "start": 328.39,
+      "duration": 0,
+      "text": "that's good"
+    },
+    {
+      "start": 328.4,
+      "duration": 0,
+      "text": "that's good 8 is a binary search tree"
+    },
+    {
+      "start": 331.43,
+      "duration": 0,
+      "text": "8 is a binary search tree"
+    },
+    {
+      "start": 331.44,
+      "duration": 0,
+      "text": "8 is a binary search tree but now we get to the value that"
+    },
+    {
+      "start": 334.39,
+      "duration": 0,
+      "text": "but now we get to the value that"
+    },
+    {
+      "start": 334.4,
+      "duration": 0,
+      "text": "but now we get to the value that actually"
+    },
+    {
+      "start": 334.87,
+      "duration": 0,
+      "text": "actually"
+    },
+    {
+      "start": 334.88,
+      "duration": 0,
+      "text": "actually breaks our binary search tree and let's"
+    },
+    {
+      "start": 336.629,
+      "duration": 0,
+      "text": "breaks our binary search tree and let's"
+    },
+    {
+      "start": 336.639,
+      "duration": 0,
+      "text": "breaks our binary search tree and let's see what our algorithm"
+    },
+    {
+      "start": 337.99,
+      "duration": 0,
+      "text": "see what our algorithm"
+    },
+    {
+      "start": 338.0,
+      "duration": 0,
+      "text": "see what our algorithm does so we know since set four is the"
+    },
+    {
+      "start": 341.189,
+      "duration": 0,
+      "text": "does so we know since set four is the"
+    },
+    {
+      "start": 341.199,
+      "duration": 0,
+      "text": "does so we know since set four is the left child of seven"
+    },
+    {
+      "start": 342.469,
+      "duration": 0,
+      "text": "left child of seven"
+    },
+    {
+      "start": 342.479,
+      "duration": 0,
+      "text": "left child of seven it should be less than seven"
+    },
+    {
+      "start": 345.749,
+      "duration": 0,
+      "text": "it should be less than seven"
+    },
+    {
+      "start": 345.759,
+      "duration": 0,
+      "text": "it should be less than seven four is less than seven"
+    },
+    {
+      "start": 349.11,
+      "duration": 0,
+      "text": "four is less than seven"
+    },
+    {
+      "start": 349.12,
+      "duration": 0,
+      "text": "four is less than seven we have to update the right boundary for"
+    },
+    {
+      "start": 352.23,
+      "duration": 0,
+      "text": "we have to update the right boundary for"
+    },
+    {
+      "start": 352.24,
+      "duration": 0,
+      "text": "we have to update the right boundary for four"
+    },
+    {
+      "start": 352.71,
+      "duration": 0,
+      "text": "four"
+    },
+    {
+      "start": 352.72,
+      "duration": 0,
+      "text": "four but the left boundary stays the same"
+    },
+    {
+      "start": 355.83,
+      "duration": 0,
+      "text": "but the left boundary stays the same"
+    },
+    {
+      "start": 355.84000000000003,
+      "duration": 0,
+      "text": "but the left boundary stays the same so we're getting the left boundary from"
+    },
+    {
+      "start": 359.029,
+      "duration": 0,
+      "text": "so we're getting the left boundary from"
+    },
+    {
+      "start": 359.039,
+      "duration": 0,
+      "text": "so we're getting the left boundary from over here we're borrowing it from its"
+    },
+    {
+      "start": 361.749,
+      "duration": 0,
+      "text": "over here we're borrowing it from its"
+    },
+    {
+      "start": 361.759,
+      "duration": 0,
+      "text": "over here we're borrowing it from its parent"
+    },
+    {
+      "start": 362.39,
+      "duration": 0,
+      "text": "parent"
+    },
+    {
+      "start": 362.4,
+      "duration": 0,
+      "text": "parent because if seven is greater than 5"
+    },
+    {
+      "start": 365.67,
+      "duration": 0,
+      "text": "because if seven is greater than 5"
+    },
+    {
+      "start": 365.68,
+      "duration": 0,
+      "text": "because if seven is greater than 5 then it's left child and 4 is a part of"
+    },
+    {
+      "start": 368.629,
+      "duration": 0,
+      "text": "then it's left child and 4 is a part of"
+    },
+    {
+      "start": 368.639,
+      "duration": 0,
+      "text": "then it's left child and 4 is a part of the sub tree 4 must"
+    },
+    {
+      "start": 370.07,
+      "duration": 0,
+      "text": "the sub tree 4 must"
+    },
+    {
+      "start": 370.08,
+      "duration": 0,
+      "text": "the sub tree 4 must also be greater than 5 so the left"
+    },
+    {
+      "start": 373.35,
+      "duration": 0,
+      "text": "also be greater than 5 so the left"
+    },
+    {
+      "start": 373.36,
+      "duration": 0,
+      "text": "also be greater than 5 so the left boundary is 5. now"
+    },
+    {
+      "start": 374.79,
+      "duration": 0,
+      "text": "boundary is 5. now"
+    },
+    {
+      "start": 374.8,
+      "duration": 0,
+      "text": "boundary is 5. now does this condition hold it does"
+    },
+    {
+      "start": 378.39,
+      "duration": 0,
+      "text": "does this condition hold it does"
+    },
+    {
+      "start": 378.4,
+      "duration": 0,
+      "text": "does this condition hold it does not 4 is not between"
+    },
+    {
+      "start": 381.43,
+      "duration": 0,
+      "text": "not 4 is not between"
+    },
+    {
+      "start": 381.44,
+      "duration": 0,
+      "text": "not 4 is not between 7 and 5 so this value breaks"
+    },
+    {
+      "start": 384.71,
+      "duration": 0,
+      "text": "7 and 5 so this value breaks"
+    },
+    {
+      "start": 384.72,
+      "duration": 0,
+      "text": "7 and 5 so this value breaks our binary search tree so therefore this"
+    },
+    {
+      "start": 387.27,
+      "duration": 0,
+      "text": "our binary search tree so therefore this"
+    },
+    {
+      "start": 387.28,
+      "duration": 0,
+      "text": "our binary search tree so therefore this is not a binary search tree"
+    },
+    {
+      "start": 389.11,
+      "duration": 0,
+      "text": "is not a binary search tree"
+    },
+    {
+      "start": 389.12,
+      "duration": 0,
+      "text": "is not a binary search tree it's false we're returning false and"
+    },
+    {
+      "start": 391.99,
+      "duration": 0,
+      "text": "it's false we're returning false and"
+    },
+    {
+      "start": 392.0,
+      "duration": 0,
+      "text": "it's false we're returning false and with this algorithm since for each"
+    },
+    {
+      "start": 393.99,
+      "duration": 0,
+      "text": "with this algorithm since for each"
+    },
+    {
+      "start": 394.0,
+      "duration": 0,
+      "text": "with this algorithm since for each node all we're really doing is making a"
+    },
+    {
+      "start": 396.469,
+      "duration": 0,
+      "text": "node all we're really doing is making a"
+    },
+    {
+      "start": 396.479,
+      "duration": 0,
+      "text": "node all we're really doing is making a comparison"
+    },
+    {
+      "start": 397.43,
+      "duration": 0,
+      "text": "comparison"
+    },
+    {
+      "start": 397.44,
+      "duration": 0,
+      "text": "comparison we're making a single or rather two"
+    },
+    {
+      "start": 399.43,
+      "duration": 0,
+      "text": "we're making a single or rather two"
+    },
+    {
+      "start": 399.44,
+      "duration": 0,
+      "text": "we're making a single or rather two comparisons this is going to be"
+    },
+    {
+      "start": 401.189,
+      "duration": 0,
+      "text": "comparisons this is going to be"
+    },
+    {
+      "start": 401.199,
+      "duration": 0,
+      "text": "comparisons this is going to be big o of n or uh 2n"
+    },
+    {
+      "start": 404.30899999999997,
+      "duration": 0,
+      "text": "big o of n or uh 2n"
+    },
+    {
+      "start": 404.319,
+      "duration": 0,
+      "text": "big o of n or uh 2n which we know is still linear so we can"
+    },
+    {
+      "start": 406.629,
+      "duration": 0,
+      "text": "which we know is still linear so we can"
+    },
+    {
+      "start": 406.639,
+      "duration": 0,
+      "text": "which we know is still linear so we can just call it big"
+    },
+    {
+      "start": 407.59000000000003,
+      "duration": 0,
+      "text": "just call it big"
+    },
+    {
+      "start": 407.6,
+      "duration": 0,
+      "text": "just call it big o of n so now it's actually time to"
+    },
+    {
+      "start": 410.15,
+      "duration": 0,
+      "text": "o of n so now it's actually time to"
+    },
+    {
+      "start": 410.15999999999997,
+      "duration": 0,
+      "text": "o of n so now it's actually time to write the algorithm and the best way to"
+    },
+    {
+      "start": 412.15,
+      "duration": 0,
+      "text": "write the algorithm and the best way to"
+    },
+    {
+      "start": 412.15999999999997,
+      "duration": 0,
+      "text": "write the algorithm and the best way to do this"
+    },
+    {
+      "start": 412.71,
+      "duration": 0,
+      "text": "do this"
+    },
+    {
+      "start": 412.72,
+      "duration": 0,
+      "text": "do this is recursively so that's what i'm going"
+    },
+    {
+      "start": 414.39,
+      "duration": 0,
+      "text": "is recursively so that's what i'm going"
+    },
+    {
+      "start": 414.4,
+      "duration": 0,
+      "text": "is recursively so that's what i'm going to do i'm going to write a helper"
+    },
+    {
+      "start": 415.589,
+      "duration": 0,
+      "text": "to do i'm going to write a helper"
+    },
+    {
+      "start": 415.599,
+      "duration": 0,
+      "text": "to do i'm going to write a helper function"
+    },
+    {
+      "start": 416.15,
+      "duration": 0,
+      "text": "function"
+    },
+    {
+      "start": 416.15999999999997,
+      "duration": 0,
+      "text": "function nested inside of this helper or inside"
+    },
+    {
+      "start": 418.79,
+      "duration": 0,
+      "text": "nested inside of this helper or inside"
+    },
+    {
+      "start": 418.8,
+      "duration": 0,
+      "text": "nested inside of this helper or inside of our original"
+    },
+    {
+      "start": 419.67,
+      "duration": 0,
+      "text": "of our original"
+    },
+    {
+      "start": 419.68,
+      "duration": 0,
+      "text": "of our original function we'll call it valid we know we"
+    },
+    {
+      "start": 422.23,
+      "duration": 0,
+      "text": "function we'll call it valid we know we"
+    },
+    {
+      "start": 422.24,
+      "duration": 0,
+      "text": "function we'll call it valid we know we need to pass"
+    },
+    {
+      "start": 423.11,
+      "duration": 0,
+      "text": "need to pass"
+    },
+    {
+      "start": 423.12,
+      "duration": 0,
+      "text": "need to pass in the node since we are going to do"
+    },
+    {
+      "start": 425.11,
+      "duration": 0,
+      "text": "in the node since we are going to do"
+    },
+    {
+      "start": 425.12,
+      "duration": 0,
+      "text": "in the node since we are going to do this recursively and we're going to have"
+    },
+    {
+      "start": 426.87,
+      "duration": 0,
+      "text": "this recursively and we're going to have"
+    },
+    {
+      "start": 426.88,
+      "duration": 0,
+      "text": "this recursively and we're going to have two boundaries"
+    },
+    {
+      "start": 427.909,
+      "duration": 0,
+      "text": "two boundaries"
+    },
+    {
+      "start": 427.919,
+      "duration": 0,
+      "text": "two boundaries left and right boundaries like any"
+    },
+    {
+      "start": 430.95,
+      "duration": 0,
+      "text": "left and right boundaries like any"
+    },
+    {
+      "start": 430.96,
+      "duration": 0,
+      "text": "left and right boundaries like any binary search recursive function"
+    },
+    {
+      "start": 433.029,
+      "duration": 0,
+      "text": "binary search recursive function"
+    },
+    {
+      "start": 433.039,
+      "duration": 0,
+      "text": "binary search recursive function if we reach a null node we can just"
+    },
+    {
+      "start": 436.15,
+      "duration": 0,
+      "text": "if we reach a null node we can just"
+    },
+    {
+      "start": 436.16,
+      "duration": 0,
+      "text": "if we reach a null node we can just return what are we going to return"
+    },
+    {
+      "start": 437.749,
+      "duration": 0,
+      "text": "return what are we going to return"
+    },
+    {
+      "start": 437.759,
+      "duration": 0,
+      "text": "return what are we going to return we're going to return true because"
+    },
+    {
+      "start": 439.43,
+      "duration": 0,
+      "text": "we're going to return true because"
+    },
+    {
+      "start": 439.44,
+      "duration": 0,
+      "text": "we're going to return true because technically an empty binary search tree"
+    },
+    {
+      "start": 442.15,
+      "duration": 0,
+      "text": "technically an empty binary search tree"
+    },
+    {
+      "start": 442.16,
+      "duration": 0,
+      "text": "technically an empty binary search tree is still a binary search tree and then"
+    },
+    {
+      "start": 444.71,
+      "duration": 0,
+      "text": "is still a binary search tree and then"
+    },
+    {
+      "start": 444.72,
+      "duration": 0,
+      "text": "is still a binary search tree and then we want to check"
+    },
+    {
+      "start": 446.07,
+      "duration": 0,
+      "text": "we want to check"
+    },
+    {
+      "start": 446.08,
+      "duration": 0,
+      "text": "we want to check we want to make sure that node value is"
+    },
+    {
+      "start": 450.87,
+      "duration": 0,
+      "text": "we want to make sure that node value is"
+    },
+    {
+      "start": 450.88,
+      "duration": 0,
+      "text": "we want to make sure that node value is less than the right boundary"
+    },
+    {
+      "start": 453.99,
+      "duration": 0,
+      "text": "less than the right boundary"
+    },
+    {
+      "start": 454.0,
+      "duration": 0,
+      "text": "less than the right boundary and node value is greater than the left"
+    },
+    {
+      "start": 457.83,
+      "duration": 0,
+      "text": "and node value is greater than the left"
+    },
+    {
+      "start": 457.84000000000003,
+      "duration": 0,
+      "text": "and node value is greater than the left boundary"
+    },
+    {
+      "start": 458.71,
+      "duration": 0,
+      "text": "boundary"
+    },
+    {
+      "start": 458.72,
+      "duration": 0,
+      "text": "boundary but we know if this is not true if"
+    },
+    {
+      "start": 461.749,
+      "duration": 0,
+      "text": "but we know if this is not true if"
+    },
+    {
+      "start": 461.759,
+      "duration": 0,
+      "text": "but we know if this is not true if these conditions do not satisfy then"
+    },
+    {
+      "start": 465.189,
+      "duration": 0,
+      "text": "these conditions do not satisfy then"
+    },
+    {
+      "start": 465.199,
+      "duration": 0,
+      "text": "these conditions do not satisfy then we have to return false because we found"
+    },
+    {
+      "start": 468.07,
+      "duration": 0,
+      "text": "we have to return false because we found"
+    },
+    {
+      "start": 468.08,
+      "duration": 0,
+      "text": "we have to return false because we found a node that"
+    },
+    {
+      "start": 469.029,
+      "duration": 0,
+      "text": "a node that"
+    },
+    {
+      "start": 469.039,
+      "duration": 0,
+      "text": "a node that broke our binary search tree and now"
+    },
+    {
+      "start": 471.67,
+      "duration": 0,
+      "text": "broke our binary search tree and now"
+    },
+    {
+      "start": 471.68,
+      "duration": 0,
+      "text": "broke our binary search tree and now it's time to make"
+    },
+    {
+      "start": 472.869,
+      "duration": 0,
+      "text": "it's time to make"
+    },
+    {
+      "start": 472.879,
+      "duration": 0,
+      "text": "it's time to make our recursive call so we want to make"
+    },
+    {
+      "start": 475.43,
+      "duration": 0,
+      "text": "our recursive call so we want to make"
+    },
+    {
+      "start": 475.44,
+      "duration": 0,
+      "text": "our recursive call so we want to make sure that the left subtree of node"
+    },
+    {
+      "start": 478.30899999999997,
+      "duration": 0,
+      "text": "sure that the left subtree of node"
+    },
+    {
+      "start": 478.319,
+      "duration": 0,
+      "text": "sure that the left subtree of node is valid so we can pass node.left and"
+    },
+    {
+      "start": 481.51,
+      "duration": 0,
+      "text": "is valid so we can pass node.left and"
+    },
+    {
+      "start": 481.52,
+      "duration": 0,
+      "text": "is valid so we can pass node.left and what's going to be the boundary"
+    },
+    {
+      "start": 483.35,
+      "duration": 0,
+      "text": "what's going to be the boundary"
+    },
+    {
+      "start": 483.36,
+      "duration": 0,
+      "text": "what's going to be the boundary for these well since we are going left"
+    },
+    {
+      "start": 486.309,
+      "duration": 0,
+      "text": "for these well since we are going left"
+    },
+    {
+      "start": 486.319,
+      "duration": 0,
+      "text": "for these well since we are going left we can leave the left boundary the same"
+    },
+    {
+      "start": 488.39,
+      "duration": 0,
+      "text": "we can leave the left boundary the same"
+    },
+    {
+      "start": 488.4,
+      "duration": 0,
+      "text": "we can leave the left boundary the same but we're going to"
+    },
+    {
+      "start": 489.11,
+      "duration": 0,
+      "text": "but we're going to"
+    },
+    {
+      "start": 489.12,
+      "duration": 0,
+      "text": "but we're going to update the right boundary to the node's"
+    },
+    {
+      "start": 491.67,
+      "duration": 0,
+      "text": "update the right boundary to the node's"
+    },
+    {
+      "start": 491.68,
+      "duration": 0,
+      "text": "update the right boundary to the node's value because we know"
+    },
+    {
+      "start": 493.11,
+      "duration": 0,
+      "text": "value because we know"
+    },
+    {
+      "start": 493.12,
+      "duration": 0,
+      "text": "value because we know that a left sub tree has to be less than"
+    },
+    {
+      "start": 496.629,
+      "duration": 0,
+      "text": "that a left sub tree has to be less than"
+    },
+    {
+      "start": 496.639,
+      "duration": 0,
+      "text": "that a left sub tree has to be less than every value we know every value in the"
+    },
+    {
+      "start": 499.189,
+      "duration": 0,
+      "text": "every value we know every value in the"
+    },
+    {
+      "start": 499.199,
+      "duration": 0,
+      "text": "every value we know every value in the left sub tree has to be"
+    },
+    {
+      "start": 500.71,
+      "duration": 0,
+      "text": "left sub tree has to be"
+    },
+    {
+      "start": 500.72,
+      "duration": 0,
+      "text": "left sub tree has to be less than the parent and so the parent"
+    },
+    {
+      "start": 503.749,
+      "duration": 0,
+      "text": "less than the parent and so the parent"
+    },
+    {
+      "start": 503.759,
+      "duration": 0,
+      "text": "less than the parent and so the parent is going to be set"
+    },
+    {
+      "start": 504.79,
+      "duration": 0,
+      "text": "is going to be set"
+    },
+    {
+      "start": 504.8,
+      "duration": 0,
+      "text": "is going to be set to the right boundary because we need we"
+    },
+    {
+      "start": 507.749,
+      "duration": 0,
+      "text": "to the right boundary because we need we"
+    },
+    {
+      "start": 507.759,
+      "duration": 0,
+      "text": "to the right boundary because we need we need to make sure that this is going to"
+    },
+    {
+      "start": 508.95,
+      "duration": 0,
+      "text": "need to make sure that this is going to"
+    },
+    {
+      "start": 508.96,
+      "duration": 0,
+      "text": "need to make sure that this is going to be"
+    },
+    {
+      "start": 509.27,
+      "duration": 0,
+      "text": "be"
+    },
+    {
+      "start": 509.28,
+      "duration": 0,
+      "text": "be less than that so we want to make sure"
+    },
+    {
+      "start": 511.029,
+      "duration": 0,
+      "text": "less than that so we want to make sure"
+    },
+    {
+      "start": 511.039,
+      "duration": 0,
+      "text": "less than that so we want to make sure that the left sub tree is valid we"
+    },
+    {
+      "start": 513.19,
+      "duration": 0,
+      "text": "that the left sub tree is valid we"
+    },
+    {
+      "start": 513.2,
+      "duration": 0,
+      "text": "that the left sub tree is valid we also want to make sure that the right"
+    },
+    {
+      "start": 515.829,
+      "duration": 0,
+      "text": "also want to make sure that the right"
+    },
+    {
+      "start": 515.8389999999999,
+      "duration": 0,
+      "text": "also want to make sure that the right subtree"
+    },
+    {
+      "start": 516.63,
+      "duration": 0,
+      "text": "subtree"
+    },
+    {
+      "start": 516.64,
+      "duration": 0,
+      "text": "subtree is valid and in this case we're going to"
+    },
+    {
+      "start": 518.79,
+      "duration": 0,
+      "text": "is valid and in this case we're going to"
+    },
+    {
+      "start": 518.8,
+      "duration": 0,
+      "text": "is valid and in this case we're going to do the opposite of what we just did"
+    },
+    {
+      "start": 520.79,
+      "duration": 0,
+      "text": "do the opposite of what we just did"
+    },
+    {
+      "start": 520.8,
+      "duration": 0,
+      "text": "do the opposite of what we just did so the left boundary is going to be"
+    },
+    {
+      "start": 523.509,
+      "duration": 0,
+      "text": "so the left boundary is going to be"
+    },
+    {
+      "start": 523.519,
+      "duration": 0,
+      "text": "so the left boundary is going to be updated"
+    },
+    {
+      "start": 524.63,
+      "duration": 0,
+      "text": "updated"
+    },
+    {
+      "start": 524.64,
+      "duration": 0,
+      "text": "updated and the right boundary is going to stay"
+    },
+    {
+      "start": 526.71,
+      "duration": 0,
+      "text": "and the right boundary is going to stay"
+    },
+    {
+      "start": 526.72,
+      "duration": 0,
+      "text": "and the right boundary is going to stay the same because we know"
+    },
+    {
+      "start": 527.99,
+      "duration": 0,
+      "text": "the same because we know"
+    },
+    {
+      "start": 528.0,
+      "duration": 0,
+      "text": "the same because we know every value in a right subtree has to be"
+    },
+    {
+      "start": 531.59,
+      "duration": 0,
+      "text": "every value in a right subtree has to be"
+    },
+    {
+      "start": 531.6,
+      "duration": 0,
+      "text": "every value in a right subtree has to be greater than the root or the parent node"
+    },
+    {
+      "start": 535.59,
+      "duration": 0,
+      "text": "greater than the root or the parent node"
+    },
+    {
+      "start": 535.6,
+      "duration": 0,
+      "text": "greater than the root or the parent node which is the left boundary and if both"
+    },
+    {
+      "start": 538.55,
+      "duration": 0,
+      "text": "which is the left boundary and if both"
+    },
+    {
+      "start": 538.56,
+      "duration": 0,
+      "text": "which is the left boundary and if both of these return true"
+    },
+    {
+      "start": 540.23,
+      "duration": 0,
+      "text": "of these return true"
+    },
+    {
+      "start": 540.24,
+      "duration": 0,
+      "text": "of these return true then we can return true if they both"
+    },
+    {
+      "start": 542.31,
+      "duration": 0,
+      "text": "then we can return true if they both"
+    },
+    {
+      "start": 542.32,
+      "duration": 0,
+      "text": "then we can return true if they both return false"
+    },
+    {
+      "start": 543.59,
+      "duration": 0,
+      "text": "return false"
+    },
+    {
+      "start": 543.6,
+      "duration": 0,
+      "text": "return false then we can return false so what we can"
+    },
+    {
+      "start": 545.829,
+      "duration": 0,
+      "text": "then we can return false so what we can"
+    },
+    {
+      "start": 545.839,
+      "duration": 0,
+      "text": "then we can return false so what we can do is just"
+    },
+    {
+      "start": 547.03,
+      "duration": 0,
+      "text": "do is just"
+    },
+    {
+      "start": 547.04,
+      "duration": 0,
+      "text": "do is just return the result of this so whatever"
+    },
+    {
+      "start": 550.55,
+      "duration": 0,
+      "text": "return the result of this so whatever"
+    },
+    {
+      "start": 550.56,
+      "duration": 0,
+      "text": "return the result of this so whatever this evaluates to"
+    },
+    {
+      "start": 552.07,
+      "duration": 0,
+      "text": "this evaluates to"
+    },
+    {
+      "start": 552.08,
+      "duration": 0,
+      "text": "this evaluates to is going to be our result we don't"
+    },
+    {
+      "start": 554.389,
+      "duration": 0,
+      "text": "is going to be our result we don't"
+    },
+    {
+      "start": 554.399,
+      "duration": 0,
+      "text": "is going to be our result we don't really need any variables"
+    },
+    {
+      "start": 556.15,
+      "duration": 0,
+      "text": "really need any variables"
+    },
+    {
+      "start": 556.16,
+      "duration": 0,
+      "text": "really need any variables and now we just need to call the"
+    },
+    {
+      "start": 558.55,
+      "duration": 0,
+      "text": "and now we just need to call the"
+    },
+    {
+      "start": 558.56,
+      "duration": 0,
+      "text": "and now we just need to call the function that we just defined"
+    },
+    {
+      "start": 559.99,
+      "duration": 0,
+      "text": "function that we just defined"
+    },
+    {
+      "start": 560.0,
+      "duration": 0,
+      "text": "function that we just defined valid we'll pass in the root we want to"
+    },
+    {
+      "start": 562.31,
+      "duration": 0,
+      "text": "valid we'll pass in the root we want to"
+    },
+    {
+      "start": 562.32,
+      "duration": 0,
+      "text": "valid we'll pass in the root we want to make sure that this is a binary search"
+    },
+    {
+      "start": 563.99,
+      "duration": 0,
+      "text": "make sure that this is a binary search"
+    },
+    {
+      "start": 564.0,
+      "duration": 0,
+      "text": "make sure that this is a binary search tree"
+    },
+    {
+      "start": 564.949,
+      "duration": 0,
+      "text": "tree"
+    },
+    {
+      "start": 564.959,
+      "duration": 0,
+      "text": "tree initially the left boundary can be set"
+    },
+    {
+      "start": 567.91,
+      "duration": 0,
+      "text": "initially the left boundary can be set"
+    },
+    {
+      "start": 567.92,
+      "duration": 0,
+      "text": "initially the left boundary can be set to negative infinity"
+    },
+    {
+      "start": 569.35,
+      "duration": 0,
+      "text": "to negative infinity"
+    },
+    {
+      "start": 569.36,
+      "duration": 0,
+      "text": "to negative infinity and the right boundary can be set to"
+    },
+    {
+      "start": 572.15,
+      "duration": 0,
+      "text": "and the right boundary can be set to"
+    },
+    {
+      "start": 572.16,
+      "duration": 0,
+      "text": "and the right boundary can be set to positive infinity because"
+    },
+    {
+      "start": 573.75,
+      "duration": 0,
+      "text": "positive infinity because"
+    },
+    {
+      "start": 573.76,
+      "duration": 0,
+      "text": "positive infinity because the root value could be anything there's"
+    },
+    {
+      "start": 575.99,
+      "duration": 0,
+      "text": "the root value could be anything there's"
+    },
+    {
+      "start": 576.0,
+      "duration": 0,
+      "text": "the root value could be anything there's no restrictions on what the root value"
+    },
+    {
+      "start": 578.31,
+      "duration": 0,
+      "text": "no restrictions on what the root value"
+    },
+    {
+      "start": 578.32,
+      "duration": 0,
+      "text": "no restrictions on what the root value can be"
+    },
+    {
+      "start": 579.19,
+      "duration": 0,
+      "text": "can be"
+    },
+    {
+      "start": 579.2,
+      "duration": 0,
+      "text": "can be and as you can see this is a super"
+    },
+    {
+      "start": 581.19,
+      "duration": 0,
+      "text": "and as you can see this is a super"
+    },
+    {
+      "start": 581.2,
+      "duration": 0,
+      "text": "and as you can see this is a super efficient solution"
+    },
+    {
+      "start": 582.31,
+      "duration": 0,
+      "text": "efficient solution"
+    },
+    {
+      "start": 582.32,
+      "duration": 0,
+      "text": "efficient solution beats 97 percent and it doesn't take"
+    },
+    {
+      "start": 585.269,
+      "duration": 0,
+      "text": "beats 97 percent and it doesn't take"
+    },
+    {
+      "start": 585.279,
+      "duration": 0,
+      "text": "beats 97 percent and it doesn't take very much code either so i hope this was"
+    },
+    {
+      "start": 587.35,
+      "duration": 0,
+      "text": "very much code either so i hope this was"
+    },
+    {
+      "start": 587.36,
+      "duration": 0,
+      "text": "very much code either so i hope this was helpful"
+    },
+    {
+      "start": 588.07,
+      "duration": 0,
+      "text": "helpful"
+    },
+    {
+      "start": 588.08,
+      "duration": 0,
+      "text": "helpful if you enjoyed please like and subscribe"
+    },
+    {
+      "start": 590.31,
+      "duration": 0,
+      "text": "if you enjoyed please like and subscribe"
+    },
+    {
+      "start": 590.32,
+      "duration": 0,
+      "text": "if you enjoyed please like and subscribe and support the channel a lot and i'll"
+    },
+    {
+      "start": 592.23,
+      "duration": 0,
+      "text": "and support the channel a lot and i'll"
+    },
+    {
+      "start": 592.24,
+      "duration": 0,
+      "text": "and support the channel a lot and i'll hopefully"
+    },
+    {
+      "start": 592.87,
+      "duration": 0,
+      "text": "hopefully"
+    },
+    {
+      "start": 592.88,
+      "duration": 0,
+      "text": "hopefully see you pretty soon"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:28.460995",
+  "transcript_source": "yt-dlp-auto"
+}

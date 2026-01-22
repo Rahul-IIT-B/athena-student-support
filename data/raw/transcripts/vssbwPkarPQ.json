@@ -1,0 +1,1302 @@
+{
+  "video_id": "vssbwPkarPQ",
+  "title": "LeetCode Flatten Binary Tree to Linked List Explained - Java",
+  "uploader": "Nick White",
+  "url": "https://www.youtube.com/watch?v=vssbwPkarPQ",
+  "duration": 323.0,
+  "transcript": "hey what's up guys it's Nick white here hey what's up guys it's Nick white here I do tack encoding stuff on twitch and I do tack encoding stuff on twitch and I do tack encoding stuff on twitch and YouTube and check the description for YouTube and check the description for YouTube and check the description for everything about me I do all the problem everything about me I do all the problem everything about me I do all the problem ly code problems and they're all on my ly code problems and they're all on my ly code problems and they're all on my youtube channel so just check those out youtube channel so just check those out youtube channel so just check those out same intro as every other video this same intro as every other video this same intro as every other video this one's called flattened binary free to a one's called flattened binary free to a one's called flattened binary free to a linked list and we don't really flatten linked list and we don't really flatten linked list and we don't really flatten it to a linked list at all I don't even it to a linked list at all I don't even it to a linked list at all I don't even really know why it's called that it says really know why it's called that it says really know why it's called that it says given a binary tree flatten it to a given a binary tree flatten it to a given a binary tree flatten it to a linked list in place so for example linked list in place so for example linked list in place so for example given the following tree so we have a given the following tree so we have a given the following tree so we have a tree we would turn it into this so tree we would turn it into this so tree we would turn it into this so basically as we can see here we're basically as we can see here we're basically as we can see here we're basically kind of just turning it into a basically kind of just turning it into a basically kind of just turning it into a tree it is kind of a list type thing but tree it is kind of a list type thing but tree it is kind of a list type thing but it's it's you know I could see how they it's it's you know I could see how they it's it's you know I could see how they could say linked lists cuz none of these could say linked lists cuz none of these could say linked lists cuz none of these have a left child so basically now it's have a left child so basically now it's have a left child so basically now it's just only nodes with a bright child and just only nodes with a bright child and just only nodes with a bright child and if you wanted to think about it it would if you wanted to think about it it would if you wanted to think about it it would be like a node just dot next in the be like a node just dot next in the be like a node just dot next in the right dot right would now be dot next or right dot right would now be dot next or right dot right would now be dot next or whatever if you wanted to think about it whatever if you wanted to think about it whatever if you wanted to think about it like that but yeah we're basically like that but yeah we're basically like that but yeah we're basically taking these and turning it into taking these and turning it into taking these and turning it into position wise kind of an in we're taking position wise kind of an in we're taking position wise kind of an in we're taking the position of the nodes and turning it the position of the nodes and turning it the position of the nodes and turning it into a position wise ordered kind of into a position wise ordered kind of into a position wise ordered kind of path here of all right children right so path here of all right children right so path here of all right children right so basically the right children will be in basically the right children will be in basically the right children will be in all the right children of the nodes will all the right children of the nodes will all the right children of the nodes will be kind of an order of the previous tree be kind of an order of the previous tree be kind of an order of the previous tree position wise right so as you'll notice position wise right so as you'll notice position wise right so as you'll notice all of the you'll basically be taking all of the you'll basically be taking all of the you'll basically be taking the left children and be setting them to the left children and be setting them to the left children and be setting them to the right children of from root down so the right children of from root down so the right children of from root down so yeah you can see just position wise like yeah you can see just position wise like yeah you can see just position wise like 1 2 3 4 so it's kind of leftmost to 1 2 3 4 so it's kind of leftmost to 1 2 3 4 so it's kind of leftmost to rightmost is how we're kind of gonna be rightmost is how we're kind of gonna be rightmost is how we're kind of gonna be traversing this tree and setting the traversing this tree and setting the traversing this tree and setting the right notes right so to do this all we right notes right so to do this all we right notes right so to do this all we have to do is if root equals no it's have to do is if root equals no it's have to do is if root equals no it's pretty easy honestly so return a lot pretty easy honestly so return a lot pretty easy honestly so return a lot easier I've seen harder easier problems easier I've seen harder easier problems easier I've seen harder easier problems and trees than this so then we'll have and trees than this so then we'll have and trees than this so then we'll have our stack like all the other problems so our stack like all the other problems so our stack like all the other problems so we have a stack of tree nodes we'll call we have a stack of tree nodes we'll call we have a stack of tree nodes we'll call it stack stack add the root to it just it stack stack add the root to it just it stack stack add the root to it just like the other ones while the stacks not like the other ones while the stacks not like the other ones while the stacks not empty so while the stack is an empty pop the so while the stack is an empty pop the current node tree node current stack pop current node tree node current stack pop current node tree node current stack pop and then what we do is since it's a and then what we do is since it's a and then what we do is since it's a stack we're going to traverse we're stack we're going to traverse we're stack we're going to traverse we're gonna add the right node to the stack gonna add the right node to the stack gonna add the right node to the stack first because we actually want the left first because we actually want the left first because we actually want the left node first so we're gonna add the right node first so we're gonna add the right node first so we're gonna add the right node to the stack first so what we do is node to the stack first so what we do is node to the stack first so what we do is if current node right this will make if current node right this will make if current node right this will make sense in a second right it's not equal sense in a second right it's not equal sense in a second right it's not equal to null stack top push current node dot to null stack top push current node dot to null stack top push current node dot right and then same thing for the left right and then same thing for the left right and then same thing for the left now left is afterwards dot left is not now left is afterwards dot left is not now left is afterwards dot left is not equal to null stack push current node equal to null stack push current node equal to null stack push current node dot left right so you push the right dot left right so you push the right dot left right so you push the right then you push flush and then all you then you push flush and then all you then you push flush and then all you have to do down here is if you do the have to do down here is if you do the have to do down here is if you do the same check again stack isn't empty because I'll explain that in a second - because I'll explain that in a second - then you do current node dot right is then you do current node dot right is then you do current node dot right is equal to stack top peek and you're gonna equal to stack top peek and you're gonna equal to stack top peek and you're gonna set yeah we'll go through an example set yeah we'll go through an example set yeah we'll go through an example here and then you set every node no here and then you set every node no here and then you set every node no matter what they're left to null because matter what they're left to null because matter what they're left to null because you can see every now it's left is no so you can see every now it's left is no so you can see every now it's left is no so let's go over an example here so the let's go over an example here so the let's go over an example here so the first node we're gonna put on is one first node we're gonna put on is one first node we're gonna put on is one right for the root you would check you'd right for the root you would check you'd right for the root you would check you'd see the left node is 2 and the right see the left node is 2 and the right see the left node is 2 and the right node is 5 so you push the right node node is 5 so you push the right node node is 5 so you push the right node onto the stack which is 5 and then you onto the stack which is 5 and then you onto the stack which is 5 and then you push 2 onto the stack for the left node push 2 onto the stack for the left node push 2 onto the stack for the left node then you just do this check down here if then you just do this check down here if then you just do this check down here if the stack is not empty which it's not it the stack is not empty which it's not it the stack is not empty which it's not it has five and then it has two we pull two has five and then it has two we pull two has five and then it has two we pull two off because that's the peak and we said off because that's the peak and we said off because that's the peak and we said well we don't pull two off we just get well we don't pull two off we just get well we don't pull two off we just get it we get two because that's the peak so it we get two because that's the peak so it we get two because that's the peak so the stack peak is two and we set one dot the stack peak is two and we set one dot the stack peak is two and we set one dot right to two and you can see one dot right to two and you can see one dot right to two and you can see one dot right is to here and you do that over right is to here and you do that over right is to here and you do that over and over again and eventually it sets and over again and eventually it sets and over again and eventually it sets all the proper right notes and it sets all the proper right notes and it sets all the proper right notes and it sets every left node to null and it does that every left node to null and it does that every left node to null and it does that because and you have to do this check because and you have to do this check because and you have to do this check down here this the second is stack is down here this the second is stack is down here this the second is stack is not empty check down here because let's not empty check down here because let's not empty check down here because let's say it was just a room note so all we say it was just a room note so all we say it was just a room note so all we have is room have is room have is room we popped the root note off the stack so we popped the root note off the stack so we popped the root note off the stack so it's just one you add nothing because it's just one you add nothing because it's just one you add nothing because the left and right are null so these the left and right are null so these the left and right are null so these never get executed and then you would never get executed and then you would never get executed and then you would have to do this check because you don't have to do this check because you don't have to do this check because you don't want to set right there's nothing in the want to set right there's nothing in the want to set right there's nothing in the stack to set the right to so that's why stack to set the right to so that's why stack to set the right to so that's why we just do the second stack we just do we just do the second stack we just do we just do the second stack we just do the second check here because we are the second check here because we are the second check here because we are popping off the stack so we we're popping off the stack so we we're popping off the stack so we we're technically decreasing the size of the technically decreasing the size of the technically decreasing the size of the stack so we do have to make sure that stack so we do have to make sure that stack so we do have to make sure that the stack has something in it it's the stack has something in it it's the stack has something in it it's pretty self-explanatory it would set pretty self-explanatory it would set pretty self-explanatory it would set although it takes all the left notes although it takes all the left notes although it takes all the left notes kind of puts them in the stack and sets kind of puts them in the stack and sets kind of puts them in the stack and sets all the right nodes to the first left all the right nodes to the first left all the right nodes to the first left the leftmost nodes and then as we go the the leftmost nodes and then as we go the the leftmost nodes and then as we go the right notes get set to other right notes right notes get set to other right notes right notes get set to other right notes so it's kind of a left-to-right type of so it's kind of a left-to-right type of so it's kind of a left-to-right type of deal here and hopefully I explained that deal here and hopefully I explained that deal here and hopefully I explained that pretty well let me know in the comments pretty well let me know in the comments pretty well let me know in the comments if I need to do better it's pretty kind if I need to do better it's pretty kind if I need to do better it's pretty kind of self-explanatory I don't think it's of self-explanatory I don't think it's of self-explanatory I don't think it's that hard of one if you really just that hard of one if you really just that hard of one if you really just think about it and go through a couple think about it and go through a couple think about it and go through a couple solutions in your head that's pretty solutions in your head that's pretty solutions in your head that's pretty much it so thank you guys for watching much it so thank you guys for watching much it so thank you guys for watching check out some other solutions and I'll check out some other solutions and I'll check out some other solutions and I'll see you guys later",
+  "segments": [
+    {
+      "start": 2.0,
+      "duration": 0,
+      "text": "hey what's up guys it's Nick white here"
+    },
+    {
+      "start": 2.01,
+      "duration": 0,
+      "text": "hey what's up guys it's Nick white here I do tack encoding stuff on twitch and"
+    },
+    {
+      "start": 3.83,
+      "duration": 0,
+      "text": "I do tack encoding stuff on twitch and"
+    },
+    {
+      "start": 3.84,
+      "duration": 0,
+      "text": "I do tack encoding stuff on twitch and YouTube and check the description for"
+    },
+    {
+      "start": 5.869,
+      "duration": 0,
+      "text": "YouTube and check the description for"
+    },
+    {
+      "start": 5.879,
+      "duration": 0,
+      "text": "YouTube and check the description for everything about me I do all the problem"
+    },
+    {
+      "start": 7.849,
+      "duration": 0,
+      "text": "everything about me I do all the problem"
+    },
+    {
+      "start": 7.859,
+      "duration": 0,
+      "text": "everything about me I do all the problem ly code problems and they're all on my"
+    },
+    {
+      "start": 9.62,
+      "duration": 0,
+      "text": "ly code problems and they're all on my"
+    },
+    {
+      "start": 9.63,
+      "duration": 0,
+      "text": "ly code problems and they're all on my youtube channel so just check those out"
+    },
+    {
+      "start": 11.15,
+      "duration": 0,
+      "text": "youtube channel so just check those out"
+    },
+    {
+      "start": 11.16,
+      "duration": 0,
+      "text": "youtube channel so just check those out same intro as every other video this"
+    },
+    {
+      "start": 13.97,
+      "duration": 0,
+      "text": "same intro as every other video this"
+    },
+    {
+      "start": 13.98,
+      "duration": 0,
+      "text": "same intro as every other video this one's called flattened binary free to a"
+    },
+    {
+      "start": 15.86,
+      "duration": 0,
+      "text": "one's called flattened binary free to a"
+    },
+    {
+      "start": 15.87,
+      "duration": 0,
+      "text": "one's called flattened binary free to a linked list and we don't really flatten"
+    },
+    {
+      "start": 18.349,
+      "duration": 0,
+      "text": "linked list and we don't really flatten"
+    },
+    {
+      "start": 18.359,
+      "duration": 0,
+      "text": "linked list and we don't really flatten it to a linked list at all I don't even"
+    },
+    {
+      "start": 19.97,
+      "duration": 0,
+      "text": "it to a linked list at all I don't even"
+    },
+    {
+      "start": 19.98,
+      "duration": 0,
+      "text": "it to a linked list at all I don't even really know why it's called that it says"
+    },
+    {
+      "start": 21.2,
+      "duration": 0,
+      "text": "really know why it's called that it says"
+    },
+    {
+      "start": 21.21,
+      "duration": 0,
+      "text": "really know why it's called that it says given a binary tree flatten it to a"
+    },
+    {
+      "start": 22.97,
+      "duration": 0,
+      "text": "given a binary tree flatten it to a"
+    },
+    {
+      "start": 22.98,
+      "duration": 0,
+      "text": "given a binary tree flatten it to a linked list in place so for example"
+    },
+    {
+      "start": 25.37,
+      "duration": 0,
+      "text": "linked list in place so for example"
+    },
+    {
+      "start": 25.38,
+      "duration": 0,
+      "text": "linked list in place so for example given the following tree so we have a"
+    },
+    {
+      "start": 27.349,
+      "duration": 0,
+      "text": "given the following tree so we have a"
+    },
+    {
+      "start": 27.359,
+      "duration": 0,
+      "text": "given the following tree so we have a tree we would turn it into this so"
+    },
+    {
+      "start": 29.269,
+      "duration": 0,
+      "text": "tree we would turn it into this so"
+    },
+    {
+      "start": 29.279,
+      "duration": 0,
+      "text": "tree we would turn it into this so basically as we can see here we're"
+    },
+    {
+      "start": 30.589,
+      "duration": 0,
+      "text": "basically as we can see here we're"
+    },
+    {
+      "start": 30.599,
+      "duration": 0,
+      "text": "basically as we can see here we're basically kind of just turning it into a"
+    },
+    {
+      "start": 32.78,
+      "duration": 0,
+      "text": "basically kind of just turning it into a"
+    },
+    {
+      "start": 32.79,
+      "duration": 0,
+      "text": "basically kind of just turning it into a tree it is kind of a list type thing but"
+    },
+    {
+      "start": 36.41,
+      "duration": 0,
+      "text": "tree it is kind of a list type thing but"
+    },
+    {
+      "start": 36.42,
+      "duration": 0,
+      "text": "tree it is kind of a list type thing but it's it's you know I could see how they"
+    },
+    {
+      "start": 38.93,
+      "duration": 0,
+      "text": "it's it's you know I could see how they"
+    },
+    {
+      "start": 38.94,
+      "duration": 0,
+      "text": "it's it's you know I could see how they could say linked lists cuz none of these"
+    },
+    {
+      "start": 40.88,
+      "duration": 0,
+      "text": "could say linked lists cuz none of these"
+    },
+    {
+      "start": 40.89,
+      "duration": 0,
+      "text": "could say linked lists cuz none of these have a left child so basically now it's"
+    },
+    {
+      "start": 44.209,
+      "duration": 0,
+      "text": "have a left child so basically now it's"
+    },
+    {
+      "start": 44.219,
+      "duration": 0,
+      "text": "have a left child so basically now it's just only nodes with a bright child and"
+    },
+    {
+      "start": 46.959,
+      "duration": 0,
+      "text": "just only nodes with a bright child and"
+    },
+    {
+      "start": 46.969,
+      "duration": 0,
+      "text": "just only nodes with a bright child and if you wanted to think about it it would"
+    },
+    {
+      "start": 49.369,
+      "duration": 0,
+      "text": "if you wanted to think about it it would"
+    },
+    {
+      "start": 49.379,
+      "duration": 0,
+      "text": "if you wanted to think about it it would be like a node just dot next in the"
+    },
+    {
+      "start": 52.91,
+      "duration": 0,
+      "text": "be like a node just dot next in the"
+    },
+    {
+      "start": 52.92,
+      "duration": 0,
+      "text": "be like a node just dot next in the right dot right would now be dot next or"
+    },
+    {
+      "start": 55.279,
+      "duration": 0,
+      "text": "right dot right would now be dot next or"
+    },
+    {
+      "start": 55.289,
+      "duration": 0,
+      "text": "right dot right would now be dot next or whatever if you wanted to think about it"
+    },
+    {
+      "start": 56.54,
+      "duration": 0,
+      "text": "whatever if you wanted to think about it"
+    },
+    {
+      "start": 56.55,
+      "duration": 0,
+      "text": "whatever if you wanted to think about it like that but yeah we're basically"
+    },
+    {
+      "start": 58.34,
+      "duration": 0,
+      "text": "like that but yeah we're basically"
+    },
+    {
+      "start": 58.35,
+      "duration": 0,
+      "text": "like that but yeah we're basically taking these and turning it into"
+    },
+    {
+      "start": 60.25,
+      "duration": 0,
+      "text": "taking these and turning it into"
+    },
+    {
+      "start": 60.26,
+      "duration": 0,
+      "text": "taking these and turning it into position wise kind of an in we're taking"
+    },
+    {
+      "start": 63.319,
+      "duration": 0,
+      "text": "position wise kind of an in we're taking"
+    },
+    {
+      "start": 63.329,
+      "duration": 0,
+      "text": "position wise kind of an in we're taking the position of the nodes and turning it"
+    },
+    {
+      "start": 64.91,
+      "duration": 0,
+      "text": "the position of the nodes and turning it"
+    },
+    {
+      "start": 64.92,
+      "duration": 0,
+      "text": "the position of the nodes and turning it into a position wise ordered kind of"
+    },
+    {
+      "start": 67.179,
+      "duration": 0,
+      "text": "into a position wise ordered kind of"
+    },
+    {
+      "start": 67.189,
+      "duration": 0,
+      "text": "into a position wise ordered kind of path here of all right children right so"
+    },
+    {
+      "start": 71.41,
+      "duration": 0,
+      "text": "path here of all right children right so"
+    },
+    {
+      "start": 71.42,
+      "duration": 0,
+      "text": "path here of all right children right so basically the right children will be in"
+    },
+    {
+      "start": 74.33,
+      "duration": 0,
+      "text": "basically the right children will be in"
+    },
+    {
+      "start": 74.34,
+      "duration": 0,
+      "text": "basically the right children will be in all the right children of the nodes will"
+    },
+    {
+      "start": 77.06,
+      "duration": 0,
+      "text": "all the right children of the nodes will"
+    },
+    {
+      "start": 77.07,
+      "duration": 0,
+      "text": "all the right children of the nodes will be kind of an order of the previous tree"
+    },
+    {
+      "start": 80.899,
+      "duration": 0,
+      "text": "be kind of an order of the previous tree"
+    },
+    {
+      "start": 80.90899999999999,
+      "duration": 0,
+      "text": "be kind of an order of the previous tree position wise right so as you'll notice"
+    },
+    {
+      "start": 84.14,
+      "duration": 0,
+      "text": "position wise right so as you'll notice"
+    },
+    {
+      "start": 84.15,
+      "duration": 0,
+      "text": "position wise right so as you'll notice all of the you'll basically be taking"
+    },
+    {
+      "start": 86.51,
+      "duration": 0,
+      "text": "all of the you'll basically be taking"
+    },
+    {
+      "start": 86.52,
+      "duration": 0,
+      "text": "all of the you'll basically be taking the left children and be setting them to"
+    },
+    {
+      "start": 89.27,
+      "duration": 0,
+      "text": "the left children and be setting them to"
+    },
+    {
+      "start": 89.28,
+      "duration": 0,
+      "text": "the left children and be setting them to the right children of from root down so"
+    },
+    {
+      "start": 94.00999999999999,
+      "duration": 0,
+      "text": "the right children of from root down so"
+    },
+    {
+      "start": 94.02000000000001,
+      "duration": 0,
+      "text": "the right children of from root down so yeah you can see just position wise like"
+    },
+    {
+      "start": 95.96000000000001,
+      "duration": 0,
+      "text": "yeah you can see just position wise like"
+    },
+    {
+      "start": 95.97,
+      "duration": 0,
+      "text": "yeah you can see just position wise like 1 2 3 4 so it's kind of leftmost to"
+    },
+    {
+      "start": 99.85900000000001,
+      "duration": 0,
+      "text": "1 2 3 4 so it's kind of leftmost to"
+    },
+    {
+      "start": 99.869,
+      "duration": 0,
+      "text": "1 2 3 4 so it's kind of leftmost to rightmost is how we're kind of gonna be"
+    },
+    {
+      "start": 103.19,
+      "duration": 0,
+      "text": "rightmost is how we're kind of gonna be"
+    },
+    {
+      "start": 103.2,
+      "duration": 0,
+      "text": "rightmost is how we're kind of gonna be traversing this tree and setting the"
+    },
+    {
+      "start": 105.469,
+      "duration": 0,
+      "text": "traversing this tree and setting the"
+    },
+    {
+      "start": 105.479,
+      "duration": 0,
+      "text": "traversing this tree and setting the right notes right so to do this all we"
+    },
+    {
+      "start": 107.99000000000001,
+      "duration": 0,
+      "text": "right notes right so to do this all we"
+    },
+    {
+      "start": 108.0,
+      "duration": 0,
+      "text": "right notes right so to do this all we have to do is if root equals no it's"
+    },
+    {
+      "start": 110.27000000000001,
+      "duration": 0,
+      "text": "have to do is if root equals no it's"
+    },
+    {
+      "start": 110.28,
+      "duration": 0,
+      "text": "have to do is if root equals no it's pretty easy honestly so return a lot"
+    },
+    {
+      "start": 113.929,
+      "duration": 0,
+      "text": "pretty easy honestly so return a lot"
+    },
+    {
+      "start": 113.939,
+      "duration": 0,
+      "text": "pretty easy honestly so return a lot easier I've seen harder easier problems"
+    },
+    {
+      "start": 116.06,
+      "duration": 0,
+      "text": "easier I've seen harder easier problems"
+    },
+    {
+      "start": 116.07,
+      "duration": 0,
+      "text": "easier I've seen harder easier problems and trees than this so then we'll have"
+    },
+    {
+      "start": 118.459,
+      "duration": 0,
+      "text": "and trees than this so then we'll have"
+    },
+    {
+      "start": 118.469,
+      "duration": 0,
+      "text": "and trees than this so then we'll have our stack like all the other problems so"
+    },
+    {
+      "start": 120.289,
+      "duration": 0,
+      "text": "our stack like all the other problems so"
+    },
+    {
+      "start": 120.299,
+      "duration": 0,
+      "text": "our stack like all the other problems so we have a stack of tree nodes we'll call"
+    },
+    {
+      "start": 121.91,
+      "duration": 0,
+      "text": "we have a stack of tree nodes we'll call"
+    },
+    {
+      "start": 121.92,
+      "duration": 0,
+      "text": "we have a stack of tree nodes we'll call it stack stack add the root to it just"
+    },
+    {
+      "start": 125.78,
+      "duration": 0,
+      "text": "it stack stack add the root to it just"
+    },
+    {
+      "start": 125.79,
+      "duration": 0,
+      "text": "it stack stack add the root to it just like the other ones while the stacks not"
+    },
+    {
+      "start": 129.469,
+      "duration": 0,
+      "text": "like the other ones while the stacks not"
+    },
+    {
+      "start": 129.47899999999998,
+      "duration": 0,
+      "text": "like the other ones while the stacks not empty"
+    },
+    {
+      "start": 137.19,
+      "duration": 0,
+      "text": "so while the stack is an empty pop the"
+    },
+    {
+      "start": 137.2,
+      "duration": 0,
+      "text": "so while the stack is an empty pop the current node tree node current stack pop"
+    },
+    {
+      "start": 143.13,
+      "duration": 0,
+      "text": "current node tree node current stack pop"
+    },
+    {
+      "start": 143.14,
+      "duration": 0,
+      "text": "current node tree node current stack pop and then what we do is since it's a"
+    },
+    {
+      "start": 145.8,
+      "duration": 0,
+      "text": "and then what we do is since it's a"
+    },
+    {
+      "start": 145.81,
+      "duration": 0,
+      "text": "and then what we do is since it's a stack we're going to traverse we're"
+    },
+    {
+      "start": 148.38,
+      "duration": 0,
+      "text": "stack we're going to traverse we're"
+    },
+    {
+      "start": 148.39,
+      "duration": 0,
+      "text": "stack we're going to traverse we're gonna add the right node to the stack"
+    },
+    {
+      "start": 150.12,
+      "duration": 0,
+      "text": "gonna add the right node to the stack"
+    },
+    {
+      "start": 150.13,
+      "duration": 0,
+      "text": "gonna add the right node to the stack first because we actually want the left"
+    },
+    {
+      "start": 152.00900000000001,
+      "duration": 0,
+      "text": "first because we actually want the left"
+    },
+    {
+      "start": 152.019,
+      "duration": 0,
+      "text": "first because we actually want the left node first so we're gonna add the right"
+    },
+    {
+      "start": 153.78,
+      "duration": 0,
+      "text": "node first so we're gonna add the right"
+    },
+    {
+      "start": 153.79,
+      "duration": 0,
+      "text": "node first so we're gonna add the right node to the stack first so what we do is"
+    },
+    {
+      "start": 156.199,
+      "duration": 0,
+      "text": "node to the stack first so what we do is"
+    },
+    {
+      "start": 156.209,
+      "duration": 0,
+      "text": "node to the stack first so what we do is if current node right this will make"
+    },
+    {
+      "start": 160.53,
+      "duration": 0,
+      "text": "if current node right this will make"
+    },
+    {
+      "start": 160.54,
+      "duration": 0,
+      "text": "if current node right this will make sense in a second right it's not equal"
+    },
+    {
+      "start": 163.22899999999998,
+      "duration": 0,
+      "text": "sense in a second right it's not equal"
+    },
+    {
+      "start": 163.239,
+      "duration": 0,
+      "text": "sense in a second right it's not equal to null stack top push current node dot"
+    },
+    {
+      "start": 168.6,
+      "duration": 0,
+      "text": "to null stack top push current node dot"
+    },
+    {
+      "start": 168.61,
+      "duration": 0,
+      "text": "to null stack top push current node dot right and then same thing for the left"
+    },
+    {
+      "start": 171.15,
+      "duration": 0,
+      "text": "right and then same thing for the left"
+    },
+    {
+      "start": 171.16,
+      "duration": 0,
+      "text": "right and then same thing for the left now left is afterwards dot left is not"
+    },
+    {
+      "start": 176.82,
+      "duration": 0,
+      "text": "now left is afterwards dot left is not"
+    },
+    {
+      "start": 176.82999999999998,
+      "duration": 0,
+      "text": "now left is afterwards dot left is not equal to null stack push current node"
+    },
+    {
+      "start": 181.83,
+      "duration": 0,
+      "text": "equal to null stack push current node"
+    },
+    {
+      "start": 181.84,
+      "duration": 0,
+      "text": "equal to null stack push current node dot left right so you push the right"
+    },
+    {
+      "start": 184.5,
+      "duration": 0,
+      "text": "dot left right so you push the right"
+    },
+    {
+      "start": 184.51,
+      "duration": 0,
+      "text": "dot left right so you push the right then you push flush and then all you"
+    },
+    {
+      "start": 186.03,
+      "duration": 0,
+      "text": "then you push flush and then all you"
+    },
+    {
+      "start": 186.04,
+      "duration": 0,
+      "text": "then you push flush and then all you have to do down here is if you do the"
+    },
+    {
+      "start": 189.03,
+      "duration": 0,
+      "text": "have to do down here is if you do the"
+    },
+    {
+      "start": 189.04,
+      "duration": 0,
+      "text": "have to do down here is if you do the same check again stack isn't empty"
+    },
+    {
+      "start": 195.69,
+      "duration": 0,
+      "text": "because I'll explain that in a second -"
+    },
+    {
+      "start": 195.7,
+      "duration": 0,
+      "text": "because I'll explain that in a second - then you do current node dot right is"
+    },
+    {
+      "start": 200.039,
+      "duration": 0,
+      "text": "then you do current node dot right is"
+    },
+    {
+      "start": 200.049,
+      "duration": 0,
+      "text": "then you do current node dot right is equal to stack top peek and you're gonna"
+    },
+    {
+      "start": 203.4,
+      "duration": 0,
+      "text": "equal to stack top peek and you're gonna"
+    },
+    {
+      "start": 203.41,
+      "duration": 0,
+      "text": "equal to stack top peek and you're gonna set yeah we'll go through an example"
+    },
+    {
+      "start": 205.38,
+      "duration": 0,
+      "text": "set yeah we'll go through an example"
+    },
+    {
+      "start": 205.39,
+      "duration": 0,
+      "text": "set yeah we'll go through an example here and then you set every node no"
+    },
+    {
+      "start": 208.17000000000002,
+      "duration": 0,
+      "text": "here and then you set every node no"
+    },
+    {
+      "start": 208.18,
+      "duration": 0,
+      "text": "here and then you set every node no matter what they're left to null because"
+    },
+    {
+      "start": 209.94,
+      "duration": 0,
+      "text": "matter what they're left to null because"
+    },
+    {
+      "start": 209.95,
+      "duration": 0,
+      "text": "matter what they're left to null because you can see every now it's left is no so"
+    },
+    {
+      "start": 212.97,
+      "duration": 0,
+      "text": "you can see every now it's left is no so"
+    },
+    {
+      "start": 212.98,
+      "duration": 0,
+      "text": "you can see every now it's left is no so let's go over an example here so the"
+    },
+    {
+      "start": 214.82999999999998,
+      "duration": 0,
+      "text": "let's go over an example here so the"
+    },
+    {
+      "start": 214.84,
+      "duration": 0,
+      "text": "let's go over an example here so the first node we're gonna put on is one"
+    },
+    {
+      "start": 216.27,
+      "duration": 0,
+      "text": "first node we're gonna put on is one"
+    },
+    {
+      "start": 216.28,
+      "duration": 0,
+      "text": "first node we're gonna put on is one right for the root you would check you'd"
+    },
+    {
+      "start": 219.18,
+      "duration": 0,
+      "text": "right for the root you would check you'd"
+    },
+    {
+      "start": 219.19,
+      "duration": 0,
+      "text": "right for the root you would check you'd see the left node is 2 and the right"
+    },
+    {
+      "start": 220.949,
+      "duration": 0,
+      "text": "see the left node is 2 and the right"
+    },
+    {
+      "start": 220.959,
+      "duration": 0,
+      "text": "see the left node is 2 and the right node is 5 so you push the right node"
+    },
+    {
+      "start": 222.78,
+      "duration": 0,
+      "text": "node is 5 so you push the right node"
+    },
+    {
+      "start": 222.79,
+      "duration": 0,
+      "text": "node is 5 so you push the right node onto the stack which is 5 and then you"
+    },
+    {
+      "start": 224.57999999999998,
+      "duration": 0,
+      "text": "onto the stack which is 5 and then you"
+    },
+    {
+      "start": 224.59,
+      "duration": 0,
+      "text": "onto the stack which is 5 and then you push 2 onto the stack for the left node"
+    },
+    {
+      "start": 226.349,
+      "duration": 0,
+      "text": "push 2 onto the stack for the left node"
+    },
+    {
+      "start": 226.359,
+      "duration": 0,
+      "text": "push 2 onto the stack for the left node then you just do this check down here if"
+    },
+    {
+      "start": 228.56900000000002,
+      "duration": 0,
+      "text": "then you just do this check down here if"
+    },
+    {
+      "start": 228.579,
+      "duration": 0,
+      "text": "then you just do this check down here if the stack is not empty which it's not it"
+    },
+    {
+      "start": 230.37,
+      "duration": 0,
+      "text": "the stack is not empty which it's not it"
+    },
+    {
+      "start": 230.38,
+      "duration": 0,
+      "text": "the stack is not empty which it's not it has five and then it has two we pull two"
+    },
+    {
+      "start": 232.77,
+      "duration": 0,
+      "text": "has five and then it has two we pull two"
+    },
+    {
+      "start": 232.78,
+      "duration": 0,
+      "text": "has five and then it has two we pull two off because that's the peak and we said"
+    },
+    {
+      "start": 234.99,
+      "duration": 0,
+      "text": "off because that's the peak and we said"
+    },
+    {
+      "start": 235.0,
+      "duration": 0,
+      "text": "off because that's the peak and we said well we don't pull two off we just get"
+    },
+    {
+      "start": 236.94,
+      "duration": 0,
+      "text": "well we don't pull two off we just get"
+    },
+    {
+      "start": 236.95,
+      "duration": 0,
+      "text": "well we don't pull two off we just get it we get two because that's the peak so"
+    },
+    {
+      "start": 239.309,
+      "duration": 0,
+      "text": "it we get two because that's the peak so"
+    },
+    {
+      "start": 239.31900000000002,
+      "duration": 0,
+      "text": "it we get two because that's the peak so the stack peak is two and we set one dot"
+    },
+    {
+      "start": 241.979,
+      "duration": 0,
+      "text": "the stack peak is two and we set one dot"
+    },
+    {
+      "start": 241.989,
+      "duration": 0,
+      "text": "the stack peak is two and we set one dot right to two and you can see one dot"
+    },
+    {
+      "start": 243.78,
+      "duration": 0,
+      "text": "right to two and you can see one dot"
+    },
+    {
+      "start": 243.79,
+      "duration": 0,
+      "text": "right to two and you can see one dot right is to here and you do that over"
+    },
+    {
+      "start": 245.879,
+      "duration": 0,
+      "text": "right is to here and you do that over"
+    },
+    {
+      "start": 245.889,
+      "duration": 0,
+      "text": "right is to here and you do that over and over again and eventually it sets"
+    },
+    {
+      "start": 247.65,
+      "duration": 0,
+      "text": "and over again and eventually it sets"
+    },
+    {
+      "start": 247.66,
+      "duration": 0,
+      "text": "and over again and eventually it sets all the proper right notes and it sets"
+    },
+    {
+      "start": 250.08,
+      "duration": 0,
+      "text": "all the proper right notes and it sets"
+    },
+    {
+      "start": 250.09,
+      "duration": 0,
+      "text": "all the proper right notes and it sets every left node to null and it does that"
+    },
+    {
+      "start": 253.65,
+      "duration": 0,
+      "text": "every left node to null and it does that"
+    },
+    {
+      "start": 253.66,
+      "duration": 0,
+      "text": "every left node to null and it does that because and you have to do this check"
+    },
+    {
+      "start": 256.379,
+      "duration": 0,
+      "text": "because and you have to do this check"
+    },
+    {
+      "start": 256.389,
+      "duration": 0,
+      "text": "because and you have to do this check down here this the second is stack is"
+    },
+    {
+      "start": 259.199,
+      "duration": 0,
+      "text": "down here this the second is stack is"
+    },
+    {
+      "start": 259.209,
+      "duration": 0,
+      "text": "down here this the second is stack is not empty check down here because let's"
+    },
+    {
+      "start": 260.88,
+      "duration": 0,
+      "text": "not empty check down here because let's"
+    },
+    {
+      "start": 260.89,
+      "duration": 0,
+      "text": "not empty check down here because let's say it was just a room note so all we"
+    },
+    {
+      "start": 262.56,
+      "duration": 0,
+      "text": "say it was just a room note so all we"
+    },
+    {
+      "start": 262.57,
+      "duration": 0,
+      "text": "say it was just a room note so all we have is room"
+    },
+    {
+      "start": 263.89,
+      "duration": 0,
+      "text": "have is room"
+    },
+    {
+      "start": 263.9,
+      "duration": 0,
+      "text": "have is room we popped the root note off the stack so"
+    },
+    {
+      "start": 265.66,
+      "duration": 0,
+      "text": "we popped the root note off the stack so"
+    },
+    {
+      "start": 265.67,
+      "duration": 0,
+      "text": "we popped the root note off the stack so it's just one you add nothing because"
+    },
+    {
+      "start": 268.21,
+      "duration": 0,
+      "text": "it's just one you add nothing because"
+    },
+    {
+      "start": 268.22,
+      "duration": 0,
+      "text": "it's just one you add nothing because the left and right are null so these"
+    },
+    {
+      "start": 270.1,
+      "duration": 0,
+      "text": "the left and right are null so these"
+    },
+    {
+      "start": 270.11,
+      "duration": 0,
+      "text": "the left and right are null so these never get executed and then you would"
+    },
+    {
+      "start": 272.11,
+      "duration": 0,
+      "text": "never get executed and then you would"
+    },
+    {
+      "start": 272.12,
+      "duration": 0,
+      "text": "never get executed and then you would have to do this check because you don't"
+    },
+    {
+      "start": 273.52,
+      "duration": 0,
+      "text": "have to do this check because you don't"
+    },
+    {
+      "start": 273.53,
+      "duration": 0,
+      "text": "have to do this check because you don't want to set right there's nothing in the"
+    },
+    {
+      "start": 275.53,
+      "duration": 0,
+      "text": "want to set right there's nothing in the"
+    },
+    {
+      "start": 275.54,
+      "duration": 0,
+      "text": "want to set right there's nothing in the stack to set the right to so that's why"
+    },
+    {
+      "start": 277.63,
+      "duration": 0,
+      "text": "stack to set the right to so that's why"
+    },
+    {
+      "start": 277.64,
+      "duration": 0,
+      "text": "stack to set the right to so that's why we just do the second stack we just do"
+    },
+    {
+      "start": 279.85,
+      "duration": 0,
+      "text": "we just do the second stack we just do"
+    },
+    {
+      "start": 279.86,
+      "duration": 0,
+      "text": "we just do the second stack we just do the second check here because we are"
+    },
+    {
+      "start": 281.71,
+      "duration": 0,
+      "text": "the second check here because we are"
+    },
+    {
+      "start": 281.72,
+      "duration": 0,
+      "text": "the second check here because we are popping off the stack so we we're"
+    },
+    {
+      "start": 283.63,
+      "duration": 0,
+      "text": "popping off the stack so we we're"
+    },
+    {
+      "start": 283.64,
+      "duration": 0,
+      "text": "popping off the stack so we we're technically decreasing the size of the"
+    },
+    {
+      "start": 285.22,
+      "duration": 0,
+      "text": "technically decreasing the size of the"
+    },
+    {
+      "start": 285.23,
+      "duration": 0,
+      "text": "technically decreasing the size of the stack so we do have to make sure that"
+    },
+    {
+      "start": 286.54,
+      "duration": 0,
+      "text": "stack so we do have to make sure that"
+    },
+    {
+      "start": 286.55,
+      "duration": 0,
+      "text": "stack so we do have to make sure that the stack has something in it it's"
+    },
+    {
+      "start": 288.4,
+      "duration": 0,
+      "text": "the stack has something in it it's"
+    },
+    {
+      "start": 288.40999999999997,
+      "duration": 0,
+      "text": "the stack has something in it it's pretty self-explanatory it would set"
+    },
+    {
+      "start": 289.9,
+      "duration": 0,
+      "text": "pretty self-explanatory it would set"
+    },
+    {
+      "start": 289.90999999999997,
+      "duration": 0,
+      "text": "pretty self-explanatory it would set although it takes all the left notes"
+    },
+    {
+      "start": 291.79,
+      "duration": 0,
+      "text": "although it takes all the left notes"
+    },
+    {
+      "start": 291.8,
+      "duration": 0,
+      "text": "although it takes all the left notes kind of puts them in the stack and sets"
+    },
+    {
+      "start": 293.77,
+      "duration": 0,
+      "text": "kind of puts them in the stack and sets"
+    },
+    {
+      "start": 293.78,
+      "duration": 0,
+      "text": "kind of puts them in the stack and sets all the right nodes to the first left"
+    },
+    {
+      "start": 296.65,
+      "duration": 0,
+      "text": "all the right nodes to the first left"
+    },
+    {
+      "start": 296.65999999999997,
+      "duration": 0,
+      "text": "all the right nodes to the first left the leftmost nodes and then as we go the"
+    },
+    {
+      "start": 299.38,
+      "duration": 0,
+      "text": "the leftmost nodes and then as we go the"
+    },
+    {
+      "start": 299.39,
+      "duration": 0,
+      "text": "the leftmost nodes and then as we go the right notes get set to other right notes"
+    },
+    {
+      "start": 301.51,
+      "duration": 0,
+      "text": "right notes get set to other right notes"
+    },
+    {
+      "start": 301.52,
+      "duration": 0,
+      "text": "right notes get set to other right notes so it's kind of a left-to-right type of"
+    },
+    {
+      "start": 303.88,
+      "duration": 0,
+      "text": "so it's kind of a left-to-right type of"
+    },
+    {
+      "start": 303.89,
+      "duration": 0,
+      "text": "so it's kind of a left-to-right type of deal here and hopefully I explained that"
+    },
+    {
+      "start": 306.31,
+      "duration": 0,
+      "text": "deal here and hopefully I explained that"
+    },
+    {
+      "start": 306.32,
+      "duration": 0,
+      "text": "deal here and hopefully I explained that pretty well let me know in the comments"
+    },
+    {
+      "start": 307.78,
+      "duration": 0,
+      "text": "pretty well let me know in the comments"
+    },
+    {
+      "start": 307.79,
+      "duration": 0,
+      "text": "pretty well let me know in the comments if I need to do better it's pretty kind"
+    },
+    {
+      "start": 309.76,
+      "duration": 0,
+      "text": "if I need to do better it's pretty kind"
+    },
+    {
+      "start": 309.77,
+      "duration": 0,
+      "text": "if I need to do better it's pretty kind of self-explanatory I don't think it's"
+    },
+    {
+      "start": 311.14,
+      "duration": 0,
+      "text": "of self-explanatory I don't think it's"
+    },
+    {
+      "start": 311.15,
+      "duration": 0,
+      "text": "of self-explanatory I don't think it's that hard of one if you really just"
+    },
+    {
+      "start": 312.31,
+      "duration": 0,
+      "text": "that hard of one if you really just"
+    },
+    {
+      "start": 312.32,
+      "duration": 0,
+      "text": "that hard of one if you really just think about it and go through a couple"
+    },
+    {
+      "start": 313.84,
+      "duration": 0,
+      "text": "think about it and go through a couple"
+    },
+    {
+      "start": 313.85,
+      "duration": 0,
+      "text": "think about it and go through a couple solutions in your head that's pretty"
+    },
+    {
+      "start": 316.99,
+      "duration": 0,
+      "text": "solutions in your head that's pretty"
+    },
+    {
+      "start": 317.0,
+      "duration": 0,
+      "text": "solutions in your head that's pretty much it so thank you guys for watching"
+    },
+    {
+      "start": 318.31,
+      "duration": 0,
+      "text": "much it so thank you guys for watching"
+    },
+    {
+      "start": 318.32,
+      "duration": 0,
+      "text": "much it so thank you guys for watching check out some other solutions and I'll"
+    },
+    {
+      "start": 320.41,
+      "duration": 0,
+      "text": "check out some other solutions and I'll"
+    },
+    {
+      "start": 320.42,
+      "duration": 0,
+      "text": "check out some other solutions and I'll see you guys later"
+    }
+  ],
+  "collected_at": "2026-01-21T16:18:06.961771",
+  "transcript_source": "yt-dlp-auto"
+}

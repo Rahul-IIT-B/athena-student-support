@@ -1,0 +1,1042 @@
+{
+  "video_id": "R6-PnHODewY",
+  "title": "Remove Duplicates from Sorted List II | Live Coding with Explanation | Leetcode - 82",
+  "uploader": "Algorithms Made Easy",
+  "url": "https://www.youtube.com/watch?v=R6-PnHODewY",
+  "duration": 322.0,
+  "transcript": "hi guys welcome to algorithms made easy hi guys welcome to algorithms made easy today we will see the question remove today we will see the question remove today we will see the question remove duplicates from sorted list part two duplicates from sorted list part two duplicates from sorted list part two given the head of a sorted link list given the head of a sorted link list given the head of a sorted link list delete all the nodes that have duplicate delete all the nodes that have duplicate delete all the nodes that have duplicate numbers leaving only distinct numbers numbers leaving only distinct numbers numbers leaving only distinct numbers from the original list return the link from the original list return the link from the original list return the link list sorted as well so in the example list sorted as well so in the example list sorted as well so in the example one we can see that the link list has one we can see that the link list has one we can see that the link list has duplicate values for three and four and duplicate values for three and four and duplicate values for three and four and thus the output would not contain any of thus the output would not contain any of thus the output would not contain any of these values but will only contain the these values but will only contain the these values but will only contain the distinct values 1 2 and 5 so is with distinct values 1 2 and 5 so is with distinct values 1 2 and 5 so is with example two the constraints given with example two the constraints given with example two the constraints given with the question are the number of nodes in the question are the number of nodes in the question are the number of nodes in the list will range from 0 to 300 and the list will range from 0 to 300 and the list will range from 0 to 300 and the values of node will be minus 100 to the values of node will be minus 100 to the values of node will be minus 100 to 100 and the list is also guaranteed to 100 and the list is also guaranteed to 100 and the list is also guaranteed to be a sorted list in ascending order so be a sorted list in ascending order so be a sorted list in ascending order so now let's see how we can solve this now let's see how we can solve this now let's see how we can solve this problem let's take the first example and problem let's take the first example and problem let's take the first example and try to derive a solution out of it so try to derive a solution out of it so try to derive a solution out of it so this is the given input list and this this is the given input list and this this is the given input list and this would be the output that eliminates the would be the output that eliminates the would be the output that eliminates the three and four nodes so now what we do three and four nodes so now what we do three and four nodes so now what we do is we take a dummy node or a sentinel is we take a dummy node or a sentinel is we take a dummy node or a sentinel node and then point the next of dummy to node and then point the next of dummy to node and then point the next of dummy to the head of the list that we are given the head of the list that we are given the head of the list that we are given now with this we'll also take two now with this we'll also take two now with this we'll also take two pointers previous and head so the head pointers previous and head so the head pointers previous and head so the head of the link list would be the head and of the link list would be the head and of the link list would be the head and the previous pointer is the pointer that the previous pointer is the pointer that the previous pointer is the pointer that will store the last distinct value that will store the last distinct value that will store the last distinct value that we have we have we have found after this we'll compare the found after this we'll compare the found after this we'll compare the values of head and head do next if the values of head and head do next if the values of head and head do next if the values are equal then we need to skip values are equal then we need to skip values are equal then we need to skip those values so we'll perform some steps those values so we'll perform some steps those values so we'll perform some steps so that we skip those values if the so that we skip those values if the so that we skip those values if the values are not equal like in this we values are not equal like in this we values are not equal like in this we move previous and head so now previous move previous and head so now previous move previous and head so now previous becomes previous do next and head becomes previous do next and head becomes previous do next and head becomes head. next again here we see becomes head. next again here we see becomes head. next again here we see that the values are not equal so we move that the values are not equal so we move that the values are not equal so we move both the pointers now both the pointers now both the pointers now in this case head and head do next in this case head and head do next in this case head and head do next becomes equal here we know that we have becomes equal here we know that we have becomes equal here we know that we have come to a place wherein we'll need to come to a place wherein we'll need to come to a place wherein we'll need to skip some nodes so we just move our head skip some nodes so we just move our head skip some nodes so we just move our head for the next time here the head and head for the next time here the head and head for the next time here the head and head dot next are not equal so we can say dot next are not equal so we can say dot next are not equal so we can say that this previous node was the distinct that this previous node was the distinct that this previous node was the distinct node and that could be connected to the node and that could be connected to the node and that could be connected to the next of this head which is also a distin next of this head which is also a distin next of this head which is also a distin node that we have found and in that node that we have found and in that node that we have found and in that process we'll be skipping these two process we'll be skipping these two process we'll be skipping these two nodes so we put the next of head in the nodes so we put the next of head in the nodes so we put the next of head in the next of previous again now head will next of previous again now head will next of previous again now head will move one step ahead now here we see that move one step ahead now here we see that move one step ahead now here we see that these both values are also equal so we these both values are also equal so we these both values are also equal so we need to even skip these values so head need to even skip these values so head need to even skip these values so head moves and now here we get unequal values moves and now here we get unequal values moves and now here we get unequal values and so so the previous will get attached and so so the previous will get attached and so so the previous will get attached with this distinct node that we have with this distinct node that we have with this distinct node that we have found with this the head do next becomes found with this the head do next becomes found with this the head do next becomes null that means there are no more null that means there are no more null that means there are no more elements to process so here we'll just elements to process so here we'll just elements to process so here we'll just return dummy. next and dummy. next would return dummy. next and dummy. next would return dummy. next and dummy. next would now contain only these three nodes and now contain only these three nodes and now contain only these three nodes and rest of the nodes would not be connected rest of the nodes would not be connected rest of the nodes would not be connected to the next of dummy so that's all about to the next of dummy so that's all about to the next of dummy so that's all about the approach that we'll be using now the approach that we'll be using now the approach that we'll be using now let's go ahead and code this solution as let's go ahead and code this solution as let's go ahead and code this solution as we saw in the example we'll need two we saw in the example we'll need two we saw in the example we'll need two nodes a dummy and a previous node so here the dummy contains the node so here the dummy contains the value zero and its next is pointed to value zero and its next is pointed to value zero and its next is pointed to head after this we'll start our while head after this we'll start our while head after this we'll start our while loop so while head is not loop so while head is not loop so while head is not null so here we'll check that the head null so here we'll check that the head null so here we'll check that the head do next is not null and that if both the do next is not null and that if both the do next is not null and that if both the values are equal we need to skip those values are equal we need to skip those values are equal we need to skip those values so we write a condition for that here we need to skip the notes that that here we need to skip the notes that are equal so we again take a while loop and equal so we again take a while loop and see that head. see that head. see that head. next not equal to null and so while this condition is true we and so while this condition is true we do head equal to head do do head equal to head do do head equal to head do next after we have done this we do next after we have done this we do next after we have done this we do previous do next equal to head. next to previous do next equal to head. next to previous do next equal to head. next to connect the next of previous to head. connect the next of previous to head. connect the next of previous to head. next if the values were not equal we do next if the values were not equal we do next if the values were not equal we do previous equal to previous do next and previous equal to previous do next and previous equal to previous do next and in every case we also need to do a head in every case we also need to do a head in every case we also need to do a head equal to head. equal to head. equal to head. next finally we return dummy. next let's try to run this next let's try to run this code so it's giving the right result code so it's giving the right result code so it's giving the right result let's submit this let's submit this let's submit this and it got submitted the time complexity and it got submitted the time complexity and it got submitted the time complexity for this approach is O of n where we for this approach is O of n where we for this approach is O of n where we need to go through each and every node need to go through each and every node need to go through each and every node and the space complexity is O of one as and the space complexity is O of one as and the space complexity is O of one as we are not using any extra space so we are not using any extra space so we are not using any extra space so thanks for watching the video guys see thanks for watching the video guys see thanks for watching the video guys see you in the next one you in the next one you in the next one [Music]",
+  "segments": [
+    {
+      "start": 3.149,
+      "duration": 0,
+      "text": "hi guys welcome to algorithms made easy"
+    },
+    {
+      "start": 3.159,
+      "duration": 0,
+      "text": "hi guys welcome to algorithms made easy today we will see the question remove"
+    },
+    {
+      "start": 4.829,
+      "duration": 0,
+      "text": "today we will see the question remove"
+    },
+    {
+      "start": 4.839,
+      "duration": 0,
+      "text": "today we will see the question remove duplicates from sorted list part two"
+    },
+    {
+      "start": 7.51,
+      "duration": 0,
+      "text": "duplicates from sorted list part two"
+    },
+    {
+      "start": 7.52,
+      "duration": 0,
+      "text": "duplicates from sorted list part two given the head of a sorted link list"
+    },
+    {
+      "start": 9.27,
+      "duration": 0,
+      "text": "given the head of a sorted link list"
+    },
+    {
+      "start": 9.28,
+      "duration": 0,
+      "text": "given the head of a sorted link list delete all the nodes that have duplicate"
+    },
+    {
+      "start": 11.43,
+      "duration": 0,
+      "text": "delete all the nodes that have duplicate"
+    },
+    {
+      "start": 11.44,
+      "duration": 0,
+      "text": "delete all the nodes that have duplicate numbers leaving only distinct numbers"
+    },
+    {
+      "start": 14.19,
+      "duration": 0,
+      "text": "numbers leaving only distinct numbers"
+    },
+    {
+      "start": 14.2,
+      "duration": 0,
+      "text": "numbers leaving only distinct numbers from the original list return the link"
+    },
+    {
+      "start": 16.67,
+      "duration": 0,
+      "text": "from the original list return the link"
+    },
+    {
+      "start": 16.68,
+      "duration": 0,
+      "text": "from the original list return the link list sorted as well so in the example"
+    },
+    {
+      "start": 19.39,
+      "duration": 0,
+      "text": "list sorted as well so in the example"
+    },
+    {
+      "start": 19.4,
+      "duration": 0,
+      "text": "list sorted as well so in the example one we can see that the link list has"
+    },
+    {
+      "start": 21.87,
+      "duration": 0,
+      "text": "one we can see that the link list has"
+    },
+    {
+      "start": 21.88,
+      "duration": 0,
+      "text": "one we can see that the link list has duplicate values for three and four and"
+    },
+    {
+      "start": 24.95,
+      "duration": 0,
+      "text": "duplicate values for three and four and"
+    },
+    {
+      "start": 24.96,
+      "duration": 0,
+      "text": "duplicate values for three and four and thus the output would not contain any of"
+    },
+    {
+      "start": 27.39,
+      "duration": 0,
+      "text": "thus the output would not contain any of"
+    },
+    {
+      "start": 27.4,
+      "duration": 0,
+      "text": "thus the output would not contain any of these values but will only contain the"
+    },
+    {
+      "start": 29.189,
+      "duration": 0,
+      "text": "these values but will only contain the"
+    },
+    {
+      "start": 29.199,
+      "duration": 0,
+      "text": "these values but will only contain the distinct values 1 2 and 5 so is with"
+    },
+    {
+      "start": 32.67,
+      "duration": 0,
+      "text": "distinct values 1 2 and 5 so is with"
+    },
+    {
+      "start": 32.68,
+      "duration": 0,
+      "text": "distinct values 1 2 and 5 so is with example two the constraints given with"
+    },
+    {
+      "start": 35.27,
+      "duration": 0,
+      "text": "example two the constraints given with"
+    },
+    {
+      "start": 35.28,
+      "duration": 0,
+      "text": "example two the constraints given with the question are the number of nodes in"
+    },
+    {
+      "start": 37.79,
+      "duration": 0,
+      "text": "the question are the number of nodes in"
+    },
+    {
+      "start": 37.8,
+      "duration": 0,
+      "text": "the question are the number of nodes in the list will range from 0 to 300 and"
+    },
+    {
+      "start": 40.91,
+      "duration": 0,
+      "text": "the list will range from 0 to 300 and"
+    },
+    {
+      "start": 40.92,
+      "duration": 0,
+      "text": "the list will range from 0 to 300 and the values of node will be minus 100 to"
+    },
+    {
+      "start": 43.389,
+      "duration": 0,
+      "text": "the values of node will be minus 100 to"
+    },
+    {
+      "start": 43.399,
+      "duration": 0,
+      "text": "the values of node will be minus 100 to 100 and the list is also guaranteed to"
+    },
+    {
+      "start": 46.15,
+      "duration": 0,
+      "text": "100 and the list is also guaranteed to"
+    },
+    {
+      "start": 46.16,
+      "duration": 0,
+      "text": "100 and the list is also guaranteed to be a sorted list in ascending order so"
+    },
+    {
+      "start": 50.189,
+      "duration": 0,
+      "text": "be a sorted list in ascending order so"
+    },
+    {
+      "start": 50.199,
+      "duration": 0,
+      "text": "be a sorted list in ascending order so now let's see how we can solve this"
+    },
+    {
+      "start": 52.31,
+      "duration": 0,
+      "text": "now let's see how we can solve this"
+    },
+    {
+      "start": 52.32,
+      "duration": 0,
+      "text": "now let's see how we can solve this problem let's take the first example and"
+    },
+    {
+      "start": 55.11,
+      "duration": 0,
+      "text": "problem let's take the first example and"
+    },
+    {
+      "start": 55.12,
+      "duration": 0,
+      "text": "problem let's take the first example and try to derive a solution out of it so"
+    },
+    {
+      "start": 58.27,
+      "duration": 0,
+      "text": "try to derive a solution out of it so"
+    },
+    {
+      "start": 58.28,
+      "duration": 0,
+      "text": "try to derive a solution out of it so this is the given input list and this"
+    },
+    {
+      "start": 60.91,
+      "duration": 0,
+      "text": "this is the given input list and this"
+    },
+    {
+      "start": 60.92,
+      "duration": 0,
+      "text": "this is the given input list and this would be the output that eliminates the"
+    },
+    {
+      "start": 63.389,
+      "duration": 0,
+      "text": "would be the output that eliminates the"
+    },
+    {
+      "start": 63.399,
+      "duration": 0,
+      "text": "would be the output that eliminates the three and four nodes so now what we do"
+    },
+    {
+      "start": 67.109,
+      "duration": 0,
+      "text": "three and four nodes so now what we do"
+    },
+    {
+      "start": 67.119,
+      "duration": 0,
+      "text": "three and four nodes so now what we do is we take a dummy node or a sentinel"
+    },
+    {
+      "start": 69.83,
+      "duration": 0,
+      "text": "is we take a dummy node or a sentinel"
+    },
+    {
+      "start": 69.84,
+      "duration": 0,
+      "text": "is we take a dummy node or a sentinel node and then point the next of dummy to"
+    },
+    {
+      "start": 73.149,
+      "duration": 0,
+      "text": "node and then point the next of dummy to"
+    },
+    {
+      "start": 73.159,
+      "duration": 0,
+      "text": "node and then point the next of dummy to the head of the list that we are given"
+    },
+    {
+      "start": 76.149,
+      "duration": 0,
+      "text": "the head of the list that we are given"
+    },
+    {
+      "start": 76.15899999999999,
+      "duration": 0,
+      "text": "the head of the list that we are given now with this we'll also take two"
+    },
+    {
+      "start": 78.149,
+      "duration": 0,
+      "text": "now with this we'll also take two"
+    },
+    {
+      "start": 78.15899999999999,
+      "duration": 0,
+      "text": "now with this we'll also take two pointers previous and head so the head"
+    },
+    {
+      "start": 80.83,
+      "duration": 0,
+      "text": "pointers previous and head so the head"
+    },
+    {
+      "start": 80.84,
+      "duration": 0,
+      "text": "pointers previous and head so the head of the link list would be the head and"
+    },
+    {
+      "start": 83.03,
+      "duration": 0,
+      "text": "of the link list would be the head and"
+    },
+    {
+      "start": 83.03999999999999,
+      "duration": 0,
+      "text": "of the link list would be the head and the previous pointer is the pointer that"
+    },
+    {
+      "start": 85.069,
+      "duration": 0,
+      "text": "the previous pointer is the pointer that"
+    },
+    {
+      "start": 85.07900000000001,
+      "duration": 0,
+      "text": "the previous pointer is the pointer that will store the last distinct value that"
+    },
+    {
+      "start": 87.749,
+      "duration": 0,
+      "text": "will store the last distinct value that"
+    },
+    {
+      "start": 87.759,
+      "duration": 0,
+      "text": "will store the last distinct value that we have"
+    },
+    {
+      "start": 88.91,
+      "duration": 0,
+      "text": "we have"
+    },
+    {
+      "start": 88.92,
+      "duration": 0,
+      "text": "we have found after this we'll compare the"
+    },
+    {
+      "start": 91.87,
+      "duration": 0,
+      "text": "found after this we'll compare the"
+    },
+    {
+      "start": 91.88,
+      "duration": 0,
+      "text": "found after this we'll compare the values of head and head do next if the"
+    },
+    {
+      "start": 95.27000000000001,
+      "duration": 0,
+      "text": "values of head and head do next if the"
+    },
+    {
+      "start": 95.28,
+      "duration": 0,
+      "text": "values of head and head do next if the values are equal then we need to skip"
+    },
+    {
+      "start": 98.91,
+      "duration": 0,
+      "text": "values are equal then we need to skip"
+    },
+    {
+      "start": 98.92,
+      "duration": 0,
+      "text": "values are equal then we need to skip those values so we'll perform some steps"
+    },
+    {
+      "start": 101.59,
+      "duration": 0,
+      "text": "those values so we'll perform some steps"
+    },
+    {
+      "start": 101.6,
+      "duration": 0,
+      "text": "those values so we'll perform some steps so that we skip those values if the"
+    },
+    {
+      "start": 104.03,
+      "duration": 0,
+      "text": "so that we skip those values if the"
+    },
+    {
+      "start": 104.03999999999999,
+      "duration": 0,
+      "text": "so that we skip those values if the values are not equal like in this we"
+    },
+    {
+      "start": 107.069,
+      "duration": 0,
+      "text": "values are not equal like in this we"
+    },
+    {
+      "start": 107.07900000000001,
+      "duration": 0,
+      "text": "values are not equal like in this we move previous and head so now previous"
+    },
+    {
+      "start": 110.469,
+      "duration": 0,
+      "text": "move previous and head so now previous"
+    },
+    {
+      "start": 110.479,
+      "duration": 0,
+      "text": "move previous and head so now previous becomes previous do next and head"
+    },
+    {
+      "start": 112.50999999999999,
+      "duration": 0,
+      "text": "becomes previous do next and head"
+    },
+    {
+      "start": 112.52000000000001,
+      "duration": 0,
+      "text": "becomes previous do next and head becomes head. next again here we see"
+    },
+    {
+      "start": 115.55,
+      "duration": 0,
+      "text": "becomes head. next again here we see"
+    },
+    {
+      "start": 115.56,
+      "duration": 0,
+      "text": "becomes head. next again here we see that the values are not equal so we move"
+    },
+    {
+      "start": 117.87,
+      "duration": 0,
+      "text": "that the values are not equal so we move"
+    },
+    {
+      "start": 117.88,
+      "duration": 0,
+      "text": "that the values are not equal so we move both the pointers now"
+    },
+    {
+      "start": 120.389,
+      "duration": 0,
+      "text": "both the pointers now"
+    },
+    {
+      "start": 120.399,
+      "duration": 0,
+      "text": "both the pointers now in this case head and head do next"
+    },
+    {
+      "start": 122.789,
+      "duration": 0,
+      "text": "in this case head and head do next"
+    },
+    {
+      "start": 122.799,
+      "duration": 0,
+      "text": "in this case head and head do next becomes equal here we know that we have"
+    },
+    {
+      "start": 124.87,
+      "duration": 0,
+      "text": "becomes equal here we know that we have"
+    },
+    {
+      "start": 124.88,
+      "duration": 0,
+      "text": "becomes equal here we know that we have come to a place wherein we'll need to"
+    },
+    {
+      "start": 126.67,
+      "duration": 0,
+      "text": "come to a place wherein we'll need to"
+    },
+    {
+      "start": 126.68,
+      "duration": 0,
+      "text": "come to a place wherein we'll need to skip some nodes so we just move our head"
+    },
+    {
+      "start": 129.91,
+      "duration": 0,
+      "text": "skip some nodes so we just move our head"
+    },
+    {
+      "start": 129.92,
+      "duration": 0,
+      "text": "skip some nodes so we just move our head for the next time here the head and head"
+    },
+    {
+      "start": 133.15,
+      "duration": 0,
+      "text": "for the next time here the head and head"
+    },
+    {
+      "start": 133.16,
+      "duration": 0,
+      "text": "for the next time here the head and head dot next are not equal so we can say"
+    },
+    {
+      "start": 136.19,
+      "duration": 0,
+      "text": "dot next are not equal so we can say"
+    },
+    {
+      "start": 136.2,
+      "duration": 0,
+      "text": "dot next are not equal so we can say that this previous node was the distinct"
+    },
+    {
+      "start": 139.35,
+      "duration": 0,
+      "text": "that this previous node was the distinct"
+    },
+    {
+      "start": 139.36,
+      "duration": 0,
+      "text": "that this previous node was the distinct node and that could be connected to the"
+    },
+    {
+      "start": 141.67000000000002,
+      "duration": 0,
+      "text": "node and that could be connected to the"
+    },
+    {
+      "start": 141.68,
+      "duration": 0,
+      "text": "node and that could be connected to the next of this head which is also a distin"
+    },
+    {
+      "start": 144.11,
+      "duration": 0,
+      "text": "next of this head which is also a distin"
+    },
+    {
+      "start": 144.12,
+      "duration": 0,
+      "text": "next of this head which is also a distin node that we have found and in that"
+    },
+    {
+      "start": 146.75,
+      "duration": 0,
+      "text": "node that we have found and in that"
+    },
+    {
+      "start": 146.76,
+      "duration": 0,
+      "text": "node that we have found and in that process we'll be skipping these two"
+    },
+    {
+      "start": 149.11,
+      "duration": 0,
+      "text": "process we'll be skipping these two"
+    },
+    {
+      "start": 149.12,
+      "duration": 0,
+      "text": "process we'll be skipping these two nodes so we put the next of head in the"
+    },
+    {
+      "start": 152.71,
+      "duration": 0,
+      "text": "nodes so we put the next of head in the"
+    },
+    {
+      "start": 152.72,
+      "duration": 0,
+      "text": "nodes so we put the next of head in the next of previous again now head will"
+    },
+    {
+      "start": 155.67000000000002,
+      "duration": 0,
+      "text": "next of previous again now head will"
+    },
+    {
+      "start": 155.68,
+      "duration": 0,
+      "text": "next of previous again now head will move one step ahead now here we see that"
+    },
+    {
+      "start": 159.149,
+      "duration": 0,
+      "text": "move one step ahead now here we see that"
+    },
+    {
+      "start": 159.159,
+      "duration": 0,
+      "text": "move one step ahead now here we see that these both values are also equal so we"
+    },
+    {
+      "start": 161.149,
+      "duration": 0,
+      "text": "these both values are also equal so we"
+    },
+    {
+      "start": 161.159,
+      "duration": 0,
+      "text": "these both values are also equal so we need to even skip these values so head"
+    },
+    {
+      "start": 164.35,
+      "duration": 0,
+      "text": "need to even skip these values so head"
+    },
+    {
+      "start": 164.36,
+      "duration": 0,
+      "text": "need to even skip these values so head moves and now here we get unequal values"
+    },
+    {
+      "start": 167.82999999999998,
+      "duration": 0,
+      "text": "moves and now here we get unequal values"
+    },
+    {
+      "start": 167.84,
+      "duration": 0,
+      "text": "moves and now here we get unequal values and so so the previous will get attached"
+    },
+    {
+      "start": 170.22899999999998,
+      "duration": 0,
+      "text": "and so so the previous will get attached"
+    },
+    {
+      "start": 170.239,
+      "duration": 0,
+      "text": "and so so the previous will get attached with this distinct node that we have"
+    },
+    {
+      "start": 171.79,
+      "duration": 0,
+      "text": "with this distinct node that we have"
+    },
+    {
+      "start": 171.8,
+      "duration": 0,
+      "text": "with this distinct node that we have found with this the head do next becomes"
+    },
+    {
+      "start": 175.27,
+      "duration": 0,
+      "text": "found with this the head do next becomes"
+    },
+    {
+      "start": 175.28,
+      "duration": 0,
+      "text": "found with this the head do next becomes null that means there are no more"
+    },
+    {
+      "start": 177.03,
+      "duration": 0,
+      "text": "null that means there are no more"
+    },
+    {
+      "start": 177.04,
+      "duration": 0,
+      "text": "null that means there are no more elements to process so here we'll just"
+    },
+    {
+      "start": 180.55,
+      "duration": 0,
+      "text": "elements to process so here we'll just"
+    },
+    {
+      "start": 180.56,
+      "duration": 0,
+      "text": "elements to process so here we'll just return dummy. next and dummy. next would"
+    },
+    {
+      "start": 183.83,
+      "duration": 0,
+      "text": "return dummy. next and dummy. next would"
+    },
+    {
+      "start": 183.84,
+      "duration": 0,
+      "text": "return dummy. next and dummy. next would now contain only these three nodes and"
+    },
+    {
+      "start": 186.07,
+      "duration": 0,
+      "text": "now contain only these three nodes and"
+    },
+    {
+      "start": 186.08,
+      "duration": 0,
+      "text": "now contain only these three nodes and rest of the nodes would not be connected"
+    },
+    {
+      "start": 187.949,
+      "duration": 0,
+      "text": "rest of the nodes would not be connected"
+    },
+    {
+      "start": 187.959,
+      "duration": 0,
+      "text": "rest of the nodes would not be connected to the next of dummy so that's all about"
+    },
+    {
+      "start": 191.55,
+      "duration": 0,
+      "text": "to the next of dummy so that's all about"
+    },
+    {
+      "start": 191.56,
+      "duration": 0,
+      "text": "to the next of dummy so that's all about the approach that we'll be using now"
+    },
+    {
+      "start": 194.11,
+      "duration": 0,
+      "text": "the approach that we'll be using now"
+    },
+    {
+      "start": 194.12,
+      "duration": 0,
+      "text": "the approach that we'll be using now let's go ahead and code this solution as"
+    },
+    {
+      "start": 197.03,
+      "duration": 0,
+      "text": "let's go ahead and code this solution as"
+    },
+    {
+      "start": 197.04,
+      "duration": 0,
+      "text": "let's go ahead and code this solution as we saw in the example we'll need two"
+    },
+    {
+      "start": 199.149,
+      "duration": 0,
+      "text": "we saw in the example we'll need two"
+    },
+    {
+      "start": 199.159,
+      "duration": 0,
+      "text": "we saw in the example we'll need two nodes a dummy and a previous"
+    },
+    {
+      "start": 211.03,
+      "duration": 0,
+      "text": "node so here the dummy contains the"
+    },
+    {
+      "start": 211.04,
+      "duration": 0,
+      "text": "node so here the dummy contains the value zero and its next is pointed to"
+    },
+    {
+      "start": 213.949,
+      "duration": 0,
+      "text": "value zero and its next is pointed to"
+    },
+    {
+      "start": 213.959,
+      "duration": 0,
+      "text": "value zero and its next is pointed to head after this we'll start our while"
+    },
+    {
+      "start": 217.149,
+      "duration": 0,
+      "text": "head after this we'll start our while"
+    },
+    {
+      "start": 217.159,
+      "duration": 0,
+      "text": "head after this we'll start our while loop so while head is not"
+    },
+    {
+      "start": 219.869,
+      "duration": 0,
+      "text": "loop so while head is not"
+    },
+    {
+      "start": 219.879,
+      "duration": 0,
+      "text": "loop so while head is not null so here we'll check that the head"
+    },
+    {
+      "start": 222.50900000000001,
+      "duration": 0,
+      "text": "null so here we'll check that the head"
+    },
+    {
+      "start": 222.519,
+      "duration": 0,
+      "text": "null so here we'll check that the head do next is not null and that if both the"
+    },
+    {
+      "start": 226.27,
+      "duration": 0,
+      "text": "do next is not null and that if both the"
+    },
+    {
+      "start": 226.28,
+      "duration": 0,
+      "text": "do next is not null and that if both the values are equal we need to skip those"
+    },
+    {
+      "start": 228.47,
+      "duration": 0,
+      "text": "values are equal we need to skip those"
+    },
+    {
+      "start": 228.48,
+      "duration": 0,
+      "text": "values are equal we need to skip those values so we write a condition for"
+    },
+    {
+      "start": 239.99,
+      "duration": 0,
+      "text": "that here we need to skip the notes that"
+    },
+    {
+      "start": 240.0,
+      "duration": 0,
+      "text": "that here we need to skip the notes that are"
+    },
+    {
+      "start": 247.50900000000001,
+      "duration": 0,
+      "text": "equal so we again take a while loop and"
+    },
+    {
+      "start": 247.519,
+      "duration": 0,
+      "text": "equal so we again take a while loop and see that head."
+    },
+    {
+      "start": 249.50900000000001,
+      "duration": 0,
+      "text": "see that head."
+    },
+    {
+      "start": 249.519,
+      "duration": 0,
+      "text": "see that head. next not equal to null"
+    },
+    {
+      "start": 257.55,
+      "duration": 0,
+      "text": "and so while this condition is true we"
+    },
+    {
+      "start": 257.56,
+      "duration": 0,
+      "text": "and so while this condition is true we do head equal to head do"
+    },
+    {
+      "start": 260.469,
+      "duration": 0,
+      "text": "do head equal to head do"
+    },
+    {
+      "start": 260.479,
+      "duration": 0,
+      "text": "do head equal to head do next after we have done this we do"
+    },
+    {
+      "start": 263.31,
+      "duration": 0,
+      "text": "next after we have done this we do"
+    },
+    {
+      "start": 263.32,
+      "duration": 0,
+      "text": "next after we have done this we do previous do next equal to head. next to"
+    },
+    {
+      "start": 267.99,
+      "duration": 0,
+      "text": "previous do next equal to head. next to"
+    },
+    {
+      "start": 268.0,
+      "duration": 0,
+      "text": "previous do next equal to head. next to connect the next of previous to head."
+    },
+    {
+      "start": 270.83,
+      "duration": 0,
+      "text": "connect the next of previous to head."
+    },
+    {
+      "start": 270.84,
+      "duration": 0,
+      "text": "connect the next of previous to head. next if the values were not equal we do"
+    },
+    {
+      "start": 275.629,
+      "duration": 0,
+      "text": "next if the values were not equal we do"
+    },
+    {
+      "start": 275.639,
+      "duration": 0,
+      "text": "next if the values were not equal we do previous equal to previous do next and"
+    },
+    {
+      "start": 279.79,
+      "duration": 0,
+      "text": "previous equal to previous do next and"
+    },
+    {
+      "start": 279.8,
+      "duration": 0,
+      "text": "previous equal to previous do next and in every case we also need to do a head"
+    },
+    {
+      "start": 282.15,
+      "duration": 0,
+      "text": "in every case we also need to do a head"
+    },
+    {
+      "start": 282.15999999999997,
+      "duration": 0,
+      "text": "in every case we also need to do a head equal to head."
+    },
+    {
+      "start": 285.31,
+      "duration": 0,
+      "text": "equal to head."
+    },
+    {
+      "start": 285.32,
+      "duration": 0,
+      "text": "equal to head. next finally we return dummy."
+    },
+    {
+      "start": 294.83,
+      "duration": 0,
+      "text": "next let's try to run this"
+    },
+    {
+      "start": 294.84000000000003,
+      "duration": 0,
+      "text": "next let's try to run this code so it's giving the right result"
+    },
+    {
+      "start": 297.95,
+      "duration": 0,
+      "text": "code so it's giving the right result"
+    },
+    {
+      "start": 297.96,
+      "duration": 0,
+      "text": "code so it's giving the right result let's submit this"
+    },
+    {
+      "start": 300.79,
+      "duration": 0,
+      "text": "let's submit this"
+    },
+    {
+      "start": 300.8,
+      "duration": 0,
+      "text": "let's submit this and it got submitted the time complexity"
+    },
+    {
+      "start": 303.189,
+      "duration": 0,
+      "text": "and it got submitted the time complexity"
+    },
+    {
+      "start": 303.199,
+      "duration": 0,
+      "text": "and it got submitted the time complexity for this approach is O of n where we"
+    },
+    {
+      "start": 305.43,
+      "duration": 0,
+      "text": "for this approach is O of n where we"
+    },
+    {
+      "start": 305.44,
+      "duration": 0,
+      "text": "for this approach is O of n where we need to go through each and every node"
+    },
+    {
+      "start": 307.749,
+      "duration": 0,
+      "text": "need to go through each and every node"
+    },
+    {
+      "start": 307.759,
+      "duration": 0,
+      "text": "need to go through each and every node and the space complexity is O of one as"
+    },
+    {
+      "start": 310.15,
+      "duration": 0,
+      "text": "and the space complexity is O of one as"
+    },
+    {
+      "start": 310.16,
+      "duration": 0,
+      "text": "and the space complexity is O of one as we are not using any extra space so"
+    },
+    {
+      "start": 312.909,
+      "duration": 0,
+      "text": "we are not using any extra space so"
+    },
+    {
+      "start": 312.919,
+      "duration": 0,
+      "text": "we are not using any extra space so thanks for watching the video guys see"
+    },
+    {
+      "start": 314.43,
+      "duration": 0,
+      "text": "thanks for watching the video guys see"
+    },
+    {
+      "start": 314.44,
+      "duration": 0,
+      "text": "thanks for watching the video guys see you in the next one"
+    },
+    {
+      "start": 316.74,
+      "duration": 0,
+      "text": "you in the next one"
+    },
+    {
+      "start": 316.75,
+      "duration": 0,
+      "text": "you in the next one [Music]"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:09.864069",
+  "transcript_source": "yt-dlp-auto"
+}

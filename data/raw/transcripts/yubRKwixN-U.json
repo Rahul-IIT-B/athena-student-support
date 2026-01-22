@@ -1,0 +1,3182 @@
+{
+  "video_id": "yubRKwixN-U",
+  "title": "Palindrome Number - Leetcode 9 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=yubRKwixN-U",
+  "duration": 720.0,
+  "transcript": "Hey everyone, welcome back and let's Hey everyone, welcome back and let's write some more neat code today. So write some more neat code today. So write some more neat code today. So today, let's solve the problem today, let's solve the problem today, let's solve the problem palendrome number. In this problem, palendrome number. In this problem, palendrome number. In this problem, we're given an integer x and we want to we're given an integer x and we want to we're given an integer x and we want to return true if and only if this integer return true if and only if this integer return true if and only if this integer x is a palendrome number. And what x is a palendrome number. And what x is a palendrome number. And what exactly is a palendrome? Well, basically exactly is a palendrome? Well, basically exactly is a palendrome? Well, basically a number that reads the same way as it a number that reads the same way as it a number that reads the same way as it does backward as it does forward. does backward as it does forward. does backward as it does forward. Basically, you reverse it and it's the Basically, you reverse it and it's the Basically, you reverse it and it's the exact same. And you probably know if exact same. And you probably know if exact same. And you probably know if you're familiar with palendromes, you you're familiar with palendromes, you you're familiar with palendromes, you probably know how to detect palenromes probably know how to detect palenromes probably know how to detect palenromes when it comes to strings. So you might when it comes to strings. So you might when it comes to strings. So you might think, okay, we can just take this think, okay, we can just take this think, okay, we can just take this entire number, right? 1 2 1 convert it entire number, right? 1 2 1 convert it entire number, right? 1 2 1 convert it into a string uh like 1 2 1 and then into a string uh like 1 2 1 and then into a string uh like 1 2 1 and then it'll be easy to determine if it's a it'll be easy to determine if it's a it'll be easy to determine if it's a palendrome. That's a good idea. But if palendrome. That's a good idea. But if palendrome. That's a good idea. But if you read down below, the follow-up you read down below, the follow-up you read down below, the follow-up question they have for us is can we do question they have for us is can we do question they have for us is can we do it without converting the integer to a it without converting the integer to a it without converting the integer to a string? So that's going to make this string? So that's going to make this string? So that's going to make this problem a little bit more tricky for us. problem a little bit more tricky for us. problem a little bit more tricky for us. But I'm still going to show you how to But I'm still going to show you how to But I'm still going to show you how to do it. So with a string, it would be do it. So with a string, it would be do it. So with a string, it would be easy because we could have two pointers, easy because we could have two pointers, easy because we could have two pointers, right? A pointer at the beginning and a right? A pointer at the beginning and a right? A pointer at the beginning and a pointer at the end. And then we could pointer at the end. And then we could pointer at the end. And then we could just compare each character or each just compare each character or each just compare each character or each digit. And if they're equal, we digit. And if they're equal, we digit. And if they're equal, we continue. If they're unequal, then we continue. If they're unequal, then we continue. If they're unequal, then we return false because then we know it's return false because then we know it's return false because then we know it's not a palendrome. Basically, I'm going not a palendrome. Basically, I'm going not a palendrome. Basically, I'm going to use that same idea, but I'm going to to use that same idea, but I'm going to to use that same idea, but I'm going to use it without creating a string. I'm use it without creating a string. I'm use it without creating a string. I'm going to use it just by doing the math going to use it just by doing the math going to use it just by doing the math operations on this input integer. So operations on this input integer. So operations on this input integer. So suppose we have a value 121. We want to suppose we have a value 121. We want to suppose we have a value 121. We want to know if it's a palenrome. So one what we know if it's a palenrome. So one what we know if it's a palenrome. So one what we want to do is we want to get the one's want to do is we want to get the one's want to do is we want to get the one's place and get the left value, right? The place and get the left value, right? The place and get the left value, right? The left value and the right value. How do left value and the right value. How do left value and the right value. How do we get the right value? That's the easy we get the right value? That's the easy we get the right value? That's the easy part, right? In math uh you might know part, right? In math uh you might know part, right? In math uh you might know from some programming problems you've from some programming problems you've from some programming problems you've done. If you mod something by 10, we get done. If you mod something by 10, we get done. If you mod something by 10, we get the ones place, right? If you take 121 the ones place, right? If you take 121 the ones place, right? If you take 121 mod it by 10, we get the value one, mod it by 10, we get the value one, mod it by 10, we get the value one, right? Which is what we wanted to get. right? Which is what we wanted to get. right? Which is what we wanted to get. We wanted to get this right value. Next, We wanted to get this right value. Next, We wanted to get this right value. Next, what we want to do is get the left what we want to do is get the left what we want to do is get the left value. So, how are we going to get this value. So, how are we going to get this value. So, how are we going to get this left value? Because once we get the left left value? Because once we get the left left value? Because once we get the left value, then we can compare it with the value, then we can compare it with the value, then we can compare it with the right value and then we can check if right value and then we can check if right value and then we can check if it's a palrum or not, right? Well, what it's a palrum or not, right? Well, what it's a palrum or not, right? Well, what math operation could we do on this to math operation could we do on this to math operation could we do on this to get this value? We are asking ourselves get this value? We are asking ourselves get this value? We are asking ourselves this is 121. We want to know what value this is 121. We want to know what value this is 121. We want to know what value goes here. In other words, we want to goes here. In other words, we want to goes here. In other words, we want to know what digit is in the hundreds know what digit is in the hundreds know what digit is in the hundreds place. How can you do that in a math? place. How can you do that in a math? place. How can you do that in a math? Well, if we divide this by by 10, not by Well, if we divide this by by 10, not by Well, if we divide this by by 10, not by 10, but if we divide it by 100, then 10, but if we divide it by 100, then 10, but if we divide it by 100, then that will tell us how manyund how many that will tell us how manyund how many that will tell us how manyund how many hundreds go in this value. And it'll hundreds go in this value. And it'll hundreds go in this value. And it'll always round down towards zero. So in always round down towards zero. So in always round down towards zero. So in this case, 121 divided by 100 is going this case, 121 divided by 100 is going this case, 121 divided by 100 is going to evaluate to 1 because we're rounding to evaluate to 1 because we're rounding to evaluate to 1 because we're rounding down, right? If instead we were doing down, right? If instead we were doing down, right? If instead we were doing 220 divided by 100, then we would get 220 divided by 100, then we would get 220 divided by 100, then we would get two because we have two hundreds in this two because we have two hundreds in this two because we have two hundreds in this value, right? So that's kind of the value, right? So that's kind of the value, right? So that's kind of the idea. Okay, so now we have the left idea. Okay, so now we have the left idea. Okay, so now we have the left value and the right value. We compare value and the right value. We compare value and the right value. We compare these two together. They are equal to these two together. They are equal to these two together. They are equal to each other, right? So then we can each other, right? So then we can each other, right? So then we can continue, right? But now we we compared continue, right? But now we we compared continue, right? But now we we compared these values. So, we want to chop them these values. So, we want to chop them these values. So, we want to chop them off. How can I get rid of the left and off. How can I get rid of the left and off. How can I get rid of the left and right values? So, if I have 121, I want right values? So, if I have 121, I want right values? So, if I have 121, I want to get rid of the right value because we to get rid of the right value because we to get rid of the right value because we already compared it, right? How can I do already compared it, right? How can I do already compared it, right? How can I do that? Well, I can take this, divide it that? Well, I can take this, divide it that? Well, I can take this, divide it by 10, that will chop off the ones by 10, that will chop off the ones by 10, that will chop off the ones place. So, if I divide it by 10, it'll place. So, if I divide it by 10, it'll place. So, if I divide it by 10, it'll round down and then we'll get the value round down and then we'll get the value round down and then we'll get the value 12. That's awesome because that's what 12. That's awesome because that's what 12. That's awesome because that's what we wanted to do. So, if we have 121, and we wanted to do. So, if we have 121, and we wanted to do. So, if we have 121, and now we want to get rid of the left digit now we want to get rid of the left digit now we want to get rid of the left digit because we already used it. How do we because we already used it. How do we because we already used it. How do we get rid of this left digit? Well, we had get rid of this left digit? Well, we had get rid of this left digit? Well, we had a hundred up above, right? We were a hundred up above, right? We were a hundred up above, right? We were taking this and dividing it by 100 taking this and dividing it by 100 taking this and dividing it by 100 because we know that 100 is the most because we know that 100 is the most because we know that 100 is the most significant digit for this, right? We significant digit for this, right? We significant digit for this, right? We couldn't do a th00and because a th00and couldn't do a th00and because a th00and couldn't do a th00and because a th00and would be too big, right? So, if we take would be too big, right? So, if we take would be too big, right? So, if we take a 100 and actually take 121 and mod it a 100 and actually take 121 and mod it a 100 and actually take 121 and mod it by 100, and this is the kind of the by 100, and this is the kind of the by 100, and this is the kind of the tricky part that that makes this problem tricky part that that makes this problem tricky part that that makes this problem difficult, right? That's why this is a difficult, right? That's why this is a difficult, right? That's why this is a followup because you probably wouldn't followup because you probably wouldn't followup because you probably wouldn't guess to do something like this. At guess to do something like this. At guess to do something like this. At least it would take some thought to least it would take some thought to least it would take some thought to figure it out, right? So if we take a figure it out, right? So if we take a figure it out, right? So if we take a 100, take 121, mod this by 100, that'll 100, take 121, mod this by 100, that'll 100, take 121, mod this by 100, that'll get rid of this first digit for us get rid of this first digit for us get rid of this first digit for us because it'll give us all the remaining because it'll give us all the remaining because it'll give us all the remaining stuff in this portion. Right? So when we stuff in this portion. Right? So when we stuff in this portion. Right? So when we when we do this operation, we're left when we do this operation, we're left when we do this operation, we're left with with 21, right? Our goal was to get with with 21, right? Our goal was to get with with 21, right? Our goal was to get rid of this one's place, this one digit, rid of this one's place, this one digit, rid of this one's place, this one digit, and we did that. Our next goal is to get and we did that. Our next goal is to get and we did that. Our next goal is to get rid of this digit, right? because we rid of this digit, right? because we rid of this digit, right? because we used this digit and we used this digit. used this digit and we used this digit. used this digit and we used this digit. We want to get rid of them. How do we We want to get rid of them. How do we We want to get rid of them. How do we get rid of this one over here? Let me get rid of this one over here? Let me get rid of this one over here? Let me show you how. So, this is the easy part, show you how. So, this is the easy part, show you how. So, this is the easy part, right? We have 21. If we divide 21 by right? We have 21. If we divide 21 by right? We have 21. If we divide 21 by 10, that's how we can get rid of the 10, that's how we can get rid of the 10, that's how we can get rid of the ones place, right? And it'll always ones place, right? And it'll always ones place, right? And it'll always round down, right? So, 21 divided by 10 round down, right? So, 21 divided by 10 round down, right? So, 21 divided by 10 is going to be two because it's rounding is going to be two because it's rounding is going to be two because it's rounding down. So, we successfully did what we down. So, we successfully did what we down. So, we successfully did what we wanted to do. We chopped off the left wanted to do. We chopped off the left wanted to do. We chopped off the left and right digits, right? So, now we're and right digits, right? So, now we're and right digits, right? So, now we're left with two. And then now that we have left with two. And then now that we have left with two. And then now that we have our new digit or the new value, we're our new digit or the new value, we're our new digit or the new value, we're basically going to repeat what we just basically going to repeat what we just basically going to repeat what we just did up above. Except the only difference did up above. Except the only difference did up above. Except the only difference is going to be up here to get the to get is going to be up here to get the to get is going to be up here to get the to get the obviously the left and right digit the obviously the left and right digit the obviously the left and right digit since this is just one value. The left since this is just one value. The left since this is just one value. The left and right digit are going to be the and right digit are going to be the and right digit are going to be the exact same. Right? So up above to get exact same. Right? So up above to get exact same. Right? So up above to get the left digit, what we did was we the left digit, what we did was we the left digit, what we did was we divided it by 100 first. Right? Now, divided it by 100 first. Right? Now, divided it by 100 first. Right? Now, instead of dividing this by 100, we're instead of dividing this by 100, we're instead of dividing this by 100, we're actually going to be dividing this by actually going to be dividing this by actually going to be dividing this by one because we chopped off two digits. one because we chopped off two digits. one because we chopped off two digits. Remember? So, before we had a value that Remember? So, before we had a value that Remember? So, before we had a value that was at least greater than 100. Now, we was at least greater than 100. Now, we was at least greater than 100. Now, we chopped off two digits. So, now we're chopped off two digits. So, now we're chopped off two digits. So, now we're going to have a value that's at least going to have a value that's at least going to have a value that's at least greater than one. That's why we're when greater than one. That's why we're when greater than one. That's why we're when we get the left digit, every time we're we get the left digit, every time we're we get the left digit, every time we're going to be taking this value and divi going to be taking this value and divi going to be taking this value and divi and basically removing two digits from and basically removing two digits from and basically removing two digits from it. So, I hope that this makes sense. so it. So, I hope that this makes sense. so it. So, I hope that this makes sense. so far and let me just repeat this on a far and let me just repeat this on a far and let me just repeat this on a different example to give you a slightly different example to give you a slightly different example to give you a slightly more clear explanation and one other more clear explanation and one other more clear explanation and one other thing I want to mention is down below in thing I want to mention is down below in thing I want to mention is down below in the second example you can see that we the second example you can see that we the second example you can see that we have 121 except it's negative right so have 121 except it's negative right so have 121 except it's negative right so it is a palenrome but it is negative so it is a palenrome but it is negative so it is a palenrome but it is negative so negative numbers in this case are always negative numbers in this case are always negative numbers in this case are always going to be false because you can see going to be false because you can see going to be false because you can see once we reverse it we have that negative once we reverse it we have that negative once we reverse it we have that negative sign on the right side right so we don't sign on the right side right so we don't sign on the right side right so we don't want that so any negative numbers are want that so any negative numbers are want that so any negative numbers are always going to be false now let's take always going to be false now let's take always going to be false now let's take a look quickly at a different example a look quickly at a different example a look quickly at a different example slightly different 1 2 1. So this is slightly different 1 2 1. So this is slightly different 1 2 1. So this is just one extra digit. So if in this case just one extra digit. So if in this case just one extra digit. So if in this case we want to get the right digit which is we want to get the right digit which is we want to get the right digit which is one. Once again we're going to take this one. Once again we're going to take this one. Once again we're going to take this mod it by 10. We get the one value on mod it by 10. We get the one value on mod it by 10. We get the one value on the right. If we want to get the the the right. If we want to get the the the right. If we want to get the the value on the left we're going to take 1 value on the left we're going to take 1 value on the left we're going to take 1 2 1 and divide it by a th00and. Right? A 2 1 and divide it by a th00and. Right? A 2 1 and divide it by a th00and. Right? A th00and because this value is in the th00and because this value is in the th00and because this value is in the thousand's place. Right? So we divide thousand's place. Right? So we divide thousand's place. Right? So we divide that and once we've done that we'll get that and once we've done that we'll get that and once we've done that we'll get a one which is the one from the left a one which is the one from the left a one which is the one from the left side. Right? So now we compared it right side. Right? So now we compared it right side. Right? So now we compared it right we did what we wanted to do. Now what we did what we wanted to do. Now what we did what we wanted to do. Now what we're going to do is chop off the left we're going to do is chop off the left we're going to do is chop off the left digit and the right digit. So once we do digit and the right digit. So once we do digit and the right digit. So once we do that we're going to be left with 22. that we're going to be left with 22. that we're going to be left with 22. Right? Now we want to get the right Right? Now we want to get the right Right? Now we want to get the right digit. How do we do that? Once again digit. How do we do that? Once again digit. How do we do that? Once again just mod it by 10. Right? That's what we just mod it by 10. Right? That's what we just mod it by 10. Right? That's what we did up above. It works this time as did up above. It works this time as did up above. It works this time as well. Mod by 10. We get the right two. well. Mod by 10. We get the right two. well. Mod by 10. We get the right two. How do we get the left two? Right? this How do we get the left two? Right? this How do we get the left two? Right? this case 22. Previously we divided this by a case 22. Previously we divided this by a case 22. Previously we divided this by a th00and right that's how we got the left th00and right that's how we got the left th00and right that's how we got the left digit from over here right now we want digit from over here right now we want digit from over here right now we want to get the left digit again instead of to get the left digit again instead of to get the left digit again instead of dividing by a th00and now I'm going to dividing by a th00and now I'm going to dividing by a th00and now I'm going to divide by 10 right instead of a th00and divide by 10 right instead of a th00and divide by 10 right instead of a th00and because we got rid of two digits right because we got rid of two digits right because we got rid of two digits right so we have to get rid of two digits from so we have to get rid of two digits from so we have to get rid of two digits from here so when we take this from a th00and here so when we take this from a th00and here so when we take this from a th00and now it becomes 10 and then we get that now it becomes 10 and then we get that now it becomes 10 and then we get that same left digit two right so what I'm same left digit two right so what I'm same left digit two right so what I'm saying is this value that we have here saying is this value that we have here saying is this value that we have here it's going to go from a th00and to being it's going to go from a th00and to being it's going to go from a th00and to being 10 right Before what we had was 100 and 10 right Before what we had was 100 and 10 right Before what we had was 100 and that 100 went to being one. So on each that 100 went to being one. So on each that 100 went to being one. So on each iteration this value it could be really iteration this value it could be really iteration this value it could be really big right? It could be 10,000 right? big right? It could be 10,000 right? big right? It could be 10,000 right? Every iteration it's going to lose two Every iteration it's going to lose two Every iteration it's going to lose two digits. So it's going to go from being digits. So it's going to go from being digits. So it's going to go from being 10,000 to maybe being 100 and then once 10,000 to maybe being 100 and then once 10,000 to maybe being 100 and then once again losing two digits it's now just again losing two digits it's now just again losing two digits it's now just going to be one until the loop has going to be one until the loop has going to be one until the loop has basically been done executing once we basically been done executing once we basically been done executing once we have no digits remaining. So I hope that have no digits remaining. So I hope that have no digits remaining. So I hope that this is helpful because this is the math this is helpful because this is the math this is helpful because this is the math that we're going to be doing and the that we're going to be doing and the that we're going to be doing and the rest of the problem becomes pretty rest of the problem becomes pretty rest of the problem becomes pretty simple once you can figure this out. So simple once you can figure this out. So simple once you can figure this out. So let's jump into the code now. Okay, so let's jump into the code now. Okay, so let's jump into the code now. Okay, so let's dive into the code. Now we're let's dive into the code. Now we're let's dive into the code. Now we're given an input value X and the first given an input value X and the first given an input value X and the first thing we're going to check is is this thing we're going to check is is this thing we're going to check is is this value negative? Is it less than zero? value negative? Is it less than zero? value negative? Is it less than zero? Cuz if it is then we can basically Cuz if it is then we can basically Cuz if it is then we can basically return false immediately, right? That's return false immediately, right? That's return false immediately, right? That's what we discussed from the second input what we discussed from the second input what we discussed from the second input example. The next thing we're going to example. The next thing we're going to example. The next thing we're going to do is basically come up with that do is basically come up with that do is basically come up with that divider value that we were using. divider value that we were using. divider value that we were using. Remember that value that could be 100, Remember that value that could be 100, Remember that value that could be 100, it could be a,000, it could be anything. it could be a,000, it could be anything. it could be a,000, it could be anything. Right? Initially it's one. We want to Right? Initially it's one. We want to Right? Initially it's one. We want to know how large should this be? So how know how large should this be? So how know how large should this be? So how are we going to determine that? Well, are we going to determine that? Well, are we going to determine that? Well, basically if x is even greater than 10 basically if x is even greater than 10 basically if x is even greater than 10 times the divider and not just greater times the divider and not just greater times the divider and not just greater but maybe greater than or equal. If it's but maybe greater than or equal. If it's but maybe greater than or equal. If it's greater then that means we're going to greater then that means we're going to greater then that means we're going to continue to increase our divider, right? continue to increase our divider, right? continue to increase our divider, right? Bas basically divider multiplied by 10, Bas basically divider multiplied by 10, Bas basically divider multiplied by 10, right? Because we're trying to get the right? Because we're trying to get the right? Because we're trying to get the most significant divider that we can most significant divider that we can most significant divider that we can that is still less than or equal to this that is still less than or equal to this that is still less than or equal to this x value, right? That's what we're trying x value, right? That's what we're trying x value, right? That's what we're trying to do, right? If we have a value 121, we to do, right? If we have a value 121, we to do, right? If we have a value 121, we want to get at least 100, right? If we want to get at least 100, right? If we want to get at least 100, right? If we have 1211, if we have a value, 1200, have 1211, if we have a value, 1200, have 1211, if we have a value, 1200, then we want to get to at least a then we want to get to at least a then we want to get to at least a thousand, right? That's what we're thousand, right? That's what we're thousand, right? That's what we're trying to do here with this while loop. trying to do here with this while loop. trying to do here with this while loop. Once we have that, then we're ready to Once we have that, then we're ready to Once we have that, then we're ready to roll with the rest of the algorithm. roll with the rest of the algorithm. roll with the rest of the algorithm. We're going to check, okay, while x is We're going to check, okay, while x is We're going to check, okay, while x is non zero, right? We're going to keep non zero, right? We're going to keep non zero, right? We're going to keep comparing the left and right digits. How comparing the left and right digits. How comparing the left and right digits. How do we get the right digit? Well, do we get the right digit? Well, do we get the right digit? Well, remember all we have to do is take x, remember all we have to do is take x, remember all we have to do is take x, mod it by 10. How do we get the left mod it by 10. How do we get the left mod it by 10. How do we get the left digit? That's slightly more difficult, digit? That's slightly more difficult, digit? That's slightly more difficult, but we can still do it. All we got to do but we can still do it. All we got to do but we can still do it. All we got to do is take x and divide it by the div, the is take x and divide it by the div, the is take x and divide it by the div, the divider value that we determined up divider value that we determined up divider value that we determined up above. I'm using two slashes because in above. I'm using two slashes because in above. I'm using two slashes because in Python, this is how you do integer Python, this is how you do integer Python, this is how you do integer division. And once we have these left division. And once we have these left division. And once we have these left and right digits, what are we going to and right digits, what are we going to and right digits, what are we going to check? Well, we just want to know if check? Well, we just want to know if check? Well, we just want to know if left does not equal right, then we can left does not equal right, then we can left does not equal right, then we can return false. So now we want to chop off return false. So now we want to chop off return false. So now we want to chop off the left and right digits, right? Cuz we the left and right digits, right? Cuz we the left and right digits, right? Cuz we just used them up above. How do we chop just used them up above. How do we chop just used them up above. How do we chop off the left digit? Well, you might off the left digit? Well, you might off the left digit? Well, you might remember if we take x mod it by the div remember if we take x mod it by the div remember if we take x mod it by the div that we determined up above, that will that we determined up above, that will that we determined up above, that will chop off the left digit. So now we chop off the left digit. So now we chop off the left digit. So now we chopped off the left digit. How do you chopped off the left digit. How do you chopped off the left digit. How do you chop off the right digit? Well, chop off the right digit? Well, chop off the right digit? Well, basically take this integer division by basically take this integer division by basically take this integer division by 10 and then you're good. So, we chopped 10 and then you're good. So, we chopped 10 and then you're good. So, we chopped off the left and the right digit with off the left and the right digit with off the left and the right digit with this single line of code that I just this single line of code that I just this single line of code that I just showed you. And remember, last but not showed you. And remember, last but not showed you. And remember, last but not least, that divider value up above div. least, that divider value up above div. least, that divider value up above div. We don't have we can't forget to update We don't have we can't forget to update We don't have we can't forget to update this as well. How do we update this? this as well. How do we update this? this as well. How do we update this? Well, every time we just want to chop Well, every time we just want to chop Well, every time we just want to chop off two digits from it, right? So, how off two digits from it, right? So, how off two digits from it, right? So, how do you do that? Well, just take div, do you do that? Well, just take div, do you do that? Well, just take div, take itself, divide it by 100. That will take itself, divide it by 100. That will take itself, divide it by 100. That will chop off two digits for us. And believe chop off two digits for us. And believe chop off two digits for us. And believe it or not, this is the entire code. Once it or not, this is the entire code. Once it or not, this is the entire code. Once we're done with this while loop, we will we're done with this while loop, we will we're done with this while loop, we will have successfully determined that it is have successfully determined that it is have successfully determined that it is a palenrome. So we can return true out a palenrome. So we can return true out a palenrome. So we can return true out here. We return false inside if it's not here. We return false inside if it's not here. We return false inside if it's not a palendrome. And this is the entire a palendrome. And this is the entire a palendrome. And this is the entire code. And I'll run it to make sure it code. And I'll run it to make sure it code. And I'll run it to make sure it works and it is efficient. And yes, it works and it is efficient. And yes, it works and it is efficient. And yes, it is. And one last thing I want to is. And one last thing I want to is. And one last thing I want to mention, you can actually take these two mention, you can actually take these two mention, you can actually take these two lines of code up above, left and right. lines of code up above, left and right. lines of code up above, left and right. We don't actually need variables for We don't actually need variables for We don't actually need variables for them. I just used that to kind of make them. I just used that to kind of make them. I just used that to kind of make it simple for you. You can take uh the it simple for you. You can take uh the it simple for you. You can take uh the right value and then cut it and then right value and then cut it and then right value and then cut it and then just paste it in here for this condition just paste it in here for this condition just paste it in here for this condition and take the left value, cut it and then and take the left value, cut it and then and take the left value, cut it and then paste it here. And then we can get rid paste it here. And then we can get rid paste it here. And then we can get rid of those two lines of code. Uh and you of those two lines of code. Uh and you of those two lines of code. Uh and you know, then the solution looks pretty know, then the solution looks pretty know, then the solution looks pretty short and easy. It's definitely not as short and easy. It's definitely not as short and easy. It's definitely not as easy as it looks. I would say this is easy as it looks. I would say this is easy as it looks. I would say this is this follow-up portion at least is a this follow-up portion at least is a this follow-up portion at least is a medium problem because it's not easy to medium problem because it's not easy to medium problem because it's not easy to come up with. But I hope that this was come up with. But I hope that this was come up with. But I hope that this was helpful. If it was, please like and helpful. If it was, please like and helpful. If it was, please like and subscribe. It supports the channel a subscribe. It supports the channel a subscribe. It supports the channel a lot. and I'll hopefully see you pretty lot. and I'll hopefully see you pretty lot. and I'll hopefully see you pretty soon. Thanks for watching.",
+  "segments": [
+    {
+      "start": 1.91,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's"
+    },
+    {
+      "start": 1.92,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's write some more neat code today. So"
+    },
+    {
+      "start": 3.75,
+      "duration": 0,
+      "text": "write some more neat code today. So"
+    },
+    {
+      "start": 3.76,
+      "duration": 0,
+      "text": "write some more neat code today. So today, let's solve the problem"
+    },
+    {
+      "start": 5.43,
+      "duration": 0,
+      "text": "today, let's solve the problem"
+    },
+    {
+      "start": 5.44,
+      "duration": 0,
+      "text": "today, let's solve the problem palendrome number. In this problem,"
+    },
+    {
+      "start": 7.99,
+      "duration": 0,
+      "text": "palendrome number. In this problem,"
+    },
+    {
+      "start": 8.0,
+      "duration": 0,
+      "text": "palendrome number. In this problem, we're given an integer x and we want to"
+    },
+    {
+      "start": 10.629,
+      "duration": 0,
+      "text": "we're given an integer x and we want to"
+    },
+    {
+      "start": 10.639,
+      "duration": 0,
+      "text": "we're given an integer x and we want to return true if and only if this integer"
+    },
+    {
+      "start": 13.509,
+      "duration": 0,
+      "text": "return true if and only if this integer"
+    },
+    {
+      "start": 13.519,
+      "duration": 0,
+      "text": "return true if and only if this integer x is a palendrome number. And what"
+    },
+    {
+      "start": 16.39,
+      "duration": 0,
+      "text": "x is a palendrome number. And what"
+    },
+    {
+      "start": 16.4,
+      "duration": 0,
+      "text": "x is a palendrome number. And what exactly is a palendrome? Well, basically"
+    },
+    {
+      "start": 18.39,
+      "duration": 0,
+      "text": "exactly is a palendrome? Well, basically"
+    },
+    {
+      "start": 18.4,
+      "duration": 0,
+      "text": "exactly is a palendrome? Well, basically a number that reads the same way as it"
+    },
+    {
+      "start": 21.029,
+      "duration": 0,
+      "text": "a number that reads the same way as it"
+    },
+    {
+      "start": 21.039,
+      "duration": 0,
+      "text": "a number that reads the same way as it does backward as it does forward."
+    },
+    {
+      "start": 23.189,
+      "duration": 0,
+      "text": "does backward as it does forward."
+    },
+    {
+      "start": 23.199,
+      "duration": 0,
+      "text": "does backward as it does forward. Basically, you reverse it and it's the"
+    },
+    {
+      "start": 24.79,
+      "duration": 0,
+      "text": "Basically, you reverse it and it's the"
+    },
+    {
+      "start": 24.8,
+      "duration": 0,
+      "text": "Basically, you reverse it and it's the exact same. And you probably know if"
+    },
+    {
+      "start": 27.349,
+      "duration": 0,
+      "text": "exact same. And you probably know if"
+    },
+    {
+      "start": 27.359,
+      "duration": 0,
+      "text": "exact same. And you probably know if you're familiar with palendromes, you"
+    },
+    {
+      "start": 28.79,
+      "duration": 0,
+      "text": "you're familiar with palendromes, you"
+    },
+    {
+      "start": 28.8,
+      "duration": 0,
+      "text": "you're familiar with palendromes, you probably know how to detect palenromes"
+    },
+    {
+      "start": 30.39,
+      "duration": 0,
+      "text": "probably know how to detect palenromes"
+    },
+    {
+      "start": 30.4,
+      "duration": 0,
+      "text": "probably know how to detect palenromes when it comes to strings. So you might"
+    },
+    {
+      "start": 32.229,
+      "duration": 0,
+      "text": "when it comes to strings. So you might"
+    },
+    {
+      "start": 32.239,
+      "duration": 0,
+      "text": "when it comes to strings. So you might think, okay, we can just take this"
+    },
+    {
+      "start": 33.51,
+      "duration": 0,
+      "text": "think, okay, we can just take this"
+    },
+    {
+      "start": 33.52,
+      "duration": 0,
+      "text": "think, okay, we can just take this entire number, right? 1 2 1 convert it"
+    },
+    {
+      "start": 36.47,
+      "duration": 0,
+      "text": "entire number, right? 1 2 1 convert it"
+    },
+    {
+      "start": 36.48,
+      "duration": 0,
+      "text": "entire number, right? 1 2 1 convert it into a string uh like 1 2 1 and then"
+    },
+    {
+      "start": 39.83,
+      "duration": 0,
+      "text": "into a string uh like 1 2 1 and then"
+    },
+    {
+      "start": 39.84,
+      "duration": 0,
+      "text": "into a string uh like 1 2 1 and then it'll be easy to determine if it's a"
+    },
+    {
+      "start": 41.59,
+      "duration": 0,
+      "text": "it'll be easy to determine if it's a"
+    },
+    {
+      "start": 41.6,
+      "duration": 0,
+      "text": "it'll be easy to determine if it's a palendrome. That's a good idea. But if"
+    },
+    {
+      "start": 44.069,
+      "duration": 0,
+      "text": "palendrome. That's a good idea. But if"
+    },
+    {
+      "start": 44.079,
+      "duration": 0,
+      "text": "palendrome. That's a good idea. But if you read down below, the follow-up"
+    },
+    {
+      "start": 46.47,
+      "duration": 0,
+      "text": "you read down below, the follow-up"
+    },
+    {
+      "start": 46.48,
+      "duration": 0,
+      "text": "you read down below, the follow-up question they have for us is can we do"
+    },
+    {
+      "start": 48.549,
+      "duration": 0,
+      "text": "question they have for us is can we do"
+    },
+    {
+      "start": 48.559,
+      "duration": 0,
+      "text": "question they have for us is can we do it without converting the integer to a"
+    },
+    {
+      "start": 51.19,
+      "duration": 0,
+      "text": "it without converting the integer to a"
+    },
+    {
+      "start": 51.2,
+      "duration": 0,
+      "text": "it without converting the integer to a string? So that's going to make this"
+    },
+    {
+      "start": 52.709,
+      "duration": 0,
+      "text": "string? So that's going to make this"
+    },
+    {
+      "start": 52.719,
+      "duration": 0,
+      "text": "string? So that's going to make this problem a little bit more tricky for us."
+    },
+    {
+      "start": 54.95,
+      "duration": 0,
+      "text": "problem a little bit more tricky for us."
+    },
+    {
+      "start": 54.96,
+      "duration": 0,
+      "text": "problem a little bit more tricky for us. But I'm still going to show you how to"
+    },
+    {
+      "start": 56.63,
+      "duration": 0,
+      "text": "But I'm still going to show you how to"
+    },
+    {
+      "start": 56.64,
+      "duration": 0,
+      "text": "But I'm still going to show you how to do it. So with a string, it would be"
+    },
+    {
+      "start": 58.709,
+      "duration": 0,
+      "text": "do it. So with a string, it would be"
+    },
+    {
+      "start": 58.719,
+      "duration": 0,
+      "text": "do it. So with a string, it would be easy because we could have two pointers,"
+    },
+    {
+      "start": 61.11,
+      "duration": 0,
+      "text": "easy because we could have two pointers,"
+    },
+    {
+      "start": 61.12,
+      "duration": 0,
+      "text": "easy because we could have two pointers, right? A pointer at the beginning and a"
+    },
+    {
+      "start": 62.869,
+      "duration": 0,
+      "text": "right? A pointer at the beginning and a"
+    },
+    {
+      "start": 62.879,
+      "duration": 0,
+      "text": "right? A pointer at the beginning and a pointer at the end. And then we could"
+    },
+    {
+      "start": 64.549,
+      "duration": 0,
+      "text": "pointer at the end. And then we could"
+    },
+    {
+      "start": 64.559,
+      "duration": 0,
+      "text": "pointer at the end. And then we could just compare each character or each"
+    },
+    {
+      "start": 66.63,
+      "duration": 0,
+      "text": "just compare each character or each"
+    },
+    {
+      "start": 66.64,
+      "duration": 0,
+      "text": "just compare each character or each digit. And if they're equal, we"
+    },
+    {
+      "start": 68.39,
+      "duration": 0,
+      "text": "digit. And if they're equal, we"
+    },
+    {
+      "start": 68.4,
+      "duration": 0,
+      "text": "digit. And if they're equal, we continue. If they're unequal, then we"
+    },
+    {
+      "start": 70.63,
+      "duration": 0,
+      "text": "continue. If they're unequal, then we"
+    },
+    {
+      "start": 70.64,
+      "duration": 0,
+      "text": "continue. If they're unequal, then we return false because then we know it's"
+    },
+    {
+      "start": 72.95,
+      "duration": 0,
+      "text": "return false because then we know it's"
+    },
+    {
+      "start": 72.96000000000001,
+      "duration": 0,
+      "text": "return false because then we know it's not a palendrome. Basically, I'm going"
+    },
+    {
+      "start": 75.03,
+      "duration": 0,
+      "text": "not a palendrome. Basically, I'm going"
+    },
+    {
+      "start": 75.03999999999999,
+      "duration": 0,
+      "text": "not a palendrome. Basically, I'm going to use that same idea, but I'm going to"
+    },
+    {
+      "start": 77.59,
+      "duration": 0,
+      "text": "to use that same idea, but I'm going to"
+    },
+    {
+      "start": 77.6,
+      "duration": 0,
+      "text": "to use that same idea, but I'm going to use it without creating a string. I'm"
+    },
+    {
+      "start": 79.99,
+      "duration": 0,
+      "text": "use it without creating a string. I'm"
+    },
+    {
+      "start": 80.0,
+      "duration": 0,
+      "text": "use it without creating a string. I'm going to use it just by doing the math"
+    },
+    {
+      "start": 82.789,
+      "duration": 0,
+      "text": "going to use it just by doing the math"
+    },
+    {
+      "start": 82.799,
+      "duration": 0,
+      "text": "going to use it just by doing the math operations on this input integer. So"
+    },
+    {
+      "start": 86.469,
+      "duration": 0,
+      "text": "operations on this input integer. So"
+    },
+    {
+      "start": 86.479,
+      "duration": 0,
+      "text": "operations on this input integer. So suppose we have a value 121. We want to"
+    },
+    {
+      "start": 89.51,
+      "duration": 0,
+      "text": "suppose we have a value 121. We want to"
+    },
+    {
+      "start": 89.52,
+      "duration": 0,
+      "text": "suppose we have a value 121. We want to know if it's a palenrome. So one what we"
+    },
+    {
+      "start": 91.749,
+      "duration": 0,
+      "text": "know if it's a palenrome. So one what we"
+    },
+    {
+      "start": 91.759,
+      "duration": 0,
+      "text": "know if it's a palenrome. So one what we want to do is we want to get the one's"
+    },
+    {
+      "start": 93.19,
+      "duration": 0,
+      "text": "want to do is we want to get the one's"
+    },
+    {
+      "start": 93.2,
+      "duration": 0,
+      "text": "want to do is we want to get the one's place and get the left value, right? The"
+    },
+    {
+      "start": 95.99000000000001,
+      "duration": 0,
+      "text": "place and get the left value, right? The"
+    },
+    {
+      "start": 96.0,
+      "duration": 0,
+      "text": "place and get the left value, right? The left value and the right value. How do"
+    },
+    {
+      "start": 97.59,
+      "duration": 0,
+      "text": "left value and the right value. How do"
+    },
+    {
+      "start": 97.6,
+      "duration": 0,
+      "text": "left value and the right value. How do we get the right value? That's the easy"
+    },
+    {
+      "start": 99.35,
+      "duration": 0,
+      "text": "we get the right value? That's the easy"
+    },
+    {
+      "start": 99.36,
+      "duration": 0,
+      "text": "we get the right value? That's the easy part, right? In math uh you might know"
+    },
+    {
+      "start": 101.429,
+      "duration": 0,
+      "text": "part, right? In math uh you might know"
+    },
+    {
+      "start": 101.439,
+      "duration": 0,
+      "text": "part, right? In math uh you might know from some programming problems you've"
+    },
+    {
+      "start": 103.27000000000001,
+      "duration": 0,
+      "text": "from some programming problems you've"
+    },
+    {
+      "start": 103.28,
+      "duration": 0,
+      "text": "from some programming problems you've done. If you mod something by 10, we get"
+    },
+    {
+      "start": 107.10900000000001,
+      "duration": 0,
+      "text": "done. If you mod something by 10, we get"
+    },
+    {
+      "start": 107.119,
+      "duration": 0,
+      "text": "done. If you mod something by 10, we get the ones place, right? If you take 121"
+    },
+    {
+      "start": 109.429,
+      "duration": 0,
+      "text": "the ones place, right? If you take 121"
+    },
+    {
+      "start": 109.439,
+      "duration": 0,
+      "text": "the ones place, right? If you take 121 mod it by 10, we get the value one,"
+    },
+    {
+      "start": 112.38900000000001,
+      "duration": 0,
+      "text": "mod it by 10, we get the value one,"
+    },
+    {
+      "start": 112.399,
+      "duration": 0,
+      "text": "mod it by 10, we get the value one, right? Which is what we wanted to get."
+    },
+    {
+      "start": 113.91,
+      "duration": 0,
+      "text": "right? Which is what we wanted to get."
+    },
+    {
+      "start": 113.92,
+      "duration": 0,
+      "text": "right? Which is what we wanted to get. We wanted to get this right value. Next,"
+    },
+    {
+      "start": 116.87,
+      "duration": 0,
+      "text": "We wanted to get this right value. Next,"
+    },
+    {
+      "start": 116.88,
+      "duration": 0,
+      "text": "We wanted to get this right value. Next, what we want to do is get the left"
+    },
+    {
+      "start": 119.91,
+      "duration": 0,
+      "text": "what we want to do is get the left"
+    },
+    {
+      "start": 119.92,
+      "duration": 0,
+      "text": "what we want to do is get the left value. So, how are we going to get this"
+    },
+    {
+      "start": 122.23,
+      "duration": 0,
+      "text": "value. So, how are we going to get this"
+    },
+    {
+      "start": 122.24,
+      "duration": 0,
+      "text": "value. So, how are we going to get this left value? Because once we get the left"
+    },
+    {
+      "start": 124.069,
+      "duration": 0,
+      "text": "left value? Because once we get the left"
+    },
+    {
+      "start": 124.079,
+      "duration": 0,
+      "text": "left value? Because once we get the left value, then we can compare it with the"
+    },
+    {
+      "start": 125.91,
+      "duration": 0,
+      "text": "value, then we can compare it with the"
+    },
+    {
+      "start": 125.92,
+      "duration": 0,
+      "text": "value, then we can compare it with the right value and then we can check if"
+    },
+    {
+      "start": 128.469,
+      "duration": 0,
+      "text": "right value and then we can check if"
+    },
+    {
+      "start": 128.47899999999998,
+      "duration": 0,
+      "text": "right value and then we can check if it's a palrum or not, right? Well, what"
+    },
+    {
+      "start": 131.43,
+      "duration": 0,
+      "text": "it's a palrum or not, right? Well, what"
+    },
+    {
+      "start": 131.44,
+      "duration": 0,
+      "text": "it's a palrum or not, right? Well, what math operation could we do on this to"
+    },
+    {
+      "start": 133.67,
+      "duration": 0,
+      "text": "math operation could we do on this to"
+    },
+    {
+      "start": 133.68,
+      "duration": 0,
+      "text": "math operation could we do on this to get this value? We are asking ourselves"
+    },
+    {
+      "start": 136.949,
+      "duration": 0,
+      "text": "get this value? We are asking ourselves"
+    },
+    {
+      "start": 136.959,
+      "duration": 0,
+      "text": "get this value? We are asking ourselves this is 121. We want to know what value"
+    },
+    {
+      "start": 139.67000000000002,
+      "duration": 0,
+      "text": "this is 121. We want to know what value"
+    },
+    {
+      "start": 139.68,
+      "duration": 0,
+      "text": "this is 121. We want to know what value goes here. In other words, we want to"
+    },
+    {
+      "start": 141.43,
+      "duration": 0,
+      "text": "goes here. In other words, we want to"
+    },
+    {
+      "start": 141.44,
+      "duration": 0,
+      "text": "goes here. In other words, we want to know what digit is in the hundreds"
+    },
+    {
+      "start": 144.07,
+      "duration": 0,
+      "text": "know what digit is in the hundreds"
+    },
+    {
+      "start": 144.07999999999998,
+      "duration": 0,
+      "text": "know what digit is in the hundreds place. How can you do that in a math?"
+    },
+    {
+      "start": 147.19,
+      "duration": 0,
+      "text": "place. How can you do that in a math?"
+    },
+    {
+      "start": 147.2,
+      "duration": 0,
+      "text": "place. How can you do that in a math? Well, if we divide this by by 10, not by"
+    },
+    {
+      "start": 150.869,
+      "duration": 0,
+      "text": "Well, if we divide this by by 10, not by"
+    },
+    {
+      "start": 150.879,
+      "duration": 0,
+      "text": "Well, if we divide this by by 10, not by 10, but if we divide it by 100, then"
+    },
+    {
+      "start": 153.99,
+      "duration": 0,
+      "text": "10, but if we divide it by 100, then"
+    },
+    {
+      "start": 154.0,
+      "duration": 0,
+      "text": "10, but if we divide it by 100, then that will tell us how manyund how many"
+    },
+    {
+      "start": 156.39,
+      "duration": 0,
+      "text": "that will tell us how manyund how many"
+    },
+    {
+      "start": 156.4,
+      "duration": 0,
+      "text": "that will tell us how manyund how many hundreds go in this value. And it'll"
+    },
+    {
+      "start": 159.35,
+      "duration": 0,
+      "text": "hundreds go in this value. And it'll"
+    },
+    {
+      "start": 159.36,
+      "duration": 0,
+      "text": "hundreds go in this value. And it'll always round down towards zero. So in"
+    },
+    {
+      "start": 162.869,
+      "duration": 0,
+      "text": "always round down towards zero. So in"
+    },
+    {
+      "start": 162.879,
+      "duration": 0,
+      "text": "always round down towards zero. So in this case, 121 divided by 100 is going"
+    },
+    {
+      "start": 165.50900000000001,
+      "duration": 0,
+      "text": "this case, 121 divided by 100 is going"
+    },
+    {
+      "start": 165.519,
+      "duration": 0,
+      "text": "this case, 121 divided by 100 is going to evaluate to 1 because we're rounding"
+    },
+    {
+      "start": 168.22899999999998,
+      "duration": 0,
+      "text": "to evaluate to 1 because we're rounding"
+    },
+    {
+      "start": 168.239,
+      "duration": 0,
+      "text": "to evaluate to 1 because we're rounding down, right? If instead we were doing"
+    },
+    {
+      "start": 170.79,
+      "duration": 0,
+      "text": "down, right? If instead we were doing"
+    },
+    {
+      "start": 170.8,
+      "duration": 0,
+      "text": "down, right? If instead we were doing 220 divided by 100, then we would get"
+    },
+    {
+      "start": 174.55,
+      "duration": 0,
+      "text": "220 divided by 100, then we would get"
+    },
+    {
+      "start": 174.56,
+      "duration": 0,
+      "text": "220 divided by 100, then we would get two because we have two hundreds in this"
+    },
+    {
+      "start": 177.35,
+      "duration": 0,
+      "text": "two because we have two hundreds in this"
+    },
+    {
+      "start": 177.36,
+      "duration": 0,
+      "text": "two because we have two hundreds in this value, right? So that's kind of the"
+    },
+    {
+      "start": 178.949,
+      "duration": 0,
+      "text": "value, right? So that's kind of the"
+    },
+    {
+      "start": 178.959,
+      "duration": 0,
+      "text": "value, right? So that's kind of the idea. Okay, so now we have the left"
+    },
+    {
+      "start": 181.43,
+      "duration": 0,
+      "text": "idea. Okay, so now we have the left"
+    },
+    {
+      "start": 181.44,
+      "duration": 0,
+      "text": "idea. Okay, so now we have the left value and the right value. We compare"
+    },
+    {
+      "start": 183.589,
+      "duration": 0,
+      "text": "value and the right value. We compare"
+    },
+    {
+      "start": 183.599,
+      "duration": 0,
+      "text": "value and the right value. We compare these two together. They are equal to"
+    },
+    {
+      "start": 186.07,
+      "duration": 0,
+      "text": "these two together. They are equal to"
+    },
+    {
+      "start": 186.08,
+      "duration": 0,
+      "text": "these two together. They are equal to each other, right? So then we can"
+    },
+    {
+      "start": 188.22899999999998,
+      "duration": 0,
+      "text": "each other, right? So then we can"
+    },
+    {
+      "start": 188.239,
+      "duration": 0,
+      "text": "each other, right? So then we can continue, right? But now we we compared"
+    },
+    {
+      "start": 190.79,
+      "duration": 0,
+      "text": "continue, right? But now we we compared"
+    },
+    {
+      "start": 190.8,
+      "duration": 0,
+      "text": "continue, right? But now we we compared these values. So, we want to chop them"
+    },
+    {
+      "start": 192.71,
+      "duration": 0,
+      "text": "these values. So, we want to chop them"
+    },
+    {
+      "start": 192.72,
+      "duration": 0,
+      "text": "these values. So, we want to chop them off. How can I get rid of the left and"
+    },
+    {
+      "start": 195.19,
+      "duration": 0,
+      "text": "off. How can I get rid of the left and"
+    },
+    {
+      "start": 195.2,
+      "duration": 0,
+      "text": "off. How can I get rid of the left and right values? So, if I have 121, I want"
+    },
+    {
+      "start": 198.22899999999998,
+      "duration": 0,
+      "text": "right values? So, if I have 121, I want"
+    },
+    {
+      "start": 198.239,
+      "duration": 0,
+      "text": "right values? So, if I have 121, I want to get rid of the right value because we"
+    },
+    {
+      "start": 200.149,
+      "duration": 0,
+      "text": "to get rid of the right value because we"
+    },
+    {
+      "start": 200.159,
+      "duration": 0,
+      "text": "to get rid of the right value because we already compared it, right? How can I do"
+    },
+    {
+      "start": 201.67000000000002,
+      "duration": 0,
+      "text": "already compared it, right? How can I do"
+    },
+    {
+      "start": 201.68,
+      "duration": 0,
+      "text": "already compared it, right? How can I do that? Well, I can take this, divide it"
+    },
+    {
+      "start": 203.589,
+      "duration": 0,
+      "text": "that? Well, I can take this, divide it"
+    },
+    {
+      "start": 203.599,
+      "duration": 0,
+      "text": "that? Well, I can take this, divide it by 10, that will chop off the ones"
+    },
+    {
+      "start": 205.99,
+      "duration": 0,
+      "text": "by 10, that will chop off the ones"
+    },
+    {
+      "start": 206.0,
+      "duration": 0,
+      "text": "by 10, that will chop off the ones place. So, if I divide it by 10, it'll"
+    },
+    {
+      "start": 207.589,
+      "duration": 0,
+      "text": "place. So, if I divide it by 10, it'll"
+    },
+    {
+      "start": 207.599,
+      "duration": 0,
+      "text": "place. So, if I divide it by 10, it'll round down and then we'll get the value"
+    },
+    {
+      "start": 209.35,
+      "duration": 0,
+      "text": "round down and then we'll get the value"
+    },
+    {
+      "start": 209.36,
+      "duration": 0,
+      "text": "round down and then we'll get the value 12. That's awesome because that's what"
+    },
+    {
+      "start": 211.19,
+      "duration": 0,
+      "text": "12. That's awesome because that's what"
+    },
+    {
+      "start": 211.2,
+      "duration": 0,
+      "text": "12. That's awesome because that's what we wanted to do. So, if we have 121, and"
+    },
+    {
+      "start": 214.07,
+      "duration": 0,
+      "text": "we wanted to do. So, if we have 121, and"
+    },
+    {
+      "start": 214.07999999999998,
+      "duration": 0,
+      "text": "we wanted to do. So, if we have 121, and now we want to get rid of the left digit"
+    },
+    {
+      "start": 216.149,
+      "duration": 0,
+      "text": "now we want to get rid of the left digit"
+    },
+    {
+      "start": 216.159,
+      "duration": 0,
+      "text": "now we want to get rid of the left digit because we already used it. How do we"
+    },
+    {
+      "start": 218.22899999999998,
+      "duration": 0,
+      "text": "because we already used it. How do we"
+    },
+    {
+      "start": 218.239,
+      "duration": 0,
+      "text": "because we already used it. How do we get rid of this left digit? Well, we had"
+    },
+    {
+      "start": 221.43,
+      "duration": 0,
+      "text": "get rid of this left digit? Well, we had"
+    },
+    {
+      "start": 221.44,
+      "duration": 0,
+      "text": "get rid of this left digit? Well, we had a hundred up above, right? We were"
+    },
+    {
+      "start": 223.19,
+      "duration": 0,
+      "text": "a hundred up above, right? We were"
+    },
+    {
+      "start": 223.2,
+      "duration": 0,
+      "text": "a hundred up above, right? We were taking this and dividing it by 100"
+    },
+    {
+      "start": 225.50900000000001,
+      "duration": 0,
+      "text": "taking this and dividing it by 100"
+    },
+    {
+      "start": 225.519,
+      "duration": 0,
+      "text": "taking this and dividing it by 100 because we know that 100 is the most"
+    },
+    {
+      "start": 228.149,
+      "duration": 0,
+      "text": "because we know that 100 is the most"
+    },
+    {
+      "start": 228.159,
+      "duration": 0,
+      "text": "because we know that 100 is the most significant digit for this, right? We"
+    },
+    {
+      "start": 230.07,
+      "duration": 0,
+      "text": "significant digit for this, right? We"
+    },
+    {
+      "start": 230.07999999999998,
+      "duration": 0,
+      "text": "significant digit for this, right? We couldn't do a th00and because a th00and"
+    },
+    {
+      "start": 232.149,
+      "duration": 0,
+      "text": "couldn't do a th00and because a th00and"
+    },
+    {
+      "start": 232.159,
+      "duration": 0,
+      "text": "couldn't do a th00and because a th00and would be too big, right? So, if we take"
+    },
+    {
+      "start": 235.27,
+      "duration": 0,
+      "text": "would be too big, right? So, if we take"
+    },
+    {
+      "start": 235.28,
+      "duration": 0,
+      "text": "would be too big, right? So, if we take a 100 and actually take 121 and mod it"
+    },
+    {
+      "start": 239.03,
+      "duration": 0,
+      "text": "a 100 and actually take 121 and mod it"
+    },
+    {
+      "start": 239.04,
+      "duration": 0,
+      "text": "a 100 and actually take 121 and mod it by 100, and this is the kind of the"
+    },
+    {
+      "start": 240.63,
+      "duration": 0,
+      "text": "by 100, and this is the kind of the"
+    },
+    {
+      "start": 240.64,
+      "duration": 0,
+      "text": "by 100, and this is the kind of the tricky part that that makes this problem"
+    },
+    {
+      "start": 243.75,
+      "duration": 0,
+      "text": "tricky part that that makes this problem"
+    },
+    {
+      "start": 243.76,
+      "duration": 0,
+      "text": "tricky part that that makes this problem difficult, right? That's why this is a"
+    },
+    {
+      "start": 245.27,
+      "duration": 0,
+      "text": "difficult, right? That's why this is a"
+    },
+    {
+      "start": 245.28,
+      "duration": 0,
+      "text": "difficult, right? That's why this is a followup because you probably wouldn't"
+    },
+    {
+      "start": 247.589,
+      "duration": 0,
+      "text": "followup because you probably wouldn't"
+    },
+    {
+      "start": 247.599,
+      "duration": 0,
+      "text": "followup because you probably wouldn't guess to do something like this. At"
+    },
+    {
+      "start": 249.11,
+      "duration": 0,
+      "text": "guess to do something like this. At"
+    },
+    {
+      "start": 249.12,
+      "duration": 0,
+      "text": "guess to do something like this. At least it would take some thought to"
+    },
+    {
+      "start": 250.71,
+      "duration": 0,
+      "text": "least it would take some thought to"
+    },
+    {
+      "start": 250.72,
+      "duration": 0,
+      "text": "least it would take some thought to figure it out, right? So if we take a"
+    },
+    {
+      "start": 252.47,
+      "duration": 0,
+      "text": "figure it out, right? So if we take a"
+    },
+    {
+      "start": 252.48,
+      "duration": 0,
+      "text": "figure it out, right? So if we take a 100, take 121, mod this by 100, that'll"
+    },
+    {
+      "start": 256.229,
+      "duration": 0,
+      "text": "100, take 121, mod this by 100, that'll"
+    },
+    {
+      "start": 256.239,
+      "duration": 0,
+      "text": "100, take 121, mod this by 100, that'll get rid of this first digit for us"
+    },
+    {
+      "start": 257.99,
+      "duration": 0,
+      "text": "get rid of this first digit for us"
+    },
+    {
+      "start": 258.0,
+      "duration": 0,
+      "text": "get rid of this first digit for us because it'll give us all the remaining"
+    },
+    {
+      "start": 260.39,
+      "duration": 0,
+      "text": "because it'll give us all the remaining"
+    },
+    {
+      "start": 260.4,
+      "duration": 0,
+      "text": "because it'll give us all the remaining stuff in this portion. Right? So when we"
+    },
+    {
+      "start": 263.909,
+      "duration": 0,
+      "text": "stuff in this portion. Right? So when we"
+    },
+    {
+      "start": 263.919,
+      "duration": 0,
+      "text": "stuff in this portion. Right? So when we when we do this operation, we're left"
+    },
+    {
+      "start": 265.43,
+      "duration": 0,
+      "text": "when we do this operation, we're left"
+    },
+    {
+      "start": 265.44,
+      "duration": 0,
+      "text": "when we do this operation, we're left with with 21, right? Our goal was to get"
+    },
+    {
+      "start": 268.71,
+      "duration": 0,
+      "text": "with with 21, right? Our goal was to get"
+    },
+    {
+      "start": 268.72,
+      "duration": 0,
+      "text": "with with 21, right? Our goal was to get rid of this one's place, this one digit,"
+    },
+    {
+      "start": 271.59,
+      "duration": 0,
+      "text": "rid of this one's place, this one digit,"
+    },
+    {
+      "start": 271.6,
+      "duration": 0,
+      "text": "rid of this one's place, this one digit, and we did that. Our next goal is to get"
+    },
+    {
+      "start": 274.469,
+      "duration": 0,
+      "text": "and we did that. Our next goal is to get"
+    },
+    {
+      "start": 274.479,
+      "duration": 0,
+      "text": "and we did that. Our next goal is to get rid of this digit, right? because we"
+    },
+    {
+      "start": 276.95,
+      "duration": 0,
+      "text": "rid of this digit, right? because we"
+    },
+    {
+      "start": 276.96,
+      "duration": 0,
+      "text": "rid of this digit, right? because we used this digit and we used this digit."
+    },
+    {
+      "start": 279.03,
+      "duration": 0,
+      "text": "used this digit and we used this digit."
+    },
+    {
+      "start": 279.04,
+      "duration": 0,
+      "text": "used this digit and we used this digit. We want to get rid of them. How do we"
+    },
+    {
+      "start": 280.469,
+      "duration": 0,
+      "text": "We want to get rid of them. How do we"
+    },
+    {
+      "start": 280.479,
+      "duration": 0,
+      "text": "We want to get rid of them. How do we get rid of this one over here? Let me"
+    },
+    {
+      "start": 283.189,
+      "duration": 0,
+      "text": "get rid of this one over here? Let me"
+    },
+    {
+      "start": 283.199,
+      "duration": 0,
+      "text": "get rid of this one over here? Let me show you how. So, this is the easy part,"
+    },
+    {
+      "start": 285.11,
+      "duration": 0,
+      "text": "show you how. So, this is the easy part,"
+    },
+    {
+      "start": 285.12,
+      "duration": 0,
+      "text": "show you how. So, this is the easy part, right? We have 21. If we divide 21 by"
+    },
+    {
+      "start": 288.07,
+      "duration": 0,
+      "text": "right? We have 21. If we divide 21 by"
+    },
+    {
+      "start": 288.08,
+      "duration": 0,
+      "text": "right? We have 21. If we divide 21 by 10, that's how we can get rid of the"
+    },
+    {
+      "start": 290.469,
+      "duration": 0,
+      "text": "10, that's how we can get rid of the"
+    },
+    {
+      "start": 290.479,
+      "duration": 0,
+      "text": "10, that's how we can get rid of the ones place, right? And it'll always"
+    },
+    {
+      "start": 292.629,
+      "duration": 0,
+      "text": "ones place, right? And it'll always"
+    },
+    {
+      "start": 292.639,
+      "duration": 0,
+      "text": "ones place, right? And it'll always round down, right? So, 21 divided by 10"
+    },
+    {
+      "start": 295.189,
+      "duration": 0,
+      "text": "round down, right? So, 21 divided by 10"
+    },
+    {
+      "start": 295.199,
+      "duration": 0,
+      "text": "round down, right? So, 21 divided by 10 is going to be two because it's rounding"
+    },
+    {
+      "start": 296.95,
+      "duration": 0,
+      "text": "is going to be two because it's rounding"
+    },
+    {
+      "start": 296.96,
+      "duration": 0,
+      "text": "is going to be two because it's rounding down. So, we successfully did what we"
+    },
+    {
+      "start": 299.27,
+      "duration": 0,
+      "text": "down. So, we successfully did what we"
+    },
+    {
+      "start": 299.28,
+      "duration": 0,
+      "text": "down. So, we successfully did what we wanted to do. We chopped off the left"
+    },
+    {
+      "start": 301.99,
+      "duration": 0,
+      "text": "wanted to do. We chopped off the left"
+    },
+    {
+      "start": 302.0,
+      "duration": 0,
+      "text": "wanted to do. We chopped off the left and right digits, right? So, now we're"
+    },
+    {
+      "start": 303.99,
+      "duration": 0,
+      "text": "and right digits, right? So, now we're"
+    },
+    {
+      "start": 304.0,
+      "duration": 0,
+      "text": "and right digits, right? So, now we're left with two. And then now that we have"
+    },
+    {
+      "start": 307.51,
+      "duration": 0,
+      "text": "left with two. And then now that we have"
+    },
+    {
+      "start": 307.52,
+      "duration": 0,
+      "text": "left with two. And then now that we have our new digit or the new value, we're"
+    },
+    {
+      "start": 309.67,
+      "duration": 0,
+      "text": "our new digit or the new value, we're"
+    },
+    {
+      "start": 309.68,
+      "duration": 0,
+      "text": "our new digit or the new value, we're basically going to repeat what we just"
+    },
+    {
+      "start": 311.43,
+      "duration": 0,
+      "text": "basically going to repeat what we just"
+    },
+    {
+      "start": 311.44,
+      "duration": 0,
+      "text": "basically going to repeat what we just did up above. Except the only difference"
+    },
+    {
+      "start": 314.629,
+      "duration": 0,
+      "text": "did up above. Except the only difference"
+    },
+    {
+      "start": 314.639,
+      "duration": 0,
+      "text": "did up above. Except the only difference is going to be up here to get the to get"
+    },
+    {
+      "start": 317.749,
+      "duration": 0,
+      "text": "is going to be up here to get the to get"
+    },
+    {
+      "start": 317.759,
+      "duration": 0,
+      "text": "is going to be up here to get the to get the obviously the left and right digit"
+    },
+    {
+      "start": 319.67,
+      "duration": 0,
+      "text": "the obviously the left and right digit"
+    },
+    {
+      "start": 319.68,
+      "duration": 0,
+      "text": "the obviously the left and right digit since this is just one value. The left"
+    },
+    {
+      "start": 321.51,
+      "duration": 0,
+      "text": "since this is just one value. The left"
+    },
+    {
+      "start": 321.52,
+      "duration": 0,
+      "text": "since this is just one value. The left and right digit are going to be the"
+    },
+    {
+      "start": 322.95,
+      "duration": 0,
+      "text": "and right digit are going to be the"
+    },
+    {
+      "start": 322.96,
+      "duration": 0,
+      "text": "and right digit are going to be the exact same. Right? So up above to get"
+    },
+    {
+      "start": 325.11,
+      "duration": 0,
+      "text": "exact same. Right? So up above to get"
+    },
+    {
+      "start": 325.12,
+      "duration": 0,
+      "text": "exact same. Right? So up above to get the left digit, what we did was we"
+    },
+    {
+      "start": 326.71,
+      "duration": 0,
+      "text": "the left digit, what we did was we"
+    },
+    {
+      "start": 326.72,
+      "duration": 0,
+      "text": "the left digit, what we did was we divided it by 100 first. Right? Now,"
+    },
+    {
+      "start": 329.59,
+      "duration": 0,
+      "text": "divided it by 100 first. Right? Now,"
+    },
+    {
+      "start": 329.6,
+      "duration": 0,
+      "text": "divided it by 100 first. Right? Now, instead of dividing this by 100, we're"
+    },
+    {
+      "start": 331.67,
+      "duration": 0,
+      "text": "instead of dividing this by 100, we're"
+    },
+    {
+      "start": 331.68,
+      "duration": 0,
+      "text": "instead of dividing this by 100, we're actually going to be dividing this by"
+    },
+    {
+      "start": 334.71,
+      "duration": 0,
+      "text": "actually going to be dividing this by"
+    },
+    {
+      "start": 334.72,
+      "duration": 0,
+      "text": "actually going to be dividing this by one because we chopped off two digits."
+    },
+    {
+      "start": 337.909,
+      "duration": 0,
+      "text": "one because we chopped off two digits."
+    },
+    {
+      "start": 337.919,
+      "duration": 0,
+      "text": "one because we chopped off two digits. Remember? So, before we had a value that"
+    },
+    {
+      "start": 340.79,
+      "duration": 0,
+      "text": "Remember? So, before we had a value that"
+    },
+    {
+      "start": 340.8,
+      "duration": 0,
+      "text": "Remember? So, before we had a value that was at least greater than 100. Now, we"
+    },
+    {
+      "start": 343.67,
+      "duration": 0,
+      "text": "was at least greater than 100. Now, we"
+    },
+    {
+      "start": 343.68,
+      "duration": 0,
+      "text": "was at least greater than 100. Now, we chopped off two digits. So, now we're"
+    },
+    {
+      "start": 345.749,
+      "duration": 0,
+      "text": "chopped off two digits. So, now we're"
+    },
+    {
+      "start": 345.759,
+      "duration": 0,
+      "text": "chopped off two digits. So, now we're going to have a value that's at least"
+    },
+    {
+      "start": 347.51,
+      "duration": 0,
+      "text": "going to have a value that's at least"
+    },
+    {
+      "start": 347.52,
+      "duration": 0,
+      "text": "going to have a value that's at least greater than one. That's why we're when"
+    },
+    {
+      "start": 349.749,
+      "duration": 0,
+      "text": "greater than one. That's why we're when"
+    },
+    {
+      "start": 349.759,
+      "duration": 0,
+      "text": "greater than one. That's why we're when we get the left digit, every time we're"
+    },
+    {
+      "start": 352.31,
+      "duration": 0,
+      "text": "we get the left digit, every time we're"
+    },
+    {
+      "start": 352.32,
+      "duration": 0,
+      "text": "we get the left digit, every time we're going to be taking this value and divi"
+    },
+    {
+      "start": 354.31,
+      "duration": 0,
+      "text": "going to be taking this value and divi"
+    },
+    {
+      "start": 354.32,
+      "duration": 0,
+      "text": "going to be taking this value and divi and basically removing two digits from"
+    },
+    {
+      "start": 356.629,
+      "duration": 0,
+      "text": "and basically removing two digits from"
+    },
+    {
+      "start": 356.639,
+      "duration": 0,
+      "text": "and basically removing two digits from it. So, I hope that this makes sense. so"
+    },
+    {
+      "start": 358.95,
+      "duration": 0,
+      "text": "it. So, I hope that this makes sense. so"
+    },
+    {
+      "start": 358.96,
+      "duration": 0,
+      "text": "it. So, I hope that this makes sense. so far and let me just repeat this on a"
+    },
+    {
+      "start": 361.51,
+      "duration": 0,
+      "text": "far and let me just repeat this on a"
+    },
+    {
+      "start": 361.52,
+      "duration": 0,
+      "text": "far and let me just repeat this on a different example to give you a slightly"
+    },
+    {
+      "start": 363.59,
+      "duration": 0,
+      "text": "different example to give you a slightly"
+    },
+    {
+      "start": 363.6,
+      "duration": 0,
+      "text": "different example to give you a slightly more clear explanation and one other"
+    },
+    {
+      "start": 365.67,
+      "duration": 0,
+      "text": "more clear explanation and one other"
+    },
+    {
+      "start": 365.68,
+      "duration": 0,
+      "text": "more clear explanation and one other thing I want to mention is down below in"
+    },
+    {
+      "start": 367.909,
+      "duration": 0,
+      "text": "thing I want to mention is down below in"
+    },
+    {
+      "start": 367.919,
+      "duration": 0,
+      "text": "thing I want to mention is down below in the second example you can see that we"
+    },
+    {
+      "start": 369.83,
+      "duration": 0,
+      "text": "the second example you can see that we"
+    },
+    {
+      "start": 369.84,
+      "duration": 0,
+      "text": "the second example you can see that we have 121 except it's negative right so"
+    },
+    {
+      "start": 372.469,
+      "duration": 0,
+      "text": "have 121 except it's negative right so"
+    },
+    {
+      "start": 372.479,
+      "duration": 0,
+      "text": "have 121 except it's negative right so it is a palenrome but it is negative so"
+    },
+    {
+      "start": 375.11,
+      "duration": 0,
+      "text": "it is a palenrome but it is negative so"
+    },
+    {
+      "start": 375.12,
+      "duration": 0,
+      "text": "it is a palenrome but it is negative so negative numbers in this case are always"
+    },
+    {
+      "start": 376.71,
+      "duration": 0,
+      "text": "negative numbers in this case are always"
+    },
+    {
+      "start": 376.72,
+      "duration": 0,
+      "text": "negative numbers in this case are always going to be false because you can see"
+    },
+    {
+      "start": 378.309,
+      "duration": 0,
+      "text": "going to be false because you can see"
+    },
+    {
+      "start": 378.319,
+      "duration": 0,
+      "text": "going to be false because you can see once we reverse it we have that negative"
+    },
+    {
+      "start": 380.07,
+      "duration": 0,
+      "text": "once we reverse it we have that negative"
+    },
+    {
+      "start": 380.08,
+      "duration": 0,
+      "text": "once we reverse it we have that negative sign on the right side right so we don't"
+    },
+    {
+      "start": 382.79,
+      "duration": 0,
+      "text": "sign on the right side right so we don't"
+    },
+    {
+      "start": 382.8,
+      "duration": 0,
+      "text": "sign on the right side right so we don't want that so any negative numbers are"
+    },
+    {
+      "start": 384.95,
+      "duration": 0,
+      "text": "want that so any negative numbers are"
+    },
+    {
+      "start": 384.96,
+      "duration": 0,
+      "text": "want that so any negative numbers are always going to be false now let's take"
+    },
+    {
+      "start": 386.55,
+      "duration": 0,
+      "text": "always going to be false now let's take"
+    },
+    {
+      "start": 386.56,
+      "duration": 0,
+      "text": "always going to be false now let's take a look quickly at a different example"
+    },
+    {
+      "start": 388.55,
+      "duration": 0,
+      "text": "a look quickly at a different example"
+    },
+    {
+      "start": 388.56,
+      "duration": 0,
+      "text": "a look quickly at a different example slightly different 1 2 1. So this is"
+    },
+    {
+      "start": 391.749,
+      "duration": 0,
+      "text": "slightly different 1 2 1. So this is"
+    },
+    {
+      "start": 391.759,
+      "duration": 0,
+      "text": "slightly different 1 2 1. So this is just one extra digit. So if in this case"
+    },
+    {
+      "start": 393.909,
+      "duration": 0,
+      "text": "just one extra digit. So if in this case"
+    },
+    {
+      "start": 393.919,
+      "duration": 0,
+      "text": "just one extra digit. So if in this case we want to get the right digit which is"
+    },
+    {
+      "start": 395.909,
+      "duration": 0,
+      "text": "we want to get the right digit which is"
+    },
+    {
+      "start": 395.919,
+      "duration": 0,
+      "text": "we want to get the right digit which is one. Once again we're going to take this"
+    },
+    {
+      "start": 398.23,
+      "duration": 0,
+      "text": "one. Once again we're going to take this"
+    },
+    {
+      "start": 398.24,
+      "duration": 0,
+      "text": "one. Once again we're going to take this mod it by 10. We get the one value on"
+    },
+    {
+      "start": 401.67,
+      "duration": 0,
+      "text": "mod it by 10. We get the one value on"
+    },
+    {
+      "start": 401.68,
+      "duration": 0,
+      "text": "mod it by 10. We get the one value on the right. If we want to get the the"
+    },
+    {
+      "start": 403.83,
+      "duration": 0,
+      "text": "the right. If we want to get the the"
+    },
+    {
+      "start": 403.84000000000003,
+      "duration": 0,
+      "text": "the right. If we want to get the the value on the left we're going to take 1"
+    },
+    {
+      "start": 405.749,
+      "duration": 0,
+      "text": "value on the left we're going to take 1"
+    },
+    {
+      "start": 405.759,
+      "duration": 0,
+      "text": "value on the left we're going to take 1 2 1 and divide it by a th00and. Right? A"
+    },
+    {
+      "start": 409.749,
+      "duration": 0,
+      "text": "2 1 and divide it by a th00and. Right? A"
+    },
+    {
+      "start": 409.759,
+      "duration": 0,
+      "text": "2 1 and divide it by a th00and. Right? A th00and because this value is in the"
+    },
+    {
+      "start": 412.71,
+      "duration": 0,
+      "text": "th00and because this value is in the"
+    },
+    {
+      "start": 412.72,
+      "duration": 0,
+      "text": "th00and because this value is in the thousand's place. Right? So we divide"
+    },
+    {
+      "start": 415.029,
+      "duration": 0,
+      "text": "thousand's place. Right? So we divide"
+    },
+    {
+      "start": 415.039,
+      "duration": 0,
+      "text": "thousand's place. Right? So we divide that and once we've done that we'll get"
+    },
+    {
+      "start": 416.79,
+      "duration": 0,
+      "text": "that and once we've done that we'll get"
+    },
+    {
+      "start": 416.8,
+      "duration": 0,
+      "text": "that and once we've done that we'll get a one which is the one from the left"
+    },
+    {
+      "start": 419.43,
+      "duration": 0,
+      "text": "a one which is the one from the left"
+    },
+    {
+      "start": 419.44,
+      "duration": 0,
+      "text": "a one which is the one from the left side. Right? So now we compared it right"
+    },
+    {
+      "start": 421.749,
+      "duration": 0,
+      "text": "side. Right? So now we compared it right"
+    },
+    {
+      "start": 421.759,
+      "duration": 0,
+      "text": "side. Right? So now we compared it right we did what we wanted to do. Now what"
+    },
+    {
+      "start": 423.11,
+      "duration": 0,
+      "text": "we did what we wanted to do. Now what"
+    },
+    {
+      "start": 423.12,
+      "duration": 0,
+      "text": "we did what we wanted to do. Now what we're going to do is chop off the left"
+    },
+    {
+      "start": 425.27,
+      "duration": 0,
+      "text": "we're going to do is chop off the left"
+    },
+    {
+      "start": 425.28,
+      "duration": 0,
+      "text": "we're going to do is chop off the left digit and the right digit. So once we do"
+    },
+    {
+      "start": 427.99,
+      "duration": 0,
+      "text": "digit and the right digit. So once we do"
+    },
+    {
+      "start": 428.0,
+      "duration": 0,
+      "text": "digit and the right digit. So once we do that we're going to be left with 22."
+    },
+    {
+      "start": 430.39,
+      "duration": 0,
+      "text": "that we're going to be left with 22."
+    },
+    {
+      "start": 430.4,
+      "duration": 0,
+      "text": "that we're going to be left with 22. Right? Now we want to get the right"
+    },
+    {
+      "start": 432.55,
+      "duration": 0,
+      "text": "Right? Now we want to get the right"
+    },
+    {
+      "start": 432.56,
+      "duration": 0,
+      "text": "Right? Now we want to get the right digit. How do we do that? Once again"
+    },
+    {
+      "start": 434.15,
+      "duration": 0,
+      "text": "digit. How do we do that? Once again"
+    },
+    {
+      "start": 434.16,
+      "duration": 0,
+      "text": "digit. How do we do that? Once again just mod it by 10. Right? That's what we"
+    },
+    {
+      "start": 435.83,
+      "duration": 0,
+      "text": "just mod it by 10. Right? That's what we"
+    },
+    {
+      "start": 435.84,
+      "duration": 0,
+      "text": "just mod it by 10. Right? That's what we did up above. It works this time as"
+    },
+    {
+      "start": 437.749,
+      "duration": 0,
+      "text": "did up above. It works this time as"
+    },
+    {
+      "start": 437.759,
+      "duration": 0,
+      "text": "did up above. It works this time as well. Mod by 10. We get the right two."
+    },
+    {
+      "start": 440.309,
+      "duration": 0,
+      "text": "well. Mod by 10. We get the right two."
+    },
+    {
+      "start": 440.319,
+      "duration": 0,
+      "text": "well. Mod by 10. We get the right two. How do we get the left two? Right? this"
+    },
+    {
+      "start": 442.71,
+      "duration": 0,
+      "text": "How do we get the left two? Right? this"
+    },
+    {
+      "start": 442.72,
+      "duration": 0,
+      "text": "How do we get the left two? Right? this case 22. Previously we divided this by a"
+    },
+    {
+      "start": 446.15,
+      "duration": 0,
+      "text": "case 22. Previously we divided this by a"
+    },
+    {
+      "start": 446.16,
+      "duration": 0,
+      "text": "case 22. Previously we divided this by a th00and right that's how we got the left"
+    },
+    {
+      "start": 448.39,
+      "duration": 0,
+      "text": "th00and right that's how we got the left"
+    },
+    {
+      "start": 448.4,
+      "duration": 0,
+      "text": "th00and right that's how we got the left digit from over here right now we want"
+    },
+    {
+      "start": 450.469,
+      "duration": 0,
+      "text": "digit from over here right now we want"
+    },
+    {
+      "start": 450.479,
+      "duration": 0,
+      "text": "digit from over here right now we want to get the left digit again instead of"
+    },
+    {
+      "start": 452.71,
+      "duration": 0,
+      "text": "to get the left digit again instead of"
+    },
+    {
+      "start": 452.72,
+      "duration": 0,
+      "text": "to get the left digit again instead of dividing by a th00and now I'm going to"
+    },
+    {
+      "start": 454.71,
+      "duration": 0,
+      "text": "dividing by a th00and now I'm going to"
+    },
+    {
+      "start": 454.72,
+      "duration": 0,
+      "text": "dividing by a th00and now I'm going to divide by 10 right instead of a th00and"
+    },
+    {
+      "start": 457.909,
+      "duration": 0,
+      "text": "divide by 10 right instead of a th00and"
+    },
+    {
+      "start": 457.919,
+      "duration": 0,
+      "text": "divide by 10 right instead of a th00and because we got rid of two digits right"
+    },
+    {
+      "start": 459.589,
+      "duration": 0,
+      "text": "because we got rid of two digits right"
+    },
+    {
+      "start": 459.599,
+      "duration": 0,
+      "text": "because we got rid of two digits right so we have to get rid of two digits from"
+    },
+    {
+      "start": 461.43,
+      "duration": 0,
+      "text": "so we have to get rid of two digits from"
+    },
+    {
+      "start": 461.44,
+      "duration": 0,
+      "text": "so we have to get rid of two digits from here so when we take this from a th00and"
+    },
+    {
+      "start": 463.749,
+      "duration": 0,
+      "text": "here so when we take this from a th00and"
+    },
+    {
+      "start": 463.759,
+      "duration": 0,
+      "text": "here so when we take this from a th00and now it becomes 10 and then we get that"
+    },
+    {
+      "start": 465.909,
+      "duration": 0,
+      "text": "now it becomes 10 and then we get that"
+    },
+    {
+      "start": 465.919,
+      "duration": 0,
+      "text": "now it becomes 10 and then we get that same left digit two right so what I'm"
+    },
+    {
+      "start": 468.30899999999997,
+      "duration": 0,
+      "text": "same left digit two right so what I'm"
+    },
+    {
+      "start": 468.319,
+      "duration": 0,
+      "text": "same left digit two right so what I'm saying is this value that we have here"
+    },
+    {
+      "start": 470.15,
+      "duration": 0,
+      "text": "saying is this value that we have here"
+    },
+    {
+      "start": 470.15999999999997,
+      "duration": 0,
+      "text": "saying is this value that we have here it's going to go from a th00and to being"
+    },
+    {
+      "start": 472.79,
+      "duration": 0,
+      "text": "it's going to go from a th00and to being"
+    },
+    {
+      "start": 472.8,
+      "duration": 0,
+      "text": "it's going to go from a th00and to being 10 right Before what we had was 100 and"
+    },
+    {
+      "start": 475.11,
+      "duration": 0,
+      "text": "10 right Before what we had was 100 and"
+    },
+    {
+      "start": 475.12,
+      "duration": 0,
+      "text": "10 right Before what we had was 100 and that 100 went to being one. So on each"
+    },
+    {
+      "start": 477.27,
+      "duration": 0,
+      "text": "that 100 went to being one. So on each"
+    },
+    {
+      "start": 477.28,
+      "duration": 0,
+      "text": "that 100 went to being one. So on each iteration this value it could be really"
+    },
+    {
+      "start": 479.11,
+      "duration": 0,
+      "text": "iteration this value it could be really"
+    },
+    {
+      "start": 479.12,
+      "duration": 0,
+      "text": "iteration this value it could be really big right? It could be 10,000 right?"
+    },
+    {
+      "start": 480.95,
+      "duration": 0,
+      "text": "big right? It could be 10,000 right?"
+    },
+    {
+      "start": 480.96,
+      "duration": 0,
+      "text": "big right? It could be 10,000 right? Every iteration it's going to lose two"
+    },
+    {
+      "start": 482.95,
+      "duration": 0,
+      "text": "Every iteration it's going to lose two"
+    },
+    {
+      "start": 482.96,
+      "duration": 0,
+      "text": "Every iteration it's going to lose two digits. So it's going to go from being"
+    },
+    {
+      "start": 484.39,
+      "duration": 0,
+      "text": "digits. So it's going to go from being"
+    },
+    {
+      "start": 484.4,
+      "duration": 0,
+      "text": "digits. So it's going to go from being 10,000 to maybe being 100 and then once"
+    },
+    {
+      "start": 487.51,
+      "duration": 0,
+      "text": "10,000 to maybe being 100 and then once"
+    },
+    {
+      "start": 487.52,
+      "duration": 0,
+      "text": "10,000 to maybe being 100 and then once again losing two digits it's now just"
+    },
+    {
+      "start": 489.51,
+      "duration": 0,
+      "text": "again losing two digits it's now just"
+    },
+    {
+      "start": 489.52,
+      "duration": 0,
+      "text": "again losing two digits it's now just going to be one until the loop has"
+    },
+    {
+      "start": 492.15,
+      "duration": 0,
+      "text": "going to be one until the loop has"
+    },
+    {
+      "start": 492.16,
+      "duration": 0,
+      "text": "going to be one until the loop has basically been done executing once we"
+    },
+    {
+      "start": 493.83,
+      "duration": 0,
+      "text": "basically been done executing once we"
+    },
+    {
+      "start": 493.84,
+      "duration": 0,
+      "text": "basically been done executing once we have no digits remaining. So I hope that"
+    },
+    {
+      "start": 495.99,
+      "duration": 0,
+      "text": "have no digits remaining. So I hope that"
+    },
+    {
+      "start": 496.0,
+      "duration": 0,
+      "text": "have no digits remaining. So I hope that this is helpful because this is the math"
+    },
+    {
+      "start": 498.07,
+      "duration": 0,
+      "text": "this is helpful because this is the math"
+    },
+    {
+      "start": 498.08,
+      "duration": 0,
+      "text": "this is helpful because this is the math that we're going to be doing and the"
+    },
+    {
+      "start": 499.51,
+      "duration": 0,
+      "text": "that we're going to be doing and the"
+    },
+    {
+      "start": 499.52,
+      "duration": 0,
+      "text": "that we're going to be doing and the rest of the problem becomes pretty"
+    },
+    {
+      "start": 500.869,
+      "duration": 0,
+      "text": "rest of the problem becomes pretty"
+    },
+    {
+      "start": 500.879,
+      "duration": 0,
+      "text": "rest of the problem becomes pretty simple once you can figure this out. So"
+    },
+    {
+      "start": 502.39,
+      "duration": 0,
+      "text": "simple once you can figure this out. So"
+    },
+    {
+      "start": 502.4,
+      "duration": 0,
+      "text": "simple once you can figure this out. So let's jump into the code now. Okay, so"
+    },
+    {
+      "start": 504.39,
+      "duration": 0,
+      "text": "let's jump into the code now. Okay, so"
+    },
+    {
+      "start": 504.4,
+      "duration": 0,
+      "text": "let's jump into the code now. Okay, so let's dive into the code. Now we're"
+    },
+    {
+      "start": 505.99,
+      "duration": 0,
+      "text": "let's dive into the code. Now we're"
+    },
+    {
+      "start": 506.0,
+      "duration": 0,
+      "text": "let's dive into the code. Now we're given an input value X and the first"
+    },
+    {
+      "start": 508.07,
+      "duration": 0,
+      "text": "given an input value X and the first"
+    },
+    {
+      "start": 508.08,
+      "duration": 0,
+      "text": "given an input value X and the first thing we're going to check is is this"
+    },
+    {
+      "start": 509.35,
+      "duration": 0,
+      "text": "thing we're going to check is is this"
+    },
+    {
+      "start": 509.36,
+      "duration": 0,
+      "text": "thing we're going to check is is this value negative? Is it less than zero?"
+    },
+    {
+      "start": 511.189,
+      "duration": 0,
+      "text": "value negative? Is it less than zero?"
+    },
+    {
+      "start": 511.199,
+      "duration": 0,
+      "text": "value negative? Is it less than zero? Cuz if it is then we can basically"
+    },
+    {
+      "start": 512.949,
+      "duration": 0,
+      "text": "Cuz if it is then we can basically"
+    },
+    {
+      "start": 512.9590000000001,
+      "duration": 0,
+      "text": "Cuz if it is then we can basically return false immediately, right? That's"
+    },
+    {
+      "start": 515.11,
+      "duration": 0,
+      "text": "return false immediately, right? That's"
+    },
+    {
+      "start": 515.12,
+      "duration": 0,
+      "text": "return false immediately, right? That's what we discussed from the second input"
+    },
+    {
+      "start": 517.269,
+      "duration": 0,
+      "text": "what we discussed from the second input"
+    },
+    {
+      "start": 517.279,
+      "duration": 0,
+      "text": "what we discussed from the second input example. The next thing we're going to"
+    },
+    {
+      "start": 518.87,
+      "duration": 0,
+      "text": "example. The next thing we're going to"
+    },
+    {
+      "start": 518.88,
+      "duration": 0,
+      "text": "example. The next thing we're going to do is basically come up with that"
+    },
+    {
+      "start": 521.35,
+      "duration": 0,
+      "text": "do is basically come up with that"
+    },
+    {
+      "start": 521.36,
+      "duration": 0,
+      "text": "do is basically come up with that divider value that we were using."
+    },
+    {
+      "start": 523.19,
+      "duration": 0,
+      "text": "divider value that we were using."
+    },
+    {
+      "start": 523.2,
+      "duration": 0,
+      "text": "divider value that we were using. Remember that value that could be 100,"
+    },
+    {
+      "start": 524.949,
+      "duration": 0,
+      "text": "Remember that value that could be 100,"
+    },
+    {
+      "start": 524.9590000000001,
+      "duration": 0,
+      "text": "Remember that value that could be 100, it could be a,000, it could be anything."
+    },
+    {
+      "start": 526.55,
+      "duration": 0,
+      "text": "it could be a,000, it could be anything."
+    },
+    {
+      "start": 526.56,
+      "duration": 0,
+      "text": "it could be a,000, it could be anything. Right? Initially it's one. We want to"
+    },
+    {
+      "start": 528.389,
+      "duration": 0,
+      "text": "Right? Initially it's one. We want to"
+    },
+    {
+      "start": 528.399,
+      "duration": 0,
+      "text": "Right? Initially it's one. We want to know how large should this be? So how"
+    },
+    {
+      "start": 531.59,
+      "duration": 0,
+      "text": "know how large should this be? So how"
+    },
+    {
+      "start": 531.6,
+      "duration": 0,
+      "text": "know how large should this be? So how are we going to determine that? Well,"
+    },
+    {
+      "start": 533.269,
+      "duration": 0,
+      "text": "are we going to determine that? Well,"
+    },
+    {
+      "start": 533.279,
+      "duration": 0,
+      "text": "are we going to determine that? Well, basically if x is even greater than 10"
+    },
+    {
+      "start": 537.91,
+      "duration": 0,
+      "text": "basically if x is even greater than 10"
+    },
+    {
+      "start": 537.92,
+      "duration": 0,
+      "text": "basically if x is even greater than 10 times the divider and not just greater"
+    },
+    {
+      "start": 540.79,
+      "duration": 0,
+      "text": "times the divider and not just greater"
+    },
+    {
+      "start": 540.8,
+      "duration": 0,
+      "text": "times the divider and not just greater but maybe greater than or equal. If it's"
+    },
+    {
+      "start": 543.35,
+      "duration": 0,
+      "text": "but maybe greater than or equal. If it's"
+    },
+    {
+      "start": 543.36,
+      "duration": 0,
+      "text": "but maybe greater than or equal. If it's greater then that means we're going to"
+    },
+    {
+      "start": 544.87,
+      "duration": 0,
+      "text": "greater then that means we're going to"
+    },
+    {
+      "start": 544.88,
+      "duration": 0,
+      "text": "greater then that means we're going to continue to increase our divider, right?"
+    },
+    {
+      "start": 547.19,
+      "duration": 0,
+      "text": "continue to increase our divider, right?"
+    },
+    {
+      "start": 547.2,
+      "duration": 0,
+      "text": "continue to increase our divider, right? Bas basically divider multiplied by 10,"
+    },
+    {
+      "start": 550.15,
+      "duration": 0,
+      "text": "Bas basically divider multiplied by 10,"
+    },
+    {
+      "start": 550.16,
+      "duration": 0,
+      "text": "Bas basically divider multiplied by 10, right? Because we're trying to get the"
+    },
+    {
+      "start": 551.75,
+      "duration": 0,
+      "text": "right? Because we're trying to get the"
+    },
+    {
+      "start": 551.76,
+      "duration": 0,
+      "text": "right? Because we're trying to get the most significant divider that we can"
+    },
+    {
+      "start": 553.99,
+      "duration": 0,
+      "text": "most significant divider that we can"
+    },
+    {
+      "start": 554.0,
+      "duration": 0,
+      "text": "most significant divider that we can that is still less than or equal to this"
+    },
+    {
+      "start": 556.389,
+      "duration": 0,
+      "text": "that is still less than or equal to this"
+    },
+    {
+      "start": 556.399,
+      "duration": 0,
+      "text": "that is still less than or equal to this x value, right? That's what we're trying"
+    },
+    {
+      "start": 558.15,
+      "duration": 0,
+      "text": "x value, right? That's what we're trying"
+    },
+    {
+      "start": 558.16,
+      "duration": 0,
+      "text": "x value, right? That's what we're trying to do, right? If we have a value 121, we"
+    },
+    {
+      "start": 561.269,
+      "duration": 0,
+      "text": "to do, right? If we have a value 121, we"
+    },
+    {
+      "start": 561.279,
+      "duration": 0,
+      "text": "to do, right? If we have a value 121, we want to get at least 100, right? If we"
+    },
+    {
+      "start": 563.99,
+      "duration": 0,
+      "text": "want to get at least 100, right? If we"
+    },
+    {
+      "start": 564.0,
+      "duration": 0,
+      "text": "want to get at least 100, right? If we have 1211, if we have a value, 1200,"
+    },
+    {
+      "start": 567.43,
+      "duration": 0,
+      "text": "have 1211, if we have a value, 1200,"
+    },
+    {
+      "start": 567.44,
+      "duration": 0,
+      "text": "have 1211, if we have a value, 1200, then we want to get to at least a"
+    },
+    {
+      "start": 568.79,
+      "duration": 0,
+      "text": "then we want to get to at least a"
+    },
+    {
+      "start": 568.8,
+      "duration": 0,
+      "text": "then we want to get to at least a thousand, right? That's what we're"
+    },
+    {
+      "start": 570.31,
+      "duration": 0,
+      "text": "thousand, right? That's what we're"
+    },
+    {
+      "start": 570.32,
+      "duration": 0,
+      "text": "thousand, right? That's what we're trying to do here with this while loop."
+    },
+    {
+      "start": 572.55,
+      "duration": 0,
+      "text": "trying to do here with this while loop."
+    },
+    {
+      "start": 572.56,
+      "duration": 0,
+      "text": "trying to do here with this while loop. Once we have that, then we're ready to"
+    },
+    {
+      "start": 574.389,
+      "duration": 0,
+      "text": "Once we have that, then we're ready to"
+    },
+    {
+      "start": 574.399,
+      "duration": 0,
+      "text": "Once we have that, then we're ready to roll with the rest of the algorithm."
+    },
+    {
+      "start": 576.31,
+      "duration": 0,
+      "text": "roll with the rest of the algorithm."
+    },
+    {
+      "start": 576.32,
+      "duration": 0,
+      "text": "roll with the rest of the algorithm. We're going to check, okay, while x is"
+    },
+    {
+      "start": 579.19,
+      "duration": 0,
+      "text": "We're going to check, okay, while x is"
+    },
+    {
+      "start": 579.2,
+      "duration": 0,
+      "text": "We're going to check, okay, while x is non zero, right? We're going to keep"
+    },
+    {
+      "start": 581.19,
+      "duration": 0,
+      "text": "non zero, right? We're going to keep"
+    },
+    {
+      "start": 581.2,
+      "duration": 0,
+      "text": "non zero, right? We're going to keep comparing the left and right digits. How"
+    },
+    {
+      "start": 583.67,
+      "duration": 0,
+      "text": "comparing the left and right digits. How"
+    },
+    {
+      "start": 583.68,
+      "duration": 0,
+      "text": "comparing the left and right digits. How do we get the right digit? Well,"
+    },
+    {
+      "start": 585.269,
+      "duration": 0,
+      "text": "do we get the right digit? Well,"
+    },
+    {
+      "start": 585.279,
+      "duration": 0,
+      "text": "do we get the right digit? Well, remember all we have to do is take x,"
+    },
+    {
+      "start": 587.269,
+      "duration": 0,
+      "text": "remember all we have to do is take x,"
+    },
+    {
+      "start": 587.279,
+      "duration": 0,
+      "text": "remember all we have to do is take x, mod it by 10. How do we get the left"
+    },
+    {
+      "start": 590.55,
+      "duration": 0,
+      "text": "mod it by 10. How do we get the left"
+    },
+    {
+      "start": 590.56,
+      "duration": 0,
+      "text": "mod it by 10. How do we get the left digit? That's slightly more difficult,"
+    },
+    {
+      "start": 592.47,
+      "duration": 0,
+      "text": "digit? That's slightly more difficult,"
+    },
+    {
+      "start": 592.48,
+      "duration": 0,
+      "text": "digit? That's slightly more difficult, but we can still do it. All we got to do"
+    },
+    {
+      "start": 595.11,
+      "duration": 0,
+      "text": "but we can still do it. All we got to do"
+    },
+    {
+      "start": 595.12,
+      "duration": 0,
+      "text": "but we can still do it. All we got to do is take x and divide it by the div, the"
+    },
+    {
+      "start": 599.269,
+      "duration": 0,
+      "text": "is take x and divide it by the div, the"
+    },
+    {
+      "start": 599.279,
+      "duration": 0,
+      "text": "is take x and divide it by the div, the divider value that we determined up"
+    },
+    {
+      "start": 600.949,
+      "duration": 0,
+      "text": "divider value that we determined up"
+    },
+    {
+      "start": 600.959,
+      "duration": 0,
+      "text": "divider value that we determined up above. I'm using two slashes because in"
+    },
+    {
+      "start": 603.19,
+      "duration": 0,
+      "text": "above. I'm using two slashes because in"
+    },
+    {
+      "start": 603.2,
+      "duration": 0,
+      "text": "above. I'm using two slashes because in Python, this is how you do integer"
+    },
+    {
+      "start": 604.79,
+      "duration": 0,
+      "text": "Python, this is how you do integer"
+    },
+    {
+      "start": 604.8,
+      "duration": 0,
+      "text": "Python, this is how you do integer division. And once we have these left"
+    },
+    {
+      "start": 606.47,
+      "duration": 0,
+      "text": "division. And once we have these left"
+    },
+    {
+      "start": 606.48,
+      "duration": 0,
+      "text": "division. And once we have these left and right digits, what are we going to"
+    },
+    {
+      "start": 608.07,
+      "duration": 0,
+      "text": "and right digits, what are we going to"
+    },
+    {
+      "start": 608.08,
+      "duration": 0,
+      "text": "and right digits, what are we going to check? Well, we just want to know if"
+    },
+    {
+      "start": 609.67,
+      "duration": 0,
+      "text": "check? Well, we just want to know if"
+    },
+    {
+      "start": 609.68,
+      "duration": 0,
+      "text": "check? Well, we just want to know if left does not equal right, then we can"
+    },
+    {
+      "start": 614.15,
+      "duration": 0,
+      "text": "left does not equal right, then we can"
+    },
+    {
+      "start": 614.16,
+      "duration": 0,
+      "text": "left does not equal right, then we can return false. So now we want to chop off"
+    },
+    {
+      "start": 617.43,
+      "duration": 0,
+      "text": "return false. So now we want to chop off"
+    },
+    {
+      "start": 617.44,
+      "duration": 0,
+      "text": "return false. So now we want to chop off the left and right digits, right? Cuz we"
+    },
+    {
+      "start": 619.91,
+      "duration": 0,
+      "text": "the left and right digits, right? Cuz we"
+    },
+    {
+      "start": 619.92,
+      "duration": 0,
+      "text": "the left and right digits, right? Cuz we just used them up above. How do we chop"
+    },
+    {
+      "start": 621.75,
+      "duration": 0,
+      "text": "just used them up above. How do we chop"
+    },
+    {
+      "start": 621.76,
+      "duration": 0,
+      "text": "just used them up above. How do we chop off the left digit? Well, you might"
+    },
+    {
+      "start": 623.59,
+      "duration": 0,
+      "text": "off the left digit? Well, you might"
+    },
+    {
+      "start": 623.6,
+      "duration": 0,
+      "text": "off the left digit? Well, you might remember if we take x mod it by the div"
+    },
+    {
+      "start": 627.03,
+      "duration": 0,
+      "text": "remember if we take x mod it by the div"
+    },
+    {
+      "start": 627.04,
+      "duration": 0,
+      "text": "remember if we take x mod it by the div that we determined up above, that will"
+    },
+    {
+      "start": 629.35,
+      "duration": 0,
+      "text": "that we determined up above, that will"
+    },
+    {
+      "start": 629.36,
+      "duration": 0,
+      "text": "that we determined up above, that will chop off the left digit. So now we"
+    },
+    {
+      "start": 631.43,
+      "duration": 0,
+      "text": "chop off the left digit. So now we"
+    },
+    {
+      "start": 631.44,
+      "duration": 0,
+      "text": "chop off the left digit. So now we chopped off the left digit. How do you"
+    },
+    {
+      "start": 632.949,
+      "duration": 0,
+      "text": "chopped off the left digit. How do you"
+    },
+    {
+      "start": 632.9590000000001,
+      "duration": 0,
+      "text": "chopped off the left digit. How do you chop off the right digit? Well,"
+    },
+    {
+      "start": 634.87,
+      "duration": 0,
+      "text": "chop off the right digit? Well,"
+    },
+    {
+      "start": 634.88,
+      "duration": 0,
+      "text": "chop off the right digit? Well, basically take this integer division by"
+    },
+    {
+      "start": 637.03,
+      "duration": 0,
+      "text": "basically take this integer division by"
+    },
+    {
+      "start": 637.04,
+      "duration": 0,
+      "text": "basically take this integer division by 10 and then you're good. So, we chopped"
+    },
+    {
+      "start": 638.79,
+      "duration": 0,
+      "text": "10 and then you're good. So, we chopped"
+    },
+    {
+      "start": 638.8,
+      "duration": 0,
+      "text": "10 and then you're good. So, we chopped off the left and the right digit with"
+    },
+    {
+      "start": 641.11,
+      "duration": 0,
+      "text": "off the left and the right digit with"
+    },
+    {
+      "start": 641.12,
+      "duration": 0,
+      "text": "off the left and the right digit with this single line of code that I just"
+    },
+    {
+      "start": 643.59,
+      "duration": 0,
+      "text": "this single line of code that I just"
+    },
+    {
+      "start": 643.6,
+      "duration": 0,
+      "text": "this single line of code that I just showed you. And remember, last but not"
+    },
+    {
+      "start": 645.829,
+      "duration": 0,
+      "text": "showed you. And remember, last but not"
+    },
+    {
+      "start": 645.8389999999999,
+      "duration": 0,
+      "text": "showed you. And remember, last but not least, that divider value up above div."
+    },
+    {
+      "start": 648.87,
+      "duration": 0,
+      "text": "least, that divider value up above div."
+    },
+    {
+      "start": 648.88,
+      "duration": 0,
+      "text": "least, that divider value up above div. We don't have we can't forget to update"
+    },
+    {
+      "start": 650.79,
+      "duration": 0,
+      "text": "We don't have we can't forget to update"
+    },
+    {
+      "start": 650.8,
+      "duration": 0,
+      "text": "We don't have we can't forget to update this as well. How do we update this?"
+    },
+    {
+      "start": 652.389,
+      "duration": 0,
+      "text": "this as well. How do we update this?"
+    },
+    {
+      "start": 652.399,
+      "duration": 0,
+      "text": "this as well. How do we update this? Well, every time we just want to chop"
+    },
+    {
+      "start": 654.069,
+      "duration": 0,
+      "text": "Well, every time we just want to chop"
+    },
+    {
+      "start": 654.079,
+      "duration": 0,
+      "text": "Well, every time we just want to chop off two digits from it, right? So, how"
+    },
+    {
+      "start": 655.75,
+      "duration": 0,
+      "text": "off two digits from it, right? So, how"
+    },
+    {
+      "start": 655.76,
+      "duration": 0,
+      "text": "off two digits from it, right? So, how do you do that? Well, just take div,"
+    },
+    {
+      "start": 657.35,
+      "duration": 0,
+      "text": "do you do that? Well, just take div,"
+    },
+    {
+      "start": 657.36,
+      "duration": 0,
+      "text": "do you do that? Well, just take div, take itself, divide it by 100. That will"
+    },
+    {
+      "start": 660.23,
+      "duration": 0,
+      "text": "take itself, divide it by 100. That will"
+    },
+    {
+      "start": 660.24,
+      "duration": 0,
+      "text": "take itself, divide it by 100. That will chop off two digits for us. And believe"
+    },
+    {
+      "start": 662.31,
+      "duration": 0,
+      "text": "chop off two digits for us. And believe"
+    },
+    {
+      "start": 662.32,
+      "duration": 0,
+      "text": "chop off two digits for us. And believe it or not, this is the entire code. Once"
+    },
+    {
+      "start": 664.23,
+      "duration": 0,
+      "text": "it or not, this is the entire code. Once"
+    },
+    {
+      "start": 664.24,
+      "duration": 0,
+      "text": "it or not, this is the entire code. Once we're done with this while loop, we will"
+    },
+    {
+      "start": 666.79,
+      "duration": 0,
+      "text": "we're done with this while loop, we will"
+    },
+    {
+      "start": 666.8,
+      "duration": 0,
+      "text": "we're done with this while loop, we will have successfully determined that it is"
+    },
+    {
+      "start": 668.71,
+      "duration": 0,
+      "text": "have successfully determined that it is"
+    },
+    {
+      "start": 668.72,
+      "duration": 0,
+      "text": "have successfully determined that it is a palenrome. So we can return true out"
+    },
+    {
+      "start": 671.11,
+      "duration": 0,
+      "text": "a palenrome. So we can return true out"
+    },
+    {
+      "start": 671.12,
+      "duration": 0,
+      "text": "a palenrome. So we can return true out here. We return false inside if it's not"
+    },
+    {
+      "start": 673.35,
+      "duration": 0,
+      "text": "here. We return false inside if it's not"
+    },
+    {
+      "start": 673.36,
+      "duration": 0,
+      "text": "here. We return false inside if it's not a palendrome. And this is the entire"
+    },
+    {
+      "start": 675.43,
+      "duration": 0,
+      "text": "a palendrome. And this is the entire"
+    },
+    {
+      "start": 675.44,
+      "duration": 0,
+      "text": "a palendrome. And this is the entire code. And I'll run it to make sure it"
+    },
+    {
+      "start": 677.59,
+      "duration": 0,
+      "text": "code. And I'll run it to make sure it"
+    },
+    {
+      "start": 677.6,
+      "duration": 0,
+      "text": "code. And I'll run it to make sure it works and it is efficient. And yes, it"
+    },
+    {
+      "start": 679.43,
+      "duration": 0,
+      "text": "works and it is efficient. And yes, it"
+    },
+    {
+      "start": 679.44,
+      "duration": 0,
+      "text": "works and it is efficient. And yes, it is. And one last thing I want to"
+    },
+    {
+      "start": 680.87,
+      "duration": 0,
+      "text": "is. And one last thing I want to"
+    },
+    {
+      "start": 680.88,
+      "duration": 0,
+      "text": "is. And one last thing I want to mention, you can actually take these two"
+    },
+    {
+      "start": 682.31,
+      "duration": 0,
+      "text": "mention, you can actually take these two"
+    },
+    {
+      "start": 682.32,
+      "duration": 0,
+      "text": "mention, you can actually take these two lines of code up above, left and right."
+    },
+    {
+      "start": 684.79,
+      "duration": 0,
+      "text": "lines of code up above, left and right."
+    },
+    {
+      "start": 684.8,
+      "duration": 0,
+      "text": "lines of code up above, left and right. We don't actually need variables for"
+    },
+    {
+      "start": 686.31,
+      "duration": 0,
+      "text": "We don't actually need variables for"
+    },
+    {
+      "start": 686.32,
+      "duration": 0,
+      "text": "We don't actually need variables for them. I just used that to kind of make"
+    },
+    {
+      "start": 687.91,
+      "duration": 0,
+      "text": "them. I just used that to kind of make"
+    },
+    {
+      "start": 687.92,
+      "duration": 0,
+      "text": "them. I just used that to kind of make it simple for you. You can take uh the"
+    },
+    {
+      "start": 689.75,
+      "duration": 0,
+      "text": "it simple for you. You can take uh the"
+    },
+    {
+      "start": 689.76,
+      "duration": 0,
+      "text": "it simple for you. You can take uh the right value and then cut it and then"
+    },
+    {
+      "start": 692.15,
+      "duration": 0,
+      "text": "right value and then cut it and then"
+    },
+    {
+      "start": 692.16,
+      "duration": 0,
+      "text": "right value and then cut it and then just paste it in here for this condition"
+    },
+    {
+      "start": 694.069,
+      "duration": 0,
+      "text": "just paste it in here for this condition"
+    },
+    {
+      "start": 694.079,
+      "duration": 0,
+      "text": "just paste it in here for this condition and take the left value, cut it and then"
+    },
+    {
+      "start": 696.389,
+      "duration": 0,
+      "text": "and take the left value, cut it and then"
+    },
+    {
+      "start": 696.399,
+      "duration": 0,
+      "text": "and take the left value, cut it and then paste it here. And then we can get rid"
+    },
+    {
+      "start": 698.23,
+      "duration": 0,
+      "text": "paste it here. And then we can get rid"
+    },
+    {
+      "start": 698.24,
+      "duration": 0,
+      "text": "paste it here. And then we can get rid of those two lines of code. Uh and you"
+    },
+    {
+      "start": 700.949,
+      "duration": 0,
+      "text": "of those two lines of code. Uh and you"
+    },
+    {
+      "start": 700.9590000000001,
+      "duration": 0,
+      "text": "of those two lines of code. Uh and you know, then the solution looks pretty"
+    },
+    {
+      "start": 702.55,
+      "duration": 0,
+      "text": "know, then the solution looks pretty"
+    },
+    {
+      "start": 702.56,
+      "duration": 0,
+      "text": "know, then the solution looks pretty short and easy. It's definitely not as"
+    },
+    {
+      "start": 704.23,
+      "duration": 0,
+      "text": "short and easy. It's definitely not as"
+    },
+    {
+      "start": 704.24,
+      "duration": 0,
+      "text": "short and easy. It's definitely not as easy as it looks. I would say this is"
+    },
+    {
+      "start": 706.47,
+      "duration": 0,
+      "text": "easy as it looks. I would say this is"
+    },
+    {
+      "start": 706.48,
+      "duration": 0,
+      "text": "easy as it looks. I would say this is this follow-up portion at least is a"
+    },
+    {
+      "start": 708.55,
+      "duration": 0,
+      "text": "this follow-up portion at least is a"
+    },
+    {
+      "start": 708.56,
+      "duration": 0,
+      "text": "this follow-up portion at least is a medium problem because it's not easy to"
+    },
+    {
+      "start": 710.47,
+      "duration": 0,
+      "text": "medium problem because it's not easy to"
+    },
+    {
+      "start": 710.48,
+      "duration": 0,
+      "text": "medium problem because it's not easy to come up with. But I hope that this was"
+    },
+    {
+      "start": 711.99,
+      "duration": 0,
+      "text": "come up with. But I hope that this was"
+    },
+    {
+      "start": 712.0,
+      "duration": 0,
+      "text": "come up with. But I hope that this was helpful. If it was, please like and"
+    },
+    {
+      "start": 714.23,
+      "duration": 0,
+      "text": "helpful. If it was, please like and"
+    },
+    {
+      "start": 714.24,
+      "duration": 0,
+      "text": "helpful. If it was, please like and subscribe. It supports the channel a"
+    },
+    {
+      "start": 716.069,
+      "duration": 0,
+      "text": "subscribe. It supports the channel a"
+    },
+    {
+      "start": 716.079,
+      "duration": 0,
+      "text": "subscribe. It supports the channel a lot. and I'll hopefully see you pretty"
+    },
+    {
+      "start": 718.15,
+      "duration": 0,
+      "text": "lot. and I'll hopefully see you pretty"
+    },
+    {
+      "start": 718.16,
+      "duration": 0,
+      "text": "lot. and I'll hopefully see you pretty soon. Thanks for watching."
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:54.130961",
+  "transcript_source": "yt-dlp-auto"
+}

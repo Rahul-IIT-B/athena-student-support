@@ -1,0 +1,1552 @@
+{
+  "video_id": "tX-ZcKTNwYk",
+  "title": "Reverse words in a string | Leetcode problem 151 | Top 150 interview question series",
+  "uploader": "Technosage",
+  "url": "https://www.youtube.com/watch?v=tX-ZcKTNwYk",
+  "duration": 368.0,
+  "transcript": "hello guys myself amrita welcome back to hello guys myself amrita welcome back to our channel tecnosage so in today's our channel tecnosage so in today's our channel tecnosage so in today's video we are going to discuss late 4 video we are going to discuss late 4 video we are going to discuss late 4 problem number 151 that is reverse words problem number 151 that is reverse words problem number 151 that is reverse words in a string so let's get started it is in a string so let's get started it is in a string so let's get started it is one of the very important interval one of the very important interval one of the very important interval question let's first understand the question let's first understand the question let's first understand the problem given an input string s reverse problem given an input string s reverse problem given an input string s reverse the order of the words so basically the order of the words so basically the order of the words so basically we'll be given one input string here in we'll be given one input string here in we'll be given one input string here in example you can see the input string is example you can see the input string is example you can see the input string is the sky is blue and we have to reverse the sky is blue and we have to reverse the sky is blue and we have to reverse the order of the words so that means the the order of the words so that means the the order of the words so that means the last word becomes the first and first last word becomes the first and first last word becomes the first and first word becomes the last a word is defined word becomes the last a word is defined word becomes the last a word is defined as a sequence of non-space characters so as a sequence of non-space characters so as a sequence of non-space characters so this particular word is one word this is this particular word is one word this is this particular word is one word this is another word because words will be another word because words will be another word because words will be separated by one space the words in s separated by one space the words in s separated by one space the words in s will be separated by at least one space will be separated by at least one space will be separated by at least one space and we have to return a string of words and we have to return a string of words and we have to return a string of words in the reverse order concatenated by in the reverse order concatenated by in the reverse order concatenated by single space so basically there could be single space so basically there could be single space so basically there could be more spaces between two words but you more spaces between two words but you more spaces between two words but you need to return the reverse string need to return the reverse string need to return the reverse string concatenated by only single space and concatenated by only single space and concatenated by only single space and then note that s may contain leading or then note that s may contain leading or then note that s may contain leading or trailing spaces or multiple spaces trailing spaces or multiple spaces trailing spaces or multiple spaces between two words but the returned between two words but the returned between two words but the returned string should have only a single space string should have only a single space string should have only a single space so in another example you can see we so in another example you can see we so in another example you can see we have hello world before hello we have have hello world before hello we have have hello world before hello we have some spaces after world we have some some spaces after world we have some some spaces after world we have some spaces that spaces are called leading spaces that spaces are called leading spaces that spaces are called leading order trailing spaces you need to remove order trailing spaces you need to remove order trailing spaces you need to remove those and also there could be multiple those and also there could be multiple those and also there could be multiple spaces between hello and world but you spaces between hello and world but you spaces between hello and world but you need to return the reverse string with need to return the reverse string with need to return the reverse string with only single space in this example you only single space in this example you only single space in this example you can see a good example so between good can see a good example so between good can see a good example so between good and example you can see multiple spaces and example you can see multiple spaces and example you can see multiple spaces but when you are returning the reversed but when you are returning the reversed but when you are returning the reversed string you need to have only one space string you need to have only one space string you need to have only one space separated by each word so let's first separated by each word so let's first separated by each word so let's first understand the approach and then we'll understand the approach and then we'll understand the approach and then we'll write our solution first let's take the write our solution first let's take the write our solution first let's take the same example let's say we take the sky same example let's say we take the sky same example let's say we take the sky is blue so in this example itself we'll is blue so in this example itself we'll is blue so in this example itself we'll see all the things we need to cover so see all the things we need to cover so see all the things we need to cover so let's say before the we have some spaces let's say before the we have some spaces let's say before the we have some spaces after blue we have some spaces and after blue we have some spaces and after blue we have some spaces and between the sky and is we have multiple between the sky and is we have multiple between the sky and is we have multiple spaces so this is our string so first we spaces so this is our string so first we spaces so this is our string so first we need to separate all the words so we can need to separate all the words so we can need to separate all the words so we can take one array for that let's say we are take one array for that let's say we are take one array for that let's say we are taking one array that would be words and taking one array that would be words and taking one array that would be words and we are going to store all the words in we are going to store all the words in we are going to store all the words in that particular array so we can say the that particular array so we can say the that particular array so we can say the sky is blue so this is one of the area sky is blue so this is one of the area sky is blue so this is one of the area where we are going to store the words where we are going to store the words where we are going to store the words and we are going to separate these words and we are going to separate these words and we are going to separate these words using the spaces we are going to split using the spaces we are going to split using the spaces we are going to split the string with the spaces and we are the string with the spaces and we are the string with the spaces and we are going to store all the words in one of going to store all the words in one of going to store all the words in one of the array and then next step will use the array and then next step will use the array and then next step will use reverse loop to reverse the array so reverse loop to reverse the array so reverse loop to reverse the array so once the array is reversed so that means once the array is reversed so that means once the array is reversed so that means we got blue is sky the so once this we got blue is sky the so once this we got blue is sky the so once this string is reversed we need to remove string is reversed we need to remove string is reversed we need to remove these trailing or the leading spaces so these trailing or the leading spaces so these trailing or the leading spaces so for that we can use our trim function for that we can use our trim function for that we can use our trim function there's a trim function in java which there's a trim function in java which there's a trim function in java which remove the leading or the trailing remove the leading or the trailing remove the leading or the trailing spaces so basically we need to do these spaces so basically we need to do these spaces so basically we need to do these three steps after converting string to three steps after converting string to three steps after converting string to the string array so now one more the string array so now one more the string array so now one more important thing to note here is since we important thing to note here is since we important thing to note here is since we have to reverse the array we need have to reverse the array we need have to reverse the array we need something to store so that at the end we something to store so that at the end we something to store so that at the end we can convert this array to the string so can convert this array to the string so can convert this array to the string so for that we are going to use string for that we are going to use string for that we are going to use string builder string builder is basically one builder string builder is basically one builder string builder is basically one class in java which is used to create class in java which is used to create class in java which is used to create mutable strings it is used when you want mutable strings it is used when you want mutable strings it is used when you want to modify a particular string without to modify a particular string without to modify a particular string without creating a new object because as we know creating a new object because as we know creating a new object because as we know we can't modify strings so whenever we we can't modify strings so whenever we we can't modify strings so whenever we want to modify any string we need to use want to modify any string we need to use want to modify any string we need to use string builder for that so let's write string builder for that so let's write string builder for that so let's write the solution for it let's write a method the solution for it let's write a method the solution for it let's write a method it will return string we can say reverse it will return string we can say reverse it will return string we can say reverse words and the input would be string and then first step we need to split the and then first step we need to split the strings to the string array so we can strings to the string array so we can strings to the string array so we can take one array that would be we can save take one array that would be we can save take one array that would be we can save words because we are splitting the words words because we are splitting the words words because we are splitting the words and we have to split using the split and we have to split using the split and we have to split using the split function now we are going to split using function now we are going to split using function now we are going to split using spaces so there could be single space spaces so there could be single space spaces so there could be single space there could be multiple spaces so we there could be multiple spaces so we there could be multiple spaces so we need to use rejects here space plus need to use rejects here space plus need to use rejects here space plus space plus means it could be any number space plus means it could be any number space plus means it could be any number of spaces and then we have to reverse of spaces and then we have to reverse of spaces and then we have to reverse the array so for reversing we are going the array so for reversing we are going the array so for reversing we are going to take string builder class sb is to take string builder class sb is to take string builder class sb is equals to new string builder and then simply we can say reverse loop and then simply we can say reverse loop reverse loop will start from the last reverse loop will start from the last reverse loop will start from the last word that would be words dot length word that would be words dot length word that would be words dot length minus 1 greater than equals to 0 i minus minus 1 greater than equals to 0 i minus minus 1 greater than equals to 0 i minus minus since it is a reverse loop and minus since it is a reverse loop and minus since it is a reverse loop and then we need to store the reverse array then we need to store the reverse array then we need to store the reverse array in the string builder so it would be sb in the string builder so it would be sb in the string builder so it would be sb dot append so append is a function which dot append so append is a function which dot append so append is a function which is used for the string builder and it is used for the string builder and it is used for the string builder and it would be words of i and after each word would be words of i and after each word would be words of i and after each word we need to append one space as well so we need to append one space as well so we need to append one space as well so it would be space now we have reversed it would be space now we have reversed it would be space now we have reversed the array in the string builder at last the array in the string builder at last the array in the string builder at last since we want to return the result in since we want to return the result in since we want to return the result in string instead of array so we need to string instead of array so we need to string instead of array so we need to convert string builder to string it convert string builder to string it convert string builder to string it would be sb dot 2 string and also would be sb dot 2 string and also would be sb dot 2 string and also remember we have to remove the leading remember we have to remove the leading remember we have to remove the leading and the trailing spaces so at last we and the trailing spaces so at last we and the trailing spaces so at last we can use our trim function to do that now can use our trim function to do that now can use our trim function to do that now in the main function we can call this in the main function we can call this in the main function we can call this method reverse words and let's test the method reverse words and let's test the method reverse words and let's test the same example so the first example was same example so the first example was same example so the first example was the sky is blue and let's write our the sky is blue and let's write our the sky is blue and let's write our print statement to see the results in print statement to see the results in print statement to see the results in the output the output the output system.out.println let's run the program system.out.println let's run the program system.out.println let's run the program and see the output we can see in the and see the output we can see in the and see the output we can see in the output blue is skyda so it has been output blue is skyda so it has been output blue is skyda so it has been reversed let's test the other examples reversed let's test the other examples reversed let's test the other examples as well the next example is hello world as well the next example is hello world as well the next example is hello world with the leading and the trailing spaces with the leading and the trailing spaces with the leading and the trailing spaces we can just change the out input here we can just change the out input here we can just change the out input here let's run the program and see the output let's run the program and see the output let's run the program and see the output world hello you can see here the leading world hello you can see here the leading world hello you can see here the leading and the trailing spaces has been removed and the trailing spaces has been removed and the trailing spaces has been removed because we have used trim function and because we have used trim function and because we have used trim function and the last input is a good example because the last input is a good example because the last input is a good example because there has been multiple spaces between there has been multiple spaces between there has been multiple spaces between good and example we can change our input good and example we can change our input good and example we can change our input here a good example let's run the here a good example let's run the here a good example let's run the program and see the output example good program and see the output example good program and see the output example good a so you can see here the multiple a so you can see here the multiple a so you can see here the multiple spaces has been removed i hope you spaces has been removed i hope you spaces has been removed i hope you understood the solution if you have any understood the solution if you have any understood the solution if you have any questions or any doubts please let me questions or any doubts please let me questions or any doubts please let me know in the comment section please don't know in the comment section please don't know in the comment section please don't forget to like share and subscribe our forget to like share and subscribe our forget to like share and subscribe our channel and stay tuned for more such channel and stay tuned for more such channel and stay tuned for more such videos please provide your feedback in videos please provide your feedback in videos please provide your feedback in the comment section thank you",
+  "segments": [
+    {
+      "start": 2.149,
+      "duration": 0,
+      "text": "hello guys myself amrita welcome back to"
+    },
+    {
+      "start": 2.159,
+      "duration": 0,
+      "text": "hello guys myself amrita welcome back to our channel tecnosage so in today's"
+    },
+    {
+      "start": 3.99,
+      "duration": 0,
+      "text": "our channel tecnosage so in today's"
+    },
+    {
+      "start": 4.0,
+      "duration": 0,
+      "text": "our channel tecnosage so in today's video we are going to discuss late 4"
+    },
+    {
+      "start": 6.309,
+      "duration": 0,
+      "text": "video we are going to discuss late 4"
+    },
+    {
+      "start": 6.319,
+      "duration": 0,
+      "text": "video we are going to discuss late 4 problem number 151 that is reverse words"
+    },
+    {
+      "start": 9.03,
+      "duration": 0,
+      "text": "problem number 151 that is reverse words"
+    },
+    {
+      "start": 9.04,
+      "duration": 0,
+      "text": "problem number 151 that is reverse words in a string so let's get started it is"
+    },
+    {
+      "start": 11.91,
+      "duration": 0,
+      "text": "in a string so let's get started it is"
+    },
+    {
+      "start": 11.92,
+      "duration": 0,
+      "text": "in a string so let's get started it is one of the very important interval"
+    },
+    {
+      "start": 13.509,
+      "duration": 0,
+      "text": "one of the very important interval"
+    },
+    {
+      "start": 13.519,
+      "duration": 0,
+      "text": "one of the very important interval question let's first understand the"
+    },
+    {
+      "start": 15.43,
+      "duration": 0,
+      "text": "question let's first understand the"
+    },
+    {
+      "start": 15.44,
+      "duration": 0,
+      "text": "question let's first understand the problem given an input string s reverse"
+    },
+    {
+      "start": 18.31,
+      "duration": 0,
+      "text": "problem given an input string s reverse"
+    },
+    {
+      "start": 18.32,
+      "duration": 0,
+      "text": "problem given an input string s reverse the order of the words so basically"
+    },
+    {
+      "start": 20.39,
+      "duration": 0,
+      "text": "the order of the words so basically"
+    },
+    {
+      "start": 20.4,
+      "duration": 0,
+      "text": "the order of the words so basically we'll be given one input string here in"
+    },
+    {
+      "start": 22.79,
+      "duration": 0,
+      "text": "we'll be given one input string here in"
+    },
+    {
+      "start": 22.8,
+      "duration": 0,
+      "text": "we'll be given one input string here in example you can see the input string is"
+    },
+    {
+      "start": 24.79,
+      "duration": 0,
+      "text": "example you can see the input string is"
+    },
+    {
+      "start": 24.8,
+      "duration": 0,
+      "text": "example you can see the input string is the sky is blue and we have to reverse"
+    },
+    {
+      "start": 27.75,
+      "duration": 0,
+      "text": "the sky is blue and we have to reverse"
+    },
+    {
+      "start": 27.76,
+      "duration": 0,
+      "text": "the sky is blue and we have to reverse the order of the words so that means the"
+    },
+    {
+      "start": 30.39,
+      "duration": 0,
+      "text": "the order of the words so that means the"
+    },
+    {
+      "start": 30.4,
+      "duration": 0,
+      "text": "the order of the words so that means the last word becomes the first and first"
+    },
+    {
+      "start": 32.63,
+      "duration": 0,
+      "text": "last word becomes the first and first"
+    },
+    {
+      "start": 32.64,
+      "duration": 0,
+      "text": "last word becomes the first and first word becomes the last a word is defined"
+    },
+    {
+      "start": 35.19,
+      "duration": 0,
+      "text": "word becomes the last a word is defined"
+    },
+    {
+      "start": 35.2,
+      "duration": 0,
+      "text": "word becomes the last a word is defined as a sequence of non-space characters so"
+    },
+    {
+      "start": 37.99,
+      "duration": 0,
+      "text": "as a sequence of non-space characters so"
+    },
+    {
+      "start": 38.0,
+      "duration": 0,
+      "text": "as a sequence of non-space characters so this particular word is one word this is"
+    },
+    {
+      "start": 40.47,
+      "duration": 0,
+      "text": "this particular word is one word this is"
+    },
+    {
+      "start": 40.48,
+      "duration": 0,
+      "text": "this particular word is one word this is another word because words will be"
+    },
+    {
+      "start": 42.47,
+      "duration": 0,
+      "text": "another word because words will be"
+    },
+    {
+      "start": 42.48,
+      "duration": 0,
+      "text": "another word because words will be separated by one space the words in s"
+    },
+    {
+      "start": 45.59,
+      "duration": 0,
+      "text": "separated by one space the words in s"
+    },
+    {
+      "start": 45.6,
+      "duration": 0,
+      "text": "separated by one space the words in s will be separated by at least one space"
+    },
+    {
+      "start": 48.069,
+      "duration": 0,
+      "text": "will be separated by at least one space"
+    },
+    {
+      "start": 48.079,
+      "duration": 0,
+      "text": "will be separated by at least one space and we have to return a string of words"
+    },
+    {
+      "start": 50.63,
+      "duration": 0,
+      "text": "and we have to return a string of words"
+    },
+    {
+      "start": 50.64,
+      "duration": 0,
+      "text": "and we have to return a string of words in the reverse order concatenated by"
+    },
+    {
+      "start": 53.189,
+      "duration": 0,
+      "text": "in the reverse order concatenated by"
+    },
+    {
+      "start": 53.199,
+      "duration": 0,
+      "text": "in the reverse order concatenated by single space so basically there could be"
+    },
+    {
+      "start": 55.75,
+      "duration": 0,
+      "text": "single space so basically there could be"
+    },
+    {
+      "start": 55.76,
+      "duration": 0,
+      "text": "single space so basically there could be more spaces between two words but you"
+    },
+    {
+      "start": 58.229,
+      "duration": 0,
+      "text": "more spaces between two words but you"
+    },
+    {
+      "start": 58.239,
+      "duration": 0,
+      "text": "more spaces between two words but you need to return the reverse string"
+    },
+    {
+      "start": 60.63,
+      "duration": 0,
+      "text": "need to return the reverse string"
+    },
+    {
+      "start": 60.64,
+      "duration": 0,
+      "text": "need to return the reverse string concatenated by only single space and"
+    },
+    {
+      "start": 63.51,
+      "duration": 0,
+      "text": "concatenated by only single space and"
+    },
+    {
+      "start": 63.52,
+      "duration": 0,
+      "text": "concatenated by only single space and then note that s may contain leading or"
+    },
+    {
+      "start": 65.99,
+      "duration": 0,
+      "text": "then note that s may contain leading or"
+    },
+    {
+      "start": 66.0,
+      "duration": 0,
+      "text": "then note that s may contain leading or trailing spaces or multiple spaces"
+    },
+    {
+      "start": 68.39,
+      "duration": 0,
+      "text": "trailing spaces or multiple spaces"
+    },
+    {
+      "start": 68.4,
+      "duration": 0,
+      "text": "trailing spaces or multiple spaces between two words but the returned"
+    },
+    {
+      "start": 70.789,
+      "duration": 0,
+      "text": "between two words but the returned"
+    },
+    {
+      "start": 70.799,
+      "duration": 0,
+      "text": "between two words but the returned string should have only a single space"
+    },
+    {
+      "start": 73.27,
+      "duration": 0,
+      "text": "string should have only a single space"
+    },
+    {
+      "start": 73.28,
+      "duration": 0,
+      "text": "string should have only a single space so in another example you can see we"
+    },
+    {
+      "start": 75.27,
+      "duration": 0,
+      "text": "so in another example you can see we"
+    },
+    {
+      "start": 75.28,
+      "duration": 0,
+      "text": "so in another example you can see we have hello world before hello we have"
+    },
+    {
+      "start": 78.149,
+      "duration": 0,
+      "text": "have hello world before hello we have"
+    },
+    {
+      "start": 78.15899999999999,
+      "duration": 0,
+      "text": "have hello world before hello we have some spaces after world we have some"
+    },
+    {
+      "start": 80.31,
+      "duration": 0,
+      "text": "some spaces after world we have some"
+    },
+    {
+      "start": 80.32,
+      "duration": 0,
+      "text": "some spaces after world we have some spaces that spaces are called leading"
+    },
+    {
+      "start": 82.469,
+      "duration": 0,
+      "text": "spaces that spaces are called leading"
+    },
+    {
+      "start": 82.479,
+      "duration": 0,
+      "text": "spaces that spaces are called leading order trailing spaces you need to remove"
+    },
+    {
+      "start": 84.71000000000001,
+      "duration": 0,
+      "text": "order trailing spaces you need to remove"
+    },
+    {
+      "start": 84.72,
+      "duration": 0,
+      "text": "order trailing spaces you need to remove those and also there could be multiple"
+    },
+    {
+      "start": 87.19,
+      "duration": 0,
+      "text": "those and also there could be multiple"
+    },
+    {
+      "start": 87.2,
+      "duration": 0,
+      "text": "those and also there could be multiple spaces between hello and world but you"
+    },
+    {
+      "start": 89.59,
+      "duration": 0,
+      "text": "spaces between hello and world but you"
+    },
+    {
+      "start": 89.6,
+      "duration": 0,
+      "text": "spaces between hello and world but you need to return the reverse string with"
+    },
+    {
+      "start": 91.99,
+      "duration": 0,
+      "text": "need to return the reverse string with"
+    },
+    {
+      "start": 92.0,
+      "duration": 0,
+      "text": "need to return the reverse string with only single space in this example you"
+    },
+    {
+      "start": 94.31,
+      "duration": 0,
+      "text": "only single space in this example you"
+    },
+    {
+      "start": 94.32,
+      "duration": 0,
+      "text": "only single space in this example you can see a good example so between good"
+    },
+    {
+      "start": 97.27000000000001,
+      "duration": 0,
+      "text": "can see a good example so between good"
+    },
+    {
+      "start": 97.28,
+      "duration": 0,
+      "text": "can see a good example so between good and example you can see multiple spaces"
+    },
+    {
+      "start": 99.749,
+      "duration": 0,
+      "text": "and example you can see multiple spaces"
+    },
+    {
+      "start": 99.759,
+      "duration": 0,
+      "text": "and example you can see multiple spaces but when you are returning the reversed"
+    },
+    {
+      "start": 102.149,
+      "duration": 0,
+      "text": "but when you are returning the reversed"
+    },
+    {
+      "start": 102.15899999999999,
+      "duration": 0,
+      "text": "but when you are returning the reversed string you need to have only one space"
+    },
+    {
+      "start": 104.95,
+      "duration": 0,
+      "text": "string you need to have only one space"
+    },
+    {
+      "start": 104.96000000000001,
+      "duration": 0,
+      "text": "string you need to have only one space separated by each word so let's first"
+    },
+    {
+      "start": 107.50999999999999,
+      "duration": 0,
+      "text": "separated by each word so let's first"
+    },
+    {
+      "start": 107.52000000000001,
+      "duration": 0,
+      "text": "separated by each word so let's first understand the approach and then we'll"
+    },
+    {
+      "start": 109.19,
+      "duration": 0,
+      "text": "understand the approach and then we'll"
+    },
+    {
+      "start": 109.2,
+      "duration": 0,
+      "text": "understand the approach and then we'll write our solution first let's take the"
+    },
+    {
+      "start": 110.95,
+      "duration": 0,
+      "text": "write our solution first let's take the"
+    },
+    {
+      "start": 110.96000000000001,
+      "duration": 0,
+      "text": "write our solution first let's take the same example let's say we take the sky"
+    },
+    {
+      "start": 113.99000000000001,
+      "duration": 0,
+      "text": "same example let's say we take the sky"
+    },
+    {
+      "start": 114.0,
+      "duration": 0,
+      "text": "same example let's say we take the sky is blue so in this example itself we'll"
+    },
+    {
+      "start": 116.71000000000001,
+      "duration": 0,
+      "text": "is blue so in this example itself we'll"
+    },
+    {
+      "start": 116.72,
+      "duration": 0,
+      "text": "is blue so in this example itself we'll see all the things we need to cover so"
+    },
+    {
+      "start": 119.03,
+      "duration": 0,
+      "text": "see all the things we need to cover so"
+    },
+    {
+      "start": 119.03999999999999,
+      "duration": 0,
+      "text": "see all the things we need to cover so let's say before the we have some spaces"
+    },
+    {
+      "start": 121.83,
+      "duration": 0,
+      "text": "let's say before the we have some spaces"
+    },
+    {
+      "start": 121.84,
+      "duration": 0,
+      "text": "let's say before the we have some spaces after blue we have some spaces and"
+    },
+    {
+      "start": 124.149,
+      "duration": 0,
+      "text": "after blue we have some spaces and"
+    },
+    {
+      "start": 124.159,
+      "duration": 0,
+      "text": "after blue we have some spaces and between the sky and is we have multiple"
+    },
+    {
+      "start": 126.95,
+      "duration": 0,
+      "text": "between the sky and is we have multiple"
+    },
+    {
+      "start": 126.96,
+      "duration": 0,
+      "text": "between the sky and is we have multiple spaces so this is our string so first we"
+    },
+    {
+      "start": 129.43,
+      "duration": 0,
+      "text": "spaces so this is our string so first we"
+    },
+    {
+      "start": 129.44,
+      "duration": 0,
+      "text": "spaces so this is our string so first we need to separate all the words so we can"
+    },
+    {
+      "start": 131.91,
+      "duration": 0,
+      "text": "need to separate all the words so we can"
+    },
+    {
+      "start": 131.92,
+      "duration": 0,
+      "text": "need to separate all the words so we can take one array for that let's say we are"
+    },
+    {
+      "start": 134.07,
+      "duration": 0,
+      "text": "take one array for that let's say we are"
+    },
+    {
+      "start": 134.08,
+      "duration": 0,
+      "text": "take one array for that let's say we are taking one array that would be words and"
+    },
+    {
+      "start": 136.63,
+      "duration": 0,
+      "text": "taking one array that would be words and"
+    },
+    {
+      "start": 136.64,
+      "duration": 0,
+      "text": "taking one array that would be words and we are going to store all the words in"
+    },
+    {
+      "start": 139.27,
+      "duration": 0,
+      "text": "we are going to store all the words in"
+    },
+    {
+      "start": 139.28,
+      "duration": 0,
+      "text": "we are going to store all the words in that particular array so we can say the"
+    },
+    {
+      "start": 141.75,
+      "duration": 0,
+      "text": "that particular array so we can say the"
+    },
+    {
+      "start": 141.76,
+      "duration": 0,
+      "text": "that particular array so we can say the sky is blue so this is one of the area"
+    },
+    {
+      "start": 144.79,
+      "duration": 0,
+      "text": "sky is blue so this is one of the area"
+    },
+    {
+      "start": 144.8,
+      "duration": 0,
+      "text": "sky is blue so this is one of the area where we are going to store the words"
+    },
+    {
+      "start": 146.949,
+      "duration": 0,
+      "text": "where we are going to store the words"
+    },
+    {
+      "start": 146.959,
+      "duration": 0,
+      "text": "where we are going to store the words and we are going to separate these words"
+    },
+    {
+      "start": 149.11,
+      "duration": 0,
+      "text": "and we are going to separate these words"
+    },
+    {
+      "start": 149.12,
+      "duration": 0,
+      "text": "and we are going to separate these words using the spaces we are going to split"
+    },
+    {
+      "start": 151.75,
+      "duration": 0,
+      "text": "using the spaces we are going to split"
+    },
+    {
+      "start": 151.76,
+      "duration": 0,
+      "text": "using the spaces we are going to split the string with the spaces and we are"
+    },
+    {
+      "start": 153.75,
+      "duration": 0,
+      "text": "the string with the spaces and we are"
+    },
+    {
+      "start": 153.76,
+      "duration": 0,
+      "text": "the string with the spaces and we are going to store all the words in one of"
+    },
+    {
+      "start": 156.07,
+      "duration": 0,
+      "text": "going to store all the words in one of"
+    },
+    {
+      "start": 156.07999999999998,
+      "duration": 0,
+      "text": "going to store all the words in one of the array and then next step will use"
+    },
+    {
+      "start": 158.949,
+      "duration": 0,
+      "text": "the array and then next step will use"
+    },
+    {
+      "start": 158.959,
+      "duration": 0,
+      "text": "the array and then next step will use reverse loop to reverse the array so"
+    },
+    {
+      "start": 161.27,
+      "duration": 0,
+      "text": "reverse loop to reverse the array so"
+    },
+    {
+      "start": 161.28,
+      "duration": 0,
+      "text": "reverse loop to reverse the array so once the array is reversed so that means"
+    },
+    {
+      "start": 163.35,
+      "duration": 0,
+      "text": "once the array is reversed so that means"
+    },
+    {
+      "start": 163.36,
+      "duration": 0,
+      "text": "once the array is reversed so that means we got blue is sky the so once this"
+    },
+    {
+      "start": 167.27,
+      "duration": 0,
+      "text": "we got blue is sky the so once this"
+    },
+    {
+      "start": 167.28,
+      "duration": 0,
+      "text": "we got blue is sky the so once this string is reversed we need to remove"
+    },
+    {
+      "start": 169.43,
+      "duration": 0,
+      "text": "string is reversed we need to remove"
+    },
+    {
+      "start": 169.44,
+      "duration": 0,
+      "text": "string is reversed we need to remove these trailing or the leading spaces so"
+    },
+    {
+      "start": 172.22899999999998,
+      "duration": 0,
+      "text": "these trailing or the leading spaces so"
+    },
+    {
+      "start": 172.239,
+      "duration": 0,
+      "text": "these trailing or the leading spaces so for that we can use our trim function"
+    },
+    {
+      "start": 174.47,
+      "duration": 0,
+      "text": "for that we can use our trim function"
+    },
+    {
+      "start": 174.48,
+      "duration": 0,
+      "text": "for that we can use our trim function there's a trim function in java which"
+    },
+    {
+      "start": 176.79,
+      "duration": 0,
+      "text": "there's a trim function in java which"
+    },
+    {
+      "start": 176.8,
+      "duration": 0,
+      "text": "there's a trim function in java which remove the leading or the trailing"
+    },
+    {
+      "start": 178.63,
+      "duration": 0,
+      "text": "remove the leading or the trailing"
+    },
+    {
+      "start": 178.64,
+      "duration": 0,
+      "text": "remove the leading or the trailing spaces so basically we need to do these"
+    },
+    {
+      "start": 180.949,
+      "duration": 0,
+      "text": "spaces so basically we need to do these"
+    },
+    {
+      "start": 180.959,
+      "duration": 0,
+      "text": "spaces so basically we need to do these three steps after converting string to"
+    },
+    {
+      "start": 183.75,
+      "duration": 0,
+      "text": "three steps after converting string to"
+    },
+    {
+      "start": 183.76,
+      "duration": 0,
+      "text": "three steps after converting string to the string array so now one more"
+    },
+    {
+      "start": 185.67,
+      "duration": 0,
+      "text": "the string array so now one more"
+    },
+    {
+      "start": 185.68,
+      "duration": 0,
+      "text": "the string array so now one more important thing to note here is since we"
+    },
+    {
+      "start": 187.589,
+      "duration": 0,
+      "text": "important thing to note here is since we"
+    },
+    {
+      "start": 187.599,
+      "duration": 0,
+      "text": "important thing to note here is since we have to reverse the array we need"
+    },
+    {
+      "start": 189.91,
+      "duration": 0,
+      "text": "have to reverse the array we need"
+    },
+    {
+      "start": 189.92,
+      "duration": 0,
+      "text": "have to reverse the array we need something to store so that at the end we"
+    },
+    {
+      "start": 192.309,
+      "duration": 0,
+      "text": "something to store so that at the end we"
+    },
+    {
+      "start": 192.319,
+      "duration": 0,
+      "text": "something to store so that at the end we can convert this array to the string so"
+    },
+    {
+      "start": 194.63,
+      "duration": 0,
+      "text": "can convert this array to the string so"
+    },
+    {
+      "start": 194.64,
+      "duration": 0,
+      "text": "can convert this array to the string so for that we are going to use string"
+    },
+    {
+      "start": 196.309,
+      "duration": 0,
+      "text": "for that we are going to use string"
+    },
+    {
+      "start": 196.319,
+      "duration": 0,
+      "text": "for that we are going to use string builder string builder is basically one"
+    },
+    {
+      "start": 198.63,
+      "duration": 0,
+      "text": "builder string builder is basically one"
+    },
+    {
+      "start": 198.64,
+      "duration": 0,
+      "text": "builder string builder is basically one class in java which is used to create"
+    },
+    {
+      "start": 201.19,
+      "duration": 0,
+      "text": "class in java which is used to create"
+    },
+    {
+      "start": 201.2,
+      "duration": 0,
+      "text": "class in java which is used to create mutable strings it is used when you want"
+    },
+    {
+      "start": 203.50900000000001,
+      "duration": 0,
+      "text": "mutable strings it is used when you want"
+    },
+    {
+      "start": 203.519,
+      "duration": 0,
+      "text": "mutable strings it is used when you want to modify a particular string without"
+    },
+    {
+      "start": 205.82999999999998,
+      "duration": 0,
+      "text": "to modify a particular string without"
+    },
+    {
+      "start": 205.84,
+      "duration": 0,
+      "text": "to modify a particular string without creating a new object because as we know"
+    },
+    {
+      "start": 207.99,
+      "duration": 0,
+      "text": "creating a new object because as we know"
+    },
+    {
+      "start": 208.0,
+      "duration": 0,
+      "text": "creating a new object because as we know we can't modify strings so whenever we"
+    },
+    {
+      "start": 210.39,
+      "duration": 0,
+      "text": "we can't modify strings so whenever we"
+    },
+    {
+      "start": 210.4,
+      "duration": 0,
+      "text": "we can't modify strings so whenever we want to modify any string we need to use"
+    },
+    {
+      "start": 212.39,
+      "duration": 0,
+      "text": "want to modify any string we need to use"
+    },
+    {
+      "start": 212.4,
+      "duration": 0,
+      "text": "want to modify any string we need to use string builder for that so let's write"
+    },
+    {
+      "start": 213.99,
+      "duration": 0,
+      "text": "string builder for that so let's write"
+    },
+    {
+      "start": 214.0,
+      "duration": 0,
+      "text": "string builder for that so let's write the solution for it let's write a method"
+    },
+    {
+      "start": 215.91,
+      "duration": 0,
+      "text": "the solution for it let's write a method"
+    },
+    {
+      "start": 215.92000000000002,
+      "duration": 0,
+      "text": "the solution for it let's write a method it will return string we can say reverse"
+    },
+    {
+      "start": 218.63,
+      "duration": 0,
+      "text": "it will return string we can say reverse"
+    },
+    {
+      "start": 218.64,
+      "duration": 0,
+      "text": "it will return string we can say reverse words and the input would be string"
+    },
+    {
+      "start": 225.03,
+      "duration": 0,
+      "text": "and then first step we need to split the"
+    },
+    {
+      "start": 225.04,
+      "duration": 0,
+      "text": "and then first step we need to split the strings to the string array so we can"
+    },
+    {
+      "start": 227.03,
+      "duration": 0,
+      "text": "strings to the string array so we can"
+    },
+    {
+      "start": 227.04,
+      "duration": 0,
+      "text": "strings to the string array so we can take one array that would be we can save"
+    },
+    {
+      "start": 229.589,
+      "duration": 0,
+      "text": "take one array that would be we can save"
+    },
+    {
+      "start": 229.599,
+      "duration": 0,
+      "text": "take one array that would be we can save words because we are splitting the words"
+    },
+    {
+      "start": 231.82999999999998,
+      "duration": 0,
+      "text": "words because we are splitting the words"
+    },
+    {
+      "start": 231.84,
+      "duration": 0,
+      "text": "words because we are splitting the words and we have to split using the split"
+    },
+    {
+      "start": 234.39,
+      "duration": 0,
+      "text": "and we have to split using the split"
+    },
+    {
+      "start": 234.4,
+      "duration": 0,
+      "text": "and we have to split using the split function now we are going to split using"
+    },
+    {
+      "start": 236.47,
+      "duration": 0,
+      "text": "function now we are going to split using"
+    },
+    {
+      "start": 236.48,
+      "duration": 0,
+      "text": "function now we are going to split using spaces so there could be single space"
+    },
+    {
+      "start": 238.39,
+      "duration": 0,
+      "text": "spaces so there could be single space"
+    },
+    {
+      "start": 238.4,
+      "duration": 0,
+      "text": "spaces so there could be single space there could be multiple spaces so we"
+    },
+    {
+      "start": 240.309,
+      "duration": 0,
+      "text": "there could be multiple spaces so we"
+    },
+    {
+      "start": 240.319,
+      "duration": 0,
+      "text": "there could be multiple spaces so we need to use rejects here space plus"
+    },
+    {
+      "start": 243.19,
+      "duration": 0,
+      "text": "need to use rejects here space plus"
+    },
+    {
+      "start": 243.2,
+      "duration": 0,
+      "text": "need to use rejects here space plus space plus means it could be any number"
+    },
+    {
+      "start": 245.589,
+      "duration": 0,
+      "text": "space plus means it could be any number"
+    },
+    {
+      "start": 245.599,
+      "duration": 0,
+      "text": "space plus means it could be any number of spaces and then we have to reverse"
+    },
+    {
+      "start": 248.07,
+      "duration": 0,
+      "text": "of spaces and then we have to reverse"
+    },
+    {
+      "start": 248.08,
+      "duration": 0,
+      "text": "of spaces and then we have to reverse the array so for reversing we are going"
+    },
+    {
+      "start": 249.99,
+      "duration": 0,
+      "text": "the array so for reversing we are going"
+    },
+    {
+      "start": 250.0,
+      "duration": 0,
+      "text": "the array so for reversing we are going to take string builder class sb is"
+    },
+    {
+      "start": 252.55,
+      "duration": 0,
+      "text": "to take string builder class sb is"
+    },
+    {
+      "start": 252.56,
+      "duration": 0,
+      "text": "to take string builder class sb is equals to new string builder"
+    },
+    {
+      "start": 259.749,
+      "duration": 0,
+      "text": "and then simply we can say reverse loop"
+    },
+    {
+      "start": 259.759,
+      "duration": 0,
+      "text": "and then simply we can say reverse loop reverse loop will start from the last"
+    },
+    {
+      "start": 261.83,
+      "duration": 0,
+      "text": "reverse loop will start from the last"
+    },
+    {
+      "start": 261.84,
+      "duration": 0,
+      "text": "reverse loop will start from the last word that would be words dot length"
+    },
+    {
+      "start": 264.07,
+      "duration": 0,
+      "text": "word that would be words dot length"
+    },
+    {
+      "start": 264.08,
+      "duration": 0,
+      "text": "word that would be words dot length minus 1 greater than equals to 0 i minus"
+    },
+    {
+      "start": 267.43,
+      "duration": 0,
+      "text": "minus 1 greater than equals to 0 i minus"
+    },
+    {
+      "start": 267.44,
+      "duration": 0,
+      "text": "minus 1 greater than equals to 0 i minus minus since it is a reverse loop and"
+    },
+    {
+      "start": 269.27,
+      "duration": 0,
+      "text": "minus since it is a reverse loop and"
+    },
+    {
+      "start": 269.28,
+      "duration": 0,
+      "text": "minus since it is a reverse loop and then we need to store the reverse array"
+    },
+    {
+      "start": 271.51,
+      "duration": 0,
+      "text": "then we need to store the reverse array"
+    },
+    {
+      "start": 271.52,
+      "duration": 0,
+      "text": "then we need to store the reverse array in the string builder so it would be sb"
+    },
+    {
+      "start": 274.07,
+      "duration": 0,
+      "text": "in the string builder so it would be sb"
+    },
+    {
+      "start": 274.08,
+      "duration": 0,
+      "text": "in the string builder so it would be sb dot append so append is a function which"
+    },
+    {
+      "start": 276.23,
+      "duration": 0,
+      "text": "dot append so append is a function which"
+    },
+    {
+      "start": 276.24,
+      "duration": 0,
+      "text": "dot append so append is a function which is used for the string builder and it"
+    },
+    {
+      "start": 278.07,
+      "duration": 0,
+      "text": "is used for the string builder and it"
+    },
+    {
+      "start": 278.08,
+      "duration": 0,
+      "text": "is used for the string builder and it would be words of i and after each word"
+    },
+    {
+      "start": 280.79,
+      "duration": 0,
+      "text": "would be words of i and after each word"
+    },
+    {
+      "start": 280.8,
+      "duration": 0,
+      "text": "would be words of i and after each word we need to append one space as well so"
+    },
+    {
+      "start": 283.35,
+      "duration": 0,
+      "text": "we need to append one space as well so"
+    },
+    {
+      "start": 283.36,
+      "duration": 0,
+      "text": "we need to append one space as well so it would be space now we have reversed"
+    },
+    {
+      "start": 285.59000000000003,
+      "duration": 0,
+      "text": "it would be space now we have reversed"
+    },
+    {
+      "start": 285.6,
+      "duration": 0,
+      "text": "it would be space now we have reversed the array in the string builder at last"
+    },
+    {
+      "start": 287.83,
+      "duration": 0,
+      "text": "the array in the string builder at last"
+    },
+    {
+      "start": 287.84000000000003,
+      "duration": 0,
+      "text": "the array in the string builder at last since we want to return the result in"
+    },
+    {
+      "start": 290.23,
+      "duration": 0,
+      "text": "since we want to return the result in"
+    },
+    {
+      "start": 290.24,
+      "duration": 0,
+      "text": "since we want to return the result in string instead of array so we need to"
+    },
+    {
+      "start": 292.23,
+      "duration": 0,
+      "text": "string instead of array so we need to"
+    },
+    {
+      "start": 292.24,
+      "duration": 0,
+      "text": "string instead of array so we need to convert string builder to string it"
+    },
+    {
+      "start": 294.39,
+      "duration": 0,
+      "text": "convert string builder to string it"
+    },
+    {
+      "start": 294.4,
+      "duration": 0,
+      "text": "convert string builder to string it would be sb dot 2 string and also"
+    },
+    {
+      "start": 297.03,
+      "duration": 0,
+      "text": "would be sb dot 2 string and also"
+    },
+    {
+      "start": 297.04,
+      "duration": 0,
+      "text": "would be sb dot 2 string and also remember we have to remove the leading"
+    },
+    {
+      "start": 299.27,
+      "duration": 0,
+      "text": "remember we have to remove the leading"
+    },
+    {
+      "start": 299.28,
+      "duration": 0,
+      "text": "remember we have to remove the leading and the trailing spaces so at last we"
+    },
+    {
+      "start": 301.43,
+      "duration": 0,
+      "text": "and the trailing spaces so at last we"
+    },
+    {
+      "start": 301.44,
+      "duration": 0,
+      "text": "and the trailing spaces so at last we can use our trim function to do that now"
+    },
+    {
+      "start": 304.23,
+      "duration": 0,
+      "text": "can use our trim function to do that now"
+    },
+    {
+      "start": 304.24,
+      "duration": 0,
+      "text": "can use our trim function to do that now in the main function we can call this"
+    },
+    {
+      "start": 306.15,
+      "duration": 0,
+      "text": "in the main function we can call this"
+    },
+    {
+      "start": 306.16,
+      "duration": 0,
+      "text": "in the main function we can call this method reverse words and let's test the"
+    },
+    {
+      "start": 308.95,
+      "duration": 0,
+      "text": "method reverse words and let's test the"
+    },
+    {
+      "start": 308.96,
+      "duration": 0,
+      "text": "method reverse words and let's test the same example so the first example was"
+    },
+    {
+      "start": 311.27,
+      "duration": 0,
+      "text": "same example so the first example was"
+    },
+    {
+      "start": 311.28,
+      "duration": 0,
+      "text": "same example so the first example was the sky is blue and let's write our"
+    },
+    {
+      "start": 313.43,
+      "duration": 0,
+      "text": "the sky is blue and let's write our"
+    },
+    {
+      "start": 313.44,
+      "duration": 0,
+      "text": "the sky is blue and let's write our print statement to see the results in"
+    },
+    {
+      "start": 315.189,
+      "duration": 0,
+      "text": "print statement to see the results in"
+    },
+    {
+      "start": 315.199,
+      "duration": 0,
+      "text": "print statement to see the results in the output"
+    },
+    {
+      "start": 316.83,
+      "duration": 0,
+      "text": "the output"
+    },
+    {
+      "start": 316.84,
+      "duration": 0,
+      "text": "the output system.out.println let's run the program"
+    },
+    {
+      "start": 318.79,
+      "duration": 0,
+      "text": "system.out.println let's run the program"
+    },
+    {
+      "start": 318.8,
+      "duration": 0,
+      "text": "system.out.println let's run the program and see the output we can see in the"
+    },
+    {
+      "start": 320.71,
+      "duration": 0,
+      "text": "and see the output we can see in the"
+    },
+    {
+      "start": 320.72,
+      "duration": 0,
+      "text": "and see the output we can see in the output blue is skyda so it has been"
+    },
+    {
+      "start": 323.43,
+      "duration": 0,
+      "text": "output blue is skyda so it has been"
+    },
+    {
+      "start": 323.44,
+      "duration": 0,
+      "text": "output blue is skyda so it has been reversed let's test the other examples"
+    },
+    {
+      "start": 325.59,
+      "duration": 0,
+      "text": "reversed let's test the other examples"
+    },
+    {
+      "start": 325.6,
+      "duration": 0,
+      "text": "reversed let's test the other examples as well the next example is hello world"
+    },
+    {
+      "start": 327.909,
+      "duration": 0,
+      "text": "as well the next example is hello world"
+    },
+    {
+      "start": 327.919,
+      "duration": 0,
+      "text": "as well the next example is hello world with the leading and the trailing spaces"
+    },
+    {
+      "start": 330.07,
+      "duration": 0,
+      "text": "with the leading and the trailing spaces"
+    },
+    {
+      "start": 330.08,
+      "duration": 0,
+      "text": "with the leading and the trailing spaces we can just change the out input here"
+    },
+    {
+      "start": 332.39,
+      "duration": 0,
+      "text": "we can just change the out input here"
+    },
+    {
+      "start": 332.4,
+      "duration": 0,
+      "text": "we can just change the out input here let's run the program and see the output"
+    },
+    {
+      "start": 334.23,
+      "duration": 0,
+      "text": "let's run the program and see the output"
+    },
+    {
+      "start": 334.24,
+      "duration": 0,
+      "text": "let's run the program and see the output world hello you can see here the leading"
+    },
+    {
+      "start": 336.31,
+      "duration": 0,
+      "text": "world hello you can see here the leading"
+    },
+    {
+      "start": 336.32,
+      "duration": 0,
+      "text": "world hello you can see here the leading and the trailing spaces has been removed"
+    },
+    {
+      "start": 338.31,
+      "duration": 0,
+      "text": "and the trailing spaces has been removed"
+    },
+    {
+      "start": 338.32,
+      "duration": 0,
+      "text": "and the trailing spaces has been removed because we have used trim function and"
+    },
+    {
+      "start": 340.31,
+      "duration": 0,
+      "text": "because we have used trim function and"
+    },
+    {
+      "start": 340.32,
+      "duration": 0,
+      "text": "because we have used trim function and the last input is a good example because"
+    },
+    {
+      "start": 343.27,
+      "duration": 0,
+      "text": "the last input is a good example because"
+    },
+    {
+      "start": 343.28,
+      "duration": 0,
+      "text": "the last input is a good example because there has been multiple spaces between"
+    },
+    {
+      "start": 345.59000000000003,
+      "duration": 0,
+      "text": "there has been multiple spaces between"
+    },
+    {
+      "start": 345.6,
+      "duration": 0,
+      "text": "there has been multiple spaces between good and example we can change our input"
+    },
+    {
+      "start": 347.99,
+      "duration": 0,
+      "text": "good and example we can change our input"
+    },
+    {
+      "start": 348.0,
+      "duration": 0,
+      "text": "good and example we can change our input here a good example let's run the"
+    },
+    {
+      "start": 350.07,
+      "duration": 0,
+      "text": "here a good example let's run the"
+    },
+    {
+      "start": 350.08,
+      "duration": 0,
+      "text": "here a good example let's run the program and see the output example good"
+    },
+    {
+      "start": 352.23,
+      "duration": 0,
+      "text": "program and see the output example good"
+    },
+    {
+      "start": 352.24,
+      "duration": 0,
+      "text": "program and see the output example good a so you can see here the multiple"
+    },
+    {
+      "start": 353.99,
+      "duration": 0,
+      "text": "a so you can see here the multiple"
+    },
+    {
+      "start": 354.0,
+      "duration": 0,
+      "text": "a so you can see here the multiple spaces has been removed i hope you"
+    },
+    {
+      "start": 355.909,
+      "duration": 0,
+      "text": "spaces has been removed i hope you"
+    },
+    {
+      "start": 355.919,
+      "duration": 0,
+      "text": "spaces has been removed i hope you understood the solution if you have any"
+    },
+    {
+      "start": 357.67,
+      "duration": 0,
+      "text": "understood the solution if you have any"
+    },
+    {
+      "start": 357.68,
+      "duration": 0,
+      "text": "understood the solution if you have any questions or any doubts please let me"
+    },
+    {
+      "start": 359.35,
+      "duration": 0,
+      "text": "questions or any doubts please let me"
+    },
+    {
+      "start": 359.36,
+      "duration": 0,
+      "text": "questions or any doubts please let me know in the comment section please don't"
+    },
+    {
+      "start": 360.87,
+      "duration": 0,
+      "text": "know in the comment section please don't"
+    },
+    {
+      "start": 360.88,
+      "duration": 0,
+      "text": "know in the comment section please don't forget to like share and subscribe our"
+    },
+    {
+      "start": 362.55,
+      "duration": 0,
+      "text": "forget to like share and subscribe our"
+    },
+    {
+      "start": 362.56,
+      "duration": 0,
+      "text": "forget to like share and subscribe our channel and stay tuned for more such"
+    },
+    {
+      "start": 364.469,
+      "duration": 0,
+      "text": "channel and stay tuned for more such"
+    },
+    {
+      "start": 364.479,
+      "duration": 0,
+      "text": "channel and stay tuned for more such videos please provide your feedback in"
+    },
+    {
+      "start": 366.15,
+      "duration": 0,
+      "text": "videos please provide your feedback in"
+    },
+    {
+      "start": 366.16,
+      "duration": 0,
+      "text": "videos please provide your feedback in the comment section thank you"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:23.723890",
+  "transcript_source": "yt-dlp-auto"
+}

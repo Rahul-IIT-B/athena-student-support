@@ -1,0 +1,3942 @@
+{
+  "video_id": "qYlHrAKJfyA",
+  "title": "Simplify Path - Stack - Leetcode 71 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=qYlHrAKJfyA",
+  "duration": 767.0,
+  "transcript": "everyone welcome back and let's write everyone welcome back and let's write some more neat code today so today let's some more neat code today so today let's some more neat code today so today let's look at another problem a medium one look at another problem a medium one look at another problem a medium one simplify path so we're given a path like simplify path so we're given a path like simplify path so we're given a path like the path to a directory or something or the path to a directory or something or the path to a directory or something or a file like on your computer a file like on your computer a file like on your computer and so it's an absolute path it's and so it's an absolute path it's and so it's an absolute path it's guaranteed to be an guaranteed to be an guaranteed to be an absolute path right and you might absolute path right and you might absolute path right and you might remember an absolute path is one that remember an absolute path is one that remember an absolute path is one that starts starts starts from the root directory right that's from the root directory right that's from the root directory right that's what they're telling us it's always what they're telling us it's always what they're telling us it's always going to start from the root directory going to start from the root directory going to start from the root directory and all we're trying to do is convert it and all we're trying to do is convert it and all we're trying to do is convert it or to or to or to simplify it right we're trying to reduce simplify it right we're trying to reduce simplify it right we're trying to reduce it to its it to its it to its most simplified form and why would we most simplified form and why would we most simplified form and why would we want to reduce it well want to reduce it well want to reduce it well you might remember from using a file you might remember from using a file you might remember from using a file system that system that system that the dot operator or the period refers to the dot operator or the period refers to the dot operator or the period refers to the the the current directory you're in right so current directory you're in right so current directory you're in right so that's kind of that's kind of that's kind of it can be redundant sometimes and so it can be redundant sometimes and so it can be redundant sometimes and so we're going to be reducing that we're going to be reducing that we're going to be reducing that and it'll probably make more sense when and it'll probably make more sense when and it'll probably make more sense when we look at some examples we look at some examples we look at some examples and you might also remember that the and you might also remember that the and you might also remember that the double dot will take you double dot will take you double dot will take you up one directory so outside of the up one directory so outside of the up one directory so outside of the current directory that you're in right current directory that you're in right current directory that you're in right so so so that can also be reduced and so the last that can also be reduced and so the last that can also be reduced and so the last thing that we're able to reduce is thing that we're able to reduce is thing that we're able to reduce is multiple consecutive slashes so multiple consecutive slashes so multiple consecutive slashes so if you had two slashes in a row you were if you had two slashes in a row you were if you had two slashes in a row you were going to be reducing that to a single going to be reducing that to a single going to be reducing that to a single slash right you can't really have slash right you can't really have slash right you can't really have multiple slashes in a row multiple slashes in a row multiple slashes in a row that's really it so we have only three that's really it so we have only three that's really it so we have only three things to worry about things to worry about things to worry about everything else that comes in between everything else that comes in between everything else that comes in between slashes are going to be slashes are going to be slashes are going to be file names even if we get a file named file names even if we get a file named file names even if we get a file named dot dot dot right that's going to be dot dot dot right that's going to be dot dot dot right that's going to be treated as a file name treated as a file name treated as a file name abc is going to be a file name x y z abc is going to be a file name x y z abc is going to be a file name x y z whatever you want whatever you want whatever you want is going to be a file name and over here is going to be a file name and over here is going to be a file name and over here they just give us some they just give us some they just give us some details about the simplified path it's details about the simplified path it's details about the simplified path it's always going to start with a slash always going to start with a slash always going to start with a slash any two directories are going to be any two directories are going to be any two directories are going to be separated by a single slash separated by a single slash separated by a single slash the path does not end with a trailing the path does not end with a trailing the path does not end with a trailing slash so that's also something we can slash so that's also something we can slash so that's also something we can reduce reduce reduce and the last thing they tell us is that and the last thing they tell us is that and the last thing they tell us is that we do not contain we do not contain we do not contain any dot or double dot base because we any dot or double dot base because we any dot or double dot base because we can reduce these and i'm going to show can reduce these and i'm going to show can reduce these and i'm going to show you how to do that right now you how to do that right now you how to do that right now so let's say that this was our input so let's say that this was our input so let's say that this was our input string string string you can see we have the root slash right you can see we have the root slash right you can see we have the root slash right the root the root the root then we get a dot dot then we get then we get a dot dot then we get then we get a dot dot then we get another file named abc another file named abc another file named abc then we get a double slash right you can then we get a double slash right you can then we get a double slash right you can see the double slash over here see the double slash over here see the double slash over here and in between that we have another file and in between that we have another file and in between that we have another file which is which is which is the current directory it's just a dot the current directory it's just a dot the current directory it's just a dot and and and last you have another file or directory last you have another file or directory last you have another file or directory and then it ends with a slash so we want and then it ends with a slash so we want and then it ends with a slash so we want to reduce this how are we going to to reduce this how are we going to to reduce this how are we going to reduce it reduce it reduce it so quickly before we actually start so quickly before we actually start so quickly before we actually start translating translating translating the input to the simplified path let's the input to the simplified path let's the input to the simplified path let's just quickly go over what this means so just quickly go over what this means so just quickly go over what this means so let's say we have a file let's say we have a file let's say we have a file abc we continue our path and then we do abc we continue our path and then we do abc we continue our path and then we do the double the double the double dot operator how can we simplify dot operator how can we simplify dot operator how can we simplify this path well as you know the double this path well as you know the double this path well as you know the double dot operator just tells us to go dot operator just tells us to go dot operator just tells us to go out one directory what does out one out one directory what does out one out one directory what does out one directory mean well directory mean well directory mean well we start at the root path right then we start at the root path right then we start at the root path right then we're we're we're in abc assume it's a directory right in abc assume it's a directory right in abc assume it's a directory right inside of abc inside of abc inside of abc then we perform the double dot meaning then we perform the double dot meaning then we perform the double dot meaning we want to go we want to go we want to go outside of abc we want to pop outside of abc we want to pop outside of abc we want to pop a b c from our stack right that's how a b c from our stack right that's how a b c from our stack right that's how we're going to actually be solving this we're going to actually be solving this we're going to actually be solving this problem problem problem what i'm saying is that once we what i'm saying is that once we what i'm saying is that once we encounter this double dot operator what encounter this double dot operator what encounter this double dot operator what that's going to tell us is that's going to tell us is that's going to tell us is in the simplified path right that's what in the simplified path right that's what in the simplified path right that's what we're we're we're doing over here is we're not going to doing over here is we're not going to doing over here is we're not going to include include include this double dot in the simplified path this double dot in the simplified path this double dot in the simplified path so we can cross so we can cross so we can cross it out also the double dot is going to it out also the double dot is going to it out also the double dot is going to indicate to us that we can indicate to us that we can indicate to us that we can pop one more directory so we're also pop one more directory so we're also pop one more directory so we're also not going to include the abc in the path not going to include the abc in the path not going to include the abc in the path so ultimately when we take this string so ultimately when we take this string so ultimately when we take this string and then we translate it what we're and then we translate it what we're and then we translate it what we're going to get is just a single going to get is just a single going to get is just a single root directory right because we're going root directory right because we're going root directory right because we're going outside of outside of outside of the directory that we're in now very the directory that we're in now very the directory that we're in now very quickly quickly quickly if we had a single dot operator it would if we had a single dot operator it would if we had a single dot operator it would be slightly different be slightly different be slightly different single dots are always just going to be single dots are always just going to be single dots are always just going to be ignored they tell us we're in the ignored they tell us we're in the ignored they tell us we're in the current working directory right so we current working directory right so we current working directory right so we we start we're inside abc then from we start we're inside abc then from we start we're inside abc then from inside abc we do this inside abc we do this inside abc we do this operation right meaning we just stay operation right meaning we just stay operation right meaning we just stay where we are we're not moving anywhere where we are we're not moving anywhere where we are we're not moving anywhere so i'm going to handle this by just so i'm going to handle this by just so i'm going to handle this by just ignoring the dots so when we make our ignoring the dots so when we make our ignoring the dots so when we make our simplified path simplified path simplified path we're going to have a b c we're not we're going to have a b c we're not we're going to have a b c we're not going to have a trailing slash going to have a trailing slash going to have a trailing slash but that's all we're going to have we're but that's all we're going to have we're but that's all we're going to have we're not going to include that dot not going to include that dot not going to include that dot anywhere so with that being said we can anywhere so with that being said we can anywhere so with that being said we can start reading the input how we're gonna start reading the input how we're gonna start reading the input how we're gonna handle this problem handle this problem handle this problem is by reading the input from is by reading the input from is by reading the input from left to right character by character left to right character by character left to right character by character right so we're gonna start at the right so we're gonna start at the right so we're gonna start at the initial uh root directory right the initial uh root directory right the initial uh root directory right the slash we can take that at it slash we can take that at it slash we can take that at it now we get a double dot that tells us we now we get a double dot that tells us we now we get a double dot that tells us we can go can go can go out one directory but right now we are out one directory but right now we are out one directory but right now we are inside the root directory is it possible inside the root directory is it possible inside the root directory is it possible for us to go for us to go for us to go outside of the root directory no so outside of the root directory no so outside of the root directory no so we're not actually we're not actually we're not actually popping anything in this case we're just popping anything in this case we're just popping anything in this case we're just gonna be ignoring gonna be ignoring gonna be ignoring this double dot we're not gonna include this double dot we're not gonna include this double dot we're not gonna include it so that file is not included it so that file is not included it so that file is not included now we get to another slash right now we get to another slash right now we get to another slash right but we don't want to have multiple but we don't want to have multiple but we don't want to have multiple consecutive slashes it doesn't make consecutive slashes it doesn't make consecutive slashes it doesn't make sense so we're going to also ignore this sense so we're going to also ignore this sense so we're going to also ignore this slash we're not going to add it slash we're not going to add it slash we're not going to add it but now we get to an actual directory but now we get to an actual directory but now we get to an actual directory abc abc abc we can take that and add it to our we can take that and add it to our we can take that and add it to our simplified path next we simplified path next we simplified path next we get to a slash we can take one slash and get to a slash we can take one slash and get to a slash we can take one slash and add it but we don't want to add this add it but we don't want to add this add it but we don't want to add this second slash we don't want to have second slash we don't want to have second slash we don't want to have consecutive slashes so we're just gonna consecutive slashes so we're just gonna consecutive slashes so we're just gonna cross that one out next though we get to cross that one out next though we get to cross that one out next though we get to a a a dot directory remember how we're going dot directory remember how we're going dot directory remember how we're going to be handling these we're not going to to be handling these we're not going to to be handling these we're not going to be adding them to the simplified path be adding them to the simplified path be adding them to the simplified path we're just going to be ignoring them we're just going to be ignoring them we're just going to be ignoring them great we can ignore it next we get to great we can ignore it next we get to great we can ignore it next we get to another slash we don't want multiple another slash we don't want multiple another slash we don't want multiple consecutive slashes consecutive slashes consecutive slashes so get rid of that now we get to another so get rid of that now we get to another so get rid of that now we get to another actual file actual file actual file def great we can add it to the def great we can add it to the def great we can add it to the simplified path simplified path simplified path and last character in the input is and last character in the input is and last character in the input is another slash we know that another slash we know that another slash we know that in the simplified path we don't want it in the simplified path we don't want it in the simplified path we don't want it to end with a slash to end with a slash to end with a slash so we can leave this as it is this is so we can leave this as it is this is so we can leave this as it is this is our result our result our result this is our simplified path by the way this is our simplified path by the way this is our simplified path by the way the the the time and memory complexity so the time time and memory complexity so the time time and memory complexity so the time and memory complexity is going to be and memory complexity is going to be and memory complexity is going to be overall big o n because we're just overall big o n because we're just overall big o n because we're just having to scan through the entire input having to scan through the entire input having to scan through the entire input string right that's string right that's string right that's big o n time because the size of that big o n time because the size of that big o n time because the size of that string is going to be n let's say string is going to be n let's say string is going to be n let's say also we are going to technically need also we are going to technically need also we are going to technically need some memory to some memory to some memory to create the simplified list so that's create the simplified list so that's create the simplified list so that's also going to take memory but i'm also going to take memory but i'm also going to take memory but i'm also going to be using a data structure also going to be using a data structure also going to be using a data structure in this problem that i didn't mention in this problem that i didn't mention in this problem that i didn't mention yet yet yet we're going to be using a stack why are we're going to be using a stack why are we're going to be using a stack why are we using we using we using a stack for this problem the main a stack for this problem the main a stack for this problem the main reason is because of the double reason is because of the double reason is because of the double dot operator right this double dot is dot operator right this double dot is dot operator right this double dot is the reason okay so let me just show you the reason okay so let me just show you the reason okay so let me just show you a quick example of why we're going to a quick example of why we're going to a quick example of why we're going to use a stack and then i'm going to jump use a stack and then i'm going to jump use a stack and then i'm going to jump into the actual coding solution into the actual coding solution into the actual coding solution let's say we were reading our input let's say we were reading our input let's say we were reading our input string right let's say this was our string right let's say this was our string right let's say this was our input input input string and we're reading we take the a string and we're reading we take the a string and we're reading we take the a we add it to our stack we take the b we add it to our stack we take the b we add it to our stack we take the b we add it to our stack we take the c and we add it to our stack we take the c and we add it to our stack we take the c and we add it to our stack so we add it to our stack so we add it to our stack so far we're doing good right but now we far we're doing good right but now we far we're doing good right but now we get a get a get a double dot what does the double dot tell double dot what does the double dot tell double dot what does the double dot tell us it tells us that we're going to us it tells us that we're going to us it tells us that we're going to remove remove remove the previous file or directory or the previous file or directory or the previous file or directory or whatever whatever whatever from our simplified path right we're not from our simplified path right we're not from our simplified path right we're not going to be including that in this going to be including that in this going to be including that in this simplified path so simplified path so simplified path so really what we're going to be doing in really what we're going to be doing in really what we're going to be doing in our code is we're going to take this our code is we're going to take this our code is we're going to take this double dot double dot double dot translate it into a pop function translate it into a pop function translate it into a pop function call for our stack what is the pop going call for our stack what is the pop going call for our stack what is the pop going to do to do to do in this case well it's going to take the in this case well it's going to take the in this case well it's going to take the most recently added element the c most recently added element the c most recently added element the c and remove it from our stack now we have and remove it from our stack now we have and remove it from our stack now we have another another another double dot operator what are we going to double dot operator what are we going to double dot operator what are we going to do once again do once again do once again we're going to call pop on our stack we're going to call pop on our stack we're going to call pop on our stack remove the most recently added value remove the most recently added value remove the most recently added value right right right so this is why a stack is going to be so this is why a stack is going to be so this is why a stack is going to be useful for us because we're going to be useful for us because we're going to be useful for us because we're going to be removing potentially the most recent removing potentially the most recent removing potentially the most recent element that we added and we're also element that we added and we're also element that we added and we're also potentially going to be doing it potentially going to be doing it potentially going to be doing it multiple times multiple times multiple times right like we see here we have multiple right like we see here we have multiple right like we see here we have multiple double dot operators double dot operators double dot operators so that's how we're actually going to be so that's how we're actually going to be so that's how we're actually going to be solving this problem now it'll make even solving this problem now it'll make even solving this problem now it'll make even more sense when i show you the code for more sense when i show you the code for more sense when i show you the code for this solution this solution this solution so as i said we are going to use a stack so as i said we are going to use a stack so as i said we are going to use a stack data structure data structure data structure so let's do that we're also going to so let's do that we're also going to so let's do that we're also going to have a variable current so have a variable current so have a variable current so this is going to tell us the current this is going to tell us the current this is going to tell us the current file or path file or path file or path that we are building or looking at that we are building or looking at that we are building or looking at because we know because we know because we know it could have multiple characters in it it could have multiple characters in it it could have multiple characters in it basically this curve is going to store basically this curve is going to store basically this curve is going to store every it's going to be storing the most every it's going to be storing the most every it's going to be storing the most recent file or directory recent file or directory recent file or directory uh before a slash shows up so we're uh before a slash shows up so we're uh before a slash shows up so we're gonna go through gonna go through gonna go through every single character in the input path every single character in the input path every single character in the input path that was given to us that was given to us that was given to us plus one last ending slash i'm gonna add plus one last ending slash i'm gonna add plus one last ending slash i'm gonna add a trailing slash to this problem a trailing slash to this problem a trailing slash to this problem uh to this input string path just uh to this input string path just uh to this input string path just because it's going to make our code work because it's going to make our code work because it's going to make our code work out easier out easier out easier so we're we're checking if c is so we're we're checking if c is so we're we're checking if c is equal to the slash that's going to be a equal to the slash that's going to be a equal to the slash that's going to be a special case special case special case basically for us right and the else case basically for us right and the else case basically for us right and the else case is that if it's not a slash so if it's is that if it's not a slash so if it's is that if it's not a slash so if it's any other character any other character any other character this is the easy case for us if we get a this is the easy case for us if we get a this is the easy case for us if we get a character that is not a slash what are character that is not a slash what are character that is not a slash what are we gonna do we're simply gonna take that we gonna do we're simply gonna take that we gonna do we're simply gonna take that character character character add it to our current file that we're add it to our current file that we're add it to our current file that we're looking at right so looking at right so looking at right so this is all we're doing we're just this is all we're doing we're just this is all we're doing we're just building whatever that file name building whatever that file name building whatever that file name happens to be now once we actually reach happens to be now once we actually reach happens to be now once we actually reach a slash a slash a slash there are a couple cases that we have to there are a couple cases that we have to there are a couple cases that we have to handle as we handle as we handle as we know one of the cases is that what if know one of the cases is that what if know one of the cases is that what if the the the current file that we have built so far current file that we have built so far current file that we have built so far is equal to double dot is equal to double dot is equal to double dot basically we reached a slash and what if basically we reached a slash and what if basically we reached a slash and what if that current that current that current file that we've been building so far file that we've been building so far file that we've been building so far happens to be a double slash happens to be a double slash happens to be a double slash what are we going to do in that case what are we going to do in that case what are we going to do in that case well we're going to pop well we're going to pop well we're going to pop from our stack right simple as that it's from our stack right simple as that it's from our stack right simple as that it's very easy all we have to do is pop very easy all we have to do is pop very easy all we have to do is pop from our stack but we can only do that from our stack but we can only do that from our stack but we can only do that if the stack is non-empty so i'm just if the stack is non-empty so i'm just if the stack is non-empty so i'm just going to add that quick going to add that quick going to add that quick condition here if stack is non-empty condition here if stack is non-empty condition here if stack is non-empty then we're gonna pop from it then we're gonna pop from it then we're gonna pop from it right that's one case now we also know right that's one case now we also know right that's one case now we also know that there are a couple other cases that there are a couple other cases that there are a couple other cases what if and one other case is what if and one other case is what if and one other case is if current does not equal if current does not equal if current does not equal empty right if it's not empty because empty right if it's not empty because empty right if it's not empty because remember we could have multiple remember we could have multiple remember we could have multiple consecutive slashes consecutive slashes consecutive slashes which would cause us to have a current which would cause us to have a current which would cause us to have a current string that is empty and string that is empty and string that is empty and if current does not equal that if current does not equal that if current does not equal that dot operator if this is the case current dot operator if this is the case current dot operator if this is the case current is not empty is not empty is not empty and it's not the dot operator then we and it's not the dot operator then we and it's not the dot operator then we can take can take can take this file this current file and this file this current file and this file this current file and add it to our stack and basically once add it to our stack and basically once add it to our stack and basically once we've done this right we're basically we've done this right we're basically we've done this right we're basically updating the stack we're either adding a updating the stack we're either adding a updating the stack we're either adding a file to our stack file to our stack file to our stack or we're removing a file from our stack or we're removing a file from our stack or we're removing a file from our stack right and once we've done that then we right and once we've done that then we right and once we've done that then we can can can reset the file basically we can reset reset the file basically we can reset reset the file basically we can reset our current variable reset it to be our current variable reset it to be our current variable reset it to be an empty string so this might look a an empty string so this might look a an empty string so this might look a little complicated but really all we're little complicated but really all we're little complicated but really all we're doing is going character by character doing is going character by character doing is going character by character building a file path building a file path building a file path and then once we reach a slash character and then once we reach a slash character and then once we reach a slash character then we're actually then we're actually then we're actually adding that file or popping a file from adding that file or popping a file from adding that file or popping a file from our stack remember we actually want to our stack remember we actually want to our stack remember we actually want to ultimately build a simplified path ultimately build a simplified path ultimately build a simplified path right we haven't done that we have our right we haven't done that we have our right we haven't done that we have our stack but we haven't stack but we haven't stack but we haven't right the stack right now all it really right the stack right now all it really right the stack right now all it really contains is the files right this is what contains is the files right this is what contains is the files right this is what our stack potentially looks right right our stack potentially looks right right our stack potentially looks right right abc and maybe d e f right there's no abc and maybe d e f right there's no abc and maybe d e f right there's no slashes anywhere to be found here so slashes anywhere to be found here so slashes anywhere to be found here so what am i gonna do to actually build what am i gonna do to actually build what am i gonna do to actually build that simplified path that simplified path that simplified path i'm gonna take i'm basically gonna join i'm gonna take i'm basically gonna join i'm gonna take i'm basically gonna join these strings together so i can do that these strings together so i can do that these strings together so i can do that join join join every string in our stack with the every string in our stack with the every string in our stack with the delimiter which is the slash so it's delimiter which is the slash so it's delimiter which is the slash so it's basically going to take these strings basically going to take these strings basically going to take these strings put a slash in between them i also want put a slash in between them i also want put a slash in between them i also want to to to start our string with a slash so i'm start our string with a slash so i'm start our string with a slash so i'm going to say slash going to say slash going to say slash plus that right this is going to make plus that right this is going to make plus that right this is going to make sure that there's a slash at the sure that there's a slash at the sure that there's a slash at the beginning beginning beginning this is going to put a slash in between this is going to put a slash in between this is going to put a slash in between these these these and then all that's left for us to do is and then all that's left for us to do is and then all that's left for us to do is return this value return this value return this value and that's actually the entire code it and that's actually the entire code it and that's actually the entire code it is a little tricky but once you realize is a little tricky but once you realize is a little tricky but once you realize that the stack that the stack that the stack is going to be helpful for us in dealing is going to be helpful for us in dealing is going to be helpful for us in dealing with this double dot with this double dot with this double dot operator and you kind of the the main operator and you kind of the the main operator and you kind of the the main trick trick trick i used was building the current file and i used was building the current file and i used was building the current file and then adding only the file to our stack then adding only the file to our stack then adding only the file to our stack we're not adding any slashes we're not adding any slashes we're not adding any slashes that makes things easier for us so those that makes things easier for us so those that makes things easier for us so those are like the tricks i think are like the tricks i think are like the tricks i think generally though this problem there's generally though this problem there's generally though this problem there's nothing super nothing super nothing super fancy that we're doing so hopefully this fancy that we're doing so hopefully this fancy that we're doing so hopefully this video is helpful for you video is helpful for you video is helpful for you if it was please like and subscribe it if it was please like and subscribe it if it was please like and subscribe it supports the channel a lot supports the channel a lot supports the channel a lot and i'll hopefully see you pretty soon and i'll hopefully see you pretty soon and i'll hopefully see you pretty soon thanks for watching",
+  "segments": [
+    {
+      "start": 1.75,
+      "duration": 0,
+      "text": "everyone welcome back and let's write"
+    },
+    {
+      "start": 1.76,
+      "duration": 0,
+      "text": "everyone welcome back and let's write some more neat code today so today let's"
+    },
+    {
+      "start": 3.75,
+      "duration": 0,
+      "text": "some more neat code today so today let's"
+    },
+    {
+      "start": 3.76,
+      "duration": 0,
+      "text": "some more neat code today so today let's look at another problem a medium one"
+    },
+    {
+      "start": 6.23,
+      "duration": 0,
+      "text": "look at another problem a medium one"
+    },
+    {
+      "start": 6.24,
+      "duration": 0,
+      "text": "look at another problem a medium one simplify path so we're given a path like"
+    },
+    {
+      "start": 9.11,
+      "duration": 0,
+      "text": "simplify path so we're given a path like"
+    },
+    {
+      "start": 9.12,
+      "duration": 0,
+      "text": "simplify path so we're given a path like the path to a directory or something or"
+    },
+    {
+      "start": 11.509,
+      "duration": 0,
+      "text": "the path to a directory or something or"
+    },
+    {
+      "start": 11.519,
+      "duration": 0,
+      "text": "the path to a directory or something or a file like on your computer"
+    },
+    {
+      "start": 13.749,
+      "duration": 0,
+      "text": "a file like on your computer"
+    },
+    {
+      "start": 13.759,
+      "duration": 0,
+      "text": "a file like on your computer and so it's an absolute path it's"
+    },
+    {
+      "start": 15.99,
+      "duration": 0,
+      "text": "and so it's an absolute path it's"
+    },
+    {
+      "start": 16.0,
+      "duration": 0,
+      "text": "and so it's an absolute path it's guaranteed to be an"
+    },
+    {
+      "start": 16.95,
+      "duration": 0,
+      "text": "guaranteed to be an"
+    },
+    {
+      "start": 16.96,
+      "duration": 0,
+      "text": "guaranteed to be an absolute path right and you might"
+    },
+    {
+      "start": 18.31,
+      "duration": 0,
+      "text": "absolute path right and you might"
+    },
+    {
+      "start": 18.32,
+      "duration": 0,
+      "text": "absolute path right and you might remember an absolute path is one that"
+    },
+    {
+      "start": 20.23,
+      "duration": 0,
+      "text": "remember an absolute path is one that"
+    },
+    {
+      "start": 20.24,
+      "duration": 0,
+      "text": "remember an absolute path is one that starts"
+    },
+    {
+      "start": 20.79,
+      "duration": 0,
+      "text": "starts"
+    },
+    {
+      "start": 20.8,
+      "duration": 0,
+      "text": "starts from the root directory right that's"
+    },
+    {
+      "start": 23.109,
+      "duration": 0,
+      "text": "from the root directory right that's"
+    },
+    {
+      "start": 23.119,
+      "duration": 0,
+      "text": "from the root directory right that's what they're telling us it's always"
+    },
+    {
+      "start": 24.31,
+      "duration": 0,
+      "text": "what they're telling us it's always"
+    },
+    {
+      "start": 24.32,
+      "duration": 0,
+      "text": "what they're telling us it's always going to start from the root directory"
+    },
+    {
+      "start": 26.63,
+      "duration": 0,
+      "text": "going to start from the root directory"
+    },
+    {
+      "start": 26.64,
+      "duration": 0,
+      "text": "going to start from the root directory and all we're trying to do is convert it"
+    },
+    {
+      "start": 29.189,
+      "duration": 0,
+      "text": "and all we're trying to do is convert it"
+    },
+    {
+      "start": 29.199,
+      "duration": 0,
+      "text": "and all we're trying to do is convert it or to"
+    },
+    {
+      "start": 29.99,
+      "duration": 0,
+      "text": "or to"
+    },
+    {
+      "start": 30.0,
+      "duration": 0,
+      "text": "or to simplify it right we're trying to reduce"
+    },
+    {
+      "start": 32.389,
+      "duration": 0,
+      "text": "simplify it right we're trying to reduce"
+    },
+    {
+      "start": 32.399,
+      "duration": 0,
+      "text": "simplify it right we're trying to reduce it to its"
+    },
+    {
+      "start": 33.11,
+      "duration": 0,
+      "text": "it to its"
+    },
+    {
+      "start": 33.12,
+      "duration": 0,
+      "text": "it to its most simplified form and why would we"
+    },
+    {
+      "start": 36.389,
+      "duration": 0,
+      "text": "most simplified form and why would we"
+    },
+    {
+      "start": 36.399,
+      "duration": 0,
+      "text": "most simplified form and why would we want to reduce it well"
+    },
+    {
+      "start": 38.069,
+      "duration": 0,
+      "text": "want to reduce it well"
+    },
+    {
+      "start": 38.079,
+      "duration": 0,
+      "text": "want to reduce it well you might remember from using a file"
+    },
+    {
+      "start": 40.63,
+      "duration": 0,
+      "text": "you might remember from using a file"
+    },
+    {
+      "start": 40.64,
+      "duration": 0,
+      "text": "you might remember from using a file system that"
+    },
+    {
+      "start": 41.59,
+      "duration": 0,
+      "text": "system that"
+    },
+    {
+      "start": 41.6,
+      "duration": 0,
+      "text": "system that the dot operator or the period refers to"
+    },
+    {
+      "start": 44.869,
+      "duration": 0,
+      "text": "the dot operator or the period refers to"
+    },
+    {
+      "start": 44.879,
+      "duration": 0,
+      "text": "the dot operator or the period refers to the"
+    },
+    {
+      "start": 45.27,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 45.28,
+      "duration": 0,
+      "text": "the current directory you're in right so"
+    },
+    {
+      "start": 47.59,
+      "duration": 0,
+      "text": "current directory you're in right so"
+    },
+    {
+      "start": 47.6,
+      "duration": 0,
+      "text": "current directory you're in right so that's kind of"
+    },
+    {
+      "start": 48.709,
+      "duration": 0,
+      "text": "that's kind of"
+    },
+    {
+      "start": 48.719,
+      "duration": 0,
+      "text": "that's kind of it can be redundant sometimes and so"
+    },
+    {
+      "start": 51.67,
+      "duration": 0,
+      "text": "it can be redundant sometimes and so"
+    },
+    {
+      "start": 51.68,
+      "duration": 0,
+      "text": "it can be redundant sometimes and so we're going to be reducing that"
+    },
+    {
+      "start": 53.11,
+      "duration": 0,
+      "text": "we're going to be reducing that"
+    },
+    {
+      "start": 53.12,
+      "duration": 0,
+      "text": "we're going to be reducing that and it'll probably make more sense when"
+    },
+    {
+      "start": 54.389,
+      "duration": 0,
+      "text": "and it'll probably make more sense when"
+    },
+    {
+      "start": 54.399,
+      "duration": 0,
+      "text": "and it'll probably make more sense when we look at some examples"
+    },
+    {
+      "start": 56.15,
+      "duration": 0,
+      "text": "we look at some examples"
+    },
+    {
+      "start": 56.16,
+      "duration": 0,
+      "text": "we look at some examples and you might also remember that the"
+    },
+    {
+      "start": 57.83,
+      "duration": 0,
+      "text": "and you might also remember that the"
+    },
+    {
+      "start": 57.84,
+      "duration": 0,
+      "text": "and you might also remember that the double dot will take you"
+    },
+    {
+      "start": 59.59,
+      "duration": 0,
+      "text": "double dot will take you"
+    },
+    {
+      "start": 59.6,
+      "duration": 0,
+      "text": "double dot will take you up one directory so outside of the"
+    },
+    {
+      "start": 62.229,
+      "duration": 0,
+      "text": "up one directory so outside of the"
+    },
+    {
+      "start": 62.239,
+      "duration": 0,
+      "text": "up one directory so outside of the current directory that you're in right"
+    },
+    {
+      "start": 63.83,
+      "duration": 0,
+      "text": "current directory that you're in right"
+    },
+    {
+      "start": 63.84,
+      "duration": 0,
+      "text": "current directory that you're in right so"
+    },
+    {
+      "start": 64.39,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 64.4,
+      "duration": 0,
+      "text": "so that can also be reduced and so the last"
+    },
+    {
+      "start": 68.07,
+      "duration": 0,
+      "text": "that can also be reduced and so the last"
+    },
+    {
+      "start": 68.08,
+      "duration": 0,
+      "text": "that can also be reduced and so the last thing that we're able to reduce is"
+    },
+    {
+      "start": 70.469,
+      "duration": 0,
+      "text": "thing that we're able to reduce is"
+    },
+    {
+      "start": 70.479,
+      "duration": 0,
+      "text": "thing that we're able to reduce is multiple consecutive slashes so"
+    },
+    {
+      "start": 73.03,
+      "duration": 0,
+      "text": "multiple consecutive slashes so"
+    },
+    {
+      "start": 73.03999999999999,
+      "duration": 0,
+      "text": "multiple consecutive slashes so if you had two slashes in a row you were"
+    },
+    {
+      "start": 75.67,
+      "duration": 0,
+      "text": "if you had two slashes in a row you were"
+    },
+    {
+      "start": 75.68,
+      "duration": 0,
+      "text": "if you had two slashes in a row you were going to be reducing that to a single"
+    },
+    {
+      "start": 78.149,
+      "duration": 0,
+      "text": "going to be reducing that to a single"
+    },
+    {
+      "start": 78.15899999999999,
+      "duration": 0,
+      "text": "going to be reducing that to a single slash right you can't really have"
+    },
+    {
+      "start": 79.749,
+      "duration": 0,
+      "text": "slash right you can't really have"
+    },
+    {
+      "start": 79.759,
+      "duration": 0,
+      "text": "slash right you can't really have multiple slashes in a row"
+    },
+    {
+      "start": 81.59,
+      "duration": 0,
+      "text": "multiple slashes in a row"
+    },
+    {
+      "start": 81.6,
+      "duration": 0,
+      "text": "multiple slashes in a row that's really it so we have only three"
+    },
+    {
+      "start": 83.749,
+      "duration": 0,
+      "text": "that's really it so we have only three"
+    },
+    {
+      "start": 83.759,
+      "duration": 0,
+      "text": "that's really it so we have only three things to worry about"
+    },
+    {
+      "start": 85.03,
+      "duration": 0,
+      "text": "things to worry about"
+    },
+    {
+      "start": 85.03999999999999,
+      "duration": 0,
+      "text": "things to worry about everything else that comes in between"
+    },
+    {
+      "start": 87.749,
+      "duration": 0,
+      "text": "everything else that comes in between"
+    },
+    {
+      "start": 87.759,
+      "duration": 0,
+      "text": "everything else that comes in between slashes are going to be"
+    },
+    {
+      "start": 89.19,
+      "duration": 0,
+      "text": "slashes are going to be"
+    },
+    {
+      "start": 89.2,
+      "duration": 0,
+      "text": "slashes are going to be file names even if we get a file named"
+    },
+    {
+      "start": 92.55,
+      "duration": 0,
+      "text": "file names even if we get a file named"
+    },
+    {
+      "start": 92.56,
+      "duration": 0,
+      "text": "file names even if we get a file named dot dot dot right that's going to be"
+    },
+    {
+      "start": 94.39,
+      "duration": 0,
+      "text": "dot dot dot right that's going to be"
+    },
+    {
+      "start": 94.4,
+      "duration": 0,
+      "text": "dot dot dot right that's going to be treated as a file name"
+    },
+    {
+      "start": 95.67,
+      "duration": 0,
+      "text": "treated as a file name"
+    },
+    {
+      "start": 95.68,
+      "duration": 0,
+      "text": "treated as a file name abc is going to be a file name x y z"
+    },
+    {
+      "start": 98.39,
+      "duration": 0,
+      "text": "abc is going to be a file name x y z"
+    },
+    {
+      "start": 98.4,
+      "duration": 0,
+      "text": "abc is going to be a file name x y z whatever you want"
+    },
+    {
+      "start": 99.429,
+      "duration": 0,
+      "text": "whatever you want"
+    },
+    {
+      "start": 99.439,
+      "duration": 0,
+      "text": "whatever you want is going to be a file name and over here"
+    },
+    {
+      "start": 102.149,
+      "duration": 0,
+      "text": "is going to be a file name and over here"
+    },
+    {
+      "start": 102.15899999999999,
+      "duration": 0,
+      "text": "is going to be a file name and over here they just give us some"
+    },
+    {
+      "start": 103.27000000000001,
+      "duration": 0,
+      "text": "they just give us some"
+    },
+    {
+      "start": 103.28,
+      "duration": 0,
+      "text": "they just give us some details about the simplified path it's"
+    },
+    {
+      "start": 105.429,
+      "duration": 0,
+      "text": "details about the simplified path it's"
+    },
+    {
+      "start": 105.439,
+      "duration": 0,
+      "text": "details about the simplified path it's always going to start with a slash"
+    },
+    {
+      "start": 107.19,
+      "duration": 0,
+      "text": "always going to start with a slash"
+    },
+    {
+      "start": 107.2,
+      "duration": 0,
+      "text": "always going to start with a slash any two directories are going to be"
+    },
+    {
+      "start": 108.87,
+      "duration": 0,
+      "text": "any two directories are going to be"
+    },
+    {
+      "start": 108.88,
+      "duration": 0,
+      "text": "any two directories are going to be separated by a single slash"
+    },
+    {
+      "start": 110.87,
+      "duration": 0,
+      "text": "separated by a single slash"
+    },
+    {
+      "start": 110.88,
+      "duration": 0,
+      "text": "separated by a single slash the path does not end with a trailing"
+    },
+    {
+      "start": 114.149,
+      "duration": 0,
+      "text": "the path does not end with a trailing"
+    },
+    {
+      "start": 114.15899999999999,
+      "duration": 0,
+      "text": "the path does not end with a trailing slash so that's also something we can"
+    },
+    {
+      "start": 115.83,
+      "duration": 0,
+      "text": "slash so that's also something we can"
+    },
+    {
+      "start": 115.84,
+      "duration": 0,
+      "text": "slash so that's also something we can reduce"
+    },
+    {
+      "start": 116.469,
+      "duration": 0,
+      "text": "reduce"
+    },
+    {
+      "start": 116.479,
+      "duration": 0,
+      "text": "reduce and the last thing they tell us is that"
+    },
+    {
+      "start": 118.22999999999999,
+      "duration": 0,
+      "text": "and the last thing they tell us is that"
+    },
+    {
+      "start": 118.24000000000001,
+      "duration": 0,
+      "text": "and the last thing they tell us is that we do not contain"
+    },
+    {
+      "start": 120.149,
+      "duration": 0,
+      "text": "we do not contain"
+    },
+    {
+      "start": 120.159,
+      "duration": 0,
+      "text": "we do not contain any dot or double dot base because we"
+    },
+    {
+      "start": 122.95,
+      "duration": 0,
+      "text": "any dot or double dot base because we"
+    },
+    {
+      "start": 122.96,
+      "duration": 0,
+      "text": "any dot or double dot base because we can reduce these and i'm going to show"
+    },
+    {
+      "start": 124.389,
+      "duration": 0,
+      "text": "can reduce these and i'm going to show"
+    },
+    {
+      "start": 124.399,
+      "duration": 0,
+      "text": "can reduce these and i'm going to show you how to do that right now"
+    },
+    {
+      "start": 126.23,
+      "duration": 0,
+      "text": "you how to do that right now"
+    },
+    {
+      "start": 126.24,
+      "duration": 0,
+      "text": "you how to do that right now so let's say that this was our input"
+    },
+    {
+      "start": 129.27,
+      "duration": 0,
+      "text": "so let's say that this was our input"
+    },
+    {
+      "start": 129.28,
+      "duration": 0,
+      "text": "so let's say that this was our input string"
+    },
+    {
+      "start": 130.07,
+      "duration": 0,
+      "text": "string"
+    },
+    {
+      "start": 130.08,
+      "duration": 0,
+      "text": "string you can see we have the root slash right"
+    },
+    {
+      "start": 132.63,
+      "duration": 0,
+      "text": "you can see we have the root slash right"
+    },
+    {
+      "start": 132.64,
+      "duration": 0,
+      "text": "you can see we have the root slash right the root"
+    },
+    {
+      "start": 133.51,
+      "duration": 0,
+      "text": "the root"
+    },
+    {
+      "start": 133.52,
+      "duration": 0,
+      "text": "the root then we get a dot dot then we get"
+    },
+    {
+      "start": 136.22899999999998,
+      "duration": 0,
+      "text": "then we get a dot dot then we get"
+    },
+    {
+      "start": 136.239,
+      "duration": 0,
+      "text": "then we get a dot dot then we get another file named abc"
+    },
+    {
+      "start": 138.869,
+      "duration": 0,
+      "text": "another file named abc"
+    },
+    {
+      "start": 138.879,
+      "duration": 0,
+      "text": "another file named abc then we get a double slash right you can"
+    },
+    {
+      "start": 141.43,
+      "duration": 0,
+      "text": "then we get a double slash right you can"
+    },
+    {
+      "start": 141.44,
+      "duration": 0,
+      "text": "then we get a double slash right you can see the double slash over here"
+    },
+    {
+      "start": 143.27,
+      "duration": 0,
+      "text": "see the double slash over here"
+    },
+    {
+      "start": 143.28,
+      "duration": 0,
+      "text": "see the double slash over here and in between that we have another file"
+    },
+    {
+      "start": 145.99,
+      "duration": 0,
+      "text": "and in between that we have another file"
+    },
+    {
+      "start": 146.0,
+      "duration": 0,
+      "text": "and in between that we have another file which is"
+    },
+    {
+      "start": 146.55,
+      "duration": 0,
+      "text": "which is"
+    },
+    {
+      "start": 146.56,
+      "duration": 0,
+      "text": "which is the current directory it's just a dot"
+    },
+    {
+      "start": 149.19,
+      "duration": 0,
+      "text": "the current directory it's just a dot"
+    },
+    {
+      "start": 149.2,
+      "duration": 0,
+      "text": "the current directory it's just a dot and"
+    },
+    {
+      "start": 149.67000000000002,
+      "duration": 0,
+      "text": "and"
+    },
+    {
+      "start": 149.68,
+      "duration": 0,
+      "text": "and last you have another file or directory"
+    },
+    {
+      "start": 152.869,
+      "duration": 0,
+      "text": "last you have another file or directory"
+    },
+    {
+      "start": 152.879,
+      "duration": 0,
+      "text": "last you have another file or directory and then it ends with a slash so we want"
+    },
+    {
+      "start": 154.869,
+      "duration": 0,
+      "text": "and then it ends with a slash so we want"
+    },
+    {
+      "start": 154.879,
+      "duration": 0,
+      "text": "and then it ends with a slash so we want to reduce this how are we going to"
+    },
+    {
+      "start": 156.39,
+      "duration": 0,
+      "text": "to reduce this how are we going to"
+    },
+    {
+      "start": 156.4,
+      "duration": 0,
+      "text": "to reduce this how are we going to reduce it"
+    },
+    {
+      "start": 157.19,
+      "duration": 0,
+      "text": "reduce it"
+    },
+    {
+      "start": 157.2,
+      "duration": 0,
+      "text": "reduce it so quickly before we actually start"
+    },
+    {
+      "start": 159.589,
+      "duration": 0,
+      "text": "so quickly before we actually start"
+    },
+    {
+      "start": 159.599,
+      "duration": 0,
+      "text": "so quickly before we actually start translating"
+    },
+    {
+      "start": 160.63,
+      "duration": 0,
+      "text": "translating"
+    },
+    {
+      "start": 160.64,
+      "duration": 0,
+      "text": "translating the input to the simplified path let's"
+    },
+    {
+      "start": 163.19,
+      "duration": 0,
+      "text": "the input to the simplified path let's"
+    },
+    {
+      "start": 163.2,
+      "duration": 0,
+      "text": "the input to the simplified path let's just quickly go over what this means so"
+    },
+    {
+      "start": 165.27,
+      "duration": 0,
+      "text": "just quickly go over what this means so"
+    },
+    {
+      "start": 165.28,
+      "duration": 0,
+      "text": "just quickly go over what this means so let's say we have a file"
+    },
+    {
+      "start": 166.39,
+      "duration": 0,
+      "text": "let's say we have a file"
+    },
+    {
+      "start": 166.4,
+      "duration": 0,
+      "text": "let's say we have a file abc we continue our path and then we do"
+    },
+    {
+      "start": 168.79,
+      "duration": 0,
+      "text": "abc we continue our path and then we do"
+    },
+    {
+      "start": 168.8,
+      "duration": 0,
+      "text": "abc we continue our path and then we do the double"
+    },
+    {
+      "start": 169.67000000000002,
+      "duration": 0,
+      "text": "the double"
+    },
+    {
+      "start": 169.68,
+      "duration": 0,
+      "text": "the double dot operator how can we simplify"
+    },
+    {
+      "start": 172.71,
+      "duration": 0,
+      "text": "dot operator how can we simplify"
+    },
+    {
+      "start": 172.72,
+      "duration": 0,
+      "text": "dot operator how can we simplify this path well as you know the double"
+    },
+    {
+      "start": 175.91,
+      "duration": 0,
+      "text": "this path well as you know the double"
+    },
+    {
+      "start": 175.92000000000002,
+      "duration": 0,
+      "text": "this path well as you know the double dot operator just tells us to go"
+    },
+    {
+      "start": 177.91,
+      "duration": 0,
+      "text": "dot operator just tells us to go"
+    },
+    {
+      "start": 177.92000000000002,
+      "duration": 0,
+      "text": "dot operator just tells us to go out one directory what does out one"
+    },
+    {
+      "start": 180.309,
+      "duration": 0,
+      "text": "out one directory what does out one"
+    },
+    {
+      "start": 180.319,
+      "duration": 0,
+      "text": "out one directory what does out one directory mean well"
+    },
+    {
+      "start": 181.509,
+      "duration": 0,
+      "text": "directory mean well"
+    },
+    {
+      "start": 181.519,
+      "duration": 0,
+      "text": "directory mean well we start at the root path right then"
+    },
+    {
+      "start": 184.309,
+      "duration": 0,
+      "text": "we start at the root path right then"
+    },
+    {
+      "start": 184.319,
+      "duration": 0,
+      "text": "we start at the root path right then we're"
+    },
+    {
+      "start": 184.71,
+      "duration": 0,
+      "text": "we're"
+    },
+    {
+      "start": 184.72,
+      "duration": 0,
+      "text": "we're in abc assume it's a directory right"
+    },
+    {
+      "start": 187.50900000000001,
+      "duration": 0,
+      "text": "in abc assume it's a directory right"
+    },
+    {
+      "start": 187.519,
+      "duration": 0,
+      "text": "in abc assume it's a directory right inside of abc"
+    },
+    {
+      "start": 189.11,
+      "duration": 0,
+      "text": "inside of abc"
+    },
+    {
+      "start": 189.12,
+      "duration": 0,
+      "text": "inside of abc then we perform the double dot meaning"
+    },
+    {
+      "start": 191.43,
+      "duration": 0,
+      "text": "then we perform the double dot meaning"
+    },
+    {
+      "start": 191.44,
+      "duration": 0,
+      "text": "then we perform the double dot meaning we want to go"
+    },
+    {
+      "start": 192.22899999999998,
+      "duration": 0,
+      "text": "we want to go"
+    },
+    {
+      "start": 192.239,
+      "duration": 0,
+      "text": "we want to go outside of abc we want to pop"
+    },
+    {
+      "start": 195.589,
+      "duration": 0,
+      "text": "outside of abc we want to pop"
+    },
+    {
+      "start": 195.599,
+      "duration": 0,
+      "text": "outside of abc we want to pop a b c from our stack right that's how"
+    },
+    {
+      "start": 198.55,
+      "duration": 0,
+      "text": "a b c from our stack right that's how"
+    },
+    {
+      "start": 198.56,
+      "duration": 0,
+      "text": "a b c from our stack right that's how we're going to actually be solving this"
+    },
+    {
+      "start": 199.91,
+      "duration": 0,
+      "text": "we're going to actually be solving this"
+    },
+    {
+      "start": 199.92000000000002,
+      "duration": 0,
+      "text": "we're going to actually be solving this problem"
+    },
+    {
+      "start": 200.47,
+      "duration": 0,
+      "text": "problem"
+    },
+    {
+      "start": 200.48,
+      "duration": 0,
+      "text": "problem what i'm saying is that once we"
+    },
+    {
+      "start": 202.79,
+      "duration": 0,
+      "text": "what i'm saying is that once we"
+    },
+    {
+      "start": 202.8,
+      "duration": 0,
+      "text": "what i'm saying is that once we encounter this double dot operator what"
+    },
+    {
+      "start": 204.949,
+      "duration": 0,
+      "text": "encounter this double dot operator what"
+    },
+    {
+      "start": 204.959,
+      "duration": 0,
+      "text": "encounter this double dot operator what that's going to tell us is"
+    },
+    {
+      "start": 206.39,
+      "duration": 0,
+      "text": "that's going to tell us is"
+    },
+    {
+      "start": 206.4,
+      "duration": 0,
+      "text": "that's going to tell us is in the simplified path right that's what"
+    },
+    {
+      "start": 208.949,
+      "duration": 0,
+      "text": "in the simplified path right that's what"
+    },
+    {
+      "start": 208.959,
+      "duration": 0,
+      "text": "in the simplified path right that's what we're"
+    },
+    {
+      "start": 209.99,
+      "duration": 0,
+      "text": "we're"
+    },
+    {
+      "start": 210.0,
+      "duration": 0,
+      "text": "we're doing over here is we're not going to"
+    },
+    {
+      "start": 212.07,
+      "duration": 0,
+      "text": "doing over here is we're not going to"
+    },
+    {
+      "start": 212.07999999999998,
+      "duration": 0,
+      "text": "doing over here is we're not going to include"
+    },
+    {
+      "start": 213.03,
+      "duration": 0,
+      "text": "include"
+    },
+    {
+      "start": 213.04,
+      "duration": 0,
+      "text": "include this double dot in the simplified path"
+    },
+    {
+      "start": 215.19,
+      "duration": 0,
+      "text": "this double dot in the simplified path"
+    },
+    {
+      "start": 215.2,
+      "duration": 0,
+      "text": "this double dot in the simplified path so we can cross"
+    },
+    {
+      "start": 216.39,
+      "duration": 0,
+      "text": "so we can cross"
+    },
+    {
+      "start": 216.4,
+      "duration": 0,
+      "text": "so we can cross it out also the double dot is going to"
+    },
+    {
+      "start": 218.789,
+      "duration": 0,
+      "text": "it out also the double dot is going to"
+    },
+    {
+      "start": 218.799,
+      "duration": 0,
+      "text": "it out also the double dot is going to indicate to us that we can"
+    },
+    {
+      "start": 220.39,
+      "duration": 0,
+      "text": "indicate to us that we can"
+    },
+    {
+      "start": 220.4,
+      "duration": 0,
+      "text": "indicate to us that we can pop one more directory so we're also"
+    },
+    {
+      "start": 223.67000000000002,
+      "duration": 0,
+      "text": "pop one more directory so we're also"
+    },
+    {
+      "start": 223.68,
+      "duration": 0,
+      "text": "pop one more directory so we're also not going to include the abc in the path"
+    },
+    {
+      "start": 226.22899999999998,
+      "duration": 0,
+      "text": "not going to include the abc in the path"
+    },
+    {
+      "start": 226.239,
+      "duration": 0,
+      "text": "not going to include the abc in the path so ultimately when we take this string"
+    },
+    {
+      "start": 228.47,
+      "duration": 0,
+      "text": "so ultimately when we take this string"
+    },
+    {
+      "start": 228.48,
+      "duration": 0,
+      "text": "so ultimately when we take this string and then we translate it what we're"
+    },
+    {
+      "start": 229.75,
+      "duration": 0,
+      "text": "and then we translate it what we're"
+    },
+    {
+      "start": 229.76,
+      "duration": 0,
+      "text": "and then we translate it what we're going to get is just a single"
+    },
+    {
+      "start": 231.99,
+      "duration": 0,
+      "text": "going to get is just a single"
+    },
+    {
+      "start": 232.0,
+      "duration": 0,
+      "text": "going to get is just a single root directory right because we're going"
+    },
+    {
+      "start": 234.55,
+      "duration": 0,
+      "text": "root directory right because we're going"
+    },
+    {
+      "start": 234.56,
+      "duration": 0,
+      "text": "root directory right because we're going outside of"
+    },
+    {
+      "start": 235.589,
+      "duration": 0,
+      "text": "outside of"
+    },
+    {
+      "start": 235.599,
+      "duration": 0,
+      "text": "outside of the directory that we're in now very"
+    },
+    {
+      "start": 237.75,
+      "duration": 0,
+      "text": "the directory that we're in now very"
+    },
+    {
+      "start": 237.76,
+      "duration": 0,
+      "text": "the directory that we're in now very quickly"
+    },
+    {
+      "start": 238.71,
+      "duration": 0,
+      "text": "quickly"
+    },
+    {
+      "start": 238.72,
+      "duration": 0,
+      "text": "quickly if we had a single dot operator it would"
+    },
+    {
+      "start": 241.19,
+      "duration": 0,
+      "text": "if we had a single dot operator it would"
+    },
+    {
+      "start": 241.2,
+      "duration": 0,
+      "text": "if we had a single dot operator it would be slightly different"
+    },
+    {
+      "start": 242.309,
+      "duration": 0,
+      "text": "be slightly different"
+    },
+    {
+      "start": 242.319,
+      "duration": 0,
+      "text": "be slightly different single dots are always just going to be"
+    },
+    {
+      "start": 244.229,
+      "duration": 0,
+      "text": "single dots are always just going to be"
+    },
+    {
+      "start": 244.239,
+      "duration": 0,
+      "text": "single dots are always just going to be ignored they tell us we're in the"
+    },
+    {
+      "start": 245.83,
+      "duration": 0,
+      "text": "ignored they tell us we're in the"
+    },
+    {
+      "start": 245.84,
+      "duration": 0,
+      "text": "ignored they tell us we're in the current working directory right so we"
+    },
+    {
+      "start": 247.589,
+      "duration": 0,
+      "text": "current working directory right so we"
+    },
+    {
+      "start": 247.599,
+      "duration": 0,
+      "text": "current working directory right so we we start we're inside abc then from"
+    },
+    {
+      "start": 250.22899999999998,
+      "duration": 0,
+      "text": "we start we're inside abc then from"
+    },
+    {
+      "start": 250.239,
+      "duration": 0,
+      "text": "we start we're inside abc then from inside abc we do this"
+    },
+    {
+      "start": 251.67,
+      "duration": 0,
+      "text": "inside abc we do this"
+    },
+    {
+      "start": 251.68,
+      "duration": 0,
+      "text": "inside abc we do this operation right meaning we just stay"
+    },
+    {
+      "start": 253.50900000000001,
+      "duration": 0,
+      "text": "operation right meaning we just stay"
+    },
+    {
+      "start": 253.519,
+      "duration": 0,
+      "text": "operation right meaning we just stay where we are we're not moving anywhere"
+    },
+    {
+      "start": 255.67,
+      "duration": 0,
+      "text": "where we are we're not moving anywhere"
+    },
+    {
+      "start": 255.68,
+      "duration": 0,
+      "text": "where we are we're not moving anywhere so i'm going to handle this by just"
+    },
+    {
+      "start": 257.189,
+      "duration": 0,
+      "text": "so i'm going to handle this by just"
+    },
+    {
+      "start": 257.199,
+      "duration": 0,
+      "text": "so i'm going to handle this by just ignoring the dots so when we make our"
+    },
+    {
+      "start": 259.43,
+      "duration": 0,
+      "text": "ignoring the dots so when we make our"
+    },
+    {
+      "start": 259.44,
+      "duration": 0,
+      "text": "ignoring the dots so when we make our simplified path"
+    },
+    {
+      "start": 260.31,
+      "duration": 0,
+      "text": "simplified path"
+    },
+    {
+      "start": 260.32,
+      "duration": 0,
+      "text": "simplified path we're going to have a b c we're not"
+    },
+    {
+      "start": 262.23,
+      "duration": 0,
+      "text": "we're going to have a b c we're not"
+    },
+    {
+      "start": 262.24,
+      "duration": 0,
+      "text": "we're going to have a b c we're not going to have a trailing slash"
+    },
+    {
+      "start": 263.749,
+      "duration": 0,
+      "text": "going to have a trailing slash"
+    },
+    {
+      "start": 263.759,
+      "duration": 0,
+      "text": "going to have a trailing slash but that's all we're going to have we're"
+    },
+    {
+      "start": 264.95,
+      "duration": 0,
+      "text": "but that's all we're going to have we're"
+    },
+    {
+      "start": 264.96,
+      "duration": 0,
+      "text": "but that's all we're going to have we're not going to include that dot"
+    },
+    {
+      "start": 267.189,
+      "duration": 0,
+      "text": "not going to include that dot"
+    },
+    {
+      "start": 267.199,
+      "duration": 0,
+      "text": "not going to include that dot anywhere so with that being said we can"
+    },
+    {
+      "start": 269.51,
+      "duration": 0,
+      "text": "anywhere so with that being said we can"
+    },
+    {
+      "start": 269.52,
+      "duration": 0,
+      "text": "anywhere so with that being said we can start reading the input how we're gonna"
+    },
+    {
+      "start": 271.59,
+      "duration": 0,
+      "text": "start reading the input how we're gonna"
+    },
+    {
+      "start": 271.6,
+      "duration": 0,
+      "text": "start reading the input how we're gonna handle this problem"
+    },
+    {
+      "start": 272.79,
+      "duration": 0,
+      "text": "handle this problem"
+    },
+    {
+      "start": 272.8,
+      "duration": 0,
+      "text": "handle this problem is by reading the input from"
+    },
+    {
+      "start": 275.909,
+      "duration": 0,
+      "text": "is by reading the input from"
+    },
+    {
+      "start": 275.919,
+      "duration": 0,
+      "text": "is by reading the input from left to right character by character"
+    },
+    {
+      "start": 277.909,
+      "duration": 0,
+      "text": "left to right character by character"
+    },
+    {
+      "start": 277.919,
+      "duration": 0,
+      "text": "left to right character by character right so we're gonna start at the"
+    },
+    {
+      "start": 279.59000000000003,
+      "duration": 0,
+      "text": "right so we're gonna start at the"
+    },
+    {
+      "start": 279.6,
+      "duration": 0,
+      "text": "right so we're gonna start at the initial uh root directory right the"
+    },
+    {
+      "start": 282.07,
+      "duration": 0,
+      "text": "initial uh root directory right the"
+    },
+    {
+      "start": 282.08,
+      "duration": 0,
+      "text": "initial uh root directory right the slash we can take that at it"
+    },
+    {
+      "start": 283.749,
+      "duration": 0,
+      "text": "slash we can take that at it"
+    },
+    {
+      "start": 283.759,
+      "duration": 0,
+      "text": "slash we can take that at it now we get a double dot that tells us we"
+    },
+    {
+      "start": 286.95,
+      "duration": 0,
+      "text": "now we get a double dot that tells us we"
+    },
+    {
+      "start": 286.96,
+      "duration": 0,
+      "text": "now we get a double dot that tells us we can go"
+    },
+    {
+      "start": 287.51,
+      "duration": 0,
+      "text": "can go"
+    },
+    {
+      "start": 287.52,
+      "duration": 0,
+      "text": "can go out one directory but right now we are"
+    },
+    {
+      "start": 290.629,
+      "duration": 0,
+      "text": "out one directory but right now we are"
+    },
+    {
+      "start": 290.639,
+      "duration": 0,
+      "text": "out one directory but right now we are inside the root directory is it possible"
+    },
+    {
+      "start": 294.23,
+      "duration": 0,
+      "text": "inside the root directory is it possible"
+    },
+    {
+      "start": 294.24,
+      "duration": 0,
+      "text": "inside the root directory is it possible for us to go"
+    },
+    {
+      "start": 295.27,
+      "duration": 0,
+      "text": "for us to go"
+    },
+    {
+      "start": 295.28,
+      "duration": 0,
+      "text": "for us to go outside of the root directory no so"
+    },
+    {
+      "start": 297.99,
+      "duration": 0,
+      "text": "outside of the root directory no so"
+    },
+    {
+      "start": 298.0,
+      "duration": 0,
+      "text": "outside of the root directory no so we're not actually"
+    },
+    {
+      "start": 298.95,
+      "duration": 0,
+      "text": "we're not actually"
+    },
+    {
+      "start": 298.96,
+      "duration": 0,
+      "text": "we're not actually popping anything in this case we're just"
+    },
+    {
+      "start": 301.11,
+      "duration": 0,
+      "text": "popping anything in this case we're just"
+    },
+    {
+      "start": 301.12,
+      "duration": 0,
+      "text": "popping anything in this case we're just gonna be ignoring"
+    },
+    {
+      "start": 302.79,
+      "duration": 0,
+      "text": "gonna be ignoring"
+    },
+    {
+      "start": 302.8,
+      "duration": 0,
+      "text": "gonna be ignoring this double dot we're not gonna include"
+    },
+    {
+      "start": 305.189,
+      "duration": 0,
+      "text": "this double dot we're not gonna include"
+    },
+    {
+      "start": 305.199,
+      "duration": 0,
+      "text": "this double dot we're not gonna include it so that file is not included"
+    },
+    {
+      "start": 307.43,
+      "duration": 0,
+      "text": "it so that file is not included"
+    },
+    {
+      "start": 307.44,
+      "duration": 0,
+      "text": "it so that file is not included now we get to another slash right"
+    },
+    {
+      "start": 310.469,
+      "duration": 0,
+      "text": "now we get to another slash right"
+    },
+    {
+      "start": 310.479,
+      "duration": 0,
+      "text": "now we get to another slash right but we don't want to have multiple"
+    },
+    {
+      "start": 311.99,
+      "duration": 0,
+      "text": "but we don't want to have multiple"
+    },
+    {
+      "start": 312.0,
+      "duration": 0,
+      "text": "but we don't want to have multiple consecutive slashes it doesn't make"
+    },
+    {
+      "start": 313.67,
+      "duration": 0,
+      "text": "consecutive slashes it doesn't make"
+    },
+    {
+      "start": 313.68,
+      "duration": 0,
+      "text": "consecutive slashes it doesn't make sense so we're going to also ignore this"
+    },
+    {
+      "start": 315.749,
+      "duration": 0,
+      "text": "sense so we're going to also ignore this"
+    },
+    {
+      "start": 315.759,
+      "duration": 0,
+      "text": "sense so we're going to also ignore this slash we're not going to add it"
+    },
+    {
+      "start": 317.11,
+      "duration": 0,
+      "text": "slash we're not going to add it"
+    },
+    {
+      "start": 317.12,
+      "duration": 0,
+      "text": "slash we're not going to add it but now we get to an actual directory"
+    },
+    {
+      "start": 319.59,
+      "duration": 0,
+      "text": "but now we get to an actual directory"
+    },
+    {
+      "start": 319.6,
+      "duration": 0,
+      "text": "but now we get to an actual directory abc"
+    },
+    {
+      "start": 320.55,
+      "duration": 0,
+      "text": "abc"
+    },
+    {
+      "start": 320.56,
+      "duration": 0,
+      "text": "abc we can take that and add it to our"
+    },
+    {
+      "start": 322.23,
+      "duration": 0,
+      "text": "we can take that and add it to our"
+    },
+    {
+      "start": 322.24,
+      "duration": 0,
+      "text": "we can take that and add it to our simplified path next we"
+    },
+    {
+      "start": 323.99,
+      "duration": 0,
+      "text": "simplified path next we"
+    },
+    {
+      "start": 324.0,
+      "duration": 0,
+      "text": "simplified path next we get to a slash we can take one slash and"
+    },
+    {
+      "start": 326.71,
+      "duration": 0,
+      "text": "get to a slash we can take one slash and"
+    },
+    {
+      "start": 326.72,
+      "duration": 0,
+      "text": "get to a slash we can take one slash and add it but we don't want to add this"
+    },
+    {
+      "start": 328.79,
+      "duration": 0,
+      "text": "add it but we don't want to add this"
+    },
+    {
+      "start": 328.8,
+      "duration": 0,
+      "text": "add it but we don't want to add this second slash we don't want to have"
+    },
+    {
+      "start": 330.15,
+      "duration": 0,
+      "text": "second slash we don't want to have"
+    },
+    {
+      "start": 330.16,
+      "duration": 0,
+      "text": "second slash we don't want to have consecutive slashes so we're just gonna"
+    },
+    {
+      "start": 332.39,
+      "duration": 0,
+      "text": "consecutive slashes so we're just gonna"
+    },
+    {
+      "start": 332.4,
+      "duration": 0,
+      "text": "consecutive slashes so we're just gonna cross that one out next though we get to"
+    },
+    {
+      "start": 335.11,
+      "duration": 0,
+      "text": "cross that one out next though we get to"
+    },
+    {
+      "start": 335.12,
+      "duration": 0,
+      "text": "cross that one out next though we get to a"
+    },
+    {
+      "start": 335.51,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 335.52,
+      "duration": 0,
+      "text": "a dot directory remember how we're going"
+    },
+    {
+      "start": 337.51,
+      "duration": 0,
+      "text": "dot directory remember how we're going"
+    },
+    {
+      "start": 337.52,
+      "duration": 0,
+      "text": "dot directory remember how we're going to be handling these we're not going to"
+    },
+    {
+      "start": 339.67,
+      "duration": 0,
+      "text": "to be handling these we're not going to"
+    },
+    {
+      "start": 339.68,
+      "duration": 0,
+      "text": "to be handling these we're not going to be adding them to the simplified path"
+    },
+    {
+      "start": 341.189,
+      "duration": 0,
+      "text": "be adding them to the simplified path"
+    },
+    {
+      "start": 341.199,
+      "duration": 0,
+      "text": "be adding them to the simplified path we're just going to be ignoring them"
+    },
+    {
+      "start": 342.79,
+      "duration": 0,
+      "text": "we're just going to be ignoring them"
+    },
+    {
+      "start": 342.8,
+      "duration": 0,
+      "text": "we're just going to be ignoring them great we can ignore it next we get to"
+    },
+    {
+      "start": 344.79,
+      "duration": 0,
+      "text": "great we can ignore it next we get to"
+    },
+    {
+      "start": 344.8,
+      "duration": 0,
+      "text": "great we can ignore it next we get to another slash we don't want multiple"
+    },
+    {
+      "start": 346.629,
+      "duration": 0,
+      "text": "another slash we don't want multiple"
+    },
+    {
+      "start": 346.639,
+      "duration": 0,
+      "text": "another slash we don't want multiple consecutive slashes"
+    },
+    {
+      "start": 348.23,
+      "duration": 0,
+      "text": "consecutive slashes"
+    },
+    {
+      "start": 348.24,
+      "duration": 0,
+      "text": "consecutive slashes so get rid of that now we get to another"
+    },
+    {
+      "start": 351.189,
+      "duration": 0,
+      "text": "so get rid of that now we get to another"
+    },
+    {
+      "start": 351.199,
+      "duration": 0,
+      "text": "so get rid of that now we get to another actual file"
+    },
+    {
+      "start": 352.15,
+      "duration": 0,
+      "text": "actual file"
+    },
+    {
+      "start": 352.15999999999997,
+      "duration": 0,
+      "text": "actual file def great we can add it to the"
+    },
+    {
+      "start": 355.11,
+      "duration": 0,
+      "text": "def great we can add it to the"
+    },
+    {
+      "start": 355.12,
+      "duration": 0,
+      "text": "def great we can add it to the simplified path"
+    },
+    {
+      "start": 356.23,
+      "duration": 0,
+      "text": "simplified path"
+    },
+    {
+      "start": 356.24,
+      "duration": 0,
+      "text": "simplified path and last character in the input is"
+    },
+    {
+      "start": 359.189,
+      "duration": 0,
+      "text": "and last character in the input is"
+    },
+    {
+      "start": 359.199,
+      "duration": 0,
+      "text": "and last character in the input is another slash we know that"
+    },
+    {
+      "start": 360.95,
+      "duration": 0,
+      "text": "another slash we know that"
+    },
+    {
+      "start": 360.96,
+      "duration": 0,
+      "text": "another slash we know that in the simplified path we don't want it"
+    },
+    {
+      "start": 363.35,
+      "duration": 0,
+      "text": "in the simplified path we don't want it"
+    },
+    {
+      "start": 363.36,
+      "duration": 0,
+      "text": "in the simplified path we don't want it to end with a slash"
+    },
+    {
+      "start": 364.629,
+      "duration": 0,
+      "text": "to end with a slash"
+    },
+    {
+      "start": 364.639,
+      "duration": 0,
+      "text": "to end with a slash so we can leave this as it is this is"
+    },
+    {
+      "start": 367.43,
+      "duration": 0,
+      "text": "so we can leave this as it is this is"
+    },
+    {
+      "start": 367.44,
+      "duration": 0,
+      "text": "so we can leave this as it is this is our result"
+    },
+    {
+      "start": 368.309,
+      "duration": 0,
+      "text": "our result"
+    },
+    {
+      "start": 368.319,
+      "duration": 0,
+      "text": "our result this is our simplified path by the way"
+    },
+    {
+      "start": 371.189,
+      "duration": 0,
+      "text": "this is our simplified path by the way"
+    },
+    {
+      "start": 371.199,
+      "duration": 0,
+      "text": "this is our simplified path by the way the"
+    },
+    {
+      "start": 371.59,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 371.6,
+      "duration": 0,
+      "text": "the time and memory complexity so the time"
+    },
+    {
+      "start": 374.39,
+      "duration": 0,
+      "text": "time and memory complexity so the time"
+    },
+    {
+      "start": 374.4,
+      "duration": 0,
+      "text": "time and memory complexity so the time and memory complexity is going to be"
+    },
+    {
+      "start": 376.07,
+      "duration": 0,
+      "text": "and memory complexity is going to be"
+    },
+    {
+      "start": 376.08,
+      "duration": 0,
+      "text": "and memory complexity is going to be overall big o n because we're just"
+    },
+    {
+      "start": 378.07,
+      "duration": 0,
+      "text": "overall big o n because we're just"
+    },
+    {
+      "start": 378.08,
+      "duration": 0,
+      "text": "overall big o n because we're just having to scan through the entire input"
+    },
+    {
+      "start": 380.23,
+      "duration": 0,
+      "text": "having to scan through the entire input"
+    },
+    {
+      "start": 380.24,
+      "duration": 0,
+      "text": "having to scan through the entire input string right that's"
+    },
+    {
+      "start": 381.35,
+      "duration": 0,
+      "text": "string right that's"
+    },
+    {
+      "start": 381.36,
+      "duration": 0,
+      "text": "string right that's big o n time because the size of that"
+    },
+    {
+      "start": 383.51,
+      "duration": 0,
+      "text": "big o n time because the size of that"
+    },
+    {
+      "start": 383.52,
+      "duration": 0,
+      "text": "big o n time because the size of that string is going to be n let's say"
+    },
+    {
+      "start": 385.27,
+      "duration": 0,
+      "text": "string is going to be n let's say"
+    },
+    {
+      "start": 385.28,
+      "duration": 0,
+      "text": "string is going to be n let's say also we are going to technically need"
+    },
+    {
+      "start": 387.029,
+      "duration": 0,
+      "text": "also we are going to technically need"
+    },
+    {
+      "start": 387.039,
+      "duration": 0,
+      "text": "also we are going to technically need some memory to"
+    },
+    {
+      "start": 388.55,
+      "duration": 0,
+      "text": "some memory to"
+    },
+    {
+      "start": 388.56,
+      "duration": 0,
+      "text": "some memory to create the simplified list so that's"
+    },
+    {
+      "start": 391.11,
+      "duration": 0,
+      "text": "create the simplified list so that's"
+    },
+    {
+      "start": 391.12,
+      "duration": 0,
+      "text": "create the simplified list so that's also going to take memory but i'm"
+    },
+    {
+      "start": 392.469,
+      "duration": 0,
+      "text": "also going to take memory but i'm"
+    },
+    {
+      "start": 392.479,
+      "duration": 0,
+      "text": "also going to take memory but i'm also going to be using a data structure"
+    },
+    {
+      "start": 394.469,
+      "duration": 0,
+      "text": "also going to be using a data structure"
+    },
+    {
+      "start": 394.479,
+      "duration": 0,
+      "text": "also going to be using a data structure in this problem that i didn't mention"
+    },
+    {
+      "start": 396.07,
+      "duration": 0,
+      "text": "in this problem that i didn't mention"
+    },
+    {
+      "start": 396.08,
+      "duration": 0,
+      "text": "in this problem that i didn't mention yet"
+    },
+    {
+      "start": 396.469,
+      "duration": 0,
+      "text": "yet"
+    },
+    {
+      "start": 396.479,
+      "duration": 0,
+      "text": "yet we're going to be using a stack why are"
+    },
+    {
+      "start": 399.029,
+      "duration": 0,
+      "text": "we're going to be using a stack why are"
+    },
+    {
+      "start": 399.039,
+      "duration": 0,
+      "text": "we're going to be using a stack why are we using"
+    },
+    {
+      "start": 399.749,
+      "duration": 0,
+      "text": "we using"
+    },
+    {
+      "start": 399.759,
+      "duration": 0,
+      "text": "we using a stack for this problem the main"
+    },
+    {
+      "start": 402.79,
+      "duration": 0,
+      "text": "a stack for this problem the main"
+    },
+    {
+      "start": 402.8,
+      "duration": 0,
+      "text": "a stack for this problem the main reason is because of the double"
+    },
+    {
+      "start": 406.23,
+      "duration": 0,
+      "text": "reason is because of the double"
+    },
+    {
+      "start": 406.24,
+      "duration": 0,
+      "text": "reason is because of the double dot operator right this double dot is"
+    },
+    {
+      "start": 409.51,
+      "duration": 0,
+      "text": "dot operator right this double dot is"
+    },
+    {
+      "start": 409.52,
+      "duration": 0,
+      "text": "dot operator right this double dot is the reason okay so let me just show you"
+    },
+    {
+      "start": 412.55,
+      "duration": 0,
+      "text": "the reason okay so let me just show you"
+    },
+    {
+      "start": 412.56,
+      "duration": 0,
+      "text": "the reason okay so let me just show you a quick example of why we're going to"
+    },
+    {
+      "start": 414.15,
+      "duration": 0,
+      "text": "a quick example of why we're going to"
+    },
+    {
+      "start": 414.15999999999997,
+      "duration": 0,
+      "text": "a quick example of why we're going to use a stack and then i'm going to jump"
+    },
+    {
+      "start": 415.589,
+      "duration": 0,
+      "text": "use a stack and then i'm going to jump"
+    },
+    {
+      "start": 415.599,
+      "duration": 0,
+      "text": "use a stack and then i'm going to jump into the actual coding solution"
+    },
+    {
+      "start": 417.51,
+      "duration": 0,
+      "text": "into the actual coding solution"
+    },
+    {
+      "start": 417.52,
+      "duration": 0,
+      "text": "into the actual coding solution let's say we were reading our input"
+    },
+    {
+      "start": 419.909,
+      "duration": 0,
+      "text": "let's say we were reading our input"
+    },
+    {
+      "start": 419.919,
+      "duration": 0,
+      "text": "let's say we were reading our input string right let's say this was our"
+    },
+    {
+      "start": 421.67,
+      "duration": 0,
+      "text": "string right let's say this was our"
+    },
+    {
+      "start": 421.68,
+      "duration": 0,
+      "text": "string right let's say this was our input"
+    },
+    {
+      "start": 421.99,
+      "duration": 0,
+      "text": "input"
+    },
+    {
+      "start": 422.0,
+      "duration": 0,
+      "text": "input string and we're reading we take the a"
+    },
+    {
+      "start": 423.99,
+      "duration": 0,
+      "text": "string and we're reading we take the a"
+    },
+    {
+      "start": 424.0,
+      "duration": 0,
+      "text": "string and we're reading we take the a we add it to our stack we take the b"
+    },
+    {
+      "start": 426.23,
+      "duration": 0,
+      "text": "we add it to our stack we take the b"
+    },
+    {
+      "start": 426.24,
+      "duration": 0,
+      "text": "we add it to our stack we take the b we add it to our stack we take the c and"
+    },
+    {
+      "start": 428.79,
+      "duration": 0,
+      "text": "we add it to our stack we take the c and"
+    },
+    {
+      "start": 428.8,
+      "duration": 0,
+      "text": "we add it to our stack we take the c and we add it to our stack so"
+    },
+    {
+      "start": 430.15,
+      "duration": 0,
+      "text": "we add it to our stack so"
+    },
+    {
+      "start": 430.16,
+      "duration": 0,
+      "text": "we add it to our stack so far we're doing good right but now we"
+    },
+    {
+      "start": 432.629,
+      "duration": 0,
+      "text": "far we're doing good right but now we"
+    },
+    {
+      "start": 432.639,
+      "duration": 0,
+      "text": "far we're doing good right but now we get a"
+    },
+    {
+      "start": 433.35,
+      "duration": 0,
+      "text": "get a"
+    },
+    {
+      "start": 433.36,
+      "duration": 0,
+      "text": "get a double dot what does the double dot tell"
+    },
+    {
+      "start": 435.35,
+      "duration": 0,
+      "text": "double dot what does the double dot tell"
+    },
+    {
+      "start": 435.36,
+      "duration": 0,
+      "text": "double dot what does the double dot tell us it tells us that we're going to"
+    },
+    {
+      "start": 436.71,
+      "duration": 0,
+      "text": "us it tells us that we're going to"
+    },
+    {
+      "start": 436.72,
+      "duration": 0,
+      "text": "us it tells us that we're going to remove"
+    },
+    {
+      "start": 437.51,
+      "duration": 0,
+      "text": "remove"
+    },
+    {
+      "start": 437.52,
+      "duration": 0,
+      "text": "remove the previous file or directory or"
+    },
+    {
+      "start": 440.469,
+      "duration": 0,
+      "text": "the previous file or directory or"
+    },
+    {
+      "start": 440.479,
+      "duration": 0,
+      "text": "the previous file or directory or whatever"
+    },
+    {
+      "start": 440.95,
+      "duration": 0,
+      "text": "whatever"
+    },
+    {
+      "start": 440.96,
+      "duration": 0,
+      "text": "whatever from our simplified path right we're not"
+    },
+    {
+      "start": 444.07,
+      "duration": 0,
+      "text": "from our simplified path right we're not"
+    },
+    {
+      "start": 444.08,
+      "duration": 0,
+      "text": "from our simplified path right we're not going to be including that in this"
+    },
+    {
+      "start": 445.27,
+      "duration": 0,
+      "text": "going to be including that in this"
+    },
+    {
+      "start": 445.28,
+      "duration": 0,
+      "text": "going to be including that in this simplified path so"
+    },
+    {
+      "start": 446.55,
+      "duration": 0,
+      "text": "simplified path so"
+    },
+    {
+      "start": 446.56,
+      "duration": 0,
+      "text": "simplified path so really what we're going to be doing in"
+    },
+    {
+      "start": 447.83,
+      "duration": 0,
+      "text": "really what we're going to be doing in"
+    },
+    {
+      "start": 447.84,
+      "duration": 0,
+      "text": "really what we're going to be doing in our code is we're going to take this"
+    },
+    {
+      "start": 449.43,
+      "duration": 0,
+      "text": "our code is we're going to take this"
+    },
+    {
+      "start": 449.44,
+      "duration": 0,
+      "text": "our code is we're going to take this double dot"
+    },
+    {
+      "start": 450.23,
+      "duration": 0,
+      "text": "double dot"
+    },
+    {
+      "start": 450.24,
+      "duration": 0,
+      "text": "double dot translate it into a pop function"
+    },
+    {
+      "start": 453.589,
+      "duration": 0,
+      "text": "translate it into a pop function"
+    },
+    {
+      "start": 453.599,
+      "duration": 0,
+      "text": "translate it into a pop function call for our stack what is the pop going"
+    },
+    {
+      "start": 456.95,
+      "duration": 0,
+      "text": "call for our stack what is the pop going"
+    },
+    {
+      "start": 456.96,
+      "duration": 0,
+      "text": "call for our stack what is the pop going to do"
+    },
+    {
+      "start": 457.35,
+      "duration": 0,
+      "text": "to do"
+    },
+    {
+      "start": 457.36,
+      "duration": 0,
+      "text": "to do in this case well it's going to take the"
+    },
+    {
+      "start": 459.35,
+      "duration": 0,
+      "text": "in this case well it's going to take the"
+    },
+    {
+      "start": 459.36,
+      "duration": 0,
+      "text": "in this case well it's going to take the most recently added element the c"
+    },
+    {
+      "start": 461.83,
+      "duration": 0,
+      "text": "most recently added element the c"
+    },
+    {
+      "start": 461.84000000000003,
+      "duration": 0,
+      "text": "most recently added element the c and remove it from our stack now we have"
+    },
+    {
+      "start": 464.71,
+      "duration": 0,
+      "text": "and remove it from our stack now we have"
+    },
+    {
+      "start": 464.72,
+      "duration": 0,
+      "text": "and remove it from our stack now we have another"
+    },
+    {
+      "start": 465.99,
+      "duration": 0,
+      "text": "another"
+    },
+    {
+      "start": 466.0,
+      "duration": 0,
+      "text": "another double dot operator what are we going to"
+    },
+    {
+      "start": 468.07,
+      "duration": 0,
+      "text": "double dot operator what are we going to"
+    },
+    {
+      "start": 468.08,
+      "duration": 0,
+      "text": "double dot operator what are we going to do once again"
+    },
+    {
+      "start": 469.43,
+      "duration": 0,
+      "text": "do once again"
+    },
+    {
+      "start": 469.44,
+      "duration": 0,
+      "text": "do once again we're going to call pop on our stack"
+    },
+    {
+      "start": 471.51,
+      "duration": 0,
+      "text": "we're going to call pop on our stack"
+    },
+    {
+      "start": 471.52,
+      "duration": 0,
+      "text": "we're going to call pop on our stack remove the most recently added value"
+    },
+    {
+      "start": 474.15,
+      "duration": 0,
+      "text": "remove the most recently added value"
+    },
+    {
+      "start": 474.15999999999997,
+      "duration": 0,
+      "text": "remove the most recently added value right"
+    },
+    {
+      "start": 474.55,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 474.56,
+      "duration": 0,
+      "text": "right so this is why a stack is going to be"
+    },
+    {
+      "start": 476.629,
+      "duration": 0,
+      "text": "so this is why a stack is going to be"
+    },
+    {
+      "start": 476.639,
+      "duration": 0,
+      "text": "so this is why a stack is going to be useful for us because we're going to be"
+    },
+    {
+      "start": 478.23,
+      "duration": 0,
+      "text": "useful for us because we're going to be"
+    },
+    {
+      "start": 478.24,
+      "duration": 0,
+      "text": "useful for us because we're going to be removing potentially the most recent"
+    },
+    {
+      "start": 480.39,
+      "duration": 0,
+      "text": "removing potentially the most recent"
+    },
+    {
+      "start": 480.4,
+      "duration": 0,
+      "text": "removing potentially the most recent element that we added and we're also"
+    },
+    {
+      "start": 482.39,
+      "duration": 0,
+      "text": "element that we added and we're also"
+    },
+    {
+      "start": 482.4,
+      "duration": 0,
+      "text": "element that we added and we're also potentially going to be doing it"
+    },
+    {
+      "start": 483.67,
+      "duration": 0,
+      "text": "potentially going to be doing it"
+    },
+    {
+      "start": 483.68,
+      "duration": 0,
+      "text": "potentially going to be doing it multiple times"
+    },
+    {
+      "start": 484.55,
+      "duration": 0,
+      "text": "multiple times"
+    },
+    {
+      "start": 484.56,
+      "duration": 0,
+      "text": "multiple times right like we see here we have multiple"
+    },
+    {
+      "start": 487.029,
+      "duration": 0,
+      "text": "right like we see here we have multiple"
+    },
+    {
+      "start": 487.039,
+      "duration": 0,
+      "text": "right like we see here we have multiple double dot operators"
+    },
+    {
+      "start": 488.55,
+      "duration": 0,
+      "text": "double dot operators"
+    },
+    {
+      "start": 488.56,
+      "duration": 0,
+      "text": "double dot operators so that's how we're actually going to be"
+    },
+    {
+      "start": 490.07,
+      "duration": 0,
+      "text": "so that's how we're actually going to be"
+    },
+    {
+      "start": 490.08,
+      "duration": 0,
+      "text": "so that's how we're actually going to be solving this problem now it'll make even"
+    },
+    {
+      "start": 492.309,
+      "duration": 0,
+      "text": "solving this problem now it'll make even"
+    },
+    {
+      "start": 492.319,
+      "duration": 0,
+      "text": "solving this problem now it'll make even more sense when i show you the code for"
+    },
+    {
+      "start": 494.71,
+      "duration": 0,
+      "text": "more sense when i show you the code for"
+    },
+    {
+      "start": 494.72,
+      "duration": 0,
+      "text": "more sense when i show you the code for this solution"
+    },
+    {
+      "start": 496.15,
+      "duration": 0,
+      "text": "this solution"
+    },
+    {
+      "start": 496.16,
+      "duration": 0,
+      "text": "this solution so as i said we are going to use a stack"
+    },
+    {
+      "start": 498.71,
+      "duration": 0,
+      "text": "so as i said we are going to use a stack"
+    },
+    {
+      "start": 498.72,
+      "duration": 0,
+      "text": "so as i said we are going to use a stack data structure"
+    },
+    {
+      "start": 499.67,
+      "duration": 0,
+      "text": "data structure"
+    },
+    {
+      "start": 499.68,
+      "duration": 0,
+      "text": "data structure so let's do that we're also going to"
+    },
+    {
+      "start": 501.11,
+      "duration": 0,
+      "text": "so let's do that we're also going to"
+    },
+    {
+      "start": 501.12,
+      "duration": 0,
+      "text": "so let's do that we're also going to have a variable current so"
+    },
+    {
+      "start": 503.27,
+      "duration": 0,
+      "text": "have a variable current so"
+    },
+    {
+      "start": 503.28,
+      "duration": 0,
+      "text": "have a variable current so this is going to tell us the current"
+    },
+    {
+      "start": 505.51,
+      "duration": 0,
+      "text": "this is going to tell us the current"
+    },
+    {
+      "start": 505.52,
+      "duration": 0,
+      "text": "this is going to tell us the current file or path"
+    },
+    {
+      "start": 506.95,
+      "duration": 0,
+      "text": "file or path"
+    },
+    {
+      "start": 506.96,
+      "duration": 0,
+      "text": "file or path that we are building or looking at"
+    },
+    {
+      "start": 509.43,
+      "duration": 0,
+      "text": "that we are building or looking at"
+    },
+    {
+      "start": 509.44,
+      "duration": 0,
+      "text": "that we are building or looking at because we know"
+    },
+    {
+      "start": 510.23,
+      "duration": 0,
+      "text": "because we know"
+    },
+    {
+      "start": 510.24,
+      "duration": 0,
+      "text": "because we know it could have multiple characters in it"
+    },
+    {
+      "start": 512.23,
+      "duration": 0,
+      "text": "it could have multiple characters in it"
+    },
+    {
+      "start": 512.24,
+      "duration": 0,
+      "text": "it could have multiple characters in it basically this curve is going to store"
+    },
+    {
+      "start": 514.55,
+      "duration": 0,
+      "text": "basically this curve is going to store"
+    },
+    {
+      "start": 514.56,
+      "duration": 0,
+      "text": "basically this curve is going to store every it's going to be storing the most"
+    },
+    {
+      "start": 516.55,
+      "duration": 0,
+      "text": "every it's going to be storing the most"
+    },
+    {
+      "start": 516.56,
+      "duration": 0,
+      "text": "every it's going to be storing the most recent file or directory"
+    },
+    {
+      "start": 518.63,
+      "duration": 0,
+      "text": "recent file or directory"
+    },
+    {
+      "start": 518.64,
+      "duration": 0,
+      "text": "recent file or directory uh before a slash shows up so we're"
+    },
+    {
+      "start": 521.75,
+      "duration": 0,
+      "text": "uh before a slash shows up so we're"
+    },
+    {
+      "start": 521.76,
+      "duration": 0,
+      "text": "uh before a slash shows up so we're gonna go through"
+    },
+    {
+      "start": 523.269,
+      "duration": 0,
+      "text": "gonna go through"
+    },
+    {
+      "start": 523.279,
+      "duration": 0,
+      "text": "gonna go through every single character in the input path"
+    },
+    {
+      "start": 525.35,
+      "duration": 0,
+      "text": "every single character in the input path"
+    },
+    {
+      "start": 525.36,
+      "duration": 0,
+      "text": "every single character in the input path that was given to us"
+    },
+    {
+      "start": 526.63,
+      "duration": 0,
+      "text": "that was given to us"
+    },
+    {
+      "start": 526.64,
+      "duration": 0,
+      "text": "that was given to us plus one last ending slash i'm gonna add"
+    },
+    {
+      "start": 530.23,
+      "duration": 0,
+      "text": "plus one last ending slash i'm gonna add"
+    },
+    {
+      "start": 530.24,
+      "duration": 0,
+      "text": "plus one last ending slash i'm gonna add a trailing slash to this problem"
+    },
+    {
+      "start": 532.31,
+      "duration": 0,
+      "text": "a trailing slash to this problem"
+    },
+    {
+      "start": 532.32,
+      "duration": 0,
+      "text": "a trailing slash to this problem uh to this input string path just"
+    },
+    {
+      "start": 534.389,
+      "duration": 0,
+      "text": "uh to this input string path just"
+    },
+    {
+      "start": 534.399,
+      "duration": 0,
+      "text": "uh to this input string path just because it's going to make our code work"
+    },
+    {
+      "start": 535.99,
+      "duration": 0,
+      "text": "because it's going to make our code work"
+    },
+    {
+      "start": 536.0,
+      "duration": 0,
+      "text": "because it's going to make our code work out easier"
+    },
+    {
+      "start": 537.11,
+      "duration": 0,
+      "text": "out easier"
+    },
+    {
+      "start": 537.12,
+      "duration": 0,
+      "text": "out easier so we're we're checking if c is"
+    },
+    {
+      "start": 540.31,
+      "duration": 0,
+      "text": "so we're we're checking if c is"
+    },
+    {
+      "start": 540.32,
+      "duration": 0,
+      "text": "so we're we're checking if c is equal to the slash that's going to be a"
+    },
+    {
+      "start": 542.87,
+      "duration": 0,
+      "text": "equal to the slash that's going to be a"
+    },
+    {
+      "start": 542.88,
+      "duration": 0,
+      "text": "equal to the slash that's going to be a special case"
+    },
+    {
+      "start": 543.99,
+      "duration": 0,
+      "text": "special case"
+    },
+    {
+      "start": 544.0,
+      "duration": 0,
+      "text": "special case basically for us right and the else case"
+    },
+    {
+      "start": 547.509,
+      "duration": 0,
+      "text": "basically for us right and the else case"
+    },
+    {
+      "start": 547.519,
+      "duration": 0,
+      "text": "basically for us right and the else case is that if it's not a slash so if it's"
+    },
+    {
+      "start": 549.59,
+      "duration": 0,
+      "text": "is that if it's not a slash so if it's"
+    },
+    {
+      "start": 549.6,
+      "duration": 0,
+      "text": "is that if it's not a slash so if it's any other character"
+    },
+    {
+      "start": 550.87,
+      "duration": 0,
+      "text": "any other character"
+    },
+    {
+      "start": 550.88,
+      "duration": 0,
+      "text": "any other character this is the easy case for us if we get a"
+    },
+    {
+      "start": 553.829,
+      "duration": 0,
+      "text": "this is the easy case for us if we get a"
+    },
+    {
+      "start": 553.839,
+      "duration": 0,
+      "text": "this is the easy case for us if we get a character that is not a slash what are"
+    },
+    {
+      "start": 555.99,
+      "duration": 0,
+      "text": "character that is not a slash what are"
+    },
+    {
+      "start": 556.0,
+      "duration": 0,
+      "text": "character that is not a slash what are we gonna do we're simply gonna take that"
+    },
+    {
+      "start": 557.99,
+      "duration": 0,
+      "text": "we gonna do we're simply gonna take that"
+    },
+    {
+      "start": 558.0,
+      "duration": 0,
+      "text": "we gonna do we're simply gonna take that character"
+    },
+    {
+      "start": 558.79,
+      "duration": 0,
+      "text": "character"
+    },
+    {
+      "start": 558.8,
+      "duration": 0,
+      "text": "character add it to our current file that we're"
+    },
+    {
+      "start": 561.19,
+      "duration": 0,
+      "text": "add it to our current file that we're"
+    },
+    {
+      "start": 561.2,
+      "duration": 0,
+      "text": "add it to our current file that we're looking at right so"
+    },
+    {
+      "start": 562.23,
+      "duration": 0,
+      "text": "looking at right so"
+    },
+    {
+      "start": 562.24,
+      "duration": 0,
+      "text": "looking at right so this is all we're doing we're just"
+    },
+    {
+      "start": 563.59,
+      "duration": 0,
+      "text": "this is all we're doing we're just"
+    },
+    {
+      "start": 563.6,
+      "duration": 0,
+      "text": "this is all we're doing we're just building whatever that file name"
+    },
+    {
+      "start": 565.509,
+      "duration": 0,
+      "text": "building whatever that file name"
+    },
+    {
+      "start": 565.519,
+      "duration": 0,
+      "text": "building whatever that file name happens to be now once we actually reach"
+    },
+    {
+      "start": 568.87,
+      "duration": 0,
+      "text": "happens to be now once we actually reach"
+    },
+    {
+      "start": 568.88,
+      "duration": 0,
+      "text": "happens to be now once we actually reach a slash"
+    },
+    {
+      "start": 569.91,
+      "duration": 0,
+      "text": "a slash"
+    },
+    {
+      "start": 569.92,
+      "duration": 0,
+      "text": "a slash there are a couple cases that we have to"
+    },
+    {
+      "start": 572.07,
+      "duration": 0,
+      "text": "there are a couple cases that we have to"
+    },
+    {
+      "start": 572.08,
+      "duration": 0,
+      "text": "there are a couple cases that we have to handle as we"
+    },
+    {
+      "start": 573.509,
+      "duration": 0,
+      "text": "handle as we"
+    },
+    {
+      "start": 573.519,
+      "duration": 0,
+      "text": "handle as we know one of the cases is that what if"
+    },
+    {
+      "start": 576.87,
+      "duration": 0,
+      "text": "know one of the cases is that what if"
+    },
+    {
+      "start": 576.88,
+      "duration": 0,
+      "text": "know one of the cases is that what if the"
+    },
+    {
+      "start": 577.35,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 577.36,
+      "duration": 0,
+      "text": "the current file that we have built so far"
+    },
+    {
+      "start": 580.63,
+      "duration": 0,
+      "text": "current file that we have built so far"
+    },
+    {
+      "start": 580.64,
+      "duration": 0,
+      "text": "current file that we have built so far is equal to double dot"
+    },
+    {
+      "start": 584.07,
+      "duration": 0,
+      "text": "is equal to double dot"
+    },
+    {
+      "start": 584.08,
+      "duration": 0,
+      "text": "is equal to double dot basically we reached a slash and what if"
+    },
+    {
+      "start": 586.47,
+      "duration": 0,
+      "text": "basically we reached a slash and what if"
+    },
+    {
+      "start": 586.48,
+      "duration": 0,
+      "text": "basically we reached a slash and what if that current"
+    },
+    {
+      "start": 587.269,
+      "duration": 0,
+      "text": "that current"
+    },
+    {
+      "start": 587.279,
+      "duration": 0,
+      "text": "that current file that we've been building so far"
+    },
+    {
+      "start": 589.11,
+      "duration": 0,
+      "text": "file that we've been building so far"
+    },
+    {
+      "start": 589.12,
+      "duration": 0,
+      "text": "file that we've been building so far happens to be a double slash"
+    },
+    {
+      "start": 590.87,
+      "duration": 0,
+      "text": "happens to be a double slash"
+    },
+    {
+      "start": 590.88,
+      "duration": 0,
+      "text": "happens to be a double slash what are we going to do in that case"
+    },
+    {
+      "start": 592.71,
+      "duration": 0,
+      "text": "what are we going to do in that case"
+    },
+    {
+      "start": 592.72,
+      "duration": 0,
+      "text": "what are we going to do in that case well we're going to pop"
+    },
+    {
+      "start": 594.31,
+      "duration": 0,
+      "text": "well we're going to pop"
+    },
+    {
+      "start": 594.32,
+      "duration": 0,
+      "text": "well we're going to pop from our stack right simple as that it's"
+    },
+    {
+      "start": 596.389,
+      "duration": 0,
+      "text": "from our stack right simple as that it's"
+    },
+    {
+      "start": 596.399,
+      "duration": 0,
+      "text": "from our stack right simple as that it's very easy all we have to do is pop"
+    },
+    {
+      "start": 598.23,
+      "duration": 0,
+      "text": "very easy all we have to do is pop"
+    },
+    {
+      "start": 598.24,
+      "duration": 0,
+      "text": "very easy all we have to do is pop from our stack but we can only do that"
+    },
+    {
+      "start": 599.99,
+      "duration": 0,
+      "text": "from our stack but we can only do that"
+    },
+    {
+      "start": 600.0,
+      "duration": 0,
+      "text": "from our stack but we can only do that if the stack is non-empty so i'm just"
+    },
+    {
+      "start": 601.91,
+      "duration": 0,
+      "text": "if the stack is non-empty so i'm just"
+    },
+    {
+      "start": 601.92,
+      "duration": 0,
+      "text": "if the stack is non-empty so i'm just going to add that quick"
+    },
+    {
+      "start": 602.949,
+      "duration": 0,
+      "text": "going to add that quick"
+    },
+    {
+      "start": 602.959,
+      "duration": 0,
+      "text": "going to add that quick condition here if stack is non-empty"
+    },
+    {
+      "start": 605.67,
+      "duration": 0,
+      "text": "condition here if stack is non-empty"
+    },
+    {
+      "start": 605.68,
+      "duration": 0,
+      "text": "condition here if stack is non-empty then we're gonna pop from it"
+    },
+    {
+      "start": 607.11,
+      "duration": 0,
+      "text": "then we're gonna pop from it"
+    },
+    {
+      "start": 607.12,
+      "duration": 0,
+      "text": "then we're gonna pop from it right that's one case now we also know"
+    },
+    {
+      "start": 609.829,
+      "duration": 0,
+      "text": "right that's one case now we also know"
+    },
+    {
+      "start": 609.839,
+      "duration": 0,
+      "text": "right that's one case now we also know that there are a couple other cases"
+    },
+    {
+      "start": 611.829,
+      "duration": 0,
+      "text": "that there are a couple other cases"
+    },
+    {
+      "start": 611.839,
+      "duration": 0,
+      "text": "that there are a couple other cases what if and one other case is"
+    },
+    {
+      "start": 614.87,
+      "duration": 0,
+      "text": "what if and one other case is"
+    },
+    {
+      "start": 614.88,
+      "duration": 0,
+      "text": "what if and one other case is if current does not equal"
+    },
+    {
+      "start": 618.069,
+      "duration": 0,
+      "text": "if current does not equal"
+    },
+    {
+      "start": 618.079,
+      "duration": 0,
+      "text": "if current does not equal empty right if it's not empty because"
+    },
+    {
+      "start": 620.31,
+      "duration": 0,
+      "text": "empty right if it's not empty because"
+    },
+    {
+      "start": 620.32,
+      "duration": 0,
+      "text": "empty right if it's not empty because remember we could have multiple"
+    },
+    {
+      "start": 621.75,
+      "duration": 0,
+      "text": "remember we could have multiple"
+    },
+    {
+      "start": 621.76,
+      "duration": 0,
+      "text": "remember we could have multiple consecutive slashes"
+    },
+    {
+      "start": 623.269,
+      "duration": 0,
+      "text": "consecutive slashes"
+    },
+    {
+      "start": 623.279,
+      "duration": 0,
+      "text": "consecutive slashes which would cause us to have a current"
+    },
+    {
+      "start": 625.03,
+      "duration": 0,
+      "text": "which would cause us to have a current"
+    },
+    {
+      "start": 625.04,
+      "duration": 0,
+      "text": "which would cause us to have a current string that is empty and"
+    },
+    {
+      "start": 627.11,
+      "duration": 0,
+      "text": "string that is empty and"
+    },
+    {
+      "start": 627.12,
+      "duration": 0,
+      "text": "string that is empty and if current does not equal that"
+    },
+    {
+      "start": 630.15,
+      "duration": 0,
+      "text": "if current does not equal that"
+    },
+    {
+      "start": 630.16,
+      "duration": 0,
+      "text": "if current does not equal that dot operator if this is the case current"
+    },
+    {
+      "start": 632.79,
+      "duration": 0,
+      "text": "dot operator if this is the case current"
+    },
+    {
+      "start": 632.8,
+      "duration": 0,
+      "text": "dot operator if this is the case current is not empty"
+    },
+    {
+      "start": 633.75,
+      "duration": 0,
+      "text": "is not empty"
+    },
+    {
+      "start": 633.76,
+      "duration": 0,
+      "text": "is not empty and it's not the dot operator then we"
+    },
+    {
+      "start": 635.99,
+      "duration": 0,
+      "text": "and it's not the dot operator then we"
+    },
+    {
+      "start": 636.0,
+      "duration": 0,
+      "text": "and it's not the dot operator then we can take"
+    },
+    {
+      "start": 637.03,
+      "duration": 0,
+      "text": "can take"
+    },
+    {
+      "start": 637.04,
+      "duration": 0,
+      "text": "can take this file this current file and"
+    },
+    {
+      "start": 640.15,
+      "duration": 0,
+      "text": "this file this current file and"
+    },
+    {
+      "start": 640.16,
+      "duration": 0,
+      "text": "this file this current file and add it to our stack and basically once"
+    },
+    {
+      "start": 643.19,
+      "duration": 0,
+      "text": "add it to our stack and basically once"
+    },
+    {
+      "start": 643.2,
+      "duration": 0,
+      "text": "add it to our stack and basically once we've done this right we're basically"
+    },
+    {
+      "start": 644.79,
+      "duration": 0,
+      "text": "we've done this right we're basically"
+    },
+    {
+      "start": 644.8,
+      "duration": 0,
+      "text": "we've done this right we're basically updating the stack we're either adding a"
+    },
+    {
+      "start": 646.87,
+      "duration": 0,
+      "text": "updating the stack we're either adding a"
+    },
+    {
+      "start": 646.88,
+      "duration": 0,
+      "text": "updating the stack we're either adding a file to our stack"
+    },
+    {
+      "start": 648.069,
+      "duration": 0,
+      "text": "file to our stack"
+    },
+    {
+      "start": 648.079,
+      "duration": 0,
+      "text": "file to our stack or we're removing a file from our stack"
+    },
+    {
+      "start": 650.47,
+      "duration": 0,
+      "text": "or we're removing a file from our stack"
+    },
+    {
+      "start": 650.48,
+      "duration": 0,
+      "text": "or we're removing a file from our stack right and once we've done that then we"
+    },
+    {
+      "start": 652.23,
+      "duration": 0,
+      "text": "right and once we've done that then we"
+    },
+    {
+      "start": 652.24,
+      "duration": 0,
+      "text": "right and once we've done that then we can"
+    },
+    {
+      "start": 652.55,
+      "duration": 0,
+      "text": "can"
+    },
+    {
+      "start": 652.56,
+      "duration": 0,
+      "text": "can reset the file basically we can reset"
+    },
+    {
+      "start": 655.11,
+      "duration": 0,
+      "text": "reset the file basically we can reset"
+    },
+    {
+      "start": 655.12,
+      "duration": 0,
+      "text": "reset the file basically we can reset our current variable reset it to be"
+    },
+    {
+      "start": 657.269,
+      "duration": 0,
+      "text": "our current variable reset it to be"
+    },
+    {
+      "start": 657.279,
+      "duration": 0,
+      "text": "our current variable reset it to be an empty string so this might look a"
+    },
+    {
+      "start": 659.829,
+      "duration": 0,
+      "text": "an empty string so this might look a"
+    },
+    {
+      "start": 659.8389999999999,
+      "duration": 0,
+      "text": "an empty string so this might look a little complicated but really all we're"
+    },
+    {
+      "start": 661.43,
+      "duration": 0,
+      "text": "little complicated but really all we're"
+    },
+    {
+      "start": 661.44,
+      "duration": 0,
+      "text": "little complicated but really all we're doing is going character by character"
+    },
+    {
+      "start": 663.03,
+      "duration": 0,
+      "text": "doing is going character by character"
+    },
+    {
+      "start": 663.04,
+      "duration": 0,
+      "text": "doing is going character by character building a file path"
+    },
+    {
+      "start": 664.47,
+      "duration": 0,
+      "text": "building a file path"
+    },
+    {
+      "start": 664.48,
+      "duration": 0,
+      "text": "building a file path and then once we reach a slash character"
+    },
+    {
+      "start": 666.949,
+      "duration": 0,
+      "text": "and then once we reach a slash character"
+    },
+    {
+      "start": 666.959,
+      "duration": 0,
+      "text": "and then once we reach a slash character then we're actually"
+    },
+    {
+      "start": 667.75,
+      "duration": 0,
+      "text": "then we're actually"
+    },
+    {
+      "start": 667.76,
+      "duration": 0,
+      "text": "then we're actually adding that file or popping a file from"
+    },
+    {
+      "start": 670.87,
+      "duration": 0,
+      "text": "adding that file or popping a file from"
+    },
+    {
+      "start": 670.88,
+      "duration": 0,
+      "text": "adding that file or popping a file from our stack remember we actually want to"
+    },
+    {
+      "start": 673.75,
+      "duration": 0,
+      "text": "our stack remember we actually want to"
+    },
+    {
+      "start": 673.76,
+      "duration": 0,
+      "text": "our stack remember we actually want to ultimately build a simplified path"
+    },
+    {
+      "start": 676.069,
+      "duration": 0,
+      "text": "ultimately build a simplified path"
+    },
+    {
+      "start": 676.079,
+      "duration": 0,
+      "text": "ultimately build a simplified path right we haven't done that we have our"
+    },
+    {
+      "start": 677.75,
+      "duration": 0,
+      "text": "right we haven't done that we have our"
+    },
+    {
+      "start": 677.76,
+      "duration": 0,
+      "text": "right we haven't done that we have our stack but we haven't"
+    },
+    {
+      "start": 679.509,
+      "duration": 0,
+      "text": "stack but we haven't"
+    },
+    {
+      "start": 679.519,
+      "duration": 0,
+      "text": "stack but we haven't right the stack right now all it really"
+    },
+    {
+      "start": 681.509,
+      "duration": 0,
+      "text": "right the stack right now all it really"
+    },
+    {
+      "start": 681.519,
+      "duration": 0,
+      "text": "right the stack right now all it really contains is the files right this is what"
+    },
+    {
+      "start": 683.35,
+      "duration": 0,
+      "text": "contains is the files right this is what"
+    },
+    {
+      "start": 683.36,
+      "duration": 0,
+      "text": "contains is the files right this is what our stack potentially looks right right"
+    },
+    {
+      "start": 685.269,
+      "duration": 0,
+      "text": "our stack potentially looks right right"
+    },
+    {
+      "start": 685.279,
+      "duration": 0,
+      "text": "our stack potentially looks right right abc and maybe d e f right there's no"
+    },
+    {
+      "start": 688.71,
+      "duration": 0,
+      "text": "abc and maybe d e f right there's no"
+    },
+    {
+      "start": 688.72,
+      "duration": 0,
+      "text": "abc and maybe d e f right there's no slashes anywhere to be found here so"
+    },
+    {
+      "start": 690.79,
+      "duration": 0,
+      "text": "slashes anywhere to be found here so"
+    },
+    {
+      "start": 690.8,
+      "duration": 0,
+      "text": "slashes anywhere to be found here so what am i gonna do to actually build"
+    },
+    {
+      "start": 692.79,
+      "duration": 0,
+      "text": "what am i gonna do to actually build"
+    },
+    {
+      "start": 692.8,
+      "duration": 0,
+      "text": "what am i gonna do to actually build that simplified path"
+    },
+    {
+      "start": 694.15,
+      "duration": 0,
+      "text": "that simplified path"
+    },
+    {
+      "start": 694.16,
+      "duration": 0,
+      "text": "that simplified path i'm gonna take i'm basically gonna join"
+    },
+    {
+      "start": 697.35,
+      "duration": 0,
+      "text": "i'm gonna take i'm basically gonna join"
+    },
+    {
+      "start": 697.36,
+      "duration": 0,
+      "text": "i'm gonna take i'm basically gonna join these strings together so i can do that"
+    },
+    {
+      "start": 700.15,
+      "duration": 0,
+      "text": "these strings together so i can do that"
+    },
+    {
+      "start": 700.16,
+      "duration": 0,
+      "text": "these strings together so i can do that join"
+    },
+    {
+      "start": 701.11,
+      "duration": 0,
+      "text": "join"
+    },
+    {
+      "start": 701.12,
+      "duration": 0,
+      "text": "join every string in our stack with the"
+    },
+    {
+      "start": 703.91,
+      "duration": 0,
+      "text": "every string in our stack with the"
+    },
+    {
+      "start": 703.92,
+      "duration": 0,
+      "text": "every string in our stack with the delimiter which is the slash so it's"
+    },
+    {
+      "start": 705.829,
+      "duration": 0,
+      "text": "delimiter which is the slash so it's"
+    },
+    {
+      "start": 705.8389999999999,
+      "duration": 0,
+      "text": "delimiter which is the slash so it's basically going to take these strings"
+    },
+    {
+      "start": 707.509,
+      "duration": 0,
+      "text": "basically going to take these strings"
+    },
+    {
+      "start": 707.519,
+      "duration": 0,
+      "text": "basically going to take these strings put a slash in between them i also want"
+    },
+    {
+      "start": 710.23,
+      "duration": 0,
+      "text": "put a slash in between them i also want"
+    },
+    {
+      "start": 710.24,
+      "duration": 0,
+      "text": "put a slash in between them i also want to"
+    },
+    {
+      "start": 710.55,
+      "duration": 0,
+      "text": "to"
+    },
+    {
+      "start": 710.56,
+      "duration": 0,
+      "text": "to start our string with a slash so i'm"
+    },
+    {
+      "start": 712.87,
+      "duration": 0,
+      "text": "start our string with a slash so i'm"
+    },
+    {
+      "start": 712.88,
+      "duration": 0,
+      "text": "start our string with a slash so i'm going to say slash"
+    },
+    {
+      "start": 713.99,
+      "duration": 0,
+      "text": "going to say slash"
+    },
+    {
+      "start": 714.0,
+      "duration": 0,
+      "text": "going to say slash plus that right this is going to make"
+    },
+    {
+      "start": 715.91,
+      "duration": 0,
+      "text": "plus that right this is going to make"
+    },
+    {
+      "start": 715.92,
+      "duration": 0,
+      "text": "plus that right this is going to make sure that there's a slash at the"
+    },
+    {
+      "start": 717.11,
+      "duration": 0,
+      "text": "sure that there's a slash at the"
+    },
+    {
+      "start": 717.12,
+      "duration": 0,
+      "text": "sure that there's a slash at the beginning"
+    },
+    {
+      "start": 717.67,
+      "duration": 0,
+      "text": "beginning"
+    },
+    {
+      "start": 717.68,
+      "duration": 0,
+      "text": "beginning this is going to put a slash in between"
+    },
+    {
+      "start": 720.15,
+      "duration": 0,
+      "text": "this is going to put a slash in between"
+    },
+    {
+      "start": 720.16,
+      "duration": 0,
+      "text": "this is going to put a slash in between these"
+    },
+    {
+      "start": 721.03,
+      "duration": 0,
+      "text": "these"
+    },
+    {
+      "start": 721.04,
+      "duration": 0,
+      "text": "these and then all that's left for us to do is"
+    },
+    {
+      "start": 722.949,
+      "duration": 0,
+      "text": "and then all that's left for us to do is"
+    },
+    {
+      "start": 722.959,
+      "duration": 0,
+      "text": "and then all that's left for us to do is return this value"
+    },
+    {
+      "start": 724.79,
+      "duration": 0,
+      "text": "return this value"
+    },
+    {
+      "start": 724.8,
+      "duration": 0,
+      "text": "return this value and that's actually the entire code it"
+    },
+    {
+      "start": 726.949,
+      "duration": 0,
+      "text": "and that's actually the entire code it"
+    },
+    {
+      "start": 726.959,
+      "duration": 0,
+      "text": "and that's actually the entire code it is a little tricky but once you realize"
+    },
+    {
+      "start": 729.35,
+      "duration": 0,
+      "text": "is a little tricky but once you realize"
+    },
+    {
+      "start": 729.36,
+      "duration": 0,
+      "text": "is a little tricky but once you realize that the stack"
+    },
+    {
+      "start": 730.31,
+      "duration": 0,
+      "text": "that the stack"
+    },
+    {
+      "start": 730.32,
+      "duration": 0,
+      "text": "that the stack is going to be helpful for us in dealing"
+    },
+    {
+      "start": 732.389,
+      "duration": 0,
+      "text": "is going to be helpful for us in dealing"
+    },
+    {
+      "start": 732.399,
+      "duration": 0,
+      "text": "is going to be helpful for us in dealing with this double dot"
+    },
+    {
+      "start": 733.67,
+      "duration": 0,
+      "text": "with this double dot"
+    },
+    {
+      "start": 733.68,
+      "duration": 0,
+      "text": "with this double dot operator and you kind of the the main"
+    },
+    {
+      "start": 736.629,
+      "duration": 0,
+      "text": "operator and you kind of the the main"
+    },
+    {
+      "start": 736.639,
+      "duration": 0,
+      "text": "operator and you kind of the the main trick"
+    },
+    {
+      "start": 737.11,
+      "duration": 0,
+      "text": "trick"
+    },
+    {
+      "start": 737.12,
+      "duration": 0,
+      "text": "trick i used was building the current file and"
+    },
+    {
+      "start": 739.269,
+      "duration": 0,
+      "text": "i used was building the current file and"
+    },
+    {
+      "start": 739.279,
+      "duration": 0,
+      "text": "i used was building the current file and then adding only the file to our stack"
+    },
+    {
+      "start": 741.67,
+      "duration": 0,
+      "text": "then adding only the file to our stack"
+    },
+    {
+      "start": 741.68,
+      "duration": 0,
+      "text": "then adding only the file to our stack we're not adding any slashes"
+    },
+    {
+      "start": 743.59,
+      "duration": 0,
+      "text": "we're not adding any slashes"
+    },
+    {
+      "start": 743.6,
+      "duration": 0,
+      "text": "we're not adding any slashes that makes things easier for us so those"
+    },
+    {
+      "start": 745.91,
+      "duration": 0,
+      "text": "that makes things easier for us so those"
+    },
+    {
+      "start": 745.92,
+      "duration": 0,
+      "text": "that makes things easier for us so those are like the tricks i think"
+    },
+    {
+      "start": 747.269,
+      "duration": 0,
+      "text": "are like the tricks i think"
+    },
+    {
+      "start": 747.279,
+      "duration": 0,
+      "text": "are like the tricks i think generally though this problem there's"
+    },
+    {
+      "start": 749.75,
+      "duration": 0,
+      "text": "generally though this problem there's"
+    },
+    {
+      "start": 749.76,
+      "duration": 0,
+      "text": "generally though this problem there's nothing super"
+    },
+    {
+      "start": 750.71,
+      "duration": 0,
+      "text": "nothing super"
+    },
+    {
+      "start": 750.72,
+      "duration": 0,
+      "text": "nothing super fancy that we're doing so hopefully this"
+    },
+    {
+      "start": 753.11,
+      "duration": 0,
+      "text": "fancy that we're doing so hopefully this"
+    },
+    {
+      "start": 753.12,
+      "duration": 0,
+      "text": "fancy that we're doing so hopefully this video is helpful for you"
+    },
+    {
+      "start": 754.629,
+      "duration": 0,
+      "text": "video is helpful for you"
+    },
+    {
+      "start": 754.639,
+      "duration": 0,
+      "text": "video is helpful for you if it was please like and subscribe it"
+    },
+    {
+      "start": 756.71,
+      "duration": 0,
+      "text": "if it was please like and subscribe it"
+    },
+    {
+      "start": 756.72,
+      "duration": 0,
+      "text": "if it was please like and subscribe it supports the channel a lot"
+    },
+    {
+      "start": 758.47,
+      "duration": 0,
+      "text": "supports the channel a lot"
+    },
+    {
+      "start": 758.48,
+      "duration": 0,
+      "text": "supports the channel a lot and i'll hopefully see you pretty soon"
+    },
+    {
+      "start": 760.87,
+      "duration": 0,
+      "text": "and i'll hopefully see you pretty soon"
+    },
+    {
+      "start": 760.88,
+      "duration": 0,
+      "text": "and i'll hopefully see you pretty soon thanks for watching"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:13.791985",
+  "transcript_source": "yt-dlp-auto"
+}

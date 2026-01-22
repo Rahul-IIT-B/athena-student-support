@@ -1,0 +1,2102 @@
+{
+  "video_id": "XYQecbcd6_c",
+  "title": "Longest Palindromic Substring - Python - Leetcode 5",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=XYQecbcd6_c",
+  "duration": 491.0,
+  "transcript": "hey everyone let's solve another classic hey everyone let's solve another classic leak code problem today longest leak code problem today longest leak code problem today longest palindromic substring palindromic substring palindromic substring so we're given a string in this case so we're given a string in this case so we're given a string in this case b-a-b-a-d b-a-b-a-d b-a-b-a-d and we want to return the longest and we want to return the longest and we want to return the longest palindromic substring that exists palindromic substring that exists palindromic substring that exists inside of here in this case there's inside of here in this case there's inside of here in this case there's actually two actually two actually two b a b as well as a b b a b as well as a b b a b as well as a b a so we could return either of these and a so we could return either of these and a so we could return either of these and that would be perfectly fine that would be perfectly fine that would be perfectly fine now what actually is a palindromic now what actually is a palindromic now what actually is a palindromic substring in the first place substring in the first place substring in the first place basically it means that you know you basically it means that you know you basically it means that you know you take b take b take b a b if we wrote that in the reverse a b if we wrote that in the reverse a b if we wrote that in the reverse order which would be order which would be order which would be you know b a b it's the exact same you know b a b it's the exact same you know b a b it's the exact same string string string so like i usually do let's say you just so like i usually do let's say you just so like i usually do let's say you just don't know how to solve don't know how to solve don't know how to solve the problem well what's the most brute the problem well what's the most brute the problem well what's the most brute force way you could do it force way you could do it force way you could do it well you could say i'm just going to well you could say i'm just going to well you could say i'm just going to check every single substring check every single substring check every single substring in this original string and check if in this original string and check if in this original string and check if it's a palindrome and get the longest it's a palindrome and get the longest it's a palindrome and get the longest one one one starting at b so i would check this i starting at b so i would check this i starting at b so i would check this i could check this could check this could check this i could check this this i could check this this i could check this this and this right so every substring and this right so every substring and this right so every substring containing this containing this containing this original b and i want to check for each original b and i want to check for each original b and i want to check for each of these of these of these is it a palindrome or not and i would is it a palindrome or not and i would is it a palindrome or not and i would repeat repeat repeat that process with every character right that process with every character right that process with every character right so for this a so for this a so for this a i'd get every substring i'd get every substring i'd get every substring and basically keep doing that now the and basically keep doing that now the and basically keep doing that now the question is question is question is for a string for example b a b for a string for example b a b for a string for example b a b how what's the time complexity to even how what's the time complexity to even how what's the time complexity to even check if it's a palindrome well we'd check if it's a palindrome well we'd check if it's a palindrome well we'd have to scan have to scan have to scan through the entire string right so for through the entire string right so for through the entire string right so for any given sub string any given sub string any given sub string to check if it's a palindrome it's going to check if it's a palindrome it's going to check if it's a palindrome it's going to take to take to take linear time complexity so let's say linear time complexity so let's say linear time complexity so let's say n right now how many sub strings n right now how many sub strings n right now how many sub strings do we actually have to check do we actually have to check do we actually have to check n squared because we're checking every n squared because we're checking every n squared because we're checking every single substring containing every single single substring containing every single single substring containing every single character character character so to check if a string is a palindrome so to check if a string is a palindrome so to check if a string is a palindrome we have to do we have to do we have to do we have to do a linear scan and we have we have to do a linear scan and we have we have to do a linear scan and we have to do that for every single substring to do that for every single substring to do that for every single substring so then that's going to mean that the so then that's going to mean that the so then that's going to mean that the overall time complexity of this brute overall time complexity of this brute overall time complexity of this brute force approach is going to be big force approach is going to be big force approach is going to be big o n cubed so the question is how can we o n cubed so the question is how can we o n cubed so the question is how can we do do do better well it it actually involves better well it it actually involves better well it it actually involves understanding how to actually understanding how to actually understanding how to actually check if a substring is a palindrome or check if a substring is a palindrome or check if a substring is a palindrome or not not not for again let's look at bab we can check for again let's look at bab we can check for again let's look at bab we can check if it's a palindrome if it's a palindrome if it's a palindrome by starting at the outside and comparing by starting at the outside and comparing by starting at the outside and comparing these characters these characters these characters and as long as they're equal we'll keep and as long as they're equal we'll keep and as long as they're equal we'll keep going until we get to the middle going until we get to the middle going until we get to the middle and then we'll check and then we'll know and then we'll check and then we'll know and then we'll check and then we'll know okay it's a palindrome but we could also okay it's a palindrome but we could also okay it's a palindrome but we could also do it another way do it another way do it another way we could start at the middle and then we could start at the middle and then we could start at the middle and then expand outwards expand outwards expand outwards and and check if it's a palindrome that and and check if it's a palindrome that and and check if it's a palindrome that way so way so way so which one of these is going to help us which one of these is going to help us which one of these is going to help us more well let's think about this more well let's think about this more well let's think about this let's say i wanted to know for this b let's say i wanted to know for this b let's say i wanted to know for this b what's the longest palindrome where this what's the longest palindrome where this what's the longest palindrome where this b is the center of the palindrome b is the center of the palindrome b is the center of the palindrome well there's no character to the left of well there's no character to the left of well there's no character to the left of it so it's just going to be this it so it's just going to be this it so it's just going to be this character character character this or this b itself right so it's just this or this b itself right so it's just this or this b itself right so it's just one one one what about this a well let's let's start what about this a well let's let's start what about this a well let's let's start expanding there is a character to the expanding there is a character to the expanding there is a character to the left and there is a character to the left and there is a character to the left and there is a character to the right and they happen to be equal right and they happen to be equal right and they happen to be equal so the longest palindrome with this a at so the longest palindrome with this a at so the longest palindrome with this a at the center the center the center is going to be a length 3 and it's going is going to be a length 3 and it's going is going to be a length 3 and it's going to be to be to be b a b notice how if we do it this way b a b notice how if we do it this way b a b notice how if we do it this way for each character we're going to for each character we're going to for each character we're going to consider it the center and we're going consider it the center and we're going consider it the center and we're going to keep expanding outwards we're going to take each character so we're going to take each character so that's going to be n and to expand that's going to be n and to expand that's going to be n and to expand outwards for each character it's going outwards for each character it's going outwards for each character it's going to be n again to be n again to be n again so for this way the overall time so for this way the overall time so for this way the overall time complexity complexity complexity is going to be o of n squared so that's is going to be o of n squared so that's is going to be o of n squared so that's kind of kind of kind of clever right like a little a subtle clever right like a little a subtle clever right like a little a subtle difference of how we check if it's a difference of how we check if it's a difference of how we check if it's a palindrome palindrome palindrome can really improve the time complexity can really improve the time complexity can really improve the time complexity but hold on but hold on but hold on there's one edge case that we're missing there's one edge case that we're missing there's one edge case that we're missing when we take when we take when we take one character and expand outwards from one character and expand outwards from one character and expand outwards from it like for this b it like for this b it like for this b we're getting palindromes that are of we're getting palindromes that are of we're getting palindromes that are of odd odd odd lengths they've conveniently shown us lengths they've conveniently shown us lengths they've conveniently shown us this example this example this example where the longest palindrome is actually where the longest palindrome is actually where the longest palindrome is actually even so how are we going to check even so how are we going to check even so how are we going to check even palindromes well that's just a even palindromes well that's just a even palindromes well that's just a slight edge case slight edge case slight edge case that we can easily add to our solution that we can easily add to our solution that we can easily add to our solution so we just have to remember to handle so we just have to remember to handle so we just have to remember to handle this edge case when we're implementing this edge case when we're implementing this edge case when we're implementing our code our code our code okay so let's get to everybody's okay so let's get to everybody's okay so let's get to everybody's favorite part the code favorite part the code favorite part the code so i'm gonna initialize the result as an so i'm gonna initialize the result as an so i'm gonna initialize the result as an empty string because you know that's empty string because you know that's empty string because you know that's just a good default case just a good default case just a good default case we'll get the the longest length we'll get the the longest length we'll get the the longest length initially set to zero initially set to zero initially set to zero now we're gonna go through every single now we're gonna go through every single now we're gonna go through every single character or character or character or rather every single position in this rather every single position in this rather every single position in this string considering it to be the center so first considering it to be the center so first let's check let's check let's check odd length palindromes so i'm going to have a left and right so i'm going to have a left and right pointer these left and right pointers pointer these left and right pointers pointer these left and right pointers are going to be initialized are going to be initialized are going to be initialized to i which is our center position to i which is our center position to i which is our center position right now while my left and right right now while my left and right right now while my left and right pointers are inbound inbound as well as while this is a palindrome so as well as while this is a palindrome so as well as while this is a palindrome so i want to check that the left and right i want to check that the left and right i want to check that the left and right are equal to each other are equal to each other are equal to each other remember we're starting in the middle remember we're starting in the middle remember we're starting in the middle and expanding outwards so while this is the case we know it's a so while this is the case we know it's a palindrome so we can potentially palindrome so we can potentially palindrome so we can potentially update our result so we'll check that update our result so we'll check that update our result so we'll check that the length of this palindrome which we the length of this palindrome which we the length of this palindrome which we can can can compute by saying right minus left compute by saying right minus left compute by saying right minus left plus one is greater plus one is greater plus one is greater than our current result length than our current result length than our current result length then we update the result and we also have to not forget to update and we also have to not forget to update the result length i usually forget to do the result length i usually forget to do the result length i usually forget to do this and let's also not forget to expand our and let's also not forget to expand our pointers outward so our left pointer pointers outward so our left pointer pointers outward so our left pointer will be shifted to the left will be shifted to the left will be shifted to the left our right corner will be shifted to the our right corner will be shifted to the our right corner will be shifted to the right so now let's check the even right so now let's check the even right so now let's check the even length palindromes as well length palindromes as well length palindromes as well right now you can handle this a bunch of right now you can handle this a bunch of right now you can handle this a bunch of different ways the way i'm going to do different ways the way i'm going to do different ways the way i'm going to do it is it is it is setting the left pointer to setting the left pointer to setting the left pointer to i and setting the right pointer to i i and setting the right pointer to i i and setting the right pointer to i plus one so again we're basically copy plus one so again we're basically copy plus one so again we're basically copy and pasting the code that we just wrote and pasting the code that we just wrote and pasting the code that we just wrote above above above maybe we could write a function to do maybe we could write a function to do maybe we could write a function to do this but that's this but that's this but that's i'm too lazy to do that so while it's a palindrome again we'll so while it's a palindrome again we'll check that check that check that the length is we'll check that it's the the length is we'll check that it's the the length is we'll check that it's the longest palindrome that we've seen so longest palindrome that we've seen so longest palindrome that we've seen so far basically far basically far basically if it is we update our result and again we can expand our pointers and again we can expand our pointers outward and at the end all we have to do is and at the end all we have to do is return return return our result so i kind of made it look our result so i kind of made it look our result so i kind of made it look easy easy easy uh with the code but don't let it fool uh with the code but don't let it fool uh with the code but don't let it fool you it took me a while to write this you it took me a while to write this you it took me a while to write this before i started recording this before i started recording this before i started recording this um there's a lot of like edge cases that um there's a lot of like edge cases that um there's a lot of like edge cases that can be kind of annoying can be kind of annoying can be kind of annoying with this problem i think for me putting with this problem i think for me putting with this problem i think for me putting the if statement the if statement the if statement uh checking that it's the longest uh checking that it's the longest uh checking that it's the longest palindrome inside of the while loop palindrome inside of the while loop palindrome inside of the while loop helped i think if you put this outside helped i think if you put this outside helped i think if you put this outside the while loop it kind of makes it the while loop it kind of makes it the while loop it kind of makes it harder harder harder but i hope this at least gave you a but i hope this at least gave you a but i hope this at least gave you a little bit of the intuition behind the little bit of the intuition behind the little bit of the intuition behind the problem problem problem writing the code is not always easy but writing the code is not always easy but writing the code is not always easy but if this was helpful if this was helpful if this was helpful leave a like and subscribe and thank you leave a like and subscribe and thank you leave a like and subscribe and thank you for watching",
+  "segments": [
+    {
+      "start": 2.55,
+      "duration": 0,
+      "text": "hey everyone let's solve another classic"
+    },
+    {
+      "start": 2.56,
+      "duration": 0,
+      "text": "hey everyone let's solve another classic leak code problem today longest"
+    },
+    {
+      "start": 4.309,
+      "duration": 0,
+      "text": "leak code problem today longest"
+    },
+    {
+      "start": 4.319,
+      "duration": 0,
+      "text": "leak code problem today longest palindromic substring"
+    },
+    {
+      "start": 6.07,
+      "duration": 0,
+      "text": "palindromic substring"
+    },
+    {
+      "start": 6.08,
+      "duration": 0,
+      "text": "palindromic substring so we're given a string in this case"
+    },
+    {
+      "start": 8.669,
+      "duration": 0,
+      "text": "so we're given a string in this case"
+    },
+    {
+      "start": 8.679,
+      "duration": 0,
+      "text": "so we're given a string in this case b-a-b-a-d"
+    },
+    {
+      "start": 10.629,
+      "duration": 0,
+      "text": "b-a-b-a-d"
+    },
+    {
+      "start": 10.639,
+      "duration": 0,
+      "text": "b-a-b-a-d and we want to return the longest"
+    },
+    {
+      "start": 12.709,
+      "duration": 0,
+      "text": "and we want to return the longest"
+    },
+    {
+      "start": 12.719,
+      "duration": 0,
+      "text": "and we want to return the longest palindromic substring that exists"
+    },
+    {
+      "start": 14.709,
+      "duration": 0,
+      "text": "palindromic substring that exists"
+    },
+    {
+      "start": 14.719,
+      "duration": 0,
+      "text": "palindromic substring that exists inside of here in this case there's"
+    },
+    {
+      "start": 16.79,
+      "duration": 0,
+      "text": "inside of here in this case there's"
+    },
+    {
+      "start": 16.8,
+      "duration": 0,
+      "text": "inside of here in this case there's actually two"
+    },
+    {
+      "start": 18.23,
+      "duration": 0,
+      "text": "actually two"
+    },
+    {
+      "start": 18.24,
+      "duration": 0,
+      "text": "actually two b a b as well as a b"
+    },
+    {
+      "start": 21.75,
+      "duration": 0,
+      "text": "b a b as well as a b"
+    },
+    {
+      "start": 21.76,
+      "duration": 0,
+      "text": "b a b as well as a b a so we could return either of these and"
+    },
+    {
+      "start": 24.39,
+      "duration": 0,
+      "text": "a so we could return either of these and"
+    },
+    {
+      "start": 24.4,
+      "duration": 0,
+      "text": "a so we could return either of these and that would be perfectly fine"
+    },
+    {
+      "start": 25.91,
+      "duration": 0,
+      "text": "that would be perfectly fine"
+    },
+    {
+      "start": 25.92,
+      "duration": 0,
+      "text": "that would be perfectly fine now what actually is a palindromic"
+    },
+    {
+      "start": 28.07,
+      "duration": 0,
+      "text": "now what actually is a palindromic"
+    },
+    {
+      "start": 28.08,
+      "duration": 0,
+      "text": "now what actually is a palindromic substring in the first place"
+    },
+    {
+      "start": 29.589,
+      "duration": 0,
+      "text": "substring in the first place"
+    },
+    {
+      "start": 29.599,
+      "duration": 0,
+      "text": "substring in the first place basically it means that you know you"
+    },
+    {
+      "start": 32.389,
+      "duration": 0,
+      "text": "basically it means that you know you"
+    },
+    {
+      "start": 32.399,
+      "duration": 0,
+      "text": "basically it means that you know you take b"
+    },
+    {
+      "start": 32.95,
+      "duration": 0,
+      "text": "take b"
+    },
+    {
+      "start": 32.96,
+      "duration": 0,
+      "text": "take b a b if we wrote that in the reverse"
+    },
+    {
+      "start": 35.19,
+      "duration": 0,
+      "text": "a b if we wrote that in the reverse"
+    },
+    {
+      "start": 35.2,
+      "duration": 0,
+      "text": "a b if we wrote that in the reverse order which would be"
+    },
+    {
+      "start": 36.95,
+      "duration": 0,
+      "text": "order which would be"
+    },
+    {
+      "start": 36.96,
+      "duration": 0,
+      "text": "order which would be you know b a b it's the exact same"
+    },
+    {
+      "start": 39.91,
+      "duration": 0,
+      "text": "you know b a b it's the exact same"
+    },
+    {
+      "start": 39.92,
+      "duration": 0,
+      "text": "you know b a b it's the exact same string"
+    },
+    {
+      "start": 40.549,
+      "duration": 0,
+      "text": "string"
+    },
+    {
+      "start": 40.559,
+      "duration": 0,
+      "text": "string so like i usually do let's say you just"
+    },
+    {
+      "start": 43.11,
+      "duration": 0,
+      "text": "so like i usually do let's say you just"
+    },
+    {
+      "start": 43.12,
+      "duration": 0,
+      "text": "so like i usually do let's say you just don't know how to solve"
+    },
+    {
+      "start": 43.99,
+      "duration": 0,
+      "text": "don't know how to solve"
+    },
+    {
+      "start": 44.0,
+      "duration": 0,
+      "text": "don't know how to solve the problem well what's the most brute"
+    },
+    {
+      "start": 45.91,
+      "duration": 0,
+      "text": "the problem well what's the most brute"
+    },
+    {
+      "start": 45.92,
+      "duration": 0,
+      "text": "the problem well what's the most brute force way you could do it"
+    },
+    {
+      "start": 47.51,
+      "duration": 0,
+      "text": "force way you could do it"
+    },
+    {
+      "start": 47.52,
+      "duration": 0,
+      "text": "force way you could do it well you could say i'm just going to"
+    },
+    {
+      "start": 49.67,
+      "duration": 0,
+      "text": "well you could say i'm just going to"
+    },
+    {
+      "start": 49.68,
+      "duration": 0,
+      "text": "well you could say i'm just going to check every single substring"
+    },
+    {
+      "start": 52.229,
+      "duration": 0,
+      "text": "check every single substring"
+    },
+    {
+      "start": 52.239,
+      "duration": 0,
+      "text": "check every single substring in this original string and check if"
+    },
+    {
+      "start": 54.869,
+      "duration": 0,
+      "text": "in this original string and check if"
+    },
+    {
+      "start": 54.879,
+      "duration": 0,
+      "text": "in this original string and check if it's a palindrome and get the longest"
+    },
+    {
+      "start": 56.389,
+      "duration": 0,
+      "text": "it's a palindrome and get the longest"
+    },
+    {
+      "start": 56.399,
+      "duration": 0,
+      "text": "it's a palindrome and get the longest one"
+    },
+    {
+      "start": 56.95,
+      "duration": 0,
+      "text": "one"
+    },
+    {
+      "start": 56.96,
+      "duration": 0,
+      "text": "one starting at b so i would check this i"
+    },
+    {
+      "start": 59.67,
+      "duration": 0,
+      "text": "starting at b so i would check this i"
+    },
+    {
+      "start": 59.68,
+      "duration": 0,
+      "text": "starting at b so i would check this i could check this"
+    },
+    {
+      "start": 60.79,
+      "duration": 0,
+      "text": "could check this"
+    },
+    {
+      "start": 60.8,
+      "duration": 0,
+      "text": "could check this i could check this this"
+    },
+    {
+      "start": 63.83,
+      "duration": 0,
+      "text": "i could check this this"
+    },
+    {
+      "start": 63.84,
+      "duration": 0,
+      "text": "i could check this this and this right so every substring"
+    },
+    {
+      "start": 65.91,
+      "duration": 0,
+      "text": "and this right so every substring"
+    },
+    {
+      "start": 65.92,
+      "duration": 0,
+      "text": "and this right so every substring containing this"
+    },
+    {
+      "start": 66.87,
+      "duration": 0,
+      "text": "containing this"
+    },
+    {
+      "start": 66.88,
+      "duration": 0,
+      "text": "containing this original b and i want to check for each"
+    },
+    {
+      "start": 69.59,
+      "duration": 0,
+      "text": "original b and i want to check for each"
+    },
+    {
+      "start": 69.6,
+      "duration": 0,
+      "text": "original b and i want to check for each of these"
+    },
+    {
+      "start": 70.31,
+      "duration": 0,
+      "text": "of these"
+    },
+    {
+      "start": 70.32,
+      "duration": 0,
+      "text": "of these is it a palindrome or not and i would"
+    },
+    {
+      "start": 72.87,
+      "duration": 0,
+      "text": "is it a palindrome or not and i would"
+    },
+    {
+      "start": 72.88,
+      "duration": 0,
+      "text": "is it a palindrome or not and i would repeat"
+    },
+    {
+      "start": 73.429,
+      "duration": 0,
+      "text": "repeat"
+    },
+    {
+      "start": 73.439,
+      "duration": 0,
+      "text": "repeat that process with every character right"
+    },
+    {
+      "start": 75.59,
+      "duration": 0,
+      "text": "that process with every character right"
+    },
+    {
+      "start": 75.6,
+      "duration": 0,
+      "text": "that process with every character right so for this a"
+    },
+    {
+      "start": 77.27,
+      "duration": 0,
+      "text": "so for this a"
+    },
+    {
+      "start": 77.28,
+      "duration": 0,
+      "text": "so for this a i'd get every substring"
+    },
+    {
+      "start": 80.71000000000001,
+      "duration": 0,
+      "text": "i'd get every substring"
+    },
+    {
+      "start": 80.72,
+      "duration": 0,
+      "text": "i'd get every substring and basically keep doing that now the"
+    },
+    {
+      "start": 83.51,
+      "duration": 0,
+      "text": "and basically keep doing that now the"
+    },
+    {
+      "start": 83.52,
+      "duration": 0,
+      "text": "and basically keep doing that now the question is"
+    },
+    {
+      "start": 84.55,
+      "duration": 0,
+      "text": "question is"
+    },
+    {
+      "start": 84.56,
+      "duration": 0,
+      "text": "question is for a string for example b a b"
+    },
+    {
+      "start": 87.83,
+      "duration": 0,
+      "text": "for a string for example b a b"
+    },
+    {
+      "start": 87.84,
+      "duration": 0,
+      "text": "for a string for example b a b how what's the time complexity to even"
+    },
+    {
+      "start": 90.95,
+      "duration": 0,
+      "text": "how what's the time complexity to even"
+    },
+    {
+      "start": 90.96000000000001,
+      "duration": 0,
+      "text": "how what's the time complexity to even check if it's a palindrome well we'd"
+    },
+    {
+      "start": 93.50999999999999,
+      "duration": 0,
+      "text": "check if it's a palindrome well we'd"
+    },
+    {
+      "start": 93.52000000000001,
+      "duration": 0,
+      "text": "check if it's a palindrome well we'd have to scan"
+    },
+    {
+      "start": 94.39,
+      "duration": 0,
+      "text": "have to scan"
+    },
+    {
+      "start": 94.4,
+      "duration": 0,
+      "text": "have to scan through the entire string right so for"
+    },
+    {
+      "start": 96.55,
+      "duration": 0,
+      "text": "through the entire string right so for"
+    },
+    {
+      "start": 96.56,
+      "duration": 0,
+      "text": "through the entire string right so for any given sub string"
+    },
+    {
+      "start": 98.31,
+      "duration": 0,
+      "text": "any given sub string"
+    },
+    {
+      "start": 98.32,
+      "duration": 0,
+      "text": "any given sub string to check if it's a palindrome it's going"
+    },
+    {
+      "start": 100.789,
+      "duration": 0,
+      "text": "to check if it's a palindrome it's going"
+    },
+    {
+      "start": 100.799,
+      "duration": 0,
+      "text": "to check if it's a palindrome it's going to take"
+    },
+    {
+      "start": 101.91,
+      "duration": 0,
+      "text": "to take"
+    },
+    {
+      "start": 101.92,
+      "duration": 0,
+      "text": "to take linear time complexity so let's say"
+    },
+    {
+      "start": 104.95,
+      "duration": 0,
+      "text": "linear time complexity so let's say"
+    },
+    {
+      "start": 104.96000000000001,
+      "duration": 0,
+      "text": "linear time complexity so let's say n right now how many sub strings"
+    },
+    {
+      "start": 108.55,
+      "duration": 0,
+      "text": "n right now how many sub strings"
+    },
+    {
+      "start": 108.56,
+      "duration": 0,
+      "text": "n right now how many sub strings do we actually have to check"
+    },
+    {
+      "start": 111.67,
+      "duration": 0,
+      "text": "do we actually have to check"
+    },
+    {
+      "start": 111.68,
+      "duration": 0,
+      "text": "do we actually have to check n squared because we're checking every"
+    },
+    {
+      "start": 114.789,
+      "duration": 0,
+      "text": "n squared because we're checking every"
+    },
+    {
+      "start": 114.799,
+      "duration": 0,
+      "text": "n squared because we're checking every single substring containing every single"
+    },
+    {
+      "start": 116.709,
+      "duration": 0,
+      "text": "single substring containing every single"
+    },
+    {
+      "start": 116.719,
+      "duration": 0,
+      "text": "single substring containing every single character"
+    },
+    {
+      "start": 117.429,
+      "duration": 0,
+      "text": "character"
+    },
+    {
+      "start": 117.439,
+      "duration": 0,
+      "text": "character so to check if a string is a palindrome"
+    },
+    {
+      "start": 120.31,
+      "duration": 0,
+      "text": "so to check if a string is a palindrome"
+    },
+    {
+      "start": 120.32,
+      "duration": 0,
+      "text": "so to check if a string is a palindrome we have to do"
+    },
+    {
+      "start": 121.51,
+      "duration": 0,
+      "text": "we have to do"
+    },
+    {
+      "start": 121.52,
+      "duration": 0,
+      "text": "we have to do we have to do a linear scan and we have"
+    },
+    {
+      "start": 124.63,
+      "duration": 0,
+      "text": "we have to do a linear scan and we have"
+    },
+    {
+      "start": 124.64,
+      "duration": 0,
+      "text": "we have to do a linear scan and we have to do that for every single substring"
+    },
+    {
+      "start": 126.789,
+      "duration": 0,
+      "text": "to do that for every single substring"
+    },
+    {
+      "start": 126.799,
+      "duration": 0,
+      "text": "to do that for every single substring so then that's going to mean that the"
+    },
+    {
+      "start": 128.63,
+      "duration": 0,
+      "text": "so then that's going to mean that the"
+    },
+    {
+      "start": 128.64,
+      "duration": 0,
+      "text": "so then that's going to mean that the overall time complexity of this brute"
+    },
+    {
+      "start": 130.389,
+      "duration": 0,
+      "text": "overall time complexity of this brute"
+    },
+    {
+      "start": 130.399,
+      "duration": 0,
+      "text": "overall time complexity of this brute force approach is going to be big"
+    },
+    {
+      "start": 131.99,
+      "duration": 0,
+      "text": "force approach is going to be big"
+    },
+    {
+      "start": 132.0,
+      "duration": 0,
+      "text": "force approach is going to be big o n cubed so the question is how can we"
+    },
+    {
+      "start": 135.35,
+      "duration": 0,
+      "text": "o n cubed so the question is how can we"
+    },
+    {
+      "start": 135.36,
+      "duration": 0,
+      "text": "o n cubed so the question is how can we do"
+    },
+    {
+      "start": 135.67,
+      "duration": 0,
+      "text": "do"
+    },
+    {
+      "start": 135.68,
+      "duration": 0,
+      "text": "do better well it it actually involves"
+    },
+    {
+      "start": 138.55,
+      "duration": 0,
+      "text": "better well it it actually involves"
+    },
+    {
+      "start": 138.56,
+      "duration": 0,
+      "text": "better well it it actually involves understanding how to actually"
+    },
+    {
+      "start": 140.309,
+      "duration": 0,
+      "text": "understanding how to actually"
+    },
+    {
+      "start": 140.319,
+      "duration": 0,
+      "text": "understanding how to actually check if a substring is a palindrome or"
+    },
+    {
+      "start": 143.03,
+      "duration": 0,
+      "text": "check if a substring is a palindrome or"
+    },
+    {
+      "start": 143.04,
+      "duration": 0,
+      "text": "check if a substring is a palindrome or not"
+    },
+    {
+      "start": 143.51,
+      "duration": 0,
+      "text": "not"
+    },
+    {
+      "start": 143.52,
+      "duration": 0,
+      "text": "not for again let's look at bab we can check"
+    },
+    {
+      "start": 146.869,
+      "duration": 0,
+      "text": "for again let's look at bab we can check"
+    },
+    {
+      "start": 146.879,
+      "duration": 0,
+      "text": "for again let's look at bab we can check if it's a palindrome"
+    },
+    {
+      "start": 148.22899999999998,
+      "duration": 0,
+      "text": "if it's a palindrome"
+    },
+    {
+      "start": 148.239,
+      "duration": 0,
+      "text": "if it's a palindrome by starting at the outside and comparing"
+    },
+    {
+      "start": 151.589,
+      "duration": 0,
+      "text": "by starting at the outside and comparing"
+    },
+    {
+      "start": 151.599,
+      "duration": 0,
+      "text": "by starting at the outside and comparing these characters"
+    },
+    {
+      "start": 152.949,
+      "duration": 0,
+      "text": "these characters"
+    },
+    {
+      "start": 152.959,
+      "duration": 0,
+      "text": "these characters and as long as they're equal we'll keep"
+    },
+    {
+      "start": 154.71,
+      "duration": 0,
+      "text": "and as long as they're equal we'll keep"
+    },
+    {
+      "start": 154.72,
+      "duration": 0,
+      "text": "and as long as they're equal we'll keep going until we get to the middle"
+    },
+    {
+      "start": 156.47,
+      "duration": 0,
+      "text": "going until we get to the middle"
+    },
+    {
+      "start": 156.48,
+      "duration": 0,
+      "text": "going until we get to the middle and then we'll check and then we'll know"
+    },
+    {
+      "start": 158.07,
+      "duration": 0,
+      "text": "and then we'll check and then we'll know"
+    },
+    {
+      "start": 158.07999999999998,
+      "duration": 0,
+      "text": "and then we'll check and then we'll know okay it's a palindrome but we could also"
+    },
+    {
+      "start": 160.07,
+      "duration": 0,
+      "text": "okay it's a palindrome but we could also"
+    },
+    {
+      "start": 160.07999999999998,
+      "duration": 0,
+      "text": "okay it's a palindrome but we could also do it another way"
+    },
+    {
+      "start": 161.589,
+      "duration": 0,
+      "text": "do it another way"
+    },
+    {
+      "start": 161.599,
+      "duration": 0,
+      "text": "do it another way we could start at the middle and then"
+    },
+    {
+      "start": 163.67000000000002,
+      "duration": 0,
+      "text": "we could start at the middle and then"
+    },
+    {
+      "start": 163.68,
+      "duration": 0,
+      "text": "we could start at the middle and then expand outwards"
+    },
+    {
+      "start": 165.35,
+      "duration": 0,
+      "text": "expand outwards"
+    },
+    {
+      "start": 165.36,
+      "duration": 0,
+      "text": "expand outwards and and check if it's a palindrome that"
+    },
+    {
+      "start": 167.27,
+      "duration": 0,
+      "text": "and and check if it's a palindrome that"
+    },
+    {
+      "start": 167.28,
+      "duration": 0,
+      "text": "and and check if it's a palindrome that way so"
+    },
+    {
+      "start": 168.63,
+      "duration": 0,
+      "text": "way so"
+    },
+    {
+      "start": 168.64,
+      "duration": 0,
+      "text": "way so which one of these is going to help us"
+    },
+    {
+      "start": 170.309,
+      "duration": 0,
+      "text": "which one of these is going to help us"
+    },
+    {
+      "start": 170.31900000000002,
+      "duration": 0,
+      "text": "which one of these is going to help us more well let's think about this"
+    },
+    {
+      "start": 172.71,
+      "duration": 0,
+      "text": "more well let's think about this"
+    },
+    {
+      "start": 172.72,
+      "duration": 0,
+      "text": "more well let's think about this let's say i wanted to know for this b"
+    },
+    {
+      "start": 175.99,
+      "duration": 0,
+      "text": "let's say i wanted to know for this b"
+    },
+    {
+      "start": 176.0,
+      "duration": 0,
+      "text": "let's say i wanted to know for this b what's the longest palindrome where this"
+    },
+    {
+      "start": 179.11,
+      "duration": 0,
+      "text": "what's the longest palindrome where this"
+    },
+    {
+      "start": 179.12,
+      "duration": 0,
+      "text": "what's the longest palindrome where this b is the center of the palindrome"
+    },
+    {
+      "start": 182.309,
+      "duration": 0,
+      "text": "b is the center of the palindrome"
+    },
+    {
+      "start": 182.319,
+      "duration": 0,
+      "text": "b is the center of the palindrome well there's no character to the left of"
+    },
+    {
+      "start": 184.949,
+      "duration": 0,
+      "text": "well there's no character to the left of"
+    },
+    {
+      "start": 184.959,
+      "duration": 0,
+      "text": "well there's no character to the left of it so it's just going to be this"
+    },
+    {
+      "start": 186.39,
+      "duration": 0,
+      "text": "it so it's just going to be this"
+    },
+    {
+      "start": 186.4,
+      "duration": 0,
+      "text": "it so it's just going to be this character"
+    },
+    {
+      "start": 187.19,
+      "duration": 0,
+      "text": "character"
+    },
+    {
+      "start": 187.2,
+      "duration": 0,
+      "text": "character this or this b itself right so it's just"
+    },
+    {
+      "start": 189.75,
+      "duration": 0,
+      "text": "this or this b itself right so it's just"
+    },
+    {
+      "start": 189.76,
+      "duration": 0,
+      "text": "this or this b itself right so it's just one"
+    },
+    {
+      "start": 190.63,
+      "duration": 0,
+      "text": "one"
+    },
+    {
+      "start": 190.64,
+      "duration": 0,
+      "text": "one what about this a well let's let's start"
+    },
+    {
+      "start": 193.75,
+      "duration": 0,
+      "text": "what about this a well let's let's start"
+    },
+    {
+      "start": 193.76,
+      "duration": 0,
+      "text": "what about this a well let's let's start expanding there is a character to the"
+    },
+    {
+      "start": 195.35,
+      "duration": 0,
+      "text": "expanding there is a character to the"
+    },
+    {
+      "start": 195.36,
+      "duration": 0,
+      "text": "expanding there is a character to the left and there is a character to the"
+    },
+    {
+      "start": 197.03,
+      "duration": 0,
+      "text": "left and there is a character to the"
+    },
+    {
+      "start": 197.04,
+      "duration": 0,
+      "text": "left and there is a character to the right and they happen to be equal"
+    },
+    {
+      "start": 199.11,
+      "duration": 0,
+      "text": "right and they happen to be equal"
+    },
+    {
+      "start": 199.12,
+      "duration": 0,
+      "text": "right and they happen to be equal so the longest palindrome with this a at"
+    },
+    {
+      "start": 202.07,
+      "duration": 0,
+      "text": "so the longest palindrome with this a at"
+    },
+    {
+      "start": 202.07999999999998,
+      "duration": 0,
+      "text": "so the longest palindrome with this a at the center"
+    },
+    {
+      "start": 202.869,
+      "duration": 0,
+      "text": "the center"
+    },
+    {
+      "start": 202.879,
+      "duration": 0,
+      "text": "the center is going to be a length 3 and it's going"
+    },
+    {
+      "start": 205.589,
+      "duration": 0,
+      "text": "is going to be a length 3 and it's going"
+    },
+    {
+      "start": 205.599,
+      "duration": 0,
+      "text": "is going to be a length 3 and it's going to be"
+    },
+    {
+      "start": 205.99,
+      "duration": 0,
+      "text": "to be"
+    },
+    {
+      "start": 206.0,
+      "duration": 0,
+      "text": "to be b a b notice how if we do it this way"
+    },
+    {
+      "start": 210.39,
+      "duration": 0,
+      "text": "b a b notice how if we do it this way"
+    },
+    {
+      "start": 210.4,
+      "duration": 0,
+      "text": "b a b notice how if we do it this way for each character we're going to"
+    },
+    {
+      "start": 212.39,
+      "duration": 0,
+      "text": "for each character we're going to"
+    },
+    {
+      "start": 212.4,
+      "duration": 0,
+      "text": "for each character we're going to consider it the center and we're going"
+    },
+    {
+      "start": 213.91,
+      "duration": 0,
+      "text": "consider it the center and we're going"
+    },
+    {
+      "start": 213.92000000000002,
+      "duration": 0,
+      "text": "consider it the center and we're going to keep expanding outwards"
+    },
+    {
+      "start": 219.27,
+      "duration": 0,
+      "text": "we're going to take each character so"
+    },
+    {
+      "start": 219.28,
+      "duration": 0,
+      "text": "we're going to take each character so that's going to be n and to expand"
+    },
+    {
+      "start": 221.589,
+      "duration": 0,
+      "text": "that's going to be n and to expand"
+    },
+    {
+      "start": 221.599,
+      "duration": 0,
+      "text": "that's going to be n and to expand outwards for each character it's going"
+    },
+    {
+      "start": 223.11,
+      "duration": 0,
+      "text": "outwards for each character it's going"
+    },
+    {
+      "start": 223.12,
+      "duration": 0,
+      "text": "outwards for each character it's going to be n again"
+    },
+    {
+      "start": 224.789,
+      "duration": 0,
+      "text": "to be n again"
+    },
+    {
+      "start": 224.799,
+      "duration": 0,
+      "text": "to be n again so for this way the overall time"
+    },
+    {
+      "start": 226.949,
+      "duration": 0,
+      "text": "so for this way the overall time"
+    },
+    {
+      "start": 226.959,
+      "duration": 0,
+      "text": "so for this way the overall time complexity"
+    },
+    {
+      "start": 227.82999999999998,
+      "duration": 0,
+      "text": "complexity"
+    },
+    {
+      "start": 227.84,
+      "duration": 0,
+      "text": "complexity is going to be o of n squared so that's"
+    },
+    {
+      "start": 230.309,
+      "duration": 0,
+      "text": "is going to be o of n squared so that's"
+    },
+    {
+      "start": 230.31900000000002,
+      "duration": 0,
+      "text": "is going to be o of n squared so that's kind of"
+    },
+    {
+      "start": 230.949,
+      "duration": 0,
+      "text": "kind of"
+    },
+    {
+      "start": 230.959,
+      "duration": 0,
+      "text": "kind of clever right like a little a subtle"
+    },
+    {
+      "start": 233.67000000000002,
+      "duration": 0,
+      "text": "clever right like a little a subtle"
+    },
+    {
+      "start": 233.68,
+      "duration": 0,
+      "text": "clever right like a little a subtle difference of how we check if it's a"
+    },
+    {
+      "start": 235.589,
+      "duration": 0,
+      "text": "difference of how we check if it's a"
+    },
+    {
+      "start": 235.599,
+      "duration": 0,
+      "text": "difference of how we check if it's a palindrome"
+    },
+    {
+      "start": 236.39,
+      "duration": 0,
+      "text": "palindrome"
+    },
+    {
+      "start": 236.4,
+      "duration": 0,
+      "text": "palindrome can really improve the time complexity"
+    },
+    {
+      "start": 239.03,
+      "duration": 0,
+      "text": "can really improve the time complexity"
+    },
+    {
+      "start": 239.04,
+      "duration": 0,
+      "text": "can really improve the time complexity but hold on"
+    },
+    {
+      "start": 240.07,
+      "duration": 0,
+      "text": "but hold on"
+    },
+    {
+      "start": 240.08,
+      "duration": 0,
+      "text": "but hold on there's one edge case that we're missing"
+    },
+    {
+      "start": 242.71,
+      "duration": 0,
+      "text": "there's one edge case that we're missing"
+    },
+    {
+      "start": 242.72,
+      "duration": 0,
+      "text": "there's one edge case that we're missing when we take"
+    },
+    {
+      "start": 243.509,
+      "duration": 0,
+      "text": "when we take"
+    },
+    {
+      "start": 243.519,
+      "duration": 0,
+      "text": "when we take one character and expand outwards from"
+    },
+    {
+      "start": 245.75,
+      "duration": 0,
+      "text": "one character and expand outwards from"
+    },
+    {
+      "start": 245.76,
+      "duration": 0,
+      "text": "one character and expand outwards from it like for this b"
+    },
+    {
+      "start": 247.11,
+      "duration": 0,
+      "text": "it like for this b"
+    },
+    {
+      "start": 247.12,
+      "duration": 0,
+      "text": "it like for this b we're getting palindromes that are of"
+    },
+    {
+      "start": 249.75,
+      "duration": 0,
+      "text": "we're getting palindromes that are of"
+    },
+    {
+      "start": 249.76,
+      "duration": 0,
+      "text": "we're getting palindromes that are of odd"
+    },
+    {
+      "start": 250.39,
+      "duration": 0,
+      "text": "odd"
+    },
+    {
+      "start": 250.4,
+      "duration": 0,
+      "text": "odd lengths they've conveniently shown us"
+    },
+    {
+      "start": 253.03,
+      "duration": 0,
+      "text": "lengths they've conveniently shown us"
+    },
+    {
+      "start": 253.04,
+      "duration": 0,
+      "text": "lengths they've conveniently shown us this example"
+    },
+    {
+      "start": 254.22899999999998,
+      "duration": 0,
+      "text": "this example"
+    },
+    {
+      "start": 254.239,
+      "duration": 0,
+      "text": "this example where the longest palindrome is actually"
+    },
+    {
+      "start": 256.469,
+      "duration": 0,
+      "text": "where the longest palindrome is actually"
+    },
+    {
+      "start": 256.479,
+      "duration": 0,
+      "text": "where the longest palindrome is actually even so how are we going to check"
+    },
+    {
+      "start": 258.71,
+      "duration": 0,
+      "text": "even so how are we going to check"
+    },
+    {
+      "start": 258.72,
+      "duration": 0,
+      "text": "even so how are we going to check even palindromes well that's just a"
+    },
+    {
+      "start": 260.949,
+      "duration": 0,
+      "text": "even palindromes well that's just a"
+    },
+    {
+      "start": 260.959,
+      "duration": 0,
+      "text": "even palindromes well that's just a slight edge case"
+    },
+    {
+      "start": 262.469,
+      "duration": 0,
+      "text": "slight edge case"
+    },
+    {
+      "start": 262.479,
+      "duration": 0,
+      "text": "slight edge case that we can easily add to our solution"
+    },
+    {
+      "start": 266.07,
+      "duration": 0,
+      "text": "that we can easily add to our solution"
+    },
+    {
+      "start": 266.08,
+      "duration": 0,
+      "text": "that we can easily add to our solution so we just have to remember to handle"
+    },
+    {
+      "start": 267.909,
+      "duration": 0,
+      "text": "so we just have to remember to handle"
+    },
+    {
+      "start": 267.919,
+      "duration": 0,
+      "text": "so we just have to remember to handle this edge case when we're implementing"
+    },
+    {
+      "start": 269.83,
+      "duration": 0,
+      "text": "this edge case when we're implementing"
+    },
+    {
+      "start": 269.84,
+      "duration": 0,
+      "text": "this edge case when we're implementing our code"
+    },
+    {
+      "start": 270.87,
+      "duration": 0,
+      "text": "our code"
+    },
+    {
+      "start": 270.88,
+      "duration": 0,
+      "text": "our code okay so let's get to everybody's"
+    },
+    {
+      "start": 272.39,
+      "duration": 0,
+      "text": "okay so let's get to everybody's"
+    },
+    {
+      "start": 272.4,
+      "duration": 0,
+      "text": "okay so let's get to everybody's favorite part the code"
+    },
+    {
+      "start": 274.07,
+      "duration": 0,
+      "text": "favorite part the code"
+    },
+    {
+      "start": 274.08,
+      "duration": 0,
+      "text": "favorite part the code so i'm gonna initialize the result as an"
+    },
+    {
+      "start": 277.11,
+      "duration": 0,
+      "text": "so i'm gonna initialize the result as an"
+    },
+    {
+      "start": 277.12,
+      "duration": 0,
+      "text": "so i'm gonna initialize the result as an empty string because you know that's"
+    },
+    {
+      "start": 279.11,
+      "duration": 0,
+      "text": "empty string because you know that's"
+    },
+    {
+      "start": 279.12,
+      "duration": 0,
+      "text": "empty string because you know that's just a good default case"
+    },
+    {
+      "start": 281.43,
+      "duration": 0,
+      "text": "just a good default case"
+    },
+    {
+      "start": 281.44,
+      "duration": 0,
+      "text": "just a good default case we'll get the the longest length"
+    },
+    {
+      "start": 283.909,
+      "duration": 0,
+      "text": "we'll get the the longest length"
+    },
+    {
+      "start": 283.919,
+      "duration": 0,
+      "text": "we'll get the the longest length initially set to zero"
+    },
+    {
+      "start": 286.55,
+      "duration": 0,
+      "text": "initially set to zero"
+    },
+    {
+      "start": 286.56,
+      "duration": 0,
+      "text": "initially set to zero now we're gonna go through every single"
+    },
+    {
+      "start": 288.55,
+      "duration": 0,
+      "text": "now we're gonna go through every single"
+    },
+    {
+      "start": 288.56,
+      "duration": 0,
+      "text": "now we're gonna go through every single character or"
+    },
+    {
+      "start": 289.67,
+      "duration": 0,
+      "text": "character or"
+    },
+    {
+      "start": 289.68,
+      "duration": 0,
+      "text": "character or rather every single position in this"
+    },
+    {
+      "start": 291.749,
+      "duration": 0,
+      "text": "rather every single position in this"
+    },
+    {
+      "start": 291.759,
+      "duration": 0,
+      "text": "rather every single position in this string"
+    },
+    {
+      "start": 297.43,
+      "duration": 0,
+      "text": "considering it to be the center so first"
+    },
+    {
+      "start": 297.44,
+      "duration": 0,
+      "text": "considering it to be the center so first let's check"
+    },
+    {
+      "start": 298.23,
+      "duration": 0,
+      "text": "let's check"
+    },
+    {
+      "start": 298.24,
+      "duration": 0,
+      "text": "let's check odd length palindromes"
+    },
+    {
+      "start": 305.83,
+      "duration": 0,
+      "text": "so i'm going to have a left and right"
+    },
+    {
+      "start": 305.84,
+      "duration": 0,
+      "text": "so i'm going to have a left and right pointer these left and right pointers"
+    },
+    {
+      "start": 308.07,
+      "duration": 0,
+      "text": "pointer these left and right pointers"
+    },
+    {
+      "start": 308.08,
+      "duration": 0,
+      "text": "pointer these left and right pointers are going to be initialized"
+    },
+    {
+      "start": 309.99,
+      "duration": 0,
+      "text": "are going to be initialized"
+    },
+    {
+      "start": 310.0,
+      "duration": 0,
+      "text": "are going to be initialized to i which is our center position"
+    },
+    {
+      "start": 313.029,
+      "duration": 0,
+      "text": "to i which is our center position"
+    },
+    {
+      "start": 313.039,
+      "duration": 0,
+      "text": "to i which is our center position right now while my left and right"
+    },
+    {
+      "start": 315.99,
+      "duration": 0,
+      "text": "right now while my left and right"
+    },
+    {
+      "start": 316.0,
+      "duration": 0,
+      "text": "right now while my left and right pointers are"
+    },
+    {
+      "start": 323.99,
+      "duration": 0,
+      "text": "inbound"
+    },
+    {
+      "start": 324.0,
+      "duration": 0,
+      "text": "inbound as well as while this is a palindrome so"
+    },
+    {
+      "start": 326.71,
+      "duration": 0,
+      "text": "as well as while this is a palindrome so"
+    },
+    {
+      "start": 326.72,
+      "duration": 0,
+      "text": "as well as while this is a palindrome so i want to check that the left and right"
+    },
+    {
+      "start": 328.39,
+      "duration": 0,
+      "text": "i want to check that the left and right"
+    },
+    {
+      "start": 328.4,
+      "duration": 0,
+      "text": "i want to check that the left and right are equal to each other"
+    },
+    {
+      "start": 329.83,
+      "duration": 0,
+      "text": "are equal to each other"
+    },
+    {
+      "start": 329.84,
+      "duration": 0,
+      "text": "are equal to each other remember we're starting in the middle"
+    },
+    {
+      "start": 331.67,
+      "duration": 0,
+      "text": "remember we're starting in the middle"
+    },
+    {
+      "start": 331.68,
+      "duration": 0,
+      "text": "remember we're starting in the middle and expanding outwards"
+    },
+    {
+      "start": 338.71,
+      "duration": 0,
+      "text": "so while this is the case we know it's a"
+    },
+    {
+      "start": 338.72,
+      "duration": 0,
+      "text": "so while this is the case we know it's a palindrome so we can potentially"
+    },
+    {
+      "start": 340.79,
+      "duration": 0,
+      "text": "palindrome so we can potentially"
+    },
+    {
+      "start": 340.8,
+      "duration": 0,
+      "text": "palindrome so we can potentially update our result so we'll check that"
+    },
+    {
+      "start": 343.35,
+      "duration": 0,
+      "text": "update our result so we'll check that"
+    },
+    {
+      "start": 343.36,
+      "duration": 0,
+      "text": "update our result so we'll check that the length of this palindrome which we"
+    },
+    {
+      "start": 345.35,
+      "duration": 0,
+      "text": "the length of this palindrome which we"
+    },
+    {
+      "start": 345.36,
+      "duration": 0,
+      "text": "the length of this palindrome which we can"
+    },
+    {
+      "start": 345.67,
+      "duration": 0,
+      "text": "can"
+    },
+    {
+      "start": 345.68,
+      "duration": 0,
+      "text": "can compute by saying right minus left"
+    },
+    {
+      "start": 348.95,
+      "duration": 0,
+      "text": "compute by saying right minus left"
+    },
+    {
+      "start": 348.96,
+      "duration": 0,
+      "text": "compute by saying right minus left plus one is greater"
+    },
+    {
+      "start": 352.07,
+      "duration": 0,
+      "text": "plus one is greater"
+    },
+    {
+      "start": 352.08,
+      "duration": 0,
+      "text": "plus one is greater than our current result length"
+    },
+    {
+      "start": 355.35,
+      "duration": 0,
+      "text": "than our current result length"
+    },
+    {
+      "start": 355.36,
+      "duration": 0,
+      "text": "than our current result length then we update the result"
+    },
+    {
+      "start": 364.07,
+      "duration": 0,
+      "text": "and we also have to not forget to update"
+    },
+    {
+      "start": 364.08,
+      "duration": 0,
+      "text": "and we also have to not forget to update the result length i usually forget to do"
+    },
+    {
+      "start": 366.15,
+      "duration": 0,
+      "text": "the result length i usually forget to do"
+    },
+    {
+      "start": 366.16,
+      "duration": 0,
+      "text": "the result length i usually forget to do this"
+    },
+    {
+      "start": 372.469,
+      "duration": 0,
+      "text": "and let's also not forget to expand our"
+    },
+    {
+      "start": 372.479,
+      "duration": 0,
+      "text": "and let's also not forget to expand our pointers outward so our left pointer"
+    },
+    {
+      "start": 374.39,
+      "duration": 0,
+      "text": "pointers outward so our left pointer"
+    },
+    {
+      "start": 374.4,
+      "duration": 0,
+      "text": "pointers outward so our left pointer will be shifted to the left"
+    },
+    {
+      "start": 377.27,
+      "duration": 0,
+      "text": "will be shifted to the left"
+    },
+    {
+      "start": 377.28,
+      "duration": 0,
+      "text": "will be shifted to the left our right corner will be shifted to the"
+    },
+    {
+      "start": 379.11,
+      "duration": 0,
+      "text": "our right corner will be shifted to the"
+    },
+    {
+      "start": 379.12,
+      "duration": 0,
+      "text": "our right corner will be shifted to the right so now let's check the even"
+    },
+    {
+      "start": 381.749,
+      "duration": 0,
+      "text": "right so now let's check the even"
+    },
+    {
+      "start": 381.759,
+      "duration": 0,
+      "text": "right so now let's check the even length palindromes as well"
+    },
+    {
+      "start": 385.11,
+      "duration": 0,
+      "text": "length palindromes as well"
+    },
+    {
+      "start": 385.12,
+      "duration": 0,
+      "text": "length palindromes as well right now you can handle this a bunch of"
+    },
+    {
+      "start": 386.87,
+      "duration": 0,
+      "text": "right now you can handle this a bunch of"
+    },
+    {
+      "start": 386.88,
+      "duration": 0,
+      "text": "right now you can handle this a bunch of different ways the way i'm going to do"
+    },
+    {
+      "start": 388.309,
+      "duration": 0,
+      "text": "different ways the way i'm going to do"
+    },
+    {
+      "start": 388.319,
+      "duration": 0,
+      "text": "different ways the way i'm going to do it is"
+    },
+    {
+      "start": 388.95,
+      "duration": 0,
+      "text": "it is"
+    },
+    {
+      "start": 388.96,
+      "duration": 0,
+      "text": "it is setting the left pointer to"
+    },
+    {
+      "start": 392.39,
+      "duration": 0,
+      "text": "setting the left pointer to"
+    },
+    {
+      "start": 392.4,
+      "duration": 0,
+      "text": "setting the left pointer to i and setting the right pointer to i"
+    },
+    {
+      "start": 395.43,
+      "duration": 0,
+      "text": "i and setting the right pointer to i"
+    },
+    {
+      "start": 395.44,
+      "duration": 0,
+      "text": "i and setting the right pointer to i plus one so again we're basically copy"
+    },
+    {
+      "start": 398.30899999999997,
+      "duration": 0,
+      "text": "plus one so again we're basically copy"
+    },
+    {
+      "start": 398.319,
+      "duration": 0,
+      "text": "plus one so again we're basically copy and pasting the code that we just wrote"
+    },
+    {
+      "start": 399.99,
+      "duration": 0,
+      "text": "and pasting the code that we just wrote"
+    },
+    {
+      "start": 400.0,
+      "duration": 0,
+      "text": "and pasting the code that we just wrote above"
+    },
+    {
+      "start": 400.71,
+      "duration": 0,
+      "text": "above"
+    },
+    {
+      "start": 400.72,
+      "duration": 0,
+      "text": "above maybe we could write a function to do"
+    },
+    {
+      "start": 402.469,
+      "duration": 0,
+      "text": "maybe we could write a function to do"
+    },
+    {
+      "start": 402.479,
+      "duration": 0,
+      "text": "maybe we could write a function to do this but that's"
+    },
+    {
+      "start": 404.23,
+      "duration": 0,
+      "text": "this but that's"
+    },
+    {
+      "start": 404.24,
+      "duration": 0,
+      "text": "this but that's i'm too lazy to do that"
+    },
+    {
+      "start": 417.029,
+      "duration": 0,
+      "text": "so while it's a palindrome again we'll"
+    },
+    {
+      "start": 417.039,
+      "duration": 0,
+      "text": "so while it's a palindrome again we'll check that"
+    },
+    {
+      "start": 418.23,
+      "duration": 0,
+      "text": "check that"
+    },
+    {
+      "start": 418.24,
+      "duration": 0,
+      "text": "check that the length is we'll check that it's the"
+    },
+    {
+      "start": 422.23,
+      "duration": 0,
+      "text": "the length is we'll check that it's the"
+    },
+    {
+      "start": 422.24,
+      "duration": 0,
+      "text": "the length is we'll check that it's the longest palindrome that we've seen so"
+    },
+    {
+      "start": 424.15,
+      "duration": 0,
+      "text": "longest palindrome that we've seen so"
+    },
+    {
+      "start": 424.16,
+      "duration": 0,
+      "text": "longest palindrome that we've seen so far basically"
+    },
+    {
+      "start": 425.99,
+      "duration": 0,
+      "text": "far basically"
+    },
+    {
+      "start": 426.0,
+      "duration": 0,
+      "text": "far basically if it is we update our result"
+    },
+    {
+      "start": 441.43,
+      "duration": 0,
+      "text": "and again we can expand our pointers"
+    },
+    {
+      "start": 441.44,
+      "duration": 0,
+      "text": "and again we can expand our pointers outward"
+    },
+    {
+      "start": 448.23,
+      "duration": 0,
+      "text": "and at the end all we have to do is"
+    },
+    {
+      "start": 448.24,
+      "duration": 0,
+      "text": "and at the end all we have to do is return"
+    },
+    {
+      "start": 448.95,
+      "duration": 0,
+      "text": "return"
+    },
+    {
+      "start": 448.96,
+      "duration": 0,
+      "text": "return our result so i kind of made it look"
+    },
+    {
+      "start": 452.469,
+      "duration": 0,
+      "text": "our result so i kind of made it look"
+    },
+    {
+      "start": 452.479,
+      "duration": 0,
+      "text": "our result so i kind of made it look easy"
+    },
+    {
+      "start": 453.35,
+      "duration": 0,
+      "text": "easy"
+    },
+    {
+      "start": 453.36,
+      "duration": 0,
+      "text": "easy uh with the code but don't let it fool"
+    },
+    {
+      "start": 455.51,
+      "duration": 0,
+      "text": "uh with the code but don't let it fool"
+    },
+    {
+      "start": 455.52,
+      "duration": 0,
+      "text": "uh with the code but don't let it fool you it took me a while to write this"
+    },
+    {
+      "start": 457.35,
+      "duration": 0,
+      "text": "you it took me a while to write this"
+    },
+    {
+      "start": 457.36,
+      "duration": 0,
+      "text": "you it took me a while to write this before i started recording this"
+    },
+    {
+      "start": 459.43,
+      "duration": 0,
+      "text": "before i started recording this"
+    },
+    {
+      "start": 459.44,
+      "duration": 0,
+      "text": "before i started recording this um there's a lot of like edge cases that"
+    },
+    {
+      "start": 461.51,
+      "duration": 0,
+      "text": "um there's a lot of like edge cases that"
+    },
+    {
+      "start": 461.52,
+      "duration": 0,
+      "text": "um there's a lot of like edge cases that can be kind of annoying"
+    },
+    {
+      "start": 462.71,
+      "duration": 0,
+      "text": "can be kind of annoying"
+    },
+    {
+      "start": 462.72,
+      "duration": 0,
+      "text": "can be kind of annoying with this problem i think for me putting"
+    },
+    {
+      "start": 465.43,
+      "duration": 0,
+      "text": "with this problem i think for me putting"
+    },
+    {
+      "start": 465.44,
+      "duration": 0,
+      "text": "with this problem i think for me putting the if statement"
+    },
+    {
+      "start": 467.189,
+      "duration": 0,
+      "text": "the if statement"
+    },
+    {
+      "start": 467.199,
+      "duration": 0,
+      "text": "the if statement uh checking that it's the longest"
+    },
+    {
+      "start": 469.51,
+      "duration": 0,
+      "text": "uh checking that it's the longest"
+    },
+    {
+      "start": 469.52,
+      "duration": 0,
+      "text": "uh checking that it's the longest palindrome inside of the while loop"
+    },
+    {
+      "start": 471.909,
+      "duration": 0,
+      "text": "palindrome inside of the while loop"
+    },
+    {
+      "start": 471.919,
+      "duration": 0,
+      "text": "palindrome inside of the while loop helped i think if you put this outside"
+    },
+    {
+      "start": 474.55,
+      "duration": 0,
+      "text": "helped i think if you put this outside"
+    },
+    {
+      "start": 474.56,
+      "duration": 0,
+      "text": "helped i think if you put this outside the while loop it kind of makes it"
+    },
+    {
+      "start": 475.909,
+      "duration": 0,
+      "text": "the while loop it kind of makes it"
+    },
+    {
+      "start": 475.919,
+      "duration": 0,
+      "text": "the while loop it kind of makes it harder"
+    },
+    {
+      "start": 476.95,
+      "duration": 0,
+      "text": "harder"
+    },
+    {
+      "start": 476.96,
+      "duration": 0,
+      "text": "harder but i hope this at least gave you a"
+    },
+    {
+      "start": 478.869,
+      "duration": 0,
+      "text": "but i hope this at least gave you a"
+    },
+    {
+      "start": 478.879,
+      "duration": 0,
+      "text": "but i hope this at least gave you a little bit of the intuition behind the"
+    },
+    {
+      "start": 480.869,
+      "duration": 0,
+      "text": "little bit of the intuition behind the"
+    },
+    {
+      "start": 480.879,
+      "duration": 0,
+      "text": "little bit of the intuition behind the problem"
+    },
+    {
+      "start": 482.39,
+      "duration": 0,
+      "text": "problem"
+    },
+    {
+      "start": 482.4,
+      "duration": 0,
+      "text": "problem writing the code is not always easy but"
+    },
+    {
+      "start": 484.869,
+      "duration": 0,
+      "text": "writing the code is not always easy but"
+    },
+    {
+      "start": 484.879,
+      "duration": 0,
+      "text": "writing the code is not always easy but if this was helpful"
+    },
+    {
+      "start": 486.15,
+      "duration": 0,
+      "text": "if this was helpful"
+    },
+    {
+      "start": 486.16,
+      "duration": 0,
+      "text": "if this was helpful leave a like and subscribe and thank you"
+    },
+    {
+      "start": 488.629,
+      "duration": 0,
+      "text": "leave a like and subscribe and thank you"
+    },
+    {
+      "start": 488.639,
+      "duration": 0,
+      "text": "leave a like and subscribe and thank you for watching"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:52.834664",
+  "transcript_source": "yt-dlp-auto"
+}

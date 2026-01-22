@@ -1,0 +1,1572 @@
+{
+  "video_id": "VE8yEc4R6q0",
+  "title": "Leetcode 38 Count and Say |  Coding Decoded SDE Sheet",
+  "uploader": "Coding Decoded",
+  "url": "https://www.youtube.com/watch?v=VE8yEc4R6q0",
+  "duration": 362.0,
+  "transcript": "[Music] [Music] Day 18th of October lead code challenge. Day 18th of October lead code challenge. Day 18th of October lead code challenge. The problem that we have in today is The problem that we have in today is The problem that we have in today is count and say. Here in this question you count and say. Here in this question you count and say. Here in this question you are given an integer n. What you need to are given an integer n. What you need to are given an integer n. What you need to do? You need to return the nth term in do? You need to return the nth term in do? You need to return the nth term in the count and say sequence. And now the count and say sequence. And now the count and say sequence. And now you're going to ask me how do we you're going to ask me how do we you're going to ask me how do we generate this count and say sequence. generate this count and say sequence. generate this count and say sequence. I'll be talking about it in the I'll be talking about it in the I'll be talking about it in the presentation. So let's quickly hop onto presentation. So let's quickly hop onto presentation. So let's quickly hop onto it onto the problem. The problem says it onto the problem. The problem says it onto the problem. The problem says you're given a string. Let's reduce a you're given a string. Let's reduce a you're given a string. Let's reduce a problem into a sub problem. Let's assume problem into a sub problem. Let's assume problem into a sub problem. Let's assume you are given a string and for each you are given a string and for each you are given a string and for each character what do you need to do? You character what do you need to do? You character what do you need to do? You need to count the frequency of that need to count the frequency of that need to count the frequency of that character. Count the frequency and then character. Count the frequency and then character. Count the frequency and then say that character out loud. So what I'm say that character out loud. So what I'm say that character out loud. So what I'm trying to say let's take this as an trying to say let's take this as an trying to say let's take this as an example. So how many consecutive ones example. So how many consecutive ones example. So how many consecutive ones are you seeing right now? There are are you seeing right now? There are are you seeing right now? There are three consecutive ones. So what we will three consecutive ones. So what we will three consecutive ones. So what we will do? We will say count the frequency of do? We will say count the frequency of do? We will say count the frequency of one contiguous ones. So it comes out to one contiguous ones. So it comes out to one contiguous ones. So it comes out to be three. Then you say the character up. be three. Then you say the character up. be three. Then you say the character up. So the updated string in the next So the updated string in the next So the updated string in the next sequence becomes 3 1. Let's proceed sequence becomes 3 1. Let's proceed sequence becomes 3 1. Let's proceed ahead. Next we have is 2. 2 has a ahead. Next we have is 2. 2 has a ahead. Next we have is 2. 2 has a frequency of 1. What we are going to do? frequency of 1. What we are going to do? frequency of 1. What we are going to do? We'll add We'll add We'll add one because this is a frequency of two one because this is a frequency of two one because this is a frequency of two and followed by that number. So we added and followed by that number. So we added and followed by that number. So we added 1 2. Let's proceed ahead. Next we have 1 2. Let's proceed ahead. Next we have 1 2. Let's proceed ahead. Next we have is one. What is the frequency of one? is one. What is the frequency of one? is one. What is the frequency of one? The frequency of one is one. So let's go The frequency of one is one. So let's go The frequency of one is one. So let's go ahead and add one that occurs at one ahead and add one that occurs at one ahead and add one that occurs at one time. So one times we have one time. So one times we have one time. So one times we have one occurring. occurring. occurring. Let's proceed ahead. Next we have three Let's proceed ahead. Next we have three Let's proceed ahead. Next we have three occurring three times. So let's write occurring three times. So let's write occurring three times. So let's write the frequency first. The frequency is the frequency first. The frequency is the frequency first. The frequency is three. And what is a character again? It three. And what is a character again? It three. And what is a character again? It is three. Let's proceed ahead. Next we is three. Let's proceed ahead. Next we is three. Let's proceed ahead. Next we have one. So it only occurs one time. So have one. So it only occurs one time. So have one. So it only occurs one time. So write 1 one. Next we have four. It write 1 one. Next we have four. It write 1 one. Next we have four. It occurs one time. Let's write the occurs one time. Let's write the occurs one time. Let's write the frequency first followed by the frequency first followed by the frequency first followed by the character. So the updated string becomes character. So the updated string becomes character. So the updated string becomes 3 1 1 2 1 1 3 3 1 1 4 and this would be 3 1 1 2 1 1 3 3 1 1 4 and this would be 3 1 1 2 1 1 3 3 1 1 4 and this would be the next number in the sequence of count the next number in the sequence of count the next number in the sequence of count and set. This is what you need to do. and set. This is what you need to do. and set. This is what you need to do. You are given an integer value n. The You are given an integer value n. The You are given an integer value n. The starting element happens to be one which starting element happens to be one which starting element happens to be one which is a starting string. N is definitely is a starting string. N is definitely is a starting string. N is definitely going to be greater than one. Now you going to be greater than one. Now you going to be greater than one. Now you need to generate the nth sequence. So need to generate the nth sequence. So need to generate the nth sequence. So let's generate three sequences and then let's generate three sequences and then let's generate three sequences and then we will conclude the logic. we will conclude the logic. we will conclude the logic. So for n equals to 1 the answer would be So for n equals to 1 the answer would be So for n equals to 1 the answer would be one. For n equals to two let's write it one. For n equals to two let's write it one. For n equals to two let's write it up. You have this pre previous string up. You have this pre previous string up. You have this pre previous string and you need to uh repeat count and say and you need to uh repeat count and say and you need to uh repeat count and say sequence over it. So we have one one sequence over it. So we have one one sequence over it. So we have one one times. So this becomes 1 one because the times. So this becomes 1 one because the times. So this becomes 1 one because the frequency is one the element is one. Now frequency is one the element is one. Now frequency is one the element is one. Now this becomes your reference point. And this becomes your reference point. And this becomes your reference point. And let's assume you want to generate the let's assume you want to generate the let's assume you want to generate the next sequence. So we have one occurring next sequence. So we have one occurring next sequence. So we have one occurring two times two two elements. The two times two two elements. The two times two two elements. The frequency of one is two. So let's write frequency of one is two. So let's write frequency of one is two. So let's write two the frequency first followed by the two the frequency first followed by the two the frequency first followed by the character. This becomes the next character. This becomes the next character. This becomes the next sequence. Now let's generate the next sequence. Now let's generate the next sequence. Now let's generate the next sequence as well. We have two occurring sequence as well. We have two occurring sequence as well. We have two occurring only once. So right let's write one to only once. So right let's write one to only once. So right let's write one to the frequency first followed by the the frequency first followed by the the frequency first followed by the number. Then we have 1 one because the number. Then we have 1 one because the number. Then we have 1 one because the frequency of one is one. So this becomes frequency of one is one. So this becomes frequency of one is one. So this becomes the next sequence. Let's generate the the next sequence. Let's generate the the next sequence. Let's generate the next sequence. One is occurring only one next sequence. One is occurring only one next sequence. One is occurring only one time. So write 1 one. Two is occurring time. So write 1 one. Two is occurring time. So write 1 one. Two is occurring only one time. So let's write 1 2. First only one time. So let's write 1 2. First only one time. So let's write 1 2. First the frequency then the number then we the frequency then the number then we the frequency then the number then we have two occurrences of one. So let's have two occurrences of one. So let's have two occurrences of one. So let's write two occurrences of one. This write two occurrences of one. This write two occurrences of one. This becomes your next sequence. You can becomes your next sequence. You can becomes your next sequence. You can generate the future sequences by generate the future sequences by generate the future sequences by yourself. Just remember you need to yourself. Just remember you need to yourself. Just remember you need to identify the frequency of each character identify the frequency of each character identify the frequency of each character and write that frequency up followed by and write that frequency up followed by and write that frequency up followed by that character. This is it. To conclude that character. This is it. To conclude that character. This is it. To conclude it further, let's quickly work through it further, let's quickly work through it further, let's quickly work through the coding section and I'll exactly the coding section and I'll exactly the coding section and I'll exactly follow the same steps as I've just follow the same steps as I've just follow the same steps as I've just talked here. talked here. talked here. You start from the base case. You take You start from the base case. You take You start from the base case. You take the input string as one as a default the input string as one as a default the input string as one as a default case. For i equals to 1, you goes up case. For i equals to 1, you goes up case. For i equals to 1, you goes up till n. And with each iteration, you till n. And with each iteration, you till n. And with each iteration, you update the result that is that you get update the result that is that you get update the result that is that you get from count and say helper. You pass in from count and say helper. You pass in from count and say helper. You pass in your base string to start with. And with your base string to start with. And with your base string to start with. And with each iteration, the value returned will each iteration, the value returned will each iteration, the value returned will be set in s. Once you are done with the be set in s. Once you are done with the be set in s. Once you are done with the entire for loop, whatever value is entire for loop, whatever value is entire for loop, whatever value is stored in s, you return it as the stored in s, you return it as the stored in s, you return it as the answer. So the problem reduces to answer. So the problem reduces to answer. So the problem reduces to writing this helper method appropriately writing this helper method appropriately writing this helper method appropriately which basically accepts one string which basically accepts one string which basically accepts one string performs count and say sequence over it performs count and say sequence over it performs count and say sequence over it and returns the result. So let's walk and returns the result. So let's walk and returns the result. So let's walk through it. We have use string builder through it. We have use string builder through it. We have use string builder instead of string because strings are instead of string because strings are instead of string because strings are immutable. A string builder is mutable immutable. A string builder is mutable immutable. A string builder is mutable and it is thread safe as well. You start and it is thread safe as well. You start and it is thread safe as well. You start you check what is the previous you check what is the previous you check what is the previous character. You start with s equals to0. character. You start with s equals to0. character. You start with s equals to0. Whatever character is there by default Whatever character is there by default Whatever character is there by default the count frequency would be one and you the count frequency would be one and you the count frequency would be one and you start the iteration from i equals to 1 start the iteration from i equals to 1 start the iteration from i equals to 1 goes up till the length you check till goes up till the length you check till goes up till the length you check till the time you are seeing the same the time you are seeing the same the time you are seeing the same character same consecutive characters character same consecutive characters character same consecutive characters you are incrementing the frequency uh you are incrementing the frequency uh you are incrementing the frequency uh count basically stores the frequency and count basically stores the frequency and count basically stores the frequency and once you have you observe that there are once you have you observe that there are once you have you observe that there are different elements for example you got different elements for example you got different elements for example you got triple 1 2 so at this position you will triple 1 2 so at this position you will triple 1 2 so at this position you will see there are different elements what see there are different elements what see there are different elements what you're going to do you'll store the you're going to do you'll store the you're going to do you'll store the result that is generated from the result that is generated from the result that is generated from the frequency See for one over here. So the frequency See for one over here. So the frequency See for one over here. So the count would be three and the element count would be three and the element count would be three and the element here would be one. So the previous value here would be one. So the previous value here would be one. So the previous value that would be stored would be one and that would be stored would be one and that would be stored would be one and the count would be three. You append it the count would be three. You append it the count would be three. You append it to your result and you reset those up. to your result and you reset those up. to your result and you reset those up. So the previous going ahead would become So the previous going ahead would become So the previous going ahead would become two for the next reference and the count two for the next reference and the count two for the next reference and the count gets reset to one. Let me just comment gets reset to one. Let me just comment gets reset to one. Let me just comment this. Now once you are out of this for this. Now once you are out of this for this. Now once you are out of this for loop there will be some value stored in loop there will be some value stored in loop there will be some value stored in count and previous. You append it in the count and previous. You append it in the count and previous. You append it in the same order as you are doing it over here same order as you are doing it over here same order as you are doing it over here for the last iteration. when there is a for the last iteration. when there is a for the last iteration. when there is a string termination happening. Uh in the string termination happening. Uh in the string termination happening. Uh in the end you simply return the result. So end you simply return the result. So end you simply return the result. So let's summit this up accepted. With this let's wrap up accepted. With this let's wrap up today's session. I hope you guys really today's session. I hope you guys really today's session. I hope you guys really enjoyed it. If you did then please don't enjoyed it. If you did then please don't enjoyed it. If you did then please don't forget to like, share and subscribe to forget to like, share and subscribe to forget to like, share and subscribe to the channel. Your subscription truly the channel. Your subscription truly the channel. Your subscription truly means a lot to me. Looking forward to means a lot to me. Looking forward to means a lot to me. Looking forward to seeing you tomorrow with another fresh seeing you tomorrow with another fresh seeing you tomorrow with another fresh question. But till then goodbye. question. But till then goodbye. question. But till then goodbye. [Music]",
+  "segments": [
+    {
+      "start": 2.07,
+      "duration": 0,
+      "text": "[Music]"
+    },
+    {
+      "start": 2.08,
+      "duration": 0,
+      "text": "[Music] Day 18th of October lead code challenge."
+    },
+    {
+      "start": 4.39,
+      "duration": 0,
+      "text": "Day 18th of October lead code challenge."
+    },
+    {
+      "start": 4.4,
+      "duration": 0,
+      "text": "Day 18th of October lead code challenge. The problem that we have in today is"
+    },
+    {
+      "start": 6.07,
+      "duration": 0,
+      "text": "The problem that we have in today is"
+    },
+    {
+      "start": 6.08,
+      "duration": 0,
+      "text": "The problem that we have in today is count and say. Here in this question you"
+    },
+    {
+      "start": 8.31,
+      "duration": 0,
+      "text": "count and say. Here in this question you"
+    },
+    {
+      "start": 8.32,
+      "duration": 0,
+      "text": "count and say. Here in this question you are given an integer n. What you need to"
+    },
+    {
+      "start": 10.07,
+      "duration": 0,
+      "text": "are given an integer n. What you need to"
+    },
+    {
+      "start": 10.08,
+      "duration": 0,
+      "text": "are given an integer n. What you need to do? You need to return the nth term in"
+    },
+    {
+      "start": 12.07,
+      "duration": 0,
+      "text": "do? You need to return the nth term in"
+    },
+    {
+      "start": 12.08,
+      "duration": 0,
+      "text": "do? You need to return the nth term in the count and say sequence. And now"
+    },
+    {
+      "start": 14.23,
+      "duration": 0,
+      "text": "the count and say sequence. And now"
+    },
+    {
+      "start": 14.24,
+      "duration": 0,
+      "text": "the count and say sequence. And now you're going to ask me how do we"
+    },
+    {
+      "start": 15.589,
+      "duration": 0,
+      "text": "you're going to ask me how do we"
+    },
+    {
+      "start": 15.599,
+      "duration": 0,
+      "text": "you're going to ask me how do we generate this count and say sequence."
+    },
+    {
+      "start": 17.91,
+      "duration": 0,
+      "text": "generate this count and say sequence."
+    },
+    {
+      "start": 17.92,
+      "duration": 0,
+      "text": "generate this count and say sequence. I'll be talking about it in the"
+    },
+    {
+      "start": 19.51,
+      "duration": 0,
+      "text": "I'll be talking about it in the"
+    },
+    {
+      "start": 19.52,
+      "duration": 0,
+      "text": "I'll be talking about it in the presentation. So let's quickly hop onto"
+    },
+    {
+      "start": 21.429,
+      "duration": 0,
+      "text": "presentation. So let's quickly hop onto"
+    },
+    {
+      "start": 21.439,
+      "duration": 0,
+      "text": "presentation. So let's quickly hop onto it onto the problem. The problem says"
+    },
+    {
+      "start": 23.99,
+      "duration": 0,
+      "text": "it onto the problem. The problem says"
+    },
+    {
+      "start": 24.0,
+      "duration": 0,
+      "text": "it onto the problem. The problem says you're given a string. Let's reduce a"
+    },
+    {
+      "start": 26.55,
+      "duration": 0,
+      "text": "you're given a string. Let's reduce a"
+    },
+    {
+      "start": 26.56,
+      "duration": 0,
+      "text": "you're given a string. Let's reduce a problem into a sub problem. Let's assume"
+    },
+    {
+      "start": 28.71,
+      "duration": 0,
+      "text": "problem into a sub problem. Let's assume"
+    },
+    {
+      "start": 28.72,
+      "duration": 0,
+      "text": "problem into a sub problem. Let's assume you are given a string and for each"
+    },
+    {
+      "start": 31.109,
+      "duration": 0,
+      "text": "you are given a string and for each"
+    },
+    {
+      "start": 31.119,
+      "duration": 0,
+      "text": "you are given a string and for each character what do you need to do? You"
+    },
+    {
+      "start": 32.79,
+      "duration": 0,
+      "text": "character what do you need to do? You"
+    },
+    {
+      "start": 32.8,
+      "duration": 0,
+      "text": "character what do you need to do? You need to count the frequency of that"
+    },
+    {
+      "start": 34.549,
+      "duration": 0,
+      "text": "need to count the frequency of that"
+    },
+    {
+      "start": 34.559,
+      "duration": 0,
+      "text": "need to count the frequency of that character. Count the frequency and then"
+    },
+    {
+      "start": 36.95,
+      "duration": 0,
+      "text": "character. Count the frequency and then"
+    },
+    {
+      "start": 36.96,
+      "duration": 0,
+      "text": "character. Count the frequency and then say that character out loud. So what I'm"
+    },
+    {
+      "start": 39.35,
+      "duration": 0,
+      "text": "say that character out loud. So what I'm"
+    },
+    {
+      "start": 39.36,
+      "duration": 0,
+      "text": "say that character out loud. So what I'm trying to say let's take this as an"
+    },
+    {
+      "start": 40.95,
+      "duration": 0,
+      "text": "trying to say let's take this as an"
+    },
+    {
+      "start": 40.96,
+      "duration": 0,
+      "text": "trying to say let's take this as an example. So how many consecutive ones"
+    },
+    {
+      "start": 43.43,
+      "duration": 0,
+      "text": "example. So how many consecutive ones"
+    },
+    {
+      "start": 43.44,
+      "duration": 0,
+      "text": "example. So how many consecutive ones are you seeing right now? There are"
+    },
+    {
+      "start": 44.95,
+      "duration": 0,
+      "text": "are you seeing right now? There are"
+    },
+    {
+      "start": 44.96,
+      "duration": 0,
+      "text": "are you seeing right now? There are three consecutive ones. So what we will"
+    },
+    {
+      "start": 47.67,
+      "duration": 0,
+      "text": "three consecutive ones. So what we will"
+    },
+    {
+      "start": 47.68,
+      "duration": 0,
+      "text": "three consecutive ones. So what we will do? We will say count the frequency of"
+    },
+    {
+      "start": 50.95,
+      "duration": 0,
+      "text": "do? We will say count the frequency of"
+    },
+    {
+      "start": 50.96,
+      "duration": 0,
+      "text": "do? We will say count the frequency of one contiguous ones. So it comes out to"
+    },
+    {
+      "start": 53.59,
+      "duration": 0,
+      "text": "one contiguous ones. So it comes out to"
+    },
+    {
+      "start": 53.6,
+      "duration": 0,
+      "text": "one contiguous ones. So it comes out to be three. Then you say the character up."
+    },
+    {
+      "start": 55.99,
+      "duration": 0,
+      "text": "be three. Then you say the character up."
+    },
+    {
+      "start": 56.0,
+      "duration": 0,
+      "text": "be three. Then you say the character up. So the updated string in the next"
+    },
+    {
+      "start": 57.83,
+      "duration": 0,
+      "text": "So the updated string in the next"
+    },
+    {
+      "start": 57.84,
+      "duration": 0,
+      "text": "So the updated string in the next sequence becomes 3 1. Let's proceed"
+    },
+    {
+      "start": 60.869,
+      "duration": 0,
+      "text": "sequence becomes 3 1. Let's proceed"
+    },
+    {
+      "start": 60.879,
+      "duration": 0,
+      "text": "sequence becomes 3 1. Let's proceed ahead. Next we have is 2. 2 has a"
+    },
+    {
+      "start": 64.39,
+      "duration": 0,
+      "text": "ahead. Next we have is 2. 2 has a"
+    },
+    {
+      "start": 64.4,
+      "duration": 0,
+      "text": "ahead. Next we have is 2. 2 has a frequency of 1. What we are going to do?"
+    },
+    {
+      "start": 66.95,
+      "duration": 0,
+      "text": "frequency of 1. What we are going to do?"
+    },
+    {
+      "start": 66.96,
+      "duration": 0,
+      "text": "frequency of 1. What we are going to do? We'll add"
+    },
+    {
+      "start": 68.87,
+      "duration": 0,
+      "text": "We'll add"
+    },
+    {
+      "start": 68.88,
+      "duration": 0,
+      "text": "We'll add one because this is a frequency of two"
+    },
+    {
+      "start": 72.07,
+      "duration": 0,
+      "text": "one because this is a frequency of two"
+    },
+    {
+      "start": 72.08,
+      "duration": 0,
+      "text": "one because this is a frequency of two and followed by that number. So we added"
+    },
+    {
+      "start": 74.469,
+      "duration": 0,
+      "text": "and followed by that number. So we added"
+    },
+    {
+      "start": 74.479,
+      "duration": 0,
+      "text": "and followed by that number. So we added 1 2. Let's proceed ahead. Next we have"
+    },
+    {
+      "start": 76.95,
+      "duration": 0,
+      "text": "1 2. Let's proceed ahead. Next we have"
+    },
+    {
+      "start": 76.96000000000001,
+      "duration": 0,
+      "text": "1 2. Let's proceed ahead. Next we have is one. What is the frequency of one?"
+    },
+    {
+      "start": 79.35,
+      "duration": 0,
+      "text": "is one. What is the frequency of one?"
+    },
+    {
+      "start": 79.36,
+      "duration": 0,
+      "text": "is one. What is the frequency of one? The frequency of one is one. So let's go"
+    },
+    {
+      "start": 81.35,
+      "duration": 0,
+      "text": "The frequency of one is one. So let's go"
+    },
+    {
+      "start": 81.36,
+      "duration": 0,
+      "text": "The frequency of one is one. So let's go ahead and add one that occurs at one"
+    },
+    {
+      "start": 84.469,
+      "duration": 0,
+      "text": "ahead and add one that occurs at one"
+    },
+    {
+      "start": 84.479,
+      "duration": 0,
+      "text": "ahead and add one that occurs at one time. So one times we have one"
+    },
+    {
+      "start": 86.07,
+      "duration": 0,
+      "text": "time. So one times we have one"
+    },
+    {
+      "start": 86.08,
+      "duration": 0,
+      "text": "time. So one times we have one occurring."
+    },
+    {
+      "start": 87.749,
+      "duration": 0,
+      "text": "occurring."
+    },
+    {
+      "start": 87.759,
+      "duration": 0,
+      "text": "occurring. Let's proceed ahead. Next we have three"
+    },
+    {
+      "start": 89.429,
+      "duration": 0,
+      "text": "Let's proceed ahead. Next we have three"
+    },
+    {
+      "start": 89.439,
+      "duration": 0,
+      "text": "Let's proceed ahead. Next we have three occurring three times. So let's write"
+    },
+    {
+      "start": 91.749,
+      "duration": 0,
+      "text": "occurring three times. So let's write"
+    },
+    {
+      "start": 91.759,
+      "duration": 0,
+      "text": "occurring three times. So let's write the frequency first. The frequency is"
+    },
+    {
+      "start": 93.67,
+      "duration": 0,
+      "text": "the frequency first. The frequency is"
+    },
+    {
+      "start": 93.68,
+      "duration": 0,
+      "text": "the frequency first. The frequency is three. And what is a character again? It"
+    },
+    {
+      "start": 96.069,
+      "duration": 0,
+      "text": "three. And what is a character again? It"
+    },
+    {
+      "start": 96.07900000000001,
+      "duration": 0,
+      "text": "three. And what is a character again? It is three. Let's proceed ahead. Next we"
+    },
+    {
+      "start": 98.39,
+      "duration": 0,
+      "text": "is three. Let's proceed ahead. Next we"
+    },
+    {
+      "start": 98.4,
+      "duration": 0,
+      "text": "is three. Let's proceed ahead. Next we have one. So it only occurs one time. So"
+    },
+    {
+      "start": 101.35,
+      "duration": 0,
+      "text": "have one. So it only occurs one time. So"
+    },
+    {
+      "start": 101.36,
+      "duration": 0,
+      "text": "have one. So it only occurs one time. So write 1 one. Next we have four. It"
+    },
+    {
+      "start": 104.22999999999999,
+      "duration": 0,
+      "text": "write 1 one. Next we have four. It"
+    },
+    {
+      "start": 104.24000000000001,
+      "duration": 0,
+      "text": "write 1 one. Next we have four. It occurs one time. Let's write the"
+    },
+    {
+      "start": 106.149,
+      "duration": 0,
+      "text": "occurs one time. Let's write the"
+    },
+    {
+      "start": 106.15899999999999,
+      "duration": 0,
+      "text": "occurs one time. Let's write the frequency first followed by the"
+    },
+    {
+      "start": 108.149,
+      "duration": 0,
+      "text": "frequency first followed by the"
+    },
+    {
+      "start": 108.15899999999999,
+      "duration": 0,
+      "text": "frequency first followed by the character. So the updated string becomes"
+    },
+    {
+      "start": 111.03,
+      "duration": 0,
+      "text": "character. So the updated string becomes"
+    },
+    {
+      "start": 111.03999999999999,
+      "duration": 0,
+      "text": "character. So the updated string becomes 3 1 1 2 1 1 3 3 1 1 4 and this would be"
+    },
+    {
+      "start": 117.03,
+      "duration": 0,
+      "text": "3 1 1 2 1 1 3 3 1 1 4 and this would be"
+    },
+    {
+      "start": 117.03999999999999,
+      "duration": 0,
+      "text": "3 1 1 2 1 1 3 3 1 1 4 and this would be the next number in the sequence of count"
+    },
+    {
+      "start": 120.469,
+      "duration": 0,
+      "text": "the next number in the sequence of count"
+    },
+    {
+      "start": 120.479,
+      "duration": 0,
+      "text": "the next number in the sequence of count and set. This is what you need to do."
+    },
+    {
+      "start": 122.789,
+      "duration": 0,
+      "text": "and set. This is what you need to do."
+    },
+    {
+      "start": 122.799,
+      "duration": 0,
+      "text": "and set. This is what you need to do. You are given an integer value n. The"
+    },
+    {
+      "start": 125.429,
+      "duration": 0,
+      "text": "You are given an integer value n. The"
+    },
+    {
+      "start": 125.439,
+      "duration": 0,
+      "text": "You are given an integer value n. The starting element happens to be one which"
+    },
+    {
+      "start": 128.07,
+      "duration": 0,
+      "text": "starting element happens to be one which"
+    },
+    {
+      "start": 128.08,
+      "duration": 0,
+      "text": "starting element happens to be one which is a starting string. N is definitely"
+    },
+    {
+      "start": 130.309,
+      "duration": 0,
+      "text": "is a starting string. N is definitely"
+    },
+    {
+      "start": 130.319,
+      "duration": 0,
+      "text": "is a starting string. N is definitely going to be greater than one. Now you"
+    },
+    {
+      "start": 132.79,
+      "duration": 0,
+      "text": "going to be greater than one. Now you"
+    },
+    {
+      "start": 132.8,
+      "duration": 0,
+      "text": "going to be greater than one. Now you need to generate the nth sequence. So"
+    },
+    {
+      "start": 135.75,
+      "duration": 0,
+      "text": "need to generate the nth sequence. So"
+    },
+    {
+      "start": 135.76,
+      "duration": 0,
+      "text": "need to generate the nth sequence. So let's generate three sequences and then"
+    },
+    {
+      "start": 138.07,
+      "duration": 0,
+      "text": "let's generate three sequences and then"
+    },
+    {
+      "start": 138.07999999999998,
+      "duration": 0,
+      "text": "let's generate three sequences and then we will conclude the logic."
+    },
+    {
+      "start": 140.949,
+      "duration": 0,
+      "text": "we will conclude the logic."
+    },
+    {
+      "start": 140.959,
+      "duration": 0,
+      "text": "we will conclude the logic. So for n equals to 1 the answer would be"
+    },
+    {
+      "start": 143.99,
+      "duration": 0,
+      "text": "So for n equals to 1 the answer would be"
+    },
+    {
+      "start": 144.0,
+      "duration": 0,
+      "text": "So for n equals to 1 the answer would be one. For n equals to two let's write it"
+    },
+    {
+      "start": 147.03,
+      "duration": 0,
+      "text": "one. For n equals to two let's write it"
+    },
+    {
+      "start": 147.04,
+      "duration": 0,
+      "text": "one. For n equals to two let's write it up. You have this pre previous string"
+    },
+    {
+      "start": 149.51,
+      "duration": 0,
+      "text": "up. You have this pre previous string"
+    },
+    {
+      "start": 149.52,
+      "duration": 0,
+      "text": "up. You have this pre previous string and you need to uh repeat count and say"
+    },
+    {
+      "start": 153.19,
+      "duration": 0,
+      "text": "and you need to uh repeat count and say"
+    },
+    {
+      "start": 153.2,
+      "duration": 0,
+      "text": "and you need to uh repeat count and say sequence over it. So we have one one"
+    },
+    {
+      "start": 155.27,
+      "duration": 0,
+      "text": "sequence over it. So we have one one"
+    },
+    {
+      "start": 155.28,
+      "duration": 0,
+      "text": "sequence over it. So we have one one times. So this becomes 1 one because the"
+    },
+    {
+      "start": 157.50900000000001,
+      "duration": 0,
+      "text": "times. So this becomes 1 one because the"
+    },
+    {
+      "start": 157.519,
+      "duration": 0,
+      "text": "times. So this becomes 1 one because the frequency is one the element is one. Now"
+    },
+    {
+      "start": 159.67000000000002,
+      "duration": 0,
+      "text": "frequency is one the element is one. Now"
+    },
+    {
+      "start": 159.68,
+      "duration": 0,
+      "text": "frequency is one the element is one. Now this becomes your reference point. And"
+    },
+    {
+      "start": 161.19,
+      "duration": 0,
+      "text": "this becomes your reference point. And"
+    },
+    {
+      "start": 161.2,
+      "duration": 0,
+      "text": "this becomes your reference point. And let's assume you want to generate the"
+    },
+    {
+      "start": 162.869,
+      "duration": 0,
+      "text": "let's assume you want to generate the"
+    },
+    {
+      "start": 162.879,
+      "duration": 0,
+      "text": "let's assume you want to generate the next sequence. So we have one occurring"
+    },
+    {
+      "start": 166.15,
+      "duration": 0,
+      "text": "next sequence. So we have one occurring"
+    },
+    {
+      "start": 166.16,
+      "duration": 0,
+      "text": "next sequence. So we have one occurring two times two two elements. The"
+    },
+    {
+      "start": 168.07,
+      "duration": 0,
+      "text": "two times two two elements. The"
+    },
+    {
+      "start": 168.07999999999998,
+      "duration": 0,
+      "text": "two times two two elements. The frequency of one is two. So let's write"
+    },
+    {
+      "start": 170.22899999999998,
+      "duration": 0,
+      "text": "frequency of one is two. So let's write"
+    },
+    {
+      "start": 170.239,
+      "duration": 0,
+      "text": "frequency of one is two. So let's write two the frequency first followed by the"
+    },
+    {
+      "start": 172.79,
+      "duration": 0,
+      "text": "two the frequency first followed by the"
+    },
+    {
+      "start": 172.8,
+      "duration": 0,
+      "text": "two the frequency first followed by the character. This becomes the next"
+    },
+    {
+      "start": 174.47,
+      "duration": 0,
+      "text": "character. This becomes the next"
+    },
+    {
+      "start": 174.48,
+      "duration": 0,
+      "text": "character. This becomes the next sequence. Now let's generate the next"
+    },
+    {
+      "start": 175.99,
+      "duration": 0,
+      "text": "sequence. Now let's generate the next"
+    },
+    {
+      "start": 176.0,
+      "duration": 0,
+      "text": "sequence. Now let's generate the next sequence as well. We have two occurring"
+    },
+    {
+      "start": 177.82999999999998,
+      "duration": 0,
+      "text": "sequence as well. We have two occurring"
+    },
+    {
+      "start": 177.84,
+      "duration": 0,
+      "text": "sequence as well. We have two occurring only once. So right let's write one to"
+    },
+    {
+      "start": 179.589,
+      "duration": 0,
+      "text": "only once. So right let's write one to"
+    },
+    {
+      "start": 179.599,
+      "duration": 0,
+      "text": "only once. So right let's write one to the frequency first followed by the"
+    },
+    {
+      "start": 180.869,
+      "duration": 0,
+      "text": "the frequency first followed by the"
+    },
+    {
+      "start": 180.879,
+      "duration": 0,
+      "text": "the frequency first followed by the number. Then we have 1 one because the"
+    },
+    {
+      "start": 182.949,
+      "duration": 0,
+      "text": "number. Then we have 1 one because the"
+    },
+    {
+      "start": 182.959,
+      "duration": 0,
+      "text": "number. Then we have 1 one because the frequency of one is one. So this becomes"
+    },
+    {
+      "start": 185.11,
+      "duration": 0,
+      "text": "frequency of one is one. So this becomes"
+    },
+    {
+      "start": 185.12,
+      "duration": 0,
+      "text": "frequency of one is one. So this becomes the next sequence. Let's generate the"
+    },
+    {
+      "start": 187.03,
+      "duration": 0,
+      "text": "the next sequence. Let's generate the"
+    },
+    {
+      "start": 187.04,
+      "duration": 0,
+      "text": "the next sequence. Let's generate the next sequence. One is occurring only one"
+    },
+    {
+      "start": 188.79,
+      "duration": 0,
+      "text": "next sequence. One is occurring only one"
+    },
+    {
+      "start": 188.8,
+      "duration": 0,
+      "text": "next sequence. One is occurring only one time. So write 1 one. Two is occurring"
+    },
+    {
+      "start": 190.71,
+      "duration": 0,
+      "text": "time. So write 1 one. Two is occurring"
+    },
+    {
+      "start": 190.72,
+      "duration": 0,
+      "text": "time. So write 1 one. Two is occurring only one time. So let's write 1 2. First"
+    },
+    {
+      "start": 192.949,
+      "duration": 0,
+      "text": "only one time. So let's write 1 2. First"
+    },
+    {
+      "start": 192.959,
+      "duration": 0,
+      "text": "only one time. So let's write 1 2. First the frequency then the number then we"
+    },
+    {
+      "start": 195.27,
+      "duration": 0,
+      "text": "the frequency then the number then we"
+    },
+    {
+      "start": 195.28,
+      "duration": 0,
+      "text": "the frequency then the number then we have two occurrences of one. So let's"
+    },
+    {
+      "start": 197.91,
+      "duration": 0,
+      "text": "have two occurrences of one. So let's"
+    },
+    {
+      "start": 197.92000000000002,
+      "duration": 0,
+      "text": "have two occurrences of one. So let's write two occurrences of one. This"
+    },
+    {
+      "start": 200.63,
+      "duration": 0,
+      "text": "write two occurrences of one. This"
+    },
+    {
+      "start": 200.64,
+      "duration": 0,
+      "text": "write two occurrences of one. This becomes your next sequence. You can"
+    },
+    {
+      "start": 201.91,
+      "duration": 0,
+      "text": "becomes your next sequence. You can"
+    },
+    {
+      "start": 201.92000000000002,
+      "duration": 0,
+      "text": "becomes your next sequence. You can generate the future sequences by"
+    },
+    {
+      "start": 204.07,
+      "duration": 0,
+      "text": "generate the future sequences by"
+    },
+    {
+      "start": 204.07999999999998,
+      "duration": 0,
+      "text": "generate the future sequences by yourself. Just remember you need to"
+    },
+    {
+      "start": 206.149,
+      "duration": 0,
+      "text": "yourself. Just remember you need to"
+    },
+    {
+      "start": 206.159,
+      "duration": 0,
+      "text": "yourself. Just remember you need to identify the frequency of each character"
+    },
+    {
+      "start": 208.309,
+      "duration": 0,
+      "text": "identify the frequency of each character"
+    },
+    {
+      "start": 208.319,
+      "duration": 0,
+      "text": "identify the frequency of each character and write that frequency up followed by"
+    },
+    {
+      "start": 210.47,
+      "duration": 0,
+      "text": "and write that frequency up followed by"
+    },
+    {
+      "start": 210.48,
+      "duration": 0,
+      "text": "and write that frequency up followed by that character. This is it. To conclude"
+    },
+    {
+      "start": 213.35,
+      "duration": 0,
+      "text": "that character. This is it. To conclude"
+    },
+    {
+      "start": 213.36,
+      "duration": 0,
+      "text": "that character. This is it. To conclude it further, let's quickly work through"
+    },
+    {
+      "start": 214.55,
+      "duration": 0,
+      "text": "it further, let's quickly work through"
+    },
+    {
+      "start": 214.56,
+      "duration": 0,
+      "text": "it further, let's quickly work through the coding section and I'll exactly"
+    },
+    {
+      "start": 216.07,
+      "duration": 0,
+      "text": "the coding section and I'll exactly"
+    },
+    {
+      "start": 216.07999999999998,
+      "duration": 0,
+      "text": "the coding section and I'll exactly follow the same steps as I've just"
+    },
+    {
+      "start": 217.43,
+      "duration": 0,
+      "text": "follow the same steps as I've just"
+    },
+    {
+      "start": 217.44,
+      "duration": 0,
+      "text": "follow the same steps as I've just talked here."
+    },
+    {
+      "start": 219.67000000000002,
+      "duration": 0,
+      "text": "talked here."
+    },
+    {
+      "start": 219.68,
+      "duration": 0,
+      "text": "talked here. You start from the base case. You take"
+    },
+    {
+      "start": 221.67000000000002,
+      "duration": 0,
+      "text": "You start from the base case. You take"
+    },
+    {
+      "start": 221.68,
+      "duration": 0,
+      "text": "You start from the base case. You take the input string as one as a default"
+    },
+    {
+      "start": 224.149,
+      "duration": 0,
+      "text": "the input string as one as a default"
+    },
+    {
+      "start": 224.159,
+      "duration": 0,
+      "text": "the input string as one as a default case. For i equals to 1, you goes up"
+    },
+    {
+      "start": 226.55,
+      "duration": 0,
+      "text": "case. For i equals to 1, you goes up"
+    },
+    {
+      "start": 226.56,
+      "duration": 0,
+      "text": "case. For i equals to 1, you goes up till n. And with each iteration, you"
+    },
+    {
+      "start": 228.789,
+      "duration": 0,
+      "text": "till n. And with each iteration, you"
+    },
+    {
+      "start": 228.799,
+      "duration": 0,
+      "text": "till n. And with each iteration, you update the result that is that you get"
+    },
+    {
+      "start": 231.27,
+      "duration": 0,
+      "text": "update the result that is that you get"
+    },
+    {
+      "start": 231.28,
+      "duration": 0,
+      "text": "update the result that is that you get from count and say helper. You pass in"
+    },
+    {
+      "start": 233.35,
+      "duration": 0,
+      "text": "from count and say helper. You pass in"
+    },
+    {
+      "start": 233.36,
+      "duration": 0,
+      "text": "from count and say helper. You pass in your base string to start with. And with"
+    },
+    {
+      "start": 235.82999999999998,
+      "duration": 0,
+      "text": "your base string to start with. And with"
+    },
+    {
+      "start": 235.84,
+      "duration": 0,
+      "text": "your base string to start with. And with each iteration, the value returned will"
+    },
+    {
+      "start": 238.22899999999998,
+      "duration": 0,
+      "text": "each iteration, the value returned will"
+    },
+    {
+      "start": 238.239,
+      "duration": 0,
+      "text": "each iteration, the value returned will be set in s. Once you are done with the"
+    },
+    {
+      "start": 240.789,
+      "duration": 0,
+      "text": "be set in s. Once you are done with the"
+    },
+    {
+      "start": 240.799,
+      "duration": 0,
+      "text": "be set in s. Once you are done with the entire for loop, whatever value is"
+    },
+    {
+      "start": 242.789,
+      "duration": 0,
+      "text": "entire for loop, whatever value is"
+    },
+    {
+      "start": 242.799,
+      "duration": 0,
+      "text": "entire for loop, whatever value is stored in s, you return it as the"
+    },
+    {
+      "start": 244.229,
+      "duration": 0,
+      "text": "stored in s, you return it as the"
+    },
+    {
+      "start": 244.239,
+      "duration": 0,
+      "text": "stored in s, you return it as the answer. So the problem reduces to"
+    },
+    {
+      "start": 246.39,
+      "duration": 0,
+      "text": "answer. So the problem reduces to"
+    },
+    {
+      "start": 246.4,
+      "duration": 0,
+      "text": "answer. So the problem reduces to writing this helper method appropriately"
+    },
+    {
+      "start": 249.589,
+      "duration": 0,
+      "text": "writing this helper method appropriately"
+    },
+    {
+      "start": 249.599,
+      "duration": 0,
+      "text": "writing this helper method appropriately which basically accepts one string"
+    },
+    {
+      "start": 251.75,
+      "duration": 0,
+      "text": "which basically accepts one string"
+    },
+    {
+      "start": 251.76,
+      "duration": 0,
+      "text": "which basically accepts one string performs count and say sequence over it"
+    },
+    {
+      "start": 253.75,
+      "duration": 0,
+      "text": "performs count and say sequence over it"
+    },
+    {
+      "start": 253.76,
+      "duration": 0,
+      "text": "performs count and say sequence over it and returns the result. So let's walk"
+    },
+    {
+      "start": 255.83,
+      "duration": 0,
+      "text": "and returns the result. So let's walk"
+    },
+    {
+      "start": 255.84,
+      "duration": 0,
+      "text": "and returns the result. So let's walk through it. We have use string builder"
+    },
+    {
+      "start": 258.229,
+      "duration": 0,
+      "text": "through it. We have use string builder"
+    },
+    {
+      "start": 258.239,
+      "duration": 0,
+      "text": "through it. We have use string builder instead of string because strings are"
+    },
+    {
+      "start": 259.67,
+      "duration": 0,
+      "text": "instead of string because strings are"
+    },
+    {
+      "start": 259.68,
+      "duration": 0,
+      "text": "instead of string because strings are immutable. A string builder is mutable"
+    },
+    {
+      "start": 261.83,
+      "duration": 0,
+      "text": "immutable. A string builder is mutable"
+    },
+    {
+      "start": 261.84,
+      "duration": 0,
+      "text": "immutable. A string builder is mutable and it is thread safe as well. You start"
+    },
+    {
+      "start": 265.43,
+      "duration": 0,
+      "text": "and it is thread safe as well. You start"
+    },
+    {
+      "start": 265.44,
+      "duration": 0,
+      "text": "and it is thread safe as well. You start you check what is the previous"
+    },
+    {
+      "start": 266.629,
+      "duration": 0,
+      "text": "you check what is the previous"
+    },
+    {
+      "start": 266.639,
+      "duration": 0,
+      "text": "you check what is the previous character. You start with s equals to0."
+    },
+    {
+      "start": 268.87,
+      "duration": 0,
+      "text": "character. You start with s equals to0."
+    },
+    {
+      "start": 268.88,
+      "duration": 0,
+      "text": "character. You start with s equals to0. Whatever character is there by default"
+    },
+    {
+      "start": 270.39,
+      "duration": 0,
+      "text": "Whatever character is there by default"
+    },
+    {
+      "start": 270.4,
+      "duration": 0,
+      "text": "Whatever character is there by default the count frequency would be one and you"
+    },
+    {
+      "start": 272.469,
+      "duration": 0,
+      "text": "the count frequency would be one and you"
+    },
+    {
+      "start": 272.479,
+      "duration": 0,
+      "text": "the count frequency would be one and you start the iteration from i equals to 1"
+    },
+    {
+      "start": 274.07,
+      "duration": 0,
+      "text": "start the iteration from i equals to 1"
+    },
+    {
+      "start": 274.08,
+      "duration": 0,
+      "text": "start the iteration from i equals to 1 goes up till the length you check till"
+    },
+    {
+      "start": 275.749,
+      "duration": 0,
+      "text": "goes up till the length you check till"
+    },
+    {
+      "start": 275.759,
+      "duration": 0,
+      "text": "goes up till the length you check till the time you are seeing the same"
+    },
+    {
+      "start": 277.35,
+      "duration": 0,
+      "text": "the time you are seeing the same"
+    },
+    {
+      "start": 277.36,
+      "duration": 0,
+      "text": "the time you are seeing the same character same consecutive characters"
+    },
+    {
+      "start": 279.43,
+      "duration": 0,
+      "text": "character same consecutive characters"
+    },
+    {
+      "start": 279.44,
+      "duration": 0,
+      "text": "character same consecutive characters you are incrementing the frequency uh"
+    },
+    {
+      "start": 281.909,
+      "duration": 0,
+      "text": "you are incrementing the frequency uh"
+    },
+    {
+      "start": 281.919,
+      "duration": 0,
+      "text": "you are incrementing the frequency uh count basically stores the frequency and"
+    },
+    {
+      "start": 284.71,
+      "duration": 0,
+      "text": "count basically stores the frequency and"
+    },
+    {
+      "start": 284.72,
+      "duration": 0,
+      "text": "count basically stores the frequency and once you have you observe that there are"
+    },
+    {
+      "start": 287.83,
+      "duration": 0,
+      "text": "once you have you observe that there are"
+    },
+    {
+      "start": 287.84000000000003,
+      "duration": 0,
+      "text": "once you have you observe that there are different elements for example you got"
+    },
+    {
+      "start": 290.39,
+      "duration": 0,
+      "text": "different elements for example you got"
+    },
+    {
+      "start": 290.4,
+      "duration": 0,
+      "text": "different elements for example you got triple 1 2 so at this position you will"
+    },
+    {
+      "start": 292.469,
+      "duration": 0,
+      "text": "triple 1 2 so at this position you will"
+    },
+    {
+      "start": 292.479,
+      "duration": 0,
+      "text": "triple 1 2 so at this position you will see there are different elements what"
+    },
+    {
+      "start": 294.23,
+      "duration": 0,
+      "text": "see there are different elements what"
+    },
+    {
+      "start": 294.24,
+      "duration": 0,
+      "text": "see there are different elements what you're going to do you'll store the"
+    },
+    {
+      "start": 295.83,
+      "duration": 0,
+      "text": "you're going to do you'll store the"
+    },
+    {
+      "start": 295.84000000000003,
+      "duration": 0,
+      "text": "you're going to do you'll store the result that is generated from the"
+    },
+    {
+      "start": 298.15,
+      "duration": 0,
+      "text": "result that is generated from the"
+    },
+    {
+      "start": 298.15999999999997,
+      "duration": 0,
+      "text": "result that is generated from the frequency See for one over here. So the"
+    },
+    {
+      "start": 301.35,
+      "duration": 0,
+      "text": "frequency See for one over here. So the"
+    },
+    {
+      "start": 301.36,
+      "duration": 0,
+      "text": "frequency See for one over here. So the count would be three and the element"
+    },
+    {
+      "start": 303.43,
+      "duration": 0,
+      "text": "count would be three and the element"
+    },
+    {
+      "start": 303.44,
+      "duration": 0,
+      "text": "count would be three and the element here would be one. So the previous value"
+    },
+    {
+      "start": 305.189,
+      "duration": 0,
+      "text": "here would be one. So the previous value"
+    },
+    {
+      "start": 305.199,
+      "duration": 0,
+      "text": "here would be one. So the previous value that would be stored would be one and"
+    },
+    {
+      "start": 306.95,
+      "duration": 0,
+      "text": "that would be stored would be one and"
+    },
+    {
+      "start": 306.96,
+      "duration": 0,
+      "text": "that would be stored would be one and the count would be three. You append it"
+    },
+    {
+      "start": 309.43,
+      "duration": 0,
+      "text": "the count would be three. You append it"
+    },
+    {
+      "start": 309.44,
+      "duration": 0,
+      "text": "the count would be three. You append it to your result and you reset those up."
+    },
+    {
+      "start": 311.909,
+      "duration": 0,
+      "text": "to your result and you reset those up."
+    },
+    {
+      "start": 311.919,
+      "duration": 0,
+      "text": "to your result and you reset those up. So the previous going ahead would become"
+    },
+    {
+      "start": 313.909,
+      "duration": 0,
+      "text": "So the previous going ahead would become"
+    },
+    {
+      "start": 313.919,
+      "duration": 0,
+      "text": "So the previous going ahead would become two for the next reference and the count"
+    },
+    {
+      "start": 315.83,
+      "duration": 0,
+      "text": "two for the next reference and the count"
+    },
+    {
+      "start": 315.84,
+      "duration": 0,
+      "text": "two for the next reference and the count gets reset to one. Let me just comment"
+    },
+    {
+      "start": 318.39,
+      "duration": 0,
+      "text": "gets reset to one. Let me just comment"
+    },
+    {
+      "start": 318.4,
+      "duration": 0,
+      "text": "gets reset to one. Let me just comment this. Now once you are out of this for"
+    },
+    {
+      "start": 320.39,
+      "duration": 0,
+      "text": "this. Now once you are out of this for"
+    },
+    {
+      "start": 320.4,
+      "duration": 0,
+      "text": "this. Now once you are out of this for loop there will be some value stored in"
+    },
+    {
+      "start": 322.07,
+      "duration": 0,
+      "text": "loop there will be some value stored in"
+    },
+    {
+      "start": 322.08,
+      "duration": 0,
+      "text": "loop there will be some value stored in count and previous. You append it in the"
+    },
+    {
+      "start": 324.15,
+      "duration": 0,
+      "text": "count and previous. You append it in the"
+    },
+    {
+      "start": 324.16,
+      "duration": 0,
+      "text": "count and previous. You append it in the same order as you are doing it over here"
+    },
+    {
+      "start": 326.23,
+      "duration": 0,
+      "text": "same order as you are doing it over here"
+    },
+    {
+      "start": 326.24,
+      "duration": 0,
+      "text": "same order as you are doing it over here for the last iteration. when there is a"
+    },
+    {
+      "start": 328.71,
+      "duration": 0,
+      "text": "for the last iteration. when there is a"
+    },
+    {
+      "start": 328.72,
+      "duration": 0,
+      "text": "for the last iteration. when there is a string termination happening. Uh in the"
+    },
+    {
+      "start": 330.79,
+      "duration": 0,
+      "text": "string termination happening. Uh in the"
+    },
+    {
+      "start": 330.8,
+      "duration": 0,
+      "text": "string termination happening. Uh in the end you simply return the result. So"
+    },
+    {
+      "start": 333.43,
+      "duration": 0,
+      "text": "end you simply return the result. So"
+    },
+    {
+      "start": 333.44,
+      "duration": 0,
+      "text": "end you simply return the result. So let's summit this up"
+    },
+    {
+      "start": 339.51,
+      "duration": 0,
+      "text": "accepted. With this let's wrap up"
+    },
+    {
+      "start": 339.52,
+      "duration": 0,
+      "text": "accepted. With this let's wrap up today's session. I hope you guys really"
+    },
+    {
+      "start": 341.35,
+      "duration": 0,
+      "text": "today's session. I hope you guys really"
+    },
+    {
+      "start": 341.36,
+      "duration": 0,
+      "text": "today's session. I hope you guys really enjoyed it. If you did then please don't"
+    },
+    {
+      "start": 342.87,
+      "duration": 0,
+      "text": "enjoyed it. If you did then please don't"
+    },
+    {
+      "start": 342.88,
+      "duration": 0,
+      "text": "enjoyed it. If you did then please don't forget to like, share and subscribe to"
+    },
+    {
+      "start": 344.31,
+      "duration": 0,
+      "text": "forget to like, share and subscribe to"
+    },
+    {
+      "start": 344.32,
+      "duration": 0,
+      "text": "forget to like, share and subscribe to the channel. Your subscription truly"
+    },
+    {
+      "start": 345.99,
+      "duration": 0,
+      "text": "the channel. Your subscription truly"
+    },
+    {
+      "start": 346.0,
+      "duration": 0,
+      "text": "the channel. Your subscription truly means a lot to me. Looking forward to"
+    },
+    {
+      "start": 347.909,
+      "duration": 0,
+      "text": "means a lot to me. Looking forward to"
+    },
+    {
+      "start": 347.919,
+      "duration": 0,
+      "text": "means a lot to me. Looking forward to seeing you tomorrow with another fresh"
+    },
+    {
+      "start": 349.59000000000003,
+      "duration": 0,
+      "text": "seeing you tomorrow with another fresh"
+    },
+    {
+      "start": 349.6,
+      "duration": 0,
+      "text": "seeing you tomorrow with another fresh question. But till then goodbye."
+    },
+    {
+      "start": 351.75,
+      "duration": 0,
+      "text": "question. But till then goodbye."
+    },
+    {
+      "start": 351.76,
+      "duration": 0,
+      "text": "question. But till then goodbye. [Music]"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:48.639375",
+  "transcript_source": "yt-dlp-auto"
+}

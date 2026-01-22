@@ -1,0 +1,3642 @@
+{
+  "video_id": "TaWs8tIrnoA",
+  "title": "Valid Parentheses (LeetCode 20) | Full solution with visuals and animations | Stack Data Structure",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=TaWs8tIrnoA",
+  "duration": 901.0,
+  "transcript": "to determine if a given set of to determine if a given set of parentheses is valid this is a very parentheses is valid this is a very parentheses is valid this is a very basic problem but at the same time it is basic problem but at the same time it is basic problem but at the same time it is very very important because it has a lot very very important because it has a lot very very important because it has a lot of different applications and it is of different applications and it is of different applications and it is asked in a lot of different ways the asked in a lot of different ways the asked in a lot of different ways the underlying concept however Remains the underlying concept however Remains the underlying concept however Remains the Same One such sample problem is Same One such sample problem is Same One such sample problem is available on lead code so let's see what available on lead code so let's see what available on lead code so let's see what we can do about it Hello friends welcome we can do about it Hello friends welcome we can do about it Hello friends welcome back to my Channel first I will explain back to my Channel first I will explain back to my Channel first I will explain you the problem statement and we will you the problem statement and we will you the problem statement and we will look at some sample test cases going look at some sample test cases going look at some sample test cases going forward I want to quickly go over what forward I want to quickly go over what forward I want to quickly go over what do you actually mean by valid do you actually mean by valid do you actually mean by valid parenthesis and then we will try to parenthesis and then we will try to parenthesis and then we will try to approach the problem gradually we will approach the problem gradually we will approach the problem gradually we will take the help of a stack data structure take the help of a stack data structure take the help of a stack data structure and then arrive at an efficient solution and then arrive at an efficient solution and then arrive at an efficient solution as usual we will also do a dry run off as usual we will also do a dry run off as usual we will also do a dry run off the code so that you can understand and the code so that you can understand and the code so that you can understand and visualize how all of this is actually visualize how all of this is actually visualize how all of this is actually working in action without further Ado working in action without further Ado working in action without further Ado let's get let's get let's get [Music] [Music] [Music] started first of all let us try to make started first of all let us try to make started first of all let us try to make sure that we're understanding the sure that we're understanding the sure that we're understanding the problem statement correctly in this problem statement correctly in this problem statement correctly in this problem you are given a string that has problem you are given a string that has problem you are given a string that has both the opening and closing brackets of both the opening and closing brackets of both the opening and closing brackets of all the different types so you have all the different types so you have all the different types so you have curly braces you have the normal curly braces you have the normal curly braces you have the normal brackets and you have the square brackets and you have the square brackets and you have the square brackets as well correct and now you brackets as well correct and now you brackets as well correct and now you have to determine which of these strings have to determine which of these strings have to determine which of these strings are valid so when it comes to valid are valid so when it comes to valid are valid so when it comes to valid parenthesis what is the rule that you parenthesis what is the rule that you parenthesis what is the rule that you should know the Only Rule that you should know the Only Rule that you should know the Only Rule that you should know is that if you are opening a should know is that if you are opening a should know is that if you are opening a certain kind of parentheses then you certain kind of parentheses then you certain kind of parentheses then you have to close it as well and you have to have to close it as well and you have to have to close it as well and you have to close all of these brackets in the same close all of these brackets in the same close all of these brackets in the same order in which you are opening them so order in which you are opening them so order in which you are opening them so if you're opening the normal brackets if you're opening the normal brackets if you're opening the normal brackets first then you have to close them first first then you have to close them first first then you have to close them first as well in the second example if you are as well in the second example if you are as well in the second example if you are opening the square brackets first then opening the square brackets first then opening the square brackets first then you open the curly brackets first then you open the curly brackets first then you open the curly brackets first then first of all you have to close the curly first of all you have to close the curly first of all you have to close the curly brackets and only then you can close the brackets and only then you can close the brackets and only then you can close the square brackets so that is what a valid square brackets so that is what a valid square brackets so that is what a valid parenthesis actually mean so in this parenthesis actually mean so in this parenthesis actually mean so in this problem let us say you have these sample problem let us say you have these sample problem let us say you have these sample test cases for the first test case you test cases for the first test case you test cases for the first test case you can see that we open a normal bracket can see that we open a normal bracket can see that we open a normal bracket and we close it so I can say that for and we close it so I can say that for and we close it so I can say that for the first test case this string is valid the first test case this string is valid the first test case this string is valid and I will return a true correct if you and I will return a true correct if you and I will return a true correct if you look at the second test case now I open look at the second test case now I open look at the second test case now I open a square bracket first and then I open a a square bracket first and then I open a a square bracket first and then I open a curly bracket after that if you check I curly bracket after that if you check I curly bracket after that if you check I close my curly bracket as well so so far close my curly bracket as well so so far close my curly bracket as well so so far so good move ahead now I open a normal so good move ahead now I open a normal so good move ahead now I open a normal parenthesis and then I close it as well parenthesis and then I close it as well parenthesis and then I close it as well so this is is also valid and now what so this is is also valid and now what so this is is also valid and now what are you left with you are left with one are you left with you are left with one are you left with you are left with one more square bracket and you close it so more square bracket and you close it so more square bracket and you close it so this string is also valid so once again this string is also valid so once again this string is also valid so once again you return a true for the third test you return a true for the third test you return a true for the third test case what do you do you open a normal case what do you do you open a normal case what do you do you open a normal bracket first and now before you can bracket first and now before you can bracket first and now before you can close any other bracket first of all you close any other bracket first of all you close any other bracket first of all you have to close this one but what are we have to close this one but what are we have to close this one but what are we doing over here we close a square doing over here we close a square doing over here we close a square bracket first and this is not valid so bracket first and this is not valid so bracket first and this is not valid so for this particular test case you need for this particular test case you need for this particular test case you need to return false as your answer so if you to return false as your answer so if you to return false as your answer so if you feel that the problem treatment is now feel that the problem treatment is now feel that the problem treatment is now even clear to you feel free to first try even clear to you feel free to first try even clear to you feel free to first try it out otherwise let us dive into the it out otherwise let us dive into the it out otherwise let us dive into the solution before you start working out a solution before you start working out a solution before you start working out a solution you must first try to solution you must first try to solution you must first try to understand why these problems are understand why these problems are understand why these problems are important and what are its applications important and what are its applications important and what are its applications for example you might have seen these for example you might have seen these for example you might have seen these kind of equations right and if I ask you kind of equations right and if I ask you kind of equations right and if I ask you that go ahead and solve it how do you that go ahead and solve it how do you that go ahead and solve it how do you approach this you do not just jump on it approach this you do not just jump on it approach this you do not just jump on it right you will try to analyze this right you will try to analyze this right you will try to analyze this string and then determine that hey this string and then determine that hey this string and then determine that hey this is an inner bracket and that is what I is an inner bracket and that is what I is an inner bracket and that is what I have to solve First Once I solve this have to solve First Once I solve this have to solve First Once I solve this then I will look at some other bracket then I will look at some other bracket then I will look at some other bracket and then I will start looking at all of and then I will start looking at all of and then I will start looking at all of these outer brackets as well so this is these outer brackets as well so this is these outer brackets as well so this is why valid parentheses are very important why valid parentheses are very important why valid parentheses are very important they tell you the order in which you they tell you the order in which you they tell you the order in which you have to go about solving your problem if have to go about solving your problem if have to go about solving your problem if this string was invalid let us say this string was invalid let us say this string was invalid let us say instead of this string you had a curly instead of this string you had a curly instead of this string you had a curly braces over here right then how do you braces over here right then how do you braces over here right then how do you you solve this problem it is not you solve this problem it is not you solve this problem it is not possible Right This is not telling you possible Right This is not telling you possible Right This is not telling you anything so that is why these problems anything so that is why these problems anything so that is why these problems are really important and you will find are really important and you will find are really important and you will find them in a lot of interviews basically them in a lot of interviews basically them in a lot of interviews basically what you can now do is you can get rid what you can now do is you can get rid what you can now do is you can get rid of all of these variables and all of of all of these variables and all of of all of these variables and all of these operators so ultimately your these operators so ultimately your these operators so ultimately your equation translates to a string like equation translates to a string like equation translates to a string like this and you just have to determine if this and you just have to determine if this and you just have to determine if this string has valid parentheses or not this string has valid parentheses or not this string has valid parentheses or not if you try to approach this problem in a if you try to approach this problem in a if you try to approach this problem in a Brute Force way how would you go about Brute Force way how would you go about Brute Force way how would you go about it you would Traverse this string and it you would Traverse this string and it you would Traverse this string and then you will try to solve this then you will try to solve this then you will try to solve this innermost bracket first so what I'm innermost bracket first so what I'm innermost bracket first so what I'm doing is I'm traversing the string and I doing is I'm traversing the string and I doing is I'm traversing the string and I get all of these opening brackets right get all of these opening brackets right get all of these opening brackets right next if you move ahead you see a closing next if you move ahead you see a closing next if you move ahead you see a closing bracket over here right and now you go bracket over here right and now you go bracket over here right and now you go back and check hey where did I find the back and check hey where did I find the back and check hey where did I find the opening bracket you found it over here opening bracket you found it over here opening bracket you found it over here so you know that okay this is the so you know that okay this is the so you know that okay this is the portion that I have to solve so for a portion that I have to solve so for a portion that I have to solve so for a root Force approach you will start to root Force approach you will start to root Force approach you will start to move from the front until you get a move from the front until you get a move from the front until you get a closing bracket as soon as you get a closing bracket as soon as you get a closing bracket as soon as you get a closing bracket you move backward and closing bracket you move backward and closing bracket you move backward and try to find the opening bracket you try to find the opening bracket you try to find the opening bracket you found this pair right so you will remove found this pair right so you will remove found this pair right so you will remove it from your string and now your problem it from your string and now your problem it from your string and now your problem becomes this you got rid of one set of becomes this you got rid of one set of becomes this you got rid of one set of brackets once again you will do the same brackets once again you will do the same brackets once again you will do the same approach right you will start to look approach right you will start to look approach right you will start to look ahead and then you will find a closing ahead and then you will find a closing ahead and then you will find a closing bracket once again you go back to see bracket once again you go back to see bracket once again you go back to see hey where is my opening bracket you hey where is my opening bracket you hey where is my opening bracket you found this and then once again you will found this and then once again you will found this and then once again you will eliminate this set of brackets so now eliminate this set of brackets so now eliminate this set of brackets so now you get this string you will keep on you get this string you will keep on you get this string you will keep on doing this ahead and ultimately if all doing this ahead and ultimately if all doing this ahead and ultimately if all brackets are gone yes the string was brackets are gone yes the string was brackets are gone yes the string was valid otherwise you will have one or the valid otherwise you will have one or the valid otherwise you will have one or the other dangling brackets and that is how other dangling brackets and that is how other dangling brackets and that is how you can say that hey this string is not you can say that hey this string is not you can say that hey this string is not valid so this is a Brute Force approach valid so this is a Brute Force approach valid so this is a Brute Force approach and it will work every time but you will and it will work every time but you will and it will work every time but you will end up taking a lot of time just to end up taking a lot of time just to end up taking a lot of time just to analyze your string again and again analyze your string again and again analyze your string again and again correct so definitely it can be done in correct so definitely it can be done in correct so definitely it can be done in a better way if you try to notice when a better way if you try to notice when a better way if you try to notice when you are traversing your string and as you are traversing your string and as you are traversing your string and as soon as you find a closing bracket what soon as you find a closing bracket what soon as you find a closing bracket what do you look for you look for the opening do you look for you look for the opening do you look for you look for the opening bracket right so you will look for the bracket right so you will look for the bracket right so you will look for the most recent bracket that you had most recent bracket that you had most recent bracket that you had encountered and that gives you a hint encountered and that gives you a hint encountered and that gives you a hint what does that mean it means the last what does that mean it means the last what does that mean it means the last character you just encountered that is character you just encountered that is character you just encountered that is last in first out and it gives you the last in first out and it gives you the last in first out and it gives you the hint of a stack data structure if you're hint of a stack data structure if you're hint of a stack data structure if you're new to stack data structures I would new to stack data structures I would new to stack data structures I would highly recommend you to pause this video highly recommend you to pause this video highly recommend you to pause this video and look at my introductory video on and look at my introductory video on and look at my introductory video on Stacks first but if you're aware with Stacks first but if you're aware with Stacks first but if you're aware with them let us move ahead and take them let us move ahead and take them let us move ahead and take advantage of the stack data structure to advantage of the stack data structure to advantage of the stack data structure to come up with a very efficient solution come up with a very efficient solution come up with a very efficient solution okay so now I have a stack data okay so now I have a stack data okay so now I have a stack data structure and I have the same string structure and I have the same string structure and I have the same string with me you have to determine if this with me you have to determine if this with me you have to determine if this string has valid parentheses or not one string has valid parentheses or not one string has valid parentheses or not one way to approach this problem will be way to approach this problem will be way to approach this problem will be that you start traversing the string that you start traversing the string that you start traversing the string from the beginning and what is the first from the beginning and what is the first from the beginning and what is the first character that you get you get an character that you get you get an character that you get you get an opening bracket right so if your string opening bracket right so if your string opening bracket right so if your string has to be valid and if you get a opening has to be valid and if you get a opening has to be valid and if you get a opening square bracket then definitely you will square bracket then definitely you will square bracket then definitely you will want a closing square bracket as well want a closing square bracket as well want a closing square bracket as well correct so what you do is as soon as you correct so what you do is as soon as you correct so what you do is as soon as you get a opening square bracket just add a get a opening square bracket just add a get a opening square bracket just add a closing square bracket to your stack and closing square bracket to your stack and closing square bracket to your stack and now move ahead now you get a opening now move ahead now you get a opening now move ahead now you get a opening curly bracket and if your string has to curly bracket and if your string has to curly bracket and if your string has to be valid then there should be one be valid then there should be one be valid then there should be one closing curly bracket as well correct so closing curly bracket as well correct so closing curly bracket as well correct so I will add a closing curly bracket to my I will add a closing curly bracket to my I will add a closing curly bracket to my stack as well just wait for it a little stack as well just wait for it a little stack as well just wait for it a little while and all of it will make sense to while and all of it will make sense to while and all of it will make sense to you now move ahead what do you see you you now move ahead what do you see you you now move ahead what do you see you see a normal opening bracket over here see a normal opening bracket over here see a normal opening bracket over here right and for your string to be valid right and for your string to be valid right and for your string to be valid you should have a closing normal bracket you should have a closing normal bracket you should have a closing normal bracket also right and if you notice what are we also right and if you notice what are we also right and if you notice what are we doing over here we got all of these doing over here we got all of these doing over here we got all of these brackets in this order right and in our brackets in this order right and in our brackets in this order right and in our stack I am storing this order I'm stack I am storing this order I'm stack I am storing this order I'm preserving this order so what happens preserving this order so what happens preserving this order so what happens next I see a closing bracket this time next I see a closing bracket this time next I see a closing bracket this time as soon as you see a closing bracket you as soon as you see a closing bracket you as soon as you see a closing bracket you need to search hey do I have opening need to search hey do I have opening need to search hey do I have opening brackets for it now look in your stack brackets for it now look in your stack brackets for it now look in your stack if you pop an element what do you find if you pop an element what do you find if you pop an element what do you find you find a closing bracket that means you find a closing bracket that means you find a closing bracket that means there was one opening bracket as well there was one opening bracket as well there was one opening bracket as well right so it simply means that this set right so it simply means that this set right so it simply means that this set has been taken care of so what I will do has been taken care of so what I will do has been taken care of so what I will do is I will just remove this element from is I will just remove this element from is I will just remove this element from my stack and now just move ahead once my stack and now just move ahead once my stack and now just move ahead once again you see a opening square bracket again you see a opening square bracket again you see a opening square bracket an opening square bracket means there an opening square bracket means there an opening square bracket means there has to be a closing square bracket also has to be a closing square bracket also has to be a closing square bracket also so just add it to the stack so basically so just add it to the stack so basically so just add it to the stack so basically if you're getting any opening bracket if you're getting any opening bracket if you're getting any opening bracket just add its reverse closing bracket to just add its reverse closing bracket to just add its reverse closing bracket to the stack and now you have a closing the stack and now you have a closing the stack and now you have a closing bracket as soon as you see a closing bracket as soon as you see a closing bracket as soon as you see a closing bracket just look at the top element in bracket just look at the top element in bracket just look at the top element in your stack the top element is the same your stack the top element is the same your stack the top element is the same it means that hey I was able to find a it means that hey I was able to find a it means that hey I was able to find a pair so once again just remove this now pair so once again just remove this now pair so once again just remove this now move ahead what is the next element it move ahead what is the next element it move ahead what is the next element it is a closing curly bracket look in your is a closing curly bracket look in your is a closing curly bracket look in your stack you have your closing curly stack you have your closing curly stack you have your closing curly bracket over here so just remove this bracket over here so just remove this bracket over here so just remove this element once again so far so good what element once again so far so good what element once again so far so good what happens now you get a opening normal happens now you get a opening normal happens now you get a opening normal bracket so add a closing normal bracket bracket so add a closing normal bracket bracket so add a closing normal bracket to your stack move ahead you get a to your stack move ahead you get a to your stack move ahead you get a normal closing bracket so look in your normal closing bracket so look in your normal closing bracket so look in your stack it is the same so just pop this stack it is the same so just pop this stack it is the same so just pop this element and you can move ahead you get element and you can move ahead you get element and you can move ahead you get the last element and that is a closing the last element and that is a closing the last element and that is a closing bracket and if you look in your stack bracket and if you look in your stack bracket and if you look in your stack you have the closing square bracket as you have the closing square bracket as you have the closing square bracket as well they both are same so you simply well they both are same so you simply well they both are same so you simply remove it from the stack if you notice remove it from the stack if you notice remove it from the stack if you notice you have traversed the entire string and you have traversed the entire string and you have traversed the entire string and your stack is also empty that means all your stack is also empty that means all your stack is also empty that means all of the brackets are taken care of so if of the brackets are taken care of so if of the brackets are taken care of so if this condition is true if you reach the this condition is true if you reach the this condition is true if you reach the end of the string and your stack is end of the string and your stack is end of the string and your stack is empty you return a true so if you notice empty you return a true so if you notice empty you return a true so if you notice in just one scan of the string you were in just one scan of the string you were in just one scan of the string you were able to determine if you have valid able to determine if you have valid able to determine if you have valid parenthesis or not similarly let us look parenthesis or not similarly let us look parenthesis or not similarly let us look at one example where the parentheses are at one example where the parentheses are at one example where the parentheses are not valid what will happen then you have not valid what will happen then you have not valid what will happen then you have a opening bracket so I will add a a opening bracket so I will add a a opening bracket so I will add a closing bracket in here correct the next closing bracket in here correct the next closing bracket in here correct the next one is a opening curly braces so I add a one is a opening curly braces so I add a one is a opening curly braces so I add a closing curly braces the next is a closing curly braces the next is a closing curly braces the next is a normal parenthesis so I add a closing normal parenthesis so I add a closing normal parenthesis so I add a closing parenthesis move ahead now you see a parenthesis move ahead now you see a parenthesis move ahead now you see a closing parenthesis over here and on closing parenthesis over here and on closing parenthesis over here and on your stack also you have a closing your stack also you have a closing your stack also you have a closing parenthesis so well and good you remove parenthesis so well and good you remove parenthesis so well and good you remove this now move ahead you get a opening this now move ahead you get a opening this now move ahead you get a opening square bracket so you add equivalent square bracket so you add equivalent square bracket so you add equivalent closing bracket over here move ahead now closing bracket over here move ahead now closing bracket over here move ahead now you see a closing curly bracket but if you see a closing curly bracket but if you see a closing curly bracket but if you check your stack you have a closing you check your stack you have a closing you check your stack you have a closing square bracket and these two are not the square bracket and these two are not the square bracket and these two are not the same that simply tells you that one of same that simply tells you that one of same that simply tells you that one of the brackets did not close properly or the brackets did not close properly or the brackets did not close properly or one of the brackets did not open one of the brackets did not open one of the brackets did not open properly so as soon as these two properly so as soon as these two properly so as soon as these two elements do not match simply stop over elements do not match simply stop over elements do not match simply stop over there you can say that this string is there you can say that this string is there you can say that this string is invalid and return false as your answer invalid and return false as your answer invalid and return false as your answer now based upon this idea let us quickly now based upon this idea let us quickly now based upon this idea let us quickly do a dry around of the code and see how do a dry around of the code and see how do a dry around of the code and see how it works in action on the left side of it works in action on the left side of it works in action on the left side of your screen you have the actual code to your screen you have the actual code to your screen you have the actual code to implement this solution and on the right implement this solution and on the right implement this solution and on the right I have a sample string that is passed in I have a sample string that is passed in I have a sample string that is passed in as a input parameter to the function is as a input parameter to the function is as a input parameter to the function is valid so beginning off with the dry run valid so beginning off with the dry run valid so beginning off with the dry run what is the first thing that we do first what is the first thing that we do first what is the first thing that we do first of all we create a character stack and of all we create a character stack and of all we create a character stack and this will store all of my parenthesis this will store all of my parenthesis this will store all of my parenthesis moving ahead what do we do now we start moving ahead what do we do now we start moving ahead what do we do now we start a fall Loop that will iterate over each a fall Loop that will iterate over each a fall Loop that will iterate over each of these characters in my given string of these characters in my given string of these characters in my given string and what do we do over here we check and what do we do over here we check and what do we do over here we check each of these characters so if I get any each of these characters so if I get any each of these characters so if I get any of the opening parentheses then I will of the opening parentheses then I will of the opening parentheses then I will add its equivalent closing parentheses add its equivalent closing parentheses add its equivalent closing parentheses to my stack so if I have a square to my stack so if I have a square to my stack so if I have a square bracket then I will add the closing bracket then I will add the closing bracket then I will add the closing square bracket to my stack if I have a square bracket to my stack if I have a square bracket to my stack if I have a opening curly brace then I will add the opening curly brace then I will add the opening curly brace then I will add the closing curly brace to my stack so for closing curly brace to my stack so for closing curly brace to my stack so for the first three elements I will add the first three elements I will add the first three elements I will add their equivalent closing brackets to my their equivalent closing brackets to my their equivalent closing brackets to my stack now look at the next step what stack now look at the next step what stack now look at the next step what happens if you get any other character happens if you get any other character happens if you get any other character than the opening bracket so let let us than the opening bracket so let let us than the opening bracket so let let us say I get a character that is a closing say I get a character that is a closing say I get a character that is a closing bracket right it won't match any of bracket right it won't match any of bracket right it won't match any of these conditions so what do we do we try these conditions so what do we do we try these conditions so what do we do we try to pop from the stack and on popping if to pop from the stack and on popping if to pop from the stack and on popping if I find the same element then well and I find the same element then well and I find the same element then well and good just pop the stack and continue on good just pop the stack and continue on good just pop the stack and continue on otherwise you can simply return a false otherwise you can simply return a false otherwise you can simply return a false so for this particular scenario as soon so for this particular scenario as soon so for this particular scenario as soon as you pop they both are same so the as you pop they both are same so the as you pop they both are same so the Stag gets popped out and your Loop will Stag gets popped out and your Loop will Stag gets popped out and your Loop will run once again once again you encounter run once again once again you encounter run once again once again you encounter this opening bracket so you will add a this opening bracket so you will add a this opening bracket so you will add a equivalent closing bracket over here so equivalent closing bracket over here so equivalent closing bracket over here so this Loop will go on and at any instant this Loop will go on and at any instant this Loop will go on and at any instant if the closing bracket does not match if the closing bracket does not match if the closing bracket does not match the top of the stack then you will the top of the stack then you will the top of the stack then you will simply return a false or at any moment simply return a false or at any moment simply return a false or at any moment if your stack is not empty at the very if your stack is not empty at the very if your stack is not empty at the very end then also you can simply return a end then also you can simply return a end then also you can simply return a false because it means one or the other false because it means one or the other false because it means one or the other parenthesis did not either open or close parenthesis did not either open or close parenthesis did not either open or close correctly the time complexity of this correctly the time complexity of this correctly the time complexity of this solution is order of n because you only solution is order of n because you only solution is order of n because you only do one iteration to Traverse through the do one iteration to Traverse through the do one iteration to Traverse through the entire array and the space complexity of entire array and the space complexity of entire array and the space complexity of this solution is also order of n because this solution is also order of n because this solution is also order of n because you need that extra space to store all you need that extra space to store all you need that extra space to store all of the elements in your stack I hope I of the elements in your stack I hope I of the elements in your stack I hope I was able to simplify the problem and its was able to simplify the problem and its was able to simplify the problem and its solution for you as for my final solution for you as for my final solution for you as for my final thoughts I just want to say that this thoughts I just want to say that this thoughts I just want to say that this problem has a lot of different problem has a lot of different problem has a lot of different applications for example right now you applications for example right now you applications for example right now you just have to determine if this set of just have to determine if this set of just have to determine if this set of parentheses are valid then there can be parentheses are valid then there can be parentheses are valid then there can be an extension that you have inserted all an extension that you have inserted all an extension that you have inserted all the variables and some operators as well the variables and some operators as well the variables and some operators as well then how do you determine if it is a then how do you determine if it is a then how do you determine if it is a valid string going forward someone can valid string going forward someone can valid string going forward someone can ask you okay what is the maximum depth ask you okay what is the maximum depth ask you okay what is the maximum depth of the nesting of the parenthesis that of the nesting of the parenthesis that of the nesting of the parenthesis that you can find similarly you can also be you can find similarly you can also be you can find similarly you can also be asked that okay what is the minimum asked that okay what is the minimum asked that okay what is the minimum number of parentheses that you have to number of parentheses that you have to number of parentheses that you have to remove to make this a valid parentheses remove to make this a valid parentheses remove to make this a valid parentheses string so all of these problems are string so all of these problems are string so all of these problems are related and they all take the help of related and they all take the help of related and they all take the help of the stack data structure so let me know the stack data structure so let me know the stack data structure so let me know what all such problems you come across what all such problems you come across what all such problems you come across also let me know what problems have you also let me know what problems have you also let me know what problems have you found while going throughout the video found while going throughout the video found while going throughout the video tell me everything in the comment tell me everything in the comment tell me everything in the comment section below and it will be helpful for section below and it will be helpful for section below and it will be helpful for anyone else also who is watching the anyone else also who is watching the anyone else also who is watching the video as a reminder if you found this video as a reminder if you found this video as a reminder if you found this video helpful please do consider video helpful please do consider video helpful please do consider subscribing to my channel and share this subscribing to my channel and share this subscribing to my channel and share this video with your friends also a huge video with your friends also a huge video with your friends also a huge shout out to all the members who support shout out to all the members who support shout out to all the members who support my channel this really keeps me going my channel this really keeps me going my channel this really keeps me going also I want to give you a quick update also I want to give you a quick update also I want to give you a quick update as I will be releasing my playlist on as I will be releasing my playlist on as I will be releasing my playlist on all the introductory concept of graphs all the introductory concept of graphs all the introductory concept of graphs so stay tuned and until next time",
+  "segments": [
+    {
+      "start": 2.11,
+      "duration": 0,
+      "text": "to determine if a given set of"
+    },
+    {
+      "start": 2.12,
+      "duration": 0,
+      "text": "to determine if a given set of parentheses is valid this is a very"
+    },
+    {
+      "start": 4.749,
+      "duration": 0,
+      "text": "parentheses is valid this is a very"
+    },
+    {
+      "start": 4.759,
+      "duration": 0,
+      "text": "parentheses is valid this is a very basic problem but at the same time it is"
+    },
+    {
+      "start": 7.71,
+      "duration": 0,
+      "text": "basic problem but at the same time it is"
+    },
+    {
+      "start": 7.72,
+      "duration": 0,
+      "text": "basic problem but at the same time it is very very important because it has a lot"
+    },
+    {
+      "start": 10.99,
+      "duration": 0,
+      "text": "very very important because it has a lot"
+    },
+    {
+      "start": 11.0,
+      "duration": 0,
+      "text": "very very important because it has a lot of different applications and it is"
+    },
+    {
+      "start": 12.99,
+      "duration": 0,
+      "text": "of different applications and it is"
+    },
+    {
+      "start": 13.0,
+      "duration": 0,
+      "text": "of different applications and it is asked in a lot of different ways the"
+    },
+    {
+      "start": 15.07,
+      "duration": 0,
+      "text": "asked in a lot of different ways the"
+    },
+    {
+      "start": 15.08,
+      "duration": 0,
+      "text": "asked in a lot of different ways the underlying concept however Remains the"
+    },
+    {
+      "start": 16.71,
+      "duration": 0,
+      "text": "underlying concept however Remains the"
+    },
+    {
+      "start": 16.72,
+      "duration": 0,
+      "text": "underlying concept however Remains the Same One such sample problem is"
+    },
+    {
+      "start": 18.91,
+      "duration": 0,
+      "text": "Same One such sample problem is"
+    },
+    {
+      "start": 18.92,
+      "duration": 0,
+      "text": "Same One such sample problem is available on lead code so let's see what"
+    },
+    {
+      "start": 21.07,
+      "duration": 0,
+      "text": "available on lead code so let's see what"
+    },
+    {
+      "start": 21.08,
+      "duration": 0,
+      "text": "available on lead code so let's see what we can do about it Hello friends welcome"
+    },
+    {
+      "start": 23.15,
+      "duration": 0,
+      "text": "we can do about it Hello friends welcome"
+    },
+    {
+      "start": 23.16,
+      "duration": 0,
+      "text": "we can do about it Hello friends welcome back to my Channel first I will explain"
+    },
+    {
+      "start": 25.509,
+      "duration": 0,
+      "text": "back to my Channel first I will explain"
+    },
+    {
+      "start": 25.519,
+      "duration": 0,
+      "text": "back to my Channel first I will explain you the problem statement and we will"
+    },
+    {
+      "start": 27.109,
+      "duration": 0,
+      "text": "you the problem statement and we will"
+    },
+    {
+      "start": 27.119,
+      "duration": 0,
+      "text": "you the problem statement and we will look at some sample test cases going"
+    },
+    {
+      "start": 29.07,
+      "duration": 0,
+      "text": "look at some sample test cases going"
+    },
+    {
+      "start": 29.08,
+      "duration": 0,
+      "text": "look at some sample test cases going forward I want to quickly go over what"
+    },
+    {
+      "start": 31.109,
+      "duration": 0,
+      "text": "forward I want to quickly go over what"
+    },
+    {
+      "start": 31.119,
+      "duration": 0,
+      "text": "forward I want to quickly go over what do you actually mean by valid"
+    },
+    {
+      "start": 32.549,
+      "duration": 0,
+      "text": "do you actually mean by valid"
+    },
+    {
+      "start": 32.559,
+      "duration": 0,
+      "text": "do you actually mean by valid parenthesis and then we will try to"
+    },
+    {
+      "start": 34.91,
+      "duration": 0,
+      "text": "parenthesis and then we will try to"
+    },
+    {
+      "start": 34.92,
+      "duration": 0,
+      "text": "parenthesis and then we will try to approach the problem gradually we will"
+    },
+    {
+      "start": 37.03,
+      "duration": 0,
+      "text": "approach the problem gradually we will"
+    },
+    {
+      "start": 37.04,
+      "duration": 0,
+      "text": "approach the problem gradually we will take the help of a stack data structure"
+    },
+    {
+      "start": 38.95,
+      "duration": 0,
+      "text": "take the help of a stack data structure"
+    },
+    {
+      "start": 38.96,
+      "duration": 0,
+      "text": "take the help of a stack data structure and then arrive at an efficient solution"
+    },
+    {
+      "start": 41.51,
+      "duration": 0,
+      "text": "and then arrive at an efficient solution"
+    },
+    {
+      "start": 41.52,
+      "duration": 0,
+      "text": "and then arrive at an efficient solution as usual we will also do a dry run off"
+    },
+    {
+      "start": 43.35,
+      "duration": 0,
+      "text": "as usual we will also do a dry run off"
+    },
+    {
+      "start": 43.36,
+      "duration": 0,
+      "text": "as usual we will also do a dry run off the code so that you can understand and"
+    },
+    {
+      "start": 44.869,
+      "duration": 0,
+      "text": "the code so that you can understand and"
+    },
+    {
+      "start": 44.879,
+      "duration": 0,
+      "text": "the code so that you can understand and visualize how all of this is actually"
+    },
+    {
+      "start": 46.31,
+      "duration": 0,
+      "text": "visualize how all of this is actually"
+    },
+    {
+      "start": 46.32,
+      "duration": 0,
+      "text": "visualize how all of this is actually working in action without further Ado"
+    },
+    {
+      "start": 48.47,
+      "duration": 0,
+      "text": "working in action without further Ado"
+    },
+    {
+      "start": 48.48,
+      "duration": 0,
+      "text": "working in action without further Ado let's get"
+    },
+    {
+      "start": 49.68,
+      "duration": 0,
+      "text": "let's get"
+    },
+    {
+      "start": 49.69,
+      "duration": 0,
+      "text": "let's get [Music]"
+    },
+    {
+      "start": 51.63,
+      "duration": 0,
+      "text": "[Music]"
+    },
+    {
+      "start": 51.64,
+      "duration": 0,
+      "text": "[Music] started first of all let us try to make"
+    },
+    {
+      "start": 54.27,
+      "duration": 0,
+      "text": "started first of all let us try to make"
+    },
+    {
+      "start": 54.28,
+      "duration": 0,
+      "text": "started first of all let us try to make sure that we're understanding the"
+    },
+    {
+      "start": 55.709,
+      "duration": 0,
+      "text": "sure that we're understanding the"
+    },
+    {
+      "start": 55.719,
+      "duration": 0,
+      "text": "sure that we're understanding the problem statement correctly in this"
+    },
+    {
+      "start": 57.59,
+      "duration": 0,
+      "text": "problem statement correctly in this"
+    },
+    {
+      "start": 57.6,
+      "duration": 0,
+      "text": "problem statement correctly in this problem you are given a string that has"
+    },
+    {
+      "start": 60.11,
+      "duration": 0,
+      "text": "problem you are given a string that has"
+    },
+    {
+      "start": 60.12,
+      "duration": 0,
+      "text": "problem you are given a string that has both the opening and closing brackets of"
+    },
+    {
+      "start": 62.509,
+      "duration": 0,
+      "text": "both the opening and closing brackets of"
+    },
+    {
+      "start": 62.519,
+      "duration": 0,
+      "text": "both the opening and closing brackets of all the different types so you have"
+    },
+    {
+      "start": 64.71,
+      "duration": 0,
+      "text": "all the different types so you have"
+    },
+    {
+      "start": 64.72,
+      "duration": 0,
+      "text": "all the different types so you have curly braces you have the normal"
+    },
+    {
+      "start": 66.27,
+      "duration": 0,
+      "text": "curly braces you have the normal"
+    },
+    {
+      "start": 66.28,
+      "duration": 0,
+      "text": "curly braces you have the normal brackets and you have the square"
+    },
+    {
+      "start": 67.63,
+      "duration": 0,
+      "text": "brackets and you have the square"
+    },
+    {
+      "start": 67.64,
+      "duration": 0,
+      "text": "brackets and you have the square brackets as well correct and now you"
+    },
+    {
+      "start": 70.55,
+      "duration": 0,
+      "text": "brackets as well correct and now you"
+    },
+    {
+      "start": 70.56,
+      "duration": 0,
+      "text": "brackets as well correct and now you have to determine which of these strings"
+    },
+    {
+      "start": 72.71000000000001,
+      "duration": 0,
+      "text": "have to determine which of these strings"
+    },
+    {
+      "start": 72.72,
+      "duration": 0,
+      "text": "have to determine which of these strings are valid so when it comes to valid"
+    },
+    {
+      "start": 75.95,
+      "duration": 0,
+      "text": "are valid so when it comes to valid"
+    },
+    {
+      "start": 75.96000000000001,
+      "duration": 0,
+      "text": "are valid so when it comes to valid parenthesis what is the rule that you"
+    },
+    {
+      "start": 77.91,
+      "duration": 0,
+      "text": "parenthesis what is the rule that you"
+    },
+    {
+      "start": 77.92,
+      "duration": 0,
+      "text": "parenthesis what is the rule that you should know the Only Rule that you"
+    },
+    {
+      "start": 80.03,
+      "duration": 0,
+      "text": "should know the Only Rule that you"
+    },
+    {
+      "start": 80.03999999999999,
+      "duration": 0,
+      "text": "should know the Only Rule that you should know is that if you are opening a"
+    },
+    {
+      "start": 82.87,
+      "duration": 0,
+      "text": "should know is that if you are opening a"
+    },
+    {
+      "start": 82.88,
+      "duration": 0,
+      "text": "should know is that if you are opening a certain kind of parentheses then you"
+    },
+    {
+      "start": 85.67,
+      "duration": 0,
+      "text": "certain kind of parentheses then you"
+    },
+    {
+      "start": 85.68,
+      "duration": 0,
+      "text": "certain kind of parentheses then you have to close it as well and you have to"
+    },
+    {
+      "start": 89.23,
+      "duration": 0,
+      "text": "have to close it as well and you have to"
+    },
+    {
+      "start": 89.24,
+      "duration": 0,
+      "text": "have to close it as well and you have to close all of these brackets in the same"
+    },
+    {
+      "start": 92.03,
+      "duration": 0,
+      "text": "close all of these brackets in the same"
+    },
+    {
+      "start": 92.03999999999999,
+      "duration": 0,
+      "text": "close all of these brackets in the same order in which you are opening them so"
+    },
+    {
+      "start": 94.91,
+      "duration": 0,
+      "text": "order in which you are opening them so"
+    },
+    {
+      "start": 94.92,
+      "duration": 0,
+      "text": "order in which you are opening them so if you're opening the normal brackets"
+    },
+    {
+      "start": 97.149,
+      "duration": 0,
+      "text": "if you're opening the normal brackets"
+    },
+    {
+      "start": 97.15899999999999,
+      "duration": 0,
+      "text": "if you're opening the normal brackets first then you have to close them first"
+    },
+    {
+      "start": 99.789,
+      "duration": 0,
+      "text": "first then you have to close them first"
+    },
+    {
+      "start": 99.799,
+      "duration": 0,
+      "text": "first then you have to close them first as well in the second example if you are"
+    },
+    {
+      "start": 102.67,
+      "duration": 0,
+      "text": "as well in the second example if you are"
+    },
+    {
+      "start": 102.68,
+      "duration": 0,
+      "text": "as well in the second example if you are opening the square brackets first then"
+    },
+    {
+      "start": 104.709,
+      "duration": 0,
+      "text": "opening the square brackets first then"
+    },
+    {
+      "start": 104.719,
+      "duration": 0,
+      "text": "opening the square brackets first then you open the curly brackets first then"
+    },
+    {
+      "start": 107.59,
+      "duration": 0,
+      "text": "you open the curly brackets first then"
+    },
+    {
+      "start": 107.6,
+      "duration": 0,
+      "text": "you open the curly brackets first then first of all you have to close the curly"
+    },
+    {
+      "start": 109.709,
+      "duration": 0,
+      "text": "first of all you have to close the curly"
+    },
+    {
+      "start": 109.719,
+      "duration": 0,
+      "text": "first of all you have to close the curly brackets and only then you can close the"
+    },
+    {
+      "start": 111.99000000000001,
+      "duration": 0,
+      "text": "brackets and only then you can close the"
+    },
+    {
+      "start": 112.0,
+      "duration": 0,
+      "text": "brackets and only then you can close the square brackets so that is what a valid"
+    },
+    {
+      "start": 115.35,
+      "duration": 0,
+      "text": "square brackets so that is what a valid"
+    },
+    {
+      "start": 115.36,
+      "duration": 0,
+      "text": "square brackets so that is what a valid parenthesis actually mean so in this"
+    },
+    {
+      "start": 118.63,
+      "duration": 0,
+      "text": "parenthesis actually mean so in this"
+    },
+    {
+      "start": 118.64,
+      "duration": 0,
+      "text": "parenthesis actually mean so in this problem let us say you have these sample"
+    },
+    {
+      "start": 120.83,
+      "duration": 0,
+      "text": "problem let us say you have these sample"
+    },
+    {
+      "start": 120.84,
+      "duration": 0,
+      "text": "problem let us say you have these sample test cases for the first test case you"
+    },
+    {
+      "start": 123.19,
+      "duration": 0,
+      "text": "test cases for the first test case you"
+    },
+    {
+      "start": 123.2,
+      "duration": 0,
+      "text": "test cases for the first test case you can see that we open a normal bracket"
+    },
+    {
+      "start": 124.99,
+      "duration": 0,
+      "text": "can see that we open a normal bracket"
+    },
+    {
+      "start": 125.0,
+      "duration": 0,
+      "text": "can see that we open a normal bracket and we close it so I can say that for"
+    },
+    {
+      "start": 127.709,
+      "duration": 0,
+      "text": "and we close it so I can say that for"
+    },
+    {
+      "start": 127.719,
+      "duration": 0,
+      "text": "and we close it so I can say that for the first test case this string is valid"
+    },
+    {
+      "start": 129.99,
+      "duration": 0,
+      "text": "the first test case this string is valid"
+    },
+    {
+      "start": 130.0,
+      "duration": 0,
+      "text": "the first test case this string is valid and I will return a true correct if you"
+    },
+    {
+      "start": 132.75,
+      "duration": 0,
+      "text": "and I will return a true correct if you"
+    },
+    {
+      "start": 132.76,
+      "duration": 0,
+      "text": "and I will return a true correct if you look at the second test case now I open"
+    },
+    {
+      "start": 134.99,
+      "duration": 0,
+      "text": "look at the second test case now I open"
+    },
+    {
+      "start": 135.0,
+      "duration": 0,
+      "text": "look at the second test case now I open a square bracket first and then I open a"
+    },
+    {
+      "start": 137.35,
+      "duration": 0,
+      "text": "a square bracket first and then I open a"
+    },
+    {
+      "start": 137.36,
+      "duration": 0,
+      "text": "a square bracket first and then I open a curly bracket after that if you check I"
+    },
+    {
+      "start": 140.43,
+      "duration": 0,
+      "text": "curly bracket after that if you check I"
+    },
+    {
+      "start": 140.44,
+      "duration": 0,
+      "text": "curly bracket after that if you check I close my curly bracket as well so so far"
+    },
+    {
+      "start": 143.15,
+      "duration": 0,
+      "text": "close my curly bracket as well so so far"
+    },
+    {
+      "start": 143.16,
+      "duration": 0,
+      "text": "close my curly bracket as well so so far so good move ahead now I open a normal"
+    },
+    {
+      "start": 146.35,
+      "duration": 0,
+      "text": "so good move ahead now I open a normal"
+    },
+    {
+      "start": 146.36,
+      "duration": 0,
+      "text": "so good move ahead now I open a normal parenthesis and then I close it as well"
+    },
+    {
+      "start": 149.11,
+      "duration": 0,
+      "text": "parenthesis and then I close it as well"
+    },
+    {
+      "start": 149.12,
+      "duration": 0,
+      "text": "parenthesis and then I close it as well so this is is also valid and now what"
+    },
+    {
+      "start": 151.75,
+      "duration": 0,
+      "text": "so this is is also valid and now what"
+    },
+    {
+      "start": 151.76,
+      "duration": 0,
+      "text": "so this is is also valid and now what are you left with you are left with one"
+    },
+    {
+      "start": 154.07,
+      "duration": 0,
+      "text": "are you left with you are left with one"
+    },
+    {
+      "start": 154.07999999999998,
+      "duration": 0,
+      "text": "are you left with you are left with one more square bracket and you close it so"
+    },
+    {
+      "start": 156.869,
+      "duration": 0,
+      "text": "more square bracket and you close it so"
+    },
+    {
+      "start": 156.879,
+      "duration": 0,
+      "text": "more square bracket and you close it so this string is also valid so once again"
+    },
+    {
+      "start": 159.149,
+      "duration": 0,
+      "text": "this string is also valid so once again"
+    },
+    {
+      "start": 159.159,
+      "duration": 0,
+      "text": "this string is also valid so once again you return a true for the third test"
+    },
+    {
+      "start": 161.71,
+      "duration": 0,
+      "text": "you return a true for the third test"
+    },
+    {
+      "start": 161.72,
+      "duration": 0,
+      "text": "you return a true for the third test case what do you do you open a normal"
+    },
+    {
+      "start": 164.07,
+      "duration": 0,
+      "text": "case what do you do you open a normal"
+    },
+    {
+      "start": 164.07999999999998,
+      "duration": 0,
+      "text": "case what do you do you open a normal bracket first and now before you can"
+    },
+    {
+      "start": 167.07,
+      "duration": 0,
+      "text": "bracket first and now before you can"
+    },
+    {
+      "start": 167.07999999999998,
+      "duration": 0,
+      "text": "bracket first and now before you can close any other bracket first of all you"
+    },
+    {
+      "start": 169.43,
+      "duration": 0,
+      "text": "close any other bracket first of all you"
+    },
+    {
+      "start": 169.44,
+      "duration": 0,
+      "text": "close any other bracket first of all you have to close this one but what are we"
+    },
+    {
+      "start": 171.82999999999998,
+      "duration": 0,
+      "text": "have to close this one but what are we"
+    },
+    {
+      "start": 171.84,
+      "duration": 0,
+      "text": "have to close this one but what are we doing over here we close a square"
+    },
+    {
+      "start": 173.99,
+      "duration": 0,
+      "text": "doing over here we close a square"
+    },
+    {
+      "start": 174.0,
+      "duration": 0,
+      "text": "doing over here we close a square bracket first and this is not valid so"
+    },
+    {
+      "start": 177.39,
+      "duration": 0,
+      "text": "bracket first and this is not valid so"
+    },
+    {
+      "start": 177.4,
+      "duration": 0,
+      "text": "bracket first and this is not valid so for this particular test case you need"
+    },
+    {
+      "start": 178.99,
+      "duration": 0,
+      "text": "for this particular test case you need"
+    },
+    {
+      "start": 179.0,
+      "duration": 0,
+      "text": "for this particular test case you need to return false as your answer so if you"
+    },
+    {
+      "start": 181.79,
+      "duration": 0,
+      "text": "to return false as your answer so if you"
+    },
+    {
+      "start": 181.8,
+      "duration": 0,
+      "text": "to return false as your answer so if you feel that the problem treatment is now"
+    },
+    {
+      "start": 183.55,
+      "duration": 0,
+      "text": "feel that the problem treatment is now"
+    },
+    {
+      "start": 183.56,
+      "duration": 0,
+      "text": "feel that the problem treatment is now even clear to you feel free to first try"
+    },
+    {
+      "start": 185.35,
+      "duration": 0,
+      "text": "even clear to you feel free to first try"
+    },
+    {
+      "start": 185.36,
+      "duration": 0,
+      "text": "even clear to you feel free to first try it out otherwise let us dive into the"
+    },
+    {
+      "start": 187.55,
+      "duration": 0,
+      "text": "it out otherwise let us dive into the"
+    },
+    {
+      "start": 187.56,
+      "duration": 0,
+      "text": "it out otherwise let us dive into the solution before you start working out a"
+    },
+    {
+      "start": 189.91,
+      "duration": 0,
+      "text": "solution before you start working out a"
+    },
+    {
+      "start": 189.92,
+      "duration": 0,
+      "text": "solution before you start working out a solution you must first try to"
+    },
+    {
+      "start": 192.07,
+      "duration": 0,
+      "text": "solution you must first try to"
+    },
+    {
+      "start": 192.08,
+      "duration": 0,
+      "text": "solution you must first try to understand why these problems are"
+    },
+    {
+      "start": 193.949,
+      "duration": 0,
+      "text": "understand why these problems are"
+    },
+    {
+      "start": 193.959,
+      "duration": 0,
+      "text": "understand why these problems are important and what are its applications"
+    },
+    {
+      "start": 197.03,
+      "duration": 0,
+      "text": "important and what are its applications"
+    },
+    {
+      "start": 197.04,
+      "duration": 0,
+      "text": "important and what are its applications for example you might have seen these"
+    },
+    {
+      "start": 199.27,
+      "duration": 0,
+      "text": "for example you might have seen these"
+    },
+    {
+      "start": 199.28,
+      "duration": 0,
+      "text": "for example you might have seen these kind of equations right and if I ask you"
+    },
+    {
+      "start": 202.63,
+      "duration": 0,
+      "text": "kind of equations right and if I ask you"
+    },
+    {
+      "start": 202.64,
+      "duration": 0,
+      "text": "kind of equations right and if I ask you that go ahead and solve it how do you"
+    },
+    {
+      "start": 204.75,
+      "duration": 0,
+      "text": "that go ahead and solve it how do you"
+    },
+    {
+      "start": 204.76,
+      "duration": 0,
+      "text": "that go ahead and solve it how do you approach this you do not just jump on it"
+    },
+    {
+      "start": 206.91,
+      "duration": 0,
+      "text": "approach this you do not just jump on it"
+    },
+    {
+      "start": 206.92000000000002,
+      "duration": 0,
+      "text": "approach this you do not just jump on it right you will try to analyze this"
+    },
+    {
+      "start": 209.11,
+      "duration": 0,
+      "text": "right you will try to analyze this"
+    },
+    {
+      "start": 209.12,
+      "duration": 0,
+      "text": "right you will try to analyze this string and then determine that hey this"
+    },
+    {
+      "start": 211.869,
+      "duration": 0,
+      "text": "string and then determine that hey this"
+    },
+    {
+      "start": 211.879,
+      "duration": 0,
+      "text": "string and then determine that hey this is an inner bracket and that is what I"
+    },
+    {
+      "start": 214.55,
+      "duration": 0,
+      "text": "is an inner bracket and that is what I"
+    },
+    {
+      "start": 214.56,
+      "duration": 0,
+      "text": "is an inner bracket and that is what I have to solve First Once I solve this"
+    },
+    {
+      "start": 217.82999999999998,
+      "duration": 0,
+      "text": "have to solve First Once I solve this"
+    },
+    {
+      "start": 217.84,
+      "duration": 0,
+      "text": "have to solve First Once I solve this then I will look at some other bracket"
+    },
+    {
+      "start": 219.82999999999998,
+      "duration": 0,
+      "text": "then I will look at some other bracket"
+    },
+    {
+      "start": 219.84,
+      "duration": 0,
+      "text": "then I will look at some other bracket and then I will start looking at all of"
+    },
+    {
+      "start": 221.789,
+      "duration": 0,
+      "text": "and then I will start looking at all of"
+    },
+    {
+      "start": 221.799,
+      "duration": 0,
+      "text": "and then I will start looking at all of these outer brackets as well so this is"
+    },
+    {
+      "start": 224.67000000000002,
+      "duration": 0,
+      "text": "these outer brackets as well so this is"
+    },
+    {
+      "start": 224.68,
+      "duration": 0,
+      "text": "these outer brackets as well so this is why valid parentheses are very important"
+    },
+    {
+      "start": 227.82999999999998,
+      "duration": 0,
+      "text": "why valid parentheses are very important"
+    },
+    {
+      "start": 227.84,
+      "duration": 0,
+      "text": "why valid parentheses are very important they tell you the order in which you"
+    },
+    {
+      "start": 230.11,
+      "duration": 0,
+      "text": "they tell you the order in which you"
+    },
+    {
+      "start": 230.12,
+      "duration": 0,
+      "text": "they tell you the order in which you have to go about solving your problem if"
+    },
+    {
+      "start": 232.71,
+      "duration": 0,
+      "text": "have to go about solving your problem if"
+    },
+    {
+      "start": 232.72,
+      "duration": 0,
+      "text": "have to go about solving your problem if this string was invalid let us say"
+    },
+    {
+      "start": 234.75,
+      "duration": 0,
+      "text": "this string was invalid let us say"
+    },
+    {
+      "start": 234.76,
+      "duration": 0,
+      "text": "this string was invalid let us say instead of this string you had a curly"
+    },
+    {
+      "start": 236.99,
+      "duration": 0,
+      "text": "instead of this string you had a curly"
+    },
+    {
+      "start": 237.0,
+      "duration": 0,
+      "text": "instead of this string you had a curly braces over here right then how do you"
+    },
+    {
+      "start": 239.71,
+      "duration": 0,
+      "text": "braces over here right then how do you"
+    },
+    {
+      "start": 239.72,
+      "duration": 0,
+      "text": "braces over here right then how do you you solve this problem it is not"
+    },
+    {
+      "start": 241.47,
+      "duration": 0,
+      "text": "you solve this problem it is not"
+    },
+    {
+      "start": 241.48,
+      "duration": 0,
+      "text": "you solve this problem it is not possible Right This is not telling you"
+    },
+    {
+      "start": 243.949,
+      "duration": 0,
+      "text": "possible Right This is not telling you"
+    },
+    {
+      "start": 243.959,
+      "duration": 0,
+      "text": "possible Right This is not telling you anything so that is why these problems"
+    },
+    {
+      "start": 246.869,
+      "duration": 0,
+      "text": "anything so that is why these problems"
+    },
+    {
+      "start": 246.879,
+      "duration": 0,
+      "text": "anything so that is why these problems are really important and you will find"
+    },
+    {
+      "start": 249.03,
+      "duration": 0,
+      "text": "are really important and you will find"
+    },
+    {
+      "start": 249.04,
+      "duration": 0,
+      "text": "are really important and you will find them in a lot of interviews basically"
+    },
+    {
+      "start": 251.789,
+      "duration": 0,
+      "text": "them in a lot of interviews basically"
+    },
+    {
+      "start": 251.799,
+      "duration": 0,
+      "text": "them in a lot of interviews basically what you can now do is you can get rid"
+    },
+    {
+      "start": 253.949,
+      "duration": 0,
+      "text": "what you can now do is you can get rid"
+    },
+    {
+      "start": 253.959,
+      "duration": 0,
+      "text": "what you can now do is you can get rid of all of these variables and all of"
+    },
+    {
+      "start": 255.91,
+      "duration": 0,
+      "text": "of all of these variables and all of"
+    },
+    {
+      "start": 255.92,
+      "duration": 0,
+      "text": "of all of these variables and all of these operators so ultimately your"
+    },
+    {
+      "start": 259.15,
+      "duration": 0,
+      "text": "these operators so ultimately your"
+    },
+    {
+      "start": 259.16,
+      "duration": 0,
+      "text": "these operators so ultimately your equation translates to a string like"
+    },
+    {
+      "start": 261.39,
+      "duration": 0,
+      "text": "equation translates to a string like"
+    },
+    {
+      "start": 261.4,
+      "duration": 0,
+      "text": "equation translates to a string like this and you just have to determine if"
+    },
+    {
+      "start": 264.15,
+      "duration": 0,
+      "text": "this and you just have to determine if"
+    },
+    {
+      "start": 264.16,
+      "duration": 0,
+      "text": "this and you just have to determine if this string has valid parentheses or not"
+    },
+    {
+      "start": 266.79,
+      "duration": 0,
+      "text": "this string has valid parentheses or not"
+    },
+    {
+      "start": 266.8,
+      "duration": 0,
+      "text": "this string has valid parentheses or not if you try to approach this problem in a"
+    },
+    {
+      "start": 268.71,
+      "duration": 0,
+      "text": "if you try to approach this problem in a"
+    },
+    {
+      "start": 268.72,
+      "duration": 0,
+      "text": "if you try to approach this problem in a Brute Force way how would you go about"
+    },
+    {
+      "start": 270.83,
+      "duration": 0,
+      "text": "Brute Force way how would you go about"
+    },
+    {
+      "start": 270.84,
+      "duration": 0,
+      "text": "Brute Force way how would you go about it you would Traverse this string and"
+    },
+    {
+      "start": 274.189,
+      "duration": 0,
+      "text": "it you would Traverse this string and"
+    },
+    {
+      "start": 274.199,
+      "duration": 0,
+      "text": "it you would Traverse this string and then you will try to solve this"
+    },
+    {
+      "start": 275.83,
+      "duration": 0,
+      "text": "then you will try to solve this"
+    },
+    {
+      "start": 275.84000000000003,
+      "duration": 0,
+      "text": "then you will try to solve this innermost bracket first so what I'm"
+    },
+    {
+      "start": 278.27,
+      "duration": 0,
+      "text": "innermost bracket first so what I'm"
+    },
+    {
+      "start": 278.28,
+      "duration": 0,
+      "text": "innermost bracket first so what I'm doing is I'm traversing the string and I"
+    },
+    {
+      "start": 281.27,
+      "duration": 0,
+      "text": "doing is I'm traversing the string and I"
+    },
+    {
+      "start": 281.28,
+      "duration": 0,
+      "text": "doing is I'm traversing the string and I get all of these opening brackets right"
+    },
+    {
+      "start": 284.189,
+      "duration": 0,
+      "text": "get all of these opening brackets right"
+    },
+    {
+      "start": 284.199,
+      "duration": 0,
+      "text": "get all of these opening brackets right next if you move ahead you see a closing"
+    },
+    {
+      "start": 286.31,
+      "duration": 0,
+      "text": "next if you move ahead you see a closing"
+    },
+    {
+      "start": 286.32,
+      "duration": 0,
+      "text": "next if you move ahead you see a closing bracket over here right and now you go"
+    },
+    {
+      "start": 289.51,
+      "duration": 0,
+      "text": "bracket over here right and now you go"
+    },
+    {
+      "start": 289.52,
+      "duration": 0,
+      "text": "bracket over here right and now you go back and check hey where did I find the"
+    },
+    {
+      "start": 291.59000000000003,
+      "duration": 0,
+      "text": "back and check hey where did I find the"
+    },
+    {
+      "start": 291.6,
+      "duration": 0,
+      "text": "back and check hey where did I find the opening bracket you found it over here"
+    },
+    {
+      "start": 293.95,
+      "duration": 0,
+      "text": "opening bracket you found it over here"
+    },
+    {
+      "start": 293.96,
+      "duration": 0,
+      "text": "opening bracket you found it over here so you know that okay this is the"
+    },
+    {
+      "start": 296.629,
+      "duration": 0,
+      "text": "so you know that okay this is the"
+    },
+    {
+      "start": 296.639,
+      "duration": 0,
+      "text": "so you know that okay this is the portion that I have to solve so for a"
+    },
+    {
+      "start": 299.51,
+      "duration": 0,
+      "text": "portion that I have to solve so for a"
+    },
+    {
+      "start": 299.52,
+      "duration": 0,
+      "text": "portion that I have to solve so for a root Force approach you will start to"
+    },
+    {
+      "start": 301.59,
+      "duration": 0,
+      "text": "root Force approach you will start to"
+    },
+    {
+      "start": 301.6,
+      "duration": 0,
+      "text": "root Force approach you will start to move from the front until you get a"
+    },
+    {
+      "start": 303.43,
+      "duration": 0,
+      "text": "move from the front until you get a"
+    },
+    {
+      "start": 303.44,
+      "duration": 0,
+      "text": "move from the front until you get a closing bracket as soon as you get a"
+    },
+    {
+      "start": 305.59,
+      "duration": 0,
+      "text": "closing bracket as soon as you get a"
+    },
+    {
+      "start": 305.6,
+      "duration": 0,
+      "text": "closing bracket as soon as you get a closing bracket you move backward and"
+    },
+    {
+      "start": 307.99,
+      "duration": 0,
+      "text": "closing bracket you move backward and"
+    },
+    {
+      "start": 308.0,
+      "duration": 0,
+      "text": "closing bracket you move backward and try to find the opening bracket you"
+    },
+    {
+      "start": 310.029,
+      "duration": 0,
+      "text": "try to find the opening bracket you"
+    },
+    {
+      "start": 310.039,
+      "duration": 0,
+      "text": "try to find the opening bracket you found this pair right so you will remove"
+    },
+    {
+      "start": 312.79,
+      "duration": 0,
+      "text": "found this pair right so you will remove"
+    },
+    {
+      "start": 312.8,
+      "duration": 0,
+      "text": "found this pair right so you will remove it from your string and now your problem"
+    },
+    {
+      "start": 315.87,
+      "duration": 0,
+      "text": "it from your string and now your problem"
+    },
+    {
+      "start": 315.88,
+      "duration": 0,
+      "text": "it from your string and now your problem becomes this you got rid of one set of"
+    },
+    {
+      "start": 318.87,
+      "duration": 0,
+      "text": "becomes this you got rid of one set of"
+    },
+    {
+      "start": 318.88,
+      "duration": 0,
+      "text": "becomes this you got rid of one set of brackets once again you will do the same"
+    },
+    {
+      "start": 320.99,
+      "duration": 0,
+      "text": "brackets once again you will do the same"
+    },
+    {
+      "start": 321.0,
+      "duration": 0,
+      "text": "brackets once again you will do the same approach right you will start to look"
+    },
+    {
+      "start": 322.749,
+      "duration": 0,
+      "text": "approach right you will start to look"
+    },
+    {
+      "start": 322.759,
+      "duration": 0,
+      "text": "approach right you will start to look ahead and then you will find a closing"
+    },
+    {
+      "start": 325.07,
+      "duration": 0,
+      "text": "ahead and then you will find a closing"
+    },
+    {
+      "start": 325.08,
+      "duration": 0,
+      "text": "ahead and then you will find a closing bracket once again you go back to see"
+    },
+    {
+      "start": 327.629,
+      "duration": 0,
+      "text": "bracket once again you go back to see"
+    },
+    {
+      "start": 327.639,
+      "duration": 0,
+      "text": "bracket once again you go back to see hey where is my opening bracket you"
+    },
+    {
+      "start": 329.67,
+      "duration": 0,
+      "text": "hey where is my opening bracket you"
+    },
+    {
+      "start": 329.68,
+      "duration": 0,
+      "text": "hey where is my opening bracket you found this and then once again you will"
+    },
+    {
+      "start": 331.71,
+      "duration": 0,
+      "text": "found this and then once again you will"
+    },
+    {
+      "start": 331.72,
+      "duration": 0,
+      "text": "found this and then once again you will eliminate this set of brackets so now"
+    },
+    {
+      "start": 334.59000000000003,
+      "duration": 0,
+      "text": "eliminate this set of brackets so now"
+    },
+    {
+      "start": 334.6,
+      "duration": 0,
+      "text": "eliminate this set of brackets so now you get this string you will keep on"
+    },
+    {
+      "start": 336.87,
+      "duration": 0,
+      "text": "you get this string you will keep on"
+    },
+    {
+      "start": 336.88,
+      "duration": 0,
+      "text": "you get this string you will keep on doing this ahead and ultimately if all"
+    },
+    {
+      "start": 339.27,
+      "duration": 0,
+      "text": "doing this ahead and ultimately if all"
+    },
+    {
+      "start": 339.28,
+      "duration": 0,
+      "text": "doing this ahead and ultimately if all brackets are gone yes the string was"
+    },
+    {
+      "start": 341.43,
+      "duration": 0,
+      "text": "brackets are gone yes the string was"
+    },
+    {
+      "start": 341.44,
+      "duration": 0,
+      "text": "brackets are gone yes the string was valid otherwise you will have one or the"
+    },
+    {
+      "start": 343.909,
+      "duration": 0,
+      "text": "valid otherwise you will have one or the"
+    },
+    {
+      "start": 343.919,
+      "duration": 0,
+      "text": "valid otherwise you will have one or the other dangling brackets and that is how"
+    },
+    {
+      "start": 345.99,
+      "duration": 0,
+      "text": "other dangling brackets and that is how"
+    },
+    {
+      "start": 346.0,
+      "duration": 0,
+      "text": "other dangling brackets and that is how you can say that hey this string is not"
+    },
+    {
+      "start": 348.15,
+      "duration": 0,
+      "text": "you can say that hey this string is not"
+    },
+    {
+      "start": 348.15999999999997,
+      "duration": 0,
+      "text": "you can say that hey this string is not valid so this is a Brute Force approach"
+    },
+    {
+      "start": 350.95,
+      "duration": 0,
+      "text": "valid so this is a Brute Force approach"
+    },
+    {
+      "start": 350.96,
+      "duration": 0,
+      "text": "valid so this is a Brute Force approach and it will work every time but you will"
+    },
+    {
+      "start": 353.43,
+      "duration": 0,
+      "text": "and it will work every time but you will"
+    },
+    {
+      "start": 353.44,
+      "duration": 0,
+      "text": "and it will work every time but you will end up taking a lot of time just to"
+    },
+    {
+      "start": 355.51,
+      "duration": 0,
+      "text": "end up taking a lot of time just to"
+    },
+    {
+      "start": 355.52,
+      "duration": 0,
+      "text": "end up taking a lot of time just to analyze your string again and again"
+    },
+    {
+      "start": 357.27,
+      "duration": 0,
+      "text": "analyze your string again and again"
+    },
+    {
+      "start": 357.28,
+      "duration": 0,
+      "text": "analyze your string again and again correct so definitely it can be done in"
+    },
+    {
+      "start": 360.35,
+      "duration": 0,
+      "text": "correct so definitely it can be done in"
+    },
+    {
+      "start": 360.36,
+      "duration": 0,
+      "text": "correct so definitely it can be done in a better way if you try to notice when"
+    },
+    {
+      "start": 363.67,
+      "duration": 0,
+      "text": "a better way if you try to notice when"
+    },
+    {
+      "start": 363.68,
+      "duration": 0,
+      "text": "a better way if you try to notice when you are traversing your string and as"
+    },
+    {
+      "start": 366.07,
+      "duration": 0,
+      "text": "you are traversing your string and as"
+    },
+    {
+      "start": 366.08,
+      "duration": 0,
+      "text": "you are traversing your string and as soon as you find a closing bracket what"
+    },
+    {
+      "start": 368.469,
+      "duration": 0,
+      "text": "soon as you find a closing bracket what"
+    },
+    {
+      "start": 368.479,
+      "duration": 0,
+      "text": "soon as you find a closing bracket what do you look for you look for the opening"
+    },
+    {
+      "start": 370.909,
+      "duration": 0,
+      "text": "do you look for you look for the opening"
+    },
+    {
+      "start": 370.919,
+      "duration": 0,
+      "text": "do you look for you look for the opening bracket right so you will look for the"
+    },
+    {
+      "start": 374.35,
+      "duration": 0,
+      "text": "bracket right so you will look for the"
+    },
+    {
+      "start": 374.36,
+      "duration": 0,
+      "text": "bracket right so you will look for the most recent bracket that you had"
+    },
+    {
+      "start": 376.71,
+      "duration": 0,
+      "text": "most recent bracket that you had"
+    },
+    {
+      "start": 376.72,
+      "duration": 0,
+      "text": "most recent bracket that you had encountered and that gives you a hint"
+    },
+    {
+      "start": 379.749,
+      "duration": 0,
+      "text": "encountered and that gives you a hint"
+    },
+    {
+      "start": 379.759,
+      "duration": 0,
+      "text": "encountered and that gives you a hint what does that mean it means the last"
+    },
+    {
+      "start": 382.029,
+      "duration": 0,
+      "text": "what does that mean it means the last"
+    },
+    {
+      "start": 382.039,
+      "duration": 0,
+      "text": "what does that mean it means the last character you just encountered that is"
+    },
+    {
+      "start": 384.35,
+      "duration": 0,
+      "text": "character you just encountered that is"
+    },
+    {
+      "start": 384.36,
+      "duration": 0,
+      "text": "character you just encountered that is last in first out and it gives you the"
+    },
+    {
+      "start": 387.43,
+      "duration": 0,
+      "text": "last in first out and it gives you the"
+    },
+    {
+      "start": 387.44,
+      "duration": 0,
+      "text": "last in first out and it gives you the hint of a stack data structure if you're"
+    },
+    {
+      "start": 389.87,
+      "duration": 0,
+      "text": "hint of a stack data structure if you're"
+    },
+    {
+      "start": 389.88,
+      "duration": 0,
+      "text": "hint of a stack data structure if you're new to stack data structures I would"
+    },
+    {
+      "start": 391.589,
+      "duration": 0,
+      "text": "new to stack data structures I would"
+    },
+    {
+      "start": 391.599,
+      "duration": 0,
+      "text": "new to stack data structures I would highly recommend you to pause this video"
+    },
+    {
+      "start": 393.469,
+      "duration": 0,
+      "text": "highly recommend you to pause this video"
+    },
+    {
+      "start": 393.479,
+      "duration": 0,
+      "text": "highly recommend you to pause this video and look at my introductory video on"
+    },
+    {
+      "start": 395.15,
+      "duration": 0,
+      "text": "and look at my introductory video on"
+    },
+    {
+      "start": 395.15999999999997,
+      "duration": 0,
+      "text": "and look at my introductory video on Stacks first but if you're aware with"
+    },
+    {
+      "start": 397.79,
+      "duration": 0,
+      "text": "Stacks first but if you're aware with"
+    },
+    {
+      "start": 397.8,
+      "duration": 0,
+      "text": "Stacks first but if you're aware with them let us move ahead and take"
+    },
+    {
+      "start": 399.71,
+      "duration": 0,
+      "text": "them let us move ahead and take"
+    },
+    {
+      "start": 399.72,
+      "duration": 0,
+      "text": "them let us move ahead and take advantage of the stack data structure to"
+    },
+    {
+      "start": 401.51,
+      "duration": 0,
+      "text": "advantage of the stack data structure to"
+    },
+    {
+      "start": 401.52,
+      "duration": 0,
+      "text": "advantage of the stack data structure to come up with a very efficient solution"
+    },
+    {
+      "start": 404.029,
+      "duration": 0,
+      "text": "come up with a very efficient solution"
+    },
+    {
+      "start": 404.039,
+      "duration": 0,
+      "text": "come up with a very efficient solution okay so now I have a stack data"
+    },
+    {
+      "start": 406.43,
+      "duration": 0,
+      "text": "okay so now I have a stack data"
+    },
+    {
+      "start": 406.44,
+      "duration": 0,
+      "text": "okay so now I have a stack data structure and I have the same string"
+    },
+    {
+      "start": 408.43,
+      "duration": 0,
+      "text": "structure and I have the same string"
+    },
+    {
+      "start": 408.44,
+      "duration": 0,
+      "text": "structure and I have the same string with me you have to determine if this"
+    },
+    {
+      "start": 410.87,
+      "duration": 0,
+      "text": "with me you have to determine if this"
+    },
+    {
+      "start": 410.88,
+      "duration": 0,
+      "text": "with me you have to determine if this string has valid parentheses or not one"
+    },
+    {
+      "start": 413.55,
+      "duration": 0,
+      "text": "string has valid parentheses or not one"
+    },
+    {
+      "start": 413.56,
+      "duration": 0,
+      "text": "string has valid parentheses or not one way to approach this problem will be"
+    },
+    {
+      "start": 415.629,
+      "duration": 0,
+      "text": "way to approach this problem will be"
+    },
+    {
+      "start": 415.639,
+      "duration": 0,
+      "text": "way to approach this problem will be that you start traversing the string"
+    },
+    {
+      "start": 417.51,
+      "duration": 0,
+      "text": "that you start traversing the string"
+    },
+    {
+      "start": 417.52,
+      "duration": 0,
+      "text": "that you start traversing the string from the beginning and what is the first"
+    },
+    {
+      "start": 420.67,
+      "duration": 0,
+      "text": "from the beginning and what is the first"
+    },
+    {
+      "start": 420.68,
+      "duration": 0,
+      "text": "from the beginning and what is the first character that you get you get an"
+    },
+    {
+      "start": 422.749,
+      "duration": 0,
+      "text": "character that you get you get an"
+    },
+    {
+      "start": 422.759,
+      "duration": 0,
+      "text": "character that you get you get an opening bracket right so if your string"
+    },
+    {
+      "start": 426.309,
+      "duration": 0,
+      "text": "opening bracket right so if your string"
+    },
+    {
+      "start": 426.319,
+      "duration": 0,
+      "text": "opening bracket right so if your string has to be valid and if you get a opening"
+    },
+    {
+      "start": 429.83,
+      "duration": 0,
+      "text": "has to be valid and if you get a opening"
+    },
+    {
+      "start": 429.84,
+      "duration": 0,
+      "text": "has to be valid and if you get a opening square bracket then definitely you will"
+    },
+    {
+      "start": 432.95,
+      "duration": 0,
+      "text": "square bracket then definitely you will"
+    },
+    {
+      "start": 432.96,
+      "duration": 0,
+      "text": "square bracket then definitely you will want a closing square bracket as well"
+    },
+    {
+      "start": 435.15,
+      "duration": 0,
+      "text": "want a closing square bracket as well"
+    },
+    {
+      "start": 435.16,
+      "duration": 0,
+      "text": "want a closing square bracket as well correct so what you do is as soon as you"
+    },
+    {
+      "start": 438.749,
+      "duration": 0,
+      "text": "correct so what you do is as soon as you"
+    },
+    {
+      "start": 438.759,
+      "duration": 0,
+      "text": "correct so what you do is as soon as you get a opening square bracket just add a"
+    },
+    {
+      "start": 442.07,
+      "duration": 0,
+      "text": "get a opening square bracket just add a"
+    },
+    {
+      "start": 442.08,
+      "duration": 0,
+      "text": "get a opening square bracket just add a closing square bracket to your stack and"
+    },
+    {
+      "start": 444.629,
+      "duration": 0,
+      "text": "closing square bracket to your stack and"
+    },
+    {
+      "start": 444.639,
+      "duration": 0,
+      "text": "closing square bracket to your stack and now move ahead now you get a opening"
+    },
+    {
+      "start": 447.43,
+      "duration": 0,
+      "text": "now move ahead now you get a opening"
+    },
+    {
+      "start": 447.44,
+      "duration": 0,
+      "text": "now move ahead now you get a opening curly bracket and if your string has to"
+    },
+    {
+      "start": 450.55,
+      "duration": 0,
+      "text": "curly bracket and if your string has to"
+    },
+    {
+      "start": 450.56,
+      "duration": 0,
+      "text": "curly bracket and if your string has to be valid then there should be one"
+    },
+    {
+      "start": 452.95,
+      "duration": 0,
+      "text": "be valid then there should be one"
+    },
+    {
+      "start": 452.96,
+      "duration": 0,
+      "text": "be valid then there should be one closing curly bracket as well correct so"
+    },
+    {
+      "start": 456.07,
+      "duration": 0,
+      "text": "closing curly bracket as well correct so"
+    },
+    {
+      "start": 456.08,
+      "duration": 0,
+      "text": "closing curly bracket as well correct so I will add a closing curly bracket to my"
+    },
+    {
+      "start": 457.99,
+      "duration": 0,
+      "text": "I will add a closing curly bracket to my"
+    },
+    {
+      "start": 458.0,
+      "duration": 0,
+      "text": "I will add a closing curly bracket to my stack as well just wait for it a little"
+    },
+    {
+      "start": 460.589,
+      "duration": 0,
+      "text": "stack as well just wait for it a little"
+    },
+    {
+      "start": 460.599,
+      "duration": 0,
+      "text": "stack as well just wait for it a little while and all of it will make sense to"
+    },
+    {
+      "start": 462.30899999999997,
+      "duration": 0,
+      "text": "while and all of it will make sense to"
+    },
+    {
+      "start": 462.319,
+      "duration": 0,
+      "text": "while and all of it will make sense to you now move ahead what do you see you"
+    },
+    {
+      "start": 465.469,
+      "duration": 0,
+      "text": "you now move ahead what do you see you"
+    },
+    {
+      "start": 465.479,
+      "duration": 0,
+      "text": "you now move ahead what do you see you see a normal opening bracket over here"
+    },
+    {
+      "start": 467.909,
+      "duration": 0,
+      "text": "see a normal opening bracket over here"
+    },
+    {
+      "start": 467.919,
+      "duration": 0,
+      "text": "see a normal opening bracket over here right and for your string to be valid"
+    },
+    {
+      "start": 470.43,
+      "duration": 0,
+      "text": "right and for your string to be valid"
+    },
+    {
+      "start": 470.44,
+      "duration": 0,
+      "text": "right and for your string to be valid you should have a closing normal bracket"
+    },
+    {
+      "start": 472.589,
+      "duration": 0,
+      "text": "you should have a closing normal bracket"
+    },
+    {
+      "start": 472.599,
+      "duration": 0,
+      "text": "you should have a closing normal bracket also right and if you notice what are we"
+    },
+    {
+      "start": 475.79,
+      "duration": 0,
+      "text": "also right and if you notice what are we"
+    },
+    {
+      "start": 475.8,
+      "duration": 0,
+      "text": "also right and if you notice what are we doing over here we got all of these"
+    },
+    {
+      "start": 478.51,
+      "duration": 0,
+      "text": "doing over here we got all of these"
+    },
+    {
+      "start": 478.52,
+      "duration": 0,
+      "text": "doing over here we got all of these brackets in this order right and in our"
+    },
+    {
+      "start": 481.23,
+      "duration": 0,
+      "text": "brackets in this order right and in our"
+    },
+    {
+      "start": 481.24,
+      "duration": 0,
+      "text": "brackets in this order right and in our stack I am storing this order I'm"
+    },
+    {
+      "start": 483.909,
+      "duration": 0,
+      "text": "stack I am storing this order I'm"
+    },
+    {
+      "start": 483.919,
+      "duration": 0,
+      "text": "stack I am storing this order I'm preserving this order so what happens"
+    },
+    {
+      "start": 486.55,
+      "duration": 0,
+      "text": "preserving this order so what happens"
+    },
+    {
+      "start": 486.56,
+      "duration": 0,
+      "text": "preserving this order so what happens next I see a closing bracket this time"
+    },
+    {
+      "start": 490.27,
+      "duration": 0,
+      "text": "next I see a closing bracket this time"
+    },
+    {
+      "start": 490.28,
+      "duration": 0,
+      "text": "next I see a closing bracket this time as soon as you see a closing bracket you"
+    },
+    {
+      "start": 492.629,
+      "duration": 0,
+      "text": "as soon as you see a closing bracket you"
+    },
+    {
+      "start": 492.639,
+      "duration": 0,
+      "text": "as soon as you see a closing bracket you need to search hey do I have opening"
+    },
+    {
+      "start": 494.869,
+      "duration": 0,
+      "text": "need to search hey do I have opening"
+    },
+    {
+      "start": 494.879,
+      "duration": 0,
+      "text": "need to search hey do I have opening brackets for it now look in your stack"
+    },
+    {
+      "start": 498.469,
+      "duration": 0,
+      "text": "brackets for it now look in your stack"
+    },
+    {
+      "start": 498.479,
+      "duration": 0,
+      "text": "brackets for it now look in your stack if you pop an element what do you find"
+    },
+    {
+      "start": 500.71,
+      "duration": 0,
+      "text": "if you pop an element what do you find"
+    },
+    {
+      "start": 500.72,
+      "duration": 0,
+      "text": "if you pop an element what do you find you find a closing bracket that means"
+    },
+    {
+      "start": 502.909,
+      "duration": 0,
+      "text": "you find a closing bracket that means"
+    },
+    {
+      "start": 502.919,
+      "duration": 0,
+      "text": "you find a closing bracket that means there was one opening bracket as well"
+    },
+    {
+      "start": 505.23,
+      "duration": 0,
+      "text": "there was one opening bracket as well"
+    },
+    {
+      "start": 505.24,
+      "duration": 0,
+      "text": "there was one opening bracket as well right so it simply means that this set"
+    },
+    {
+      "start": 508.67,
+      "duration": 0,
+      "text": "right so it simply means that this set"
+    },
+    {
+      "start": 508.68,
+      "duration": 0,
+      "text": "right so it simply means that this set has been taken care of so what I will do"
+    },
+    {
+      "start": 511.43,
+      "duration": 0,
+      "text": "has been taken care of so what I will do"
+    },
+    {
+      "start": 511.44,
+      "duration": 0,
+      "text": "has been taken care of so what I will do is I will just remove this element from"
+    },
+    {
+      "start": 513.55,
+      "duration": 0,
+      "text": "is I will just remove this element from"
+    },
+    {
+      "start": 513.56,
+      "duration": 0,
+      "text": "is I will just remove this element from my stack and now just move ahead once"
+    },
+    {
+      "start": 516.43,
+      "duration": 0,
+      "text": "my stack and now just move ahead once"
+    },
+    {
+      "start": 516.44,
+      "duration": 0,
+      "text": "my stack and now just move ahead once again you see a opening square bracket"
+    },
+    {
+      "start": 520.029,
+      "duration": 0,
+      "text": "again you see a opening square bracket"
+    },
+    {
+      "start": 520.039,
+      "duration": 0,
+      "text": "again you see a opening square bracket an opening square bracket means there"
+    },
+    {
+      "start": 521.87,
+      "duration": 0,
+      "text": "an opening square bracket means there"
+    },
+    {
+      "start": 521.88,
+      "duration": 0,
+      "text": "an opening square bracket means there has to be a closing square bracket also"
+    },
+    {
+      "start": 524.029,
+      "duration": 0,
+      "text": "has to be a closing square bracket also"
+    },
+    {
+      "start": 524.039,
+      "duration": 0,
+      "text": "has to be a closing square bracket also so just add it to the stack so basically"
+    },
+    {
+      "start": 527.389,
+      "duration": 0,
+      "text": "so just add it to the stack so basically"
+    },
+    {
+      "start": 527.399,
+      "duration": 0,
+      "text": "so just add it to the stack so basically if you're getting any opening bracket"
+    },
+    {
+      "start": 529.509,
+      "duration": 0,
+      "text": "if you're getting any opening bracket"
+    },
+    {
+      "start": 529.519,
+      "duration": 0,
+      "text": "if you're getting any opening bracket just add its reverse closing bracket to"
+    },
+    {
+      "start": 531.71,
+      "duration": 0,
+      "text": "just add its reverse closing bracket to"
+    },
+    {
+      "start": 531.72,
+      "duration": 0,
+      "text": "just add its reverse closing bracket to the stack and now you have a closing"
+    },
+    {
+      "start": 534.91,
+      "duration": 0,
+      "text": "the stack and now you have a closing"
+    },
+    {
+      "start": 534.92,
+      "duration": 0,
+      "text": "the stack and now you have a closing bracket as soon as you see a closing"
+    },
+    {
+      "start": 537.07,
+      "duration": 0,
+      "text": "bracket as soon as you see a closing"
+    },
+    {
+      "start": 537.08,
+      "duration": 0,
+      "text": "bracket as soon as you see a closing bracket just look at the top element in"
+    },
+    {
+      "start": 539.43,
+      "duration": 0,
+      "text": "bracket just look at the top element in"
+    },
+    {
+      "start": 539.44,
+      "duration": 0,
+      "text": "bracket just look at the top element in your stack the top element is the same"
+    },
+    {
+      "start": 542.43,
+      "duration": 0,
+      "text": "your stack the top element is the same"
+    },
+    {
+      "start": 542.44,
+      "duration": 0,
+      "text": "your stack the top element is the same it means that hey I was able to find a"
+    },
+    {
+      "start": 545.03,
+      "duration": 0,
+      "text": "it means that hey I was able to find a"
+    },
+    {
+      "start": 545.04,
+      "duration": 0,
+      "text": "it means that hey I was able to find a pair so once again just remove this now"
+    },
+    {
+      "start": 549.11,
+      "duration": 0,
+      "text": "pair so once again just remove this now"
+    },
+    {
+      "start": 549.12,
+      "duration": 0,
+      "text": "pair so once again just remove this now move ahead what is the next element it"
+    },
+    {
+      "start": 551.15,
+      "duration": 0,
+      "text": "move ahead what is the next element it"
+    },
+    {
+      "start": 551.16,
+      "duration": 0,
+      "text": "move ahead what is the next element it is a closing curly bracket look in your"
+    },
+    {
+      "start": 553.269,
+      "duration": 0,
+      "text": "is a closing curly bracket look in your"
+    },
+    {
+      "start": 553.279,
+      "duration": 0,
+      "text": "is a closing curly bracket look in your stack you have your closing curly"
+    },
+    {
+      "start": 554.949,
+      "duration": 0,
+      "text": "stack you have your closing curly"
+    },
+    {
+      "start": 554.959,
+      "duration": 0,
+      "text": "stack you have your closing curly bracket over here so just remove this"
+    },
+    {
+      "start": 557.23,
+      "duration": 0,
+      "text": "bracket over here so just remove this"
+    },
+    {
+      "start": 557.24,
+      "duration": 0,
+      "text": "bracket over here so just remove this element once again so far so good what"
+    },
+    {
+      "start": 560.31,
+      "duration": 0,
+      "text": "element once again so far so good what"
+    },
+    {
+      "start": 560.32,
+      "duration": 0,
+      "text": "element once again so far so good what happens now you get a opening normal"
+    },
+    {
+      "start": 562.59,
+      "duration": 0,
+      "text": "happens now you get a opening normal"
+    },
+    {
+      "start": 562.6,
+      "duration": 0,
+      "text": "happens now you get a opening normal bracket so add a closing normal bracket"
+    },
+    {
+      "start": 565.35,
+      "duration": 0,
+      "text": "bracket so add a closing normal bracket"
+    },
+    {
+      "start": 565.36,
+      "duration": 0,
+      "text": "bracket so add a closing normal bracket to your stack move ahead you get a"
+    },
+    {
+      "start": 567.47,
+      "duration": 0,
+      "text": "to your stack move ahead you get a"
+    },
+    {
+      "start": 567.48,
+      "duration": 0,
+      "text": "to your stack move ahead you get a normal closing bracket so look in your"
+    },
+    {
+      "start": 569.71,
+      "duration": 0,
+      "text": "normal closing bracket so look in your"
+    },
+    {
+      "start": 569.72,
+      "duration": 0,
+      "text": "normal closing bracket so look in your stack it is the same so just pop this"
+    },
+    {
+      "start": 572.55,
+      "duration": 0,
+      "text": "stack it is the same so just pop this"
+    },
+    {
+      "start": 572.56,
+      "duration": 0,
+      "text": "stack it is the same so just pop this element and you can move ahead you get"
+    },
+    {
+      "start": 575.31,
+      "duration": 0,
+      "text": "element and you can move ahead you get"
+    },
+    {
+      "start": 575.32,
+      "duration": 0,
+      "text": "element and you can move ahead you get the last element and that is a closing"
+    },
+    {
+      "start": 577.19,
+      "duration": 0,
+      "text": "the last element and that is a closing"
+    },
+    {
+      "start": 577.2,
+      "duration": 0,
+      "text": "the last element and that is a closing bracket and if you look in your stack"
+    },
+    {
+      "start": 579.71,
+      "duration": 0,
+      "text": "bracket and if you look in your stack"
+    },
+    {
+      "start": 579.72,
+      "duration": 0,
+      "text": "bracket and if you look in your stack you have the closing square bracket as"
+    },
+    {
+      "start": 581.55,
+      "duration": 0,
+      "text": "you have the closing square bracket as"
+    },
+    {
+      "start": 581.56,
+      "duration": 0,
+      "text": "you have the closing square bracket as well they both are same so you simply"
+    },
+    {
+      "start": 583.949,
+      "duration": 0,
+      "text": "well they both are same so you simply"
+    },
+    {
+      "start": 583.9590000000001,
+      "duration": 0,
+      "text": "well they both are same so you simply remove it from the stack if you notice"
+    },
+    {
+      "start": 586.55,
+      "duration": 0,
+      "text": "remove it from the stack if you notice"
+    },
+    {
+      "start": 586.56,
+      "duration": 0,
+      "text": "remove it from the stack if you notice you have traversed the entire string and"
+    },
+    {
+      "start": 588.99,
+      "duration": 0,
+      "text": "you have traversed the entire string and"
+    },
+    {
+      "start": 589.0,
+      "duration": 0,
+      "text": "you have traversed the entire string and your stack is also empty that means all"
+    },
+    {
+      "start": 591.71,
+      "duration": 0,
+      "text": "your stack is also empty that means all"
+    },
+    {
+      "start": 591.72,
+      "duration": 0,
+      "text": "your stack is also empty that means all of the brackets are taken care of so if"
+    },
+    {
+      "start": 594.949,
+      "duration": 0,
+      "text": "of the brackets are taken care of so if"
+    },
+    {
+      "start": 594.9590000000001,
+      "duration": 0,
+      "text": "of the brackets are taken care of so if this condition is true if you reach the"
+    },
+    {
+      "start": 596.91,
+      "duration": 0,
+      "text": "this condition is true if you reach the"
+    },
+    {
+      "start": 596.92,
+      "duration": 0,
+      "text": "this condition is true if you reach the end of the string and your stack is"
+    },
+    {
+      "start": 598.79,
+      "duration": 0,
+      "text": "end of the string and your stack is"
+    },
+    {
+      "start": 598.8,
+      "duration": 0,
+      "text": "end of the string and your stack is empty you return a true so if you notice"
+    },
+    {
+      "start": 602.35,
+      "duration": 0,
+      "text": "empty you return a true so if you notice"
+    },
+    {
+      "start": 602.36,
+      "duration": 0,
+      "text": "empty you return a true so if you notice in just one scan of the string you were"
+    },
+    {
+      "start": 605.23,
+      "duration": 0,
+      "text": "in just one scan of the string you were"
+    },
+    {
+      "start": 605.24,
+      "duration": 0,
+      "text": "in just one scan of the string you were able to determine if you have valid"
+    },
+    {
+      "start": 607.069,
+      "duration": 0,
+      "text": "able to determine if you have valid"
+    },
+    {
+      "start": 607.079,
+      "duration": 0,
+      "text": "able to determine if you have valid parenthesis or not similarly let us look"
+    },
+    {
+      "start": 609.949,
+      "duration": 0,
+      "text": "parenthesis or not similarly let us look"
+    },
+    {
+      "start": 609.959,
+      "duration": 0,
+      "text": "parenthesis or not similarly let us look at one example where the parentheses are"
+    },
+    {
+      "start": 612.67,
+      "duration": 0,
+      "text": "at one example where the parentheses are"
+    },
+    {
+      "start": 612.68,
+      "duration": 0,
+      "text": "at one example where the parentheses are not valid what will happen then you have"
+    },
+    {
+      "start": 615.19,
+      "duration": 0,
+      "text": "not valid what will happen then you have"
+    },
+    {
+      "start": 615.2,
+      "duration": 0,
+      "text": "not valid what will happen then you have a opening bracket so I will add a"
+    },
+    {
+      "start": 617.91,
+      "duration": 0,
+      "text": "a opening bracket so I will add a"
+    },
+    {
+      "start": 617.92,
+      "duration": 0,
+      "text": "a opening bracket so I will add a closing bracket in here correct the next"
+    },
+    {
+      "start": 620.43,
+      "duration": 0,
+      "text": "closing bracket in here correct the next"
+    },
+    {
+      "start": 620.44,
+      "duration": 0,
+      "text": "closing bracket in here correct the next one is a opening curly braces so I add a"
+    },
+    {
+      "start": 623.15,
+      "duration": 0,
+      "text": "one is a opening curly braces so I add a"
+    },
+    {
+      "start": 623.16,
+      "duration": 0,
+      "text": "one is a opening curly braces so I add a closing curly braces the next is a"
+    },
+    {
+      "start": 625.63,
+      "duration": 0,
+      "text": "closing curly braces the next is a"
+    },
+    {
+      "start": 625.64,
+      "duration": 0,
+      "text": "closing curly braces the next is a normal parenthesis so I add a closing"
+    },
+    {
+      "start": 628.269,
+      "duration": 0,
+      "text": "normal parenthesis so I add a closing"
+    },
+    {
+      "start": 628.279,
+      "duration": 0,
+      "text": "normal parenthesis so I add a closing parenthesis move ahead now you see a"
+    },
+    {
+      "start": 631.35,
+      "duration": 0,
+      "text": "parenthesis move ahead now you see a"
+    },
+    {
+      "start": 631.36,
+      "duration": 0,
+      "text": "parenthesis move ahead now you see a closing parenthesis over here and on"
+    },
+    {
+      "start": 634.069,
+      "duration": 0,
+      "text": "closing parenthesis over here and on"
+    },
+    {
+      "start": 634.079,
+      "duration": 0,
+      "text": "closing parenthesis over here and on your stack also you have a closing"
+    },
+    {
+      "start": 635.629,
+      "duration": 0,
+      "text": "your stack also you have a closing"
+    },
+    {
+      "start": 635.639,
+      "duration": 0,
+      "text": "your stack also you have a closing parenthesis so well and good you remove"
+    },
+    {
+      "start": 638.47,
+      "duration": 0,
+      "text": "parenthesis so well and good you remove"
+    },
+    {
+      "start": 638.48,
+      "duration": 0,
+      "text": "parenthesis so well and good you remove this now move ahead you get a opening"
+    },
+    {
+      "start": 641.19,
+      "duration": 0,
+      "text": "this now move ahead you get a opening"
+    },
+    {
+      "start": 641.2,
+      "duration": 0,
+      "text": "this now move ahead you get a opening square bracket so you add equivalent"
+    },
+    {
+      "start": 644.269,
+      "duration": 0,
+      "text": "square bracket so you add equivalent"
+    },
+    {
+      "start": 644.279,
+      "duration": 0,
+      "text": "square bracket so you add equivalent closing bracket over here move ahead now"
+    },
+    {
+      "start": 647.31,
+      "duration": 0,
+      "text": "closing bracket over here move ahead now"
+    },
+    {
+      "start": 647.32,
+      "duration": 0,
+      "text": "closing bracket over here move ahead now you see a closing curly bracket but if"
+    },
+    {
+      "start": 650.829,
+      "duration": 0,
+      "text": "you see a closing curly bracket but if"
+    },
+    {
+      "start": 650.8389999999999,
+      "duration": 0,
+      "text": "you see a closing curly bracket but if you check your stack you have a closing"
+    },
+    {
+      "start": 654.389,
+      "duration": 0,
+      "text": "you check your stack you have a closing"
+    },
+    {
+      "start": 654.399,
+      "duration": 0,
+      "text": "you check your stack you have a closing square bracket and these two are not the"
+    },
+    {
+      "start": 657.23,
+      "duration": 0,
+      "text": "square bracket and these two are not the"
+    },
+    {
+      "start": 657.24,
+      "duration": 0,
+      "text": "square bracket and these two are not the same that simply tells you that one of"
+    },
+    {
+      "start": 660.79,
+      "duration": 0,
+      "text": "same that simply tells you that one of"
+    },
+    {
+      "start": 660.8,
+      "duration": 0,
+      "text": "same that simply tells you that one of the brackets did not close properly or"
+    },
+    {
+      "start": 663.629,
+      "duration": 0,
+      "text": "the brackets did not close properly or"
+    },
+    {
+      "start": 663.639,
+      "duration": 0,
+      "text": "the brackets did not close properly or one of the brackets did not open"
+    },
+    {
+      "start": 665.23,
+      "duration": 0,
+      "text": "one of the brackets did not open"
+    },
+    {
+      "start": 665.24,
+      "duration": 0,
+      "text": "one of the brackets did not open properly so as soon as these two"
+    },
+    {
+      "start": 668.43,
+      "duration": 0,
+      "text": "properly so as soon as these two"
+    },
+    {
+      "start": 668.44,
+      "duration": 0,
+      "text": "properly so as soon as these two elements do not match simply stop over"
+    },
+    {
+      "start": 671.31,
+      "duration": 0,
+      "text": "elements do not match simply stop over"
+    },
+    {
+      "start": 671.32,
+      "duration": 0,
+      "text": "elements do not match simply stop over there you can say that this string is"
+    },
+    {
+      "start": 673.269,
+      "duration": 0,
+      "text": "there you can say that this string is"
+    },
+    {
+      "start": 673.279,
+      "duration": 0,
+      "text": "there you can say that this string is invalid and return false as your answer"
+    },
+    {
+      "start": 676.23,
+      "duration": 0,
+      "text": "invalid and return false as your answer"
+    },
+    {
+      "start": 676.24,
+      "duration": 0,
+      "text": "invalid and return false as your answer now based upon this idea let us quickly"
+    },
+    {
+      "start": 678.35,
+      "duration": 0,
+      "text": "now based upon this idea let us quickly"
+    },
+    {
+      "start": 678.36,
+      "duration": 0,
+      "text": "now based upon this idea let us quickly do a dry around of the code and see how"
+    },
+    {
+      "start": 679.949,
+      "duration": 0,
+      "text": "do a dry around of the code and see how"
+    },
+    {
+      "start": 679.959,
+      "duration": 0,
+      "text": "do a dry around of the code and see how it works in action on the left side of"
+    },
+    {
+      "start": 682.03,
+      "duration": 0,
+      "text": "it works in action on the left side of"
+    },
+    {
+      "start": 682.04,
+      "duration": 0,
+      "text": "it works in action on the left side of your screen you have the actual code to"
+    },
+    {
+      "start": 683.67,
+      "duration": 0,
+      "text": "your screen you have the actual code to"
+    },
+    {
+      "start": 683.68,
+      "duration": 0,
+      "text": "your screen you have the actual code to implement this solution and on the right"
+    },
+    {
+      "start": 686.269,
+      "duration": 0,
+      "text": "implement this solution and on the right"
+    },
+    {
+      "start": 686.279,
+      "duration": 0,
+      "text": "implement this solution and on the right I have a sample string that is passed in"
+    },
+    {
+      "start": 688.19,
+      "duration": 0,
+      "text": "I have a sample string that is passed in"
+    },
+    {
+      "start": 688.2,
+      "duration": 0,
+      "text": "I have a sample string that is passed in as a input parameter to the function is"
+    },
+    {
+      "start": 689.91,
+      "duration": 0,
+      "text": "as a input parameter to the function is"
+    },
+    {
+      "start": 689.92,
+      "duration": 0,
+      "text": "as a input parameter to the function is valid so beginning off with the dry run"
+    },
+    {
+      "start": 692.71,
+      "duration": 0,
+      "text": "valid so beginning off with the dry run"
+    },
+    {
+      "start": 692.72,
+      "duration": 0,
+      "text": "valid so beginning off with the dry run what is the first thing that we do first"
+    },
+    {
+      "start": 694.629,
+      "duration": 0,
+      "text": "what is the first thing that we do first"
+    },
+    {
+      "start": 694.639,
+      "duration": 0,
+      "text": "what is the first thing that we do first of all we create a character stack and"
+    },
+    {
+      "start": 697.23,
+      "duration": 0,
+      "text": "of all we create a character stack and"
+    },
+    {
+      "start": 697.24,
+      "duration": 0,
+      "text": "of all we create a character stack and this will store all of my parenthesis"
+    },
+    {
+      "start": 699.79,
+      "duration": 0,
+      "text": "this will store all of my parenthesis"
+    },
+    {
+      "start": 699.8,
+      "duration": 0,
+      "text": "this will store all of my parenthesis moving ahead what do we do now we start"
+    },
+    {
+      "start": 702.47,
+      "duration": 0,
+      "text": "moving ahead what do we do now we start"
+    },
+    {
+      "start": 702.48,
+      "duration": 0,
+      "text": "moving ahead what do we do now we start a fall Loop that will iterate over each"
+    },
+    {
+      "start": 705.19,
+      "duration": 0,
+      "text": "a fall Loop that will iterate over each"
+    },
+    {
+      "start": 705.2,
+      "duration": 0,
+      "text": "a fall Loop that will iterate over each of these characters in my given string"
+    },
+    {
+      "start": 708.11,
+      "duration": 0,
+      "text": "of these characters in my given string"
+    },
+    {
+      "start": 708.12,
+      "duration": 0,
+      "text": "of these characters in my given string and what do we do over here we check"
+    },
+    {
+      "start": 710.91,
+      "duration": 0,
+      "text": "and what do we do over here we check"
+    },
+    {
+      "start": 710.92,
+      "duration": 0,
+      "text": "and what do we do over here we check each of these characters so if I get any"
+    },
+    {
+      "start": 714.67,
+      "duration": 0,
+      "text": "each of these characters so if I get any"
+    },
+    {
+      "start": 714.68,
+      "duration": 0,
+      "text": "each of these characters so if I get any of the opening parentheses then I will"
+    },
+    {
+      "start": 717.87,
+      "duration": 0,
+      "text": "of the opening parentheses then I will"
+    },
+    {
+      "start": 717.88,
+      "duration": 0,
+      "text": "of the opening parentheses then I will add its equivalent closing parentheses"
+    },
+    {
+      "start": 720.35,
+      "duration": 0,
+      "text": "add its equivalent closing parentheses"
+    },
+    {
+      "start": 720.36,
+      "duration": 0,
+      "text": "add its equivalent closing parentheses to my stack so if I have a square"
+    },
+    {
+      "start": 723.35,
+      "duration": 0,
+      "text": "to my stack so if I have a square"
+    },
+    {
+      "start": 723.36,
+      "duration": 0,
+      "text": "to my stack so if I have a square bracket then I will add the closing"
+    },
+    {
+      "start": 726.31,
+      "duration": 0,
+      "text": "bracket then I will add the closing"
+    },
+    {
+      "start": 726.32,
+      "duration": 0,
+      "text": "bracket then I will add the closing square bracket to my stack if I have a"
+    },
+    {
+      "start": 728.949,
+      "duration": 0,
+      "text": "square bracket to my stack if I have a"
+    },
+    {
+      "start": 728.959,
+      "duration": 0,
+      "text": "square bracket to my stack if I have a opening curly brace then I will add the"
+    },
+    {
+      "start": 731.47,
+      "duration": 0,
+      "text": "opening curly brace then I will add the"
+    },
+    {
+      "start": 731.48,
+      "duration": 0,
+      "text": "opening curly brace then I will add the closing curly brace to my stack so for"
+    },
+    {
+      "start": 734.389,
+      "duration": 0,
+      "text": "closing curly brace to my stack so for"
+    },
+    {
+      "start": 734.399,
+      "duration": 0,
+      "text": "closing curly brace to my stack so for the first three elements I will add"
+    },
+    {
+      "start": 736.509,
+      "duration": 0,
+      "text": "the first three elements I will add"
+    },
+    {
+      "start": 736.519,
+      "duration": 0,
+      "text": "the first three elements I will add their equivalent closing brackets to my"
+    },
+    {
+      "start": 739.11,
+      "duration": 0,
+      "text": "their equivalent closing brackets to my"
+    },
+    {
+      "start": 739.12,
+      "duration": 0,
+      "text": "their equivalent closing brackets to my stack now look at the next step what"
+    },
+    {
+      "start": 742.87,
+      "duration": 0,
+      "text": "stack now look at the next step what"
+    },
+    {
+      "start": 742.88,
+      "duration": 0,
+      "text": "stack now look at the next step what happens if you get any other character"
+    },
+    {
+      "start": 746.55,
+      "duration": 0,
+      "text": "happens if you get any other character"
+    },
+    {
+      "start": 746.56,
+      "duration": 0,
+      "text": "happens if you get any other character than the opening bracket so let let us"
+    },
+    {
+      "start": 749.15,
+      "duration": 0,
+      "text": "than the opening bracket so let let us"
+    },
+    {
+      "start": 749.16,
+      "duration": 0,
+      "text": "than the opening bracket so let let us say I get a character that is a closing"
+    },
+    {
+      "start": 751.71,
+      "duration": 0,
+      "text": "say I get a character that is a closing"
+    },
+    {
+      "start": 751.72,
+      "duration": 0,
+      "text": "say I get a character that is a closing bracket right it won't match any of"
+    },
+    {
+      "start": 754.23,
+      "duration": 0,
+      "text": "bracket right it won't match any of"
+    },
+    {
+      "start": 754.24,
+      "duration": 0,
+      "text": "bracket right it won't match any of these conditions so what do we do we try"
+    },
+    {
+      "start": 757.47,
+      "duration": 0,
+      "text": "these conditions so what do we do we try"
+    },
+    {
+      "start": 757.48,
+      "duration": 0,
+      "text": "these conditions so what do we do we try to pop from the stack and on popping if"
+    },
+    {
+      "start": 760.91,
+      "duration": 0,
+      "text": "to pop from the stack and on popping if"
+    },
+    {
+      "start": 760.92,
+      "duration": 0,
+      "text": "to pop from the stack and on popping if I find the same element then well and"
+    },
+    {
+      "start": 763.55,
+      "duration": 0,
+      "text": "I find the same element then well and"
+    },
+    {
+      "start": 763.56,
+      "duration": 0,
+      "text": "I find the same element then well and good just pop the stack and continue on"
+    },
+    {
+      "start": 766.71,
+      "duration": 0,
+      "text": "good just pop the stack and continue on"
+    },
+    {
+      "start": 766.72,
+      "duration": 0,
+      "text": "good just pop the stack and continue on otherwise you can simply return a false"
+    },
+    {
+      "start": 769.35,
+      "duration": 0,
+      "text": "otherwise you can simply return a false"
+    },
+    {
+      "start": 769.36,
+      "duration": 0,
+      "text": "otherwise you can simply return a false so for this particular scenario as soon"
+    },
+    {
+      "start": 771.67,
+      "duration": 0,
+      "text": "so for this particular scenario as soon"
+    },
+    {
+      "start": 771.68,
+      "duration": 0,
+      "text": "so for this particular scenario as soon as you pop they both are same so the"
+    },
+    {
+      "start": 774.269,
+      "duration": 0,
+      "text": "as you pop they both are same so the"
+    },
+    {
+      "start": 774.279,
+      "duration": 0,
+      "text": "as you pop they both are same so the Stag gets popped out and your Loop will"
+    },
+    {
+      "start": 776.55,
+      "duration": 0,
+      "text": "Stag gets popped out and your Loop will"
+    },
+    {
+      "start": 776.56,
+      "duration": 0,
+      "text": "Stag gets popped out and your Loop will run once again once again you encounter"
+    },
+    {
+      "start": 779.389,
+      "duration": 0,
+      "text": "run once again once again you encounter"
+    },
+    {
+      "start": 779.399,
+      "duration": 0,
+      "text": "run once again once again you encounter this opening bracket so you will add a"
+    },
+    {
+      "start": 781.75,
+      "duration": 0,
+      "text": "this opening bracket so you will add a"
+    },
+    {
+      "start": 781.76,
+      "duration": 0,
+      "text": "this opening bracket so you will add a equivalent closing bracket over here so"
+    },
+    {
+      "start": 784.509,
+      "duration": 0,
+      "text": "equivalent closing bracket over here so"
+    },
+    {
+      "start": 784.519,
+      "duration": 0,
+      "text": "equivalent closing bracket over here so this Loop will go on and at any instant"
+    },
+    {
+      "start": 787.949,
+      "duration": 0,
+      "text": "this Loop will go on and at any instant"
+    },
+    {
+      "start": 787.959,
+      "duration": 0,
+      "text": "this Loop will go on and at any instant if the closing bracket does not match"
+    },
+    {
+      "start": 790.59,
+      "duration": 0,
+      "text": "if the closing bracket does not match"
+    },
+    {
+      "start": 790.6,
+      "duration": 0,
+      "text": "if the closing bracket does not match the top of the stack then you will"
+    },
+    {
+      "start": 793.03,
+      "duration": 0,
+      "text": "the top of the stack then you will"
+    },
+    {
+      "start": 793.04,
+      "duration": 0,
+      "text": "the top of the stack then you will simply return a false or at any moment"
+    },
+    {
+      "start": 796.47,
+      "duration": 0,
+      "text": "simply return a false or at any moment"
+    },
+    {
+      "start": 796.48,
+      "duration": 0,
+      "text": "simply return a false or at any moment if your stack is not empty at the very"
+    },
+    {
+      "start": 798.509,
+      "duration": 0,
+      "text": "if your stack is not empty at the very"
+    },
+    {
+      "start": 798.519,
+      "duration": 0,
+      "text": "if your stack is not empty at the very end then also you can simply return a"
+    },
+    {
+      "start": 800.79,
+      "duration": 0,
+      "text": "end then also you can simply return a"
+    },
+    {
+      "start": 800.8,
+      "duration": 0,
+      "text": "end then also you can simply return a false because it means one or the other"
+    },
+    {
+      "start": 803.35,
+      "duration": 0,
+      "text": "false because it means one or the other"
+    },
+    {
+      "start": 803.36,
+      "duration": 0,
+      "text": "false because it means one or the other parenthesis did not either open or close"
+    },
+    {
+      "start": 805.829,
+      "duration": 0,
+      "text": "parenthesis did not either open or close"
+    },
+    {
+      "start": 805.8389999999999,
+      "duration": 0,
+      "text": "parenthesis did not either open or close correctly the time complexity of this"
+    },
+    {
+      "start": 808.189,
+      "duration": 0,
+      "text": "correctly the time complexity of this"
+    },
+    {
+      "start": 808.199,
+      "duration": 0,
+      "text": "correctly the time complexity of this solution is order of n because you only"
+    },
+    {
+      "start": 810.71,
+      "duration": 0,
+      "text": "solution is order of n because you only"
+    },
+    {
+      "start": 810.72,
+      "duration": 0,
+      "text": "solution is order of n because you only do one iteration to Traverse through the"
+    },
+    {
+      "start": 812.829,
+      "duration": 0,
+      "text": "do one iteration to Traverse through the"
+    },
+    {
+      "start": 812.8389999999999,
+      "duration": 0,
+      "text": "do one iteration to Traverse through the entire array and the space complexity of"
+    },
+    {
+      "start": 815.31,
+      "duration": 0,
+      "text": "entire array and the space complexity of"
+    },
+    {
+      "start": 815.32,
+      "duration": 0,
+      "text": "entire array and the space complexity of this solution is also order of n because"
+    },
+    {
+      "start": 817.43,
+      "duration": 0,
+      "text": "this solution is also order of n because"
+    },
+    {
+      "start": 817.44,
+      "duration": 0,
+      "text": "this solution is also order of n because you need that extra space to store all"
+    },
+    {
+      "start": 819.71,
+      "duration": 0,
+      "text": "you need that extra space to store all"
+    },
+    {
+      "start": 819.72,
+      "duration": 0,
+      "text": "you need that extra space to store all of the elements in your stack I hope I"
+    },
+    {
+      "start": 822.75,
+      "duration": 0,
+      "text": "of the elements in your stack I hope I"
+    },
+    {
+      "start": 822.76,
+      "duration": 0,
+      "text": "of the elements in your stack I hope I was able to simplify the problem and its"
+    },
+    {
+      "start": 824.43,
+      "duration": 0,
+      "text": "was able to simplify the problem and its"
+    },
+    {
+      "start": 824.44,
+      "duration": 0,
+      "text": "was able to simplify the problem and its solution for you as for my final"
+    },
+    {
+      "start": 826.43,
+      "duration": 0,
+      "text": "solution for you as for my final"
+    },
+    {
+      "start": 826.44,
+      "duration": 0,
+      "text": "solution for you as for my final thoughts I just want to say that this"
+    },
+    {
+      "start": 828.55,
+      "duration": 0,
+      "text": "thoughts I just want to say that this"
+    },
+    {
+      "start": 828.56,
+      "duration": 0,
+      "text": "thoughts I just want to say that this problem has a lot of different"
+    },
+    {
+      "start": 830.269,
+      "duration": 0,
+      "text": "problem has a lot of different"
+    },
+    {
+      "start": 830.279,
+      "duration": 0,
+      "text": "problem has a lot of different applications for example right now you"
+    },
+    {
+      "start": 832.949,
+      "duration": 0,
+      "text": "applications for example right now you"
+    },
+    {
+      "start": 832.9590000000001,
+      "duration": 0,
+      "text": "applications for example right now you just have to determine if this set of"
+    },
+    {
+      "start": 835.47,
+      "duration": 0,
+      "text": "just have to determine if this set of"
+    },
+    {
+      "start": 835.48,
+      "duration": 0,
+      "text": "just have to determine if this set of parentheses are valid then there can be"
+    },
+    {
+      "start": 838.43,
+      "duration": 0,
+      "text": "parentheses are valid then there can be"
+    },
+    {
+      "start": 838.44,
+      "duration": 0,
+      "text": "parentheses are valid then there can be an extension that you have inserted all"
+    },
+    {
+      "start": 841.03,
+      "duration": 0,
+      "text": "an extension that you have inserted all"
+    },
+    {
+      "start": 841.04,
+      "duration": 0,
+      "text": "an extension that you have inserted all the variables and some operators as well"
+    },
+    {
+      "start": 844.11,
+      "duration": 0,
+      "text": "the variables and some operators as well"
+    },
+    {
+      "start": 844.12,
+      "duration": 0,
+      "text": "the variables and some operators as well then how do you determine if it is a"
+    },
+    {
+      "start": 845.55,
+      "duration": 0,
+      "text": "then how do you determine if it is a"
+    },
+    {
+      "start": 845.56,
+      "duration": 0,
+      "text": "then how do you determine if it is a valid string going forward someone can"
+    },
+    {
+      "start": 848.11,
+      "duration": 0,
+      "text": "valid string going forward someone can"
+    },
+    {
+      "start": 848.12,
+      "duration": 0,
+      "text": "valid string going forward someone can ask you okay what is the maximum depth"
+    },
+    {
+      "start": 850.47,
+      "duration": 0,
+      "text": "ask you okay what is the maximum depth"
+    },
+    {
+      "start": 850.48,
+      "duration": 0,
+      "text": "ask you okay what is the maximum depth of the nesting of the parenthesis that"
+    },
+    {
+      "start": 852.79,
+      "duration": 0,
+      "text": "of the nesting of the parenthesis that"
+    },
+    {
+      "start": 852.8,
+      "duration": 0,
+      "text": "of the nesting of the parenthesis that you can find similarly you can also be"
+    },
+    {
+      "start": 855.949,
+      "duration": 0,
+      "text": "you can find similarly you can also be"
+    },
+    {
+      "start": 855.959,
+      "duration": 0,
+      "text": "you can find similarly you can also be asked that okay what is the minimum"
+    },
+    {
+      "start": 858.35,
+      "duration": 0,
+      "text": "asked that okay what is the minimum"
+    },
+    {
+      "start": 858.36,
+      "duration": 0,
+      "text": "asked that okay what is the minimum number of parentheses that you have to"
+    },
+    {
+      "start": 860.23,
+      "duration": 0,
+      "text": "number of parentheses that you have to"
+    },
+    {
+      "start": 860.24,
+      "duration": 0,
+      "text": "number of parentheses that you have to remove to make this a valid parentheses"
+    },
+    {
+      "start": 862.71,
+      "duration": 0,
+      "text": "remove to make this a valid parentheses"
+    },
+    {
+      "start": 862.72,
+      "duration": 0,
+      "text": "remove to make this a valid parentheses string so all of these problems are"
+    },
+    {
+      "start": 865.03,
+      "duration": 0,
+      "text": "string so all of these problems are"
+    },
+    {
+      "start": 865.04,
+      "duration": 0,
+      "text": "string so all of these problems are related and they all take the help of"
+    },
+    {
+      "start": 867.269,
+      "duration": 0,
+      "text": "related and they all take the help of"
+    },
+    {
+      "start": 867.279,
+      "duration": 0,
+      "text": "related and they all take the help of the stack data structure so let me know"
+    },
+    {
+      "start": 869.87,
+      "duration": 0,
+      "text": "the stack data structure so let me know"
+    },
+    {
+      "start": 869.88,
+      "duration": 0,
+      "text": "the stack data structure so let me know what all such problems you come across"
+    },
+    {
+      "start": 871.87,
+      "duration": 0,
+      "text": "what all such problems you come across"
+    },
+    {
+      "start": 871.88,
+      "duration": 0,
+      "text": "what all such problems you come across also let me know what problems have you"
+    },
+    {
+      "start": 873.629,
+      "duration": 0,
+      "text": "also let me know what problems have you"
+    },
+    {
+      "start": 873.639,
+      "duration": 0,
+      "text": "also let me know what problems have you found while going throughout the video"
+    },
+    {
+      "start": 875.43,
+      "duration": 0,
+      "text": "found while going throughout the video"
+    },
+    {
+      "start": 875.44,
+      "duration": 0,
+      "text": "found while going throughout the video tell me everything in the comment"
+    },
+    {
+      "start": 876.71,
+      "duration": 0,
+      "text": "tell me everything in the comment"
+    },
+    {
+      "start": 876.72,
+      "duration": 0,
+      "text": "tell me everything in the comment section below and it will be helpful for"
+    },
+    {
+      "start": 878.35,
+      "duration": 0,
+      "text": "section below and it will be helpful for"
+    },
+    {
+      "start": 878.36,
+      "duration": 0,
+      "text": "section below and it will be helpful for anyone else also who is watching the"
+    },
+    {
+      "start": 879.99,
+      "duration": 0,
+      "text": "anyone else also who is watching the"
+    },
+    {
+      "start": 880.0,
+      "duration": 0,
+      "text": "anyone else also who is watching the video as a reminder if you found this"
+    },
+    {
+      "start": 882.269,
+      "duration": 0,
+      "text": "video as a reminder if you found this"
+    },
+    {
+      "start": 882.279,
+      "duration": 0,
+      "text": "video as a reminder if you found this video helpful please do consider"
+    },
+    {
+      "start": 883.79,
+      "duration": 0,
+      "text": "video helpful please do consider"
+    },
+    {
+      "start": 883.8,
+      "duration": 0,
+      "text": "video helpful please do consider subscribing to my channel and share this"
+    },
+    {
+      "start": 885.23,
+      "duration": 0,
+      "text": "subscribing to my channel and share this"
+    },
+    {
+      "start": 885.24,
+      "duration": 0,
+      "text": "subscribing to my channel and share this video with your friends also a huge"
+    },
+    {
+      "start": 887.35,
+      "duration": 0,
+      "text": "video with your friends also a huge"
+    },
+    {
+      "start": 887.36,
+      "duration": 0,
+      "text": "video with your friends also a huge shout out to all the members who support"
+    },
+    {
+      "start": 888.949,
+      "duration": 0,
+      "text": "shout out to all the members who support"
+    },
+    {
+      "start": 888.9590000000001,
+      "duration": 0,
+      "text": "shout out to all the members who support my channel this really keeps me going"
+    },
+    {
+      "start": 891.269,
+      "duration": 0,
+      "text": "my channel this really keeps me going"
+    },
+    {
+      "start": 891.279,
+      "duration": 0,
+      "text": "my channel this really keeps me going also I want to give you a quick update"
+    },
+    {
+      "start": 893.31,
+      "duration": 0,
+      "text": "also I want to give you a quick update"
+    },
+    {
+      "start": 893.32,
+      "duration": 0,
+      "text": "also I want to give you a quick update as I will be releasing my playlist on"
+    },
+    {
+      "start": 895.47,
+      "duration": 0,
+      "text": "as I will be releasing my playlist on"
+    },
+    {
+      "start": 895.48,
+      "duration": 0,
+      "text": "as I will be releasing my playlist on all the introductory concept of graphs"
+    },
+    {
+      "start": 897.629,
+      "duration": 0,
+      "text": "all the introductory concept of graphs"
+    },
+    {
+      "start": 897.639,
+      "duration": 0,
+      "text": "all the introductory concept of graphs so stay tuned and until next time"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:29.664411",
+  "transcript_source": "yt-dlp-auto"
+}

@@ -1,0 +1,3462 @@
+{
+  "video_id": "3X-NqtP_kKQ",
+  "title": "Reverse Words In A String III (LeetCode 557) | Full solution | 3 different methods",
+  "uploader": "Nikhil Lohia",
+  "url": "https://www.youtube.com/watch?v=3X-NqtP_kKQ",
+  "duration": 860.0,
+  "transcript": "this is a fairly simple problem to solve this is a fairly simple problem to solve as long as you understand how do you as long as you understand how do you as long as you understand how do you reverse a string in the best time reverse a string in the best time reverse a string in the best time possible so in this particular video I possible so in this particular video I possible so in this particular video I will be discussing three different will be discussing three different will be discussing three different methods how you can reverse a string and methods how you can reverse a string and methods how you can reverse a string and each of the method is equally optimal each of the method is equally optimal each of the method is equally optimal and fast as well all of them will give and fast as well all of them will give and fast as well all of them will give you a correct answer so let's find them you a correct answer so let's find them you a correct answer so let's find them out Hello friends welcome back to my out Hello friends welcome back to my out Hello friends welcome back to my Channel first I will explain you the Channel first I will explain you the Channel first I will explain you the problem statement and we at some sample problem statement and we at some sample problem statement and we at some sample test cases going forward we will see how test cases going forward we will see how test cases going forward we will see how you can break this problem such that you you can break this problem such that you you can break this problem such that you only have to reverse a string and that only have to reverse a string and that only have to reverse a string and that remains the main part we will look at remains the main part we will look at remains the main part we will look at three different methods and then also do three different methods and then also do three different methods and then also do a dry run of one of the methods so that a dry run of one of the methods so that a dry run of one of the methods so that you can understand and visualize how all you can understand and visualize how all you can understand and visualize how all of this is actually working in action of this is actually working in action of this is actually working in action without further Ado let's get without further Ado let's get without further Ado let's get [Music] [Music] [Music] started first of all let's try to make started first of all let's try to make started first of all let's try to make sure that we are understanding the sure that we are understanding the sure that we are understanding the problem statement correctly in this problem statement correctly in this problem statement correctly in this problem you are given a string s and you problem you are given a string s and you problem you are given a string s and you have to reverse the order of each of the have to reverse the order of each of the have to reverse the order of each of the words while preserving the original words while preserving the original words while preserving the original spaces and the word order so what does spaces and the word order so what does spaces and the word order so what does that actually mean for example I have that actually mean for example I have that actually mean for example I have this test case with me you can see that this test case with me you can see that this test case with me you can see that this string has four words welcome to this string has four words welcome to this string has four words welcome to this world and each of this word is this world and each of this word is this world and each of this word is separated by a space that is defined so separated by a space that is defined so separated by a space that is defined so what you need to do is you need to what you need to do is you need to what you need to do is you need to preserve this exact order and reverse preserve this exact order and reverse preserve this exact order and reverse each of the word so when you perform each of the word so when you perform each of the word so when you perform this operation your final string should this operation your final string should this operation your final string should look something like this what do you see look something like this what do you see look something like this what do you see you see that this word welcome has been you see that this word welcome has been you see that this word welcome has been reversed then t o has been reversed then reversed then t o has been reversed then reversed then t o has been reversed then this has been reversed and then world this has been reversed and then world this has been reversed and then world has also been reversed notice that the has also been reversed notice that the has also been reversed notice that the punctuation mark has also reversed this punctuation mark has also reversed this punctuation mark has also reversed this exclamation comes over here so that is exclamation comes over here so that is exclamation comes over here so that is what you need to do similarly in a what you need to do similarly in a what you need to do similarly in a second test case what do you see you second test case what do you see you second test case what do you see you just have two words what's up and notice just have two words what's up and notice just have two words what's up and notice that words are separated by a space that that words are separated by a space that that words are separated by a space that is all you need to keep in mind so you is all you need to keep in mind so you is all you need to keep in mind so you reverse the first word and this is what reverse the first word and this is what reverse the first word and this is what you get notice that the ordering of the you get notice that the ordering of the you get notice that the ordering of the punctuations will also change it means punctuations will also change it means punctuations will also change it means that when you reverse the string you that when you reverse the string you that when you reverse the string you should not get f t a h apostrophy and should not get f t a h apostrophy and should not get f t a h apostrophy and then a w you want to reverse the entire then a w you want to reverse the entire then a w you want to reverse the entire thing so that is what the problem thing so that is what the problem thing so that is what the problem statement is how do you go about statement is how do you go about statement is how do you go about approaching it let us start with a approaching it let us start with a approaching it let us start with a sample test case I have this string sample test case I have this string sample test case I have this string welcome to this world and if you welcome to this world and if you welcome to this world and if you remember I said in the beginning that remember I said in the beginning that remember I said in the beginning that this problem just relies on the fact this problem just relies on the fact this problem just relies on the fact that how quickly you are able to reverse that how quickly you are able to reverse that how quickly you are able to reverse a given string so although you do not a given string so although you do not a given string so although you do not have to reverse the entire string you have to reverse the entire string you have to reverse the entire string you have to reverse each of the different have to reverse each of the different have to reverse each of the different words correct so the problem just simply words correct so the problem just simply words correct so the problem just simply breaks down into that you take up this breaks down into that you take up this breaks down into that you take up this string and then start to Traverse it as string and then start to Traverse it as string and then start to Traverse it as soon as you find a space this gives you soon as you find a space this gives you soon as you find a space this gives you one string correct so you will have this one string correct so you will have this one string correct so you will have this string with you and then you are going string with you and then you are going string with you and then you are going to pass it in a function now this to pass it in a function now this to pass it in a function now this function should return you the reverse function should return you the reverse function should return you the reverse string you will get back that string string you will get back that string string you will get back that string place it in your original string and place it in your original string and place it in your original string and then keep moving ahead similarly you then keep moving ahead similarly you then keep moving ahead similarly you will now get your next string send it to will now get your next string send it to will now get your next string send it to the function and then get the Reversed the function and then get the Reversed the function and then get the Reversed part once again you will do it for the part once again you will do it for the part once again you will do it for the next word and you will do it for the next word and you will do it for the next word and you will do it for the next word so this is how you proceed so next word so this is how you proceed so next word so this is how you proceed so if if you notice the major time you will if if you notice the major time you will if if you notice the major time you will be spending that is only when you are be spending that is only when you are be spending that is only when you are reversing a string so if we are able to reversing a string so if we are able to reversing a string so if we are able to crack that okay this is how I can crack that okay this is how I can crack that okay this is how I can reverse my string in the most efficient reverse my string in the most efficient reverse my string in the most efficient way that will give you the solution way that will give you the solution way that will give you the solution correct and that will be the most correct and that will be the most correct and that will be the most optimal so how can you go about optimal so how can you go about optimal so how can you go about reversing strings I want to discuss reversing strings I want to discuss reversing strings I want to discuss three particular methods and all of them three particular methods and all of them three particular methods and all of them are equally optimal so first of all let are equally optimal so first of all let are equally optimal so first of all let us say I have a sample string with me us say I have a sample string with me us say I have a sample string with me correct a Brute Force solution would be correct a Brute Force solution would be correct a Brute Force solution would be that okay you start from the beginning that okay you start from the beginning that okay you start from the beginning go all the way up to the end look at the go all the way up to the end look at the go all the way up to the end look at the string and then get it once again start string and then get it once again start string and then get it once again start from the beginning go to the second last from the beginning go to the second last from the beginning go to the second last and then get it instead what you can do and then get it instead what you can do and then get it instead what you can do is instead of traversing from front to is instead of traversing from front to is instead of traversing from front to back what you can do is you can start back what you can do is you can start back what you can do is you can start from the back Direction so now if you from the back Direction so now if you from the back Direction so now if you have a string you start traversing one have a string you start traversing one have a string you start traversing one character at a time from the backwards character at a time from the backwards character at a time from the backwards Direction and then construct your string Direction and then construct your string Direction and then construct your string so over here you will start to get e so over here you will start to get e so over here you will start to get e then a l then a p M A and A S and this then a l then a p M A and A S and this then a l then a p M A and A S and this string will get reversed correct so we string will get reversed correct so we string will get reversed correct so we were going step by step from the were going step by step from the were going step by step from the backwards direction right notice that backwards direction right notice that backwards direction right notice that this method takes up order of end time this method takes up order of end time this method takes up order of end time complexity because you are traving each complexity because you are traving each complexity because you are traving each of the character and it also takes up of the character and it also takes up of the character and it also takes up order of n space complexity because you order of n space complexity because you order of n space complexity because you need that extra space to store your need that extra space to store your need that extra space to store your reverse string right and it cannot get reverse string right and it cannot get reverse string right and it cannot get better than this the next method I want better than this the next method I want better than this the next method I want to talk about out is by using the stack to talk about out is by using the stack to talk about out is by using the stack data structure a stack data structure is data structure a stack data structure is data structure a stack data structure is very helpful because it follows the very helpful because it follows the very helpful because it follows the policy of last in first out so for policy of last in first out so for policy of last in first out so for example when I have my sample string example when I have my sample string example when I have my sample string over here and now what I do is I simply over here and now what I do is I simply over here and now what I do is I simply take a stack data structure and then take a stack data structure and then take a stack data structure and then what I'm going to do is I will start to what I'm going to do is I will start to what I'm going to do is I will start to Traverse from the left Direction Traverse from the left Direction Traverse from the left Direction character by character and put all of character by character and put all of character by character and put all of your characters in your stack right once your characters in your stack right once your characters in your stack right once you have iterated over the entire string you have iterated over the entire string you have iterated over the entire string all you need to do is just look at your all you need to do is just look at your all you need to do is just look at your stack and then start popping each stack and then start popping each stack and then start popping each character one at a time so first of all character one at a time so first of all character one at a time so first of all you will get an e then a l then a p then you will get an e then a l then a p then you will get an e then a l then a p then M then a and then s so what did we just M then a and then s so what did we just M then a and then s so what did we just do we were again able to reverse the do we were again able to reverse the do we were again able to reverse the string correct and once again what was string correct and once again what was string correct and once again what was the time complexity the time complexity the time complexity the time complexity the time complexity the time complexity is order of 2 * by n because you are is order of 2 * by n because you are is order of 2 * by n because you are first traversing the entire string to first traversing the entire string to first traversing the entire string to put it in your stack and then you are put it in your stack and then you are put it in your stack and then you are popping each character from the stack to popping each character from the stack to popping each character from the stack to get all of your entire characters so get all of your entire characters so get all of your entire characters so that is order of 2N and the space that is order of 2N and the space that is order of 2N and the space complexity of this solution is also complexity of this solution is also complexity of this solution is also order of n because you need that extra order of n because you need that extra order of n because you need that extra space to maintain your stack right order space to maintain your stack right order space to maintain your stack right order of 2N is also equivalent to order of n of 2N is also equivalent to order of n of 2N is also equivalent to order of n because two is just a constant but this because two is just a constant but this because two is just a constant but this is just a comparison how all of these is just a comparison how all of these is just a comparison how all of these methods are actually working you can use methods are actually working you can use methods are actually working you can use any method that you like I want to any method that you like I want to any method that you like I want to discuss one more method this next method discuss one more method this next method discuss one more method this next method I want to disc is the two-p pointer I want to disc is the two-p pointer I want to disc is the two-p pointer approach and it is slightly faster approach and it is slightly faster approach and it is slightly faster because what we do is we manage two because what we do is we manage two because what we do is we manage two pointers the first pointer and then the pointers the first pointer and then the pointers the first pointer and then the second pointer from the very end so now second pointer from the very end so now second pointer from the very end so now both of these pointers are pointing at both of these pointers are pointing at both of these pointers are pointing at the first and last locations correct and the first and last locations correct and the first and last locations correct and when this string will be reversed both when this string will be reversed both when this string will be reversed both the position of these characters will the position of these characters will the position of these characters will also be reversed in the final output also be reversed in the final output also be reversed in the final output right this s will be the first to appear right this s will be the first to appear right this s will be the first to appear and this T will come at the last so what and this T will come at the last so what and this T will come at the last so what I will do is when I have my pointers I will do is when I have my pointers I will do is when I have my pointers initialized I will swap the positions of initialized I will swap the positions of initialized I will swap the positions of the first pointer and the last pointer the first pointer and the last pointer the first pointer and the last pointer so what will this do this will start to so what will this do this will start to so what will this do this will start to change my string my string will now change my string my string will now change my string my string will now start to look like s over here and then start to look like s over here and then start to look like s over here and then a t over here right all of my characters a t over here right all of my characters a t over here right all of my characters are still intact but I'm not writing are still intact but I'm not writing are still intact but I'm not writing them now next what you do is you do left them now next what you do is you do left them now next what you do is you do left Plus+ and then you do WR minus minus and Plus+ and then you do WR minus minus and Plus+ and then you do WR minus minus and once again just swap the characters at once again just swap the characters at once again just swap the characters at both of these positions what do I get both of these positions what do I get both of these positions what do I get now I get an r and I get a w similarly now I get an r and I get a w similarly now I get an r and I get a w similarly keep moving ahead left Plus+ and then keep moving ahead left Plus+ and then keep moving ahead left Plus+ and then right minus minus swap both of them and right minus minus swap both of them and right minus minus swap both of them and now what do you get you get e over here now what do you get you get e over here now what do you get you get e over here and O over here this will go on and O over here this will go on and O over here this will go on happening and ultimately I will have t happening and ultimately I will have t happening and ultimately I will have t and then a n and then a p and a o and an and then a n and then a p and a o and an and then a n and then a p and a o and an I at this moment both the pointers will I at this moment both the pointers will I at this moment both the pointers will be pointing at the same character and be pointing at the same character and be pointing at the same character and that is how you know that okay you will that is how you know that okay you will that is how you know that okay you will stop so what just happened just by stop so what just happened just by stop so what just happened just by traversing half the string you were able traversing half the string you were able traversing half the string you were able to derive your reverse string correct so to derive your reverse string correct so to derive your reverse string correct so in a way this method Works in a Time in a way this method Works in a Time in a way this method Works in a Time complexity of order of N by2 and that is complexity of order of N by2 and that is complexity of order of N by2 and that is what makes this method slightly faster what makes this method slightly faster what makes this method slightly faster the space complexity of this solution the space complexity of this solution the space complexity of this solution will be order of n because you will need will be order of n because you will need will be order of n because you will need that extra space to actually swap your that extra space to actually swap your that extra space to actually swap your all the characters and then store your all the characters and then store your all the characters and then store your string so although all of these methods string so although all of these methods string so although all of these methods are different but the overall time are different but the overall time are different but the overall time complexity Remains the Same because even complexity Remains the Same because even complexity Remains the Same because even order of n by2 translates to order of n order of n by2 translates to order of n order of n by2 translates to order of n so you do not get a lot of speed so you do not get a lot of speed so you do not get a lot of speed difference but it is just good to know difference but it is just good to know difference but it is just good to know that hey there are ways by which you can that hey there are ways by which you can that hey there are ways by which you can reduce the time because think about it reduce the time because think about it reduce the time because think about it it is not always necessary that you have it is not always necessary that you have it is not always necessary that you have to Traverse the entire string there to Traverse the entire string there to Traverse the entire string there could be some use cases where you just could be some use cases where you just could be some use cases where you just need to determine how you are reversing need to determine how you are reversing need to determine how you are reversing the string and that is where these kind the string and that is where these kind the string and that is where these kind of approaches come in handy and it gives of approaches come in handy and it gives of approaches come in handy and it gives gives you more ideas as well so once you gives you more ideas as well so once you gives you more ideas as well so once you have figured this out here is my sample have figured this out here is my sample have figured this out here is my sample string once again right so I will take string once again right so I will take string once again right so I will take one word at a time and then apply the one word at a time and then apply the one word at a time and then apply the two-p pointer approach on each of the two-p pointer approach on each of the two-p pointer approach on each of the word so I will keep on continuing this word so I will keep on continuing this word so I will keep on continuing this for each of the word and then ultimately for each of the word and then ultimately for each of the word and then ultimately I will have my resultant answer right so I will have my resultant answer right so I will have my resultant answer right so I want to discuss this approach and just I want to discuss this approach and just I want to discuss this approach and just do a dryon of the code so that you can do a dryon of the code so that you can do a dryon of the code so that you can visualize how all of this actually works visualize how all of this actually works visualize how all of this actually works in action on the left side of your in action on the left side of your in action on the left side of your screen you will have the complete code screen you will have the complete code screen you will have the complete code to implement the solution and on the to implement the solution and on the to implement the solution and on the right I have the sample test case that right I have the sample test case that right I have the sample test case that is passed in as an input parameter to is passed in as an input parameter to is passed in as an input parameter to the function now before writing any code the function now before writing any code the function now before writing any code we must first learn how would you we must first learn how would you we must first learn how would you implement a function that takes in a implement a function that takes in a implement a function that takes in a world have a left pointer and a right world have a left pointer and a right world have a left pointer and a right pointer and then it would reverse it and pointer and then it would reverse it and pointer and then it would reverse it and then we can plug it in in all the then we can plug it in in all the then we can plug it in in all the required places so over here I have my required places so over here I have my required places so over here I have my method this is a method which will take method this is a method which will take method this is a method which will take in a character array that is in a character array that is in a character array that is representing my string it has a left representing my string it has a left representing my string it has a left pointer and a right pointer and then it pointer and a right pointer and then it pointer and a right pointer and then it will reverse all the positions so what will reverse all the positions so what will reverse all the positions so what does it do it runs a v Loop until the does it do it runs a v Loop until the does it do it runs a v Loop until the left pointer is behind the right pointer left pointer is behind the right pointer left pointer is behind the right pointer and for each of the iteration it will and for each of the iteration it will and for each of the iteration it will swap whatever is present in the left swap whatever is present in the left swap whatever is present in the left character and the right character and character and the right character and character and the right character and then just swap it and then it does a then just swap it and then it does a then just swap it and then it does a left Plus+ and a right minus minus so left Plus+ and a right minus minus so left Plus+ and a right minus minus so this will give me a reverse string now this will give me a reverse string now this will give me a reverse string now how do I actually use this method in my how do I actually use this method in my how do I actually use this method in my actual code so first of all where does actual code so first of all where does actual code so first of all where does this character array come from that is this character array come from that is this character array come from that is the first thing that we do what we do is the first thing that we do what we do is the first thing that we do what we do is we take our given string and convert the we take our given string and convert the we take our given string and convert the entire string to a character array so entire string to a character array so entire string to a character array so what it basically does is this is your what it basically does is this is your what it basically does is this is your string it will now start to look string it will now start to look string it will now start to look something like this this has now become something like this this has now become something like this this has now become a character array where each of the a character array where each of the a character array where each of the position is occupying one character position is occupying one character position is occupying one character right now Begins the fun part I right now Begins the fun part I right now Begins the fun part I initialize two pointers that is left and initialize two pointers that is left and initialize two pointers that is left and right currently both of them are right currently both of them are right currently both of them are pointing at the first character that is pointing at the first character that is pointing at the first character that is W the next part is to actually determine W the next part is to actually determine W the next part is to actually determine when are you getting a word so over here when are you getting a word so over here when are you getting a word so over here I'm running a while loop that will keep I'm running a while loop that will keep I'm running a while loop that will keep on incrementing the right pointer until on incrementing the right pointer until on incrementing the right pointer until I find a space so what does this Loop do I find a space so what does this Loop do I find a space so what does this Loop do this Loop will check if the element at this Loop will check if the element at this Loop will check if the element at the right pointer is a space if not it the right pointer is a space if not it the right pointer is a space if not it will keep on incrementing this right will keep on incrementing this right will keep on incrementing this right pointer one step pointer one step pointer one step ahead correct as soon as you reach this ahead correct as soon as you reach this ahead correct as soon as you reach this location this is what we are doing right location this is what we are doing right location this is what we are doing right right Plus+ as soon as I reach this right Plus+ as soon as I reach this right Plus+ as soon as I reach this location as soon as I encounter that location as soon as I encounter that location as soon as I encounter that okay my right character is at a space okay my right character is at a space okay my right character is at a space what do I do I will call my reverse what do I do I will call my reverse what do I do I will call my reverse function and in this reverse function I function and in this reverse function I function and in this reverse function I will send in my character array and then will send in my character array and then will send in my character array and then I will send in the left pointer and I I will send in the left pointer and I I will send in the left pointer and I will send in the right pointer will send in the right pointer will send in the right pointer so this character array gets sent in to so this character array gets sent in to so this character array gets sent in to my helper function that I just created my helper function that I just created my helper function that I just created and it has both of these pointers the and it has both of these pointers the and it has both of these pointers the left pointer and the right pointer and left pointer and the right pointer and left pointer and the right pointer and this does its magic all of the this does its magic all of the this does its magic all of the characters get reversed and they are characters get reversed and they are characters get reversed and they are placed back in your original array so placed back in your original array so placed back in your original array so basically your array starts to look basically your array starts to look basically your array starts to look something like this notice that this something like this notice that this something like this notice that this word has been reversed and we are done word has been reversed and we are done word has been reversed and we are done with the first word now so what do we do with the first word now so what do we do with the first word now so what do we do next we do left equals to right + 1 so next we do left equals to right + 1 so next we do left equals to right + 1 so this will increment my left pointer this will increment my left pointer this will increment my left pointer right over here and then once again this right over here and then once again this right over here and then once again this Loop will continue to run we will now Loop will continue to run we will now Loop will continue to run we will now increment this right pointer again ahead increment this right pointer again ahead increment this right pointer again ahead until we find a space you found a space until we find a space you found a space until we find a space you found a space again over here so it will go into the again over here so it will go into the again over here so it will go into the reverse function and then it will have reverse function and then it will have reverse function and then it will have the Reversed word over here so this will the Reversed word over here so this will the Reversed word over here so this will continue happening until your entire continue happening until your entire continue happening until your entire string is reversed and now once you have string is reversed and now once you have string is reversed and now once you have reversed each of the word you will reversed each of the word you will reversed each of the word you will simply simply simply return this new string from this array return this new string from this array return this new string from this array this function will convert the array this function will convert the array this function will convert the array back to your string and it will be back to your string and it will be back to your string and it will be reversed I hope I was able to simplify reversed I hope I was able to simplify reversed I hope I was able to simplify the problem and it solution for you as the problem and it solution for you as the problem and it solution for you as for my final thoughts I want to say that for my final thoughts I want to say that for my final thoughts I want to say that I would expect this kind of problem in a I would expect this kind of problem in a I would expect this kind of problem in a coding interview which is for a coding interview which is for a coding interview which is for a entry-level position because at those entry-level position because at those entry-level position because at those positions your interviewer is just positions your interviewer is just positions your interviewer is just trying to assess what is your thought trying to assess what is your thought trying to assess what is your thought process like how many different methods process like how many different methods process like how many different methods can you come up with so do not just rely can you come up with so do not just rely can you come up with so do not just rely on a single method your interviewer can on a single method your interviewer can on a single method your interviewer can always say that hey you cannot use this always say that hey you cannot use this always say that hey you cannot use this function so what will you do in such a function so what will you do in such a function so what will you do in such a scenario thinking abstract and thinking scenario thinking abstract and thinking scenario thinking abstract and thinking out of the box for different methods is out of the box for different methods is out of the box for different methods is very very helpful so while going very very helpful so while going very very helpful so while going throughout the video did you face any throughout the video did you face any throughout the video did you face any problems or do you have any other problems or do you have any other problems or do you have any other methods in Mind by which you can methods in Mind by which you can methods in Mind by which you can efficiently reverse a string tell me efficiently reverse a string tell me efficiently reverse a string tell me everything in the comment section below everything in the comment section below everything in the comment section below and I would love to discuss all of it and I would love to discuss all of it and I would love to discuss all of it with you also it will become a very good with you also it will become a very good with you also it will become a very good collection of all the different methods collection of all the different methods collection of all the different methods when you come back in the future and when you come back in the future and when you come back in the future and revise the problem as a reminder if you revise the problem as a reminder if you revise the problem as a reminder if you found this video helpful please do found this video helpful please do found this video helpful please do consider subscribing to my channel and consider subscribing to my channel and consider subscribing to my channel and share this video with your friends this share this video with your friends this share this video with your friends this motivates me to make more and more such motivates me to make more and more such motivates me to make more and more such videos where I simplify programming for videos where I simplify programming for videos where I simplify programming for you also a huge shout out to all the you also a huge shout out to all the you also a huge shout out to all the members who support my channel you guys members who support my channel you guys members who support my channel you guys really keep me going and as a member you really keep me going and as a member you really keep me going and as a member you do get PRI to reply to your comments as do get PRI to reply to your comments as do get PRI to reply to your comments as well stay tuned for my next video Until well stay tuned for my next video Until well stay tuned for my next video Until then see you",
+  "segments": [
+    {
+      "start": 2.629,
+      "duration": 0,
+      "text": "this is a fairly simple problem to solve"
+    },
+    {
+      "start": 2.639,
+      "duration": 0,
+      "text": "this is a fairly simple problem to solve as long as you understand how do you"
+    },
+    {
+      "start": 4.749,
+      "duration": 0,
+      "text": "as long as you understand how do you"
+    },
+    {
+      "start": 4.759,
+      "duration": 0,
+      "text": "as long as you understand how do you reverse a string in the best time"
+    },
+    {
+      "start": 6.71,
+      "duration": 0,
+      "text": "reverse a string in the best time"
+    },
+    {
+      "start": 6.72,
+      "duration": 0,
+      "text": "reverse a string in the best time possible so in this particular video I"
+    },
+    {
+      "start": 9.75,
+      "duration": 0,
+      "text": "possible so in this particular video I"
+    },
+    {
+      "start": 9.76,
+      "duration": 0,
+      "text": "possible so in this particular video I will be discussing three different"
+    },
+    {
+      "start": 11.35,
+      "duration": 0,
+      "text": "will be discussing three different"
+    },
+    {
+      "start": 11.36,
+      "duration": 0,
+      "text": "will be discussing three different methods how you can reverse a string and"
+    },
+    {
+      "start": 13.95,
+      "duration": 0,
+      "text": "methods how you can reverse a string and"
+    },
+    {
+      "start": 13.96,
+      "duration": 0,
+      "text": "methods how you can reverse a string and each of the method is equally optimal"
+    },
+    {
+      "start": 15.91,
+      "duration": 0,
+      "text": "each of the method is equally optimal"
+    },
+    {
+      "start": 15.92,
+      "duration": 0,
+      "text": "each of the method is equally optimal and fast as well all of them will give"
+    },
+    {
+      "start": 17.83,
+      "duration": 0,
+      "text": "and fast as well all of them will give"
+    },
+    {
+      "start": 17.84,
+      "duration": 0,
+      "text": "and fast as well all of them will give you a correct answer so let's find them"
+    },
+    {
+      "start": 19.67,
+      "duration": 0,
+      "text": "you a correct answer so let's find them"
+    },
+    {
+      "start": 19.68,
+      "duration": 0,
+      "text": "you a correct answer so let's find them out Hello friends welcome back to my"
+    },
+    {
+      "start": 21.349,
+      "duration": 0,
+      "text": "out Hello friends welcome back to my"
+    },
+    {
+      "start": 21.359,
+      "duration": 0,
+      "text": "out Hello friends welcome back to my Channel first I will explain you the"
+    },
+    {
+      "start": 23.589,
+      "duration": 0,
+      "text": "Channel first I will explain you the"
+    },
+    {
+      "start": 23.599,
+      "duration": 0,
+      "text": "Channel first I will explain you the problem statement and we at some sample"
+    },
+    {
+      "start": 25.39,
+      "duration": 0,
+      "text": "problem statement and we at some sample"
+    },
+    {
+      "start": 25.4,
+      "duration": 0,
+      "text": "problem statement and we at some sample test cases going forward we will see how"
+    },
+    {
+      "start": 28.189,
+      "duration": 0,
+      "text": "test cases going forward we will see how"
+    },
+    {
+      "start": 28.199,
+      "duration": 0,
+      "text": "test cases going forward we will see how you can break this problem such that you"
+    },
+    {
+      "start": 30.749,
+      "duration": 0,
+      "text": "you can break this problem such that you"
+    },
+    {
+      "start": 30.759,
+      "duration": 0,
+      "text": "you can break this problem such that you only have to reverse a string and that"
+    },
+    {
+      "start": 32.83,
+      "duration": 0,
+      "text": "only have to reverse a string and that"
+    },
+    {
+      "start": 32.84,
+      "duration": 0,
+      "text": "only have to reverse a string and that remains the main part we will look at"
+    },
+    {
+      "start": 34.75,
+      "duration": 0,
+      "text": "remains the main part we will look at"
+    },
+    {
+      "start": 34.76,
+      "duration": 0,
+      "text": "remains the main part we will look at three different methods and then also do"
+    },
+    {
+      "start": 36.549,
+      "duration": 0,
+      "text": "three different methods and then also do"
+    },
+    {
+      "start": 36.559,
+      "duration": 0,
+      "text": "three different methods and then also do a dry run of one of the methods so that"
+    },
+    {
+      "start": 38.389,
+      "duration": 0,
+      "text": "a dry run of one of the methods so that"
+    },
+    {
+      "start": 38.399,
+      "duration": 0,
+      "text": "a dry run of one of the methods so that you can understand and visualize how all"
+    },
+    {
+      "start": 39.91,
+      "duration": 0,
+      "text": "you can understand and visualize how all"
+    },
+    {
+      "start": 39.92,
+      "duration": 0,
+      "text": "you can understand and visualize how all of this is actually working in action"
+    },
+    {
+      "start": 41.75,
+      "duration": 0,
+      "text": "of this is actually working in action"
+    },
+    {
+      "start": 41.76,
+      "duration": 0,
+      "text": "of this is actually working in action without further Ado let's get"
+    },
+    {
+      "start": 43.98,
+      "duration": 0,
+      "text": "without further Ado let's get"
+    },
+    {
+      "start": 43.99,
+      "duration": 0,
+      "text": "without further Ado let's get [Music]"
+    },
+    {
+      "start": 45.99,
+      "duration": 0,
+      "text": "[Music]"
+    },
+    {
+      "start": 46.0,
+      "duration": 0,
+      "text": "[Music] started first of all let's try to make"
+    },
+    {
+      "start": 48.67,
+      "duration": 0,
+      "text": "started first of all let's try to make"
+    },
+    {
+      "start": 48.68,
+      "duration": 0,
+      "text": "started first of all let's try to make sure that we are understanding the"
+    },
+    {
+      "start": 50.15,
+      "duration": 0,
+      "text": "sure that we are understanding the"
+    },
+    {
+      "start": 50.16,
+      "duration": 0,
+      "text": "sure that we are understanding the problem statement correctly in this"
+    },
+    {
+      "start": 52.27,
+      "duration": 0,
+      "text": "problem statement correctly in this"
+    },
+    {
+      "start": 52.28,
+      "duration": 0,
+      "text": "problem statement correctly in this problem you are given a string s and you"
+    },
+    {
+      "start": 55.99,
+      "duration": 0,
+      "text": "problem you are given a string s and you"
+    },
+    {
+      "start": 56.0,
+      "duration": 0,
+      "text": "problem you are given a string s and you have to reverse the order of each of the"
+    },
+    {
+      "start": 58.59,
+      "duration": 0,
+      "text": "have to reverse the order of each of the"
+    },
+    {
+      "start": 58.6,
+      "duration": 0,
+      "text": "have to reverse the order of each of the words while preserving the original"
+    },
+    {
+      "start": 61.27,
+      "duration": 0,
+      "text": "words while preserving the original"
+    },
+    {
+      "start": 61.28,
+      "duration": 0,
+      "text": "words while preserving the original spaces and the word order so what does"
+    },
+    {
+      "start": 63.91,
+      "duration": 0,
+      "text": "spaces and the word order so what does"
+    },
+    {
+      "start": 63.92,
+      "duration": 0,
+      "text": "spaces and the word order so what does that actually mean for example I have"
+    },
+    {
+      "start": 66.469,
+      "duration": 0,
+      "text": "that actually mean for example I have"
+    },
+    {
+      "start": 66.479,
+      "duration": 0,
+      "text": "that actually mean for example I have this test case with me you can see that"
+    },
+    {
+      "start": 68.91,
+      "duration": 0,
+      "text": "this test case with me you can see that"
+    },
+    {
+      "start": 68.92,
+      "duration": 0,
+      "text": "this test case with me you can see that this string has four words welcome to"
+    },
+    {
+      "start": 71.149,
+      "duration": 0,
+      "text": "this string has four words welcome to"
+    },
+    {
+      "start": 71.159,
+      "duration": 0,
+      "text": "this string has four words welcome to this world and each of this word is"
+    },
+    {
+      "start": 74.749,
+      "duration": 0,
+      "text": "this world and each of this word is"
+    },
+    {
+      "start": 74.759,
+      "duration": 0,
+      "text": "this world and each of this word is separated by a space that is defined so"
+    },
+    {
+      "start": 78.99,
+      "duration": 0,
+      "text": "separated by a space that is defined so"
+    },
+    {
+      "start": 79.0,
+      "duration": 0,
+      "text": "separated by a space that is defined so what you need to do is you need to"
+    },
+    {
+      "start": 80.95,
+      "duration": 0,
+      "text": "what you need to do is you need to"
+    },
+    {
+      "start": 80.96000000000001,
+      "duration": 0,
+      "text": "what you need to do is you need to preserve this exact order and reverse"
+    },
+    {
+      "start": 83.91,
+      "duration": 0,
+      "text": "preserve this exact order and reverse"
+    },
+    {
+      "start": 83.92,
+      "duration": 0,
+      "text": "preserve this exact order and reverse each of the word so when you perform"
+    },
+    {
+      "start": 86.91,
+      "duration": 0,
+      "text": "each of the word so when you perform"
+    },
+    {
+      "start": 86.92,
+      "duration": 0,
+      "text": "each of the word so when you perform this operation your final string should"
+    },
+    {
+      "start": 89.19,
+      "duration": 0,
+      "text": "this operation your final string should"
+    },
+    {
+      "start": 89.2,
+      "duration": 0,
+      "text": "this operation your final string should look something like this what do you see"
+    },
+    {
+      "start": 91.87,
+      "duration": 0,
+      "text": "look something like this what do you see"
+    },
+    {
+      "start": 91.88,
+      "duration": 0,
+      "text": "look something like this what do you see you see that this word welcome has been"
+    },
+    {
+      "start": 94.35,
+      "duration": 0,
+      "text": "you see that this word welcome has been"
+    },
+    {
+      "start": 94.36,
+      "duration": 0,
+      "text": "you see that this word welcome has been reversed then t o has been reversed then"
+    },
+    {
+      "start": 97.87,
+      "duration": 0,
+      "text": "reversed then t o has been reversed then"
+    },
+    {
+      "start": 97.88,
+      "duration": 0,
+      "text": "reversed then t o has been reversed then this has been reversed and then world"
+    },
+    {
+      "start": 100.38900000000001,
+      "duration": 0,
+      "text": "this has been reversed and then world"
+    },
+    {
+      "start": 100.399,
+      "duration": 0,
+      "text": "this has been reversed and then world has also been reversed notice that the"
+    },
+    {
+      "start": 103.67,
+      "duration": 0,
+      "text": "has also been reversed notice that the"
+    },
+    {
+      "start": 103.68,
+      "duration": 0,
+      "text": "has also been reversed notice that the punctuation mark has also reversed this"
+    },
+    {
+      "start": 106.35,
+      "duration": 0,
+      "text": "punctuation mark has also reversed this"
+    },
+    {
+      "start": 106.36,
+      "duration": 0,
+      "text": "punctuation mark has also reversed this exclamation comes over here so that is"
+    },
+    {
+      "start": 109.469,
+      "duration": 0,
+      "text": "exclamation comes over here so that is"
+    },
+    {
+      "start": 109.479,
+      "duration": 0,
+      "text": "exclamation comes over here so that is what you need to do similarly in a"
+    },
+    {
+      "start": 111.83,
+      "duration": 0,
+      "text": "what you need to do similarly in a"
+    },
+    {
+      "start": 111.84,
+      "duration": 0,
+      "text": "what you need to do similarly in a second test case what do you see you"
+    },
+    {
+      "start": 113.55,
+      "duration": 0,
+      "text": "second test case what do you see you"
+    },
+    {
+      "start": 113.56,
+      "duration": 0,
+      "text": "second test case what do you see you just have two words what's up and notice"
+    },
+    {
+      "start": 116.789,
+      "duration": 0,
+      "text": "just have two words what's up and notice"
+    },
+    {
+      "start": 116.799,
+      "duration": 0,
+      "text": "just have two words what's up and notice that words are separated by a space that"
+    },
+    {
+      "start": 120.149,
+      "duration": 0,
+      "text": "that words are separated by a space that"
+    },
+    {
+      "start": 120.159,
+      "duration": 0,
+      "text": "that words are separated by a space that is all you need to keep in mind so you"
+    },
+    {
+      "start": 122.429,
+      "duration": 0,
+      "text": "is all you need to keep in mind so you"
+    },
+    {
+      "start": 122.439,
+      "duration": 0,
+      "text": "is all you need to keep in mind so you reverse the first word and this is what"
+    },
+    {
+      "start": 124.709,
+      "duration": 0,
+      "text": "reverse the first word and this is what"
+    },
+    {
+      "start": 124.719,
+      "duration": 0,
+      "text": "reverse the first word and this is what you get notice that the ordering of the"
+    },
+    {
+      "start": 127.709,
+      "duration": 0,
+      "text": "you get notice that the ordering of the"
+    },
+    {
+      "start": 127.719,
+      "duration": 0,
+      "text": "you get notice that the ordering of the punctuations will also change it means"
+    },
+    {
+      "start": 130.15,
+      "duration": 0,
+      "text": "punctuations will also change it means"
+    },
+    {
+      "start": 130.16,
+      "duration": 0,
+      "text": "punctuations will also change it means that when you reverse the string you"
+    },
+    {
+      "start": 131.949,
+      "duration": 0,
+      "text": "that when you reverse the string you"
+    },
+    {
+      "start": 131.959,
+      "duration": 0,
+      "text": "that when you reverse the string you should not get f t a h apostrophy and"
+    },
+    {
+      "start": 136.11,
+      "duration": 0,
+      "text": "should not get f t a h apostrophy and"
+    },
+    {
+      "start": 136.12,
+      "duration": 0,
+      "text": "should not get f t a h apostrophy and then a w you want to reverse the entire"
+    },
+    {
+      "start": 138.82999999999998,
+      "duration": 0,
+      "text": "then a w you want to reverse the entire"
+    },
+    {
+      "start": 138.84,
+      "duration": 0,
+      "text": "then a w you want to reverse the entire thing so that is what the problem"
+    },
+    {
+      "start": 141.27,
+      "duration": 0,
+      "text": "thing so that is what the problem"
+    },
+    {
+      "start": 141.28,
+      "duration": 0,
+      "text": "thing so that is what the problem statement is how do you go about"
+    },
+    {
+      "start": 143.15,
+      "duration": 0,
+      "text": "statement is how do you go about"
+    },
+    {
+      "start": 143.16,
+      "duration": 0,
+      "text": "statement is how do you go about approaching it let us start with a"
+    },
+    {
+      "start": 145.03,
+      "duration": 0,
+      "text": "approaching it let us start with a"
+    },
+    {
+      "start": 145.04,
+      "duration": 0,
+      "text": "approaching it let us start with a sample test case I have this string"
+    },
+    {
+      "start": 146.99,
+      "duration": 0,
+      "text": "sample test case I have this string"
+    },
+    {
+      "start": 147.0,
+      "duration": 0,
+      "text": "sample test case I have this string welcome to this world and if you"
+    },
+    {
+      "start": 149.27,
+      "duration": 0,
+      "text": "welcome to this world and if you"
+    },
+    {
+      "start": 149.28,
+      "duration": 0,
+      "text": "welcome to this world and if you remember I said in the beginning that"
+    },
+    {
+      "start": 152.11,
+      "duration": 0,
+      "text": "remember I said in the beginning that"
+    },
+    {
+      "start": 152.12,
+      "duration": 0,
+      "text": "remember I said in the beginning that this problem just relies on the fact"
+    },
+    {
+      "start": 154.75,
+      "duration": 0,
+      "text": "this problem just relies on the fact"
+    },
+    {
+      "start": 154.76,
+      "duration": 0,
+      "text": "this problem just relies on the fact that how quickly you are able to reverse"
+    },
+    {
+      "start": 157.39,
+      "duration": 0,
+      "text": "that how quickly you are able to reverse"
+    },
+    {
+      "start": 157.4,
+      "duration": 0,
+      "text": "that how quickly you are able to reverse a given string so although you do not"
+    },
+    {
+      "start": 160.79,
+      "duration": 0,
+      "text": "a given string so although you do not"
+    },
+    {
+      "start": 160.8,
+      "duration": 0,
+      "text": "a given string so although you do not have to reverse the entire string you"
+    },
+    {
+      "start": 163.47,
+      "duration": 0,
+      "text": "have to reverse the entire string you"
+    },
+    {
+      "start": 163.48,
+      "duration": 0,
+      "text": "have to reverse the entire string you have to reverse each of the different"
+    },
+    {
+      "start": 165.91,
+      "duration": 0,
+      "text": "have to reverse each of the different"
+    },
+    {
+      "start": 165.92000000000002,
+      "duration": 0,
+      "text": "have to reverse each of the different words correct so the problem just simply"
+    },
+    {
+      "start": 169.949,
+      "duration": 0,
+      "text": "words correct so the problem just simply"
+    },
+    {
+      "start": 169.959,
+      "duration": 0,
+      "text": "words correct so the problem just simply breaks down into that you take up this"
+    },
+    {
+      "start": 172.79,
+      "duration": 0,
+      "text": "breaks down into that you take up this"
+    },
+    {
+      "start": 172.8,
+      "duration": 0,
+      "text": "breaks down into that you take up this string and then start to Traverse it as"
+    },
+    {
+      "start": 176.19,
+      "duration": 0,
+      "text": "string and then start to Traverse it as"
+    },
+    {
+      "start": 176.2,
+      "duration": 0,
+      "text": "string and then start to Traverse it as soon as you find a space this gives you"
+    },
+    {
+      "start": 179.11,
+      "duration": 0,
+      "text": "soon as you find a space this gives you"
+    },
+    {
+      "start": 179.12,
+      "duration": 0,
+      "text": "soon as you find a space this gives you one string correct so you will have this"
+    },
+    {
+      "start": 182.03,
+      "duration": 0,
+      "text": "one string correct so you will have this"
+    },
+    {
+      "start": 182.04,
+      "duration": 0,
+      "text": "one string correct so you will have this string with you and then you are going"
+    },
+    {
+      "start": 184.35,
+      "duration": 0,
+      "text": "string with you and then you are going"
+    },
+    {
+      "start": 184.36,
+      "duration": 0,
+      "text": "string with you and then you are going to pass it in a function now this"
+    },
+    {
+      "start": 187.63,
+      "duration": 0,
+      "text": "to pass it in a function now this"
+    },
+    {
+      "start": 187.64,
+      "duration": 0,
+      "text": "to pass it in a function now this function should return you the reverse"
+    },
+    {
+      "start": 190.19,
+      "duration": 0,
+      "text": "function should return you the reverse"
+    },
+    {
+      "start": 190.2,
+      "duration": 0,
+      "text": "function should return you the reverse string you will get back that string"
+    },
+    {
+      "start": 192.91,
+      "duration": 0,
+      "text": "string you will get back that string"
+    },
+    {
+      "start": 192.92,
+      "duration": 0,
+      "text": "string you will get back that string place it in your original string and"
+    },
+    {
+      "start": 194.75,
+      "duration": 0,
+      "text": "place it in your original string and"
+    },
+    {
+      "start": 194.76,
+      "duration": 0,
+      "text": "place it in your original string and then keep moving ahead similarly you"
+    },
+    {
+      "start": 197.11,
+      "duration": 0,
+      "text": "then keep moving ahead similarly you"
+    },
+    {
+      "start": 197.12,
+      "duration": 0,
+      "text": "then keep moving ahead similarly you will now get your next string send it to"
+    },
+    {
+      "start": 199.47,
+      "duration": 0,
+      "text": "will now get your next string send it to"
+    },
+    {
+      "start": 199.48,
+      "duration": 0,
+      "text": "will now get your next string send it to the function and then get the Reversed"
+    },
+    {
+      "start": 201.789,
+      "duration": 0,
+      "text": "the function and then get the Reversed"
+    },
+    {
+      "start": 201.799,
+      "duration": 0,
+      "text": "the function and then get the Reversed part once again you will do it for the"
+    },
+    {
+      "start": 204.07,
+      "duration": 0,
+      "text": "part once again you will do it for the"
+    },
+    {
+      "start": 204.07999999999998,
+      "duration": 0,
+      "text": "part once again you will do it for the next word and you will do it for the"
+    },
+    {
+      "start": 205.869,
+      "duration": 0,
+      "text": "next word and you will do it for the"
+    },
+    {
+      "start": 205.879,
+      "duration": 0,
+      "text": "next word and you will do it for the next word so this is how you proceed so"
+    },
+    {
+      "start": 209.429,
+      "duration": 0,
+      "text": "next word so this is how you proceed so"
+    },
+    {
+      "start": 209.439,
+      "duration": 0,
+      "text": "next word so this is how you proceed so if if you notice the major time you will"
+    },
+    {
+      "start": 212.03,
+      "duration": 0,
+      "text": "if if you notice the major time you will"
+    },
+    {
+      "start": 212.04,
+      "duration": 0,
+      "text": "if if you notice the major time you will be spending that is only when you are"
+    },
+    {
+      "start": 214.50900000000001,
+      "duration": 0,
+      "text": "be spending that is only when you are"
+    },
+    {
+      "start": 214.519,
+      "duration": 0,
+      "text": "be spending that is only when you are reversing a string so if we are able to"
+    },
+    {
+      "start": 218.149,
+      "duration": 0,
+      "text": "reversing a string so if we are able to"
+    },
+    {
+      "start": 218.159,
+      "duration": 0,
+      "text": "reversing a string so if we are able to crack that okay this is how I can"
+    },
+    {
+      "start": 220.35,
+      "duration": 0,
+      "text": "crack that okay this is how I can"
+    },
+    {
+      "start": 220.36,
+      "duration": 0,
+      "text": "crack that okay this is how I can reverse my string in the most efficient"
+    },
+    {
+      "start": 222.19,
+      "duration": 0,
+      "text": "reverse my string in the most efficient"
+    },
+    {
+      "start": 222.2,
+      "duration": 0,
+      "text": "reverse my string in the most efficient way that will give you the solution"
+    },
+    {
+      "start": 224.149,
+      "duration": 0,
+      "text": "way that will give you the solution"
+    },
+    {
+      "start": 224.159,
+      "duration": 0,
+      "text": "way that will give you the solution correct and that will be the most"
+    },
+    {
+      "start": 226.11,
+      "duration": 0,
+      "text": "correct and that will be the most"
+    },
+    {
+      "start": 226.12,
+      "duration": 0,
+      "text": "correct and that will be the most optimal so how can you go about"
+    },
+    {
+      "start": 228.55,
+      "duration": 0,
+      "text": "optimal so how can you go about"
+    },
+    {
+      "start": 228.56,
+      "duration": 0,
+      "text": "optimal so how can you go about reversing strings I want to discuss"
+    },
+    {
+      "start": 230.99,
+      "duration": 0,
+      "text": "reversing strings I want to discuss"
+    },
+    {
+      "start": 231.0,
+      "duration": 0,
+      "text": "reversing strings I want to discuss three particular methods and all of them"
+    },
+    {
+      "start": 233.22899999999998,
+      "duration": 0,
+      "text": "three particular methods and all of them"
+    },
+    {
+      "start": 233.239,
+      "duration": 0,
+      "text": "three particular methods and all of them are equally optimal so first of all let"
+    },
+    {
+      "start": 236.149,
+      "duration": 0,
+      "text": "are equally optimal so first of all let"
+    },
+    {
+      "start": 236.159,
+      "duration": 0,
+      "text": "are equally optimal so first of all let us say I have a sample string with me"
+    },
+    {
+      "start": 238.19,
+      "duration": 0,
+      "text": "us say I have a sample string with me"
+    },
+    {
+      "start": 238.2,
+      "duration": 0,
+      "text": "us say I have a sample string with me correct a Brute Force solution would be"
+    },
+    {
+      "start": 240.429,
+      "duration": 0,
+      "text": "correct a Brute Force solution would be"
+    },
+    {
+      "start": 240.439,
+      "duration": 0,
+      "text": "correct a Brute Force solution would be that okay you start from the beginning"
+    },
+    {
+      "start": 242.39,
+      "duration": 0,
+      "text": "that okay you start from the beginning"
+    },
+    {
+      "start": 242.4,
+      "duration": 0,
+      "text": "that okay you start from the beginning go all the way up to the end look at the"
+    },
+    {
+      "start": 244.11,
+      "duration": 0,
+      "text": "go all the way up to the end look at the"
+    },
+    {
+      "start": 244.12,
+      "duration": 0,
+      "text": "go all the way up to the end look at the string and then get it once again start"
+    },
+    {
+      "start": 246.069,
+      "duration": 0,
+      "text": "string and then get it once again start"
+    },
+    {
+      "start": 246.079,
+      "duration": 0,
+      "text": "string and then get it once again start from the beginning go to the second last"
+    },
+    {
+      "start": 247.71,
+      "duration": 0,
+      "text": "from the beginning go to the second last"
+    },
+    {
+      "start": 247.72,
+      "duration": 0,
+      "text": "from the beginning go to the second last and then get it instead what you can do"
+    },
+    {
+      "start": 250.11,
+      "duration": 0,
+      "text": "and then get it instead what you can do"
+    },
+    {
+      "start": 250.12,
+      "duration": 0,
+      "text": "and then get it instead what you can do is instead of traversing from front to"
+    },
+    {
+      "start": 252.55,
+      "duration": 0,
+      "text": "is instead of traversing from front to"
+    },
+    {
+      "start": 252.56,
+      "duration": 0,
+      "text": "is instead of traversing from front to back what you can do is you can start"
+    },
+    {
+      "start": 254.55,
+      "duration": 0,
+      "text": "back what you can do is you can start"
+    },
+    {
+      "start": 254.56,
+      "duration": 0,
+      "text": "back what you can do is you can start from the back Direction so now if you"
+    },
+    {
+      "start": 257.31,
+      "duration": 0,
+      "text": "from the back Direction so now if you"
+    },
+    {
+      "start": 257.32,
+      "duration": 0,
+      "text": "from the back Direction so now if you have a string you start traversing one"
+    },
+    {
+      "start": 259.909,
+      "duration": 0,
+      "text": "have a string you start traversing one"
+    },
+    {
+      "start": 259.919,
+      "duration": 0,
+      "text": "have a string you start traversing one character at a time from the backwards"
+    },
+    {
+      "start": 261.749,
+      "duration": 0,
+      "text": "character at a time from the backwards"
+    },
+    {
+      "start": 261.759,
+      "duration": 0,
+      "text": "character at a time from the backwards Direction and then construct your string"
+    },
+    {
+      "start": 264.43,
+      "duration": 0,
+      "text": "Direction and then construct your string"
+    },
+    {
+      "start": 264.44,
+      "duration": 0,
+      "text": "Direction and then construct your string so over here you will start to get e"
+    },
+    {
+      "start": 267.909,
+      "duration": 0,
+      "text": "so over here you will start to get e"
+    },
+    {
+      "start": 267.919,
+      "duration": 0,
+      "text": "so over here you will start to get e then a l then a p M A and A S and this"
+    },
+    {
+      "start": 273.749,
+      "duration": 0,
+      "text": "then a l then a p M A and A S and this"
+    },
+    {
+      "start": 273.759,
+      "duration": 0,
+      "text": "then a l then a p M A and A S and this string will get reversed correct so we"
+    },
+    {
+      "start": 276.43,
+      "duration": 0,
+      "text": "string will get reversed correct so we"
+    },
+    {
+      "start": 276.44,
+      "duration": 0,
+      "text": "string will get reversed correct so we were going step by step from the"
+    },
+    {
+      "start": 278.35,
+      "duration": 0,
+      "text": "were going step by step from the"
+    },
+    {
+      "start": 278.36,
+      "duration": 0,
+      "text": "were going step by step from the backwards direction right notice that"
+    },
+    {
+      "start": 281.43,
+      "duration": 0,
+      "text": "backwards direction right notice that"
+    },
+    {
+      "start": 281.44,
+      "duration": 0,
+      "text": "backwards direction right notice that this method takes up order of end time"
+    },
+    {
+      "start": 283.629,
+      "duration": 0,
+      "text": "this method takes up order of end time"
+    },
+    {
+      "start": 283.639,
+      "duration": 0,
+      "text": "this method takes up order of end time complexity because you are traving each"
+    },
+    {
+      "start": 286.11,
+      "duration": 0,
+      "text": "complexity because you are traving each"
+    },
+    {
+      "start": 286.12,
+      "duration": 0,
+      "text": "complexity because you are traving each of the character and it also takes up"
+    },
+    {
+      "start": 288.749,
+      "duration": 0,
+      "text": "of the character and it also takes up"
+    },
+    {
+      "start": 288.759,
+      "duration": 0,
+      "text": "of the character and it also takes up order of n space complexity because you"
+    },
+    {
+      "start": 291.43,
+      "duration": 0,
+      "text": "order of n space complexity because you"
+    },
+    {
+      "start": 291.44,
+      "duration": 0,
+      "text": "order of n space complexity because you need that extra space to store your"
+    },
+    {
+      "start": 293.749,
+      "duration": 0,
+      "text": "need that extra space to store your"
+    },
+    {
+      "start": 293.759,
+      "duration": 0,
+      "text": "need that extra space to store your reverse string right and it cannot get"
+    },
+    {
+      "start": 296.59000000000003,
+      "duration": 0,
+      "text": "reverse string right and it cannot get"
+    },
+    {
+      "start": 296.6,
+      "duration": 0,
+      "text": "reverse string right and it cannot get better than this the next method I want"
+    },
+    {
+      "start": 298.909,
+      "duration": 0,
+      "text": "better than this the next method I want"
+    },
+    {
+      "start": 298.919,
+      "duration": 0,
+      "text": "better than this the next method I want to talk about out is by using the stack"
+    },
+    {
+      "start": 301.029,
+      "duration": 0,
+      "text": "to talk about out is by using the stack"
+    },
+    {
+      "start": 301.039,
+      "duration": 0,
+      "text": "to talk about out is by using the stack data structure a stack data structure is"
+    },
+    {
+      "start": 303.79,
+      "duration": 0,
+      "text": "data structure a stack data structure is"
+    },
+    {
+      "start": 303.8,
+      "duration": 0,
+      "text": "data structure a stack data structure is very helpful because it follows the"
+    },
+    {
+      "start": 306.029,
+      "duration": 0,
+      "text": "very helpful because it follows the"
+    },
+    {
+      "start": 306.039,
+      "duration": 0,
+      "text": "very helpful because it follows the policy of last in first out so for"
+    },
+    {
+      "start": 309.51,
+      "duration": 0,
+      "text": "policy of last in first out so for"
+    },
+    {
+      "start": 309.52,
+      "duration": 0,
+      "text": "policy of last in first out so for example when I have my sample string"
+    },
+    {
+      "start": 311.55,
+      "duration": 0,
+      "text": "example when I have my sample string"
+    },
+    {
+      "start": 311.56,
+      "duration": 0,
+      "text": "example when I have my sample string over here and now what I do is I simply"
+    },
+    {
+      "start": 314.71,
+      "duration": 0,
+      "text": "over here and now what I do is I simply"
+    },
+    {
+      "start": 314.72,
+      "duration": 0,
+      "text": "over here and now what I do is I simply take a stack data structure and then"
+    },
+    {
+      "start": 317.55,
+      "duration": 0,
+      "text": "take a stack data structure and then"
+    },
+    {
+      "start": 317.56,
+      "duration": 0,
+      "text": "take a stack data structure and then what I'm going to do is I will start to"
+    },
+    {
+      "start": 319.55,
+      "duration": 0,
+      "text": "what I'm going to do is I will start to"
+    },
+    {
+      "start": 319.56,
+      "duration": 0,
+      "text": "what I'm going to do is I will start to Traverse from the left Direction"
+    },
+    {
+      "start": 321.39,
+      "duration": 0,
+      "text": "Traverse from the left Direction"
+    },
+    {
+      "start": 321.4,
+      "duration": 0,
+      "text": "Traverse from the left Direction character by character and put all of"
+    },
+    {
+      "start": 323.83,
+      "duration": 0,
+      "text": "character by character and put all of"
+    },
+    {
+      "start": 323.84,
+      "duration": 0,
+      "text": "character by character and put all of your characters in your stack right once"
+    },
+    {
+      "start": 327.27,
+      "duration": 0,
+      "text": "your characters in your stack right once"
+    },
+    {
+      "start": 327.28,
+      "duration": 0,
+      "text": "your characters in your stack right once you have iterated over the entire string"
+    },
+    {
+      "start": 329.749,
+      "duration": 0,
+      "text": "you have iterated over the entire string"
+    },
+    {
+      "start": 329.759,
+      "duration": 0,
+      "text": "you have iterated over the entire string all you need to do is just look at your"
+    },
+    {
+      "start": 331.749,
+      "duration": 0,
+      "text": "all you need to do is just look at your"
+    },
+    {
+      "start": 331.759,
+      "duration": 0,
+      "text": "all you need to do is just look at your stack and then start popping each"
+    },
+    {
+      "start": 334.15,
+      "duration": 0,
+      "text": "stack and then start popping each"
+    },
+    {
+      "start": 334.15999999999997,
+      "duration": 0,
+      "text": "stack and then start popping each character one at a time so first of all"
+    },
+    {
+      "start": 336.51,
+      "duration": 0,
+      "text": "character one at a time so first of all"
+    },
+    {
+      "start": 336.52,
+      "duration": 0,
+      "text": "character one at a time so first of all you will get an e then a l then a p then"
+    },
+    {
+      "start": 340.15,
+      "duration": 0,
+      "text": "you will get an e then a l then a p then"
+    },
+    {
+      "start": 340.15999999999997,
+      "duration": 0,
+      "text": "you will get an e then a l then a p then M then a and then s so what did we just"
+    },
+    {
+      "start": 343.71,
+      "duration": 0,
+      "text": "M then a and then s so what did we just"
+    },
+    {
+      "start": 343.72,
+      "duration": 0,
+      "text": "M then a and then s so what did we just do we were again able to reverse the"
+    },
+    {
+      "start": 346.029,
+      "duration": 0,
+      "text": "do we were again able to reverse the"
+    },
+    {
+      "start": 346.039,
+      "duration": 0,
+      "text": "do we were again able to reverse the string correct and once again what was"
+    },
+    {
+      "start": 348.87,
+      "duration": 0,
+      "text": "string correct and once again what was"
+    },
+    {
+      "start": 348.88,
+      "duration": 0,
+      "text": "string correct and once again what was the time complexity the time complexity"
+    },
+    {
+      "start": 351.15,
+      "duration": 0,
+      "text": "the time complexity the time complexity"
+    },
+    {
+      "start": 351.15999999999997,
+      "duration": 0,
+      "text": "the time complexity the time complexity is order of 2 * by n because you are"
+    },
+    {
+      "start": 354.51,
+      "duration": 0,
+      "text": "is order of 2 * by n because you are"
+    },
+    {
+      "start": 354.52,
+      "duration": 0,
+      "text": "is order of 2 * by n because you are first traversing the entire string to"
+    },
+    {
+      "start": 356.30899999999997,
+      "duration": 0,
+      "text": "first traversing the entire string to"
+    },
+    {
+      "start": 356.319,
+      "duration": 0,
+      "text": "first traversing the entire string to put it in your stack and then you are"
+    },
+    {
+      "start": 358.629,
+      "duration": 0,
+      "text": "put it in your stack and then you are"
+    },
+    {
+      "start": 358.639,
+      "duration": 0,
+      "text": "put it in your stack and then you are popping each character from the stack to"
+    },
+    {
+      "start": 361.07,
+      "duration": 0,
+      "text": "popping each character from the stack to"
+    },
+    {
+      "start": 361.08,
+      "duration": 0,
+      "text": "popping each character from the stack to get all of your entire characters so"
+    },
+    {
+      "start": 363.629,
+      "duration": 0,
+      "text": "get all of your entire characters so"
+    },
+    {
+      "start": 363.639,
+      "duration": 0,
+      "text": "get all of your entire characters so that is order of 2N and the space"
+    },
+    {
+      "start": 366.23,
+      "duration": 0,
+      "text": "that is order of 2N and the space"
+    },
+    {
+      "start": 366.24,
+      "duration": 0,
+      "text": "that is order of 2N and the space complexity of this solution is also"
+    },
+    {
+      "start": 367.71,
+      "duration": 0,
+      "text": "complexity of this solution is also"
+    },
+    {
+      "start": 367.72,
+      "duration": 0,
+      "text": "complexity of this solution is also order of n because you need that extra"
+    },
+    {
+      "start": 370.35,
+      "duration": 0,
+      "text": "order of n because you need that extra"
+    },
+    {
+      "start": 370.36,
+      "duration": 0,
+      "text": "order of n because you need that extra space to maintain your stack right order"
+    },
+    {
+      "start": 373.749,
+      "duration": 0,
+      "text": "space to maintain your stack right order"
+    },
+    {
+      "start": 373.759,
+      "duration": 0,
+      "text": "space to maintain your stack right order of 2N is also equivalent to order of n"
+    },
+    {
+      "start": 376.909,
+      "duration": 0,
+      "text": "of 2N is also equivalent to order of n"
+    },
+    {
+      "start": 376.919,
+      "duration": 0,
+      "text": "of 2N is also equivalent to order of n because two is just a constant but this"
+    },
+    {
+      "start": 379.749,
+      "duration": 0,
+      "text": "because two is just a constant but this"
+    },
+    {
+      "start": 379.759,
+      "duration": 0,
+      "text": "because two is just a constant but this is just a comparison how all of these"
+    },
+    {
+      "start": 381.87,
+      "duration": 0,
+      "text": "is just a comparison how all of these"
+    },
+    {
+      "start": 381.88,
+      "duration": 0,
+      "text": "is just a comparison how all of these methods are actually working you can use"
+    },
+    {
+      "start": 384.27,
+      "duration": 0,
+      "text": "methods are actually working you can use"
+    },
+    {
+      "start": 384.28,
+      "duration": 0,
+      "text": "methods are actually working you can use any method that you like I want to"
+    },
+    {
+      "start": 386.469,
+      "duration": 0,
+      "text": "any method that you like I want to"
+    },
+    {
+      "start": 386.479,
+      "duration": 0,
+      "text": "any method that you like I want to discuss one more method this next method"
+    },
+    {
+      "start": 388.749,
+      "duration": 0,
+      "text": "discuss one more method this next method"
+    },
+    {
+      "start": 388.759,
+      "duration": 0,
+      "text": "discuss one more method this next method I want to disc is the two-p pointer"
+    },
+    {
+      "start": 390.749,
+      "duration": 0,
+      "text": "I want to disc is the two-p pointer"
+    },
+    {
+      "start": 390.759,
+      "duration": 0,
+      "text": "I want to disc is the two-p pointer approach and it is slightly faster"
+    },
+    {
+      "start": 393.39,
+      "duration": 0,
+      "text": "approach and it is slightly faster"
+    },
+    {
+      "start": 393.4,
+      "duration": 0,
+      "text": "approach and it is slightly faster because what we do is we manage two"
+    },
+    {
+      "start": 395.589,
+      "duration": 0,
+      "text": "because what we do is we manage two"
+    },
+    {
+      "start": 395.599,
+      "duration": 0,
+      "text": "because what we do is we manage two pointers the first pointer and then the"
+    },
+    {
+      "start": 398.79,
+      "duration": 0,
+      "text": "pointers the first pointer and then the"
+    },
+    {
+      "start": 398.8,
+      "duration": 0,
+      "text": "pointers the first pointer and then the second pointer from the very end so now"
+    },
+    {
+      "start": 402.029,
+      "duration": 0,
+      "text": "second pointer from the very end so now"
+    },
+    {
+      "start": 402.039,
+      "duration": 0,
+      "text": "second pointer from the very end so now both of these pointers are pointing at"
+    },
+    {
+      "start": 404.30899999999997,
+      "duration": 0,
+      "text": "both of these pointers are pointing at"
+    },
+    {
+      "start": 404.319,
+      "duration": 0,
+      "text": "both of these pointers are pointing at the first and last locations correct and"
+    },
+    {
+      "start": 407.07,
+      "duration": 0,
+      "text": "the first and last locations correct and"
+    },
+    {
+      "start": 407.08,
+      "duration": 0,
+      "text": "the first and last locations correct and when this string will be reversed both"
+    },
+    {
+      "start": 409.83,
+      "duration": 0,
+      "text": "when this string will be reversed both"
+    },
+    {
+      "start": 409.84000000000003,
+      "duration": 0,
+      "text": "when this string will be reversed both the position of these characters will"
+    },
+    {
+      "start": 411.749,
+      "duration": 0,
+      "text": "the position of these characters will"
+    },
+    {
+      "start": 411.759,
+      "duration": 0,
+      "text": "the position of these characters will also be reversed in the final output"
+    },
+    {
+      "start": 413.749,
+      "duration": 0,
+      "text": "also be reversed in the final output"
+    },
+    {
+      "start": 413.759,
+      "duration": 0,
+      "text": "also be reversed in the final output right this s will be the first to appear"
+    },
+    {
+      "start": 417.029,
+      "duration": 0,
+      "text": "right this s will be the first to appear"
+    },
+    {
+      "start": 417.039,
+      "duration": 0,
+      "text": "right this s will be the first to appear and this T will come at the last so what"
+    },
+    {
+      "start": 419.67,
+      "duration": 0,
+      "text": "and this T will come at the last so what"
+    },
+    {
+      "start": 419.68,
+      "duration": 0,
+      "text": "and this T will come at the last so what I will do is when I have my pointers"
+    },
+    {
+      "start": 421.99,
+      "duration": 0,
+      "text": "I will do is when I have my pointers"
+    },
+    {
+      "start": 422.0,
+      "duration": 0,
+      "text": "I will do is when I have my pointers initialized I will swap the positions of"
+    },
+    {
+      "start": 424.83,
+      "duration": 0,
+      "text": "initialized I will swap the positions of"
+    },
+    {
+      "start": 424.84,
+      "duration": 0,
+      "text": "initialized I will swap the positions of the first pointer and the last pointer"
+    },
+    {
+      "start": 426.99,
+      "duration": 0,
+      "text": "the first pointer and the last pointer"
+    },
+    {
+      "start": 427.0,
+      "duration": 0,
+      "text": "the first pointer and the last pointer so what will this do this will start to"
+    },
+    {
+      "start": 429.15,
+      "duration": 0,
+      "text": "so what will this do this will start to"
+    },
+    {
+      "start": 429.16,
+      "duration": 0,
+      "text": "so what will this do this will start to change my string my string will now"
+    },
+    {
+      "start": 431.35,
+      "duration": 0,
+      "text": "change my string my string will now"
+    },
+    {
+      "start": 431.36,
+      "duration": 0,
+      "text": "change my string my string will now start to look like s over here and then"
+    },
+    {
+      "start": 433.629,
+      "duration": 0,
+      "text": "start to look like s over here and then"
+    },
+    {
+      "start": 433.639,
+      "duration": 0,
+      "text": "start to look like s over here and then a t over here right all of my characters"
+    },
+    {
+      "start": 436.83,
+      "duration": 0,
+      "text": "a t over here right all of my characters"
+    },
+    {
+      "start": 436.84,
+      "duration": 0,
+      "text": "a t over here right all of my characters are still intact but I'm not writing"
+    },
+    {
+      "start": 439.029,
+      "duration": 0,
+      "text": "are still intact but I'm not writing"
+    },
+    {
+      "start": 439.039,
+      "duration": 0,
+      "text": "are still intact but I'm not writing them now next what you do is you do left"
+    },
+    {
+      "start": 441.909,
+      "duration": 0,
+      "text": "them now next what you do is you do left"
+    },
+    {
+      "start": 441.919,
+      "duration": 0,
+      "text": "them now next what you do is you do left Plus+ and then you do WR minus minus and"
+    },
+    {
+      "start": 445.27,
+      "duration": 0,
+      "text": "Plus+ and then you do WR minus minus and"
+    },
+    {
+      "start": 445.28,
+      "duration": 0,
+      "text": "Plus+ and then you do WR minus minus and once again just swap the characters at"
+    },
+    {
+      "start": 448.189,
+      "duration": 0,
+      "text": "once again just swap the characters at"
+    },
+    {
+      "start": 448.199,
+      "duration": 0,
+      "text": "once again just swap the characters at both of these positions what do I get"
+    },
+    {
+      "start": 450.309,
+      "duration": 0,
+      "text": "both of these positions what do I get"
+    },
+    {
+      "start": 450.319,
+      "duration": 0,
+      "text": "both of these positions what do I get now I get an r and I get a w similarly"
+    },
+    {
+      "start": 454.15,
+      "duration": 0,
+      "text": "now I get an r and I get a w similarly"
+    },
+    {
+      "start": 454.15999999999997,
+      "duration": 0,
+      "text": "now I get an r and I get a w similarly keep moving ahead left Plus+ and then"
+    },
+    {
+      "start": 456.869,
+      "duration": 0,
+      "text": "keep moving ahead left Plus+ and then"
+    },
+    {
+      "start": 456.879,
+      "duration": 0,
+      "text": "keep moving ahead left Plus+ and then right minus minus swap both of them and"
+    },
+    {
+      "start": 459.79,
+      "duration": 0,
+      "text": "right minus minus swap both of them and"
+    },
+    {
+      "start": 459.8,
+      "duration": 0,
+      "text": "right minus minus swap both of them and now what do you get you get e over here"
+    },
+    {
+      "start": 462.189,
+      "duration": 0,
+      "text": "now what do you get you get e over here"
+    },
+    {
+      "start": 462.199,
+      "duration": 0,
+      "text": "now what do you get you get e over here and O over here this will go on"
+    },
+    {
+      "start": 464.589,
+      "duration": 0,
+      "text": "and O over here this will go on"
+    },
+    {
+      "start": 464.599,
+      "duration": 0,
+      "text": "and O over here this will go on happening and ultimately I will have t"
+    },
+    {
+      "start": 467.909,
+      "duration": 0,
+      "text": "happening and ultimately I will have t"
+    },
+    {
+      "start": 467.919,
+      "duration": 0,
+      "text": "happening and ultimately I will have t and then a n and then a p and a o and an"
+    },
+    {
+      "start": 471.55,
+      "duration": 0,
+      "text": "and then a n and then a p and a o and an"
+    },
+    {
+      "start": 471.56,
+      "duration": 0,
+      "text": "and then a n and then a p and a o and an I at this moment both the pointers will"
+    },
+    {
+      "start": 474.469,
+      "duration": 0,
+      "text": "I at this moment both the pointers will"
+    },
+    {
+      "start": 474.479,
+      "duration": 0,
+      "text": "I at this moment both the pointers will be pointing at the same character and"
+    },
+    {
+      "start": 476.79,
+      "duration": 0,
+      "text": "be pointing at the same character and"
+    },
+    {
+      "start": 476.8,
+      "duration": 0,
+      "text": "be pointing at the same character and that is how you know that okay you will"
+    },
+    {
+      "start": 478.55,
+      "duration": 0,
+      "text": "that is how you know that okay you will"
+    },
+    {
+      "start": 478.56,
+      "duration": 0,
+      "text": "that is how you know that okay you will stop so what just happened just by"
+    },
+    {
+      "start": 481.79,
+      "duration": 0,
+      "text": "stop so what just happened just by"
+    },
+    {
+      "start": 481.8,
+      "duration": 0,
+      "text": "stop so what just happened just by traversing half the string you were able"
+    },
+    {
+      "start": 484.35,
+      "duration": 0,
+      "text": "traversing half the string you were able"
+    },
+    {
+      "start": 484.36,
+      "duration": 0,
+      "text": "traversing half the string you were able to derive your reverse string correct so"
+    },
+    {
+      "start": 488.189,
+      "duration": 0,
+      "text": "to derive your reverse string correct so"
+    },
+    {
+      "start": 488.199,
+      "duration": 0,
+      "text": "to derive your reverse string correct so in a way this method Works in a Time"
+    },
+    {
+      "start": 490.83,
+      "duration": 0,
+      "text": "in a way this method Works in a Time"
+    },
+    {
+      "start": 490.84,
+      "duration": 0,
+      "text": "in a way this method Works in a Time complexity of order of N by2 and that is"
+    },
+    {
+      "start": 494.11,
+      "duration": 0,
+      "text": "complexity of order of N by2 and that is"
+    },
+    {
+      "start": 494.12,
+      "duration": 0,
+      "text": "complexity of order of N by2 and that is what makes this method slightly faster"
+    },
+    {
+      "start": 496.43,
+      "duration": 0,
+      "text": "what makes this method slightly faster"
+    },
+    {
+      "start": 496.44,
+      "duration": 0,
+      "text": "what makes this method slightly faster the space complexity of this solution"
+    },
+    {
+      "start": 498.07,
+      "duration": 0,
+      "text": "the space complexity of this solution"
+    },
+    {
+      "start": 498.08,
+      "duration": 0,
+      "text": "the space complexity of this solution will be order of n because you will need"
+    },
+    {
+      "start": 500.55,
+      "duration": 0,
+      "text": "will be order of n because you will need"
+    },
+    {
+      "start": 500.56,
+      "duration": 0,
+      "text": "will be order of n because you will need that extra space to actually swap your"
+    },
+    {
+      "start": 502.99,
+      "duration": 0,
+      "text": "that extra space to actually swap your"
+    },
+    {
+      "start": 503.0,
+      "duration": 0,
+      "text": "that extra space to actually swap your all the characters and then store your"
+    },
+    {
+      "start": 504.749,
+      "duration": 0,
+      "text": "all the characters and then store your"
+    },
+    {
+      "start": 504.759,
+      "duration": 0,
+      "text": "all the characters and then store your string so although all of these methods"
+    },
+    {
+      "start": 507.749,
+      "duration": 0,
+      "text": "string so although all of these methods"
+    },
+    {
+      "start": 507.759,
+      "duration": 0,
+      "text": "string so although all of these methods are different but the overall time"
+    },
+    {
+      "start": 509.95,
+      "duration": 0,
+      "text": "are different but the overall time"
+    },
+    {
+      "start": 509.96,
+      "duration": 0,
+      "text": "are different but the overall time complexity Remains the Same because even"
+    },
+    {
+      "start": 512.43,
+      "duration": 0,
+      "text": "complexity Remains the Same because even"
+    },
+    {
+      "start": 512.44,
+      "duration": 0,
+      "text": "complexity Remains the Same because even order of n by2 translates to order of n"
+    },
+    {
+      "start": 515.79,
+      "duration": 0,
+      "text": "order of n by2 translates to order of n"
+    },
+    {
+      "start": 515.8,
+      "duration": 0,
+      "text": "order of n by2 translates to order of n so you do not get a lot of speed"
+    },
+    {
+      "start": 517.87,
+      "duration": 0,
+      "text": "so you do not get a lot of speed"
+    },
+    {
+      "start": 517.88,
+      "duration": 0,
+      "text": "so you do not get a lot of speed difference but it is just good to know"
+    },
+    {
+      "start": 520.11,
+      "duration": 0,
+      "text": "difference but it is just good to know"
+    },
+    {
+      "start": 520.12,
+      "duration": 0,
+      "text": "difference but it is just good to know that hey there are ways by which you can"
+    },
+    {
+      "start": 523.07,
+      "duration": 0,
+      "text": "that hey there are ways by which you can"
+    },
+    {
+      "start": 523.08,
+      "duration": 0,
+      "text": "that hey there are ways by which you can reduce the time because think about it"
+    },
+    {
+      "start": 525.63,
+      "duration": 0,
+      "text": "reduce the time because think about it"
+    },
+    {
+      "start": 525.64,
+      "duration": 0,
+      "text": "reduce the time because think about it it is not always necessary that you have"
+    },
+    {
+      "start": 527.67,
+      "duration": 0,
+      "text": "it is not always necessary that you have"
+    },
+    {
+      "start": 527.68,
+      "duration": 0,
+      "text": "it is not always necessary that you have to Traverse the entire string there"
+    },
+    {
+      "start": 529.79,
+      "duration": 0,
+      "text": "to Traverse the entire string there"
+    },
+    {
+      "start": 529.8,
+      "duration": 0,
+      "text": "to Traverse the entire string there could be some use cases where you just"
+    },
+    {
+      "start": 531.79,
+      "duration": 0,
+      "text": "could be some use cases where you just"
+    },
+    {
+      "start": 531.8,
+      "duration": 0,
+      "text": "could be some use cases where you just need to determine how you are reversing"
+    },
+    {
+      "start": 533.79,
+      "duration": 0,
+      "text": "need to determine how you are reversing"
+    },
+    {
+      "start": 533.8,
+      "duration": 0,
+      "text": "need to determine how you are reversing the string and that is where these kind"
+    },
+    {
+      "start": 536.71,
+      "duration": 0,
+      "text": "the string and that is where these kind"
+    },
+    {
+      "start": 536.72,
+      "duration": 0,
+      "text": "the string and that is where these kind of approaches come in handy and it gives"
+    },
+    {
+      "start": 539.19,
+      "duration": 0,
+      "text": "of approaches come in handy and it gives"
+    },
+    {
+      "start": 539.2,
+      "duration": 0,
+      "text": "of approaches come in handy and it gives gives you more ideas as well so once you"
+    },
+    {
+      "start": 541.55,
+      "duration": 0,
+      "text": "gives you more ideas as well so once you"
+    },
+    {
+      "start": 541.56,
+      "duration": 0,
+      "text": "gives you more ideas as well so once you have figured this out here is my sample"
+    },
+    {
+      "start": 543.75,
+      "duration": 0,
+      "text": "have figured this out here is my sample"
+    },
+    {
+      "start": 543.76,
+      "duration": 0,
+      "text": "have figured this out here is my sample string once again right so I will take"
+    },
+    {
+      "start": 546.59,
+      "duration": 0,
+      "text": "string once again right so I will take"
+    },
+    {
+      "start": 546.6,
+      "duration": 0,
+      "text": "string once again right so I will take one word at a time and then apply the"
+    },
+    {
+      "start": 549.31,
+      "duration": 0,
+      "text": "one word at a time and then apply the"
+    },
+    {
+      "start": 549.32,
+      "duration": 0,
+      "text": "one word at a time and then apply the two-p pointer approach on each of the"
+    },
+    {
+      "start": 551.11,
+      "duration": 0,
+      "text": "two-p pointer approach on each of the"
+    },
+    {
+      "start": 551.12,
+      "duration": 0,
+      "text": "two-p pointer approach on each of the word so I will keep on continuing this"
+    },
+    {
+      "start": 553.87,
+      "duration": 0,
+      "text": "word so I will keep on continuing this"
+    },
+    {
+      "start": 553.88,
+      "duration": 0,
+      "text": "word so I will keep on continuing this for each of the word and then ultimately"
+    },
+    {
+      "start": 556.31,
+      "duration": 0,
+      "text": "for each of the word and then ultimately"
+    },
+    {
+      "start": 556.32,
+      "duration": 0,
+      "text": "for each of the word and then ultimately I will have my resultant answer right so"
+    },
+    {
+      "start": 560.069,
+      "duration": 0,
+      "text": "I will have my resultant answer right so"
+    },
+    {
+      "start": 560.079,
+      "duration": 0,
+      "text": "I will have my resultant answer right so I want to discuss this approach and just"
+    },
+    {
+      "start": 562.71,
+      "duration": 0,
+      "text": "I want to discuss this approach and just"
+    },
+    {
+      "start": 562.72,
+      "duration": 0,
+      "text": "I want to discuss this approach and just do a dryon of the code so that you can"
+    },
+    {
+      "start": 564.55,
+      "duration": 0,
+      "text": "do a dryon of the code so that you can"
+    },
+    {
+      "start": 564.56,
+      "duration": 0,
+      "text": "do a dryon of the code so that you can visualize how all of this actually works"
+    },
+    {
+      "start": 566.15,
+      "duration": 0,
+      "text": "visualize how all of this actually works"
+    },
+    {
+      "start": 566.16,
+      "duration": 0,
+      "text": "visualize how all of this actually works in action on the left side of your"
+    },
+    {
+      "start": 568.15,
+      "duration": 0,
+      "text": "in action on the left side of your"
+    },
+    {
+      "start": 568.16,
+      "duration": 0,
+      "text": "in action on the left side of your screen you will have the complete code"
+    },
+    {
+      "start": 569.949,
+      "duration": 0,
+      "text": "screen you will have the complete code"
+    },
+    {
+      "start": 569.959,
+      "duration": 0,
+      "text": "screen you will have the complete code to implement the solution and on the"
+    },
+    {
+      "start": 572.389,
+      "duration": 0,
+      "text": "to implement the solution and on the"
+    },
+    {
+      "start": 572.399,
+      "duration": 0,
+      "text": "to implement the solution and on the right I have the sample test case that"
+    },
+    {
+      "start": 574.509,
+      "duration": 0,
+      "text": "right I have the sample test case that"
+    },
+    {
+      "start": 574.519,
+      "duration": 0,
+      "text": "right I have the sample test case that is passed in as an input parameter to"
+    },
+    {
+      "start": 576.19,
+      "duration": 0,
+      "text": "is passed in as an input parameter to"
+    },
+    {
+      "start": 576.2,
+      "duration": 0,
+      "text": "is passed in as an input parameter to the function now before writing any code"
+    },
+    {
+      "start": 580.23,
+      "duration": 0,
+      "text": "the function now before writing any code"
+    },
+    {
+      "start": 580.24,
+      "duration": 0,
+      "text": "the function now before writing any code we must first learn how would you"
+    },
+    {
+      "start": 582.509,
+      "duration": 0,
+      "text": "we must first learn how would you"
+    },
+    {
+      "start": 582.519,
+      "duration": 0,
+      "text": "we must first learn how would you implement a function that takes in a"
+    },
+    {
+      "start": 584.829,
+      "duration": 0,
+      "text": "implement a function that takes in a"
+    },
+    {
+      "start": 584.8389999999999,
+      "duration": 0,
+      "text": "implement a function that takes in a world have a left pointer and a right"
+    },
+    {
+      "start": 586.949,
+      "duration": 0,
+      "text": "world have a left pointer and a right"
+    },
+    {
+      "start": 586.9590000000001,
+      "duration": 0,
+      "text": "world have a left pointer and a right pointer and then it would reverse it and"
+    },
+    {
+      "start": 589.949,
+      "duration": 0,
+      "text": "pointer and then it would reverse it and"
+    },
+    {
+      "start": 589.9590000000001,
+      "duration": 0,
+      "text": "pointer and then it would reverse it and then we can plug it in in all the"
+    },
+    {
+      "start": 591.67,
+      "duration": 0,
+      "text": "then we can plug it in in all the"
+    },
+    {
+      "start": 591.68,
+      "duration": 0,
+      "text": "then we can plug it in in all the required places so over here I have my"
+    },
+    {
+      "start": 595.55,
+      "duration": 0,
+      "text": "required places so over here I have my"
+    },
+    {
+      "start": 595.56,
+      "duration": 0,
+      "text": "required places so over here I have my method this is a method which will take"
+    },
+    {
+      "start": 598.35,
+      "duration": 0,
+      "text": "method this is a method which will take"
+    },
+    {
+      "start": 598.36,
+      "duration": 0,
+      "text": "method this is a method which will take in a character array that is"
+    },
+    {
+      "start": 600.55,
+      "duration": 0,
+      "text": "in a character array that is"
+    },
+    {
+      "start": 600.56,
+      "duration": 0,
+      "text": "in a character array that is representing my string it has a left"
+    },
+    {
+      "start": 602.91,
+      "duration": 0,
+      "text": "representing my string it has a left"
+    },
+    {
+      "start": 602.92,
+      "duration": 0,
+      "text": "representing my string it has a left pointer and a right pointer and then it"
+    },
+    {
+      "start": 605.91,
+      "duration": 0,
+      "text": "pointer and a right pointer and then it"
+    },
+    {
+      "start": 605.92,
+      "duration": 0,
+      "text": "pointer and a right pointer and then it will reverse all the positions so what"
+    },
+    {
+      "start": 608.67,
+      "duration": 0,
+      "text": "will reverse all the positions so what"
+    },
+    {
+      "start": 608.68,
+      "duration": 0,
+      "text": "will reverse all the positions so what does it do it runs a v Loop until the"
+    },
+    {
+      "start": 611.829,
+      "duration": 0,
+      "text": "does it do it runs a v Loop until the"
+    },
+    {
+      "start": 611.839,
+      "duration": 0,
+      "text": "does it do it runs a v Loop until the left pointer is behind the right pointer"
+    },
+    {
+      "start": 614.47,
+      "duration": 0,
+      "text": "left pointer is behind the right pointer"
+    },
+    {
+      "start": 614.48,
+      "duration": 0,
+      "text": "left pointer is behind the right pointer and for each of the iteration it will"
+    },
+    {
+      "start": 617.03,
+      "duration": 0,
+      "text": "and for each of the iteration it will"
+    },
+    {
+      "start": 617.04,
+      "duration": 0,
+      "text": "and for each of the iteration it will swap whatever is present in the left"
+    },
+    {
+      "start": 619.19,
+      "duration": 0,
+      "text": "swap whatever is present in the left"
+    },
+    {
+      "start": 619.2,
+      "duration": 0,
+      "text": "swap whatever is present in the left character and the right character and"
+    },
+    {
+      "start": 621.03,
+      "duration": 0,
+      "text": "character and the right character and"
+    },
+    {
+      "start": 621.04,
+      "duration": 0,
+      "text": "character and the right character and then just swap it and then it does a"
+    },
+    {
+      "start": 623.11,
+      "duration": 0,
+      "text": "then just swap it and then it does a"
+    },
+    {
+      "start": 623.12,
+      "duration": 0,
+      "text": "then just swap it and then it does a left Plus+ and a right minus minus so"
+    },
+    {
+      "start": 625.949,
+      "duration": 0,
+      "text": "left Plus+ and a right minus minus so"
+    },
+    {
+      "start": 625.959,
+      "duration": 0,
+      "text": "left Plus+ and a right minus minus so this will give me a reverse string now"
+    },
+    {
+      "start": 629.59,
+      "duration": 0,
+      "text": "this will give me a reverse string now"
+    },
+    {
+      "start": 629.6,
+      "duration": 0,
+      "text": "this will give me a reverse string now how do I actually use this method in my"
+    },
+    {
+      "start": 631.99,
+      "duration": 0,
+      "text": "how do I actually use this method in my"
+    },
+    {
+      "start": 632.0,
+      "duration": 0,
+      "text": "how do I actually use this method in my actual code so first of all where does"
+    },
+    {
+      "start": 635.11,
+      "duration": 0,
+      "text": "actual code so first of all where does"
+    },
+    {
+      "start": 635.12,
+      "duration": 0,
+      "text": "actual code so first of all where does this character array come from that is"
+    },
+    {
+      "start": 637.389,
+      "duration": 0,
+      "text": "this character array come from that is"
+    },
+    {
+      "start": 637.399,
+      "duration": 0,
+      "text": "this character array come from that is the first thing that we do what we do is"
+    },
+    {
+      "start": 639.629,
+      "duration": 0,
+      "text": "the first thing that we do what we do is"
+    },
+    {
+      "start": 639.639,
+      "duration": 0,
+      "text": "the first thing that we do what we do is we take our given string and convert the"
+    },
+    {
+      "start": 642.15,
+      "duration": 0,
+      "text": "we take our given string and convert the"
+    },
+    {
+      "start": 642.16,
+      "duration": 0,
+      "text": "we take our given string and convert the entire string to a character array so"
+    },
+    {
+      "start": 644.829,
+      "duration": 0,
+      "text": "entire string to a character array so"
+    },
+    {
+      "start": 644.8389999999999,
+      "duration": 0,
+      "text": "entire string to a character array so what it basically does is this is your"
+    },
+    {
+      "start": 646.99,
+      "duration": 0,
+      "text": "what it basically does is this is your"
+    },
+    {
+      "start": 647.0,
+      "duration": 0,
+      "text": "what it basically does is this is your string it will now start to look"
+    },
+    {
+      "start": 649.11,
+      "duration": 0,
+      "text": "string it will now start to look"
+    },
+    {
+      "start": 649.12,
+      "duration": 0,
+      "text": "string it will now start to look something like this this has now become"
+    },
+    {
+      "start": 651.67,
+      "duration": 0,
+      "text": "something like this this has now become"
+    },
+    {
+      "start": 651.68,
+      "duration": 0,
+      "text": "something like this this has now become a character array where each of the"
+    },
+    {
+      "start": 654.11,
+      "duration": 0,
+      "text": "a character array where each of the"
+    },
+    {
+      "start": 654.12,
+      "duration": 0,
+      "text": "a character array where each of the position is occupying one character"
+    },
+    {
+      "start": 656.55,
+      "duration": 0,
+      "text": "position is occupying one character"
+    },
+    {
+      "start": 656.56,
+      "duration": 0,
+      "text": "position is occupying one character right now Begins the fun part I"
+    },
+    {
+      "start": 659.55,
+      "duration": 0,
+      "text": "right now Begins the fun part I"
+    },
+    {
+      "start": 659.56,
+      "duration": 0,
+      "text": "right now Begins the fun part I initialize two pointers that is left and"
+    },
+    {
+      "start": 662.23,
+      "duration": 0,
+      "text": "initialize two pointers that is left and"
+    },
+    {
+      "start": 662.24,
+      "duration": 0,
+      "text": "initialize two pointers that is left and right currently both of them are"
+    },
+    {
+      "start": 664.47,
+      "duration": 0,
+      "text": "right currently both of them are"
+    },
+    {
+      "start": 664.48,
+      "duration": 0,
+      "text": "right currently both of them are pointing at the first character that is"
+    },
+    {
+      "start": 666.75,
+      "duration": 0,
+      "text": "pointing at the first character that is"
+    },
+    {
+      "start": 666.76,
+      "duration": 0,
+      "text": "pointing at the first character that is W the next part is to actually determine"
+    },
+    {
+      "start": 670.23,
+      "duration": 0,
+      "text": "W the next part is to actually determine"
+    },
+    {
+      "start": 670.24,
+      "duration": 0,
+      "text": "W the next part is to actually determine when are you getting a word so over here"
+    },
+    {
+      "start": 673.47,
+      "duration": 0,
+      "text": "when are you getting a word so over here"
+    },
+    {
+      "start": 673.48,
+      "duration": 0,
+      "text": "when are you getting a word so over here I'm running a while loop that will keep"
+    },
+    {
+      "start": 675.79,
+      "duration": 0,
+      "text": "I'm running a while loop that will keep"
+    },
+    {
+      "start": 675.8,
+      "duration": 0,
+      "text": "I'm running a while loop that will keep on incrementing the right pointer until"
+    },
+    {
+      "start": 678.59,
+      "duration": 0,
+      "text": "on incrementing the right pointer until"
+    },
+    {
+      "start": 678.6,
+      "duration": 0,
+      "text": "on incrementing the right pointer until I find a space so what does this Loop do"
+    },
+    {
+      "start": 682.55,
+      "duration": 0,
+      "text": "I find a space so what does this Loop do"
+    },
+    {
+      "start": 682.56,
+      "duration": 0,
+      "text": "I find a space so what does this Loop do this Loop will check if the element at"
+    },
+    {
+      "start": 685.389,
+      "duration": 0,
+      "text": "this Loop will check if the element at"
+    },
+    {
+      "start": 685.399,
+      "duration": 0,
+      "text": "this Loop will check if the element at the right pointer is a space if not it"
+    },
+    {
+      "start": 688.75,
+      "duration": 0,
+      "text": "the right pointer is a space if not it"
+    },
+    {
+      "start": 688.76,
+      "duration": 0,
+      "text": "the right pointer is a space if not it will keep on incrementing this right"
+    },
+    {
+      "start": 691.31,
+      "duration": 0,
+      "text": "will keep on incrementing this right"
+    },
+    {
+      "start": 691.32,
+      "duration": 0,
+      "text": "will keep on incrementing this right pointer one step"
+    },
+    {
+      "start": 692.91,
+      "duration": 0,
+      "text": "pointer one step"
+    },
+    {
+      "start": 692.92,
+      "duration": 0,
+      "text": "pointer one step ahead correct as soon as you reach this"
+    },
+    {
+      "start": 697.069,
+      "duration": 0,
+      "text": "ahead correct as soon as you reach this"
+    },
+    {
+      "start": 697.079,
+      "duration": 0,
+      "text": "ahead correct as soon as you reach this location this is what we are doing right"
+    },
+    {
+      "start": 699.509,
+      "duration": 0,
+      "text": "location this is what we are doing right"
+    },
+    {
+      "start": 699.519,
+      "duration": 0,
+      "text": "location this is what we are doing right right Plus+ as soon as I reach this"
+    },
+    {
+      "start": 702.509,
+      "duration": 0,
+      "text": "right Plus+ as soon as I reach this"
+    },
+    {
+      "start": 702.519,
+      "duration": 0,
+      "text": "right Plus+ as soon as I reach this location as soon as I encounter that"
+    },
+    {
+      "start": 704.87,
+      "duration": 0,
+      "text": "location as soon as I encounter that"
+    },
+    {
+      "start": 704.88,
+      "duration": 0,
+      "text": "location as soon as I encounter that okay my right character is at a space"
+    },
+    {
+      "start": 707.47,
+      "duration": 0,
+      "text": "okay my right character is at a space"
+    },
+    {
+      "start": 707.48,
+      "duration": 0,
+      "text": "okay my right character is at a space what do I do I will call my reverse"
+    },
+    {
+      "start": 710.069,
+      "duration": 0,
+      "text": "what do I do I will call my reverse"
+    },
+    {
+      "start": 710.079,
+      "duration": 0,
+      "text": "what do I do I will call my reverse function and in this reverse function I"
+    },
+    {
+      "start": 712.87,
+      "duration": 0,
+      "text": "function and in this reverse function I"
+    },
+    {
+      "start": 712.88,
+      "duration": 0,
+      "text": "function and in this reverse function I will send in my character array and then"
+    },
+    {
+      "start": 715.55,
+      "duration": 0,
+      "text": "will send in my character array and then"
+    },
+    {
+      "start": 715.56,
+      "duration": 0,
+      "text": "will send in my character array and then I will send in the left pointer and I"
+    },
+    {
+      "start": 717.949,
+      "duration": 0,
+      "text": "I will send in the left pointer and I"
+    },
+    {
+      "start": 717.9590000000001,
+      "duration": 0,
+      "text": "I will send in the left pointer and I will send in the right pointer"
+    },
+    {
+      "start": 719.91,
+      "duration": 0,
+      "text": "will send in the right pointer"
+    },
+    {
+      "start": 719.92,
+      "duration": 0,
+      "text": "will send in the right pointer so this character array gets sent in to"
+    },
+    {
+      "start": 723.15,
+      "duration": 0,
+      "text": "so this character array gets sent in to"
+    },
+    {
+      "start": 723.16,
+      "duration": 0,
+      "text": "so this character array gets sent in to my helper function that I just created"
+    },
+    {
+      "start": 725.87,
+      "duration": 0,
+      "text": "my helper function that I just created"
+    },
+    {
+      "start": 725.88,
+      "duration": 0,
+      "text": "my helper function that I just created and it has both of these pointers the"
+    },
+    {
+      "start": 728.269,
+      "duration": 0,
+      "text": "and it has both of these pointers the"
+    },
+    {
+      "start": 728.279,
+      "duration": 0,
+      "text": "and it has both of these pointers the left pointer and the right pointer and"
+    },
+    {
+      "start": 731.15,
+      "duration": 0,
+      "text": "left pointer and the right pointer and"
+    },
+    {
+      "start": 731.16,
+      "duration": 0,
+      "text": "left pointer and the right pointer and this does its magic all of the"
+    },
+    {
+      "start": 733.43,
+      "duration": 0,
+      "text": "this does its magic all of the"
+    },
+    {
+      "start": 733.44,
+      "duration": 0,
+      "text": "this does its magic all of the characters get reversed and they are"
+    },
+    {
+      "start": 735.389,
+      "duration": 0,
+      "text": "characters get reversed and they are"
+    },
+    {
+      "start": 735.399,
+      "duration": 0,
+      "text": "characters get reversed and they are placed back in your original array so"
+    },
+    {
+      "start": 738.55,
+      "duration": 0,
+      "text": "placed back in your original array so"
+    },
+    {
+      "start": 738.56,
+      "duration": 0,
+      "text": "placed back in your original array so basically your array starts to look"
+    },
+    {
+      "start": 740.509,
+      "duration": 0,
+      "text": "basically your array starts to look"
+    },
+    {
+      "start": 740.519,
+      "duration": 0,
+      "text": "basically your array starts to look something like this notice that this"
+    },
+    {
+      "start": 742.829,
+      "duration": 0,
+      "text": "something like this notice that this"
+    },
+    {
+      "start": 742.8389999999999,
+      "duration": 0,
+      "text": "something like this notice that this word has been reversed and we are done"
+    },
+    {
+      "start": 745.189,
+      "duration": 0,
+      "text": "word has been reversed and we are done"
+    },
+    {
+      "start": 745.199,
+      "duration": 0,
+      "text": "word has been reversed and we are done with the first word now so what do we do"
+    },
+    {
+      "start": 747.75,
+      "duration": 0,
+      "text": "with the first word now so what do we do"
+    },
+    {
+      "start": 747.76,
+      "duration": 0,
+      "text": "with the first word now so what do we do next we do left equals to right + 1 so"
+    },
+    {
+      "start": 751.71,
+      "duration": 0,
+      "text": "next we do left equals to right + 1 so"
+    },
+    {
+      "start": 751.72,
+      "duration": 0,
+      "text": "next we do left equals to right + 1 so this will increment my left pointer"
+    },
+    {
+      "start": 754.23,
+      "duration": 0,
+      "text": "this will increment my left pointer"
+    },
+    {
+      "start": 754.24,
+      "duration": 0,
+      "text": "this will increment my left pointer right over here and then once again this"
+    },
+    {
+      "start": 757.15,
+      "duration": 0,
+      "text": "right over here and then once again this"
+    },
+    {
+      "start": 757.16,
+      "duration": 0,
+      "text": "right over here and then once again this Loop will continue to run we will now"
+    },
+    {
+      "start": 759.67,
+      "duration": 0,
+      "text": "Loop will continue to run we will now"
+    },
+    {
+      "start": 759.68,
+      "duration": 0,
+      "text": "Loop will continue to run we will now increment this right pointer again ahead"
+    },
+    {
+      "start": 761.91,
+      "duration": 0,
+      "text": "increment this right pointer again ahead"
+    },
+    {
+      "start": 761.92,
+      "duration": 0,
+      "text": "increment this right pointer again ahead until we find a space you found a space"
+    },
+    {
+      "start": 764.71,
+      "duration": 0,
+      "text": "until we find a space you found a space"
+    },
+    {
+      "start": 764.72,
+      "duration": 0,
+      "text": "until we find a space you found a space again over here so it will go into the"
+    },
+    {
+      "start": 766.59,
+      "duration": 0,
+      "text": "again over here so it will go into the"
+    },
+    {
+      "start": 766.6,
+      "duration": 0,
+      "text": "again over here so it will go into the reverse function and then it will have"
+    },
+    {
+      "start": 768.91,
+      "duration": 0,
+      "text": "reverse function and then it will have"
+    },
+    {
+      "start": 768.92,
+      "duration": 0,
+      "text": "reverse function and then it will have the Reversed word over here so this will"
+    },
+    {
+      "start": 771.79,
+      "duration": 0,
+      "text": "the Reversed word over here so this will"
+    },
+    {
+      "start": 771.8,
+      "duration": 0,
+      "text": "the Reversed word over here so this will continue happening until your entire"
+    },
+    {
+      "start": 773.99,
+      "duration": 0,
+      "text": "continue happening until your entire"
+    },
+    {
+      "start": 774.0,
+      "duration": 0,
+      "text": "continue happening until your entire string is reversed and now once you have"
+    },
+    {
+      "start": 776.509,
+      "duration": 0,
+      "text": "string is reversed and now once you have"
+    },
+    {
+      "start": 776.519,
+      "duration": 0,
+      "text": "string is reversed and now once you have reversed each of the word you will"
+    },
+    {
+      "start": 778.509,
+      "duration": 0,
+      "text": "reversed each of the word you will"
+    },
+    {
+      "start": 778.519,
+      "duration": 0,
+      "text": "reversed each of the word you will simply"
+    },
+    {
+      "start": 779.509,
+      "duration": 0,
+      "text": "simply"
+    },
+    {
+      "start": 779.519,
+      "duration": 0,
+      "text": "simply return this new string from this array"
+    },
+    {
+      "start": 782.47,
+      "duration": 0,
+      "text": "return this new string from this array"
+    },
+    {
+      "start": 782.48,
+      "duration": 0,
+      "text": "return this new string from this array this function will convert the array"
+    },
+    {
+      "start": 784.31,
+      "duration": 0,
+      "text": "this function will convert the array"
+    },
+    {
+      "start": 784.32,
+      "duration": 0,
+      "text": "this function will convert the array back to your string and it will be"
+    },
+    {
+      "start": 785.91,
+      "duration": 0,
+      "text": "back to your string and it will be"
+    },
+    {
+      "start": 785.92,
+      "duration": 0,
+      "text": "back to your string and it will be reversed I hope I was able to simplify"
+    },
+    {
+      "start": 788.43,
+      "duration": 0,
+      "text": "reversed I hope I was able to simplify"
+    },
+    {
+      "start": 788.44,
+      "duration": 0,
+      "text": "reversed I hope I was able to simplify the problem and it solution for you as"
+    },
+    {
+      "start": 790.629,
+      "duration": 0,
+      "text": "the problem and it solution for you as"
+    },
+    {
+      "start": 790.639,
+      "duration": 0,
+      "text": "the problem and it solution for you as for my final thoughts I want to say that"
+    },
+    {
+      "start": 792.71,
+      "duration": 0,
+      "text": "for my final thoughts I want to say that"
+    },
+    {
+      "start": 792.72,
+      "duration": 0,
+      "text": "for my final thoughts I want to say that I would expect this kind of problem in a"
+    },
+    {
+      "start": 795.15,
+      "duration": 0,
+      "text": "I would expect this kind of problem in a"
+    },
+    {
+      "start": 795.16,
+      "duration": 0,
+      "text": "I would expect this kind of problem in a coding interview which is for a"
+    },
+    {
+      "start": 796.67,
+      "duration": 0,
+      "text": "coding interview which is for a"
+    },
+    {
+      "start": 796.68,
+      "duration": 0,
+      "text": "coding interview which is for a entry-level position because at those"
+    },
+    {
+      "start": 799.87,
+      "duration": 0,
+      "text": "entry-level position because at those"
+    },
+    {
+      "start": 799.88,
+      "duration": 0,
+      "text": "entry-level position because at those positions your interviewer is just"
+    },
+    {
+      "start": 801.99,
+      "duration": 0,
+      "text": "positions your interviewer is just"
+    },
+    {
+      "start": 802.0,
+      "duration": 0,
+      "text": "positions your interviewer is just trying to assess what is your thought"
+    },
+    {
+      "start": 804.15,
+      "duration": 0,
+      "text": "trying to assess what is your thought"
+    },
+    {
+      "start": 804.16,
+      "duration": 0,
+      "text": "trying to assess what is your thought process like how many different methods"
+    },
+    {
+      "start": 806.31,
+      "duration": 0,
+      "text": "process like how many different methods"
+    },
+    {
+      "start": 806.32,
+      "duration": 0,
+      "text": "process like how many different methods can you come up with so do not just rely"
+    },
+    {
+      "start": 809.15,
+      "duration": 0,
+      "text": "can you come up with so do not just rely"
+    },
+    {
+      "start": 809.16,
+      "duration": 0,
+      "text": "can you come up with so do not just rely on a single method your interviewer can"
+    },
+    {
+      "start": 811.59,
+      "duration": 0,
+      "text": "on a single method your interviewer can"
+    },
+    {
+      "start": 811.6,
+      "duration": 0,
+      "text": "on a single method your interviewer can always say that hey you cannot use this"
+    },
+    {
+      "start": 813.55,
+      "duration": 0,
+      "text": "always say that hey you cannot use this"
+    },
+    {
+      "start": 813.56,
+      "duration": 0,
+      "text": "always say that hey you cannot use this function so what will you do in such a"
+    },
+    {
+      "start": 816.189,
+      "duration": 0,
+      "text": "function so what will you do in such a"
+    },
+    {
+      "start": 816.199,
+      "duration": 0,
+      "text": "function so what will you do in such a scenario thinking abstract and thinking"
+    },
+    {
+      "start": 818.59,
+      "duration": 0,
+      "text": "scenario thinking abstract and thinking"
+    },
+    {
+      "start": 818.6,
+      "duration": 0,
+      "text": "scenario thinking abstract and thinking out of the box for different methods is"
+    },
+    {
+      "start": 820.59,
+      "duration": 0,
+      "text": "out of the box for different methods is"
+    },
+    {
+      "start": 820.6,
+      "duration": 0,
+      "text": "out of the box for different methods is very very helpful so while going"
+    },
+    {
+      "start": 822.87,
+      "duration": 0,
+      "text": "very very helpful so while going"
+    },
+    {
+      "start": 822.88,
+      "duration": 0,
+      "text": "very very helpful so while going throughout the video did you face any"
+    },
+    {
+      "start": 824.31,
+      "duration": 0,
+      "text": "throughout the video did you face any"
+    },
+    {
+      "start": 824.32,
+      "duration": 0,
+      "text": "throughout the video did you face any problems or do you have any other"
+    },
+    {
+      "start": 826.59,
+      "duration": 0,
+      "text": "problems or do you have any other"
+    },
+    {
+      "start": 826.6,
+      "duration": 0,
+      "text": "problems or do you have any other methods in Mind by which you can"
+    },
+    {
+      "start": 828.31,
+      "duration": 0,
+      "text": "methods in Mind by which you can"
+    },
+    {
+      "start": 828.32,
+      "duration": 0,
+      "text": "methods in Mind by which you can efficiently reverse a string tell me"
+    },
+    {
+      "start": 830.43,
+      "duration": 0,
+      "text": "efficiently reverse a string tell me"
+    },
+    {
+      "start": 830.44,
+      "duration": 0,
+      "text": "efficiently reverse a string tell me everything in the comment section below"
+    },
+    {
+      "start": 831.79,
+      "duration": 0,
+      "text": "everything in the comment section below"
+    },
+    {
+      "start": 831.8,
+      "duration": 0,
+      "text": "everything in the comment section below and I would love to discuss all of it"
+    },
+    {
+      "start": 833.069,
+      "duration": 0,
+      "text": "and I would love to discuss all of it"
+    },
+    {
+      "start": 833.079,
+      "duration": 0,
+      "text": "and I would love to discuss all of it with you also it will become a very good"
+    },
+    {
+      "start": 835.43,
+      "duration": 0,
+      "text": "with you also it will become a very good"
+    },
+    {
+      "start": 835.44,
+      "duration": 0,
+      "text": "with you also it will become a very good collection of all the different methods"
+    },
+    {
+      "start": 837.11,
+      "duration": 0,
+      "text": "collection of all the different methods"
+    },
+    {
+      "start": 837.12,
+      "duration": 0,
+      "text": "collection of all the different methods when you come back in the future and"
+    },
+    {
+      "start": 838.35,
+      "duration": 0,
+      "text": "when you come back in the future and"
+    },
+    {
+      "start": 838.36,
+      "duration": 0,
+      "text": "when you come back in the future and revise the problem as a reminder if you"
+    },
+    {
+      "start": 840.79,
+      "duration": 0,
+      "text": "revise the problem as a reminder if you"
+    },
+    {
+      "start": 840.8,
+      "duration": 0,
+      "text": "revise the problem as a reminder if you found this video helpful please do"
+    },
+    {
+      "start": 842.389,
+      "duration": 0,
+      "text": "found this video helpful please do"
+    },
+    {
+      "start": 842.399,
+      "duration": 0,
+      "text": "found this video helpful please do consider subscribing to my channel and"
+    },
+    {
+      "start": 843.829,
+      "duration": 0,
+      "text": "consider subscribing to my channel and"
+    },
+    {
+      "start": 843.839,
+      "duration": 0,
+      "text": "consider subscribing to my channel and share this video with your friends this"
+    },
+    {
+      "start": 845.47,
+      "duration": 0,
+      "text": "share this video with your friends this"
+    },
+    {
+      "start": 845.48,
+      "duration": 0,
+      "text": "share this video with your friends this motivates me to make more and more such"
+    },
+    {
+      "start": 847.03,
+      "duration": 0,
+      "text": "motivates me to make more and more such"
+    },
+    {
+      "start": 847.04,
+      "duration": 0,
+      "text": "motivates me to make more and more such videos where I simplify programming for"
+    },
+    {
+      "start": 848.55,
+      "duration": 0,
+      "text": "videos where I simplify programming for"
+    },
+    {
+      "start": 848.56,
+      "duration": 0,
+      "text": "videos where I simplify programming for you also a huge shout out to all the"
+    },
+    {
+      "start": 850.629,
+      "duration": 0,
+      "text": "you also a huge shout out to all the"
+    },
+    {
+      "start": 850.639,
+      "duration": 0,
+      "text": "you also a huge shout out to all the members who support my channel you guys"
+    },
+    {
+      "start": 852.31,
+      "duration": 0,
+      "text": "members who support my channel you guys"
+    },
+    {
+      "start": 852.32,
+      "duration": 0,
+      "text": "members who support my channel you guys really keep me going and as a member you"
+    },
+    {
+      "start": 854.59,
+      "duration": 0,
+      "text": "really keep me going and as a member you"
+    },
+    {
+      "start": 854.6,
+      "duration": 0,
+      "text": "really keep me going and as a member you do get PRI to reply to your comments as"
+    },
+    {
+      "start": 856.31,
+      "duration": 0,
+      "text": "do get PRI to reply to your comments as"
+    },
+    {
+      "start": 856.32,
+      "duration": 0,
+      "text": "do get PRI to reply to your comments as well stay tuned for my next video Until"
+    },
+    {
+      "start": 858.35,
+      "duration": 0,
+      "text": "well stay tuned for my next video Until"
+    },
+    {
+      "start": 858.36,
+      "duration": 0,
+      "text": "well stay tuned for my next video Until then see you"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:25.292015",
+  "transcript_source": "yt-dlp-auto"
+}

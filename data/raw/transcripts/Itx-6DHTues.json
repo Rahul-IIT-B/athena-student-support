@@ -1,0 +1,1682 @@
+{
+  "video_id": "Itx-6DHTues",
+  "title": "LeetCode 98. Validate Binary Search Tree [Algorithm + Code Explained ] Best Solution",
+  "uploader": "jayati tiwari",
+  "url": "https://www.youtube.com/watch?v=Itx-6DHTues",
+  "duration": 568.0,
+  "transcript": "hi guys hope you're doing great hi guys hope you're doing great our today's question is validated binary our today's question is validated binary our today's question is validated binary search tree given a binary tree search tree given a binary tree search tree given a binary tree determind if it is a valid a if it is a determind if it is a valid a if it is a determind if it is a valid a if it is a valid binary search tree assume a binary valid binary search tree assume a binary valid binary search tree assume a binary search tree is defined as follows the search tree is defined as follows the search tree is defined as follows the left subtree of a node contains only left subtree of a node contains only left subtree of a node contains only nodes which is less than the nodes key nodes which is less than the nodes key nodes which is less than the nodes key the right subtree of the node contains the right subtree of the node contains the right subtree of the node contains only nodes with keys greater than the only nodes with keys greater than the only nodes with keys greater than the node scheme both the light left and node scheme both the light left and node scheme both the light left and right subtrees must also be binary right subtrees must also be binary right subtrees must also be binary search trees okay so not just one node search trees okay so not just one node search trees okay so not just one node right the subtree that this node like right the subtree that this node like right the subtree that this node like then the left or the right node of the then the left or the right node of the then the left or the right node of the root node forms so that subtree in root node forms so that subtree in root node forms so that subtree in itself should also be a valid binary itself should also be a valid binary itself should also be a valid binary search tree so in any question around search tree so in any question around search tree so in any question around tree in the interview it's really tree in the interview it's really tree in the interview it's really important to notice if it is a binary important to notice if it is a binary important to notice if it is a binary search tree or is it just a binary tree search tree or is it just a binary tree search tree or is it just a binary tree so there are some problems where it so there are some problems where it so there are some problems where it doesn't make a difference but if if you doesn't make a difference but if if you doesn't make a difference but if if you miss on the fact that it is a binary miss on the fact that it is a binary miss on the fact that it is a binary search tree then you might start search tree then you might start search tree then you might start approaching the problem in a different approaching the problem in a different approaching the problem in a different way which meant which might not lead to way which meant which might not lead to way which meant which might not lead to the right solution so it's always the right solution so it's always the right solution so it's always important to keep that in mind important to keep that in mind important to keep that in mind so as the question itself describes a so as the question itself describes a so as the question itself describes a binary search tree is a tree where the binary search tree is a tree where the binary search tree is a tree where the left node of any node is less than the left node of any node is less than the left node of any node is less than the nodes key and also is less than any of nodes key and also is less than any of nodes key and also is less than any of the pains of its parent right so let's the pains of its parent right so let's the pains of its parent right so let's say we have let's go by the examples so say we have let's go by the examples so say we have let's go by the examples so this is clearly a valid binary search this is clearly a valid binary search this is clearly a valid binary search tree because 2 is the node one is its tree because 2 is the node one is its tree because 2 is the node one is its left subtree left child sorry and that left subtree left child sorry and that left subtree left child sorry and that is less than 2 and 3 is the right child is less than 2 and 3 is the right child is less than 2 and 3 is the right child and it is more than 2 right now let's and it is more than 2 right now let's and it is more than 2 right now let's talk about this so in this case 5 is the talk about this so in this case 5 is the talk about this so in this case 5 is the parent one is the left child and less parent one is the left child and less parent one is the left child and less than 5 so it's fine than 5 so it's fine than 5 so it's fine but for but for but for is to the right of five and less than is to the right of five and less than is to the right of five and less than five five and that's why it's not a five five and that's why it's not a five five and that's why it's not a valid binary sorcery because it is it valid binary sorcery because it is it valid binary sorcery because it is it should have been more since it's in the should have been more since it's in the should have been more since it's in the right of the note right so similarly right of the note right so similarly right of the note right so similarly here for example if one would have had a here for example if one would have had a here for example if one would have had a right child which would have been seven right child which would have been seven right child which would have been seven okay so that would also have made the okay so that would also have made the okay so that would also have made the tree to become an invalid binary search tree to become an invalid binary search tree to become an invalid binary search tree because all those seven is more tree because all those seven is more tree because all those seven is more than one because it's to the right it than one because it's to the right it than one because it's to the right it satisfies the property for one but it satisfies the property for one but it satisfies the property for one but it does not satisfy the property for it does not satisfy the property for it does not satisfy the property for it being on the left of five right so being on the left of five right so being on the left of five right so anything on the left of five here should anything on the left of five here should anything on the left of five here should be less than five okay and anything to be less than five okay and anything to be less than five okay and anything to the right of five should be more than the right of five should be more than the right of five should be more than five okay so so this is really an five okay so so this is really an five okay so so this is really an important thing that we need to take important thing that we need to take important thing that we need to take care when we design the solution so care when we design the solution so care when we design the solution so these are the various approaches that we these are the various approaches that we these are the various approaches that we can take to solve any question in arrays can take to solve any question in arrays can take to solve any question in arrays please have a look was the video and please have a look was the video and please have a look was the video and come back okay so since this problem come back okay so since this problem come back okay so since this problem clearly is dependent on us solving the clearly is dependent on us solving the clearly is dependent on us solving the smaller instances of the same problem smaller instances of the same problem smaller instances of the same problem using the same logic and then building using the same logic and then building using the same logic and then building up the final result to understand up the final result to understand up the final result to understand whether it's a valid binary search tree whether it's a valid binary search tree whether it's a valid binary search tree or not we will be using recursion in or not we will be using recursion in or not we will be using recursion in this so let's get started so as I was this so let's get started so as I was this so let's get started so as I was discussing that we need to define discussing that we need to define discussing that we need to define minimum and maximum boundaries for every minimum and maximum boundaries for every minimum and maximum boundaries for every node right it will be different for node right it will be different for node right it will be different for every node because it will be the child every node because it will be the child every node because it will be the child of a different parent node and it will of a different parent node and it will of a different parent node and it will lie in the left or right so that would lie in the left or right so that would lie in the left or right so that would change those min and Max but if it lies change those min and Max but if it lies change those min and Max but if it lies within those boundaries then it it within those boundaries then it it within those boundaries then it it validates as a sub-problem to be a part validates as a sub-problem to be a part validates as a sub-problem to be a part of the bigger valid binary search tree of the bigger valid binary search tree of the bigger valid binary search tree right so that's what we will be trying right so that's what we will be trying right so that's what we will be trying to do in recursion okay so as is the to do in recursion okay so as is the to do in recursion okay so as is the case with almost all solutions that use case with almost all solutions that use case with almost all solutions that use read read read we basically try to create another we basically try to create another we basically try to create another method which does the work and gets method which does the work and gets method which does the work and gets called repeatedly like a helper function called repeatedly like a helper function called repeatedly like a helper function and we call that from this method so we and we call that from this method so we and we call that from this method so we just create a helper function pass it just create a helper function pass it just create a helper function pass it the route and since for the root of the the route and since for the root of the the route and since for the root of the tree we don't have any boundaries right tree we don't have any boundaries right tree we don't have any boundaries right it could be any value since this value it could be any value since this value it could be any value since this value is of type integer given in the class is of type integer given in the class is of type integer given in the class definition of tree known it could be definition of tree known it could be definition of tree known it could be integer Rotman value to integer dot max integer Rotman value to integer dot max integer Rotman value to integer dot max value any value between these right so value any value between these right so value any value between these right so we don't have any boundaries and that's we don't have any boundaries and that's we don't have any boundaries and that's why we give it another initially okay why we give it another initially okay why we give it another initially okay now let's write that function okay so now let's write that function okay so now let's write that function okay so here we have the three node root we have here we have the three node root we have here we have the three node root we have an integer object because we want the an integer object because we want the an integer object because we want the values to be integers so that will be values to be integers so that will be values to be integers so that will be min and Max okay right so now first of min and Max okay right so now first of min and Max okay right so now first of all if the root is null right that could all if the root is null right that could all if the root is null right that could happen if you are like you reach the happen if you are like you reach the happen if you are like you reach the leaf node and you try to call the helper leaf node and you try to call the helper leaf node and you try to call the helper function on its left child that would be function on its left child that would be function on its left child that would be null right so we just want to return null right so we just want to return null right so we just want to return true okay so if prude equals equals null true okay so if prude equals equals null true okay so if prude equals equals null then we just return otherwise let's then we just return otherwise let's then we just return otherwise let's check our conditions where we would check our conditions where we would check our conditions where we would return false right so min so so we need return false right so min so so we need return false right so min so so we need to check min and Max both right so min to check min and Max both right so min to check min and Max both right so min is not equal to null so if min is null is not equal to null so if min is null is not equal to null so if min is null then it means that we don't need to then it means that we don't need to then it means that we don't need to check anything on win right but if it is check anything on win right but if it is check anything on win right but if it is not then we need to check this value so not then we need to check this value so not then we need to check this value so if it's not null and the root dot value if it's not null and the root dot value if it's not null and the root dot value okay is less or equal to min right so okay is less or equal to min right so okay is less or equal to min right so since it should be lesser since it should be lesser since it should be lesser this value we cannot even cater to cases this value we cannot even cater to cases this value we cannot even cater to cases where they're equal right so we just where they're equal right so we just where they're equal right so we just take care of less than equal to min or take care of less than equal to min or take care of less than equal to min or in a similar fashion if max is not equal in a similar fashion if max is not equal in a similar fashion if max is not equal to null and the root dot value is to null and the root dot value is to null and the root dot value is greater than equal to max so in both of greater than equal to max so in both of greater than equal to max so in both of these cases we will return false these cases we will return false these cases we will return false otherwise since the left tree and the otherwise since the left tree and the otherwise since the left tree and the right subtree of these should in itself right subtree of these should in itself right subtree of these should in itself be valid binary search trees for this be valid binary search trees for this be valid binary search trees for this whole problem to be a valid binary whole problem to be a valid binary whole problem to be a valid binary search tree we would call this on both search tree we would call this on both search tree we would call this on both of them and they both should return true of them and they both should return true of them and they both should return true right so we'll just return helper right so we'll just return helper right so we'll just return helper through dot left okay now through dot left okay now through dot left okay now so root dot left for this it could be as so root dot left for this it could be as so root dot left for this it could be as low as possible the value would be as low as possible the value would be as low as possible the value would be as low as possible low as possible low as possible so there's no definition to min right so there's no definition to min right so there's no definition to min right but it should not be more than the but it should not be more than the but it should not be more than the current value of the node right that is current value of the node right that is current value of the node right that is rude or rather and for the right it can rude or rather and for the right it can rude or rather and for the right it can be as big as it can be like for from an be as big as it can be like for from an be as big as it can be like for from an integer range perspective but it should integer range perspective but it should integer range perspective but it should not be lesser than the value of the not be lesser than the value of the not be lesser than the value of the current node right so it's for the min current node right so it's for the min current node right so it's for the min value of this we will give the root dot value of this we will give the root dot value of this we will give the root dot Val and then we give a max okay so let's Val and then we give a max okay so let's Val and then we give a max okay so let's try running this okay submitted right okay so um the time okay submitted right okay so um the time complexity for this will be O of n complexity for this will be O of n complexity for this will be O of n because we are visiting every node of because we are visiting every node of because we are visiting every node of the tree exactly once and the space the tree exactly once and the space the tree exactly once and the space complexity would be O of n as well complexity would be O of n as well complexity would be O of n as well because we are using recursion and it because we are using recursion and it because we are using recursion and it has a stack associated with it which is has a stack associated with it which is has a stack associated with it which is always the number of elements that are always the number of elements that are always the number of elements that are being traversed or if it is a tree or being traversed or if it is a tree or being traversed or if it is a tree or the number of nodes so it's often as the number of nodes so it's often as the number of nodes so it's often as well so I hope you find this video well so I hope you find this video well so I hope you find this video helpful and if you do please like share helpful and if you do please like share helpful and if you do please like share and subscribe and subscribe and subscribe keep holding and take care of yourselves keep holding and take care of yourselves keep holding and take care of yourselves guys",
+  "segments": [
+    {
+      "start": 11.18,
+      "duration": 0,
+      "text": "hi guys hope you're doing great"
+    },
+    {
+      "start": 11.19,
+      "duration": 0,
+      "text": "hi guys hope you're doing great our today's question is validated binary"
+    },
+    {
+      "start": 13.28,
+      "duration": 0,
+      "text": "our today's question is validated binary"
+    },
+    {
+      "start": 13.29,
+      "duration": 0,
+      "text": "our today's question is validated binary search tree given a binary tree"
+    },
+    {
+      "start": 15.23,
+      "duration": 0,
+      "text": "search tree given a binary tree"
+    },
+    {
+      "start": 15.24,
+      "duration": 0,
+      "text": "search tree given a binary tree determind if it is a valid a if it is a"
+    },
+    {
+      "start": 17.66,
+      "duration": 0,
+      "text": "determind if it is a valid a if it is a"
+    },
+    {
+      "start": 17.67,
+      "duration": 0,
+      "text": "determind if it is a valid a if it is a valid binary search tree assume a binary"
+    },
+    {
+      "start": 20.12,
+      "duration": 0,
+      "text": "valid binary search tree assume a binary"
+    },
+    {
+      "start": 20.13,
+      "duration": 0,
+      "text": "valid binary search tree assume a binary search tree is defined as follows the"
+    },
+    {
+      "start": 22.4,
+      "duration": 0,
+      "text": "search tree is defined as follows the"
+    },
+    {
+      "start": 22.41,
+      "duration": 0,
+      "text": "search tree is defined as follows the left subtree of a node contains only"
+    },
+    {
+      "start": 25.009,
+      "duration": 0,
+      "text": "left subtree of a node contains only"
+    },
+    {
+      "start": 25.019,
+      "duration": 0,
+      "text": "left subtree of a node contains only nodes which is less than the nodes key"
+    },
+    {
+      "start": 27.8,
+      "duration": 0,
+      "text": "nodes which is less than the nodes key"
+    },
+    {
+      "start": 27.81,
+      "duration": 0,
+      "text": "nodes which is less than the nodes key the right subtree of the node contains"
+    },
+    {
+      "start": 30.019,
+      "duration": 0,
+      "text": "the right subtree of the node contains"
+    },
+    {
+      "start": 30.029,
+      "duration": 0,
+      "text": "the right subtree of the node contains only nodes with keys greater than the"
+    },
+    {
+      "start": 32.03,
+      "duration": 0,
+      "text": "only nodes with keys greater than the"
+    },
+    {
+      "start": 32.04,
+      "duration": 0,
+      "text": "only nodes with keys greater than the node scheme both the light left and"
+    },
+    {
+      "start": 35.09,
+      "duration": 0,
+      "text": "node scheme both the light left and"
+    },
+    {
+      "start": 35.1,
+      "duration": 0,
+      "text": "node scheme both the light left and right subtrees must also be binary"
+    },
+    {
+      "start": 37.61,
+      "duration": 0,
+      "text": "right subtrees must also be binary"
+    },
+    {
+      "start": 37.62,
+      "duration": 0,
+      "text": "right subtrees must also be binary search trees okay so not just one node"
+    },
+    {
+      "start": 41.6,
+      "duration": 0,
+      "text": "search trees okay so not just one node"
+    },
+    {
+      "start": 41.61,
+      "duration": 0,
+      "text": "search trees okay so not just one node right the subtree that this node like"
+    },
+    {
+      "start": 46.549,
+      "duration": 0,
+      "text": "right the subtree that this node like"
+    },
+    {
+      "start": 46.559,
+      "duration": 0,
+      "text": "right the subtree that this node like then the left or the right node of the"
+    },
+    {
+      "start": 48.979,
+      "duration": 0,
+      "text": "then the left or the right node of the"
+    },
+    {
+      "start": 48.989,
+      "duration": 0,
+      "text": "then the left or the right node of the root node forms so that subtree in"
+    },
+    {
+      "start": 51.619,
+      "duration": 0,
+      "text": "root node forms so that subtree in"
+    },
+    {
+      "start": 51.629,
+      "duration": 0,
+      "text": "root node forms so that subtree in itself should also be a valid binary"
+    },
+    {
+      "start": 53.959,
+      "duration": 0,
+      "text": "itself should also be a valid binary"
+    },
+    {
+      "start": 53.969,
+      "duration": 0,
+      "text": "itself should also be a valid binary search tree so in any question around"
+    },
+    {
+      "start": 56.45,
+      "duration": 0,
+      "text": "search tree so in any question around"
+    },
+    {
+      "start": 56.46,
+      "duration": 0,
+      "text": "search tree so in any question around tree in the interview it's really"
+    },
+    {
+      "start": 58.31,
+      "duration": 0,
+      "text": "tree in the interview it's really"
+    },
+    {
+      "start": 58.32,
+      "duration": 0,
+      "text": "tree in the interview it's really important to notice if it is a binary"
+    },
+    {
+      "start": 61.16,
+      "duration": 0,
+      "text": "important to notice if it is a binary"
+    },
+    {
+      "start": 61.17,
+      "duration": 0,
+      "text": "important to notice if it is a binary search tree or is it just a binary tree"
+    },
+    {
+      "start": 64.149,
+      "duration": 0,
+      "text": "search tree or is it just a binary tree"
+    },
+    {
+      "start": 64.159,
+      "duration": 0,
+      "text": "search tree or is it just a binary tree so there are some problems where it"
+    },
+    {
+      "start": 66.41,
+      "duration": 0,
+      "text": "so there are some problems where it"
+    },
+    {
+      "start": 66.42,
+      "duration": 0,
+      "text": "so there are some problems where it doesn't make a difference but if if you"
+    },
+    {
+      "start": 69.08,
+      "duration": 0,
+      "text": "doesn't make a difference but if if you"
+    },
+    {
+      "start": 69.09,
+      "duration": 0,
+      "text": "doesn't make a difference but if if you miss on the fact that it is a binary"
+    },
+    {
+      "start": 71.75,
+      "duration": 0,
+      "text": "miss on the fact that it is a binary"
+    },
+    {
+      "start": 71.76,
+      "duration": 0,
+      "text": "miss on the fact that it is a binary search tree then you might start"
+    },
+    {
+      "start": 74.03,
+      "duration": 0,
+      "text": "search tree then you might start"
+    },
+    {
+      "start": 74.03999999999999,
+      "duration": 0,
+      "text": "search tree then you might start approaching the problem in a different"
+    },
+    {
+      "start": 75.41,
+      "duration": 0,
+      "text": "approaching the problem in a different"
+    },
+    {
+      "start": 75.42,
+      "duration": 0,
+      "text": "approaching the problem in a different way which meant which might not lead to"
+    },
+    {
+      "start": 77.35900000000001,
+      "duration": 0,
+      "text": "way which meant which might not lead to"
+    },
+    {
+      "start": 77.369,
+      "duration": 0,
+      "text": "way which meant which might not lead to the right solution so it's always"
+    },
+    {
+      "start": 79.60900000000001,
+      "duration": 0,
+      "text": "the right solution so it's always"
+    },
+    {
+      "start": 79.619,
+      "duration": 0,
+      "text": "the right solution so it's always important to keep that in mind"
+    },
+    {
+      "start": 81.32,
+      "duration": 0,
+      "text": "important to keep that in mind"
+    },
+    {
+      "start": 81.33,
+      "duration": 0,
+      "text": "important to keep that in mind so as the question itself describes a"
+    },
+    {
+      "start": 83.87,
+      "duration": 0,
+      "text": "so as the question itself describes a"
+    },
+    {
+      "start": 83.88,
+      "duration": 0,
+      "text": "so as the question itself describes a binary search tree is a tree where the"
+    },
+    {
+      "start": 85.64,
+      "duration": 0,
+      "text": "binary search tree is a tree where the"
+    },
+    {
+      "start": 85.65,
+      "duration": 0,
+      "text": "binary search tree is a tree where the left node of any node is less than the"
+    },
+    {
+      "start": 90.38,
+      "duration": 0,
+      "text": "left node of any node is less than the"
+    },
+    {
+      "start": 90.39,
+      "duration": 0,
+      "text": "left node of any node is less than the nodes key and also is less than any of"
+    },
+    {
+      "start": 94.91,
+      "duration": 0,
+      "text": "nodes key and also is less than any of"
+    },
+    {
+      "start": 94.92,
+      "duration": 0,
+      "text": "nodes key and also is less than any of the pains of its parent right so let's"
+    },
+    {
+      "start": 101.35900000000001,
+      "duration": 0,
+      "text": "the pains of its parent right so let's"
+    },
+    {
+      "start": 101.369,
+      "duration": 0,
+      "text": "the pains of its parent right so let's say we have let's go by the examples so"
+    },
+    {
+      "start": 106.7,
+      "duration": 0,
+      "text": "say we have let's go by the examples so"
+    },
+    {
+      "start": 106.71000000000001,
+      "duration": 0,
+      "text": "say we have let's go by the examples so this is clearly a valid binary search"
+    },
+    {
+      "start": 110.38900000000001,
+      "duration": 0,
+      "text": "this is clearly a valid binary search"
+    },
+    {
+      "start": 110.399,
+      "duration": 0,
+      "text": "this is clearly a valid binary search tree because 2 is the node one is its"
+    },
+    {
+      "start": 115.039,
+      "duration": 0,
+      "text": "tree because 2 is the node one is its"
+    },
+    {
+      "start": 115.049,
+      "duration": 0,
+      "text": "tree because 2 is the node one is its left subtree left child sorry and that"
+    },
+    {
+      "start": 119.209,
+      "duration": 0,
+      "text": "left subtree left child sorry and that"
+    },
+    {
+      "start": 119.219,
+      "duration": 0,
+      "text": "left subtree left child sorry and that is less than 2 and 3 is the right child"
+    },
+    {
+      "start": 122.12,
+      "duration": 0,
+      "text": "is less than 2 and 3 is the right child"
+    },
+    {
+      "start": 122.13,
+      "duration": 0,
+      "text": "is less than 2 and 3 is the right child and it is more than 2 right now let's"
+    },
+    {
+      "start": 125.81,
+      "duration": 0,
+      "text": "and it is more than 2 right now let's"
+    },
+    {
+      "start": 125.82,
+      "duration": 0,
+      "text": "and it is more than 2 right now let's talk about this so in this case 5 is the"
+    },
+    {
+      "start": 128.359,
+      "duration": 0,
+      "text": "talk about this so in this case 5 is the"
+    },
+    {
+      "start": 128.369,
+      "duration": 0,
+      "text": "talk about this so in this case 5 is the parent one is the left child and less"
+    },
+    {
+      "start": 131.66,
+      "duration": 0,
+      "text": "parent one is the left child and less"
+    },
+    {
+      "start": 131.67,
+      "duration": 0,
+      "text": "parent one is the left child and less than 5 so it's fine"
+    },
+    {
+      "start": 132.97899999999998,
+      "duration": 0,
+      "text": "than 5 so it's fine"
+    },
+    {
+      "start": 132.989,
+      "duration": 0,
+      "text": "than 5 so it's fine but for"
+    },
+    {
+      "start": 134.0,
+      "duration": 0,
+      "text": "but for"
+    },
+    {
+      "start": 134.01,
+      "duration": 0,
+      "text": "but for is to the right of five and less than"
+    },
+    {
+      "start": 136.49,
+      "duration": 0,
+      "text": "is to the right of five and less than"
+    },
+    {
+      "start": 136.5,
+      "duration": 0,
+      "text": "is to the right of five and less than five five and that's why it's not a"
+    },
+    {
+      "start": 139.43,
+      "duration": 0,
+      "text": "five five and that's why it's not a"
+    },
+    {
+      "start": 139.44,
+      "duration": 0,
+      "text": "five five and that's why it's not a valid binary sorcery because it is it"
+    },
+    {
+      "start": 142.52,
+      "duration": 0,
+      "text": "valid binary sorcery because it is it"
+    },
+    {
+      "start": 142.53,
+      "duration": 0,
+      "text": "valid binary sorcery because it is it should have been more since it's in the"
+    },
+    {
+      "start": 144.07999999999998,
+      "duration": 0,
+      "text": "should have been more since it's in the"
+    },
+    {
+      "start": 144.09,
+      "duration": 0,
+      "text": "should have been more since it's in the right of the note right so similarly"
+    },
+    {
+      "start": 146.99,
+      "duration": 0,
+      "text": "right of the note right so similarly"
+    },
+    {
+      "start": 147.0,
+      "duration": 0,
+      "text": "right of the note right so similarly here for example if one would have had a"
+    },
+    {
+      "start": 151.1,
+      "duration": 0,
+      "text": "here for example if one would have had a"
+    },
+    {
+      "start": 151.11,
+      "duration": 0,
+      "text": "here for example if one would have had a right child which would have been seven"
+    },
+    {
+      "start": 154.339,
+      "duration": 0,
+      "text": "right child which would have been seven"
+    },
+    {
+      "start": 154.349,
+      "duration": 0,
+      "text": "right child which would have been seven okay so that would also have made the"
+    },
+    {
+      "start": 158.089,
+      "duration": 0,
+      "text": "okay so that would also have made the"
+    },
+    {
+      "start": 158.099,
+      "duration": 0,
+      "text": "okay so that would also have made the tree to become an invalid binary search"
+    },
+    {
+      "start": 160.699,
+      "duration": 0,
+      "text": "tree to become an invalid binary search"
+    },
+    {
+      "start": 160.709,
+      "duration": 0,
+      "text": "tree to become an invalid binary search tree because all those seven is more"
+    },
+    {
+      "start": 162.89,
+      "duration": 0,
+      "text": "tree because all those seven is more"
+    },
+    {
+      "start": 162.9,
+      "duration": 0,
+      "text": "tree because all those seven is more than one because it's to the right it"
+    },
+    {
+      "start": 165.5,
+      "duration": 0,
+      "text": "than one because it's to the right it"
+    },
+    {
+      "start": 165.51,
+      "duration": 0,
+      "text": "than one because it's to the right it satisfies the property for one but it"
+    },
+    {
+      "start": 168.92000000000002,
+      "duration": 0,
+      "text": "satisfies the property for one but it"
+    },
+    {
+      "start": 168.93,
+      "duration": 0,
+      "text": "satisfies the property for one but it does not satisfy the property for it"
+    },
+    {
+      "start": 171.68,
+      "duration": 0,
+      "text": "does not satisfy the property for it"
+    },
+    {
+      "start": 171.69,
+      "duration": 0,
+      "text": "does not satisfy the property for it being on the left of five right so"
+    },
+    {
+      "start": 175.099,
+      "duration": 0,
+      "text": "being on the left of five right so"
+    },
+    {
+      "start": 175.109,
+      "duration": 0,
+      "text": "being on the left of five right so anything on the left of five here should"
+    },
+    {
+      "start": 178.97,
+      "duration": 0,
+      "text": "anything on the left of five here should"
+    },
+    {
+      "start": 178.98,
+      "duration": 0,
+      "text": "anything on the left of five here should be less than five okay and anything to"
+    },
+    {
+      "start": 183.71,
+      "duration": 0,
+      "text": "be less than five okay and anything to"
+    },
+    {
+      "start": 183.72,
+      "duration": 0,
+      "text": "be less than five okay and anything to the right of five should be more than"
+    },
+    {
+      "start": 186.319,
+      "duration": 0,
+      "text": "the right of five should be more than"
+    },
+    {
+      "start": 186.329,
+      "duration": 0,
+      "text": "the right of five should be more than five okay so so this is really an"
+    },
+    {
+      "start": 190.58,
+      "duration": 0,
+      "text": "five okay so so this is really an"
+    },
+    {
+      "start": 190.59,
+      "duration": 0,
+      "text": "five okay so so this is really an important thing that we need to take"
+    },
+    {
+      "start": 192.349,
+      "duration": 0,
+      "text": "important thing that we need to take"
+    },
+    {
+      "start": 192.359,
+      "duration": 0,
+      "text": "important thing that we need to take care when we design the solution so"
+    },
+    {
+      "start": 194.36,
+      "duration": 0,
+      "text": "care when we design the solution so"
+    },
+    {
+      "start": 194.37,
+      "duration": 0,
+      "text": "care when we design the solution so these are the various approaches that we"
+    },
+    {
+      "start": 195.92,
+      "duration": 0,
+      "text": "these are the various approaches that we"
+    },
+    {
+      "start": 195.93,
+      "duration": 0,
+      "text": "these are the various approaches that we can take to solve any question in arrays"
+    },
+    {
+      "start": 197.96,
+      "duration": 0,
+      "text": "can take to solve any question in arrays"
+    },
+    {
+      "start": 197.97,
+      "duration": 0,
+      "text": "can take to solve any question in arrays please have a look was the video and"
+    },
+    {
+      "start": 199.819,
+      "duration": 0,
+      "text": "please have a look was the video and"
+    },
+    {
+      "start": 199.829,
+      "duration": 0,
+      "text": "please have a look was the video and come back okay so since this problem"
+    },
+    {
+      "start": 203.9,
+      "duration": 0,
+      "text": "come back okay so since this problem"
+    },
+    {
+      "start": 203.91,
+      "duration": 0,
+      "text": "come back okay so since this problem clearly is dependent on us solving the"
+    },
+    {
+      "start": 207.97899999999998,
+      "duration": 0,
+      "text": "clearly is dependent on us solving the"
+    },
+    {
+      "start": 207.989,
+      "duration": 0,
+      "text": "clearly is dependent on us solving the smaller instances of the same problem"
+    },
+    {
+      "start": 209.93,
+      "duration": 0,
+      "text": "smaller instances of the same problem"
+    },
+    {
+      "start": 209.94,
+      "duration": 0,
+      "text": "smaller instances of the same problem using the same logic and then building"
+    },
+    {
+      "start": 212.56900000000002,
+      "duration": 0,
+      "text": "using the same logic and then building"
+    },
+    {
+      "start": 212.579,
+      "duration": 0,
+      "text": "using the same logic and then building up the final result to understand"
+    },
+    {
+      "start": 215.36,
+      "duration": 0,
+      "text": "up the final result to understand"
+    },
+    {
+      "start": 215.37,
+      "duration": 0,
+      "text": "up the final result to understand whether it's a valid binary search tree"
+    },
+    {
+      "start": 216.97899999999998,
+      "duration": 0,
+      "text": "whether it's a valid binary search tree"
+    },
+    {
+      "start": 216.989,
+      "duration": 0,
+      "text": "whether it's a valid binary search tree or not we will be using recursion in"
+    },
+    {
+      "start": 219.25900000000001,
+      "duration": 0,
+      "text": "or not we will be using recursion in"
+    },
+    {
+      "start": 219.269,
+      "duration": 0,
+      "text": "or not we will be using recursion in this so let's get started so as I was"
+    },
+    {
+      "start": 227.99,
+      "duration": 0,
+      "text": "this so let's get started so as I was"
+    },
+    {
+      "start": 228.0,
+      "duration": 0,
+      "text": "this so let's get started so as I was discussing that we need to define"
+    },
+    {
+      "start": 231.879,
+      "duration": 0,
+      "text": "discussing that we need to define"
+    },
+    {
+      "start": 231.889,
+      "duration": 0,
+      "text": "discussing that we need to define minimum and maximum boundaries for every"
+    },
+    {
+      "start": 234.559,
+      "duration": 0,
+      "text": "minimum and maximum boundaries for every"
+    },
+    {
+      "start": 234.56900000000002,
+      "duration": 0,
+      "text": "minimum and maximum boundaries for every node right it will be different for"
+    },
+    {
+      "start": 236.56900000000002,
+      "duration": 0,
+      "text": "node right it will be different for"
+    },
+    {
+      "start": 236.579,
+      "duration": 0,
+      "text": "node right it will be different for every node because it will be the child"
+    },
+    {
+      "start": 239.32999999999998,
+      "duration": 0,
+      "text": "every node because it will be the child"
+    },
+    {
+      "start": 239.34,
+      "duration": 0,
+      "text": "every node because it will be the child of a different parent node and it will"
+    },
+    {
+      "start": 242.869,
+      "duration": 0,
+      "text": "of a different parent node and it will"
+    },
+    {
+      "start": 242.879,
+      "duration": 0,
+      "text": "of a different parent node and it will lie in the left or right so that would"
+    },
+    {
+      "start": 245.479,
+      "duration": 0,
+      "text": "lie in the left or right so that would"
+    },
+    {
+      "start": 245.489,
+      "duration": 0,
+      "text": "lie in the left or right so that would change those min and Max but if it lies"
+    },
+    {
+      "start": 248.539,
+      "duration": 0,
+      "text": "change those min and Max but if it lies"
+    },
+    {
+      "start": 248.549,
+      "duration": 0,
+      "text": "change those min and Max but if it lies within those boundaries then it it"
+    },
+    {
+      "start": 251.03,
+      "duration": 0,
+      "text": "within those boundaries then it it"
+    },
+    {
+      "start": 251.04,
+      "duration": 0,
+      "text": "within those boundaries then it it validates as a sub-problem to be a part"
+    },
+    {
+      "start": 253.49,
+      "duration": 0,
+      "text": "validates as a sub-problem to be a part"
+    },
+    {
+      "start": 253.5,
+      "duration": 0,
+      "text": "validates as a sub-problem to be a part of the bigger valid binary search tree"
+    },
+    {
+      "start": 256.189,
+      "duration": 0,
+      "text": "of the bigger valid binary search tree"
+    },
+    {
+      "start": 256.199,
+      "duration": 0,
+      "text": "of the bigger valid binary search tree right so that's what we will be trying"
+    },
+    {
+      "start": 257.479,
+      "duration": 0,
+      "text": "right so that's what we will be trying"
+    },
+    {
+      "start": 257.489,
+      "duration": 0,
+      "text": "right so that's what we will be trying to do in recursion okay so as is the"
+    },
+    {
+      "start": 263.87,
+      "duration": 0,
+      "text": "to do in recursion okay so as is the"
+    },
+    {
+      "start": 263.88,
+      "duration": 0,
+      "text": "to do in recursion okay so as is the case with almost all solutions that use"
+    },
+    {
+      "start": 266.57,
+      "duration": 0,
+      "text": "case with almost all solutions that use"
+    },
+    {
+      "start": 266.58,
+      "duration": 0,
+      "text": "case with almost all solutions that use read"
+    },
+    {
+      "start": 266.9,
+      "duration": 0,
+      "text": "read"
+    },
+    {
+      "start": 266.91,
+      "duration": 0,
+      "text": "read we basically try to create another"
+    },
+    {
+      "start": 270.38,
+      "duration": 0,
+      "text": "we basically try to create another"
+    },
+    {
+      "start": 270.39,
+      "duration": 0,
+      "text": "we basically try to create another method which does the work and gets"
+    },
+    {
+      "start": 272.69,
+      "duration": 0,
+      "text": "method which does the work and gets"
+    },
+    {
+      "start": 272.7,
+      "duration": 0,
+      "text": "method which does the work and gets called repeatedly like a helper function"
+    },
+    {
+      "start": 274.46,
+      "duration": 0,
+      "text": "called repeatedly like a helper function"
+    },
+    {
+      "start": 274.47,
+      "duration": 0,
+      "text": "called repeatedly like a helper function and we call that from this method so we"
+    },
+    {
+      "start": 277.46,
+      "duration": 0,
+      "text": "and we call that from this method so we"
+    },
+    {
+      "start": 277.47,
+      "duration": 0,
+      "text": "and we call that from this method so we just create a helper function pass it"
+    },
+    {
+      "start": 283.43,
+      "duration": 0,
+      "text": "just create a helper function pass it"
+    },
+    {
+      "start": 283.44,
+      "duration": 0,
+      "text": "just create a helper function pass it the route and since for the root of the"
+    },
+    {
+      "start": 287.9,
+      "duration": 0,
+      "text": "the route and since for the root of the"
+    },
+    {
+      "start": 287.90999999999997,
+      "duration": 0,
+      "text": "the route and since for the root of the tree we don't have any boundaries right"
+    },
+    {
+      "start": 290.45,
+      "duration": 0,
+      "text": "tree we don't have any boundaries right"
+    },
+    {
+      "start": 290.46,
+      "duration": 0,
+      "text": "tree we don't have any boundaries right it could be any value since this value"
+    },
+    {
+      "start": 293.36,
+      "duration": 0,
+      "text": "it could be any value since this value"
+    },
+    {
+      "start": 293.37,
+      "duration": 0,
+      "text": "it could be any value since this value is of type integer given in the class"
+    },
+    {
+      "start": 296.96,
+      "duration": 0,
+      "text": "is of type integer given in the class"
+    },
+    {
+      "start": 296.97,
+      "duration": 0,
+      "text": "is of type integer given in the class definition of tree known it could be"
+    },
+    {
+      "start": 298.85,
+      "duration": 0,
+      "text": "definition of tree known it could be"
+    },
+    {
+      "start": 298.86,
+      "duration": 0,
+      "text": "definition of tree known it could be integer Rotman value to integer dot max"
+    },
+    {
+      "start": 301.37,
+      "duration": 0,
+      "text": "integer Rotman value to integer dot max"
+    },
+    {
+      "start": 301.38,
+      "duration": 0,
+      "text": "integer Rotman value to integer dot max value any value between these right so"
+    },
+    {
+      "start": 304.85,
+      "duration": 0,
+      "text": "value any value between these right so"
+    },
+    {
+      "start": 304.86,
+      "duration": 0,
+      "text": "value any value between these right so we don't have any boundaries and that's"
+    },
+    {
+      "start": 306.38,
+      "duration": 0,
+      "text": "we don't have any boundaries and that's"
+    },
+    {
+      "start": 306.39,
+      "duration": 0,
+      "text": "we don't have any boundaries and that's why we give it another initially okay"
+    },
+    {
+      "start": 310.84,
+      "duration": 0,
+      "text": "why we give it another initially okay"
+    },
+    {
+      "start": 310.85,
+      "duration": 0,
+      "text": "why we give it another initially okay now let's write that function okay so"
+    },
+    {
+      "start": 318.68,
+      "duration": 0,
+      "text": "now let's write that function okay so"
+    },
+    {
+      "start": 318.69,
+      "duration": 0,
+      "text": "now let's write that function okay so here we have the three node root we have"
+    },
+    {
+      "start": 322.79,
+      "duration": 0,
+      "text": "here we have the three node root we have"
+    },
+    {
+      "start": 322.8,
+      "duration": 0,
+      "text": "here we have the three node root we have an integer object because we want the"
+    },
+    {
+      "start": 326.0,
+      "duration": 0,
+      "text": "an integer object because we want the"
+    },
+    {
+      "start": 326.01,
+      "duration": 0,
+      "text": "an integer object because we want the values to be integers so that will be"
+    },
+    {
+      "start": 328.85,
+      "duration": 0,
+      "text": "values to be integers so that will be"
+    },
+    {
+      "start": 328.86,
+      "duration": 0,
+      "text": "values to be integers so that will be min and Max okay right so now first of"
+    },
+    {
+      "start": 341.06,
+      "duration": 0,
+      "text": "min and Max okay right so now first of"
+    },
+    {
+      "start": 341.07,
+      "duration": 0,
+      "text": "min and Max okay right so now first of all if the root is null right that could"
+    },
+    {
+      "start": 344.42,
+      "duration": 0,
+      "text": "all if the root is null right that could"
+    },
+    {
+      "start": 344.43,
+      "duration": 0,
+      "text": "all if the root is null right that could happen if you are like you reach the"
+    },
+    {
+      "start": 347.659,
+      "duration": 0,
+      "text": "happen if you are like you reach the"
+    },
+    {
+      "start": 347.669,
+      "duration": 0,
+      "text": "happen if you are like you reach the leaf node and you try to call the helper"
+    },
+    {
+      "start": 350.09000000000003,
+      "duration": 0,
+      "text": "leaf node and you try to call the helper"
+    },
+    {
+      "start": 350.1,
+      "duration": 0,
+      "text": "leaf node and you try to call the helper function on its left child that would be"
+    },
+    {
+      "start": 352.97,
+      "duration": 0,
+      "text": "function on its left child that would be"
+    },
+    {
+      "start": 352.98,
+      "duration": 0,
+      "text": "function on its left child that would be null right so we just want to return"
+    },
+    {
+      "start": 354.65,
+      "duration": 0,
+      "text": "null right so we just want to return"
+    },
+    {
+      "start": 354.65999999999997,
+      "duration": 0,
+      "text": "null right so we just want to return true okay so if prude equals equals null"
+    },
+    {
+      "start": 359.89,
+      "duration": 0,
+      "text": "true okay so if prude equals equals null"
+    },
+    {
+      "start": 359.9,
+      "duration": 0,
+      "text": "true okay so if prude equals equals null then we just return otherwise let's"
+    },
+    {
+      "start": 368.23,
+      "duration": 0,
+      "text": "then we just return otherwise let's"
+    },
+    {
+      "start": 368.24,
+      "duration": 0,
+      "text": "then we just return otherwise let's check our conditions where we would"
+    },
+    {
+      "start": 371.96,
+      "duration": 0,
+      "text": "check our conditions where we would"
+    },
+    {
+      "start": 371.97,
+      "duration": 0,
+      "text": "check our conditions where we would return false right so min so so we need"
+    },
+    {
+      "start": 376.58,
+      "duration": 0,
+      "text": "return false right so min so so we need"
+    },
+    {
+      "start": 376.59,
+      "duration": 0,
+      "text": "return false right so min so so we need to check min and Max both right so min"
+    },
+    {
+      "start": 378.68,
+      "duration": 0,
+      "text": "to check min and Max both right so min"
+    },
+    {
+      "start": 378.69,
+      "duration": 0,
+      "text": "to check min and Max both right so min is not equal to null so if min is null"
+    },
+    {
+      "start": 382.159,
+      "duration": 0,
+      "text": "is not equal to null so if min is null"
+    },
+    {
+      "start": 382.169,
+      "duration": 0,
+      "text": "is not equal to null so if min is null then it means that we don't need to"
+    },
+    {
+      "start": 383.63,
+      "duration": 0,
+      "text": "then it means that we don't need to"
+    },
+    {
+      "start": 383.64,
+      "duration": 0,
+      "text": "then it means that we don't need to check anything on win right but if it is"
+    },
+    {
+      "start": 386.45,
+      "duration": 0,
+      "text": "check anything on win right but if it is"
+    },
+    {
+      "start": 386.46,
+      "duration": 0,
+      "text": "check anything on win right but if it is not then we need to check this value so"
+    },
+    {
+      "start": 388.52,
+      "duration": 0,
+      "text": "not then we need to check this value so"
+    },
+    {
+      "start": 388.53,
+      "duration": 0,
+      "text": "not then we need to check this value so if it's not null and the root dot value"
+    },
+    {
+      "start": 392.99,
+      "duration": 0,
+      "text": "if it's not null and the root dot value"
+    },
+    {
+      "start": 393.0,
+      "duration": 0,
+      "text": "if it's not null and the root dot value okay is less or equal to min right so"
+    },
+    {
+      "start": 398.57,
+      "duration": 0,
+      "text": "okay is less or equal to min right so"
+    },
+    {
+      "start": 398.58,
+      "duration": 0,
+      "text": "okay is less or equal to min right so since it should be lesser"
+    },
+    {
+      "start": 399.93,
+      "duration": 0,
+      "text": "since it should be lesser"
+    },
+    {
+      "start": 399.94,
+      "duration": 0,
+      "text": "since it should be lesser this value we cannot even cater to cases"
+    },
+    {
+      "start": 402.15,
+      "duration": 0,
+      "text": "this value we cannot even cater to cases"
+    },
+    {
+      "start": 402.15999999999997,
+      "duration": 0,
+      "text": "this value we cannot even cater to cases where they're equal right so we just"
+    },
+    {
+      "start": 404.15999999999997,
+      "duration": 0,
+      "text": "where they're equal right so we just"
+    },
+    {
+      "start": 404.17,
+      "duration": 0,
+      "text": "where they're equal right so we just take care of less than equal to min or"
+    },
+    {
+      "start": 408.56,
+      "duration": 0,
+      "text": "take care of less than equal to min or"
+    },
+    {
+      "start": 408.57,
+      "duration": 0,
+      "text": "take care of less than equal to min or in a similar fashion if max is not equal"
+    },
+    {
+      "start": 411.75,
+      "duration": 0,
+      "text": "in a similar fashion if max is not equal"
+    },
+    {
+      "start": 411.76,
+      "duration": 0,
+      "text": "in a similar fashion if max is not equal to null and the root dot value is"
+    },
+    {
+      "start": 418.64,
+      "duration": 0,
+      "text": "to null and the root dot value is"
+    },
+    {
+      "start": 418.65,
+      "duration": 0,
+      "text": "to null and the root dot value is greater than equal to max so in both of"
+    },
+    {
+      "start": 424.59,
+      "duration": 0,
+      "text": "greater than equal to max so in both of"
+    },
+    {
+      "start": 424.6,
+      "duration": 0,
+      "text": "greater than equal to max so in both of these cases we will return false"
+    },
+    {
+      "start": 428.27,
+      "duration": 0,
+      "text": "these cases we will return false"
+    },
+    {
+      "start": 428.28,
+      "duration": 0,
+      "text": "these cases we will return false otherwise since the left tree and the"
+    },
+    {
+      "start": 433.32,
+      "duration": 0,
+      "text": "otherwise since the left tree and the"
+    },
+    {
+      "start": 433.33,
+      "duration": 0,
+      "text": "otherwise since the left tree and the right subtree of these should in itself"
+    },
+    {
+      "start": 436.74,
+      "duration": 0,
+      "text": "right subtree of these should in itself"
+    },
+    {
+      "start": 436.75,
+      "duration": 0,
+      "text": "right subtree of these should in itself be valid binary search trees for this"
+    },
+    {
+      "start": 439.26,
+      "duration": 0,
+      "text": "be valid binary search trees for this"
+    },
+    {
+      "start": 439.27,
+      "duration": 0,
+      "text": "be valid binary search trees for this whole problem to be a valid binary"
+    },
+    {
+      "start": 440.91,
+      "duration": 0,
+      "text": "whole problem to be a valid binary"
+    },
+    {
+      "start": 440.92,
+      "duration": 0,
+      "text": "whole problem to be a valid binary search tree we would call this on both"
+    },
+    {
+      "start": 444.3,
+      "duration": 0,
+      "text": "search tree we would call this on both"
+    },
+    {
+      "start": 444.31,
+      "duration": 0,
+      "text": "search tree we would call this on both of them and they both should return true"
+    },
+    {
+      "start": 446.01,
+      "duration": 0,
+      "text": "of them and they both should return true"
+    },
+    {
+      "start": 446.02,
+      "duration": 0,
+      "text": "of them and they both should return true right so we'll just return helper"
+    },
+    {
+      "start": 450.47,
+      "duration": 0,
+      "text": "right so we'll just return helper"
+    },
+    {
+      "start": 450.48,
+      "duration": 0,
+      "text": "right so we'll just return helper through dot left okay now"
+    },
+    {
+      "start": 454.77,
+      "duration": 0,
+      "text": "through dot left okay now"
+    },
+    {
+      "start": 454.78,
+      "duration": 0,
+      "text": "through dot left okay now so root dot left for this it could be as"
+    },
+    {
+      "start": 458.97,
+      "duration": 0,
+      "text": "so root dot left for this it could be as"
+    },
+    {
+      "start": 458.98,
+      "duration": 0,
+      "text": "so root dot left for this it could be as low as possible the value would be as"
+    },
+    {
+      "start": 461.34000000000003,
+      "duration": 0,
+      "text": "low as possible the value would be as"
+    },
+    {
+      "start": 461.35,
+      "duration": 0,
+      "text": "low as possible the value would be as low as possible"
+    },
+    {
+      "start": 462.63,
+      "duration": 0,
+      "text": "low as possible"
+    },
+    {
+      "start": 462.64,
+      "duration": 0,
+      "text": "low as possible so there's no definition to min right"
+    },
+    {
+      "start": 466.95,
+      "duration": 0,
+      "text": "so there's no definition to min right"
+    },
+    {
+      "start": 466.96,
+      "duration": 0,
+      "text": "so there's no definition to min right but it should not be more than the"
+    },
+    {
+      "start": 470.97,
+      "duration": 0,
+      "text": "but it should not be more than the"
+    },
+    {
+      "start": 470.98,
+      "duration": 0,
+      "text": "but it should not be more than the current value of the node right that is"
+    },
+    {
+      "start": 474.96,
+      "duration": 0,
+      "text": "current value of the node right that is"
+    },
+    {
+      "start": 474.97,
+      "duration": 0,
+      "text": "current value of the node right that is rude or rather and for the right it can"
+    },
+    {
+      "start": 486.24,
+      "duration": 0,
+      "text": "rude or rather and for the right it can"
+    },
+    {
+      "start": 486.25,
+      "duration": 0,
+      "text": "rude or rather and for the right it can be as big as it can be like for from an"
+    },
+    {
+      "start": 489.42,
+      "duration": 0,
+      "text": "be as big as it can be like for from an"
+    },
+    {
+      "start": 489.43,
+      "duration": 0,
+      "text": "be as big as it can be like for from an integer range perspective but it should"
+    },
+    {
+      "start": 491.58,
+      "duration": 0,
+      "text": "integer range perspective but it should"
+    },
+    {
+      "start": 491.59,
+      "duration": 0,
+      "text": "integer range perspective but it should not be lesser than the value of the"
+    },
+    {
+      "start": 494.07,
+      "duration": 0,
+      "text": "not be lesser than the value of the"
+    },
+    {
+      "start": 494.08,
+      "duration": 0,
+      "text": "not be lesser than the value of the current node right so it's for the min"
+    },
+    {
+      "start": 498.33,
+      "duration": 0,
+      "text": "current node right so it's for the min"
+    },
+    {
+      "start": 498.34,
+      "duration": 0,
+      "text": "current node right so it's for the min value of this we will give the root dot"
+    },
+    {
+      "start": 500.31,
+      "duration": 0,
+      "text": "value of this we will give the root dot"
+    },
+    {
+      "start": 500.32,
+      "duration": 0,
+      "text": "value of this we will give the root dot Val and then we give a max okay so let's"
+    },
+    {
+      "start": 507.09,
+      "duration": 0,
+      "text": "Val and then we give a max okay so let's"
+    },
+    {
+      "start": 507.1,
+      "duration": 0,
+      "text": "Val and then we give a max okay so let's try running this"
+    },
+    {
+      "start": 529.17,
+      "duration": 0,
+      "text": "okay submitted right okay so um the time"
+    },
+    {
+      "start": 529.18,
+      "duration": 0,
+      "text": "okay submitted right okay so um the time complexity for this will be O of n"
+    },
+    {
+      "start": 530.94,
+      "duration": 0,
+      "text": "complexity for this will be O of n"
+    },
+    {
+      "start": 530.95,
+      "duration": 0,
+      "text": "complexity for this will be O of n because we are visiting every node of"
+    },
+    {
+      "start": 532.86,
+      "duration": 0,
+      "text": "because we are visiting every node of"
+    },
+    {
+      "start": 532.87,
+      "duration": 0,
+      "text": "because we are visiting every node of the tree exactly once and the space"
+    },
+    {
+      "start": 535.53,
+      "duration": 0,
+      "text": "the tree exactly once and the space"
+    },
+    {
+      "start": 535.54,
+      "duration": 0,
+      "text": "the tree exactly once and the space complexity would be O of n as well"
+    },
+    {
+      "start": 537.3,
+      "duration": 0,
+      "text": "complexity would be O of n as well"
+    },
+    {
+      "start": 537.31,
+      "duration": 0,
+      "text": "complexity would be O of n as well because we are using recursion and it"
+    },
+    {
+      "start": 539.19,
+      "duration": 0,
+      "text": "because we are using recursion and it"
+    },
+    {
+      "start": 539.2,
+      "duration": 0,
+      "text": "because we are using recursion and it has a stack associated with it which is"
+    },
+    {
+      "start": 541.65,
+      "duration": 0,
+      "text": "has a stack associated with it which is"
+    },
+    {
+      "start": 541.66,
+      "duration": 0,
+      "text": "has a stack associated with it which is always the number of elements that are"
+    },
+    {
+      "start": 543.78,
+      "duration": 0,
+      "text": "always the number of elements that are"
+    },
+    {
+      "start": 543.79,
+      "duration": 0,
+      "text": "always the number of elements that are being traversed or if it is a tree or"
+    },
+    {
+      "start": 548.46,
+      "duration": 0,
+      "text": "being traversed or if it is a tree or"
+    },
+    {
+      "start": 548.47,
+      "duration": 0,
+      "text": "being traversed or if it is a tree or the number of nodes so it's often as"
+    },
+    {
+      "start": 550.47,
+      "duration": 0,
+      "text": "the number of nodes so it's often as"
+    },
+    {
+      "start": 550.48,
+      "duration": 0,
+      "text": "the number of nodes so it's often as well so I hope you find this video"
+    },
+    {
+      "start": 553.26,
+      "duration": 0,
+      "text": "well so I hope you find this video"
+    },
+    {
+      "start": 553.27,
+      "duration": 0,
+      "text": "well so I hope you find this video helpful and if you do please like share"
+    },
+    {
+      "start": 555.36,
+      "duration": 0,
+      "text": "helpful and if you do please like share"
+    },
+    {
+      "start": 555.37,
+      "duration": 0,
+      "text": "helpful and if you do please like share and subscribe"
+    },
+    {
+      "start": 556.53,
+      "duration": 0,
+      "text": "and subscribe"
+    },
+    {
+      "start": 556.54,
+      "duration": 0,
+      "text": "and subscribe keep holding and take care of yourselves"
+    },
+    {
+      "start": 558.6,
+      "duration": 0,
+      "text": "keep holding and take care of yourselves"
+    },
+    {
+      "start": 558.61,
+      "duration": 0,
+      "text": "keep holding and take care of yourselves guys"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:27.637087",
+  "transcript_source": "yt-dlp-auto"
+}

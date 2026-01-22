@@ -1,0 +1,2652 @@
+{
+  "video_id": "6i_T5kkfv4A",
+  "title": "DP 28. Longest Palindromic Subsequence",
+  "uploader": "take U forward",
+  "url": "https://www.youtube.com/watch?v=6i_T5kkfv4A",
+  "duration": 578.0,
+  "transcript": "hey everyone welcome back to take you hey everyone welcome back to take you forward today we will be solving the forward today we will be solving the forward today we will be solving the problem longest palindromic subsequence problem longest palindromic subsequence problem longest palindromic subsequence so let's understand what does the so let's understand what does the so let's understand what does the problem state the problem states assume problem state the problem states assume problem state the problem states assume you're given a string okay so let's take you're given a string okay so let's take you're given a string okay so let's take the string b b a b the string b b a b the string b b a b so in the string if i ask you what are so in the string if i ask you what are so in the string if i ask you what are subsequences you know the definition of subsequences you know the definition of subsequences you know the definition of subsequences i have already taught uh subsequences i have already taught uh subsequences i have already taught uh taught you that in the lecture lcs so taught you that in the lecture lcs so taught you that in the lecture lcs so remember the predicate for this one is remember the predicate for this one is remember the predicate for this one is this lecture please watch out the lcs this lecture please watch out the lcs this lecture please watch out the lcs lecture before coming across and solving lecture before coming across and solving lecture before coming across and solving this problem because if you don't know this problem because if you don't know this problem because if you don't know how to solve lcs uh this how to solve lcs uh this how to solve lcs uh this you cannot because this is nothing but you cannot because this is nothing but you cannot because this is nothing but an extension of that problem an extension of that problem an extension of that problem so what are subsequences so if i write so what are subsequences so if i write so what are subsequences so if i write something as a b that's a subsequence if something as a b that's a subsequence if something as a b that's a subsequence if i write something as bb it's a i write something as bb it's a i write something as bb it's a subsequence and if i write something as subsequence and if i write something as subsequence and if i write something as bbb that's a subsequence if i write bbb that's a subsequence if i write bbb that's a subsequence if i write something as bb bb so that's a something as bb bb so that's a something as bb bb so that's a subsequence if i write something as a b subsequence if i write something as a b subsequence if i write something as a b b which is b a b that's a subsequence so b which is b a b that's a subsequence so b which is b a b that's a subsequence so there can be a lot of subsequences right there can be a lot of subsequences right there can be a lot of subsequences right and you know it is and you know it is and you know it is it is it can be contagious it cannot be it is it can be contagious it cannot be it is it can be contagious it cannot be contagious but the important part about contagious but the important part about contagious but the important part about this is it should maintain the order this is it should maintain the order this is it should maintain the order like b a b like b a b like b a b b a b it should maintain the order b a b it should maintain the order b a b it should maintain the order now among all of these subsequences if now among all of these subsequences if now among all of these subsequences if you if you try to write down all of you if you try to write down all of you if you try to write down all of these subsequences you have to tell me these subsequences you have to tell me these subsequences you have to tell me which is which are parent drops so which is which are parent drops so which is which are parent drops so basket basket basket you'll say this is palindrome this is you'll say this is palindrome this is you'll say this is palindrome this is palindrome this is palindrome this is palindrome this is palindrome this is palindrome this is palindrome this is palindrome you know what is palindrome palindrome you know what is palindrome palindrome you know what is palindrome right a palindrome is nothing but if you right a palindrome is nothing but if you right a palindrome is nothing but if you write a string in the reverse write a string in the reverse write a string in the reverse like if you write vab in the reverse like if you write vab in the reverse like if you write vab in the reverse order it'll still be bab so that's that order it'll still be bab so that's that order it'll still be bab so that's that is the definition of pile and drop so i is the definition of pile and drop so i is the definition of pile and drop so i can see these strings are palindrome now can see these strings are palindrome now can see these strings are palindrome now the next thing comes as longest which the next thing comes as longest which the next thing comes as longest which one is the longest among these i see uh one is the longest among these i see uh one is the longest among these i see uh this being the longest one so for us this being the longest one so for us this being the longest one so for us this is the answer and what is the this is the answer and what is the this is the answer and what is the length of this 4 so this is the question length of this 4 so this is the question length of this 4 so this is the question give me the length of the longest give me the length of the longest give me the length of the longest palindromic subsequence so i'll tell you palindromic subsequence so i'll tell you palindromic subsequence so i'll tell you how to print it but as of now give me how to print it but as of now give me how to print it but as of now give me the length of the longest palindromic the length of the longest palindromic the length of the longest palindromic subsequence is the question subsequence is the question subsequence is the question now now now to start off with you might think okay to start off with you might think okay to start off with you might think okay schreiber how are we going to solve this schreiber how are we going to solve this schreiber how are we going to solve this uh the first method that comes to my uh the first method that comes to my uh the first method that comes to my mind is definitely a generic way mind is definitely a generic way mind is definitely a generic way that's that's that's you will say generate all the you will say generate all the you will say generate all the subsequence subsequence subsequence again how can you generate all the again how can you generate all the again how can you generate all the subsequences subsequences subsequences by using two methods one is the by using two methods one is the by using two methods one is the recursive recursive recursive method while the other one is the power method while the other one is the power method while the other one is the power set method that i've already discussed set method that i've already discussed set method that i've already discussed in another videos generate all the in another videos generate all the in another videos generate all the subsequences check for palindrome subsequences check for palindrome subsequences check for palindrome and pick up the longest one that's uh and pick up the longest one that's uh and pick up the longest one that's uh and pick the longest and pick and pick the longest and pick and pick the longest and pick the the the longest i think this is what longest i think this is what longest i think this is what the the the like generic brute forces and if you try like generic brute forces and if you try like generic brute forces and if you try to optimize those brute force then you to optimize those brute force then you to optimize those brute force then you have to write a recursive solution you have to write a recursive solution you have to write a recursive solution you have to think of something but can i have to think of something but can i have to think of something but can i solve this using something that i've solve this using something that i've solve this using something that i've learned learned learned that is lcs because i will try to try to that is lcs because i will try to try to that is lcs because i will try to try to take this problem into that arena so take this problem into that arena so take this problem into that arena so how will i try to like i know that this how will i try to like i know that this how will i try to like i know that this can be solved using lcs but if you don't can be solved using lcs but if you don't can be solved using lcs but if you don't know how will you so try to see what know how will you so try to see what know how will you so try to see what does the problem actually mean so for does the problem actually mean so for does the problem actually mean so for that example let's take a bigger string that example let's take a bigger string that example let's take a bigger string b b b b b b a b c a b c a b c b c a b okay so if i ask you which is b c a b okay so if i ask you which is b c a b okay so if i ask you which is the longest palindromic among this the longest palindromic among this the longest palindromic among this you'll find b b you'll find b b you'll find b b i think i think i think not not b you will find the not not b you will find the not not b you will find the b a b a b a b c b a b b c b a b b c b a b basically b basically b basically b a a a b b b c p a b c p a b c p a b so this is a palindrome so this is a palindrome so this is a palindrome now something to observe this a is equivalent to the same this a is equivalent to the same this b is equivalent to this b and there this b is equivalent to this b and there this b is equivalent to this b and there is someone in between is someone in between is someone in between so it matches from the front so it matches from the front so it matches from the front and from the back and from the back and from the back it matches from the front it matches from the front it matches from the front and from the back and from the back and from the back so can i say this can i say this so can i say this can i say this so can i say this can i say this if i try to write the string yes if i if i try to write the string yes if i if i try to write the string yes if i try to write the string in the reverse try to write the string in the reverse try to write the string in the reverse order let's assume this is string one order let's assume this is string one order let's assume this is string one and i'm saying i'm gonna write the and i'm saying i'm gonna write the and i'm saying i'm gonna write the string in the reverse order and reverses string in the reverse order and reverses string in the reverse order and reverses b b b a c a c a c b c b a b b b c b a b b b c b a b b i wrote the string in the reverse order i wrote the string in the reverse order i wrote the string in the reverse order so if i try to write so if i try to write so if i try to write down the string in the reverse order down the string in the reverse order down the string in the reverse order can i say this can i say this can i say this b a b c b a b b a oh sorry b a b c b a b c b a b b a oh sorry b a b c b a b c b a b b a oh sorry b a b c b a b b a b b a b or it can be the other one as well or it can be the other one as well or it can be the other one as well this this this is somewhere similar to b a is somewhere similar to b a is somewhere similar to b a b c b c b c b a b b a b b a b right so right so right so can i say this can i say this can i say this if you have got this string in the if you have got this string in the if you have got this string in the straight fashion and in the opposite straight fashion and in the opposite straight fashion and in the opposite fashion fashion fashion then you know one thing for sure then you know one thing for sure then you know one thing for sure if i just try to mark it if i just try to mark it if i just try to mark it b a b c b a b c b a b c b a b b a b b a b so this is what it looks like and over so this is what it looks like and over so this is what it looks like and over here it's like here it's like here it's like okay b e okay b e okay b e b c b a b b c b a b b c b a b right so right so right so can i see can i see can i see can you try to connect this to lcs can can you try to connect this to lcs can can you try to connect this to lcs can you you can you'll be like strive if i you you can you'll be like strive if i you you can you'll be like strive if i take the string one and if i take the take the string one and if i take the take the string one and if i take the string two and if i try to find the lcs string two and if i try to find the lcs string two and if i try to find the lcs of both the strings yes if i try to find of both the strings yes if i try to find of both the strings yes if i try to find the lcs of both the strings because the lcs of both the strings because the lcs of both the strings because since i've written the string in the since i've written the string in the since i've written the string in the reverse order you will find these exact reverse order you will find these exact reverse order you will find these exact same string over here as well you'll same string over here as well you'll same string over here as well you'll find the exact same string over here as find the exact same string over here as find the exact same string over here as well because you've written that in the well because you've written that in the well because you've written that in the reverse order that's what palindrome is reverse order that's what palindrome is reverse order that's what palindrome is so what i can say is so what i can say is so what i can say is instead of thinking of any other way to instead of thinking of any other way to instead of thinking of any other way to solve it i'll be very plain and simple solve it i'll be very plain and simple solve it i'll be very plain and simple i'd be like okay let's let's take the i'd be like okay let's let's take the i'd be like okay let's let's take the string one string one string one and since i can intuitively see and since i can intuitively see and since i can intuitively see that what is palindrome it's the reverse that what is palindrome it's the reverse that what is palindrome it's the reverse the reverse is same so why don't i write the reverse is same so why don't i write the reverse is same so why don't i write reverse reverse reverse and if the reverse is same so some and if the reverse is same so some and if the reverse is same so some portion which is same and when you write portion which is same and when you write portion which is same and when you write them reverse should also be same them reverse should also be same them reverse should also be same i hope you're getting this i hope you're getting this i hope you're getting this right i hope you're getting this it's right i hope you're getting this it's right i hope you're getting this it's exactly the same exactly the same exactly the same and if and if and if there is a portion of string which is there is a portion of string which is there is a portion of string which is present in s1 as well and is present in present in s1 as well and is present in present in s1 as well and is present in s2 as well what do we call that we call s2 as well what do we call that we call s2 as well what do we call that we call that as that as that as common subsequence common subsequence common subsequence if there is a portion of string if there is a portion of string if there is a portion of string which is present in both the strings we which is present in both the strings we which is present in both the strings we call that as the common subsequence call that as the common subsequence call that as the common subsequence right right right and what do we require we require the and what do we require we require the and what do we require we require the longest common longest common longest common subsequence subsequence subsequence so can i say so can i say so can i say i know one thing for sure i know one thing for sure i know one thing for sure if i just attach the longest term if i just attach the longest term if i just attach the longest term to these couple of guys then the longest to these couple of guys then the longest to these couple of guys then the longest is bound to be the longest palindromic is bound to be the longest palindromic is bound to be the longest palindromic sub sequence because sub sequence because sub sequence because this string is written this string is written this string is written in the reverse order it's not in the in the reverse order it's not in the in the reverse order it's not in the same order it's in the reverse order same order it's in the reverse order same order it's in the reverse order so whichever string will match it's so whichever string will match it's so whichever string will match it's since it's the reverse since it's the reverse since it's the reverse hereby you can call them as palindromes hereby you can call them as palindromes hereby you can call them as palindromes because because because a string which is in a normal way and a string which is in a normal way and a string which is in a normal way and string which is in the reverse way if string which is in the reverse way if string which is in the reverse way if they are matching you know what is that they are matching you know what is that they are matching you know what is that called as palindrome so basically if you called as palindrome so basically if you called as palindrome so basically if you get get get the lcs of both the strings which is the lcs of both the strings which is the lcs of both the strings which is longest common subsequence it is longest common subsequence it is longest common subsequence it is bound to be a palindrome because bound to be a palindrome because bound to be a palindrome because s2 is nothing s2 is nothing s2 is nothing but but but the reverse of the reverse of the reverse of s1 so the common string that you'll get s1 so the common string that you'll get s1 so the common string that you'll get will be the reverse thereby you can say will be the reverse thereby you can say will be the reverse thereby you can say it's a palindrome so you don't need to it's a palindrome so you don't need to it's a palindrome so you don't need to do anything you know how to find lcs you do anything you know how to find lcs you do anything you know how to find lcs you just call the lcs function just call the lcs function just call the lcs function using the string s1 and you pass the using the string s1 and you pass the using the string s1 and you pass the reverse of reverse of reverse of s1 so if you just call the lcs function s1 so if you just call the lcs function s1 so if you just call the lcs function using this using this using this you will get your answer and i've you will get your answer and i've you will get your answer and i've already taught you how to print the lcs already taught you how to print the lcs already taught you how to print the lcs so you can again use the print function so you can again use the print function so you can again use the print function to get the longest palindromic to get the longest palindromic to get the longest palindromic subsequence as well subsequence as well subsequence as well so here's the question uh what we will so here's the question uh what we will so here's the question uh what we will do is we'll go to longest common do is we'll go to longest common do is we'll go to longest common subsequence subsequence subsequence let's copy paste the code which was used let's copy paste the code which was used let's copy paste the code which was used in lcs let's copy them and probably in lcs let's copy them and probably in lcs let's copy them and probably print it over here print it over here print it over here i printed it let's do one thing let's i printed it let's do one thing let's i printed it let's do one thing let's keep string t equal to s keep string t equal to s keep string t equal to s and we can say reverse of t dot begin and we can say reverse of t dot begin and we can say reverse of t dot begin and t dot n yeah so just make sure you and t dot n yeah so just make sure you and t dot n yeah so just make sure you reverse it and once you have reversed it reverse it and once you have reversed it reverse it and once you have reversed it it shows the return of lcs s comma t i it shows the return of lcs s comma t i it shows the return of lcs s comma t i think this should be fine think this should be fine think this should be fine okay we got some wrong answers because okay we got some wrong answers because okay we got some wrong answers because we are printing over here so let's erase we are printing over here so let's erase we are printing over here so let's erase this we need to print the dp array this we need to print the dp array this we need to print the dp array here it comes the correct answer now if here it comes the correct answer now if here it comes the correct answer now if i just give it a submit you will see i just give it a submit you will see i just give it a submit you will see that this is running absolutely fine that this is running absolutely fine that this is running absolutely fine yeah it is yeah it is yeah it is so so so we have we have we have done this problem very easily using a done this problem very easily using a done this problem very easily using a concept that we have learned so guys uh concept that we have learned so guys uh concept that we have learned so guys uh i hope uh just make sure you can space i hope uh just make sure you can space i hope uh just make sure you can space optimize this as well i've already optimize this as well i've already optimize this as well i've already taught that in lcs so you can just go taught that in lcs so you can just go taught that in lcs so you can just go across and space optimize this as well across and space optimize this as well across and space optimize this as well so guys i hope you have understood uh so guys i hope you have understood uh so guys i hope you have understood uh this problem just an extension of the this problem just an extension of the this problem just an extension of the lcs just in case you did please please lcs just in case you did please please lcs just in case you did please please please make sure you like this video and please make sure you like this video and please make sure you like this video and if you're new to this channel please do if you're new to this channel please do if you're new to this channel please do consider subscribing to us now with this consider subscribing to us now with this consider subscribing to us now with this let's wrap up this video and meet in the let's wrap up this video and meet in the let's wrap up this video and meet in the next one then next one then next one then whenever your heart is broken whenever your heart is broken whenever your heart is broken don't ever forget your golden don't ever forget your golden don't ever forget your golden i will",
+  "segments": [
+    {
+      "start": 1.67,
+      "duration": 0,
+      "text": "hey everyone welcome back to take you"
+    },
+    {
+      "start": 1.68,
+      "duration": 0,
+      "text": "hey everyone welcome back to take you forward today we will be solving the"
+    },
+    {
+      "start": 3.429,
+      "duration": 0,
+      "text": "forward today we will be solving the"
+    },
+    {
+      "start": 3.439,
+      "duration": 0,
+      "text": "forward today we will be solving the problem longest palindromic subsequence"
+    },
+    {
+      "start": 6.789,
+      "duration": 0,
+      "text": "problem longest palindromic subsequence"
+    },
+    {
+      "start": 6.799,
+      "duration": 0,
+      "text": "problem longest palindromic subsequence so let's understand what does the"
+    },
+    {
+      "start": 8.39,
+      "duration": 0,
+      "text": "so let's understand what does the"
+    },
+    {
+      "start": 8.4,
+      "duration": 0,
+      "text": "so let's understand what does the problem state the problem states assume"
+    },
+    {
+      "start": 10.95,
+      "duration": 0,
+      "text": "problem state the problem states assume"
+    },
+    {
+      "start": 10.96,
+      "duration": 0,
+      "text": "problem state the problem states assume you're given a string okay so let's take"
+    },
+    {
+      "start": 13.669,
+      "duration": 0,
+      "text": "you're given a string okay so let's take"
+    },
+    {
+      "start": 13.679,
+      "duration": 0,
+      "text": "you're given a string okay so let's take the string b b a b"
+    },
+    {
+      "start": 15.829,
+      "duration": 0,
+      "text": "the string b b a b"
+    },
+    {
+      "start": 15.839,
+      "duration": 0,
+      "text": "the string b b a b so in the string if i ask you what are"
+    },
+    {
+      "start": 18.31,
+      "duration": 0,
+      "text": "so in the string if i ask you what are"
+    },
+    {
+      "start": 18.32,
+      "duration": 0,
+      "text": "so in the string if i ask you what are subsequences you know the definition of"
+    },
+    {
+      "start": 20.79,
+      "duration": 0,
+      "text": "subsequences you know the definition of"
+    },
+    {
+      "start": 20.8,
+      "duration": 0,
+      "text": "subsequences you know the definition of subsequences i have already taught uh"
+    },
+    {
+      "start": 23.189,
+      "duration": 0,
+      "text": "subsequences i have already taught uh"
+    },
+    {
+      "start": 23.199,
+      "duration": 0,
+      "text": "subsequences i have already taught uh taught you that in the lecture lcs so"
+    },
+    {
+      "start": 26.39,
+      "duration": 0,
+      "text": "taught you that in the lecture lcs so"
+    },
+    {
+      "start": 26.4,
+      "duration": 0,
+      "text": "taught you that in the lecture lcs so remember the predicate for this one is"
+    },
+    {
+      "start": 28.87,
+      "duration": 0,
+      "text": "remember the predicate for this one is"
+    },
+    {
+      "start": 28.88,
+      "duration": 0,
+      "text": "remember the predicate for this one is this lecture please watch out the lcs"
+    },
+    {
+      "start": 31.429,
+      "duration": 0,
+      "text": "this lecture please watch out the lcs"
+    },
+    {
+      "start": 31.439,
+      "duration": 0,
+      "text": "this lecture please watch out the lcs lecture before coming across and solving"
+    },
+    {
+      "start": 33.75,
+      "duration": 0,
+      "text": "lecture before coming across and solving"
+    },
+    {
+      "start": 33.76,
+      "duration": 0,
+      "text": "lecture before coming across and solving this problem because if you don't know"
+    },
+    {
+      "start": 35.35,
+      "duration": 0,
+      "text": "this problem because if you don't know"
+    },
+    {
+      "start": 35.36,
+      "duration": 0,
+      "text": "this problem because if you don't know how to solve lcs uh this"
+    },
+    {
+      "start": 37.67,
+      "duration": 0,
+      "text": "how to solve lcs uh this"
+    },
+    {
+      "start": 37.68,
+      "duration": 0,
+      "text": "how to solve lcs uh this you cannot because this is nothing but"
+    },
+    {
+      "start": 39.03,
+      "duration": 0,
+      "text": "you cannot because this is nothing but"
+    },
+    {
+      "start": 39.04,
+      "duration": 0,
+      "text": "you cannot because this is nothing but an extension of that problem"
+    },
+    {
+      "start": 41.27,
+      "duration": 0,
+      "text": "an extension of that problem"
+    },
+    {
+      "start": 41.28,
+      "duration": 0,
+      "text": "an extension of that problem so what are subsequences so if i write"
+    },
+    {
+      "start": 44.389,
+      "duration": 0,
+      "text": "so what are subsequences so if i write"
+    },
+    {
+      "start": 44.399,
+      "duration": 0,
+      "text": "so what are subsequences so if i write something as a b that's a subsequence if"
+    },
+    {
+      "start": 47.43,
+      "duration": 0,
+      "text": "something as a b that's a subsequence if"
+    },
+    {
+      "start": 47.44,
+      "duration": 0,
+      "text": "something as a b that's a subsequence if i write something as bb it's a"
+    },
+    {
+      "start": 49.75,
+      "duration": 0,
+      "text": "i write something as bb it's a"
+    },
+    {
+      "start": 49.76,
+      "duration": 0,
+      "text": "i write something as bb it's a subsequence and if i write something as"
+    },
+    {
+      "start": 51.43,
+      "duration": 0,
+      "text": "subsequence and if i write something as"
+    },
+    {
+      "start": 51.44,
+      "duration": 0,
+      "text": "subsequence and if i write something as bbb that's a subsequence if i write"
+    },
+    {
+      "start": 54.069,
+      "duration": 0,
+      "text": "bbb that's a subsequence if i write"
+    },
+    {
+      "start": 54.079,
+      "duration": 0,
+      "text": "bbb that's a subsequence if i write something as bb bb so that's a"
+    },
+    {
+      "start": 56.389,
+      "duration": 0,
+      "text": "something as bb bb so that's a"
+    },
+    {
+      "start": 56.399,
+      "duration": 0,
+      "text": "something as bb bb so that's a subsequence if i write something as a b"
+    },
+    {
+      "start": 59.75,
+      "duration": 0,
+      "text": "subsequence if i write something as a b"
+    },
+    {
+      "start": 59.76,
+      "duration": 0,
+      "text": "subsequence if i write something as a b b which is b a b that's a subsequence so"
+    },
+    {
+      "start": 62.79,
+      "duration": 0,
+      "text": "b which is b a b that's a subsequence so"
+    },
+    {
+      "start": 62.8,
+      "duration": 0,
+      "text": "b which is b a b that's a subsequence so there can be a lot of subsequences right"
+    },
+    {
+      "start": 65.75,
+      "duration": 0,
+      "text": "there can be a lot of subsequences right"
+    },
+    {
+      "start": 65.76,
+      "duration": 0,
+      "text": "there can be a lot of subsequences right and you know it is"
+    },
+    {
+      "start": 67.27,
+      "duration": 0,
+      "text": "and you know it is"
+    },
+    {
+      "start": 67.28,
+      "duration": 0,
+      "text": "and you know it is it is it can be contagious it cannot be"
+    },
+    {
+      "start": 69.429,
+      "duration": 0,
+      "text": "it is it can be contagious it cannot be"
+    },
+    {
+      "start": 69.439,
+      "duration": 0,
+      "text": "it is it can be contagious it cannot be contagious but the important part about"
+    },
+    {
+      "start": 72.23,
+      "duration": 0,
+      "text": "contagious but the important part about"
+    },
+    {
+      "start": 72.24,
+      "duration": 0,
+      "text": "contagious but the important part about this is it should maintain the order"
+    },
+    {
+      "start": 73.83,
+      "duration": 0,
+      "text": "this is it should maintain the order"
+    },
+    {
+      "start": 73.84,
+      "duration": 0,
+      "text": "this is it should maintain the order like b a b"
+    },
+    {
+      "start": 75.109,
+      "duration": 0,
+      "text": "like b a b"
+    },
+    {
+      "start": 75.119,
+      "duration": 0,
+      "text": "like b a b b a b it should maintain the order"
+    },
+    {
+      "start": 77.67,
+      "duration": 0,
+      "text": "b a b it should maintain the order"
+    },
+    {
+      "start": 77.68,
+      "duration": 0,
+      "text": "b a b it should maintain the order now among all of these subsequences if"
+    },
+    {
+      "start": 79.99,
+      "duration": 0,
+      "text": "now among all of these subsequences if"
+    },
+    {
+      "start": 80.0,
+      "duration": 0,
+      "text": "now among all of these subsequences if you if you try to write down all of"
+    },
+    {
+      "start": 81.19,
+      "duration": 0,
+      "text": "you if you try to write down all of"
+    },
+    {
+      "start": 81.2,
+      "duration": 0,
+      "text": "you if you try to write down all of these subsequences you have to tell me"
+    },
+    {
+      "start": 83.03,
+      "duration": 0,
+      "text": "these subsequences you have to tell me"
+    },
+    {
+      "start": 83.03999999999999,
+      "duration": 0,
+      "text": "these subsequences you have to tell me which is which are parent drops so"
+    },
+    {
+      "start": 84.789,
+      "duration": 0,
+      "text": "which is which are parent drops so"
+    },
+    {
+      "start": 84.799,
+      "duration": 0,
+      "text": "which is which are parent drops so basket"
+    },
+    {
+      "start": 85.99,
+      "duration": 0,
+      "text": "basket"
+    },
+    {
+      "start": 86.0,
+      "duration": 0,
+      "text": "basket you'll say this is palindrome this is"
+    },
+    {
+      "start": 87.35,
+      "duration": 0,
+      "text": "you'll say this is palindrome this is"
+    },
+    {
+      "start": 87.36,
+      "duration": 0,
+      "text": "you'll say this is palindrome this is palindrome this is palindrome this is"
+    },
+    {
+      "start": 88.95,
+      "duration": 0,
+      "text": "palindrome this is palindrome this is"
+    },
+    {
+      "start": 88.96000000000001,
+      "duration": 0,
+      "text": "palindrome this is palindrome this is palindrome you know what is palindrome"
+    },
+    {
+      "start": 90.87,
+      "duration": 0,
+      "text": "palindrome you know what is palindrome"
+    },
+    {
+      "start": 90.88,
+      "duration": 0,
+      "text": "palindrome you know what is palindrome right a palindrome is nothing but if you"
+    },
+    {
+      "start": 93.35,
+      "duration": 0,
+      "text": "right a palindrome is nothing but if you"
+    },
+    {
+      "start": 93.36,
+      "duration": 0,
+      "text": "right a palindrome is nothing but if you write a string in the reverse"
+    },
+    {
+      "start": 95.27000000000001,
+      "duration": 0,
+      "text": "write a string in the reverse"
+    },
+    {
+      "start": 95.28,
+      "duration": 0,
+      "text": "write a string in the reverse like if you write vab in the reverse"
+    },
+    {
+      "start": 96.87,
+      "duration": 0,
+      "text": "like if you write vab in the reverse"
+    },
+    {
+      "start": 96.88,
+      "duration": 0,
+      "text": "like if you write vab in the reverse order it'll still be bab so that's that"
+    },
+    {
+      "start": 99.67,
+      "duration": 0,
+      "text": "order it'll still be bab so that's that"
+    },
+    {
+      "start": 99.68,
+      "duration": 0,
+      "text": "order it'll still be bab so that's that is the definition of pile and drop so i"
+    },
+    {
+      "start": 101.59,
+      "duration": 0,
+      "text": "is the definition of pile and drop so i"
+    },
+    {
+      "start": 101.6,
+      "duration": 0,
+      "text": "is the definition of pile and drop so i can see these strings are palindrome now"
+    },
+    {
+      "start": 104.38900000000001,
+      "duration": 0,
+      "text": "can see these strings are palindrome now"
+    },
+    {
+      "start": 104.399,
+      "duration": 0,
+      "text": "can see these strings are palindrome now the next thing comes as longest which"
+    },
+    {
+      "start": 106.469,
+      "duration": 0,
+      "text": "the next thing comes as longest which"
+    },
+    {
+      "start": 106.479,
+      "duration": 0,
+      "text": "the next thing comes as longest which one is the longest among these i see uh"
+    },
+    {
+      "start": 109.19,
+      "duration": 0,
+      "text": "one is the longest among these i see uh"
+    },
+    {
+      "start": 109.2,
+      "duration": 0,
+      "text": "one is the longest among these i see uh this being the longest one so for us"
+    },
+    {
+      "start": 113.429,
+      "duration": 0,
+      "text": "this being the longest one so for us"
+    },
+    {
+      "start": 113.439,
+      "duration": 0,
+      "text": "this being the longest one so for us this is the answer and what is the"
+    },
+    {
+      "start": 115.99000000000001,
+      "duration": 0,
+      "text": "this is the answer and what is the"
+    },
+    {
+      "start": 116.0,
+      "duration": 0,
+      "text": "this is the answer and what is the length of this 4 so this is the question"
+    },
+    {
+      "start": 119.19,
+      "duration": 0,
+      "text": "length of this 4 so this is the question"
+    },
+    {
+      "start": 119.2,
+      "duration": 0,
+      "text": "length of this 4 so this is the question give me the length of the longest"
+    },
+    {
+      "start": 120.95,
+      "duration": 0,
+      "text": "give me the length of the longest"
+    },
+    {
+      "start": 120.96,
+      "duration": 0,
+      "text": "give me the length of the longest palindromic subsequence so i'll tell you"
+    },
+    {
+      "start": 123.19,
+      "duration": 0,
+      "text": "palindromic subsequence so i'll tell you"
+    },
+    {
+      "start": 123.2,
+      "duration": 0,
+      "text": "palindromic subsequence so i'll tell you how to print it but as of now give me"
+    },
+    {
+      "start": 125.429,
+      "duration": 0,
+      "text": "how to print it but as of now give me"
+    },
+    {
+      "start": 125.439,
+      "duration": 0,
+      "text": "how to print it but as of now give me the length of the longest palindromic"
+    },
+    {
+      "start": 127.91,
+      "duration": 0,
+      "text": "the length of the longest palindromic"
+    },
+    {
+      "start": 127.92,
+      "duration": 0,
+      "text": "the length of the longest palindromic subsequence is the question"
+    },
+    {
+      "start": 130.22899999999998,
+      "duration": 0,
+      "text": "subsequence is the question"
+    },
+    {
+      "start": 130.239,
+      "duration": 0,
+      "text": "subsequence is the question now"
+    },
+    {
+      "start": 130.949,
+      "duration": 0,
+      "text": "now"
+    },
+    {
+      "start": 130.959,
+      "duration": 0,
+      "text": "now to start off with you might think okay"
+    },
+    {
+      "start": 133.03,
+      "duration": 0,
+      "text": "to start off with you might think okay"
+    },
+    {
+      "start": 133.04,
+      "duration": 0,
+      "text": "to start off with you might think okay schreiber how are we going to solve this"
+    },
+    {
+      "start": 135.19,
+      "duration": 0,
+      "text": "schreiber how are we going to solve this"
+    },
+    {
+      "start": 135.2,
+      "duration": 0,
+      "text": "schreiber how are we going to solve this uh the first method that comes to my"
+    },
+    {
+      "start": 137.03,
+      "duration": 0,
+      "text": "uh the first method that comes to my"
+    },
+    {
+      "start": 137.04,
+      "duration": 0,
+      "text": "uh the first method that comes to my mind is definitely a generic way"
+    },
+    {
+      "start": 139.99,
+      "duration": 0,
+      "text": "mind is definitely a generic way"
+    },
+    {
+      "start": 140.0,
+      "duration": 0,
+      "text": "mind is definitely a generic way that's"
+    },
+    {
+      "start": 140.949,
+      "duration": 0,
+      "text": "that's"
+    },
+    {
+      "start": 140.959,
+      "duration": 0,
+      "text": "that's you will say generate all the"
+    },
+    {
+      "start": 142.39,
+      "duration": 0,
+      "text": "you will say generate all the"
+    },
+    {
+      "start": 142.4,
+      "duration": 0,
+      "text": "you will say generate all the subsequence"
+    },
+    {
+      "start": 143.91,
+      "duration": 0,
+      "text": "subsequence"
+    },
+    {
+      "start": 143.92000000000002,
+      "duration": 0,
+      "text": "subsequence again how can you generate all the"
+    },
+    {
+      "start": 145.19,
+      "duration": 0,
+      "text": "again how can you generate all the"
+    },
+    {
+      "start": 145.2,
+      "duration": 0,
+      "text": "again how can you generate all the subsequences"
+    },
+    {
+      "start": 146.63,
+      "duration": 0,
+      "text": "subsequences"
+    },
+    {
+      "start": 146.64,
+      "duration": 0,
+      "text": "subsequences by using two methods one is the"
+    },
+    {
+      "start": 148.79,
+      "duration": 0,
+      "text": "by using two methods one is the"
+    },
+    {
+      "start": 148.8,
+      "duration": 0,
+      "text": "by using two methods one is the recursive"
+    },
+    {
+      "start": 149.99,
+      "duration": 0,
+      "text": "recursive"
+    },
+    {
+      "start": 150.0,
+      "duration": 0,
+      "text": "recursive method while the other one is the power"
+    },
+    {
+      "start": 152.07,
+      "duration": 0,
+      "text": "method while the other one is the power"
+    },
+    {
+      "start": 152.07999999999998,
+      "duration": 0,
+      "text": "method while the other one is the power set method that i've already discussed"
+    },
+    {
+      "start": 153.67000000000002,
+      "duration": 0,
+      "text": "set method that i've already discussed"
+    },
+    {
+      "start": 153.68,
+      "duration": 0,
+      "text": "set method that i've already discussed in another videos generate all the"
+    },
+    {
+      "start": 155.67000000000002,
+      "duration": 0,
+      "text": "in another videos generate all the"
+    },
+    {
+      "start": 155.68,
+      "duration": 0,
+      "text": "in another videos generate all the subsequences check for palindrome"
+    },
+    {
+      "start": 158.869,
+      "duration": 0,
+      "text": "subsequences check for palindrome"
+    },
+    {
+      "start": 158.879,
+      "duration": 0,
+      "text": "subsequences check for palindrome and pick up the longest one that's uh"
+    },
+    {
+      "start": 161.99,
+      "duration": 0,
+      "text": "and pick up the longest one that's uh"
+    },
+    {
+      "start": 162.0,
+      "duration": 0,
+      "text": "and pick up the longest one that's uh and pick the longest and pick"
+    },
+    {
+      "start": 164.71,
+      "duration": 0,
+      "text": "and pick the longest and pick"
+    },
+    {
+      "start": 164.72,
+      "duration": 0,
+      "text": "and pick the longest and pick the"
+    },
+    {
+      "start": 165.82999999999998,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 165.84,
+      "duration": 0,
+      "text": "the longest i think this is what"
+    },
+    {
+      "start": 169.11,
+      "duration": 0,
+      "text": "longest i think this is what"
+    },
+    {
+      "start": 169.12,
+      "duration": 0,
+      "text": "longest i think this is what the"
+    },
+    {
+      "start": 170.55,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 170.56,
+      "duration": 0,
+      "text": "the like generic brute forces and if you try"
+    },
+    {
+      "start": 173.19,
+      "duration": 0,
+      "text": "like generic brute forces and if you try"
+    },
+    {
+      "start": 173.2,
+      "duration": 0,
+      "text": "like generic brute forces and if you try to optimize those brute force then you"
+    },
+    {
+      "start": 174.63,
+      "duration": 0,
+      "text": "to optimize those brute force then you"
+    },
+    {
+      "start": 174.64,
+      "duration": 0,
+      "text": "to optimize those brute force then you have to write a recursive solution you"
+    },
+    {
+      "start": 176.15,
+      "duration": 0,
+      "text": "have to write a recursive solution you"
+    },
+    {
+      "start": 176.16,
+      "duration": 0,
+      "text": "have to write a recursive solution you have to think of something but can i"
+    },
+    {
+      "start": 178.63,
+      "duration": 0,
+      "text": "have to think of something but can i"
+    },
+    {
+      "start": 178.64,
+      "duration": 0,
+      "text": "have to think of something but can i solve this using something that i've"
+    },
+    {
+      "start": 180.229,
+      "duration": 0,
+      "text": "solve this using something that i've"
+    },
+    {
+      "start": 180.239,
+      "duration": 0,
+      "text": "solve this using something that i've learned"
+    },
+    {
+      "start": 181.27,
+      "duration": 0,
+      "text": "learned"
+    },
+    {
+      "start": 181.28,
+      "duration": 0,
+      "text": "learned that is lcs because i will try to try to"
+    },
+    {
+      "start": 185.35,
+      "duration": 0,
+      "text": "that is lcs because i will try to try to"
+    },
+    {
+      "start": 185.36,
+      "duration": 0,
+      "text": "that is lcs because i will try to try to take this problem into that arena so"
+    },
+    {
+      "start": 188.39,
+      "duration": 0,
+      "text": "take this problem into that arena so"
+    },
+    {
+      "start": 188.4,
+      "duration": 0,
+      "text": "take this problem into that arena so how will i try to like i know that this"
+    },
+    {
+      "start": 190.39,
+      "duration": 0,
+      "text": "how will i try to like i know that this"
+    },
+    {
+      "start": 190.4,
+      "duration": 0,
+      "text": "how will i try to like i know that this can be solved using lcs but if you don't"
+    },
+    {
+      "start": 191.83,
+      "duration": 0,
+      "text": "can be solved using lcs but if you don't"
+    },
+    {
+      "start": 191.84,
+      "duration": 0,
+      "text": "can be solved using lcs but if you don't know how will you so try to see what"
+    },
+    {
+      "start": 194.39,
+      "duration": 0,
+      "text": "know how will you so try to see what"
+    },
+    {
+      "start": 194.4,
+      "duration": 0,
+      "text": "know how will you so try to see what does the problem actually mean so for"
+    },
+    {
+      "start": 197.11,
+      "duration": 0,
+      "text": "does the problem actually mean so for"
+    },
+    {
+      "start": 197.12,
+      "duration": 0,
+      "text": "does the problem actually mean so for that example let's take a bigger string"
+    },
+    {
+      "start": 200.63,
+      "duration": 0,
+      "text": "that example let's take a bigger string"
+    },
+    {
+      "start": 200.64,
+      "duration": 0,
+      "text": "that example let's take a bigger string b"
+    },
+    {
+      "start": 201.75,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 201.76,
+      "duration": 0,
+      "text": "b b"
+    },
+    {
+      "start": 202.55,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 202.56,
+      "duration": 0,
+      "text": "b a b c"
+    },
+    {
+      "start": 204.55,
+      "duration": 0,
+      "text": "a b c"
+    },
+    {
+      "start": 204.56,
+      "duration": 0,
+      "text": "a b c b c a b okay so if i ask you which is"
+    },
+    {
+      "start": 207.589,
+      "duration": 0,
+      "text": "b c a b okay so if i ask you which is"
+    },
+    {
+      "start": 207.599,
+      "duration": 0,
+      "text": "b c a b okay so if i ask you which is the longest palindromic among this"
+    },
+    {
+      "start": 210.22899999999998,
+      "duration": 0,
+      "text": "the longest palindromic among this"
+    },
+    {
+      "start": 210.239,
+      "duration": 0,
+      "text": "the longest palindromic among this you'll find b b"
+    },
+    {
+      "start": 214.149,
+      "duration": 0,
+      "text": "you'll find b b"
+    },
+    {
+      "start": 214.159,
+      "duration": 0,
+      "text": "you'll find b b i think"
+    },
+    {
+      "start": 215.19,
+      "duration": 0,
+      "text": "i think"
+    },
+    {
+      "start": 215.2,
+      "duration": 0,
+      "text": "i think not not b you will find the"
+    },
+    {
+      "start": 217.67000000000002,
+      "duration": 0,
+      "text": "not not b you will find the"
+    },
+    {
+      "start": 217.68,
+      "duration": 0,
+      "text": "not not b you will find the b a"
+    },
+    {
+      "start": 218.949,
+      "duration": 0,
+      "text": "b a"
+    },
+    {
+      "start": 218.959,
+      "duration": 0,
+      "text": "b a b c b a b"
+    },
+    {
+      "start": 221.35,
+      "duration": 0,
+      "text": "b c b a b"
+    },
+    {
+      "start": 221.36,
+      "duration": 0,
+      "text": "b c b a b basically b"
+    },
+    {
+      "start": 222.789,
+      "duration": 0,
+      "text": "basically b"
+    },
+    {
+      "start": 222.799,
+      "duration": 0,
+      "text": "basically b a"
+    },
+    {
+      "start": 223.75,
+      "duration": 0,
+      "text": "a"
+    },
+    {
+      "start": 223.76,
+      "duration": 0,
+      "text": "a b"
+    },
+    {
+      "start": 224.47,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 224.48,
+      "duration": 0,
+      "text": "b c p a b"
+    },
+    {
+      "start": 226.71,
+      "duration": 0,
+      "text": "c p a b"
+    },
+    {
+      "start": 226.72,
+      "duration": 0,
+      "text": "c p a b so this is a palindrome"
+    },
+    {
+      "start": 229.19,
+      "duration": 0,
+      "text": "so this is a palindrome"
+    },
+    {
+      "start": 229.2,
+      "duration": 0,
+      "text": "so this is a palindrome now something to observe"
+    },
+    {
+      "start": 240.789,
+      "duration": 0,
+      "text": "this a is equivalent to the same"
+    },
+    {
+      "start": 240.799,
+      "duration": 0,
+      "text": "this a is equivalent to the same this b is equivalent to this b and there"
+    },
+    {
+      "start": 243.91,
+      "duration": 0,
+      "text": "this b is equivalent to this b and there"
+    },
+    {
+      "start": 243.92,
+      "duration": 0,
+      "text": "this b is equivalent to this b and there is someone in between"
+    },
+    {
+      "start": 246.39,
+      "duration": 0,
+      "text": "is someone in between"
+    },
+    {
+      "start": 246.4,
+      "duration": 0,
+      "text": "is someone in between so it matches from the front"
+    },
+    {
+      "start": 248.869,
+      "duration": 0,
+      "text": "so it matches from the front"
+    },
+    {
+      "start": 248.879,
+      "duration": 0,
+      "text": "so it matches from the front and from the back"
+    },
+    {
+      "start": 250.149,
+      "duration": 0,
+      "text": "and from the back"
+    },
+    {
+      "start": 250.159,
+      "duration": 0,
+      "text": "and from the back it matches from the front"
+    },
+    {
+      "start": 252.07,
+      "duration": 0,
+      "text": "it matches from the front"
+    },
+    {
+      "start": 252.08,
+      "duration": 0,
+      "text": "it matches from the front and from the back"
+    },
+    {
+      "start": 253.50900000000001,
+      "duration": 0,
+      "text": "and from the back"
+    },
+    {
+      "start": 253.519,
+      "duration": 0,
+      "text": "and from the back so can i say this can i say this"
+    },
+    {
+      "start": 256.39,
+      "duration": 0,
+      "text": "so can i say this can i say this"
+    },
+    {
+      "start": 256.4,
+      "duration": 0,
+      "text": "so can i say this can i say this if i try to write the string yes if i"
+    },
+    {
+      "start": 258.789,
+      "duration": 0,
+      "text": "if i try to write the string yes if i"
+    },
+    {
+      "start": 258.799,
+      "duration": 0,
+      "text": "if i try to write the string yes if i try to write the string in the reverse"
+    },
+    {
+      "start": 261.27,
+      "duration": 0,
+      "text": "try to write the string in the reverse"
+    },
+    {
+      "start": 261.28,
+      "duration": 0,
+      "text": "try to write the string in the reverse order let's assume this is string one"
+    },
+    {
+      "start": 263.909,
+      "duration": 0,
+      "text": "order let's assume this is string one"
+    },
+    {
+      "start": 263.919,
+      "duration": 0,
+      "text": "order let's assume this is string one and i'm saying i'm gonna write the"
+    },
+    {
+      "start": 265.189,
+      "duration": 0,
+      "text": "and i'm saying i'm gonna write the"
+    },
+    {
+      "start": 265.199,
+      "duration": 0,
+      "text": "and i'm saying i'm gonna write the string in the reverse order and reverses"
+    },
+    {
+      "start": 268.23,
+      "duration": 0,
+      "text": "string in the reverse order and reverses"
+    },
+    {
+      "start": 268.24,
+      "duration": 0,
+      "text": "string in the reverse order and reverses b"
+    },
+    {
+      "start": 269.27,
+      "duration": 0,
+      "text": "b"
+    },
+    {
+      "start": 269.28,
+      "duration": 0,
+      "text": "b a c"
+    },
+    {
+      "start": 270.79,
+      "duration": 0,
+      "text": "a c"
+    },
+    {
+      "start": 270.8,
+      "duration": 0,
+      "text": "a c b c b a b b"
+    },
+    {
+      "start": 273.83,
+      "duration": 0,
+      "text": "b c b a b b"
+    },
+    {
+      "start": 273.84000000000003,
+      "duration": 0,
+      "text": "b c b a b b i wrote the string in the reverse order"
+    },
+    {
+      "start": 276.629,
+      "duration": 0,
+      "text": "i wrote the string in the reverse order"
+    },
+    {
+      "start": 276.639,
+      "duration": 0,
+      "text": "i wrote the string in the reverse order so if i try to write"
+    },
+    {
+      "start": 278.87,
+      "duration": 0,
+      "text": "so if i try to write"
+    },
+    {
+      "start": 278.88,
+      "duration": 0,
+      "text": "so if i try to write down the string in the reverse order"
+    },
+    {
+      "start": 281.43,
+      "duration": 0,
+      "text": "down the string in the reverse order"
+    },
+    {
+      "start": 281.44,
+      "duration": 0,
+      "text": "down the string in the reverse order can i say this"
+    },
+    {
+      "start": 282.87,
+      "duration": 0,
+      "text": "can i say this"
+    },
+    {
+      "start": 282.88,
+      "duration": 0,
+      "text": "can i say this b a b c b a b b a oh sorry b a b c"
+    },
+    {
+      "start": 288.55,
+      "duration": 0,
+      "text": "b a b c b a b b a oh sorry b a b c"
+    },
+    {
+      "start": 288.56,
+      "duration": 0,
+      "text": "b a b c b a b b a oh sorry b a b c b a b"
+    },
+    {
+      "start": 289.83,
+      "duration": 0,
+      "text": "b a b"
+    },
+    {
+      "start": 289.84000000000003,
+      "duration": 0,
+      "text": "b a b or it can be the other one as well"
+    },
+    {
+      "start": 292.15,
+      "duration": 0,
+      "text": "or it can be the other one as well"
+    },
+    {
+      "start": 292.15999999999997,
+      "duration": 0,
+      "text": "or it can be the other one as well this"
+    },
+    {
+      "start": 293.03,
+      "duration": 0,
+      "text": "this"
+    },
+    {
+      "start": 293.04,
+      "duration": 0,
+      "text": "this is somewhere similar to b a"
+    },
+    {
+      "start": 296.95,
+      "duration": 0,
+      "text": "is somewhere similar to b a"
+    },
+    {
+      "start": 296.96,
+      "duration": 0,
+      "text": "is somewhere similar to b a b c"
+    },
+    {
+      "start": 298.39,
+      "duration": 0,
+      "text": "b c"
+    },
+    {
+      "start": 298.4,
+      "duration": 0,
+      "text": "b c b a b"
+    },
+    {
+      "start": 299.909,
+      "duration": 0,
+      "text": "b a b"
+    },
+    {
+      "start": 299.919,
+      "duration": 0,
+      "text": "b a b right so"
+    },
+    {
+      "start": 301.749,
+      "duration": 0,
+      "text": "right so"
+    },
+    {
+      "start": 301.759,
+      "duration": 0,
+      "text": "right so can i say this"
+    },
+    {
+      "start": 303.029,
+      "duration": 0,
+      "text": "can i say this"
+    },
+    {
+      "start": 303.039,
+      "duration": 0,
+      "text": "can i say this if you have got this string in the"
+    },
+    {
+      "start": 305.83,
+      "duration": 0,
+      "text": "if you have got this string in the"
+    },
+    {
+      "start": 305.84,
+      "duration": 0,
+      "text": "if you have got this string in the straight fashion and in the opposite"
+    },
+    {
+      "start": 308.07,
+      "duration": 0,
+      "text": "straight fashion and in the opposite"
+    },
+    {
+      "start": 308.08,
+      "duration": 0,
+      "text": "straight fashion and in the opposite fashion"
+    },
+    {
+      "start": 309.11,
+      "duration": 0,
+      "text": "fashion"
+    },
+    {
+      "start": 309.12,
+      "duration": 0,
+      "text": "fashion then you know one thing for sure"
+    },
+    {
+      "start": 312.31,
+      "duration": 0,
+      "text": "then you know one thing for sure"
+    },
+    {
+      "start": 312.32,
+      "duration": 0,
+      "text": "then you know one thing for sure if i just try to mark it"
+    },
+    {
+      "start": 314.15,
+      "duration": 0,
+      "text": "if i just try to mark it"
+    },
+    {
+      "start": 314.16,
+      "duration": 0,
+      "text": "if i just try to mark it b a b c"
+    },
+    {
+      "start": 316.15,
+      "duration": 0,
+      "text": "b a b c"
+    },
+    {
+      "start": 316.16,
+      "duration": 0,
+      "text": "b a b c b a b"
+    },
+    {
+      "start": 317.67,
+      "duration": 0,
+      "text": "b a b"
+    },
+    {
+      "start": 317.68,
+      "duration": 0,
+      "text": "b a b so this is what it looks like and over"
+    },
+    {
+      "start": 320.31,
+      "duration": 0,
+      "text": "so this is what it looks like and over"
+    },
+    {
+      "start": 320.32,
+      "duration": 0,
+      "text": "so this is what it looks like and over here it's like"
+    },
+    {
+      "start": 321.83,
+      "duration": 0,
+      "text": "here it's like"
+    },
+    {
+      "start": 321.84,
+      "duration": 0,
+      "text": "here it's like okay b e"
+    },
+    {
+      "start": 323.35,
+      "duration": 0,
+      "text": "okay b e"
+    },
+    {
+      "start": 323.36,
+      "duration": 0,
+      "text": "okay b e b c b a b"
+    },
+    {
+      "start": 325.749,
+      "duration": 0,
+      "text": "b c b a b"
+    },
+    {
+      "start": 325.759,
+      "duration": 0,
+      "text": "b c b a b right so"
+    },
+    {
+      "start": 327.27,
+      "duration": 0,
+      "text": "right so"
+    },
+    {
+      "start": 327.28,
+      "duration": 0,
+      "text": "right so can i see"
+    },
+    {
+      "start": 329.189,
+      "duration": 0,
+      "text": "can i see"
+    },
+    {
+      "start": 329.199,
+      "duration": 0,
+      "text": "can i see can you try to connect this to lcs can"
+    },
+    {
+      "start": 331.35,
+      "duration": 0,
+      "text": "can you try to connect this to lcs can"
+    },
+    {
+      "start": 331.36,
+      "duration": 0,
+      "text": "can you try to connect this to lcs can you you can you'll be like strive if i"
+    },
+    {
+      "start": 333.909,
+      "duration": 0,
+      "text": "you you can you'll be like strive if i"
+    },
+    {
+      "start": 333.919,
+      "duration": 0,
+      "text": "you you can you'll be like strive if i take the string one and if i take the"
+    },
+    {
+      "start": 335.51,
+      "duration": 0,
+      "text": "take the string one and if i take the"
+    },
+    {
+      "start": 335.52,
+      "duration": 0,
+      "text": "take the string one and if i take the string two and if i try to find the lcs"
+    },
+    {
+      "start": 338.95,
+      "duration": 0,
+      "text": "string two and if i try to find the lcs"
+    },
+    {
+      "start": 338.96,
+      "duration": 0,
+      "text": "string two and if i try to find the lcs of both the strings yes if i try to find"
+    },
+    {
+      "start": 340.87,
+      "duration": 0,
+      "text": "of both the strings yes if i try to find"
+    },
+    {
+      "start": 340.88,
+      "duration": 0,
+      "text": "of both the strings yes if i try to find the lcs of both the strings because"
+    },
+    {
+      "start": 343.11,
+      "duration": 0,
+      "text": "the lcs of both the strings because"
+    },
+    {
+      "start": 343.12,
+      "duration": 0,
+      "text": "the lcs of both the strings because since i've written the string in the"
+    },
+    {
+      "start": 344.15,
+      "duration": 0,
+      "text": "since i've written the string in the"
+    },
+    {
+      "start": 344.15999999999997,
+      "duration": 0,
+      "text": "since i've written the string in the reverse order you will find these exact"
+    },
+    {
+      "start": 347.029,
+      "duration": 0,
+      "text": "reverse order you will find these exact"
+    },
+    {
+      "start": 347.039,
+      "duration": 0,
+      "text": "reverse order you will find these exact same string over here as well you'll"
+    },
+    {
+      "start": 349.749,
+      "duration": 0,
+      "text": "same string over here as well you'll"
+    },
+    {
+      "start": 349.759,
+      "duration": 0,
+      "text": "same string over here as well you'll find the exact same string over here as"
+    },
+    {
+      "start": 351.59000000000003,
+      "duration": 0,
+      "text": "find the exact same string over here as"
+    },
+    {
+      "start": 351.6,
+      "duration": 0,
+      "text": "find the exact same string over here as well because you've written that in the"
+    },
+    {
+      "start": 353.27,
+      "duration": 0,
+      "text": "well because you've written that in the"
+    },
+    {
+      "start": 353.28,
+      "duration": 0,
+      "text": "well because you've written that in the reverse order that's what palindrome is"
+    },
+    {
+      "start": 355.83,
+      "duration": 0,
+      "text": "reverse order that's what palindrome is"
+    },
+    {
+      "start": 355.84000000000003,
+      "duration": 0,
+      "text": "reverse order that's what palindrome is so what i can say is"
+    },
+    {
+      "start": 357.51,
+      "duration": 0,
+      "text": "so what i can say is"
+    },
+    {
+      "start": 357.52,
+      "duration": 0,
+      "text": "so what i can say is instead of thinking of any other way to"
+    },
+    {
+      "start": 359.909,
+      "duration": 0,
+      "text": "instead of thinking of any other way to"
+    },
+    {
+      "start": 359.919,
+      "duration": 0,
+      "text": "instead of thinking of any other way to solve it i'll be very plain and simple"
+    },
+    {
+      "start": 362.79,
+      "duration": 0,
+      "text": "solve it i'll be very plain and simple"
+    },
+    {
+      "start": 362.8,
+      "duration": 0,
+      "text": "solve it i'll be very plain and simple i'd be like okay let's let's take the"
+    },
+    {
+      "start": 365.43,
+      "duration": 0,
+      "text": "i'd be like okay let's let's take the"
+    },
+    {
+      "start": 365.44,
+      "duration": 0,
+      "text": "i'd be like okay let's let's take the string one"
+    },
+    {
+      "start": 366.87,
+      "duration": 0,
+      "text": "string one"
+    },
+    {
+      "start": 366.88,
+      "duration": 0,
+      "text": "string one and since i can intuitively see"
+    },
+    {
+      "start": 369.99,
+      "duration": 0,
+      "text": "and since i can intuitively see"
+    },
+    {
+      "start": 370.0,
+      "duration": 0,
+      "text": "and since i can intuitively see that what is palindrome it's the reverse"
+    },
+    {
+      "start": 372.79,
+      "duration": 0,
+      "text": "that what is palindrome it's the reverse"
+    },
+    {
+      "start": 372.8,
+      "duration": 0,
+      "text": "that what is palindrome it's the reverse the reverse is same so why don't i write"
+    },
+    {
+      "start": 375.27,
+      "duration": 0,
+      "text": "the reverse is same so why don't i write"
+    },
+    {
+      "start": 375.28,
+      "duration": 0,
+      "text": "the reverse is same so why don't i write reverse"
+    },
+    {
+      "start": 376.39,
+      "duration": 0,
+      "text": "reverse"
+    },
+    {
+      "start": 376.4,
+      "duration": 0,
+      "text": "reverse and if the reverse is same so some"
+    },
+    {
+      "start": 378.629,
+      "duration": 0,
+      "text": "and if the reverse is same so some"
+    },
+    {
+      "start": 378.639,
+      "duration": 0,
+      "text": "and if the reverse is same so some portion which is same and when you write"
+    },
+    {
+      "start": 380.87,
+      "duration": 0,
+      "text": "portion which is same and when you write"
+    },
+    {
+      "start": 380.88,
+      "duration": 0,
+      "text": "portion which is same and when you write them reverse should also be same"
+    },
+    {
+      "start": 383.35,
+      "duration": 0,
+      "text": "them reverse should also be same"
+    },
+    {
+      "start": 383.36,
+      "duration": 0,
+      "text": "them reverse should also be same i hope you're getting this"
+    },
+    {
+      "start": 385.27,
+      "duration": 0,
+      "text": "i hope you're getting this"
+    },
+    {
+      "start": 385.28,
+      "duration": 0,
+      "text": "i hope you're getting this right i hope you're getting this it's"
+    },
+    {
+      "start": 386.87,
+      "duration": 0,
+      "text": "right i hope you're getting this it's"
+    },
+    {
+      "start": 386.88,
+      "duration": 0,
+      "text": "right i hope you're getting this it's exactly the same"
+    },
+    {
+      "start": 388.87,
+      "duration": 0,
+      "text": "exactly the same"
+    },
+    {
+      "start": 388.88,
+      "duration": 0,
+      "text": "exactly the same and if"
+    },
+    {
+      "start": 389.99,
+      "duration": 0,
+      "text": "and if"
+    },
+    {
+      "start": 390.0,
+      "duration": 0,
+      "text": "and if there is a portion of string which is"
+    },
+    {
+      "start": 392.79,
+      "duration": 0,
+      "text": "there is a portion of string which is"
+    },
+    {
+      "start": 392.8,
+      "duration": 0,
+      "text": "there is a portion of string which is present in s1 as well and is present in"
+    },
+    {
+      "start": 395.67,
+      "duration": 0,
+      "text": "present in s1 as well and is present in"
+    },
+    {
+      "start": 395.68,
+      "duration": 0,
+      "text": "present in s1 as well and is present in s2 as well what do we call that we call"
+    },
+    {
+      "start": 398.55,
+      "duration": 0,
+      "text": "s2 as well what do we call that we call"
+    },
+    {
+      "start": 398.56,
+      "duration": 0,
+      "text": "s2 as well what do we call that we call that as"
+    },
+    {
+      "start": 399.749,
+      "duration": 0,
+      "text": "that as"
+    },
+    {
+      "start": 399.759,
+      "duration": 0,
+      "text": "that as common subsequence"
+    },
+    {
+      "start": 401.99,
+      "duration": 0,
+      "text": "common subsequence"
+    },
+    {
+      "start": 402.0,
+      "duration": 0,
+      "text": "common subsequence if there is a portion of string"
+    },
+    {
+      "start": 404.07,
+      "duration": 0,
+      "text": "if there is a portion of string"
+    },
+    {
+      "start": 404.08,
+      "duration": 0,
+      "text": "if there is a portion of string which is present in both the strings we"
+    },
+    {
+      "start": 406.629,
+      "duration": 0,
+      "text": "which is present in both the strings we"
+    },
+    {
+      "start": 406.639,
+      "duration": 0,
+      "text": "which is present in both the strings we call that as the common subsequence"
+    },
+    {
+      "start": 409.67,
+      "duration": 0,
+      "text": "call that as the common subsequence"
+    },
+    {
+      "start": 409.68,
+      "duration": 0,
+      "text": "call that as the common subsequence right"
+    },
+    {
+      "start": 410.469,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 410.479,
+      "duration": 0,
+      "text": "right and what do we require we require the"
+    },
+    {
+      "start": 412.629,
+      "duration": 0,
+      "text": "and what do we require we require the"
+    },
+    {
+      "start": 412.639,
+      "duration": 0,
+      "text": "and what do we require we require the longest common"
+    },
+    {
+      "start": 414.30899999999997,
+      "duration": 0,
+      "text": "longest common"
+    },
+    {
+      "start": 414.319,
+      "duration": 0,
+      "text": "longest common subsequence"
+    },
+    {
+      "start": 415.67,
+      "duration": 0,
+      "text": "subsequence"
+    },
+    {
+      "start": 415.68,
+      "duration": 0,
+      "text": "subsequence so can i say"
+    },
+    {
+      "start": 417.43,
+      "duration": 0,
+      "text": "so can i say"
+    },
+    {
+      "start": 417.44,
+      "duration": 0,
+      "text": "so can i say i know one thing for sure"
+    },
+    {
+      "start": 419.51,
+      "duration": 0,
+      "text": "i know one thing for sure"
+    },
+    {
+      "start": 419.52,
+      "duration": 0,
+      "text": "i know one thing for sure if i just attach the longest term"
+    },
+    {
+      "start": 422.469,
+      "duration": 0,
+      "text": "if i just attach the longest term"
+    },
+    {
+      "start": 422.479,
+      "duration": 0,
+      "text": "if i just attach the longest term to these couple of guys then the longest"
+    },
+    {
+      "start": 425.51,
+      "duration": 0,
+      "text": "to these couple of guys then the longest"
+    },
+    {
+      "start": 425.52,
+      "duration": 0,
+      "text": "to these couple of guys then the longest is bound to be the longest palindromic"
+    },
+    {
+      "start": 427.749,
+      "duration": 0,
+      "text": "is bound to be the longest palindromic"
+    },
+    {
+      "start": 427.759,
+      "duration": 0,
+      "text": "is bound to be the longest palindromic sub sequence because"
+    },
+    {
+      "start": 429.27,
+      "duration": 0,
+      "text": "sub sequence because"
+    },
+    {
+      "start": 429.28,
+      "duration": 0,
+      "text": "sub sequence because this string is written"
+    },
+    {
+      "start": 431.589,
+      "duration": 0,
+      "text": "this string is written"
+    },
+    {
+      "start": 431.599,
+      "duration": 0,
+      "text": "this string is written in the reverse order it's not in the"
+    },
+    {
+      "start": 433.189,
+      "duration": 0,
+      "text": "in the reverse order it's not in the"
+    },
+    {
+      "start": 433.199,
+      "duration": 0,
+      "text": "in the reverse order it's not in the same order it's in the reverse order"
+    },
+    {
+      "start": 435.43,
+      "duration": 0,
+      "text": "same order it's in the reverse order"
+    },
+    {
+      "start": 435.44,
+      "duration": 0,
+      "text": "same order it's in the reverse order so whichever string will match it's"
+    },
+    {
+      "start": 437.83,
+      "duration": 0,
+      "text": "so whichever string will match it's"
+    },
+    {
+      "start": 437.84,
+      "duration": 0,
+      "text": "so whichever string will match it's since it's the reverse"
+    },
+    {
+      "start": 439.27,
+      "duration": 0,
+      "text": "since it's the reverse"
+    },
+    {
+      "start": 439.28,
+      "duration": 0,
+      "text": "since it's the reverse hereby you can call them as palindromes"
+    },
+    {
+      "start": 442.15,
+      "duration": 0,
+      "text": "hereby you can call them as palindromes"
+    },
+    {
+      "start": 442.16,
+      "duration": 0,
+      "text": "hereby you can call them as palindromes because"
+    },
+    {
+      "start": 443.27,
+      "duration": 0,
+      "text": "because"
+    },
+    {
+      "start": 443.28,
+      "duration": 0,
+      "text": "because a string which is in a normal way and"
+    },
+    {
+      "start": 445.83,
+      "duration": 0,
+      "text": "a string which is in a normal way and"
+    },
+    {
+      "start": 445.84,
+      "duration": 0,
+      "text": "a string which is in a normal way and string which is in the reverse way if"
+    },
+    {
+      "start": 447.589,
+      "duration": 0,
+      "text": "string which is in the reverse way if"
+    },
+    {
+      "start": 447.599,
+      "duration": 0,
+      "text": "string which is in the reverse way if they are matching you know what is that"
+    },
+    {
+      "start": 449.189,
+      "duration": 0,
+      "text": "they are matching you know what is that"
+    },
+    {
+      "start": 449.199,
+      "duration": 0,
+      "text": "they are matching you know what is that called as palindrome so basically if you"
+    },
+    {
+      "start": 451.83,
+      "duration": 0,
+      "text": "called as palindrome so basically if you"
+    },
+    {
+      "start": 451.84,
+      "duration": 0,
+      "text": "called as palindrome so basically if you get"
+    },
+    {
+      "start": 452.55,
+      "duration": 0,
+      "text": "get"
+    },
+    {
+      "start": 452.56,
+      "duration": 0,
+      "text": "get the lcs of both the strings which is"
+    },
+    {
+      "start": 454.79,
+      "duration": 0,
+      "text": "the lcs of both the strings which is"
+    },
+    {
+      "start": 454.8,
+      "duration": 0,
+      "text": "the lcs of both the strings which is longest common subsequence it is"
+    },
+    {
+      "start": 457.51,
+      "duration": 0,
+      "text": "longest common subsequence it is"
+    },
+    {
+      "start": 457.52,
+      "duration": 0,
+      "text": "longest common subsequence it is bound to be a palindrome because"
+    },
+    {
+      "start": 460.23,
+      "duration": 0,
+      "text": "bound to be a palindrome because"
+    },
+    {
+      "start": 460.24,
+      "duration": 0,
+      "text": "bound to be a palindrome because s2 is nothing"
+    },
+    {
+      "start": 461.909,
+      "duration": 0,
+      "text": "s2 is nothing"
+    },
+    {
+      "start": 461.919,
+      "duration": 0,
+      "text": "s2 is nothing but"
+    },
+    {
+      "start": 462.71,
+      "duration": 0,
+      "text": "but"
+    },
+    {
+      "start": 462.72,
+      "duration": 0,
+      "text": "but the reverse of"
+    },
+    {
+      "start": 464.55,
+      "duration": 0,
+      "text": "the reverse of"
+    },
+    {
+      "start": 464.56,
+      "duration": 0,
+      "text": "the reverse of s1 so the common string that you'll get"
+    },
+    {
+      "start": 467.35,
+      "duration": 0,
+      "text": "s1 so the common string that you'll get"
+    },
+    {
+      "start": 467.36,
+      "duration": 0,
+      "text": "s1 so the common string that you'll get will be the reverse thereby you can say"
+    },
+    {
+      "start": 469.99,
+      "duration": 0,
+      "text": "will be the reverse thereby you can say"
+    },
+    {
+      "start": 470.0,
+      "duration": 0,
+      "text": "will be the reverse thereby you can say it's a palindrome so you don't need to"
+    },
+    {
+      "start": 471.67,
+      "duration": 0,
+      "text": "it's a palindrome so you don't need to"
+    },
+    {
+      "start": 471.68,
+      "duration": 0,
+      "text": "it's a palindrome so you don't need to do anything you know how to find lcs you"
+    },
+    {
+      "start": 474.30899999999997,
+      "duration": 0,
+      "text": "do anything you know how to find lcs you"
+    },
+    {
+      "start": 474.319,
+      "duration": 0,
+      "text": "do anything you know how to find lcs you just call the lcs function"
+    },
+    {
+      "start": 476.71,
+      "duration": 0,
+      "text": "just call the lcs function"
+    },
+    {
+      "start": 476.72,
+      "duration": 0,
+      "text": "just call the lcs function using the string s1 and you pass the"
+    },
+    {
+      "start": 479.35,
+      "duration": 0,
+      "text": "using the string s1 and you pass the"
+    },
+    {
+      "start": 479.36,
+      "duration": 0,
+      "text": "using the string s1 and you pass the reverse of"
+    },
+    {
+      "start": 480.71,
+      "duration": 0,
+      "text": "reverse of"
+    },
+    {
+      "start": 480.72,
+      "duration": 0,
+      "text": "reverse of s1 so if you just call the lcs function"
+    },
+    {
+      "start": 483.51,
+      "duration": 0,
+      "text": "s1 so if you just call the lcs function"
+    },
+    {
+      "start": 483.52,
+      "duration": 0,
+      "text": "s1 so if you just call the lcs function using this"
+    },
+    {
+      "start": 484.629,
+      "duration": 0,
+      "text": "using this"
+    },
+    {
+      "start": 484.639,
+      "duration": 0,
+      "text": "using this you will get your answer and i've"
+    },
+    {
+      "start": 486.79,
+      "duration": 0,
+      "text": "you will get your answer and i've"
+    },
+    {
+      "start": 486.8,
+      "duration": 0,
+      "text": "you will get your answer and i've already taught you how to print the lcs"
+    },
+    {
+      "start": 489.11,
+      "duration": 0,
+      "text": "already taught you how to print the lcs"
+    },
+    {
+      "start": 489.12,
+      "duration": 0,
+      "text": "already taught you how to print the lcs so you can again use the print function"
+    },
+    {
+      "start": 491.27,
+      "duration": 0,
+      "text": "so you can again use the print function"
+    },
+    {
+      "start": 491.28,
+      "duration": 0,
+      "text": "so you can again use the print function to get the longest palindromic"
+    },
+    {
+      "start": 493.189,
+      "duration": 0,
+      "text": "to get the longest palindromic"
+    },
+    {
+      "start": 493.199,
+      "duration": 0,
+      "text": "to get the longest palindromic subsequence as well"
+    },
+    {
+      "start": 496.15,
+      "duration": 0,
+      "text": "subsequence as well"
+    },
+    {
+      "start": 496.16,
+      "duration": 0,
+      "text": "subsequence as well so here's the question uh what we will"
+    },
+    {
+      "start": 498.15,
+      "duration": 0,
+      "text": "so here's the question uh what we will"
+    },
+    {
+      "start": 498.16,
+      "duration": 0,
+      "text": "so here's the question uh what we will do is we'll go to longest common"
+    },
+    {
+      "start": 499.83,
+      "duration": 0,
+      "text": "do is we'll go to longest common"
+    },
+    {
+      "start": 499.84,
+      "duration": 0,
+      "text": "do is we'll go to longest common subsequence"
+    },
+    {
+      "start": 501.11,
+      "duration": 0,
+      "text": "subsequence"
+    },
+    {
+      "start": 501.12,
+      "duration": 0,
+      "text": "subsequence let's copy paste the code which was used"
+    },
+    {
+      "start": 503.43,
+      "duration": 0,
+      "text": "let's copy paste the code which was used"
+    },
+    {
+      "start": 503.44,
+      "duration": 0,
+      "text": "let's copy paste the code which was used in lcs let's copy them and probably"
+    },
+    {
+      "start": 506.15,
+      "duration": 0,
+      "text": "in lcs let's copy them and probably"
+    },
+    {
+      "start": 506.16,
+      "duration": 0,
+      "text": "in lcs let's copy them and probably print it over here"
+    },
+    {
+      "start": 507.749,
+      "duration": 0,
+      "text": "print it over here"
+    },
+    {
+      "start": 507.759,
+      "duration": 0,
+      "text": "print it over here i printed it let's do one thing let's"
+    },
+    {
+      "start": 510.23,
+      "duration": 0,
+      "text": "i printed it let's do one thing let's"
+    },
+    {
+      "start": 510.24,
+      "duration": 0,
+      "text": "i printed it let's do one thing let's keep string t equal to s"
+    },
+    {
+      "start": 512.7090000000001,
+      "duration": 0,
+      "text": "keep string t equal to s"
+    },
+    {
+      "start": 512.719,
+      "duration": 0,
+      "text": "keep string t equal to s and we can say reverse of t dot begin"
+    },
+    {
+      "start": 516.31,
+      "duration": 0,
+      "text": "and we can say reverse of t dot begin"
+    },
+    {
+      "start": 516.32,
+      "duration": 0,
+      "text": "and we can say reverse of t dot begin and t dot n yeah so just make sure you"
+    },
+    {
+      "start": 518.63,
+      "duration": 0,
+      "text": "and t dot n yeah so just make sure you"
+    },
+    {
+      "start": 518.64,
+      "duration": 0,
+      "text": "and t dot n yeah so just make sure you reverse it and once you have reversed it"
+    },
+    {
+      "start": 520.949,
+      "duration": 0,
+      "text": "reverse it and once you have reversed it"
+    },
+    {
+      "start": 520.9590000000001,
+      "duration": 0,
+      "text": "reverse it and once you have reversed it it shows the return of lcs s comma t i"
+    },
+    {
+      "start": 524.55,
+      "duration": 0,
+      "text": "it shows the return of lcs s comma t i"
+    },
+    {
+      "start": 524.56,
+      "duration": 0,
+      "text": "it shows the return of lcs s comma t i think this should be fine"
+    },
+    {
+      "start": 525.99,
+      "duration": 0,
+      "text": "think this should be fine"
+    },
+    {
+      "start": 526.0,
+      "duration": 0,
+      "text": "think this should be fine okay we got some wrong answers because"
+    },
+    {
+      "start": 527.509,
+      "duration": 0,
+      "text": "okay we got some wrong answers because"
+    },
+    {
+      "start": 527.519,
+      "duration": 0,
+      "text": "okay we got some wrong answers because we are printing over here so let's erase"
+    },
+    {
+      "start": 529.19,
+      "duration": 0,
+      "text": "we are printing over here so let's erase"
+    },
+    {
+      "start": 529.2,
+      "duration": 0,
+      "text": "we are printing over here so let's erase this we need to print the dp array"
+    },
+    {
+      "start": 532.71,
+      "duration": 0,
+      "text": "this we need to print the dp array"
+    },
+    {
+      "start": 532.72,
+      "duration": 0,
+      "text": "this we need to print the dp array here it comes the correct answer now if"
+    },
+    {
+      "start": 534.55,
+      "duration": 0,
+      "text": "here it comes the correct answer now if"
+    },
+    {
+      "start": 534.56,
+      "duration": 0,
+      "text": "here it comes the correct answer now if i just give it a submit you will see"
+    },
+    {
+      "start": 536.55,
+      "duration": 0,
+      "text": "i just give it a submit you will see"
+    },
+    {
+      "start": 536.56,
+      "duration": 0,
+      "text": "i just give it a submit you will see that this is running absolutely fine"
+    },
+    {
+      "start": 538.87,
+      "duration": 0,
+      "text": "that this is running absolutely fine"
+    },
+    {
+      "start": 538.88,
+      "duration": 0,
+      "text": "that this is running absolutely fine yeah it is"
+    },
+    {
+      "start": 539.99,
+      "duration": 0,
+      "text": "yeah it is"
+    },
+    {
+      "start": 540.0,
+      "duration": 0,
+      "text": "yeah it is so"
+    },
+    {
+      "start": 540.79,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 540.8,
+      "duration": 0,
+      "text": "so we have"
+    },
+    {
+      "start": 542.15,
+      "duration": 0,
+      "text": "we have"
+    },
+    {
+      "start": 542.16,
+      "duration": 0,
+      "text": "we have done this problem very easily using a"
+    },
+    {
+      "start": 544.55,
+      "duration": 0,
+      "text": "done this problem very easily using a"
+    },
+    {
+      "start": 544.56,
+      "duration": 0,
+      "text": "done this problem very easily using a concept that we have learned so guys uh"
+    },
+    {
+      "start": 547.03,
+      "duration": 0,
+      "text": "concept that we have learned so guys uh"
+    },
+    {
+      "start": 547.04,
+      "duration": 0,
+      "text": "concept that we have learned so guys uh i hope uh just make sure you can space"
+    },
+    {
+      "start": 548.79,
+      "duration": 0,
+      "text": "i hope uh just make sure you can space"
+    },
+    {
+      "start": 548.8,
+      "duration": 0,
+      "text": "i hope uh just make sure you can space optimize this as well i've already"
+    },
+    {
+      "start": 550.71,
+      "duration": 0,
+      "text": "optimize this as well i've already"
+    },
+    {
+      "start": 550.72,
+      "duration": 0,
+      "text": "optimize this as well i've already taught that in lcs so you can just go"
+    },
+    {
+      "start": 552.389,
+      "duration": 0,
+      "text": "taught that in lcs so you can just go"
+    },
+    {
+      "start": 552.399,
+      "duration": 0,
+      "text": "taught that in lcs so you can just go across and space optimize this as well"
+    },
+    {
+      "start": 554.63,
+      "duration": 0,
+      "text": "across and space optimize this as well"
+    },
+    {
+      "start": 554.64,
+      "duration": 0,
+      "text": "across and space optimize this as well so guys i hope you have understood uh"
+    },
+    {
+      "start": 556.949,
+      "duration": 0,
+      "text": "so guys i hope you have understood uh"
+    },
+    {
+      "start": 556.959,
+      "duration": 0,
+      "text": "so guys i hope you have understood uh this problem just an extension of the"
+    },
+    {
+      "start": 558.71,
+      "duration": 0,
+      "text": "this problem just an extension of the"
+    },
+    {
+      "start": 558.72,
+      "duration": 0,
+      "text": "this problem just an extension of the lcs just in case you did please please"
+    },
+    {
+      "start": 561.03,
+      "duration": 0,
+      "text": "lcs just in case you did please please"
+    },
+    {
+      "start": 561.04,
+      "duration": 0,
+      "text": "lcs just in case you did please please please make sure you like this video and"
+    },
+    {
+      "start": 562.55,
+      "duration": 0,
+      "text": "please make sure you like this video and"
+    },
+    {
+      "start": 562.56,
+      "duration": 0,
+      "text": "please make sure you like this video and if you're new to this channel please do"
+    },
+    {
+      "start": 563.91,
+      "duration": 0,
+      "text": "if you're new to this channel please do"
+    },
+    {
+      "start": 563.92,
+      "duration": 0,
+      "text": "if you're new to this channel please do consider subscribing to us now with this"
+    },
+    {
+      "start": 566.23,
+      "duration": 0,
+      "text": "consider subscribing to us now with this"
+    },
+    {
+      "start": 566.24,
+      "duration": 0,
+      "text": "consider subscribing to us now with this let's wrap up this video and meet in the"
+    },
+    {
+      "start": 567.509,
+      "duration": 0,
+      "text": "let's wrap up this video and meet in the"
+    },
+    {
+      "start": 567.519,
+      "duration": 0,
+      "text": "let's wrap up this video and meet in the next one then"
+    },
+    {
+      "start": 569.75,
+      "duration": 0,
+      "text": "next one then"
+    },
+    {
+      "start": 569.76,
+      "duration": 0,
+      "text": "next one then whenever your heart is broken"
+    },
+    {
+      "start": 572.87,
+      "duration": 0,
+      "text": "whenever your heart is broken"
+    },
+    {
+      "start": 572.88,
+      "duration": 0,
+      "text": "whenever your heart is broken don't ever forget your golden"
+    },
+    {
+      "start": 576.15,
+      "duration": 0,
+      "text": "don't ever forget your golden"
+    },
+    {
+      "start": 576.16,
+      "duration": 0,
+      "text": "don't ever forget your golden i will"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:54.295720",
+  "transcript_source": "yt-dlp-auto"
+}

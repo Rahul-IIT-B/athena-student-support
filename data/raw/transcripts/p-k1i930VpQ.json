@@ -1,0 +1,1532 @@
+{
+  "video_id": "p-k1i930VpQ",
+  "title": "Vowels Game in a String | LeetCode 3227 | Best Solution Explained",
+  "uploader": "Sanyam IIT Guwahati",
+  "url": "https://www.youtube.com/watch?v=p-k1i930VpQ",
+  "duration": 450.0,
+  "transcript": "So good morning everyone. So today we So good morning everyone. So today we got this particular question. Before got this particular question. Before got this particular question. Before starting with the video, I just want to starting with the video, I just want to starting with the video, I just want to share that I have start recently started share that I have start recently started share that I have start recently started my OA series. So the link is in the my OA series. So the link is in the my OA series. So the link is in the description that it's a very good description that it's a very good description that it's a very good playlist if you want to prepare for playlist if you want to prepare for playlist if you want to prepare for internships and placement. It comprises internships and placement. It comprises internships and placement. It comprises of very very good questions and do check of very very good questions and do check of very very good questions and do check it out and do let me know the feedback it out and do let me know the feedback it out and do let me know the feedback of the series how much you are liking of the series how much you are liking of the series how much you are liking it. Okay. So let's start with today's it. Okay. So let's start with today's it. Okay. So let's start with today's question. This question is not medium question. This question is not medium question. This question is not medium it's like not easy it's like beginner it's like not easy it's like beginner it's like not easy it's like beginner beginner beginner question just the beginner beginner question just the beginner beginner question just the formulation how beautifully they can formulation how beautifully they can formulation how beautifully they can formulate it I just loved it means means formulate it I just loved it means means formulate it I just loved it means means maybe most of you was thinking about oh maybe most of you was thinking about oh maybe most of you was thinking about oh it's a difficult question it's not I it's a difficult question it's not I it's a difficult question it's not I just write four lines of code okay just just write four lines of code okay just just write four lines of code okay just a disclaimer okay let you think again if a disclaimer okay let you think again if a disclaimer okay let you think again if you want you want you want so always try to read the question so always try to read the question so always try to read the question properly. Allies and Bob are playing a properly. Allies and Bob are playing a properly. Allies and Bob are playing a game on a string. Okay, you're given a game on a string. Okay, you're given a game on a string. Okay, you're given a string and Allies and Ball will take string and Allies and Ball will take string and Allies and Ball will take turns playing the following game where turns playing the following game where turns playing the following game where Alice plays first starts first. On Alice plays first starts first. On Alice plays first starts first. On Alli's turn, she has to remove a non Alli's turn, she has to remove a non Alli's turn, she has to remove a non empty substring from S that contain an empty substring from S that contain an empty substring from S that contain an odd number of ovals. Okay, on Bob start odd number of ovals. Okay, on Bob start odd number of ovals. Okay, on Bob start he have to remove a non empty substring he have to remove a non empty substring he have to remove a non empty substring that contain even number of Okay, the that contain even number of Okay, the that contain even number of Okay, the first player who cannot make a move on first player who cannot make a move on first player who cannot make a move on their turn loses the game. We assume their turn loses the game. We assume their turn loses the game. We assume that both Alice and Bob play optimally that both Alice and Bob play optimally that both Alice and Bob play optimally return true if Allies wins the game and return true if Allies wins the game and return true if Allies wins the game and false otherwise this first of all false otherwise this first of all false otherwise this first of all whenever you see this question right you whenever you see this question right you whenever you see this question right you should ensure two three things firstly should ensure two three things firstly should ensure two three things firstly the letters are all lower case okay fine the letters are all lower case okay fine the letters are all lower case okay fine that means there is no upper case there that means there is no upper case there that means there is no upper case there could be an edge cases right so yeah could be an edge cases right so yeah could be an edge cases right so yeah that we ensured fine other thing you that we ensured fine other thing you that we ensured fine other thing you should always check it out okay it's should always check it out okay it's should always check it out okay it's already mentioned non empty non- Empty already mentioned non empty non- Empty already mentioned non empty non- Empty is important keyword because we don't is important keyword because we don't is important keyword because we don't know that let's say there's no holes in know that let's say there's no holes in know that let's say there's no holes in the string that's even right so that's the string that's even right so that's the string that's even right so that's also even zero but they say non empty so also even zero but they say non empty so also even zero but they say non empty so that means okay we have to care about that means okay we have to care about that means okay we have to care about only non- empty substring okay now the only non- empty substring okay now the only non- empty substring okay now the third important thing which I also third important thing which I also third important thing which I also missed initially is the question is easy missed initially is the question is easy missed initially is the question is easy but I just misunderstood it that it says but I just misunderstood it that it says but I just misunderstood it that it says non-MPT substring that contains odd non-MPT substring that contains odd non-MPT substring that contains odd number of it need not to be a continuous number of it need not to be a continuous number of it need not to be a continuous substring of vo only substring of vo only substring of vo only only no it's not like that it could be only no it's not like that it could be only no it's not like that it could be like that a c C c a which is also fine like that a c C c a which is also fine like that a c C c a which is also fine it's a even number of ovals they want it's a even number of ovals they want it's a even number of ovals they want you can pick a substring and then just you can pick a substring and then just you can pick a substring and then just calculate how many vo are into it and calculate how many vo are into it and calculate how many vo are into it and that makes the question actually more that makes the question actually more that makes the question actually more more more easy that's what it is so yeah more more easy that's what it is so yeah more more easy that's what it is so yeah I hope you understood the question let I hope you understood the question let I hope you understood the question let me also show you an example here it was me also show you an example here it was me also show you an example here it was l a t c o d e l a t c o d e l a t c o d e And so let's say Ally starts the game. And so let's say Ally starts the game. And so let's say Ally starts the game. She will pick the code till here or she She will pick the code till here or she She will pick the code till here or she picks the string and then what's left picks the string and then what's left picks the string and then what's left with Bob is the R. So she he cannot do with Bob is the R. So she he cannot do with Bob is the R. So she he cannot do anything. Why? Because there are no even anything. Why? Because there are no even anything. Why? Because there are no even number of strings. He cannot remove number of strings. He cannot remove number of strings. He cannot remove anything. So okay fine maybe he can anything. So okay fine maybe he can anything. So okay fine maybe he can remove uh he cannot remove anything remove uh he cannot remove anything remove uh he cannot remove anything because uh he can remove R. Maybe he can because uh he can remove R. Maybe he can because uh he can remove R. Maybe he can that he can remove R. that he can remove R. that he can remove R. Then what happens is the E will remove Then what happens is the E will remove Then what happens is the E will remove everything lately and that's fine right so I hope do you and that's fine right so I hope do you get the intuition something from here get the intuition something from here get the intuition something from here that okay what we can do okay whenever that okay what we can do okay whenever that okay what we can do okay whenever you see these kind of questions right you see these kind of questions right you see these kind of questions right odd even you should get some hint odd even you should get some hint odd even you should get some hint substring they are saying okay okay what substring they are saying okay okay what substring they are saying okay okay what what is the possible cases what is the possible cases what is the possible cases What is the possible cases that let's What is the possible cases that let's What is the possible cases that let's say the total number of FOVs we count say the total number of FOVs we count say the total number of FOVs we count the total number of OS let's say they comes out to be odd what let's say they comes out to be odd what happens happens happens do you are you able to think or what I do you are you able to think or what I do you are you able to think or what I can do this in this situation total can do this in this situation total can do this in this situation total number of just pick all just pick the number of just pick all just pick the number of just pick all just pick the entire string entire string entire string the entire string in one Oh, the entire string in one Oh, the entire string in one Oh, right right right over allies once. Right. Right. Right. That makes sense. Right. Right. Right. That makes sense. That makes sense. Interestingly, if it That makes sense. Interestingly, if it That makes sense. Interestingly, if it is even, that's more easy. That's again is even, that's more easy. That's again is even, that's more easy. That's again easy. Right. How how it v just pick easy. Right. How how it v just pick easy. Right. How how it v just pick let's say this is x x -1 let's say this is x x -1 let's say this is x x -1 substring but leave one in sub leave one in but leave one in sub leave one in substring substring substring one one one remains and again when the bob turns remains and again when the bob turns remains and again when the bob turns come he was he will not be able to just come he was he will not be able to just come he was he will not be able to just remove the substring which contain one remove the substring which contain one remove the substring which contain one and again. Allies turns. Come. Allies and again. Allies turns. Come. Allies and again. Allies turns. Come. Allies turn. Come. turn. Come. turn. Come. Remove. She removes it. right? Because she can remove the entire right? Because she can remove the entire remaining string and she won again. It's remaining string and she won again. It's remaining string and she won again. It's not that Bob cannot remove anything. He not that Bob cannot remove anything. He not that Bob cannot remove anything. He he can remove R. I as I said it does not he can remove R. I as I said it does not he can remove R. I as I said it does not have it's a even number of ovals zero have it's a even number of ovals zero have it's a even number of ovals zero but it will not be able to remove the but it will not be able to remove the but it will not be able to remove the series because it contains odd number of series because it contains odd number of series because it contains odd number of oval any anyway okay this is a question oval any anyway okay this is a question oval any anyway okay this is a question that means is it always ones no always that means is it always ones no always that means is it always ones no always there's an edge case can you think of there's an edge case can you think of there's an edge case can you think of the H case can you think of the H case the H case can you think of the H case the H case can you think of the H case is mentioned in examples itself but yeah is mentioned in examples itself but yeah is mentioned in examples itself but yeah let's say there are zero number of ovals let's say there are zero number of ovals let's say there are zero number of ovals so allies cannot play itself right There so allies cannot play itself right There so allies cannot play itself right There are no walls only. So there no rice are no walls only. So there no rice are no walls only. So there no rice cannot play. Then what what happens? Pop cannot play. Then what what happens? Pop cannot play. Then what what happens? Pop comes comes comes remove entire right that means game over pop once right that means game over pop once I cannot play right the next time it can I cannot play right the next time it can I cannot play right the next time it can be that's the entire intuition the be that's the entire intuition the be that's the entire intuition the thought process of the question that's thought process of the question that's thought process of the question that's why try to always try to think before why try to always try to think before why try to always try to think before you start jumping off writing the code you start jumping off writing the code you start jumping off writing the code try to grasp it try to make two three try to grasp it try to make two three try to grasp it try to make two three examples because when these kind of odd examples because when these kind of odd examples because when these kind of odd cases comes right the question is very cases comes right the question is very cases comes right the question is very very easy right so let's see the very easy right so let's see the very easy right so let's see the solution as I already explained very solution as I already explained very solution as I already explained very simple solution just write is function simple solution just write is function simple solution just write is function make a counter I just increase the count make a counter I just increase the count make a counter I just increase the count if the count is become greater than zero if the count is become greater than zero if the count is become greater than zero that means in any case even it is odd that means in any case even it is odd that means in any case even it is odd even it is even allies once that means I even it is even allies once that means I even it is even allies once that means I have to return true and if it is zero have to return true and if it is zero have to return true and if it is zero then obviously I need to return false so then obviously I need to return false so then obviously I need to return false so yeah do let me know if you like the yeah do let me know if you like the yeah do let me know if you like the concept and like the video make hit the concept and like the video make hit the concept and like the video make hit the like button and subscribe to the channel like button and subscribe to the channel like button and subscribe to the channel if you're new to the channel and also do if you're new to the channel and also do if you're new to the channel and also do check it out the way series has check it out the way series has check it out the way series has tremendous new OA questions that will tremendous new OA questions that will tremendous new OA questions that will prepare you specifically for placements prepare you specifically for placements prepare you specifically for placements and interview right so see you in the and interview right so see you in the and interview right so see you in the next video.",
+  "segments": [
+    {
+      "start": 3.59,
+      "duration": 0,
+      "text": "So good morning everyone. So today we"
+    },
+    {
+      "start": 3.6,
+      "duration": 0,
+      "text": "So good morning everyone. So today we got this particular question. Before"
+    },
+    {
+      "start": 5.749,
+      "duration": 0,
+      "text": "got this particular question. Before"
+    },
+    {
+      "start": 5.759,
+      "duration": 0,
+      "text": "got this particular question. Before starting with the video, I just want to"
+    },
+    {
+      "start": 7.67,
+      "duration": 0,
+      "text": "starting with the video, I just want to"
+    },
+    {
+      "start": 7.68,
+      "duration": 0,
+      "text": "starting with the video, I just want to share that I have start recently started"
+    },
+    {
+      "start": 9.91,
+      "duration": 0,
+      "text": "share that I have start recently started"
+    },
+    {
+      "start": 9.92,
+      "duration": 0,
+      "text": "share that I have start recently started my OA series. So the link is in the"
+    },
+    {
+      "start": 12.23,
+      "duration": 0,
+      "text": "my OA series. So the link is in the"
+    },
+    {
+      "start": 12.24,
+      "duration": 0,
+      "text": "my OA series. So the link is in the description that it's a very good"
+    },
+    {
+      "start": 14.07,
+      "duration": 0,
+      "text": "description that it's a very good"
+    },
+    {
+      "start": 14.08,
+      "duration": 0,
+      "text": "description that it's a very good playlist if you want to prepare for"
+    },
+    {
+      "start": 15.509,
+      "duration": 0,
+      "text": "playlist if you want to prepare for"
+    },
+    {
+      "start": 15.519,
+      "duration": 0,
+      "text": "playlist if you want to prepare for internships and placement. It comprises"
+    },
+    {
+      "start": 18.55,
+      "duration": 0,
+      "text": "internships and placement. It comprises"
+    },
+    {
+      "start": 18.56,
+      "duration": 0,
+      "text": "internships and placement. It comprises of very very good questions and do check"
+    },
+    {
+      "start": 21.029,
+      "duration": 0,
+      "text": "of very very good questions and do check"
+    },
+    {
+      "start": 21.039,
+      "duration": 0,
+      "text": "of very very good questions and do check it out and do let me know the feedback"
+    },
+    {
+      "start": 22.71,
+      "duration": 0,
+      "text": "it out and do let me know the feedback"
+    },
+    {
+      "start": 22.72,
+      "duration": 0,
+      "text": "it out and do let me know the feedback of the series how much you are liking"
+    },
+    {
+      "start": 24.63,
+      "duration": 0,
+      "text": "of the series how much you are liking"
+    },
+    {
+      "start": 24.64,
+      "duration": 0,
+      "text": "of the series how much you are liking it. Okay. So let's start with today's"
+    },
+    {
+      "start": 26.71,
+      "duration": 0,
+      "text": "it. Okay. So let's start with today's"
+    },
+    {
+      "start": 26.72,
+      "duration": 0,
+      "text": "it. Okay. So let's start with today's question. This question is not medium"
+    },
+    {
+      "start": 30.07,
+      "duration": 0,
+      "text": "question. This question is not medium"
+    },
+    {
+      "start": 30.08,
+      "duration": 0,
+      "text": "question. This question is not medium it's like not easy it's like beginner"
+    },
+    {
+      "start": 33.75,
+      "duration": 0,
+      "text": "it's like not easy it's like beginner"
+    },
+    {
+      "start": 33.76,
+      "duration": 0,
+      "text": "it's like not easy it's like beginner beginner beginner question just the"
+    },
+    {
+      "start": 36.79,
+      "duration": 0,
+      "text": "beginner beginner question just the"
+    },
+    {
+      "start": 36.8,
+      "duration": 0,
+      "text": "beginner beginner question just the formulation how beautifully they can"
+    },
+    {
+      "start": 40.31,
+      "duration": 0,
+      "text": "formulation how beautifully they can"
+    },
+    {
+      "start": 40.32,
+      "duration": 0,
+      "text": "formulation how beautifully they can formulate it I just loved it means means"
+    },
+    {
+      "start": 44.229,
+      "duration": 0,
+      "text": "formulate it I just loved it means means"
+    },
+    {
+      "start": 44.239,
+      "duration": 0,
+      "text": "formulate it I just loved it means means maybe most of you was thinking about oh"
+    },
+    {
+      "start": 46.229,
+      "duration": 0,
+      "text": "maybe most of you was thinking about oh"
+    },
+    {
+      "start": 46.239,
+      "duration": 0,
+      "text": "maybe most of you was thinking about oh it's a difficult question it's not I"
+    },
+    {
+      "start": 48.79,
+      "duration": 0,
+      "text": "it's a difficult question it's not I"
+    },
+    {
+      "start": 48.8,
+      "duration": 0,
+      "text": "it's a difficult question it's not I just write four lines of code okay just"
+    },
+    {
+      "start": 51.35,
+      "duration": 0,
+      "text": "just write four lines of code okay just"
+    },
+    {
+      "start": 51.36,
+      "duration": 0,
+      "text": "just write four lines of code okay just a disclaimer okay let you think again if"
+    },
+    {
+      "start": 53.99,
+      "duration": 0,
+      "text": "a disclaimer okay let you think again if"
+    },
+    {
+      "start": 54.0,
+      "duration": 0,
+      "text": "a disclaimer okay let you think again if you want"
+    },
+    {
+      "start": 55.83,
+      "duration": 0,
+      "text": "you want"
+    },
+    {
+      "start": 55.84,
+      "duration": 0,
+      "text": "you want so always try to read the question"
+    },
+    {
+      "start": 57.67,
+      "duration": 0,
+      "text": "so always try to read the question"
+    },
+    {
+      "start": 57.68,
+      "duration": 0,
+      "text": "so always try to read the question properly. Allies and Bob are playing a"
+    },
+    {
+      "start": 60.15,
+      "duration": 0,
+      "text": "properly. Allies and Bob are playing a"
+    },
+    {
+      "start": 60.16,
+      "duration": 0,
+      "text": "properly. Allies and Bob are playing a game on a string. Okay, you're given a"
+    },
+    {
+      "start": 62.63,
+      "duration": 0,
+      "text": "game on a string. Okay, you're given a"
+    },
+    {
+      "start": 62.64,
+      "duration": 0,
+      "text": "game on a string. Okay, you're given a string and Allies and Ball will take"
+    },
+    {
+      "start": 64.469,
+      "duration": 0,
+      "text": "string and Allies and Ball will take"
+    },
+    {
+      "start": 64.479,
+      "duration": 0,
+      "text": "string and Allies and Ball will take turns playing the following game where"
+    },
+    {
+      "start": 66.789,
+      "duration": 0,
+      "text": "turns playing the following game where"
+    },
+    {
+      "start": 66.799,
+      "duration": 0,
+      "text": "turns playing the following game where Alice plays first starts first. On"
+    },
+    {
+      "start": 69.35,
+      "duration": 0,
+      "text": "Alice plays first starts first. On"
+    },
+    {
+      "start": 69.36,
+      "duration": 0,
+      "text": "Alice plays first starts first. On Alli's turn, she has to remove a non"
+    },
+    {
+      "start": 71.83,
+      "duration": 0,
+      "text": "Alli's turn, she has to remove a non"
+    },
+    {
+      "start": 71.84,
+      "duration": 0,
+      "text": "Alli's turn, she has to remove a non empty substring from S that contain an"
+    },
+    {
+      "start": 74.469,
+      "duration": 0,
+      "text": "empty substring from S that contain an"
+    },
+    {
+      "start": 74.479,
+      "duration": 0,
+      "text": "empty substring from S that contain an odd number of ovals. Okay, on Bob start"
+    },
+    {
+      "start": 77.59,
+      "duration": 0,
+      "text": "odd number of ovals. Okay, on Bob start"
+    },
+    {
+      "start": 77.6,
+      "duration": 0,
+      "text": "odd number of ovals. Okay, on Bob start he have to remove a non empty substring"
+    },
+    {
+      "start": 79.59,
+      "duration": 0,
+      "text": "he have to remove a non empty substring"
+    },
+    {
+      "start": 79.6,
+      "duration": 0,
+      "text": "he have to remove a non empty substring that contain even number of Okay, the"
+    },
+    {
+      "start": 82.789,
+      "duration": 0,
+      "text": "that contain even number of Okay, the"
+    },
+    {
+      "start": 82.799,
+      "duration": 0,
+      "text": "that contain even number of Okay, the first player who cannot make a move on"
+    },
+    {
+      "start": 85.10900000000001,
+      "duration": 0,
+      "text": "first player who cannot make a move on"
+    },
+    {
+      "start": 85.119,
+      "duration": 0,
+      "text": "first player who cannot make a move on their turn loses the game. We assume"
+    },
+    {
+      "start": 87.19,
+      "duration": 0,
+      "text": "their turn loses the game. We assume"
+    },
+    {
+      "start": 87.2,
+      "duration": 0,
+      "text": "their turn loses the game. We assume that both Alice and Bob play optimally"
+    },
+    {
+      "start": 90.149,
+      "duration": 0,
+      "text": "that both Alice and Bob play optimally"
+    },
+    {
+      "start": 90.15899999999999,
+      "duration": 0,
+      "text": "that both Alice and Bob play optimally return true if Allies wins the game and"
+    },
+    {
+      "start": 93.03,
+      "duration": 0,
+      "text": "return true if Allies wins the game and"
+    },
+    {
+      "start": 93.03999999999999,
+      "duration": 0,
+      "text": "return true if Allies wins the game and false otherwise this first of all"
+    },
+    {
+      "start": 96.149,
+      "duration": 0,
+      "text": "false otherwise this first of all"
+    },
+    {
+      "start": 96.15899999999999,
+      "duration": 0,
+      "text": "false otherwise this first of all whenever you see this question right you"
+    },
+    {
+      "start": 99.19,
+      "duration": 0,
+      "text": "whenever you see this question right you"
+    },
+    {
+      "start": 99.2,
+      "duration": 0,
+      "text": "whenever you see this question right you should ensure two three things firstly"
+    },
+    {
+      "start": 101.749,
+      "duration": 0,
+      "text": "should ensure two three things firstly"
+    },
+    {
+      "start": 101.759,
+      "duration": 0,
+      "text": "should ensure two three things firstly the letters are all lower case okay fine"
+    },
+    {
+      "start": 105.50999999999999,
+      "duration": 0,
+      "text": "the letters are all lower case okay fine"
+    },
+    {
+      "start": 105.52000000000001,
+      "duration": 0,
+      "text": "the letters are all lower case okay fine that means there is no upper case there"
+    },
+    {
+      "start": 107.35,
+      "duration": 0,
+      "text": "that means there is no upper case there"
+    },
+    {
+      "start": 107.36,
+      "duration": 0,
+      "text": "that means there is no upper case there could be an edge cases right so yeah"
+    },
+    {
+      "start": 109.27000000000001,
+      "duration": 0,
+      "text": "could be an edge cases right so yeah"
+    },
+    {
+      "start": 109.28,
+      "duration": 0,
+      "text": "could be an edge cases right so yeah that we ensured fine other thing you"
+    },
+    {
+      "start": 111.99000000000001,
+      "duration": 0,
+      "text": "that we ensured fine other thing you"
+    },
+    {
+      "start": 112.0,
+      "duration": 0,
+      "text": "that we ensured fine other thing you should always check it out okay it's"
+    },
+    {
+      "start": 113.59,
+      "duration": 0,
+      "text": "should always check it out okay it's"
+    },
+    {
+      "start": 113.6,
+      "duration": 0,
+      "text": "should always check it out okay it's already mentioned non empty non- Empty"
+    },
+    {
+      "start": 116.31,
+      "duration": 0,
+      "text": "already mentioned non empty non- Empty"
+    },
+    {
+      "start": 116.32,
+      "duration": 0,
+      "text": "already mentioned non empty non- Empty is important keyword because we don't"
+    },
+    {
+      "start": 118.87,
+      "duration": 0,
+      "text": "is important keyword because we don't"
+    },
+    {
+      "start": 118.88,
+      "duration": 0,
+      "text": "is important keyword because we don't know that let's say there's no holes in"
+    },
+    {
+      "start": 120.469,
+      "duration": 0,
+      "text": "know that let's say there's no holes in"
+    },
+    {
+      "start": 120.479,
+      "duration": 0,
+      "text": "know that let's say there's no holes in the string that's even right so that's"
+    },
+    {
+      "start": 122.87,
+      "duration": 0,
+      "text": "the string that's even right so that's"
+    },
+    {
+      "start": 122.88,
+      "duration": 0,
+      "text": "the string that's even right so that's also even zero but they say non empty so"
+    },
+    {
+      "start": 125.91,
+      "duration": 0,
+      "text": "also even zero but they say non empty so"
+    },
+    {
+      "start": 125.92,
+      "duration": 0,
+      "text": "also even zero but they say non empty so that means okay we have to care about"
+    },
+    {
+      "start": 127.67,
+      "duration": 0,
+      "text": "that means okay we have to care about"
+    },
+    {
+      "start": 127.68,
+      "duration": 0,
+      "text": "that means okay we have to care about only non- empty substring okay now the"
+    },
+    {
+      "start": 130.63,
+      "duration": 0,
+      "text": "only non- empty substring okay now the"
+    },
+    {
+      "start": 130.64,
+      "duration": 0,
+      "text": "only non- empty substring okay now the third important thing which I also"
+    },
+    {
+      "start": 132.47,
+      "duration": 0,
+      "text": "third important thing which I also"
+    },
+    {
+      "start": 132.48,
+      "duration": 0,
+      "text": "third important thing which I also missed initially is the question is easy"
+    },
+    {
+      "start": 134.39,
+      "duration": 0,
+      "text": "missed initially is the question is easy"
+    },
+    {
+      "start": 134.4,
+      "duration": 0,
+      "text": "missed initially is the question is easy but I just misunderstood it that it says"
+    },
+    {
+      "start": 137.67000000000002,
+      "duration": 0,
+      "text": "but I just misunderstood it that it says"
+    },
+    {
+      "start": 137.68,
+      "duration": 0,
+      "text": "but I just misunderstood it that it says non-MPT substring that contains odd"
+    },
+    {
+      "start": 139.67000000000002,
+      "duration": 0,
+      "text": "non-MPT substring that contains odd"
+    },
+    {
+      "start": 139.68,
+      "duration": 0,
+      "text": "non-MPT substring that contains odd number of it need not to be a continuous"
+    },
+    {
+      "start": 143.19,
+      "duration": 0,
+      "text": "number of it need not to be a continuous"
+    },
+    {
+      "start": 143.2,
+      "duration": 0,
+      "text": "number of it need not to be a continuous substring of vo only"
+    },
+    {
+      "start": 146.309,
+      "duration": 0,
+      "text": "substring of vo only"
+    },
+    {
+      "start": 146.319,
+      "duration": 0,
+      "text": "substring of vo only only no it's not like that it could be"
+    },
+    {
+      "start": 148.79,
+      "duration": 0,
+      "text": "only no it's not like that it could be"
+    },
+    {
+      "start": 148.8,
+      "duration": 0,
+      "text": "only no it's not like that it could be like that a c C c a which is also fine"
+    },
+    {
+      "start": 152.22899999999998,
+      "duration": 0,
+      "text": "like that a c C c a which is also fine"
+    },
+    {
+      "start": 152.239,
+      "duration": 0,
+      "text": "like that a c C c a which is also fine it's a even number of ovals they want"
+    },
+    {
+      "start": 155.91,
+      "duration": 0,
+      "text": "it's a even number of ovals they want"
+    },
+    {
+      "start": 155.92000000000002,
+      "duration": 0,
+      "text": "it's a even number of ovals they want you can pick a substring and then just"
+    },
+    {
+      "start": 159.11,
+      "duration": 0,
+      "text": "you can pick a substring and then just"
+    },
+    {
+      "start": 159.12,
+      "duration": 0,
+      "text": "you can pick a substring and then just calculate how many vo are into it and"
+    },
+    {
+      "start": 161.589,
+      "duration": 0,
+      "text": "calculate how many vo are into it and"
+    },
+    {
+      "start": 161.599,
+      "duration": 0,
+      "text": "calculate how many vo are into it and that makes the question actually more"
+    },
+    {
+      "start": 163.11,
+      "duration": 0,
+      "text": "that makes the question actually more"
+    },
+    {
+      "start": 163.12,
+      "duration": 0,
+      "text": "that makes the question actually more more more easy that's what it is so yeah"
+    },
+    {
+      "start": 166.71,
+      "duration": 0,
+      "text": "more more easy that's what it is so yeah"
+    },
+    {
+      "start": 166.72,
+      "duration": 0,
+      "text": "more more easy that's what it is so yeah I hope you understood the question let"
+    },
+    {
+      "start": 168.63,
+      "duration": 0,
+      "text": "I hope you understood the question let"
+    },
+    {
+      "start": 168.64,
+      "duration": 0,
+      "text": "I hope you understood the question let me also show you an example here it was"
+    },
+    {
+      "start": 171.589,
+      "duration": 0,
+      "text": "me also show you an example here it was"
+    },
+    {
+      "start": 171.599,
+      "duration": 0,
+      "text": "me also show you an example here it was l a t c o d e"
+    },
+    {
+      "start": 173.99,
+      "duration": 0,
+      "text": "l a t c o d e"
+    },
+    {
+      "start": 174.0,
+      "duration": 0,
+      "text": "l a t c o d e And so let's say Ally starts the game."
+    },
+    {
+      "start": 177.19,
+      "duration": 0,
+      "text": "And so let's say Ally starts the game."
+    },
+    {
+      "start": 177.2,
+      "duration": 0,
+      "text": "And so let's say Ally starts the game. She will pick the code till here or she"
+    },
+    {
+      "start": 180.79,
+      "duration": 0,
+      "text": "She will pick the code till here or she"
+    },
+    {
+      "start": 180.8,
+      "duration": 0,
+      "text": "She will pick the code till here or she picks the string and then what's left"
+    },
+    {
+      "start": 184.39,
+      "duration": 0,
+      "text": "picks the string and then what's left"
+    },
+    {
+      "start": 184.4,
+      "duration": 0,
+      "text": "picks the string and then what's left with Bob is the R. So she he cannot do"
+    },
+    {
+      "start": 188.39,
+      "duration": 0,
+      "text": "with Bob is the R. So she he cannot do"
+    },
+    {
+      "start": 188.4,
+      "duration": 0,
+      "text": "with Bob is the R. So she he cannot do anything. Why? Because there are no even"
+    },
+    {
+      "start": 191.67,
+      "duration": 0,
+      "text": "anything. Why? Because there are no even"
+    },
+    {
+      "start": 191.68,
+      "duration": 0,
+      "text": "anything. Why? Because there are no even number of strings. He cannot remove"
+    },
+    {
+      "start": 193.11,
+      "duration": 0,
+      "text": "number of strings. He cannot remove"
+    },
+    {
+      "start": 193.12,
+      "duration": 0,
+      "text": "number of strings. He cannot remove anything. So okay fine maybe he can"
+    },
+    {
+      "start": 196.07,
+      "duration": 0,
+      "text": "anything. So okay fine maybe he can"
+    },
+    {
+      "start": 196.07999999999998,
+      "duration": 0,
+      "text": "anything. So okay fine maybe he can remove uh he cannot remove anything"
+    },
+    {
+      "start": 197.99,
+      "duration": 0,
+      "text": "remove uh he cannot remove anything"
+    },
+    {
+      "start": 198.0,
+      "duration": 0,
+      "text": "remove uh he cannot remove anything because uh he can remove R. Maybe he can"
+    },
+    {
+      "start": 201.19,
+      "duration": 0,
+      "text": "because uh he can remove R. Maybe he can"
+    },
+    {
+      "start": 201.2,
+      "duration": 0,
+      "text": "because uh he can remove R. Maybe he can that he can remove R."
+    },
+    {
+      "start": 203.43,
+      "duration": 0,
+      "text": "that he can remove R."
+    },
+    {
+      "start": 203.44,
+      "duration": 0,
+      "text": "that he can remove R. Then what happens is the E will remove"
+    },
+    {
+      "start": 206.79,
+      "duration": 0,
+      "text": "Then what happens is the E will remove"
+    },
+    {
+      "start": 206.8,
+      "duration": 0,
+      "text": "Then what happens is the E will remove everything lately"
+    },
+    {
+      "start": 215.99,
+      "duration": 0,
+      "text": "and that's fine right so I hope do you"
+    },
+    {
+      "start": 216.0,
+      "duration": 0,
+      "text": "and that's fine right so I hope do you get the intuition something from here"
+    },
+    {
+      "start": 217.75,
+      "duration": 0,
+      "text": "get the intuition something from here"
+    },
+    {
+      "start": 217.76,
+      "duration": 0,
+      "text": "get the intuition something from here that okay what we can do okay whenever"
+    },
+    {
+      "start": 220.55,
+      "duration": 0,
+      "text": "that okay what we can do okay whenever"
+    },
+    {
+      "start": 220.56,
+      "duration": 0,
+      "text": "that okay what we can do okay whenever you see these kind of questions right"
+    },
+    {
+      "start": 223.03,
+      "duration": 0,
+      "text": "you see these kind of questions right"
+    },
+    {
+      "start": 223.04,
+      "duration": 0,
+      "text": "you see these kind of questions right odd even you should get some hint"
+    },
+    {
+      "start": 226.63,
+      "duration": 0,
+      "text": "odd even you should get some hint"
+    },
+    {
+      "start": 226.64,
+      "duration": 0,
+      "text": "odd even you should get some hint substring they are saying okay okay what"
+    },
+    {
+      "start": 230.71,
+      "duration": 0,
+      "text": "substring they are saying okay okay what"
+    },
+    {
+      "start": 230.72,
+      "duration": 0,
+      "text": "substring they are saying okay okay what what is the possible cases"
+    },
+    {
+      "start": 232.55,
+      "duration": 0,
+      "text": "what is the possible cases"
+    },
+    {
+      "start": 232.56,
+      "duration": 0,
+      "text": "what is the possible cases What is the possible cases that let's"
+    },
+    {
+      "start": 235.19,
+      "duration": 0,
+      "text": "What is the possible cases that let's"
+    },
+    {
+      "start": 235.2,
+      "duration": 0,
+      "text": "What is the possible cases that let's say the total number of FOVs we count"
+    },
+    {
+      "start": 237.82999999999998,
+      "duration": 0,
+      "text": "say the total number of FOVs we count"
+    },
+    {
+      "start": 237.84,
+      "duration": 0,
+      "text": "say the total number of FOVs we count the total number of OS"
+    },
+    {
+      "start": 246.229,
+      "duration": 0,
+      "text": "let's say they comes out to be odd what"
+    },
+    {
+      "start": 246.239,
+      "duration": 0,
+      "text": "let's say they comes out to be odd what happens"
+    },
+    {
+      "start": 247.91,
+      "duration": 0,
+      "text": "happens"
+    },
+    {
+      "start": 247.92,
+      "duration": 0,
+      "text": "happens do you are you able to think or what I"
+    },
+    {
+      "start": 250.39,
+      "duration": 0,
+      "text": "do you are you able to think or what I"
+    },
+    {
+      "start": 250.4,
+      "duration": 0,
+      "text": "do you are you able to think or what I can do this in this situation total"
+    },
+    {
+      "start": 252.869,
+      "duration": 0,
+      "text": "can do this in this situation total"
+    },
+    {
+      "start": 252.879,
+      "duration": 0,
+      "text": "can do this in this situation total number of just pick all just pick the"
+    },
+    {
+      "start": 256.629,
+      "duration": 0,
+      "text": "number of just pick all just pick the"
+    },
+    {
+      "start": 256.639,
+      "duration": 0,
+      "text": "number of just pick all just pick the entire string"
+    },
+    {
+      "start": 259.349,
+      "duration": 0,
+      "text": "entire string"
+    },
+    {
+      "start": 259.359,
+      "duration": 0,
+      "text": "entire string the entire string in one Oh,"
+    },
+    {
+      "start": 262.87,
+      "duration": 0,
+      "text": "the entire string in one Oh,"
+    },
+    {
+      "start": 262.88,
+      "duration": 0,
+      "text": "the entire string in one Oh, right"
+    },
+    {
+      "start": 264.71,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 264.72,
+      "duration": 0,
+      "text": "right over allies once."
+    },
+    {
+      "start": 273.35,
+      "duration": 0,
+      "text": "Right. Right. Right. That makes sense."
+    },
+    {
+      "start": 273.36,
+      "duration": 0,
+      "text": "Right. Right. Right. That makes sense. That makes sense. Interestingly, if it"
+    },
+    {
+      "start": 276.31,
+      "duration": 0,
+      "text": "That makes sense. Interestingly, if it"
+    },
+    {
+      "start": 276.32,
+      "duration": 0,
+      "text": "That makes sense. Interestingly, if it is even, that's more easy. That's again"
+    },
+    {
+      "start": 279.27,
+      "duration": 0,
+      "text": "is even, that's more easy. That's again"
+    },
+    {
+      "start": 279.28,
+      "duration": 0,
+      "text": "is even, that's more easy. That's again easy. Right. How how it v just pick"
+    },
+    {
+      "start": 285.749,
+      "duration": 0,
+      "text": "easy. Right. How how it v just pick"
+    },
+    {
+      "start": 285.759,
+      "duration": 0,
+      "text": "easy. Right. How how it v just pick let's say this is x x -1"
+    },
+    {
+      "start": 289.67,
+      "duration": 0,
+      "text": "let's say this is x x -1"
+    },
+    {
+      "start": 289.68,
+      "duration": 0,
+      "text": "let's say this is x x -1 substring"
+    },
+    {
+      "start": 297.67,
+      "duration": 0,
+      "text": "but leave one in sub leave one in"
+    },
+    {
+      "start": 297.68,
+      "duration": 0,
+      "text": "but leave one in sub leave one in substring"
+    },
+    {
+      "start": 299.189,
+      "duration": 0,
+      "text": "substring"
+    },
+    {
+      "start": 299.199,
+      "duration": 0,
+      "text": "substring one"
+    },
+    {
+      "start": 300.71,
+      "duration": 0,
+      "text": "one"
+    },
+    {
+      "start": 300.72,
+      "duration": 0,
+      "text": "one remains and again when the bob turns"
+    },
+    {
+      "start": 303.99,
+      "duration": 0,
+      "text": "remains and again when the bob turns"
+    },
+    {
+      "start": 304.0,
+      "duration": 0,
+      "text": "remains and again when the bob turns come he was he will not be able to just"
+    },
+    {
+      "start": 306.55,
+      "duration": 0,
+      "text": "come he was he will not be able to just"
+    },
+    {
+      "start": 306.56,
+      "duration": 0,
+      "text": "come he was he will not be able to just remove the substring which contain one"
+    },
+    {
+      "start": 309.029,
+      "duration": 0,
+      "text": "remove the substring which contain one"
+    },
+    {
+      "start": 309.039,
+      "duration": 0,
+      "text": "remove the substring which contain one and again. Allies turns. Come. Allies"
+    },
+    {
+      "start": 313.11,
+      "duration": 0,
+      "text": "and again. Allies turns. Come. Allies"
+    },
+    {
+      "start": 313.12,
+      "duration": 0,
+      "text": "and again. Allies turns. Come. Allies turn. Come."
+    },
+    {
+      "start": 316.55,
+      "duration": 0,
+      "text": "turn. Come."
+    },
+    {
+      "start": 316.56,
+      "duration": 0,
+      "text": "turn. Come. Remove. She removes it."
+    },
+    {
+      "start": 329.51,
+      "duration": 0,
+      "text": "right? Because she can remove the entire"
+    },
+    {
+      "start": 329.52,
+      "duration": 0,
+      "text": "right? Because she can remove the entire remaining string and she won again. It's"
+    },
+    {
+      "start": 332.07,
+      "duration": 0,
+      "text": "remaining string and she won again. It's"
+    },
+    {
+      "start": 332.08,
+      "duration": 0,
+      "text": "remaining string and she won again. It's not that Bob cannot remove anything. He"
+    },
+    {
+      "start": 335.189,
+      "duration": 0,
+      "text": "not that Bob cannot remove anything. He"
+    },
+    {
+      "start": 335.199,
+      "duration": 0,
+      "text": "not that Bob cannot remove anything. He he can remove R. I as I said it does not"
+    },
+    {
+      "start": 337.67,
+      "duration": 0,
+      "text": "he can remove R. I as I said it does not"
+    },
+    {
+      "start": 337.68,
+      "duration": 0,
+      "text": "he can remove R. I as I said it does not have it's a even number of ovals zero"
+    },
+    {
+      "start": 339.99,
+      "duration": 0,
+      "text": "have it's a even number of ovals zero"
+    },
+    {
+      "start": 340.0,
+      "duration": 0,
+      "text": "have it's a even number of ovals zero but it will not be able to remove the"
+    },
+    {
+      "start": 341.99,
+      "duration": 0,
+      "text": "but it will not be able to remove the"
+    },
+    {
+      "start": 342.0,
+      "duration": 0,
+      "text": "but it will not be able to remove the series because it contains odd number of"
+    },
+    {
+      "start": 344.15,
+      "duration": 0,
+      "text": "series because it contains odd number of"
+    },
+    {
+      "start": 344.15999999999997,
+      "duration": 0,
+      "text": "series because it contains odd number of oval any anyway okay this is a question"
+    },
+    {
+      "start": 348.39,
+      "duration": 0,
+      "text": "oval any anyway okay this is a question"
+    },
+    {
+      "start": 348.4,
+      "duration": 0,
+      "text": "oval any anyway okay this is a question that means is it always ones no always"
+    },
+    {
+      "start": 352.23,
+      "duration": 0,
+      "text": "that means is it always ones no always"
+    },
+    {
+      "start": 352.24,
+      "duration": 0,
+      "text": "that means is it always ones no always there's an edge case can you think of"
+    },
+    {
+      "start": 353.83,
+      "duration": 0,
+      "text": "there's an edge case can you think of"
+    },
+    {
+      "start": 353.84000000000003,
+      "duration": 0,
+      "text": "there's an edge case can you think of the H case can you think of the H case"
+    },
+    {
+      "start": 356.31,
+      "duration": 0,
+      "text": "the H case can you think of the H case"
+    },
+    {
+      "start": 356.32,
+      "duration": 0,
+      "text": "the H case can you think of the H case is mentioned in examples itself but yeah"
+    },
+    {
+      "start": 358.79,
+      "duration": 0,
+      "text": "is mentioned in examples itself but yeah"
+    },
+    {
+      "start": 358.8,
+      "duration": 0,
+      "text": "is mentioned in examples itself but yeah let's say there are zero number of ovals"
+    },
+    {
+      "start": 361.99,
+      "duration": 0,
+      "text": "let's say there are zero number of ovals"
+    },
+    {
+      "start": 362.0,
+      "duration": 0,
+      "text": "let's say there are zero number of ovals so allies cannot play itself right There"
+    },
+    {
+      "start": 365.83,
+      "duration": 0,
+      "text": "so allies cannot play itself right There"
+    },
+    {
+      "start": 365.84,
+      "duration": 0,
+      "text": "so allies cannot play itself right There are no walls only. So there no rice"
+    },
+    {
+      "start": 369.029,
+      "duration": 0,
+      "text": "are no walls only. So there no rice"
+    },
+    {
+      "start": 369.039,
+      "duration": 0,
+      "text": "are no walls only. So there no rice cannot play. Then what what happens? Pop"
+    },
+    {
+      "start": 371.909,
+      "duration": 0,
+      "text": "cannot play. Then what what happens? Pop"
+    },
+    {
+      "start": 371.919,
+      "duration": 0,
+      "text": "cannot play. Then what what happens? Pop comes"
+    },
+    {
+      "start": 374.629,
+      "duration": 0,
+      "text": "comes"
+    },
+    {
+      "start": 374.639,
+      "duration": 0,
+      "text": "comes remove entire"
+    },
+    {
+      "start": 384.629,
+      "duration": 0,
+      "text": "right that means game over pop once"
+    },
+    {
+      "start": 384.639,
+      "duration": 0,
+      "text": "right that means game over pop once I cannot play right the next time it can"
+    },
+    {
+      "start": 386.629,
+      "duration": 0,
+      "text": "I cannot play right the next time it can"
+    },
+    {
+      "start": 386.639,
+      "duration": 0,
+      "text": "I cannot play right the next time it can be that's the entire intuition the"
+    },
+    {
+      "start": 389.189,
+      "duration": 0,
+      "text": "be that's the entire intuition the"
+    },
+    {
+      "start": 389.199,
+      "duration": 0,
+      "text": "be that's the entire intuition the thought process of the question that's"
+    },
+    {
+      "start": 391.83,
+      "duration": 0,
+      "text": "thought process of the question that's"
+    },
+    {
+      "start": 391.84,
+      "duration": 0,
+      "text": "thought process of the question that's why try to always try to think before"
+    },
+    {
+      "start": 394.55,
+      "duration": 0,
+      "text": "why try to always try to think before"
+    },
+    {
+      "start": 394.56,
+      "duration": 0,
+      "text": "why try to always try to think before you start jumping off writing the code"
+    },
+    {
+      "start": 397.189,
+      "duration": 0,
+      "text": "you start jumping off writing the code"
+    },
+    {
+      "start": 397.199,
+      "duration": 0,
+      "text": "you start jumping off writing the code try to grasp it try to make two three"
+    },
+    {
+      "start": 399.35,
+      "duration": 0,
+      "text": "try to grasp it try to make two three"
+    },
+    {
+      "start": 399.36,
+      "duration": 0,
+      "text": "try to grasp it try to make two three examples because when these kind of odd"
+    },
+    {
+      "start": 401.83,
+      "duration": 0,
+      "text": "examples because when these kind of odd"
+    },
+    {
+      "start": 401.84000000000003,
+      "duration": 0,
+      "text": "examples because when these kind of odd cases comes right the question is very"
+    },
+    {
+      "start": 404.71,
+      "duration": 0,
+      "text": "cases comes right the question is very"
+    },
+    {
+      "start": 404.72,
+      "duration": 0,
+      "text": "cases comes right the question is very very easy right so let's see the"
+    },
+    {
+      "start": 407.51,
+      "duration": 0,
+      "text": "very easy right so let's see the"
+    },
+    {
+      "start": 407.52,
+      "duration": 0,
+      "text": "very easy right so let's see the solution as I already explained very"
+    },
+    {
+      "start": 410.469,
+      "duration": 0,
+      "text": "solution as I already explained very"
+    },
+    {
+      "start": 410.479,
+      "duration": 0,
+      "text": "solution as I already explained very simple solution just write is function"
+    },
+    {
+      "start": 414.15,
+      "duration": 0,
+      "text": "simple solution just write is function"
+    },
+    {
+      "start": 414.15999999999997,
+      "duration": 0,
+      "text": "simple solution just write is function make a counter I just increase the count"
+    },
+    {
+      "start": 416.71,
+      "duration": 0,
+      "text": "make a counter I just increase the count"
+    },
+    {
+      "start": 416.72,
+      "duration": 0,
+      "text": "make a counter I just increase the count if the count is become greater than zero"
+    },
+    {
+      "start": 418.79,
+      "duration": 0,
+      "text": "if the count is become greater than zero"
+    },
+    {
+      "start": 418.8,
+      "duration": 0,
+      "text": "if the count is become greater than zero that means in any case even it is odd"
+    },
+    {
+      "start": 421.35,
+      "duration": 0,
+      "text": "that means in any case even it is odd"
+    },
+    {
+      "start": 421.36,
+      "duration": 0,
+      "text": "that means in any case even it is odd even it is even allies once that means I"
+    },
+    {
+      "start": 423.909,
+      "duration": 0,
+      "text": "even it is even allies once that means I"
+    },
+    {
+      "start": 423.919,
+      "duration": 0,
+      "text": "even it is even allies once that means I have to return true and if it is zero"
+    },
+    {
+      "start": 426.15,
+      "duration": 0,
+      "text": "have to return true and if it is zero"
+    },
+    {
+      "start": 426.16,
+      "duration": 0,
+      "text": "have to return true and if it is zero then obviously I need to return false so"
+    },
+    {
+      "start": 429.43,
+      "duration": 0,
+      "text": "then obviously I need to return false so"
+    },
+    {
+      "start": 429.44,
+      "duration": 0,
+      "text": "then obviously I need to return false so yeah do let me know if you like the"
+    },
+    {
+      "start": 432.629,
+      "duration": 0,
+      "text": "yeah do let me know if you like the"
+    },
+    {
+      "start": 432.639,
+      "duration": 0,
+      "text": "yeah do let me know if you like the concept and like the video make hit the"
+    },
+    {
+      "start": 434.87,
+      "duration": 0,
+      "text": "concept and like the video make hit the"
+    },
+    {
+      "start": 434.88,
+      "duration": 0,
+      "text": "concept and like the video make hit the like button and subscribe to the channel"
+    },
+    {
+      "start": 436.39,
+      "duration": 0,
+      "text": "like button and subscribe to the channel"
+    },
+    {
+      "start": 436.4,
+      "duration": 0,
+      "text": "like button and subscribe to the channel if you're new to the channel and also do"
+    },
+    {
+      "start": 438.07,
+      "duration": 0,
+      "text": "if you're new to the channel and also do"
+    },
+    {
+      "start": 438.08,
+      "duration": 0,
+      "text": "if you're new to the channel and also do check it out the way series has"
+    },
+    {
+      "start": 439.909,
+      "duration": 0,
+      "text": "check it out the way series has"
+    },
+    {
+      "start": 439.919,
+      "duration": 0,
+      "text": "check it out the way series has tremendous new OA questions that will"
+    },
+    {
+      "start": 442.629,
+      "duration": 0,
+      "text": "tremendous new OA questions that will"
+    },
+    {
+      "start": 442.639,
+      "duration": 0,
+      "text": "tremendous new OA questions that will prepare you specifically for placements"
+    },
+    {
+      "start": 444.629,
+      "duration": 0,
+      "text": "prepare you specifically for placements"
+    },
+    {
+      "start": 444.639,
+      "duration": 0,
+      "text": "prepare you specifically for placements and interview right so see you in the"
+    },
+    {
+      "start": 446.95,
+      "duration": 0,
+      "text": "and interview right so see you in the"
+    },
+    {
+      "start": 446.96,
+      "duration": 0,
+      "text": "and interview right so see you in the next video."
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:37.496764",
+  "transcript_source": "yt-dlp-auto"
+}

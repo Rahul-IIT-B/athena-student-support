@@ -1,0 +1,2122 @@
+{
+  "video_id": "Bb9lOXUOnFw",
+  "title": "Leetcode 149 - Maximum Points on a Line - Python",
+  "uploader": "NeetCodeIO",
+  "url": "https://www.youtube.com/watch?v=Bb9lOXUOnFw",
+  "duration": 494.0,
+  "transcript": "hey everyone welcome back and let's hey everyone welcome back and let's write some more neat code today so today write some more neat code today so today write some more neat code today so today let's solve the problem Max points on a let's solve the problem Max points on a let's solve the problem Max points on a line The Prompt is pretty simple we're line The Prompt is pretty simple we're line The Prompt is pretty simple we're given an array of points that exist on given an array of points that exist on given an array of points that exist on some two-dimensional grid with an x-axis some two-dimensional grid with an x-axis some two-dimensional grid with an x-axis and a y-axis and we want to return the and a y-axis and we want to return the and a y-axis and we want to return the maximum number of points that lie on the maximum number of points that lie on the maximum number of points that lie on the same straight line so in this case we're same straight line so in this case we're same straight line so in this case we're just given three points and all of them just given three points and all of them just given three points and all of them happen to lie on the straight line now happen to lie on the straight line now happen to lie on the straight line now the first observation that you need to the first observation that you need to the first observation that you need to make is how do you know if points are on make is how do you know if points are on make is how do you know if points are on the same line visually you can kind of the same line visually you can kind of the same line visually you can kind of tell we need the slope to determine that tell we need the slope to determine that tell we need the slope to determine that we know that these two points are well we know that these two points are well we know that these two points are well pretty much any two points that we're pretty much any two points that we're pretty much any two points that we're given are going to be on the same line given are going to be on the same line given are going to be on the same line like no matter where they're located we like no matter where they're located we like no matter where they're located we can connect them via a straight line but can connect them via a straight line but can connect them via a straight line but when we introduce a third point we have when we introduce a third point we have when we introduce a third point we have to make sure that it intersects this to make sure that it intersects this to make sure that it intersects this line how do we know that well it has to line how do we know that well it has to line how do we know that well it has to be on the same slope as these points and be on the same slope as these points and be on the same slope as these points and I personally think that leak code's I personally think that leak code's I personally think that leak code's solution kind of over complicates this solution kind of over complicates this solution kind of over complicates this problem so I'll be giving my own problem so I'll be giving my own problem so I'll be giving my own variation which I think is slightly more variation which I think is slightly more variation which I think is slightly more simple but that's kind of the main idea simple but that's kind of the main idea simple but that's kind of the main idea here the slope is what matters here now here the slope is what matters here now here the slope is what matters here now even after realizing this we can come up even after realizing this we can come up even after realizing this we can come up with two solutions one is going to be with two solutions one is going to be with two solutions one is going to be the slightly less optimal solution it's the slightly less optimal solution it's the slightly less optimal solution it's going to be n cubed but we can make a going to be n cubed but we can make a going to be n cubed but we can make a simple observation which can get this to simple observation which can get this to simple observation which can get this to be more efficient which will be N be more efficient which will be N be more efficient which will be N squared let me show you how so the most squared let me show you how so the most squared let me show you how so the most Brute Force solution would be to go with Brute Force solution would be to go with Brute Force solution would be to go with every single possible pair of points every single possible pair of points every single possible pair of points because we know a pair of points is because we know a pair of points is because we know a pair of points is going to give us a slope and then we going to give us a slope and then we going to give us a slope and then we have a slope so then what we do is go to have a slope so then what we do is go to have a slope so then what we do is go to every other point in the Grid in this every other point in the Grid in this every other point in the Grid in this case there's only one but you know there case there's only one but you know there case there's only one but you know there could have been a bunch of other points could have been a bunch of other points could have been a bunch of other points and we go through every single one of and we go through every single one of and we go through every single one of these points and we would then calculate these points and we would then calculate these points and we would then calculate the slope with this point how would we the slope with this point how would we the slope with this point how would we do that well first we'd have to do that well first we'd have to do that well first we'd have to calculate it with this one and then we'd calculate it with this one and then we'd calculate it with this one and then we'd also have to calculate it with that one also have to calculate it with that one also have to calculate it with that one and if the slope was the same then we and if the slope was the same then we and if the slope was the same then we would say okay this point also lies would say okay this point also lies would say okay this point also lies along the same line in this case it does along the same line in this case it does along the same line in this case it does not though uh but this point would not though uh but this point would not though uh but this point would because this point uh using this point because this point uh using this point because this point uh using this point has the same slope and then using this has the same slope and then using this has the same slope and then using this point also has the same slope so point also has the same slope so point also has the same slope so therefore it lies on the same line now therefore it lies on the same line now therefore it lies on the same line now the problem with this approach is first the problem with this approach is first the problem with this approach is first of all we're going through every pair of of all we're going through every pair of of all we're going through every pair of points we're going to have one outer points we're going to have one outer points we're going to have one outer loop like a for Loop that goes through loop like a for Loop that goes through loop like a for Loop that goes through every single point then for every n of every single point then for every n of every single point then for every n of the points let's assume that there's n the points let's assume that there's n the points let's assume that there's n of them and then we'll have another of them and then we'll have another of them and then we'll have another inner loop which will give us uh go inner loop which will give us uh go inner loop which will give us uh go through every other point and this will through every other point and this will through every other point and this will give us the pair of points here and then give us the pair of points here and then give us the pair of points here and then we'll have a third Loop that goes we'll have a third Loop that goes we'll have a third Loop that goes through all the rest of the points so through all the rest of the points so through all the rest of the points so this is going to be n cubed basically we this is going to be n cubed basically we this is going to be n cubed basically we can fix this by using a hash map and can fix this by using a hash map and can fix this by using a hash map and instead what we're gonna do conceptually instead what we're gonna do conceptually instead what we're gonna do conceptually at least is say that we're going through at least is say that we're going through at least is say that we're going through every single point on the grid and we're every single point on the grid and we're every single point on the grid and we're considering is this the point that considering is this the point that considering is this the point that happens to lie on the longest line is happens to lie on the longest line is happens to lie on the longest line is this the one that's the question we're this the one that's the question we're this the one that's the question we're asking how do we determine that well for asking how do we determine that well for asking how do we determine that well for this point we go through every other this point we go through every other this point we go through every other point and calculate the slope and using point and calculate the slope and using point and calculate the slope and using that slope we're going to count how many that slope we're going to count how many that slope we're going to count how many points have the same slope running points have the same slope running points have the same slope running through it quickly on this example is through it quickly on this example is through it quickly on this example is going to be simple because what we're going to be simple because what we're going to be simple because what we're going to find is that let's say this is going to find is that let's say this is going to find is that let's say this is our first point and then we go through our first point and then we go through our first point and then we go through every other point let's say this one every other point let's say this one every other point let's say this one first we see that the slope between first we see that the slope between first we see that the slope between these points is equal to one so we say these points is equal to one so we say these points is equal to one so we say that for all points with a slope of one that for all points with a slope of one that for all points with a slope of one we have two points that do that then we have two points that do that then we have two points that do that then we're going to go to this third point we're going to go to this third point we're going to go to this third point and we're going to see what's the slope and we're going to see what's the slope and we're going to see what's the slope between these two points it's also one between these two points it's also one between these two points it's also one so then we say we have three points that so then we say we have three points that so then we say we have three points that have a slope of one now let's say we had have a slope of one now let's say we had have a slope of one now let's say we had another point over here over at y equals another point over here over at y equals another point over here over at y equals five we'd see what's the slope between five we'd see what's the slope between five we'd see what's the slope between these points well it's two so we'd say these points well it's two so we'd say these points well it's two so we'd say we have two points for a slope of two we we have two points for a slope of two we we have two points for a slope of two we have two points that lie on that line have two points that lie on that line have two points that lie on that line now you tell me which one of these is now you tell me which one of these is now you tell me which one of these is the maximum three so in that case we the maximum three so in that case we the maximum three so in that case we would return three but actually in this would return three but actually in this would return three but actually in this case we haven't finished the algorithm case we haven't finished the algorithm case we haven't finished the algorithm because all we asked so far is what's because all we asked so far is what's because all we asked so far is what's the longest line we can create with this the longest line we can create with this the longest line we can create with this point we also have to ask that same point we also have to ask that same point we also have to ask that same question for this point and this point question for this point and this point question for this point and this point and this point two quick things that I and this point two quick things that I and this point two quick things that I haven't covered yet is how do we haven't covered yet is how do we haven't covered yet is how do we actually calculate the slope I'll show actually calculate the slope I'll show actually calculate the slope I'll show that in the coding section but it's that in the coding section but it's that in the coding section but it's pretty basic algebra you might have pretty basic algebra you might have pretty basic algebra you might have forgotten it but that's probably not the forgotten it but that's probably not the forgotten it but that's probably not the most complicated thing about this most complicated thing about this most complicated thing about this problem the last thing is when we do problem the last thing is when we do problem the last thing is when we do calculate the slope what about when we calculate the slope what about when we calculate the slope what about when we do it with points that are vertical like do it with points that are vertical like do it with points that are vertical like these two because we're going to get a these two because we're going to get a these two because we're going to get a denominator of zero because the way we denominator of zero because the way we denominator of zero because the way we calculate the slope is we take Y2 minus calculate the slope is we take Y2 minus calculate the slope is we take Y2 minus y1 X2 minus X1 and since these two y1 X2 minus X1 and since these two y1 X2 minus X1 and since these two points have the same x value we're going points have the same x value we're going points have the same x value we're going to have a denominator of zero that's to have a denominator of zero that's to have a denominator of zero that's going to give us a problem so for the going to give us a problem so for the going to give us a problem so for the slope in that case I'm just going to use slope in that case I'm just going to use slope in that case I'm just going to use the value Infinity so that's how we'll the value Infinity so that's how we'll the value Infinity so that's how we'll know which points lie on the same know which points lie on the same know which points lie on the same vertical line so now let's code it up I vertical line so now let's code it up I vertical line so now let's code it up I left a few comments here just to kind of left a few comments here just to kind of left a few comments here just to kind of give a summary of what we're going to do give a summary of what we're going to do give a summary of what we're going to do so the first thing I'm going to do is so the first thing I'm going to do is so the first thing I'm going to do is initialize the result to equal one initialize the result to equal one initialize the result to equal one because we're guaranteed that we're because we're guaranteed that we're because we're guaranteed that we're given at least one point and then we're given at least one point and then we're given at least one point and then we're going to go ahead and start iterating going to go ahead and start iterating going to go ahead and start iterating through every single point so we're through every single point so we're through every single point so we're going to go through our entire list of going to go through our entire list of going to go through our entire list of points so this is point one it's at points so this is point one it's at points so this is point one it's at index I we're asking is this the point index I we're asking is this the point index I we're asking is this the point that lies on the longest line to that lies on the longest line to that lies on the longest line to determine that we need a hash map which determine that we need a hash map which determine that we need a hash map which is kind of what I was alluding to is kind of what I was alluding to is kind of what I was alluding to earlier which I'm gonna in Python use earlier which I'm gonna in Python use earlier which I'm gonna in Python use collections.defaultdict and then pass an collections.defaultdict and then pass an collections.defaultdict and then pass an INT into it because that will by default INT into it because that will by default INT into it because that will by default if we like go like this now count of if we like go like this now count of if we like go like this now count of four and then we increment it by one four and then we increment it by one four and then we increment it by one this will set count of four equal to one this will set count of four equal to one this will set count of four equal to one because what the default dick does is it because what the default dick does is it because what the default dick does is it if you use a key that hasn't already if you use a key that hasn't already if you use a key that hasn't already been inserted into the hashmap it will been inserted into the hashmap it will been inserted into the hashmap it will by default give it a value of zero so by default give it a value of zero so by default give it a value of zero so then adding one to zero sets it equal to then adding one to zero sets it equal to then adding one to zero sets it equal to one which is kind of what we would one which is kind of what we would one which is kind of what we would expect then I'm going to iterate through expect then I'm going to iterate through expect then I'm going to iterate through every other point so I'm going to take I every other point so I'm going to take I every other point so I'm going to take I plus 1 and every other point basically plus 1 and every other point basically plus 1 and every other point basically after I P2 is going to be the point at after I P2 is going to be the point at after I P2 is going to be the point at index J and I'm going to have a index J and I'm going to have a index J and I'm going to have a conditional because we want to know if conditional because we want to know if conditional because we want to know if the two points lie on the same X point the two points lie on the same X point the two points lie on the same X point so if P2 of 0 is equal to P 1 of 0. that so if P2 of 0 is equal to P 1 of 0. that so if P2 of 0 is equal to P 1 of 0. that means they lie on the same x value so means they lie on the same x value so means they lie on the same x value so we're just going to say the slope is we're just going to say the slope is we're just going to say the slope is equal to Infinity otherwise we actually equal to Infinity otherwise we actually equal to Infinity otherwise we actually have to calculate the slope not too bad have to calculate the slope not too bad have to calculate the slope not too bad Y2 which is the P2 point at index 1 Y2 which is the P2 point at index 1 Y2 which is the P2 point at index 1 minus P1 at index one this divided by minus P1 at index one this divided by minus P1 at index one this divided by the difference of the x value so P2 of 0 the difference of the x value so P2 of 0 the difference of the x value so P2 of 0 minus P1 of 0 and then we're going to minus P1 of 0 and then we're going to minus P1 of 0 and then we're going to set our count using this slope value set our count using this slope value set our count using this slope value that we calculated and incrementing it that we calculated and incrementing it that we calculated and incrementing it by one basically we found another point by one basically we found another point by one basically we found another point that lies on this line with this slope that lies on this line with this slope that lies on this line with this slope now this is kind of slightly different now this is kind of slightly different now this is kind of slightly different than what I showed in the drawing than what I showed in the drawing than what I showed in the drawing explanation because if we found a pair explanation because if we found a pair explanation because if we found a pair of points on the same line now with the of points on the same line now with the of points on the same line now with the same slope initially this is just going same slope initially this is just going same slope initially this is just going to be set to one well that's okay to be set to one well that's okay to be set to one well that's okay because now when we actually update the because now when we actually update the because now when we actually update the result we're going to say the result is result we're going to say the result is result we're going to say the result is equal to the maximum of what it equal to the maximum of what it equal to the maximum of what it currently is or it's going to be the currently is or it's going to be the currently is or it's going to be the count of the current slope value that we count of the current slope value that we count of the current slope value that we just calculated plus one and the reason just calculated plus one and the reason just calculated plus one and the reason I'm doing the plus one is we pretty much I'm doing the plus one is we pretty much I'm doing the plus one is we pretty much have to because we're counting the have to because we're counting the have to because we're counting the number of total points whereas here number of total points whereas here number of total points whereas here we're getting like one less than that we're getting like one less than that we're getting like one less than that and believe it or not that pretty much and believe it or not that pretty much and believe it or not that pretty much is it so let's go ahead and return the is it so let's go ahead and return the is it so let's go ahead and return the result and quickly run this to make sure result and quickly run this to make sure result and quickly run this to make sure that it works and of course we made a that it works and of course we made a that it works and of course we made a simple mistake we're not going to be simple mistake we're not going to be simple mistake we're not going to be iterating through n our input is iterating through n our input is iterating through n our input is actually points I don't know how I actually points I don't know how I actually points I don't know how I messed that up but now let's run it and messed that up but now let's run it and messed that up but now let's run it and make sure that it works and as you can make sure that it works and as you can make sure that it works and as you can see yes it does and it is pretty see yes it does and it is pretty see yes it does and it is pretty efficient if this was helpful please efficient if this was helpful please efficient if this was helpful please like And subscribe if you'd like to see like And subscribe if you'd like to see like And subscribe if you'd like to see code solutions for languages other than code solutions for languages other than code solutions for languages other than python check out neat code.io it's got a python check out neat code.io it's got a python check out neat code.io it's got a ton of free resources that'll help you ton of free resources that'll help you ton of free resources that'll help you prepare for coding interviews thanks for prepare for coding interviews thanks for prepare for coding interviews thanks for watching and hopefully I'll see you watching and hopefully I'll see you watching and hopefully I'll see you pretty soon",
+  "segments": [
+    {
+      "start": 1.91,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's"
+    },
+    {
+      "start": 1.92,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's write some more neat code today so today"
+    },
+    {
+      "start": 3.649,
+      "duration": 0,
+      "text": "write some more neat code today so today"
+    },
+    {
+      "start": 3.659,
+      "duration": 0,
+      "text": "write some more neat code today so today let's solve the problem Max points on a"
+    },
+    {
+      "start": 6.53,
+      "duration": 0,
+      "text": "let's solve the problem Max points on a"
+    },
+    {
+      "start": 6.54,
+      "duration": 0,
+      "text": "let's solve the problem Max points on a line The Prompt is pretty simple we're"
+    },
+    {
+      "start": 8.45,
+      "duration": 0,
+      "text": "line The Prompt is pretty simple we're"
+    },
+    {
+      "start": 8.46,
+      "duration": 0,
+      "text": "line The Prompt is pretty simple we're given an array of points that exist on"
+    },
+    {
+      "start": 11.03,
+      "duration": 0,
+      "text": "given an array of points that exist on"
+    },
+    {
+      "start": 11.04,
+      "duration": 0,
+      "text": "given an array of points that exist on some two-dimensional grid with an x-axis"
+    },
+    {
+      "start": 13.31,
+      "duration": 0,
+      "text": "some two-dimensional grid with an x-axis"
+    },
+    {
+      "start": 13.32,
+      "duration": 0,
+      "text": "some two-dimensional grid with an x-axis and a y-axis and we want to return the"
+    },
+    {
+      "start": 15.95,
+      "duration": 0,
+      "text": "and a y-axis and we want to return the"
+    },
+    {
+      "start": 15.96,
+      "duration": 0,
+      "text": "and a y-axis and we want to return the maximum number of points that lie on the"
+    },
+    {
+      "start": 18.59,
+      "duration": 0,
+      "text": "maximum number of points that lie on the"
+    },
+    {
+      "start": 18.6,
+      "duration": 0,
+      "text": "maximum number of points that lie on the same straight line so in this case we're"
+    },
+    {
+      "start": 21.05,
+      "duration": 0,
+      "text": "same straight line so in this case we're"
+    },
+    {
+      "start": 21.06,
+      "duration": 0,
+      "text": "same straight line so in this case we're just given three points and all of them"
+    },
+    {
+      "start": 23.09,
+      "duration": 0,
+      "text": "just given three points and all of them"
+    },
+    {
+      "start": 23.1,
+      "duration": 0,
+      "text": "just given three points and all of them happen to lie on the straight line now"
+    },
+    {
+      "start": 25.429,
+      "duration": 0,
+      "text": "happen to lie on the straight line now"
+    },
+    {
+      "start": 25.439,
+      "duration": 0,
+      "text": "happen to lie on the straight line now the first observation that you need to"
+    },
+    {
+      "start": 27.109,
+      "duration": 0,
+      "text": "the first observation that you need to"
+    },
+    {
+      "start": 27.119,
+      "duration": 0,
+      "text": "the first observation that you need to make is how do you know if points are on"
+    },
+    {
+      "start": 30.05,
+      "duration": 0,
+      "text": "make is how do you know if points are on"
+    },
+    {
+      "start": 30.06,
+      "duration": 0,
+      "text": "make is how do you know if points are on the same line visually you can kind of"
+    },
+    {
+      "start": 32.63,
+      "duration": 0,
+      "text": "the same line visually you can kind of"
+    },
+    {
+      "start": 32.64,
+      "duration": 0,
+      "text": "the same line visually you can kind of tell we need the slope to determine that"
+    },
+    {
+      "start": 35.389,
+      "duration": 0,
+      "text": "tell we need the slope to determine that"
+    },
+    {
+      "start": 35.399,
+      "duration": 0,
+      "text": "tell we need the slope to determine that we know that these two points are well"
+    },
+    {
+      "start": 39.11,
+      "duration": 0,
+      "text": "we know that these two points are well"
+    },
+    {
+      "start": 39.12,
+      "duration": 0,
+      "text": "we know that these two points are well pretty much any two points that we're"
+    },
+    {
+      "start": 40.79,
+      "duration": 0,
+      "text": "pretty much any two points that we're"
+    },
+    {
+      "start": 40.8,
+      "duration": 0,
+      "text": "pretty much any two points that we're given are going to be on the same line"
+    },
+    {
+      "start": 42.47,
+      "duration": 0,
+      "text": "given are going to be on the same line"
+    },
+    {
+      "start": 42.48,
+      "duration": 0,
+      "text": "given are going to be on the same line like no matter where they're located we"
+    },
+    {
+      "start": 44.569,
+      "duration": 0,
+      "text": "like no matter where they're located we"
+    },
+    {
+      "start": 44.579,
+      "duration": 0,
+      "text": "like no matter where they're located we can connect them via a straight line but"
+    },
+    {
+      "start": 46.79,
+      "duration": 0,
+      "text": "can connect them via a straight line but"
+    },
+    {
+      "start": 46.8,
+      "duration": 0,
+      "text": "can connect them via a straight line but when we introduce a third point we have"
+    },
+    {
+      "start": 49.069,
+      "duration": 0,
+      "text": "when we introduce a third point we have"
+    },
+    {
+      "start": 49.079,
+      "duration": 0,
+      "text": "when we introduce a third point we have to make sure that it intersects this"
+    },
+    {
+      "start": 51.77,
+      "duration": 0,
+      "text": "to make sure that it intersects this"
+    },
+    {
+      "start": 51.78,
+      "duration": 0,
+      "text": "to make sure that it intersects this line how do we know that well it has to"
+    },
+    {
+      "start": 53.81,
+      "duration": 0,
+      "text": "line how do we know that well it has to"
+    },
+    {
+      "start": 53.82,
+      "duration": 0,
+      "text": "line how do we know that well it has to be on the same slope as these points and"
+    },
+    {
+      "start": 57.47,
+      "duration": 0,
+      "text": "be on the same slope as these points and"
+    },
+    {
+      "start": 57.48,
+      "duration": 0,
+      "text": "be on the same slope as these points and I personally think that leak code's"
+    },
+    {
+      "start": 59.209,
+      "duration": 0,
+      "text": "I personally think that leak code's"
+    },
+    {
+      "start": 59.219,
+      "duration": 0,
+      "text": "I personally think that leak code's solution kind of over complicates this"
+    },
+    {
+      "start": 61.43,
+      "duration": 0,
+      "text": "solution kind of over complicates this"
+    },
+    {
+      "start": 61.44,
+      "duration": 0,
+      "text": "solution kind of over complicates this problem so I'll be giving my own"
+    },
+    {
+      "start": 63.11,
+      "duration": 0,
+      "text": "problem so I'll be giving my own"
+    },
+    {
+      "start": 63.12,
+      "duration": 0,
+      "text": "problem so I'll be giving my own variation which I think is slightly more"
+    },
+    {
+      "start": 65.03,
+      "duration": 0,
+      "text": "variation which I think is slightly more"
+    },
+    {
+      "start": 65.04,
+      "duration": 0,
+      "text": "variation which I think is slightly more simple but that's kind of the main idea"
+    },
+    {
+      "start": 67.13,
+      "duration": 0,
+      "text": "simple but that's kind of the main idea"
+    },
+    {
+      "start": 67.14,
+      "duration": 0,
+      "text": "simple but that's kind of the main idea here the slope is what matters here now"
+    },
+    {
+      "start": 70.49,
+      "duration": 0,
+      "text": "here the slope is what matters here now"
+    },
+    {
+      "start": 70.5,
+      "duration": 0,
+      "text": "here the slope is what matters here now even after realizing this we can come up"
+    },
+    {
+      "start": 73.789,
+      "duration": 0,
+      "text": "even after realizing this we can come up"
+    },
+    {
+      "start": 73.799,
+      "duration": 0,
+      "text": "even after realizing this we can come up with two solutions one is going to be"
+    },
+    {
+      "start": 76.01,
+      "duration": 0,
+      "text": "with two solutions one is going to be"
+    },
+    {
+      "start": 76.02,
+      "duration": 0,
+      "text": "with two solutions one is going to be the slightly less optimal solution it's"
+    },
+    {
+      "start": 78.35,
+      "duration": 0,
+      "text": "the slightly less optimal solution it's"
+    },
+    {
+      "start": 78.36,
+      "duration": 0,
+      "text": "the slightly less optimal solution it's going to be n cubed but we can make a"
+    },
+    {
+      "start": 80.929,
+      "duration": 0,
+      "text": "going to be n cubed but we can make a"
+    },
+    {
+      "start": 80.939,
+      "duration": 0,
+      "text": "going to be n cubed but we can make a simple observation which can get this to"
+    },
+    {
+      "start": 82.969,
+      "duration": 0,
+      "text": "simple observation which can get this to"
+    },
+    {
+      "start": 82.979,
+      "duration": 0,
+      "text": "simple observation which can get this to be more efficient which will be N"
+    },
+    {
+      "start": 84.83,
+      "duration": 0,
+      "text": "be more efficient which will be N"
+    },
+    {
+      "start": 84.84,
+      "duration": 0,
+      "text": "be more efficient which will be N squared let me show you how so the most"
+    },
+    {
+      "start": 87.10900000000001,
+      "duration": 0,
+      "text": "squared let me show you how so the most"
+    },
+    {
+      "start": 87.119,
+      "duration": 0,
+      "text": "squared let me show you how so the most Brute Force solution would be to go with"
+    },
+    {
+      "start": 90.89,
+      "duration": 0,
+      "text": "Brute Force solution would be to go with"
+    },
+    {
+      "start": 90.9,
+      "duration": 0,
+      "text": "Brute Force solution would be to go with every single possible pair of points"
+    },
+    {
+      "start": 93.35,
+      "duration": 0,
+      "text": "every single possible pair of points"
+    },
+    {
+      "start": 93.36,
+      "duration": 0,
+      "text": "every single possible pair of points because we know a pair of points is"
+    },
+    {
+      "start": 95.33,
+      "duration": 0,
+      "text": "because we know a pair of points is"
+    },
+    {
+      "start": 95.34,
+      "duration": 0,
+      "text": "because we know a pair of points is going to give us a slope and then we"
+    },
+    {
+      "start": 98.39,
+      "duration": 0,
+      "text": "going to give us a slope and then we"
+    },
+    {
+      "start": 98.4,
+      "duration": 0,
+      "text": "going to give us a slope and then we have a slope so then what we do is go to"
+    },
+    {
+      "start": 101.929,
+      "duration": 0,
+      "text": "have a slope so then what we do is go to"
+    },
+    {
+      "start": 101.939,
+      "duration": 0,
+      "text": "have a slope so then what we do is go to every other point in the Grid in this"
+    },
+    {
+      "start": 104.45,
+      "duration": 0,
+      "text": "every other point in the Grid in this"
+    },
+    {
+      "start": 104.46000000000001,
+      "duration": 0,
+      "text": "every other point in the Grid in this case there's only one but you know there"
+    },
+    {
+      "start": 105.77000000000001,
+      "duration": 0,
+      "text": "case there's only one but you know there"
+    },
+    {
+      "start": 105.78,
+      "duration": 0,
+      "text": "case there's only one but you know there could have been a bunch of other points"
+    },
+    {
+      "start": 108.05,
+      "duration": 0,
+      "text": "could have been a bunch of other points"
+    },
+    {
+      "start": 108.06,
+      "duration": 0,
+      "text": "could have been a bunch of other points and we go through every single one of"
+    },
+    {
+      "start": 111.10900000000001,
+      "duration": 0,
+      "text": "and we go through every single one of"
+    },
+    {
+      "start": 111.119,
+      "duration": 0,
+      "text": "and we go through every single one of these points and we would then calculate"
+    },
+    {
+      "start": 113.749,
+      "duration": 0,
+      "text": "these points and we would then calculate"
+    },
+    {
+      "start": 113.759,
+      "duration": 0,
+      "text": "these points and we would then calculate the slope with this point how would we"
+    },
+    {
+      "start": 115.789,
+      "duration": 0,
+      "text": "the slope with this point how would we"
+    },
+    {
+      "start": 115.799,
+      "duration": 0,
+      "text": "the slope with this point how would we do that well first we'd have to"
+    },
+    {
+      "start": 116.99000000000001,
+      "duration": 0,
+      "text": "do that well first we'd have to"
+    },
+    {
+      "start": 117.0,
+      "duration": 0,
+      "text": "do that well first we'd have to calculate it with this one and then we'd"
+    },
+    {
+      "start": 119.03,
+      "duration": 0,
+      "text": "calculate it with this one and then we'd"
+    },
+    {
+      "start": 119.03999999999999,
+      "duration": 0,
+      "text": "calculate it with this one and then we'd also have to calculate it with that one"
+    },
+    {
+      "start": 121.249,
+      "duration": 0,
+      "text": "also have to calculate it with that one"
+    },
+    {
+      "start": 121.259,
+      "duration": 0,
+      "text": "also have to calculate it with that one and if the slope was the same then we"
+    },
+    {
+      "start": 123.649,
+      "duration": 0,
+      "text": "and if the slope was the same then we"
+    },
+    {
+      "start": 123.659,
+      "duration": 0,
+      "text": "and if the slope was the same then we would say okay this point also lies"
+    },
+    {
+      "start": 125.569,
+      "duration": 0,
+      "text": "would say okay this point also lies"
+    },
+    {
+      "start": 125.579,
+      "duration": 0,
+      "text": "would say okay this point also lies along the same line in this case it does"
+    },
+    {
+      "start": 127.67,
+      "duration": 0,
+      "text": "along the same line in this case it does"
+    },
+    {
+      "start": 127.68,
+      "duration": 0,
+      "text": "along the same line in this case it does not though uh but this point would"
+    },
+    {
+      "start": 129.83,
+      "duration": 0,
+      "text": "not though uh but this point would"
+    },
+    {
+      "start": 129.84,
+      "duration": 0,
+      "text": "not though uh but this point would because this point uh using this point"
+    },
+    {
+      "start": 131.39,
+      "duration": 0,
+      "text": "because this point uh using this point"
+    },
+    {
+      "start": 131.4,
+      "duration": 0,
+      "text": "because this point uh using this point has the same slope and then using this"
+    },
+    {
+      "start": 133.309,
+      "duration": 0,
+      "text": "has the same slope and then using this"
+    },
+    {
+      "start": 133.319,
+      "duration": 0,
+      "text": "has the same slope and then using this point also has the same slope so"
+    },
+    {
+      "start": 134.809,
+      "duration": 0,
+      "text": "point also has the same slope so"
+    },
+    {
+      "start": 134.819,
+      "duration": 0,
+      "text": "point also has the same slope so therefore it lies on the same line now"
+    },
+    {
+      "start": 136.55,
+      "duration": 0,
+      "text": "therefore it lies on the same line now"
+    },
+    {
+      "start": 136.56,
+      "duration": 0,
+      "text": "therefore it lies on the same line now the problem with this approach is first"
+    },
+    {
+      "start": 139.369,
+      "duration": 0,
+      "text": "the problem with this approach is first"
+    },
+    {
+      "start": 139.379,
+      "duration": 0,
+      "text": "the problem with this approach is first of all we're going through every pair of"
+    },
+    {
+      "start": 141.949,
+      "duration": 0,
+      "text": "of all we're going through every pair of"
+    },
+    {
+      "start": 141.959,
+      "duration": 0,
+      "text": "of all we're going through every pair of points we're going to have one outer"
+    },
+    {
+      "start": 143.75,
+      "duration": 0,
+      "text": "points we're going to have one outer"
+    },
+    {
+      "start": 143.76,
+      "duration": 0,
+      "text": "points we're going to have one outer loop like a for Loop that goes through"
+    },
+    {
+      "start": 145.49,
+      "duration": 0,
+      "text": "loop like a for Loop that goes through"
+    },
+    {
+      "start": 145.5,
+      "duration": 0,
+      "text": "loop like a for Loop that goes through every single point then for every n of"
+    },
+    {
+      "start": 148.25,
+      "duration": 0,
+      "text": "every single point then for every n of"
+    },
+    {
+      "start": 148.26,
+      "duration": 0,
+      "text": "every single point then for every n of the points let's assume that there's n"
+    },
+    {
+      "start": 149.99,
+      "duration": 0,
+      "text": "the points let's assume that there's n"
+    },
+    {
+      "start": 150.0,
+      "duration": 0,
+      "text": "the points let's assume that there's n of them and then we'll have another"
+    },
+    {
+      "start": 151.25,
+      "duration": 0,
+      "text": "of them and then we'll have another"
+    },
+    {
+      "start": 151.26,
+      "duration": 0,
+      "text": "of them and then we'll have another inner loop which will give us uh go"
+    },
+    {
+      "start": 153.77,
+      "duration": 0,
+      "text": "inner loop which will give us uh go"
+    },
+    {
+      "start": 153.78,
+      "duration": 0,
+      "text": "inner loop which will give us uh go through every other point and this will"
+    },
+    {
+      "start": 155.39,
+      "duration": 0,
+      "text": "through every other point and this will"
+    },
+    {
+      "start": 155.4,
+      "duration": 0,
+      "text": "through every other point and this will give us the pair of points here and then"
+    },
+    {
+      "start": 157.43,
+      "duration": 0,
+      "text": "give us the pair of points here and then"
+    },
+    {
+      "start": 157.44,
+      "duration": 0,
+      "text": "give us the pair of points here and then we'll have a third Loop that goes"
+    },
+    {
+      "start": 159.11,
+      "duration": 0,
+      "text": "we'll have a third Loop that goes"
+    },
+    {
+      "start": 159.12,
+      "duration": 0,
+      "text": "we'll have a third Loop that goes through all the rest of the points so"
+    },
+    {
+      "start": 160.85,
+      "duration": 0,
+      "text": "through all the rest of the points so"
+    },
+    {
+      "start": 160.86,
+      "duration": 0,
+      "text": "through all the rest of the points so this is going to be n cubed basically we"
+    },
+    {
+      "start": 163.55,
+      "duration": 0,
+      "text": "this is going to be n cubed basically we"
+    },
+    {
+      "start": 163.56,
+      "duration": 0,
+      "text": "this is going to be n cubed basically we can fix this by using a hash map and"
+    },
+    {
+      "start": 167.809,
+      "duration": 0,
+      "text": "can fix this by using a hash map and"
+    },
+    {
+      "start": 167.81900000000002,
+      "duration": 0,
+      "text": "can fix this by using a hash map and instead what we're gonna do conceptually"
+    },
+    {
+      "start": 170.449,
+      "duration": 0,
+      "text": "instead what we're gonna do conceptually"
+    },
+    {
+      "start": 170.459,
+      "duration": 0,
+      "text": "instead what we're gonna do conceptually at least is say that we're going through"
+    },
+    {
+      "start": 173.57,
+      "duration": 0,
+      "text": "at least is say that we're going through"
+    },
+    {
+      "start": 173.57999999999998,
+      "duration": 0,
+      "text": "at least is say that we're going through every single point on the grid and we're"
+    },
+    {
+      "start": 176.089,
+      "duration": 0,
+      "text": "every single point on the grid and we're"
+    },
+    {
+      "start": 176.099,
+      "duration": 0,
+      "text": "every single point on the grid and we're considering is this the point that"
+    },
+    {
+      "start": 178.79,
+      "duration": 0,
+      "text": "considering is this the point that"
+    },
+    {
+      "start": 178.8,
+      "duration": 0,
+      "text": "considering is this the point that happens to lie on the longest line is"
+    },
+    {
+      "start": 181.729,
+      "duration": 0,
+      "text": "happens to lie on the longest line is"
+    },
+    {
+      "start": 181.739,
+      "duration": 0,
+      "text": "happens to lie on the longest line is this the one that's the question we're"
+    },
+    {
+      "start": 182.99,
+      "duration": 0,
+      "text": "this the one that's the question we're"
+    },
+    {
+      "start": 183.0,
+      "duration": 0,
+      "text": "this the one that's the question we're asking how do we determine that well for"
+    },
+    {
+      "start": 185.75,
+      "duration": 0,
+      "text": "asking how do we determine that well for"
+    },
+    {
+      "start": 185.76,
+      "duration": 0,
+      "text": "asking how do we determine that well for this point we go through every other"
+    },
+    {
+      "start": 188.21,
+      "duration": 0,
+      "text": "this point we go through every other"
+    },
+    {
+      "start": 188.22,
+      "duration": 0,
+      "text": "this point we go through every other point and calculate the slope and using"
+    },
+    {
+      "start": 191.21,
+      "duration": 0,
+      "text": "point and calculate the slope and using"
+    },
+    {
+      "start": 191.22,
+      "duration": 0,
+      "text": "point and calculate the slope and using that slope we're going to count how many"
+    },
+    {
+      "start": 193.91,
+      "duration": 0,
+      "text": "that slope we're going to count how many"
+    },
+    {
+      "start": 193.92,
+      "duration": 0,
+      "text": "that slope we're going to count how many points have the same slope running"
+    },
+    {
+      "start": 196.79,
+      "duration": 0,
+      "text": "points have the same slope running"
+    },
+    {
+      "start": 196.8,
+      "duration": 0,
+      "text": "points have the same slope running through it quickly on this example is"
+    },
+    {
+      "start": 198.649,
+      "duration": 0,
+      "text": "through it quickly on this example is"
+    },
+    {
+      "start": 198.659,
+      "duration": 0,
+      "text": "through it quickly on this example is going to be simple because what we're"
+    },
+    {
+      "start": 199.85,
+      "duration": 0,
+      "text": "going to be simple because what we're"
+    },
+    {
+      "start": 199.86,
+      "duration": 0,
+      "text": "going to be simple because what we're going to find is that let's say this is"
+    },
+    {
+      "start": 201.949,
+      "duration": 0,
+      "text": "going to find is that let's say this is"
+    },
+    {
+      "start": 201.959,
+      "duration": 0,
+      "text": "going to find is that let's say this is our first point and then we go through"
+    },
+    {
+      "start": 203.50900000000001,
+      "duration": 0,
+      "text": "our first point and then we go through"
+    },
+    {
+      "start": 203.519,
+      "duration": 0,
+      "text": "our first point and then we go through every other point let's say this one"
+    },
+    {
+      "start": 205.309,
+      "duration": 0,
+      "text": "every other point let's say this one"
+    },
+    {
+      "start": 205.319,
+      "duration": 0,
+      "text": "every other point let's say this one first we see that the slope between"
+    },
+    {
+      "start": 207.05,
+      "duration": 0,
+      "text": "first we see that the slope between"
+    },
+    {
+      "start": 207.06,
+      "duration": 0,
+      "text": "first we see that the slope between these points is equal to one so we say"
+    },
+    {
+      "start": 210.53,
+      "duration": 0,
+      "text": "these points is equal to one so we say"
+    },
+    {
+      "start": 210.54,
+      "duration": 0,
+      "text": "these points is equal to one so we say that for all points with a slope of one"
+    },
+    {
+      "start": 214.13,
+      "duration": 0,
+      "text": "that for all points with a slope of one"
+    },
+    {
+      "start": 214.14,
+      "duration": 0,
+      "text": "that for all points with a slope of one we have two points that do that then"
+    },
+    {
+      "start": 217.61,
+      "duration": 0,
+      "text": "we have two points that do that then"
+    },
+    {
+      "start": 217.62,
+      "duration": 0,
+      "text": "we have two points that do that then we're going to go to this third point"
+    },
+    {
+      "start": 219.29,
+      "duration": 0,
+      "text": "we're going to go to this third point"
+    },
+    {
+      "start": 219.3,
+      "duration": 0,
+      "text": "we're going to go to this third point and we're going to see what's the slope"
+    },
+    {
+      "start": 220.55,
+      "duration": 0,
+      "text": "and we're going to see what's the slope"
+    },
+    {
+      "start": 220.56,
+      "duration": 0,
+      "text": "and we're going to see what's the slope between these two points it's also one"
+    },
+    {
+      "start": 223.369,
+      "duration": 0,
+      "text": "between these two points it's also one"
+    },
+    {
+      "start": 223.379,
+      "duration": 0,
+      "text": "between these two points it's also one so then we say we have three points that"
+    },
+    {
+      "start": 226.43,
+      "duration": 0,
+      "text": "so then we say we have three points that"
+    },
+    {
+      "start": 226.44,
+      "duration": 0,
+      "text": "so then we say we have three points that have a slope of one now let's say we had"
+    },
+    {
+      "start": 228.47,
+      "duration": 0,
+      "text": "have a slope of one now let's say we had"
+    },
+    {
+      "start": 228.48,
+      "duration": 0,
+      "text": "have a slope of one now let's say we had another point over here over at y equals"
+    },
+    {
+      "start": 231.53,
+      "duration": 0,
+      "text": "another point over here over at y equals"
+    },
+    {
+      "start": 231.54,
+      "duration": 0,
+      "text": "another point over here over at y equals five we'd see what's the slope between"
+    },
+    {
+      "start": 233.50900000000001,
+      "duration": 0,
+      "text": "five we'd see what's the slope between"
+    },
+    {
+      "start": 233.519,
+      "duration": 0,
+      "text": "five we'd see what's the slope between these points well it's two so we'd say"
+    },
+    {
+      "start": 235.49,
+      "duration": 0,
+      "text": "these points well it's two so we'd say"
+    },
+    {
+      "start": 235.5,
+      "duration": 0,
+      "text": "these points well it's two so we'd say we have two points for a slope of two we"
+    },
+    {
+      "start": 239.449,
+      "duration": 0,
+      "text": "we have two points for a slope of two we"
+    },
+    {
+      "start": 239.459,
+      "duration": 0,
+      "text": "we have two points for a slope of two we have two points that lie on that line"
+    },
+    {
+      "start": 242.75,
+      "duration": 0,
+      "text": "have two points that lie on that line"
+    },
+    {
+      "start": 242.76,
+      "duration": 0,
+      "text": "have two points that lie on that line now you tell me which one of these is"
+    },
+    {
+      "start": 245.27,
+      "duration": 0,
+      "text": "now you tell me which one of these is"
+    },
+    {
+      "start": 245.28,
+      "duration": 0,
+      "text": "now you tell me which one of these is the maximum three so in that case we"
+    },
+    {
+      "start": 247.61,
+      "duration": 0,
+      "text": "the maximum three so in that case we"
+    },
+    {
+      "start": 247.62,
+      "duration": 0,
+      "text": "the maximum three so in that case we would return three but actually in this"
+    },
+    {
+      "start": 249.949,
+      "duration": 0,
+      "text": "would return three but actually in this"
+    },
+    {
+      "start": 249.959,
+      "duration": 0,
+      "text": "would return three but actually in this case we haven't finished the algorithm"
+    },
+    {
+      "start": 251.929,
+      "duration": 0,
+      "text": "case we haven't finished the algorithm"
+    },
+    {
+      "start": 251.939,
+      "duration": 0,
+      "text": "case we haven't finished the algorithm because all we asked so far is what's"
+    },
+    {
+      "start": 254.75,
+      "duration": 0,
+      "text": "because all we asked so far is what's"
+    },
+    {
+      "start": 254.76,
+      "duration": 0,
+      "text": "because all we asked so far is what's the longest line we can create with this"
+    },
+    {
+      "start": 257.629,
+      "duration": 0,
+      "text": "the longest line we can create with this"
+    },
+    {
+      "start": 257.639,
+      "duration": 0,
+      "text": "the longest line we can create with this point we also have to ask that same"
+    },
+    {
+      "start": 259.43,
+      "duration": 0,
+      "text": "point we also have to ask that same"
+    },
+    {
+      "start": 259.44,
+      "duration": 0,
+      "text": "point we also have to ask that same question for this point and this point"
+    },
+    {
+      "start": 261.53,
+      "duration": 0,
+      "text": "question for this point and this point"
+    },
+    {
+      "start": 261.54,
+      "duration": 0,
+      "text": "question for this point and this point and this point two quick things that I"
+    },
+    {
+      "start": 264.29,
+      "duration": 0,
+      "text": "and this point two quick things that I"
+    },
+    {
+      "start": 264.3,
+      "duration": 0,
+      "text": "and this point two quick things that I haven't covered yet is how do we"
+    },
+    {
+      "start": 265.79,
+      "duration": 0,
+      "text": "haven't covered yet is how do we"
+    },
+    {
+      "start": 265.8,
+      "duration": 0,
+      "text": "haven't covered yet is how do we actually calculate the slope I'll show"
+    },
+    {
+      "start": 267.77,
+      "duration": 0,
+      "text": "actually calculate the slope I'll show"
+    },
+    {
+      "start": 267.78,
+      "duration": 0,
+      "text": "actually calculate the slope I'll show that in the coding section but it's"
+    },
+    {
+      "start": 269.45,
+      "duration": 0,
+      "text": "that in the coding section but it's"
+    },
+    {
+      "start": 269.46,
+      "duration": 0,
+      "text": "that in the coding section but it's pretty basic algebra you might have"
+    },
+    {
+      "start": 271.01,
+      "duration": 0,
+      "text": "pretty basic algebra you might have"
+    },
+    {
+      "start": 271.02,
+      "duration": 0,
+      "text": "pretty basic algebra you might have forgotten it but that's probably not the"
+    },
+    {
+      "start": 272.87,
+      "duration": 0,
+      "text": "forgotten it but that's probably not the"
+    },
+    {
+      "start": 272.88,
+      "duration": 0,
+      "text": "forgotten it but that's probably not the most complicated thing about this"
+    },
+    {
+      "start": 274.129,
+      "duration": 0,
+      "text": "most complicated thing about this"
+    },
+    {
+      "start": 274.139,
+      "duration": 0,
+      "text": "most complicated thing about this problem the last thing is when we do"
+    },
+    {
+      "start": 276.05,
+      "duration": 0,
+      "text": "problem the last thing is when we do"
+    },
+    {
+      "start": 276.06,
+      "duration": 0,
+      "text": "problem the last thing is when we do calculate the slope what about when we"
+    },
+    {
+      "start": 278.09000000000003,
+      "duration": 0,
+      "text": "calculate the slope what about when we"
+    },
+    {
+      "start": 278.1,
+      "duration": 0,
+      "text": "calculate the slope what about when we do it with points that are vertical like"
+    },
+    {
+      "start": 280.49,
+      "duration": 0,
+      "text": "do it with points that are vertical like"
+    },
+    {
+      "start": 280.5,
+      "duration": 0,
+      "text": "do it with points that are vertical like these two because we're going to get a"
+    },
+    {
+      "start": 283.189,
+      "duration": 0,
+      "text": "these two because we're going to get a"
+    },
+    {
+      "start": 283.199,
+      "duration": 0,
+      "text": "these two because we're going to get a denominator of zero because the way we"
+    },
+    {
+      "start": 285.53,
+      "duration": 0,
+      "text": "denominator of zero because the way we"
+    },
+    {
+      "start": 285.54,
+      "duration": 0,
+      "text": "denominator of zero because the way we calculate the slope is we take Y2 minus"
+    },
+    {
+      "start": 288.17,
+      "duration": 0,
+      "text": "calculate the slope is we take Y2 minus"
+    },
+    {
+      "start": 288.18,
+      "duration": 0,
+      "text": "calculate the slope is we take Y2 minus y1 X2 minus X1 and since these two"
+    },
+    {
+      "start": 292.129,
+      "duration": 0,
+      "text": "y1 X2 minus X1 and since these two"
+    },
+    {
+      "start": 292.139,
+      "duration": 0,
+      "text": "y1 X2 minus X1 and since these two points have the same x value we're going"
+    },
+    {
+      "start": 293.689,
+      "duration": 0,
+      "text": "points have the same x value we're going"
+    },
+    {
+      "start": 293.699,
+      "duration": 0,
+      "text": "points have the same x value we're going to have a denominator of zero that's"
+    },
+    {
+      "start": 295.07,
+      "duration": 0,
+      "text": "to have a denominator of zero that's"
+    },
+    {
+      "start": 295.08,
+      "duration": 0,
+      "text": "to have a denominator of zero that's going to give us a problem so for the"
+    },
+    {
+      "start": 297.17,
+      "duration": 0,
+      "text": "going to give us a problem so for the"
+    },
+    {
+      "start": 297.18,
+      "duration": 0,
+      "text": "going to give us a problem so for the slope in that case I'm just going to use"
+    },
+    {
+      "start": 298.909,
+      "duration": 0,
+      "text": "slope in that case I'm just going to use"
+    },
+    {
+      "start": 298.919,
+      "duration": 0,
+      "text": "slope in that case I'm just going to use the value Infinity so that's how we'll"
+    },
+    {
+      "start": 302.15,
+      "duration": 0,
+      "text": "the value Infinity so that's how we'll"
+    },
+    {
+      "start": 302.16,
+      "duration": 0,
+      "text": "the value Infinity so that's how we'll know which points lie on the same"
+    },
+    {
+      "start": 304.43,
+      "duration": 0,
+      "text": "know which points lie on the same"
+    },
+    {
+      "start": 304.44,
+      "duration": 0,
+      "text": "know which points lie on the same vertical line so now let's code it up I"
+    },
+    {
+      "start": 307.31,
+      "duration": 0,
+      "text": "vertical line so now let's code it up I"
+    },
+    {
+      "start": 307.32,
+      "duration": 0,
+      "text": "vertical line so now let's code it up I left a few comments here just to kind of"
+    },
+    {
+      "start": 309.05,
+      "duration": 0,
+      "text": "left a few comments here just to kind of"
+    },
+    {
+      "start": 309.06,
+      "duration": 0,
+      "text": "left a few comments here just to kind of give a summary of what we're going to do"
+    },
+    {
+      "start": 310.43,
+      "duration": 0,
+      "text": "give a summary of what we're going to do"
+    },
+    {
+      "start": 310.44,
+      "duration": 0,
+      "text": "give a summary of what we're going to do so the first thing I'm going to do is"
+    },
+    {
+      "start": 311.87,
+      "duration": 0,
+      "text": "so the first thing I'm going to do is"
+    },
+    {
+      "start": 311.88,
+      "duration": 0,
+      "text": "so the first thing I'm going to do is initialize the result to equal one"
+    },
+    {
+      "start": 314.21,
+      "duration": 0,
+      "text": "initialize the result to equal one"
+    },
+    {
+      "start": 314.22,
+      "duration": 0,
+      "text": "initialize the result to equal one because we're guaranteed that we're"
+    },
+    {
+      "start": 315.89,
+      "duration": 0,
+      "text": "because we're guaranteed that we're"
+    },
+    {
+      "start": 315.9,
+      "duration": 0,
+      "text": "because we're guaranteed that we're given at least one point and then we're"
+    },
+    {
+      "start": 317.93,
+      "duration": 0,
+      "text": "given at least one point and then we're"
+    },
+    {
+      "start": 317.94,
+      "duration": 0,
+      "text": "given at least one point and then we're going to go ahead and start iterating"
+    },
+    {
+      "start": 319.49,
+      "duration": 0,
+      "text": "going to go ahead and start iterating"
+    },
+    {
+      "start": 319.5,
+      "duration": 0,
+      "text": "going to go ahead and start iterating through every single point so we're"
+    },
+    {
+      "start": 321.29,
+      "duration": 0,
+      "text": "through every single point so we're"
+    },
+    {
+      "start": 321.3,
+      "duration": 0,
+      "text": "through every single point so we're going to go through our entire list of"
+    },
+    {
+      "start": 323.029,
+      "duration": 0,
+      "text": "going to go through our entire list of"
+    },
+    {
+      "start": 323.039,
+      "duration": 0,
+      "text": "going to go through our entire list of points so this is point one it's at"
+    },
+    {
+      "start": 326.39,
+      "duration": 0,
+      "text": "points so this is point one it's at"
+    },
+    {
+      "start": 326.4,
+      "duration": 0,
+      "text": "points so this is point one it's at index I we're asking is this the point"
+    },
+    {
+      "start": 329.33,
+      "duration": 0,
+      "text": "index I we're asking is this the point"
+    },
+    {
+      "start": 329.34,
+      "duration": 0,
+      "text": "index I we're asking is this the point that lies on the longest line to"
+    },
+    {
+      "start": 332.21,
+      "duration": 0,
+      "text": "that lies on the longest line to"
+    },
+    {
+      "start": 332.22,
+      "duration": 0,
+      "text": "that lies on the longest line to determine that we need a hash map which"
+    },
+    {
+      "start": 335.21,
+      "duration": 0,
+      "text": "determine that we need a hash map which"
+    },
+    {
+      "start": 335.22,
+      "duration": 0,
+      "text": "determine that we need a hash map which is kind of what I was alluding to"
+    },
+    {
+      "start": 336.529,
+      "duration": 0,
+      "text": "is kind of what I was alluding to"
+    },
+    {
+      "start": 336.539,
+      "duration": 0,
+      "text": "is kind of what I was alluding to earlier which I'm gonna in Python use"
+    },
+    {
+      "start": 339.909,
+      "duration": 0,
+      "text": "earlier which I'm gonna in Python use"
+    },
+    {
+      "start": 339.919,
+      "duration": 0,
+      "text": "earlier which I'm gonna in Python use collections.defaultdict and then pass an"
+    },
+    {
+      "start": 342.11,
+      "duration": 0,
+      "text": "collections.defaultdict and then pass an"
+    },
+    {
+      "start": 342.12,
+      "duration": 0,
+      "text": "collections.defaultdict and then pass an INT into it because that will by default"
+    },
+    {
+      "start": 344.21,
+      "duration": 0,
+      "text": "INT into it because that will by default"
+    },
+    {
+      "start": 344.22,
+      "duration": 0,
+      "text": "INT into it because that will by default if we like go like this now count of"
+    },
+    {
+      "start": 346.43,
+      "duration": 0,
+      "text": "if we like go like this now count of"
+    },
+    {
+      "start": 346.44,
+      "duration": 0,
+      "text": "if we like go like this now count of four and then we increment it by one"
+    },
+    {
+      "start": 348.65,
+      "duration": 0,
+      "text": "four and then we increment it by one"
+    },
+    {
+      "start": 348.65999999999997,
+      "duration": 0,
+      "text": "four and then we increment it by one this will set count of four equal to one"
+    },
+    {
+      "start": 352.969,
+      "duration": 0,
+      "text": "this will set count of four equal to one"
+    },
+    {
+      "start": 352.979,
+      "duration": 0,
+      "text": "this will set count of four equal to one because what the default dick does is it"
+    },
+    {
+      "start": 355.189,
+      "duration": 0,
+      "text": "because what the default dick does is it"
+    },
+    {
+      "start": 355.199,
+      "duration": 0,
+      "text": "because what the default dick does is it if you use a key that hasn't already"
+    },
+    {
+      "start": 357.11,
+      "duration": 0,
+      "text": "if you use a key that hasn't already"
+    },
+    {
+      "start": 357.12,
+      "duration": 0,
+      "text": "if you use a key that hasn't already been inserted into the hashmap it will"
+    },
+    {
+      "start": 359.09000000000003,
+      "duration": 0,
+      "text": "been inserted into the hashmap it will"
+    },
+    {
+      "start": 359.1,
+      "duration": 0,
+      "text": "been inserted into the hashmap it will by default give it a value of zero so"
+    },
+    {
+      "start": 361.67,
+      "duration": 0,
+      "text": "by default give it a value of zero so"
+    },
+    {
+      "start": 361.68,
+      "duration": 0,
+      "text": "by default give it a value of zero so then adding one to zero sets it equal to"
+    },
+    {
+      "start": 364.07,
+      "duration": 0,
+      "text": "then adding one to zero sets it equal to"
+    },
+    {
+      "start": 364.08,
+      "duration": 0,
+      "text": "then adding one to zero sets it equal to one which is kind of what we would"
+    },
+    {
+      "start": 365.27,
+      "duration": 0,
+      "text": "one which is kind of what we would"
+    },
+    {
+      "start": 365.28,
+      "duration": 0,
+      "text": "one which is kind of what we would expect then I'm going to iterate through"
+    },
+    {
+      "start": 367.43,
+      "duration": 0,
+      "text": "expect then I'm going to iterate through"
+    },
+    {
+      "start": 367.44,
+      "duration": 0,
+      "text": "expect then I'm going to iterate through every other point so I'm going to take I"
+    },
+    {
+      "start": 369.89,
+      "duration": 0,
+      "text": "every other point so I'm going to take I"
+    },
+    {
+      "start": 369.9,
+      "duration": 0,
+      "text": "every other point so I'm going to take I plus 1 and every other point basically"
+    },
+    {
+      "start": 373.01,
+      "duration": 0,
+      "text": "plus 1 and every other point basically"
+    },
+    {
+      "start": 373.02,
+      "duration": 0,
+      "text": "plus 1 and every other point basically after I P2 is going to be the point at"
+    },
+    {
+      "start": 376.249,
+      "duration": 0,
+      "text": "after I P2 is going to be the point at"
+    },
+    {
+      "start": 376.259,
+      "duration": 0,
+      "text": "after I P2 is going to be the point at index J and I'm going to have a"
+    },
+    {
+      "start": 379.189,
+      "duration": 0,
+      "text": "index J and I'm going to have a"
+    },
+    {
+      "start": 379.199,
+      "duration": 0,
+      "text": "index J and I'm going to have a conditional because we want to know if"
+    },
+    {
+      "start": 381.409,
+      "duration": 0,
+      "text": "conditional because we want to know if"
+    },
+    {
+      "start": 381.419,
+      "duration": 0,
+      "text": "conditional because we want to know if the two points lie on the same X point"
+    },
+    {
+      "start": 383.689,
+      "duration": 0,
+      "text": "the two points lie on the same X point"
+    },
+    {
+      "start": 383.699,
+      "duration": 0,
+      "text": "the two points lie on the same X point so if P2 of 0 is equal to P 1 of 0. that"
+    },
+    {
+      "start": 390.529,
+      "duration": 0,
+      "text": "so if P2 of 0 is equal to P 1 of 0. that"
+    },
+    {
+      "start": 390.539,
+      "duration": 0,
+      "text": "so if P2 of 0 is equal to P 1 of 0. that means they lie on the same x value so"
+    },
+    {
+      "start": 393.11,
+      "duration": 0,
+      "text": "means they lie on the same x value so"
+    },
+    {
+      "start": 393.12,
+      "duration": 0,
+      "text": "means they lie on the same x value so we're just going to say the slope is"
+    },
+    {
+      "start": 394.61,
+      "duration": 0,
+      "text": "we're just going to say the slope is"
+    },
+    {
+      "start": 394.62,
+      "duration": 0,
+      "text": "we're just going to say the slope is equal to Infinity otherwise we actually"
+    },
+    {
+      "start": 398.21,
+      "duration": 0,
+      "text": "equal to Infinity otherwise we actually"
+    },
+    {
+      "start": 398.22,
+      "duration": 0,
+      "text": "equal to Infinity otherwise we actually have to calculate the slope not too bad"
+    },
+    {
+      "start": 400.61,
+      "duration": 0,
+      "text": "have to calculate the slope not too bad"
+    },
+    {
+      "start": 400.62,
+      "duration": 0,
+      "text": "have to calculate the slope not too bad Y2 which is the P2 point at index 1"
+    },
+    {
+      "start": 404.80899999999997,
+      "duration": 0,
+      "text": "Y2 which is the P2 point at index 1"
+    },
+    {
+      "start": 404.819,
+      "duration": 0,
+      "text": "Y2 which is the P2 point at index 1 minus P1 at index one this divided by"
+    },
+    {
+      "start": 409.55,
+      "duration": 0,
+      "text": "minus P1 at index one this divided by"
+    },
+    {
+      "start": 409.56,
+      "duration": 0,
+      "text": "minus P1 at index one this divided by the difference of the x value so P2 of 0"
+    },
+    {
+      "start": 412.73,
+      "duration": 0,
+      "text": "the difference of the x value so P2 of 0"
+    },
+    {
+      "start": 412.74,
+      "duration": 0,
+      "text": "the difference of the x value so P2 of 0 minus P1 of 0 and then we're going to"
+    },
+    {
+      "start": 417.17,
+      "duration": 0,
+      "text": "minus P1 of 0 and then we're going to"
+    },
+    {
+      "start": 417.18,
+      "duration": 0,
+      "text": "minus P1 of 0 and then we're going to set our count using this slope value"
+    },
+    {
+      "start": 420.409,
+      "duration": 0,
+      "text": "set our count using this slope value"
+    },
+    {
+      "start": 420.419,
+      "duration": 0,
+      "text": "set our count using this slope value that we calculated and incrementing it"
+    },
+    {
+      "start": 422.809,
+      "duration": 0,
+      "text": "that we calculated and incrementing it"
+    },
+    {
+      "start": 422.819,
+      "duration": 0,
+      "text": "that we calculated and incrementing it by one basically we found another point"
+    },
+    {
+      "start": 426.65,
+      "duration": 0,
+      "text": "by one basically we found another point"
+    },
+    {
+      "start": 426.66,
+      "duration": 0,
+      "text": "by one basically we found another point that lies on this line with this slope"
+    },
+    {
+      "start": 429.71,
+      "duration": 0,
+      "text": "that lies on this line with this slope"
+    },
+    {
+      "start": 429.72,
+      "duration": 0,
+      "text": "that lies on this line with this slope now this is kind of slightly different"
+    },
+    {
+      "start": 431.39,
+      "duration": 0,
+      "text": "now this is kind of slightly different"
+    },
+    {
+      "start": 431.4,
+      "duration": 0,
+      "text": "now this is kind of slightly different than what I showed in the drawing"
+    },
+    {
+      "start": 432.65,
+      "duration": 0,
+      "text": "than what I showed in the drawing"
+    },
+    {
+      "start": 432.66,
+      "duration": 0,
+      "text": "than what I showed in the drawing explanation because if we found a pair"
+    },
+    {
+      "start": 434.809,
+      "duration": 0,
+      "text": "explanation because if we found a pair"
+    },
+    {
+      "start": 434.819,
+      "duration": 0,
+      "text": "explanation because if we found a pair of points on the same line now with the"
+    },
+    {
+      "start": 436.79,
+      "duration": 0,
+      "text": "of points on the same line now with the"
+    },
+    {
+      "start": 436.8,
+      "duration": 0,
+      "text": "of points on the same line now with the same slope initially this is just going"
+    },
+    {
+      "start": 438.529,
+      "duration": 0,
+      "text": "same slope initially this is just going"
+    },
+    {
+      "start": 438.539,
+      "duration": 0,
+      "text": "same slope initially this is just going to be set to one well that's okay"
+    },
+    {
+      "start": 440.51,
+      "duration": 0,
+      "text": "to be set to one well that's okay"
+    },
+    {
+      "start": 440.52,
+      "duration": 0,
+      "text": "to be set to one well that's okay because now when we actually update the"
+    },
+    {
+      "start": 442.49,
+      "duration": 0,
+      "text": "because now when we actually update the"
+    },
+    {
+      "start": 442.5,
+      "duration": 0,
+      "text": "because now when we actually update the result we're going to say the result is"
+    },
+    {
+      "start": 444.05,
+      "duration": 0,
+      "text": "result we're going to say the result is"
+    },
+    {
+      "start": 444.06,
+      "duration": 0,
+      "text": "result we're going to say the result is equal to the maximum of what it"
+    },
+    {
+      "start": 445.61,
+      "duration": 0,
+      "text": "equal to the maximum of what it"
+    },
+    {
+      "start": 445.62,
+      "duration": 0,
+      "text": "equal to the maximum of what it currently is or it's going to be the"
+    },
+    {
+      "start": 448.01,
+      "duration": 0,
+      "text": "currently is or it's going to be the"
+    },
+    {
+      "start": 448.02,
+      "duration": 0,
+      "text": "currently is or it's going to be the count of the current slope value that we"
+    },
+    {
+      "start": 450.35,
+      "duration": 0,
+      "text": "count of the current slope value that we"
+    },
+    {
+      "start": 450.36,
+      "duration": 0,
+      "text": "count of the current slope value that we just calculated plus one and the reason"
+    },
+    {
+      "start": 452.27,
+      "duration": 0,
+      "text": "just calculated plus one and the reason"
+    },
+    {
+      "start": 452.28,
+      "duration": 0,
+      "text": "just calculated plus one and the reason I'm doing the plus one is we pretty much"
+    },
+    {
+      "start": 454.30899999999997,
+      "duration": 0,
+      "text": "I'm doing the plus one is we pretty much"
+    },
+    {
+      "start": 454.319,
+      "duration": 0,
+      "text": "I'm doing the plus one is we pretty much have to because we're counting the"
+    },
+    {
+      "start": 455.629,
+      "duration": 0,
+      "text": "have to because we're counting the"
+    },
+    {
+      "start": 455.639,
+      "duration": 0,
+      "text": "have to because we're counting the number of total points whereas here"
+    },
+    {
+      "start": 457.43,
+      "duration": 0,
+      "text": "number of total points whereas here"
+    },
+    {
+      "start": 457.44,
+      "duration": 0,
+      "text": "number of total points whereas here we're getting like one less than that"
+    },
+    {
+      "start": 459.29,
+      "duration": 0,
+      "text": "we're getting like one less than that"
+    },
+    {
+      "start": 459.3,
+      "duration": 0,
+      "text": "we're getting like one less than that and believe it or not that pretty much"
+    },
+    {
+      "start": 461.45,
+      "duration": 0,
+      "text": "and believe it or not that pretty much"
+    },
+    {
+      "start": 461.46,
+      "duration": 0,
+      "text": "and believe it or not that pretty much is it so let's go ahead and return the"
+    },
+    {
+      "start": 464.57,
+      "duration": 0,
+      "text": "is it so let's go ahead and return the"
+    },
+    {
+      "start": 464.58,
+      "duration": 0,
+      "text": "is it so let's go ahead and return the result and quickly run this to make sure"
+    },
+    {
+      "start": 466.49,
+      "duration": 0,
+      "text": "result and quickly run this to make sure"
+    },
+    {
+      "start": 466.5,
+      "duration": 0,
+      "text": "result and quickly run this to make sure that it works and of course we made a"
+    },
+    {
+      "start": 468.65,
+      "duration": 0,
+      "text": "that it works and of course we made a"
+    },
+    {
+      "start": 468.65999999999997,
+      "duration": 0,
+      "text": "that it works and of course we made a simple mistake we're not going to be"
+    },
+    {
+      "start": 470.089,
+      "duration": 0,
+      "text": "simple mistake we're not going to be"
+    },
+    {
+      "start": 470.099,
+      "duration": 0,
+      "text": "simple mistake we're not going to be iterating through n our input is"
+    },
+    {
+      "start": 472.909,
+      "duration": 0,
+      "text": "iterating through n our input is"
+    },
+    {
+      "start": 472.919,
+      "duration": 0,
+      "text": "iterating through n our input is actually points I don't know how I"
+    },
+    {
+      "start": 474.529,
+      "duration": 0,
+      "text": "actually points I don't know how I"
+    },
+    {
+      "start": 474.539,
+      "duration": 0,
+      "text": "actually points I don't know how I messed that up but now let's run it and"
+    },
+    {
+      "start": 476.93,
+      "duration": 0,
+      "text": "messed that up but now let's run it and"
+    },
+    {
+      "start": 476.94,
+      "duration": 0,
+      "text": "messed that up but now let's run it and make sure that it works and as you can"
+    },
+    {
+      "start": 478.909,
+      "duration": 0,
+      "text": "make sure that it works and as you can"
+    },
+    {
+      "start": 478.919,
+      "duration": 0,
+      "text": "make sure that it works and as you can see yes it does and it is pretty"
+    },
+    {
+      "start": 481.01,
+      "duration": 0,
+      "text": "see yes it does and it is pretty"
+    },
+    {
+      "start": 481.02,
+      "duration": 0,
+      "text": "see yes it does and it is pretty efficient if this was helpful please"
+    },
+    {
+      "start": 482.749,
+      "duration": 0,
+      "text": "efficient if this was helpful please"
+    },
+    {
+      "start": 482.759,
+      "duration": 0,
+      "text": "efficient if this was helpful please like And subscribe if you'd like to see"
+    },
+    {
+      "start": 484.43,
+      "duration": 0,
+      "text": "like And subscribe if you'd like to see"
+    },
+    {
+      "start": 484.44,
+      "duration": 0,
+      "text": "like And subscribe if you'd like to see code solutions for languages other than"
+    },
+    {
+      "start": 486.35,
+      "duration": 0,
+      "text": "code solutions for languages other than"
+    },
+    {
+      "start": 486.36,
+      "duration": 0,
+      "text": "code solutions for languages other than python check out neat code.io it's got a"
+    },
+    {
+      "start": 488.749,
+      "duration": 0,
+      "text": "python check out neat code.io it's got a"
+    },
+    {
+      "start": 488.759,
+      "duration": 0,
+      "text": "python check out neat code.io it's got a ton of free resources that'll help you"
+    },
+    {
+      "start": 490.249,
+      "duration": 0,
+      "text": "ton of free resources that'll help you"
+    },
+    {
+      "start": 490.259,
+      "duration": 0,
+      "text": "ton of free resources that'll help you prepare for coding interviews thanks for"
+    },
+    {
+      "start": 491.99,
+      "duration": 0,
+      "text": "prepare for coding interviews thanks for"
+    },
+    {
+      "start": 492.0,
+      "duration": 0,
+      "text": "prepare for coding interviews thanks for watching and hopefully I'll see you"
+    },
+    {
+      "start": 493.309,
+      "duration": 0,
+      "text": "watching and hopefully I'll see you"
+    },
+    {
+      "start": 493.319,
+      "duration": 0,
+      "text": "watching and hopefully I'll see you pretty soon"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:59.708410",
+  "transcript_source": "yt-dlp-auto"
+}

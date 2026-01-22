@@ -1,0 +1,3632 @@
+{
+  "video_id": "rKnD7rLT0lI",
+  "title": "Flatten Binary Tree to Linked List - Leetcode 114 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=rKnD7rLT0lI",
+  "duration": 867.0,
+  "transcript": "Hey everyone, welcome back and let's Hey everyone, welcome back and let's write some more neat code today. So write some more neat code today. So write some more neat code today. So today, let's solve the problem flatten today, let's solve the problem flatten today, let's solve the problem flatten binary tree into a linked list. We are binary tree into a linked list. We are binary tree into a linked list. We are given the root of a binary tree and we given the root of a binary tree and we given the root of a binary tree and we want to flatten it so that it turns into want to flatten it so that it turns into want to flatten it so that it turns into a linked list, not necessarily a true a linked list, not necessarily a true a linked list, not necessarily a true linked list because you know this data linked list because you know this data linked list because you know this data structure obviously is made up of tree structure obviously is made up of tree structure obviously is made up of tree nodes, binary tree nodes where each node nodes, binary tree nodes where each node nodes, binary tree nodes where each node has two pointers, a left pointer and a has two pointers, a left pointer and a has two pointers, a left pointer and a right pointer. But they want us to right pointer. But they want us to right pointer. But they want us to condense it into a linked list where condense it into a linked list where condense it into a linked list where we're not really making use of the left we're not really making use of the left we're not really making use of the left pointer, right? For each left pointer of pointer, right? For each left pointer of pointer, right? For each left pointer of each node, it's just pointing at null. each node, it's just pointing at null. each node, it's just pointing at null. The right pointer is what we're actually The right pointer is what we're actually The right pointer is what we're actually going to be using, which is going to going to be using, which is going to going to be using, which is going to assemble all of these nodes into a assemble all of these nodes into a assemble all of these nodes into a linked list. So, this isn't too uh linked list. So, this isn't too uh linked list. So, this isn't too uh difficult to do, but there is a catch. difficult to do, but there is a catch. difficult to do, but there is a catch. The ordering of the linked list should The ordering of the linked list should The ordering of the linked list should be the same as the pre-order traversal be the same as the pre-order traversal be the same as the pre-order traversal of the binary tree. Now, this isn't as of the binary tree. Now, this isn't as of the binary tree. Now, this isn't as bad as it sounds. This is actually going bad as it sounds. This is actually going bad as it sounds. This is actually going to make things really easy for us. And to make things really easy for us. And to make things really easy for us. And let me tell you why. We know that a let me tell you why. We know that a let me tell you why. We know that a binary tree like this one is, you know, binary tree like this one is, you know, binary tree like this one is, you know, a recursive definition, right? A node, a a recursive definition, right? A node, a a recursive definition, right? A node, a node, a root node like this one could node, a root node like this one could node, a root node like this one could have children. And then its children are have children. And then its children are have children. And then its children are basically also trees themselves, right? basically also trees themselves, right? basically also trees themselves, right? This is a subtree. the left subree and This is a subtree. the left subree and This is a subtree. the left subree and this is the right subree. When they say this is the right subree. When they say this is the right subree. When they say it needs to be the same as the pre-order it needs to be the same as the pre-order it needs to be the same as the pre-order traversal, the linked list needs to be traversal, the linked list needs to be traversal, the linked list needs to be the same as the pre-order traversal, the same as the pre-order traversal, the same as the pre-order traversal, what they mean is if we want to flatten what they mean is if we want to flatten what they mean is if we want to flatten this entire tree, the root node is going this entire tree, the root node is going this entire tree, the root node is going to go first, right? Because pre-order to go first, right? Because pre-order to go first, right? Because pre-order traversal uh processes the root node traversal uh processes the root node traversal uh processes the root node first. So, good thing is we don't have first. So, good thing is we don't have first. So, good thing is we don't have to make any changes to the root node. to make any changes to the root node. to make any changes to the root node. Then uh you know what is going to come Then uh you know what is going to come Then uh you know what is going to come next uh in our linked list to the right next uh in our linked list to the right next uh in our linked list to the right we want to do the pre-order traversal we want to do the pre-order traversal we want to do the pre-order traversal right so we want to process the entire right so we want to process the entire right so we want to process the entire left subree meaning we want to flatten left subree meaning we want to flatten left subree meaning we want to flatten the entire left subree uh first right we the entire left subree uh first right we the entire left subree uh first right we want to flatten this entire right subree want to flatten this entire right subree want to flatten this entire right subree and then stick it right in the middle and then stick it right in the middle and then stick it right in the middle over here right in between the root node over here right in between the root node over here right in between the root node and in between the right child. So once and in between the right child. So once and in between the right child. So once we flatten this thing, it's going to go we flatten this thing, it's going to go we flatten this thing, it's going to go in between and then uh pre-order in between and then uh pre-order in between and then uh pre-order traversal then will process the entire traversal then will process the entire traversal then will process the entire right subree. So then basically we want right subree. So then basically we want right subree. So then basically we want to flatten the entire right subree. In to flatten the entire right subree. In to flatten the entire right subree. In this case the entire right right subree this case the entire right right subree this case the entire right right subree is already flattened, right? It's made is already flattened, right? It's made is already flattened, right? It's made up of two nodes and it's already up of two nodes and it's already up of two nodes and it's already flattened because there's no left child flattened because there's no left child flattened because there's no left child for any of the nodes here. So it's for any of the nodes here. So it's for any of the nodes here. So it's already flattened. So really in this already flattened. So really in this already flattened. So really in this case our job is to flatten the left case our job is to flatten the left case our job is to flatten the left subree. stick it in here and then we're subree. stick it in here and then we're subree. stick it in here and then we're done. But okay, how do we flatten the done. But okay, how do we flatten the done. But okay, how do we flatten the left sub tree? It's a recursive left sub tree? It's a recursive left sub tree? It's a recursive definition, right? So, we're going to definition, right? So, we're going to definition, right? So, we're going to apply the exact same recursive algorithm apply the exact same recursive algorithm apply the exact same recursive algorithm here uh as we would on the root node. here uh as we would on the root node. here uh as we would on the root node. So, okay, in order to flatten this tree So, okay, in order to flatten this tree So, okay, in order to flatten this tree first, we have to process the first first, we have to process the first first, we have to process the first node. Okay, this it's a root node, so node. Okay, this it's a root node, so node. Okay, this it's a root node, so it's not going to change, right? it's not going to change, right? it's not going to change, right? Pre-order traversal, this node goes Pre-order traversal, this node goes Pre-order traversal, this node goes first. It's going to stay exactly where first. It's going to stay exactly where first. It's going to stay exactly where it is. Then, we're going to flatten the it is. Then, we're going to flatten the it is. Then, we're going to flatten the left subree. Uh it's already flattened. left subree. Uh it's already flattened. left subree. Uh it's already flattened. It's just a single node, right? So this It's just a single node, right? So this It's just a single node, right? So this node is going to go now that it's node is going to go now that it's node is going to go now that it's flattened. It's going to go it's going flattened. It's going to go it's going flattened. It's going to go it's going to be stuck in between here. The three to be stuck in between here. The three to be stuck in between here. The three is going to go here. And then the right is going to go here. And then the right is going to go here. And then the right sub tree here is also going to be sub tree here is also going to be sub tree here is also going to be flattened. It's already flattened. So no flattened. It's already flattened. So no flattened. It's already flattened. So no changes are going to be made here. So changes are going to be made here. So changes are going to be made here. So really we're going to get rid of this really we're going to get rid of this really we're going to get rid of this node and instead have a three uh over node and instead have a three uh over node and instead have a three uh over here. Right? So this is what the here. Right? So this is what the here. Right? So this is what the flattened is going to look like. Then flattened is going to look like. Then flattened is going to look like. Then once we're done with that, this is going once we're done with that, this is going once we're done with that, this is going to get stuck in between here. As you can to get stuck in between here. As you can to get stuck in between here. As you can see in the output, uh that's you know see in the output, uh that's you know see in the output, uh that's you know that's what happened. So all of that that's what happened. So all of that that's what happened. So all of that hopefully that logic that general hopefully that logic that general hopefully that logic that general recursive logic of this algorithm makes recursive logic of this algorithm makes recursive logic of this algorithm makes sense. It basically follows a pre-order sense. It basically follows a pre-order sense. It basically follows a pre-order traversal. Now the only challenge that traversal. Now the only challenge that traversal. Now the only challenge that we're going to have is when we do uh we're going to have is when we do uh we're going to have is when we do uh flatten the left sub tree right over flatten the left sub tree right over flatten the left sub tree right over here. You can see we flattened it and here. You can see we flattened it and here. You can see we flattened it and then we stick it in here. How are we then we stick it in here. How are we then we stick it in here. How are we going to stick that flattened sub tree going to stick that flattened sub tree going to stick that flattened sub tree or that linked list here? Well, of or that linked list here? Well, of or that linked list here? Well, of course the root node which over here you course the root node which over here you course the root node which over here you can see initially it's pointing, you can see initially it's pointing, you can see initially it's pointing, you know, at its right child, but we want to know, at its right child, but we want to know, at its right child, but we want to disconnect that pointer. We want it not disconnect that pointer. We want it not disconnect that pointer. We want it not to point at its right child anymore. to point at its right child anymore. to point at its right child anymore. Instead, we want it to point to its left Instead, we want it to point to its left Instead, we want it to point to its left child over here, right? Because we want child over here, right? Because we want child over here, right? Because we want to stick this in between. So, we're to stick this in between. So, we're to stick this in between. So, we're going to reassign the right pointer uh going to reassign the right pointer uh going to reassign the right pointer uh you know to be it's a little bit messy you know to be it's a little bit messy you know to be it's a little bit messy as I'm drawing it now, right? But, uh as I'm drawing it now, right? But, uh as I'm drawing it now, right? But, uh you know, cross this pointer out and you know, cross this pointer out and you know, cross this pointer out and then stick that right pointer to then stick that right pointer to then stick that right pointer to actually point here. And then we want to actually point here. And then we want to actually point here. And then we want to change the left pointer and have it change the left pointer and have it change the left pointer and have it actually point to null, right? Because actually point to null, right? Because actually point to null, right? Because the left pointer should always be null. the left pointer should always be null. the left pointer should always be null. So, that's what we're going to do to the So, that's what we're going to do to the So, that's what we're going to do to the root node. And so, the last thing we root node. And so, the last thing we root node. And so, the last thing we want to do is the end of the linked want to do is the end of the linked want to do is the end of the linked list, right? the end of the left uh sub list, right? the end of the left uh sub list, right? the end of the left uh sub tree, it should be pointing at this node tree, it should be pointing at this node tree, it should be pointing at this node over here, right? It should be pointing over here, right? It should be pointing over here, right? It should be pointing at the right child of the root node. So at the right child of the root node. So at the right child of the root node. So the only thing we're going to have to the only thing we're going to have to the only thing we're going to have to remember is to actually get as we're remember is to actually get as we're remember is to actually get as we're doing this algorithm recursively, we're doing this algorithm recursively, we're doing this algorithm recursively, we're going to make sure once we once we have going to make sure once we once we have going to make sure once we once we have flattened the entire left subree, we flattened the entire left subree, we flattened the entire left subree, we have to return a pointer to the last have to return a pointer to the last have to return a pointer to the last node or rather the tail of the linked node or rather the tail of the linked node or rather the tail of the linked list. If we have the tail of the linked list. If we have the tail of the linked list. If we have the tail of the linked list, then we can connect that pointer list, then we can connect that pointer list, then we can connect that pointer over to the right child of the root node over to the right child of the root node over to the right child of the root node which is what we want to do because in which is what we want to do because in which is what we want to do because in the output you can see right this uh you the output you can see right this uh you the output you can see right this uh you know this linked list the left child know this linked list the left child know this linked list the left child linked list has to be connected to this linked list has to be connected to this linked list has to be connected to this which is the right child linked list which is the right child linked list which is the right child linked list right this is the right subree the right right this is the right subree the right right this is the right subree the right flattened linked list. So in order to do flattened linked list. So in order to do flattened linked list. So in order to do that we have to make sure that we return that we have to make sure that we return that we have to make sure that we return the tail of the linked list so that we the tail of the linked list so that we the tail of the linked list so that we can actually connect these pointers. So can actually connect these pointers. So can actually connect these pointers. So that's the main idea of the algorithm. that's the main idea of the algorithm. that's the main idea of the algorithm. We are going to do it recursively We are going to do it recursively We are going to do it recursively because that's kind of the easiest way because that's kind of the easiest way because that's kind of the easiest way to logic through it. But you can do it to logic through it. But you can do it to logic through it. But you can do it iteratively as well using a stack to iteratively as well using a stack to iteratively as well using a stack to traverse uh the entire tree. But since traverse uh the entire tree. But since traverse uh the entire tree. But since we are traversing the entire tree uh the we are traversing the entire tree uh the we are traversing the entire tree uh the overall time complexity is going to be overall time complexity is going to be overall time complexity is going to be big O of N where n is the number of big O of N where n is the number of big O of N where n is the number of nodes. the memory complexity since we're nodes. the memory complexity since we're nodes. the memory complexity since we're doing it recursively, we're going to doing it recursively, we're going to doing it recursively, we're going to have a call stack for the memory. It's have a call stack for the memory. It's have a call stack for the memory. It's going to be the memory is going to be going to be the memory is going to be going to be the memory is going to be big O of H where H is the height of the big O of H where H is the height of the big O of H where H is the height of the tree uh you know worst case H ends up tree uh you know worst case H ends up tree uh you know worst case H ends up being N. But yeah, so that's the time being N. But yeah, so that's the time being N. But yeah, so that's the time XD. Now we can get into the code. Okay, XD. Now we can get into the code. Okay, XD. Now we can get into the code. Okay, now let's get into the code. So they do now let's get into the code. So they do now let's get into the code. So they do say that this function actually doesn't say that this function actually doesn't say that this function actually doesn't need to return anything. All we need to need to return anything. All we need to need to return anything. All we need to do is actually just modify the input do is actually just modify the input do is actually just modify the input tree that we're given. So we'll be given tree that we're given. So we'll be given tree that we're given. So we'll be given a a tree node. It could be null, it a a tree node. It could be null, it a a tree node. It could be null, it could not be null. We don't have to could not be null. We don't have to could not be null. We don't have to return anything. Uh, but I'm going to return anything. Uh, but I'm going to return anything. Uh, but I'm going to actually inside of this function define actually inside of this function define actually inside of this function define another recursive function called DFS. another recursive function called DFS. another recursive function called DFS. We'll be doing the same thing with this We'll be doing the same thing with this We'll be doing the same thing with this function. We'll be passing in the node. function. We'll be passing in the node. function. We'll be passing in the node. So, this DFS is what's going to flatten So, this DFS is what's going to flatten So, this DFS is what's going to flatten uh the tree, flatten the root tree and uh the tree, flatten the root tree and uh the tree, flatten the root tree and return the list tail, right? Because we return the list tail, right? Because we return the list tail, right? Because we do want it to return something. That's do want it to return something. That's do want it to return something. That's the main reason I'm defining another the main reason I'm defining another the main reason I'm defining another function rather than just using this function rather than just using this function rather than just using this root flatten function because this fun root flatten function because this fun root flatten function because this fun function is not supposed to return function is not supposed to return function is not supposed to return anything. But here we do want to return anything. But here we do want to return anything. But here we do want to return something because we do need to return something because we do need to return something because we do need to return the tail values. As always with tree the tail values. As always with tree the tail values. As always with tree traversals, if the input is null, so traversals, if the input is null, so traversals, if the input is null, so meaning if we're given an empty tree or meaning if we're given an empty tree or meaning if we're given an empty tree or a null node, then we can just return a null node, then we can just return a null node, then we can just return none. Uh reason we're returning none is none. Uh reason we're returning none is none. Uh reason we're returning none is because can't flatten an empty tree. So because can't flatten an empty tree. So because can't flatten an empty tree. So the tail of the empty tree is just going the tail of the empty tree is just going the tail of the empty tree is just going to be null. Uh now is actually getting to be null. Uh now is actually getting to be null. Uh now is actually getting into the recursive case. And you know into the recursive case. And you know into the recursive case. And you know before we even finish the function I before we even finish the function I before we even finish the function I always just write the recursive case and always just write the recursive case and always just write the recursive case and just assume that it's going to work. So just assume that it's going to work. So just assume that it's going to work. So when we run DFS of course we want to run when we run DFS of course we want to run when we run DFS of course we want to run DFS or rather our flatten algorithm on DFS or rather our flatten algorithm on DFS or rather our flatten algorithm on the left subree first and then we want the left subree first and then we want the left subree first and then we want to run it on our right subree. So assume to run it on our right subree. So assume to run it on our right subree. So assume that this DFS call is going to flatten that this DFS call is going to flatten that this DFS call is going to flatten the sub trees. What is it going to the sub trees. What is it going to the sub trees. What is it going to return? It's going to return the tail, return? It's going to return the tail, return? It's going to return the tail, right? So if we flatten the left subree right? So if we flatten the left subree right? So if we flatten the left subree then we're going to return the left then we're going to return the left then we're going to return the left tail. So let's assign that. And if we tail. So let's assign that. And if we tail. So let's assign that. And if we flatten the right sub tree we're going flatten the right sub tree we're going flatten the right sub tree we're going to return the right tail. Now last thing to return the right tail. Now last thing to return the right tail. Now last thing we need to do is actually connect our uh we need to do is actually connect our uh we need to do is actually connect our uh half you know our linked lists. Right? half you know our linked lists. Right? half you know our linked lists. Right? So we're at the we're at a certain node. So we're at the we're at a certain node. So we're at the we're at a certain node. We're at the root node. Right? We have a We're at the root node. Right? We have a We're at the root node. Right? We have a left uh linked list that's been left uh linked list that's been left uh linked list that's been flattened and a right linked list that's flattened and a right linked list that's flattened and a right linked list that's been flattened. And remember we want to been flattened. And remember we want to been flattened. And remember we want to connect them. Now only edge case you connect them. Now only edge case you connect them. Now only edge case you have to remember is what if one of these have to remember is what if one of these have to remember is what if one of these lists is empty. What's going to happen lists is empty. What's going to happen lists is empty. What's going to happen if both of them is empty then we don't if both of them is empty then we don't if both of them is empty then we don't need to do anything right? If the right need to do anything right? If the right need to do anything right? If the right list is empty we still need to take the list is empty we still need to take the list is empty we still need to take the left list and then you know move it over left list and then you know move it over left list and then you know move it over to the right side. If the left side is to the right side. If the left side is to the right side. If the left side is empty but the right side is not empty we empty but the right side is not empty we empty but the right side is not empty we have flattened the right side but we have flattened the right side but we have flattened the right side but we don't have to do anything because it's don't have to do anything because it's don't have to do anything because it's already on the right side of the root. already on the right side of the root. already on the right side of the root. Right? and the left is already null. So Right? and the left is already null. So Right? and the left is already null. So we don't have to do anything. So the we don't have to do anything. So the we don't have to do anything. So the only case where we are going to do a uh only case where we are going to do a uh only case where we are going to do a uh insert operation is if the left tail is insert operation is if the left tail is insert operation is if the left tail is nonnull, right? That's the only case nonnull, right? That's the only case nonnull, right? That's the only case where we actually have to do the insert. where we actually have to do the insert. where we actually have to do the insert. Now this pointer manipulation can get a Now this pointer manipulation can get a Now this pointer manipulation can get a little bit abstract. So feel free to little bit abstract. So feel free to little bit abstract. So feel free to draw out a picture if you want, but draw out a picture if you want, but draw out a picture if you want, but we're basically going to be following we're basically going to be following we're basically going to be following what I did in the drawing. So remember what I did in the drawing. So remember what I did in the drawing. So remember we have a left tail and we want the next we have a left tail and we want the next we have a left tail and we want the next pointer of that left tail to be assigned pointer of that left tail to be assigned pointer of that left tail to be assigned to the current right child of the root. to the current right child of the root. to the current right child of the root. Right? So root.right. Right? So root.right. Right? So root.right. So this is basically uh inserting you So this is basically uh inserting you So this is basically uh inserting you know attaching the left uh linked list know attaching the left uh linked list know attaching the left uh linked list attaching it to the right linked list attaching it to the right linked list attaching it to the right linked list and we also have to make sure that the and we also have to make sure that the and we also have to make sure that the root is also attached to the left linked root is also attached to the left linked root is also attached to the left linked list. So we have to say root. Or root. list. So we have to say root. Or root. list. So we have to say root. Or root. Is going to be set to uh root. Is going to be set to uh root. Is going to be set to uh root. Right? Because this is the tail of the Right? Because this is the tail of the Right? Because this is the tail of the linked list, right? But we want the linked list, right? But we want the linked list, right? But we want the roots right pointer to be at the roots right pointer to be at the roots right pointer to be at the beginning of the left length list. And beginning of the left length list. And beginning of the left length list. And what's going to be the beginning of the what's going to be the beginning of the what's going to be the beginning of the left length list? It's just going to be left length list? It's just going to be left length list? It's just going to be the left child itself. uh feel free to the left child itself. uh feel free to the left child itself. uh feel free to refer back to the drawing or you know refer back to the drawing or you know refer back to the drawing or you know draw it out yourself if you need to for draw it out yourself if you need to for draw it out yourself if you need to for this. Uh and remember the last thing we this. Uh and remember the last thing we this. Uh and remember the last thing we need to do is the root we want to make need to do is the root we want to make need to do is the root we want to make sure that it's left pointer is set to sure that it's left pointer is set to sure that it's left pointer is set to null. Uh right so we're going to do that null. Uh right so we're going to do that null. Uh right so we're going to do that last obviously we're going to say root. last obviously we're going to say root. last obviously we're going to say root. null because you know we have to do it null because you know we have to do it null because you know we have to do it last because we we are using the root.'s last because we we are using the root.'s last because we we are using the root.'s 's original value in this statement up 's original value in this statement up 's original value in this statement up above. Right? And the reason why this above. Right? And the reason why this above. Right? And the reason why this line goes second is because we're line goes second is because we're line goes second is because we're reassigning root. And we are actually reassigning root. And we are actually reassigning root. And we are actually using root.right in the line up above. using root.right in the line up above. using root.right in the line up above. So this order that I wrote these three So this order that I wrote these three So this order that I wrote these three lines of code is not random. We had to lines of code is not random. We had to lines of code is not random. We had to do it this way because we had to use the do it this way because we had to use the do it this way because we had to use the original values of the pointers before original values of the pointers before original values of the pointers before we ended up changing them. But this is we ended up changing them. But this is we ended up changing them. But this is basically it. This is the entire insert basically it. This is the entire insert basically it. This is the entire insert operation and then setting the left to operation and then setting the left to operation and then setting the left to null. And we're only going to be doing null. And we're only going to be doing null. And we're only going to be doing that if the left uh link the left tree that if the left uh link the left tree that if the left uh link the left tree is non-null, right? And instead of even is non-null, right? And instead of even is non-null, right? And instead of even using left.tail, we could even just say using left.tail, we could even just say using left.tail, we could even just say root. root. root. You know, if this makes more sense. You know, if this makes more sense. You know, if this makes more sense. Either one is fine, I believe. Okay. And Either one is fine, I believe. Okay. And Either one is fine, I believe. Okay. And remember the last thing. Remember this remember the last thing. Remember this remember the last thing. Remember this DFS is supposed to flatten and it's DFS is supposed to flatten and it's DFS is supposed to flatten and it's supposed to return the list of the tail supposed to return the list of the tail supposed to return the list of the tail or you know the the tail of the list. So or you know the the tail of the list. So or you know the the tail of the list. So what is that going to be? Isn't it true what is that going to be? Isn't it true what is that going to be? Isn't it true that the right tail, you know, the right that the right tail, you know, the right that the right tail, you know, the right subre's tail is going to be the tail of subre's tail is going to be the tail of subre's tail is going to be the tail of the entire linked list or the entire the entire linked list or the entire the entire linked list or the entire tree? Like isn't that true? That makes tree? Like isn't that true? That makes tree? Like isn't that true? That makes sense, right? The the right tree's tail sense, right? The the right tree's tail sense, right? The the right tree's tail is going to be the entire tail. But what is going to be the entire tail. But what is going to be the entire tail. But what if the right tail is null? What if the if the right tail is null? What if the if the right tail is null? What if the right subree was empty? Then what's the right subree was empty? Then what's the right subree was empty? Then what's the tail going to be? Okay, in that case, tail going to be? Okay, in that case, tail going to be? Okay, in that case, the tail is going to be the left tail, the tail is going to be the left tail, the tail is going to be the left tail, right? But what if the left the right right? But what if the left the right right? But what if the left the right subree and the left subree were empty? subree and the left subree were empty? subree and the left subree were empty? So you know these tails happen to be So you know these tails happen to be So you know these tails happen to be null. In that case the tail is going to null. In that case the tail is going to null. In that case the tail is going to end up being whatever the root is, end up being whatever the root is, end up being whatever the root is, right? Because the root is the only right? Because the root is the only right? Because the root is the only node. It doesn't have any left or right node. It doesn't have any left or right node. It doesn't have any left or right sub trees. So this is the order. If one sub trees. So this is the order. If one sub trees. So this is the order. If one of if this is null, then we return this. of if this is null, then we return this. of if this is null, then we return this. If this is null, then we return this. If this is null, then we return this. If this is null, then we return this. You know, you could write some if You know, you could write some if You know, you could write some if statements uh depending on what language statements uh depending on what language statements uh depending on what language you're using. But at least in Python, a you're using. But at least in Python, a you're using. But at least in Python, a little easy and neat way to write this little easy and neat way to write this little easy and neat way to write this code out is to do with boolean. So, uh code out is to do with boolean. So, uh code out is to do with boolean. So, uh you know, just put an or in between each you know, just put an or in between each you know, just put an or in between each of these. And the reason this works is of these. And the reason this works is of these. And the reason this works is because the way Python evaluates it is because the way Python evaluates it is because the way Python evaluates it is if this ends up being non-null, then if this ends up being non-null, then if this ends up being non-null, then last will be assigned to the right tail. last will be assigned to the right tail. last will be assigned to the right tail. If it is null, then it'll look at the If it is null, then it'll look at the If it is null, then it'll look at the next value and say, okay, is this null? next value and say, okay, is this null? next value and say, okay, is this null? If it's nonnull, then this is what's If it's nonnull, then this is what's If it's nonnull, then this is what's going to be assigned to last. If both of going to be assigned to last. If both of going to be assigned to last. If both of these are null, then this one will these are null, then this one will these are null, then this one will definitely be nonnull. U and this one definitely be nonnull. U and this one definitely be nonnull. U and this one will be assigned to last. So, and then will be assigned to last. So, and then will be assigned to last. So, and then we can just return last. So, it's, you we can just return last. So, it's, you we can just return last. So, it's, you know, kind of an intuitive way for me at know, kind of an intuitive way for me at know, kind of an intuitive way for me at least and a concise way to write this least and a concise way to write this least and a concise way to write this out. So, that's how I'm going to do it. out. So, that's how I'm going to do it. out. So, that's how I'm going to do it. You could do with conditionals if you You could do with conditionals if you You could do with conditionals if you want. Uh, and then all we really need to want. Uh, and then all we really need to want. Uh, and then all we really need to do is call the the flatten function, the do is call the the flatten function, the do is call the the flatten function, the DFS function, passing in the root node. DFS function, passing in the root node. DFS function, passing in the root node. We don't have to return anything because We don't have to return anything because We don't have to return anything because remember our root function flatten remember our root function flatten remember our root function flatten doesn't require us to return anything. doesn't require us to return anything. doesn't require us to return anything. So just calling this function is good So just calling this function is good So just calling this function is good enough. Okay. And actually just caught a enough. Okay. And actually just caught a enough. Okay. And actually just caught a quick typo. So in this line, for some quick typo. So in this line, for some quick typo. So in this line, for some reason, I wrote left tail.next when we reason, I wrote left tail.next when we reason, I wrote left tail.next when we actually want the right pointer of left actually want the right pointer of left actually want the right pointer of left tail, right? Because we're actually tail, right? Because we're actually tail, right? Because we're actually using the right pointers. So sorry about using the right pointers. So sorry about using the right pointers. So sorry about that. I hope that you caught it and it that. I hope that you caught it and it that. I hope that you caught it and it wasn't too confusing, but otherwise, wasn't too confusing, but otherwise, wasn't too confusing, but otherwise, let's run the code. And it does work. As let's run the code. And it does work. As let's run the code. And it does work. As you can see on the left side, it is a you can see on the left side, it is a you can see on the left side, it is a linear time algorithm. It looks like the linear time algorithm. It looks like the linear time algorithm. It looks like the time complexity isn't super efficient time complexity isn't super efficient time complexity isn't super efficient for whatever reason, but I don't pay too for whatever reason, but I don't pay too for whatever reason, but I don't pay too much attention to that. So, I hope that much attention to that. So, I hope that much attention to that. So, I hope that this was helpful. If it was, please like this was helpful. If it was, please like this was helpful. If it was, please like and subscribe. It supports the channel a and subscribe. It supports the channel a and subscribe. It supports the channel a lot. Consider checking out my Patreon lot. Consider checking out my Patreon lot. Consider checking out my Patreon where you can further support the where you can further support the where you can further support the channel if you'd like. And hopefully, channel if you'd like. And hopefully, channel if you'd like. And hopefully, I'll see you pretty soon. Thanks for I'll see you pretty soon. Thanks for I'll see you pretty soon. Thanks for watching.",
+  "segments": [
+    {
+      "start": 1.91,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's"
+    },
+    {
+      "start": 1.92,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's write some more neat code today. So"
+    },
+    {
+      "start": 3.75,
+      "duration": 0,
+      "text": "write some more neat code today. So"
+    },
+    {
+      "start": 3.76,
+      "duration": 0,
+      "text": "write some more neat code today. So today, let's solve the problem flatten"
+    },
+    {
+      "start": 6.15,
+      "duration": 0,
+      "text": "today, let's solve the problem flatten"
+    },
+    {
+      "start": 6.16,
+      "duration": 0,
+      "text": "today, let's solve the problem flatten binary tree into a linked list. We are"
+    },
+    {
+      "start": 9.91,
+      "duration": 0,
+      "text": "binary tree into a linked list. We are"
+    },
+    {
+      "start": 9.92,
+      "duration": 0,
+      "text": "binary tree into a linked list. We are given the root of a binary tree and we"
+    },
+    {
+      "start": 12.87,
+      "duration": 0,
+      "text": "given the root of a binary tree and we"
+    },
+    {
+      "start": 12.88,
+      "duration": 0,
+      "text": "given the root of a binary tree and we want to flatten it so that it turns into"
+    },
+    {
+      "start": 15.589,
+      "duration": 0,
+      "text": "want to flatten it so that it turns into"
+    },
+    {
+      "start": 15.599,
+      "duration": 0,
+      "text": "want to flatten it so that it turns into a linked list, not necessarily a true"
+    },
+    {
+      "start": 18.87,
+      "duration": 0,
+      "text": "a linked list, not necessarily a true"
+    },
+    {
+      "start": 18.88,
+      "duration": 0,
+      "text": "a linked list, not necessarily a true linked list because you know this data"
+    },
+    {
+      "start": 22.07,
+      "duration": 0,
+      "text": "linked list because you know this data"
+    },
+    {
+      "start": 22.08,
+      "duration": 0,
+      "text": "linked list because you know this data structure obviously is made up of tree"
+    },
+    {
+      "start": 24.31,
+      "duration": 0,
+      "text": "structure obviously is made up of tree"
+    },
+    {
+      "start": 24.32,
+      "duration": 0,
+      "text": "structure obviously is made up of tree nodes, binary tree nodes where each node"
+    },
+    {
+      "start": 26.71,
+      "duration": 0,
+      "text": "nodes, binary tree nodes where each node"
+    },
+    {
+      "start": 26.72,
+      "duration": 0,
+      "text": "nodes, binary tree nodes where each node has two pointers, a left pointer and a"
+    },
+    {
+      "start": 28.63,
+      "duration": 0,
+      "text": "has two pointers, a left pointer and a"
+    },
+    {
+      "start": 28.64,
+      "duration": 0,
+      "text": "has two pointers, a left pointer and a right pointer. But they want us to"
+    },
+    {
+      "start": 30.47,
+      "duration": 0,
+      "text": "right pointer. But they want us to"
+    },
+    {
+      "start": 30.48,
+      "duration": 0,
+      "text": "right pointer. But they want us to condense it into a linked list where"
+    },
+    {
+      "start": 32.709,
+      "duration": 0,
+      "text": "condense it into a linked list where"
+    },
+    {
+      "start": 32.719,
+      "duration": 0,
+      "text": "condense it into a linked list where we're not really making use of the left"
+    },
+    {
+      "start": 35.19,
+      "duration": 0,
+      "text": "we're not really making use of the left"
+    },
+    {
+      "start": 35.2,
+      "duration": 0,
+      "text": "we're not really making use of the left pointer, right? For each left pointer of"
+    },
+    {
+      "start": 37.51,
+      "duration": 0,
+      "text": "pointer, right? For each left pointer of"
+    },
+    {
+      "start": 37.52,
+      "duration": 0,
+      "text": "pointer, right? For each left pointer of each node, it's just pointing at null."
+    },
+    {
+      "start": 39.99,
+      "duration": 0,
+      "text": "each node, it's just pointing at null."
+    },
+    {
+      "start": 40.0,
+      "duration": 0,
+      "text": "each node, it's just pointing at null. The right pointer is what we're actually"
+    },
+    {
+      "start": 41.51,
+      "duration": 0,
+      "text": "The right pointer is what we're actually"
+    },
+    {
+      "start": 41.52,
+      "duration": 0,
+      "text": "The right pointer is what we're actually going to be using, which is going to"
+    },
+    {
+      "start": 42.869,
+      "duration": 0,
+      "text": "going to be using, which is going to"
+    },
+    {
+      "start": 42.879,
+      "duration": 0,
+      "text": "going to be using, which is going to assemble all of these nodes into a"
+    },
+    {
+      "start": 45.67,
+      "duration": 0,
+      "text": "assemble all of these nodes into a"
+    },
+    {
+      "start": 45.68,
+      "duration": 0,
+      "text": "assemble all of these nodes into a linked list. So, this isn't too uh"
+    },
+    {
+      "start": 48.63,
+      "duration": 0,
+      "text": "linked list. So, this isn't too uh"
+    },
+    {
+      "start": 48.64,
+      "duration": 0,
+      "text": "linked list. So, this isn't too uh difficult to do, but there is a catch."
+    },
+    {
+      "start": 52.069,
+      "duration": 0,
+      "text": "difficult to do, but there is a catch."
+    },
+    {
+      "start": 52.079,
+      "duration": 0,
+      "text": "difficult to do, but there is a catch. The ordering of the linked list should"
+    },
+    {
+      "start": 54.63,
+      "duration": 0,
+      "text": "The ordering of the linked list should"
+    },
+    {
+      "start": 54.64,
+      "duration": 0,
+      "text": "The ordering of the linked list should be the same as the pre-order traversal"
+    },
+    {
+      "start": 58.15,
+      "duration": 0,
+      "text": "be the same as the pre-order traversal"
+    },
+    {
+      "start": 58.16,
+      "duration": 0,
+      "text": "be the same as the pre-order traversal of the binary tree. Now, this isn't as"
+    },
+    {
+      "start": 61.75,
+      "duration": 0,
+      "text": "of the binary tree. Now, this isn't as"
+    },
+    {
+      "start": 61.76,
+      "duration": 0,
+      "text": "of the binary tree. Now, this isn't as bad as it sounds. This is actually going"
+    },
+    {
+      "start": 63.51,
+      "duration": 0,
+      "text": "bad as it sounds. This is actually going"
+    },
+    {
+      "start": 63.52,
+      "duration": 0,
+      "text": "bad as it sounds. This is actually going to make things really easy for us. And"
+    },
+    {
+      "start": 65.83,
+      "duration": 0,
+      "text": "to make things really easy for us. And"
+    },
+    {
+      "start": 65.84,
+      "duration": 0,
+      "text": "to make things really easy for us. And let me tell you why. We know that a"
+    },
+    {
+      "start": 68.07,
+      "duration": 0,
+      "text": "let me tell you why. We know that a"
+    },
+    {
+      "start": 68.08,
+      "duration": 0,
+      "text": "let me tell you why. We know that a binary tree like this one is, you know,"
+    },
+    {
+      "start": 70.63,
+      "duration": 0,
+      "text": "binary tree like this one is, you know,"
+    },
+    {
+      "start": 70.64,
+      "duration": 0,
+      "text": "binary tree like this one is, you know, a recursive definition, right? A node, a"
+    },
+    {
+      "start": 73.35,
+      "duration": 0,
+      "text": "a recursive definition, right? A node, a"
+    },
+    {
+      "start": 73.36,
+      "duration": 0,
+      "text": "a recursive definition, right? A node, a node, a root node like this one could"
+    },
+    {
+      "start": 74.95,
+      "duration": 0,
+      "text": "node, a root node like this one could"
+    },
+    {
+      "start": 74.96000000000001,
+      "duration": 0,
+      "text": "node, a root node like this one could have children. And then its children are"
+    },
+    {
+      "start": 77.749,
+      "duration": 0,
+      "text": "have children. And then its children are"
+    },
+    {
+      "start": 77.759,
+      "duration": 0,
+      "text": "have children. And then its children are basically also trees themselves, right?"
+    },
+    {
+      "start": 80.149,
+      "duration": 0,
+      "text": "basically also trees themselves, right?"
+    },
+    {
+      "start": 80.15899999999999,
+      "duration": 0,
+      "text": "basically also trees themselves, right? This is a subtree. the left subree and"
+    },
+    {
+      "start": 82.789,
+      "duration": 0,
+      "text": "This is a subtree. the left subree and"
+    },
+    {
+      "start": 82.799,
+      "duration": 0,
+      "text": "This is a subtree. the left subree and this is the right subree. When they say"
+    },
+    {
+      "start": 86.07,
+      "duration": 0,
+      "text": "this is the right subree. When they say"
+    },
+    {
+      "start": 86.08,
+      "duration": 0,
+      "text": "this is the right subree. When they say it needs to be the same as the pre-order"
+    },
+    {
+      "start": 88.63,
+      "duration": 0,
+      "text": "it needs to be the same as the pre-order"
+    },
+    {
+      "start": 88.64,
+      "duration": 0,
+      "text": "it needs to be the same as the pre-order traversal, the linked list needs to be"
+    },
+    {
+      "start": 90.39,
+      "duration": 0,
+      "text": "traversal, the linked list needs to be"
+    },
+    {
+      "start": 90.4,
+      "duration": 0,
+      "text": "traversal, the linked list needs to be the same as the pre-order traversal,"
+    },
+    {
+      "start": 92.149,
+      "duration": 0,
+      "text": "the same as the pre-order traversal,"
+    },
+    {
+      "start": 92.15899999999999,
+      "duration": 0,
+      "text": "the same as the pre-order traversal, what they mean is if we want to flatten"
+    },
+    {
+      "start": 94.63,
+      "duration": 0,
+      "text": "what they mean is if we want to flatten"
+    },
+    {
+      "start": 94.64,
+      "duration": 0,
+      "text": "what they mean is if we want to flatten this entire tree, the root node is going"
+    },
+    {
+      "start": 97.35,
+      "duration": 0,
+      "text": "this entire tree, the root node is going"
+    },
+    {
+      "start": 97.36,
+      "duration": 0,
+      "text": "this entire tree, the root node is going to go first, right? Because pre-order"
+    },
+    {
+      "start": 99.35,
+      "duration": 0,
+      "text": "to go first, right? Because pre-order"
+    },
+    {
+      "start": 99.36,
+      "duration": 0,
+      "text": "to go first, right? Because pre-order traversal uh processes the root node"
+    },
+    {
+      "start": 101.99000000000001,
+      "duration": 0,
+      "text": "traversal uh processes the root node"
+    },
+    {
+      "start": 102.0,
+      "duration": 0,
+      "text": "traversal uh processes the root node first. So, good thing is we don't have"
+    },
+    {
+      "start": 103.429,
+      "duration": 0,
+      "text": "first. So, good thing is we don't have"
+    },
+    {
+      "start": 103.439,
+      "duration": 0,
+      "text": "first. So, good thing is we don't have to make any changes to the root node."
+    },
+    {
+      "start": 105.749,
+      "duration": 0,
+      "text": "to make any changes to the root node."
+    },
+    {
+      "start": 105.759,
+      "duration": 0,
+      "text": "to make any changes to the root node. Then uh you know what is going to come"
+    },
+    {
+      "start": 108.149,
+      "duration": 0,
+      "text": "Then uh you know what is going to come"
+    },
+    {
+      "start": 108.15899999999999,
+      "duration": 0,
+      "text": "Then uh you know what is going to come next uh in our linked list to the right"
+    },
+    {
+      "start": 111.10900000000001,
+      "duration": 0,
+      "text": "next uh in our linked list to the right"
+    },
+    {
+      "start": 111.119,
+      "duration": 0,
+      "text": "next uh in our linked list to the right we want to do the pre-order traversal"
+    },
+    {
+      "start": 113.27000000000001,
+      "duration": 0,
+      "text": "we want to do the pre-order traversal"
+    },
+    {
+      "start": 113.28,
+      "duration": 0,
+      "text": "we want to do the pre-order traversal right so we want to process the entire"
+    },
+    {
+      "start": 115.59,
+      "duration": 0,
+      "text": "right so we want to process the entire"
+    },
+    {
+      "start": 115.6,
+      "duration": 0,
+      "text": "right so we want to process the entire left subree meaning we want to flatten"
+    },
+    {
+      "start": 119.35,
+      "duration": 0,
+      "text": "left subree meaning we want to flatten"
+    },
+    {
+      "start": 119.36,
+      "duration": 0,
+      "text": "left subree meaning we want to flatten the entire left subree uh first right we"
+    },
+    {
+      "start": 123.429,
+      "duration": 0,
+      "text": "the entire left subree uh first right we"
+    },
+    {
+      "start": 123.439,
+      "duration": 0,
+      "text": "the entire left subree uh first right we want to flatten this entire right subree"
+    },
+    {
+      "start": 125.67,
+      "duration": 0,
+      "text": "want to flatten this entire right subree"
+    },
+    {
+      "start": 125.68,
+      "duration": 0,
+      "text": "want to flatten this entire right subree and then stick it right in the middle"
+    },
+    {
+      "start": 128.55,
+      "duration": 0,
+      "text": "and then stick it right in the middle"
+    },
+    {
+      "start": 128.56,
+      "duration": 0,
+      "text": "and then stick it right in the middle over here right in between the root node"
+    },
+    {
+      "start": 131.35,
+      "duration": 0,
+      "text": "over here right in between the root node"
+    },
+    {
+      "start": 131.36,
+      "duration": 0,
+      "text": "over here right in between the root node and in between the right child. So once"
+    },
+    {
+      "start": 134.47,
+      "duration": 0,
+      "text": "and in between the right child. So once"
+    },
+    {
+      "start": 134.48,
+      "duration": 0,
+      "text": "and in between the right child. So once we flatten this thing, it's going to go"
+    },
+    {
+      "start": 136.949,
+      "duration": 0,
+      "text": "we flatten this thing, it's going to go"
+    },
+    {
+      "start": 136.959,
+      "duration": 0,
+      "text": "we flatten this thing, it's going to go in between and then uh pre-order"
+    },
+    {
+      "start": 139.75,
+      "duration": 0,
+      "text": "in between and then uh pre-order"
+    },
+    {
+      "start": 139.76,
+      "duration": 0,
+      "text": "in between and then uh pre-order traversal then will process the entire"
+    },
+    {
+      "start": 141.99,
+      "duration": 0,
+      "text": "traversal then will process the entire"
+    },
+    {
+      "start": 142.0,
+      "duration": 0,
+      "text": "traversal then will process the entire right subree. So then basically we want"
+    },
+    {
+      "start": 144.22899999999998,
+      "duration": 0,
+      "text": "right subree. So then basically we want"
+    },
+    {
+      "start": 144.239,
+      "duration": 0,
+      "text": "right subree. So then basically we want to flatten the entire right subree. In"
+    },
+    {
+      "start": 148.47,
+      "duration": 0,
+      "text": "to flatten the entire right subree. In"
+    },
+    {
+      "start": 148.48,
+      "duration": 0,
+      "text": "to flatten the entire right subree. In this case the entire right right subree"
+    },
+    {
+      "start": 150.55,
+      "duration": 0,
+      "text": "this case the entire right right subree"
+    },
+    {
+      "start": 150.56,
+      "duration": 0,
+      "text": "this case the entire right right subree is already flattened, right? It's made"
+    },
+    {
+      "start": 152.39,
+      "duration": 0,
+      "text": "is already flattened, right? It's made"
+    },
+    {
+      "start": 152.4,
+      "duration": 0,
+      "text": "is already flattened, right? It's made up of two nodes and it's already"
+    },
+    {
+      "start": 154.309,
+      "duration": 0,
+      "text": "up of two nodes and it's already"
+    },
+    {
+      "start": 154.31900000000002,
+      "duration": 0,
+      "text": "up of two nodes and it's already flattened because there's no left child"
+    },
+    {
+      "start": 155.91,
+      "duration": 0,
+      "text": "flattened because there's no left child"
+    },
+    {
+      "start": 155.92000000000002,
+      "duration": 0,
+      "text": "flattened because there's no left child for any of the nodes here. So it's"
+    },
+    {
+      "start": 158.63,
+      "duration": 0,
+      "text": "for any of the nodes here. So it's"
+    },
+    {
+      "start": 158.64,
+      "duration": 0,
+      "text": "for any of the nodes here. So it's already flattened. So really in this"
+    },
+    {
+      "start": 160.47,
+      "duration": 0,
+      "text": "already flattened. So really in this"
+    },
+    {
+      "start": 160.48,
+      "duration": 0,
+      "text": "already flattened. So really in this case our job is to flatten the left"
+    },
+    {
+      "start": 162.07,
+      "duration": 0,
+      "text": "case our job is to flatten the left"
+    },
+    {
+      "start": 162.07999999999998,
+      "duration": 0,
+      "text": "case our job is to flatten the left subree. stick it in here and then we're"
+    },
+    {
+      "start": 165.03,
+      "duration": 0,
+      "text": "subree. stick it in here and then we're"
+    },
+    {
+      "start": 165.04,
+      "duration": 0,
+      "text": "subree. stick it in here and then we're done. But okay, how do we flatten the"
+    },
+    {
+      "start": 167.67000000000002,
+      "duration": 0,
+      "text": "done. But okay, how do we flatten the"
+    },
+    {
+      "start": 167.68,
+      "duration": 0,
+      "text": "done. But okay, how do we flatten the left sub tree? It's a recursive"
+    },
+    {
+      "start": 169.19,
+      "duration": 0,
+      "text": "left sub tree? It's a recursive"
+    },
+    {
+      "start": 169.2,
+      "duration": 0,
+      "text": "left sub tree? It's a recursive definition, right? So, we're going to"
+    },
+    {
+      "start": 170.63,
+      "duration": 0,
+      "text": "definition, right? So, we're going to"
+    },
+    {
+      "start": 170.64,
+      "duration": 0,
+      "text": "definition, right? So, we're going to apply the exact same recursive algorithm"
+    },
+    {
+      "start": 172.79,
+      "duration": 0,
+      "text": "apply the exact same recursive algorithm"
+    },
+    {
+      "start": 172.8,
+      "duration": 0,
+      "text": "apply the exact same recursive algorithm here uh as we would on the root node."
+    },
+    {
+      "start": 175.50900000000001,
+      "duration": 0,
+      "text": "here uh as we would on the root node."
+    },
+    {
+      "start": 175.519,
+      "duration": 0,
+      "text": "here uh as we would on the root node. So, okay, in order to flatten this tree"
+    },
+    {
+      "start": 177.67000000000002,
+      "duration": 0,
+      "text": "So, okay, in order to flatten this tree"
+    },
+    {
+      "start": 177.68,
+      "duration": 0,
+      "text": "So, okay, in order to flatten this tree first, we have to process the first"
+    },
+    {
+      "start": 179.19,
+      "duration": 0,
+      "text": "first, we have to process the first"
+    },
+    {
+      "start": 179.2,
+      "duration": 0,
+      "text": "first, we have to process the first node. Okay, this it's a root node, so"
+    },
+    {
+      "start": 181.27,
+      "duration": 0,
+      "text": "node. Okay, this it's a root node, so"
+    },
+    {
+      "start": 181.28,
+      "duration": 0,
+      "text": "node. Okay, this it's a root node, so it's not going to change, right?"
+    },
+    {
+      "start": 182.869,
+      "duration": 0,
+      "text": "it's not going to change, right?"
+    },
+    {
+      "start": 182.879,
+      "duration": 0,
+      "text": "it's not going to change, right? Pre-order traversal, this node goes"
+    },
+    {
+      "start": 184.949,
+      "duration": 0,
+      "text": "Pre-order traversal, this node goes"
+    },
+    {
+      "start": 184.959,
+      "duration": 0,
+      "text": "Pre-order traversal, this node goes first. It's going to stay exactly where"
+    },
+    {
+      "start": 186.71,
+      "duration": 0,
+      "text": "first. It's going to stay exactly where"
+    },
+    {
+      "start": 186.72,
+      "duration": 0,
+      "text": "first. It's going to stay exactly where it is. Then, we're going to flatten the"
+    },
+    {
+      "start": 188.309,
+      "duration": 0,
+      "text": "it is. Then, we're going to flatten the"
+    },
+    {
+      "start": 188.319,
+      "duration": 0,
+      "text": "it is. Then, we're going to flatten the left subree. Uh it's already flattened."
+    },
+    {
+      "start": 190.79,
+      "duration": 0,
+      "text": "left subree. Uh it's already flattened."
+    },
+    {
+      "start": 190.8,
+      "duration": 0,
+      "text": "left subree. Uh it's already flattened. It's just a single node, right? So this"
+    },
+    {
+      "start": 192.71,
+      "duration": 0,
+      "text": "It's just a single node, right? So this"
+    },
+    {
+      "start": 192.72,
+      "duration": 0,
+      "text": "It's just a single node, right? So this node is going to go now that it's"
+    },
+    {
+      "start": 194.55,
+      "duration": 0,
+      "text": "node is going to go now that it's"
+    },
+    {
+      "start": 194.56,
+      "duration": 0,
+      "text": "node is going to go now that it's flattened. It's going to go it's going"
+    },
+    {
+      "start": 195.91,
+      "duration": 0,
+      "text": "flattened. It's going to go it's going"
+    },
+    {
+      "start": 195.92,
+      "duration": 0,
+      "text": "flattened. It's going to go it's going to be stuck in between here. The three"
+    },
+    {
+      "start": 198.39,
+      "duration": 0,
+      "text": "to be stuck in between here. The three"
+    },
+    {
+      "start": 198.4,
+      "duration": 0,
+      "text": "to be stuck in between here. The three is going to go here. And then the right"
+    },
+    {
+      "start": 202.869,
+      "duration": 0,
+      "text": "is going to go here. And then the right"
+    },
+    {
+      "start": 202.879,
+      "duration": 0,
+      "text": "is going to go here. And then the right sub tree here is also going to be"
+    },
+    {
+      "start": 204.07,
+      "duration": 0,
+      "text": "sub tree here is also going to be"
+    },
+    {
+      "start": 204.07999999999998,
+      "duration": 0,
+      "text": "sub tree here is also going to be flattened. It's already flattened. So no"
+    },
+    {
+      "start": 206.39,
+      "duration": 0,
+      "text": "flattened. It's already flattened. So no"
+    },
+    {
+      "start": 206.4,
+      "duration": 0,
+      "text": "flattened. It's already flattened. So no changes are going to be made here. So"
+    },
+    {
+      "start": 209.35,
+      "duration": 0,
+      "text": "changes are going to be made here. So"
+    },
+    {
+      "start": 209.36,
+      "duration": 0,
+      "text": "changes are going to be made here. So really we're going to get rid of this"
+    },
+    {
+      "start": 210.63,
+      "duration": 0,
+      "text": "really we're going to get rid of this"
+    },
+    {
+      "start": 210.64,
+      "duration": 0,
+      "text": "really we're going to get rid of this node and instead have a three uh over"
+    },
+    {
+      "start": 213.50900000000001,
+      "duration": 0,
+      "text": "node and instead have a three uh over"
+    },
+    {
+      "start": 213.519,
+      "duration": 0,
+      "text": "node and instead have a three uh over here. Right? So this is what the"
+    },
+    {
+      "start": 214.55,
+      "duration": 0,
+      "text": "here. Right? So this is what the"
+    },
+    {
+      "start": 214.56,
+      "duration": 0,
+      "text": "here. Right? So this is what the flattened is going to look like. Then"
+    },
+    {
+      "start": 216.22899999999998,
+      "duration": 0,
+      "text": "flattened is going to look like. Then"
+    },
+    {
+      "start": 216.239,
+      "duration": 0,
+      "text": "flattened is going to look like. Then once we're done with that, this is going"
+    },
+    {
+      "start": 218.07,
+      "duration": 0,
+      "text": "once we're done with that, this is going"
+    },
+    {
+      "start": 218.07999999999998,
+      "duration": 0,
+      "text": "once we're done with that, this is going to get stuck in between here. As you can"
+    },
+    {
+      "start": 221.11,
+      "duration": 0,
+      "text": "to get stuck in between here. As you can"
+    },
+    {
+      "start": 221.12,
+      "duration": 0,
+      "text": "to get stuck in between here. As you can see in the output, uh that's you know"
+    },
+    {
+      "start": 224.22899999999998,
+      "duration": 0,
+      "text": "see in the output, uh that's you know"
+    },
+    {
+      "start": 224.239,
+      "duration": 0,
+      "text": "see in the output, uh that's you know that's what happened. So all of that"
+    },
+    {
+      "start": 226.22899999999998,
+      "duration": 0,
+      "text": "that's what happened. So all of that"
+    },
+    {
+      "start": 226.239,
+      "duration": 0,
+      "text": "that's what happened. So all of that hopefully that logic that general"
+    },
+    {
+      "start": 227.99,
+      "duration": 0,
+      "text": "hopefully that logic that general"
+    },
+    {
+      "start": 228.0,
+      "duration": 0,
+      "text": "hopefully that logic that general recursive logic of this algorithm makes"
+    },
+    {
+      "start": 230.07,
+      "duration": 0,
+      "text": "recursive logic of this algorithm makes"
+    },
+    {
+      "start": 230.07999999999998,
+      "duration": 0,
+      "text": "recursive logic of this algorithm makes sense. It basically follows a pre-order"
+    },
+    {
+      "start": 232.07,
+      "duration": 0,
+      "text": "sense. It basically follows a pre-order"
+    },
+    {
+      "start": 232.07999999999998,
+      "duration": 0,
+      "text": "sense. It basically follows a pre-order traversal. Now the only challenge that"
+    },
+    {
+      "start": 234.55,
+      "duration": 0,
+      "text": "traversal. Now the only challenge that"
+    },
+    {
+      "start": 234.56,
+      "duration": 0,
+      "text": "traversal. Now the only challenge that we're going to have is when we do uh"
+    },
+    {
+      "start": 237.589,
+      "duration": 0,
+      "text": "we're going to have is when we do uh"
+    },
+    {
+      "start": 237.599,
+      "duration": 0,
+      "text": "we're going to have is when we do uh flatten the left sub tree right over"
+    },
+    {
+      "start": 239.75,
+      "duration": 0,
+      "text": "flatten the left sub tree right over"
+    },
+    {
+      "start": 239.76,
+      "duration": 0,
+      "text": "flatten the left sub tree right over here. You can see we flattened it and"
+    },
+    {
+      "start": 241.11,
+      "duration": 0,
+      "text": "here. You can see we flattened it and"
+    },
+    {
+      "start": 241.12,
+      "duration": 0,
+      "text": "here. You can see we flattened it and then we stick it in here. How are we"
+    },
+    {
+      "start": 244.07,
+      "duration": 0,
+      "text": "then we stick it in here. How are we"
+    },
+    {
+      "start": 244.08,
+      "duration": 0,
+      "text": "then we stick it in here. How are we going to stick that flattened sub tree"
+    },
+    {
+      "start": 246.47,
+      "duration": 0,
+      "text": "going to stick that flattened sub tree"
+    },
+    {
+      "start": 246.48,
+      "duration": 0,
+      "text": "going to stick that flattened sub tree or that linked list here? Well, of"
+    },
+    {
+      "start": 248.949,
+      "duration": 0,
+      "text": "or that linked list here? Well, of"
+    },
+    {
+      "start": 248.959,
+      "duration": 0,
+      "text": "or that linked list here? Well, of course the root node which over here you"
+    },
+    {
+      "start": 252.309,
+      "duration": 0,
+      "text": "course the root node which over here you"
+    },
+    {
+      "start": 252.319,
+      "duration": 0,
+      "text": "course the root node which over here you can see initially it's pointing, you"
+    },
+    {
+      "start": 254.149,
+      "duration": 0,
+      "text": "can see initially it's pointing, you"
+    },
+    {
+      "start": 254.159,
+      "duration": 0,
+      "text": "can see initially it's pointing, you know, at its right child, but we want to"
+    },
+    {
+      "start": 256.789,
+      "duration": 0,
+      "text": "know, at its right child, but we want to"
+    },
+    {
+      "start": 256.799,
+      "duration": 0,
+      "text": "know, at its right child, but we want to disconnect that pointer. We want it not"
+    },
+    {
+      "start": 259.11,
+      "duration": 0,
+      "text": "disconnect that pointer. We want it not"
+    },
+    {
+      "start": 259.12,
+      "duration": 0,
+      "text": "disconnect that pointer. We want it not to point at its right child anymore."
+    },
+    {
+      "start": 261.749,
+      "duration": 0,
+      "text": "to point at its right child anymore."
+    },
+    {
+      "start": 261.759,
+      "duration": 0,
+      "text": "to point at its right child anymore. Instead, we want it to point to its left"
+    },
+    {
+      "start": 265.749,
+      "duration": 0,
+      "text": "Instead, we want it to point to its left"
+    },
+    {
+      "start": 265.759,
+      "duration": 0,
+      "text": "Instead, we want it to point to its left child over here, right? Because we want"
+    },
+    {
+      "start": 267.749,
+      "duration": 0,
+      "text": "child over here, right? Because we want"
+    },
+    {
+      "start": 267.759,
+      "duration": 0,
+      "text": "child over here, right? Because we want to stick this in between. So, we're"
+    },
+    {
+      "start": 270.629,
+      "duration": 0,
+      "text": "to stick this in between. So, we're"
+    },
+    {
+      "start": 270.639,
+      "duration": 0,
+      "text": "to stick this in between. So, we're going to reassign the right pointer uh"
+    },
+    {
+      "start": 273.909,
+      "duration": 0,
+      "text": "going to reassign the right pointer uh"
+    },
+    {
+      "start": 273.919,
+      "duration": 0,
+      "text": "going to reassign the right pointer uh you know to be it's a little bit messy"
+    },
+    {
+      "start": 276.31,
+      "duration": 0,
+      "text": "you know to be it's a little bit messy"
+    },
+    {
+      "start": 276.32,
+      "duration": 0,
+      "text": "you know to be it's a little bit messy as I'm drawing it now, right? But, uh"
+    },
+    {
+      "start": 278.629,
+      "duration": 0,
+      "text": "as I'm drawing it now, right? But, uh"
+    },
+    {
+      "start": 278.639,
+      "duration": 0,
+      "text": "as I'm drawing it now, right? But, uh you know, cross this pointer out and"
+    },
+    {
+      "start": 279.99,
+      "duration": 0,
+      "text": "you know, cross this pointer out and"
+    },
+    {
+      "start": 280.0,
+      "duration": 0,
+      "text": "you know, cross this pointer out and then stick that right pointer to"
+    },
+    {
+      "start": 281.51,
+      "duration": 0,
+      "text": "then stick that right pointer to"
+    },
+    {
+      "start": 281.52,
+      "duration": 0,
+      "text": "then stick that right pointer to actually point here. And then we want to"
+    },
+    {
+      "start": 283.99,
+      "duration": 0,
+      "text": "actually point here. And then we want to"
+    },
+    {
+      "start": 284.0,
+      "duration": 0,
+      "text": "actually point here. And then we want to change the left pointer and have it"
+    },
+    {
+      "start": 286.469,
+      "duration": 0,
+      "text": "change the left pointer and have it"
+    },
+    {
+      "start": 286.479,
+      "duration": 0,
+      "text": "change the left pointer and have it actually point to null, right? Because"
+    },
+    {
+      "start": 289.43,
+      "duration": 0,
+      "text": "actually point to null, right? Because"
+    },
+    {
+      "start": 289.44,
+      "duration": 0,
+      "text": "actually point to null, right? Because the left pointer should always be null."
+    },
+    {
+      "start": 291.03,
+      "duration": 0,
+      "text": "the left pointer should always be null."
+    },
+    {
+      "start": 291.04,
+      "duration": 0,
+      "text": "the left pointer should always be null. So, that's what we're going to do to the"
+    },
+    {
+      "start": 292.31,
+      "duration": 0,
+      "text": "So, that's what we're going to do to the"
+    },
+    {
+      "start": 292.32,
+      "duration": 0,
+      "text": "So, that's what we're going to do to the root node. And so, the last thing we"
+    },
+    {
+      "start": 294.95,
+      "duration": 0,
+      "text": "root node. And so, the last thing we"
+    },
+    {
+      "start": 294.96,
+      "duration": 0,
+      "text": "root node. And so, the last thing we want to do is the end of the linked"
+    },
+    {
+      "start": 297.83,
+      "duration": 0,
+      "text": "want to do is the end of the linked"
+    },
+    {
+      "start": 297.84000000000003,
+      "duration": 0,
+      "text": "want to do is the end of the linked list, right? the end of the left uh sub"
+    },
+    {
+      "start": 300.23,
+      "duration": 0,
+      "text": "list, right? the end of the left uh sub"
+    },
+    {
+      "start": 300.24,
+      "duration": 0,
+      "text": "list, right? the end of the left uh sub tree, it should be pointing at this node"
+    },
+    {
+      "start": 304.469,
+      "duration": 0,
+      "text": "tree, it should be pointing at this node"
+    },
+    {
+      "start": 304.479,
+      "duration": 0,
+      "text": "tree, it should be pointing at this node over here, right? It should be pointing"
+    },
+    {
+      "start": 306.39,
+      "duration": 0,
+      "text": "over here, right? It should be pointing"
+    },
+    {
+      "start": 306.4,
+      "duration": 0,
+      "text": "over here, right? It should be pointing at the right child of the root node. So"
+    },
+    {
+      "start": 310.39,
+      "duration": 0,
+      "text": "at the right child of the root node. So"
+    },
+    {
+      "start": 310.4,
+      "duration": 0,
+      "text": "at the right child of the root node. So the only thing we're going to have to"
+    },
+    {
+      "start": 311.749,
+      "duration": 0,
+      "text": "the only thing we're going to have to"
+    },
+    {
+      "start": 311.759,
+      "duration": 0,
+      "text": "the only thing we're going to have to remember is to actually get as we're"
+    },
+    {
+      "start": 314.87,
+      "duration": 0,
+      "text": "remember is to actually get as we're"
+    },
+    {
+      "start": 314.88,
+      "duration": 0,
+      "text": "remember is to actually get as we're doing this algorithm recursively, we're"
+    },
+    {
+      "start": 316.469,
+      "duration": 0,
+      "text": "doing this algorithm recursively, we're"
+    },
+    {
+      "start": 316.479,
+      "duration": 0,
+      "text": "doing this algorithm recursively, we're going to make sure once we once we have"
+    },
+    {
+      "start": 318.31,
+      "duration": 0,
+      "text": "going to make sure once we once we have"
+    },
+    {
+      "start": 318.32,
+      "duration": 0,
+      "text": "going to make sure once we once we have flattened the entire left subree, we"
+    },
+    {
+      "start": 320.71,
+      "duration": 0,
+      "text": "flattened the entire left subree, we"
+    },
+    {
+      "start": 320.72,
+      "duration": 0,
+      "text": "flattened the entire left subree, we have to return a pointer to the last"
+    },
+    {
+      "start": 324.07,
+      "duration": 0,
+      "text": "have to return a pointer to the last"
+    },
+    {
+      "start": 324.08,
+      "duration": 0,
+      "text": "have to return a pointer to the last node or rather the tail of the linked"
+    },
+    {
+      "start": 327.189,
+      "duration": 0,
+      "text": "node or rather the tail of the linked"
+    },
+    {
+      "start": 327.199,
+      "duration": 0,
+      "text": "node or rather the tail of the linked list. If we have the tail of the linked"
+    },
+    {
+      "start": 329.43,
+      "duration": 0,
+      "text": "list. If we have the tail of the linked"
+    },
+    {
+      "start": 329.44,
+      "duration": 0,
+      "text": "list. If we have the tail of the linked list, then we can connect that pointer"
+    },
+    {
+      "start": 332.15,
+      "duration": 0,
+      "text": "list, then we can connect that pointer"
+    },
+    {
+      "start": 332.15999999999997,
+      "duration": 0,
+      "text": "list, then we can connect that pointer over to the right child of the root node"
+    },
+    {
+      "start": 336.15,
+      "duration": 0,
+      "text": "over to the right child of the root node"
+    },
+    {
+      "start": 336.15999999999997,
+      "duration": 0,
+      "text": "over to the right child of the root node which is what we want to do because in"
+    },
+    {
+      "start": 338.31,
+      "duration": 0,
+      "text": "which is what we want to do because in"
+    },
+    {
+      "start": 338.32,
+      "duration": 0,
+      "text": "which is what we want to do because in the output you can see right this uh you"
+    },
+    {
+      "start": 340.55,
+      "duration": 0,
+      "text": "the output you can see right this uh you"
+    },
+    {
+      "start": 340.56,
+      "duration": 0,
+      "text": "the output you can see right this uh you know this linked list the left child"
+    },
+    {
+      "start": 342.39,
+      "duration": 0,
+      "text": "know this linked list the left child"
+    },
+    {
+      "start": 342.4,
+      "duration": 0,
+      "text": "know this linked list the left child linked list has to be connected to this"
+    },
+    {
+      "start": 345.59000000000003,
+      "duration": 0,
+      "text": "linked list has to be connected to this"
+    },
+    {
+      "start": 345.6,
+      "duration": 0,
+      "text": "linked list has to be connected to this which is the right child linked list"
+    },
+    {
+      "start": 348.79,
+      "duration": 0,
+      "text": "which is the right child linked list"
+    },
+    {
+      "start": 348.8,
+      "duration": 0,
+      "text": "which is the right child linked list right this is the right subree the right"
+    },
+    {
+      "start": 351.189,
+      "duration": 0,
+      "text": "right this is the right subree the right"
+    },
+    {
+      "start": 351.199,
+      "duration": 0,
+      "text": "right this is the right subree the right flattened linked list. So in order to do"
+    },
+    {
+      "start": 353.83,
+      "duration": 0,
+      "text": "flattened linked list. So in order to do"
+    },
+    {
+      "start": 353.84000000000003,
+      "duration": 0,
+      "text": "flattened linked list. So in order to do that we have to make sure that we return"
+    },
+    {
+      "start": 355.99,
+      "duration": 0,
+      "text": "that we have to make sure that we return"
+    },
+    {
+      "start": 356.0,
+      "duration": 0,
+      "text": "that we have to make sure that we return the tail of the linked list so that we"
+    },
+    {
+      "start": 359.909,
+      "duration": 0,
+      "text": "the tail of the linked list so that we"
+    },
+    {
+      "start": 359.919,
+      "duration": 0,
+      "text": "the tail of the linked list so that we can actually connect these pointers. So"
+    },
+    {
+      "start": 362.39,
+      "duration": 0,
+      "text": "can actually connect these pointers. So"
+    },
+    {
+      "start": 362.4,
+      "duration": 0,
+      "text": "can actually connect these pointers. So that's the main idea of the algorithm."
+    },
+    {
+      "start": 364.55,
+      "duration": 0,
+      "text": "that's the main idea of the algorithm."
+    },
+    {
+      "start": 364.56,
+      "duration": 0,
+      "text": "that's the main idea of the algorithm. We are going to do it recursively"
+    },
+    {
+      "start": 365.909,
+      "duration": 0,
+      "text": "We are going to do it recursively"
+    },
+    {
+      "start": 365.919,
+      "duration": 0,
+      "text": "We are going to do it recursively because that's kind of the easiest way"
+    },
+    {
+      "start": 367.27,
+      "duration": 0,
+      "text": "because that's kind of the easiest way"
+    },
+    {
+      "start": 367.28,
+      "duration": 0,
+      "text": "because that's kind of the easiest way to logic through it. But you can do it"
+    },
+    {
+      "start": 368.79,
+      "duration": 0,
+      "text": "to logic through it. But you can do it"
+    },
+    {
+      "start": 368.8,
+      "duration": 0,
+      "text": "to logic through it. But you can do it iteratively as well using a stack to"
+    },
+    {
+      "start": 371.51,
+      "duration": 0,
+      "text": "iteratively as well using a stack to"
+    },
+    {
+      "start": 371.52,
+      "duration": 0,
+      "text": "iteratively as well using a stack to traverse uh the entire tree. But since"
+    },
+    {
+      "start": 373.51,
+      "duration": 0,
+      "text": "traverse uh the entire tree. But since"
+    },
+    {
+      "start": 373.52,
+      "duration": 0,
+      "text": "traverse uh the entire tree. But since we are traversing the entire tree uh the"
+    },
+    {
+      "start": 376.07,
+      "duration": 0,
+      "text": "we are traversing the entire tree uh the"
+    },
+    {
+      "start": 376.08,
+      "duration": 0,
+      "text": "we are traversing the entire tree uh the overall time complexity is going to be"
+    },
+    {
+      "start": 377.909,
+      "duration": 0,
+      "text": "overall time complexity is going to be"
+    },
+    {
+      "start": 377.919,
+      "duration": 0,
+      "text": "overall time complexity is going to be big O of N where n is the number of"
+    },
+    {
+      "start": 380.55,
+      "duration": 0,
+      "text": "big O of N where n is the number of"
+    },
+    {
+      "start": 380.56,
+      "duration": 0,
+      "text": "big O of N where n is the number of nodes. the memory complexity since we're"
+    },
+    {
+      "start": 382.469,
+      "duration": 0,
+      "text": "nodes. the memory complexity since we're"
+    },
+    {
+      "start": 382.479,
+      "duration": 0,
+      "text": "nodes. the memory complexity since we're doing it recursively, we're going to"
+    },
+    {
+      "start": 383.83,
+      "duration": 0,
+      "text": "doing it recursively, we're going to"
+    },
+    {
+      "start": 383.84,
+      "duration": 0,
+      "text": "doing it recursively, we're going to have a call stack for the memory. It's"
+    },
+    {
+      "start": 386.39,
+      "duration": 0,
+      "text": "have a call stack for the memory. It's"
+    },
+    {
+      "start": 386.4,
+      "duration": 0,
+      "text": "have a call stack for the memory. It's going to be the memory is going to be"
+    },
+    {
+      "start": 387.909,
+      "duration": 0,
+      "text": "going to be the memory is going to be"
+    },
+    {
+      "start": 387.919,
+      "duration": 0,
+      "text": "going to be the memory is going to be big O of H where H is the height of the"
+    },
+    {
+      "start": 390.23,
+      "duration": 0,
+      "text": "big O of H where H is the height of the"
+    },
+    {
+      "start": 390.24,
+      "duration": 0,
+      "text": "big O of H where H is the height of the tree uh you know worst case H ends up"
+    },
+    {
+      "start": 393.189,
+      "duration": 0,
+      "text": "tree uh you know worst case H ends up"
+    },
+    {
+      "start": 393.199,
+      "duration": 0,
+      "text": "tree uh you know worst case H ends up being N. But yeah, so that's the time"
+    },
+    {
+      "start": 395.99,
+      "duration": 0,
+      "text": "being N. But yeah, so that's the time"
+    },
+    {
+      "start": 396.0,
+      "duration": 0,
+      "text": "being N. But yeah, so that's the time XD. Now we can get into the code. Okay,"
+    },
+    {
+      "start": 399.029,
+      "duration": 0,
+      "text": "XD. Now we can get into the code. Okay,"
+    },
+    {
+      "start": 399.039,
+      "duration": 0,
+      "text": "XD. Now we can get into the code. Okay, now let's get into the code. So they do"
+    },
+    {
+      "start": 400.71,
+      "duration": 0,
+      "text": "now let's get into the code. So they do"
+    },
+    {
+      "start": 400.72,
+      "duration": 0,
+      "text": "now let's get into the code. So they do say that this function actually doesn't"
+    },
+    {
+      "start": 402.71,
+      "duration": 0,
+      "text": "say that this function actually doesn't"
+    },
+    {
+      "start": 402.72,
+      "duration": 0,
+      "text": "say that this function actually doesn't need to return anything. All we need to"
+    },
+    {
+      "start": 404.30899999999997,
+      "duration": 0,
+      "text": "need to return anything. All we need to"
+    },
+    {
+      "start": 404.319,
+      "duration": 0,
+      "text": "need to return anything. All we need to do is actually just modify the input"
+    },
+    {
+      "start": 406.30899999999997,
+      "duration": 0,
+      "text": "do is actually just modify the input"
+    },
+    {
+      "start": 406.319,
+      "duration": 0,
+      "text": "do is actually just modify the input tree that we're given. So we'll be given"
+    },
+    {
+      "start": 408.95,
+      "duration": 0,
+      "text": "tree that we're given. So we'll be given"
+    },
+    {
+      "start": 408.96,
+      "duration": 0,
+      "text": "tree that we're given. So we'll be given a a tree node. It could be null, it"
+    },
+    {
+      "start": 411.11,
+      "duration": 0,
+      "text": "a a tree node. It could be null, it"
+    },
+    {
+      "start": 411.12,
+      "duration": 0,
+      "text": "a a tree node. It could be null, it could not be null. We don't have to"
+    },
+    {
+      "start": 412.23,
+      "duration": 0,
+      "text": "could not be null. We don't have to"
+    },
+    {
+      "start": 412.24,
+      "duration": 0,
+      "text": "could not be null. We don't have to return anything. Uh, but I'm going to"
+    },
+    {
+      "start": 414.07,
+      "duration": 0,
+      "text": "return anything. Uh, but I'm going to"
+    },
+    {
+      "start": 414.08,
+      "duration": 0,
+      "text": "return anything. Uh, but I'm going to actually inside of this function define"
+    },
+    {
+      "start": 415.83,
+      "duration": 0,
+      "text": "actually inside of this function define"
+    },
+    {
+      "start": 415.84000000000003,
+      "duration": 0,
+      "text": "actually inside of this function define another recursive function called DFS."
+    },
+    {
+      "start": 418.79,
+      "duration": 0,
+      "text": "another recursive function called DFS."
+    },
+    {
+      "start": 418.8,
+      "duration": 0,
+      "text": "another recursive function called DFS. We'll be doing the same thing with this"
+    },
+    {
+      "start": 420.55,
+      "duration": 0,
+      "text": "We'll be doing the same thing with this"
+    },
+    {
+      "start": 420.56,
+      "duration": 0,
+      "text": "We'll be doing the same thing with this function. We'll be passing in the node."
+    },
+    {
+      "start": 422.15,
+      "duration": 0,
+      "text": "function. We'll be passing in the node."
+    },
+    {
+      "start": 422.16,
+      "duration": 0,
+      "text": "function. We'll be passing in the node. So, this DFS is what's going to flatten"
+    },
+    {
+      "start": 425.43,
+      "duration": 0,
+      "text": "So, this DFS is what's going to flatten"
+    },
+    {
+      "start": 425.44,
+      "duration": 0,
+      "text": "So, this DFS is what's going to flatten uh the tree, flatten the root tree and"
+    },
+    {
+      "start": 429.51,
+      "duration": 0,
+      "text": "uh the tree, flatten the root tree and"
+    },
+    {
+      "start": 429.52,
+      "duration": 0,
+      "text": "uh the tree, flatten the root tree and return the list tail, right? Because we"
+    },
+    {
+      "start": 433.51,
+      "duration": 0,
+      "text": "return the list tail, right? Because we"
+    },
+    {
+      "start": 433.52,
+      "duration": 0,
+      "text": "return the list tail, right? Because we do want it to return something. That's"
+    },
+    {
+      "start": 434.95,
+      "duration": 0,
+      "text": "do want it to return something. That's"
+    },
+    {
+      "start": 434.96,
+      "duration": 0,
+      "text": "do want it to return something. That's the main reason I'm defining another"
+    },
+    {
+      "start": 436.39,
+      "duration": 0,
+      "text": "the main reason I'm defining another"
+    },
+    {
+      "start": 436.4,
+      "duration": 0,
+      "text": "the main reason I'm defining another function rather than just using this"
+    },
+    {
+      "start": 438.07,
+      "duration": 0,
+      "text": "function rather than just using this"
+    },
+    {
+      "start": 438.08,
+      "duration": 0,
+      "text": "function rather than just using this root flatten function because this fun"
+    },
+    {
+      "start": 440.15,
+      "duration": 0,
+      "text": "root flatten function because this fun"
+    },
+    {
+      "start": 440.16,
+      "duration": 0,
+      "text": "root flatten function because this fun function is not supposed to return"
+    },
+    {
+      "start": 441.67,
+      "duration": 0,
+      "text": "function is not supposed to return"
+    },
+    {
+      "start": 441.68,
+      "duration": 0,
+      "text": "function is not supposed to return anything. But here we do want to return"
+    },
+    {
+      "start": 443.909,
+      "duration": 0,
+      "text": "anything. But here we do want to return"
+    },
+    {
+      "start": 443.919,
+      "duration": 0,
+      "text": "anything. But here we do want to return something because we do need to return"
+    },
+    {
+      "start": 446.15,
+      "duration": 0,
+      "text": "something because we do need to return"
+    },
+    {
+      "start": 446.16,
+      "duration": 0,
+      "text": "something because we do need to return the tail values. As always with tree"
+    },
+    {
+      "start": 449.11,
+      "duration": 0,
+      "text": "the tail values. As always with tree"
+    },
+    {
+      "start": 449.12,
+      "duration": 0,
+      "text": "the tail values. As always with tree traversals, if the input is null, so"
+    },
+    {
+      "start": 451.589,
+      "duration": 0,
+      "text": "traversals, if the input is null, so"
+    },
+    {
+      "start": 451.599,
+      "duration": 0,
+      "text": "traversals, if the input is null, so meaning if we're given an empty tree or"
+    },
+    {
+      "start": 454.15,
+      "duration": 0,
+      "text": "meaning if we're given an empty tree or"
+    },
+    {
+      "start": 454.15999999999997,
+      "duration": 0,
+      "text": "meaning if we're given an empty tree or a null node, then we can just return"
+    },
+    {
+      "start": 457.749,
+      "duration": 0,
+      "text": "a null node, then we can just return"
+    },
+    {
+      "start": 457.759,
+      "duration": 0,
+      "text": "a null node, then we can just return none. Uh reason we're returning none is"
+    },
+    {
+      "start": 460.71,
+      "duration": 0,
+      "text": "none. Uh reason we're returning none is"
+    },
+    {
+      "start": 460.72,
+      "duration": 0,
+      "text": "none. Uh reason we're returning none is because can't flatten an empty tree. So"
+    },
+    {
+      "start": 463.029,
+      "duration": 0,
+      "text": "because can't flatten an empty tree. So"
+    },
+    {
+      "start": 463.039,
+      "duration": 0,
+      "text": "because can't flatten an empty tree. So the tail of the empty tree is just going"
+    },
+    {
+      "start": 464.71,
+      "duration": 0,
+      "text": "the tail of the empty tree is just going"
+    },
+    {
+      "start": 464.72,
+      "duration": 0,
+      "text": "the tail of the empty tree is just going to be null. Uh now is actually getting"
+    },
+    {
+      "start": 467.27,
+      "duration": 0,
+      "text": "to be null. Uh now is actually getting"
+    },
+    {
+      "start": 467.28,
+      "duration": 0,
+      "text": "to be null. Uh now is actually getting into the recursive case. And you know"
+    },
+    {
+      "start": 469.83,
+      "duration": 0,
+      "text": "into the recursive case. And you know"
+    },
+    {
+      "start": 469.84000000000003,
+      "duration": 0,
+      "text": "into the recursive case. And you know before we even finish the function I"
+    },
+    {
+      "start": 471.43,
+      "duration": 0,
+      "text": "before we even finish the function I"
+    },
+    {
+      "start": 471.44,
+      "duration": 0,
+      "text": "before we even finish the function I always just write the recursive case and"
+    },
+    {
+      "start": 473.029,
+      "duration": 0,
+      "text": "always just write the recursive case and"
+    },
+    {
+      "start": 473.039,
+      "duration": 0,
+      "text": "always just write the recursive case and just assume that it's going to work. So"
+    },
+    {
+      "start": 474.71,
+      "duration": 0,
+      "text": "just assume that it's going to work. So"
+    },
+    {
+      "start": 474.72,
+      "duration": 0,
+      "text": "just assume that it's going to work. So when we run DFS of course we want to run"
+    },
+    {
+      "start": 477.35,
+      "duration": 0,
+      "text": "when we run DFS of course we want to run"
+    },
+    {
+      "start": 477.36,
+      "duration": 0,
+      "text": "when we run DFS of course we want to run DFS or rather our flatten algorithm on"
+    },
+    {
+      "start": 479.909,
+      "duration": 0,
+      "text": "DFS or rather our flatten algorithm on"
+    },
+    {
+      "start": 479.919,
+      "duration": 0,
+      "text": "DFS or rather our flatten algorithm on the left subree first and then we want"
+    },
+    {
+      "start": 482.07,
+      "duration": 0,
+      "text": "the left subree first and then we want"
+    },
+    {
+      "start": 482.08,
+      "duration": 0,
+      "text": "the left subree first and then we want to run it on our right subree. So assume"
+    },
+    {
+      "start": 485.029,
+      "duration": 0,
+      "text": "to run it on our right subree. So assume"
+    },
+    {
+      "start": 485.039,
+      "duration": 0,
+      "text": "to run it on our right subree. So assume that this DFS call is going to flatten"
+    },
+    {
+      "start": 487.27,
+      "duration": 0,
+      "text": "that this DFS call is going to flatten"
+    },
+    {
+      "start": 487.28,
+      "duration": 0,
+      "text": "that this DFS call is going to flatten the sub trees. What is it going to"
+    },
+    {
+      "start": 489.11,
+      "duration": 0,
+      "text": "the sub trees. What is it going to"
+    },
+    {
+      "start": 489.12,
+      "duration": 0,
+      "text": "the sub trees. What is it going to return? It's going to return the tail,"
+    },
+    {
+      "start": 490.55,
+      "duration": 0,
+      "text": "return? It's going to return the tail,"
+    },
+    {
+      "start": 490.56,
+      "duration": 0,
+      "text": "return? It's going to return the tail, right? So if we flatten the left subree"
+    },
+    {
+      "start": 493.189,
+      "duration": 0,
+      "text": "right? So if we flatten the left subree"
+    },
+    {
+      "start": 493.199,
+      "duration": 0,
+      "text": "right? So if we flatten the left subree then we're going to return the left"
+    },
+    {
+      "start": 494.95,
+      "duration": 0,
+      "text": "then we're going to return the left"
+    },
+    {
+      "start": 494.96,
+      "duration": 0,
+      "text": "then we're going to return the left tail. So let's assign that. And if we"
+    },
+    {
+      "start": 497.189,
+      "duration": 0,
+      "text": "tail. So let's assign that. And if we"
+    },
+    {
+      "start": 497.199,
+      "duration": 0,
+      "text": "tail. So let's assign that. And if we flatten the right sub tree we're going"
+    },
+    {
+      "start": 498.55,
+      "duration": 0,
+      "text": "flatten the right sub tree we're going"
+    },
+    {
+      "start": 498.56,
+      "duration": 0,
+      "text": "flatten the right sub tree we're going to return the right tail. Now last thing"
+    },
+    {
+      "start": 502.07,
+      "duration": 0,
+      "text": "to return the right tail. Now last thing"
+    },
+    {
+      "start": 502.08,
+      "duration": 0,
+      "text": "to return the right tail. Now last thing we need to do is actually connect our uh"
+    },
+    {
+      "start": 505.99,
+      "duration": 0,
+      "text": "we need to do is actually connect our uh"
+    },
+    {
+      "start": 506.0,
+      "duration": 0,
+      "text": "we need to do is actually connect our uh half you know our linked lists. Right?"
+    },
+    {
+      "start": 508.23,
+      "duration": 0,
+      "text": "half you know our linked lists. Right?"
+    },
+    {
+      "start": 508.24,
+      "duration": 0,
+      "text": "half you know our linked lists. Right? So we're at the we're at a certain node."
+    },
+    {
+      "start": 510.309,
+      "duration": 0,
+      "text": "So we're at the we're at a certain node."
+    },
+    {
+      "start": 510.319,
+      "duration": 0,
+      "text": "So we're at the we're at a certain node. We're at the root node. Right? We have a"
+    },
+    {
+      "start": 512.23,
+      "duration": 0,
+      "text": "We're at the root node. Right? We have a"
+    },
+    {
+      "start": 512.24,
+      "duration": 0,
+      "text": "We're at the root node. Right? We have a left uh linked list that's been"
+    },
+    {
+      "start": 513.75,
+      "duration": 0,
+      "text": "left uh linked list that's been"
+    },
+    {
+      "start": 513.76,
+      "duration": 0,
+      "text": "left uh linked list that's been flattened and a right linked list that's"
+    },
+    {
+      "start": 515.43,
+      "duration": 0,
+      "text": "flattened and a right linked list that's"
+    },
+    {
+      "start": 515.44,
+      "duration": 0,
+      "text": "flattened and a right linked list that's been flattened. And remember we want to"
+    },
+    {
+      "start": 516.87,
+      "duration": 0,
+      "text": "been flattened. And remember we want to"
+    },
+    {
+      "start": 516.88,
+      "duration": 0,
+      "text": "been flattened. And remember we want to connect them. Now only edge case you"
+    },
+    {
+      "start": 518.79,
+      "duration": 0,
+      "text": "connect them. Now only edge case you"
+    },
+    {
+      "start": 518.8,
+      "duration": 0,
+      "text": "connect them. Now only edge case you have to remember is what if one of these"
+    },
+    {
+      "start": 521.269,
+      "duration": 0,
+      "text": "have to remember is what if one of these"
+    },
+    {
+      "start": 521.279,
+      "duration": 0,
+      "text": "have to remember is what if one of these lists is empty. What's going to happen"
+    },
+    {
+      "start": 523.67,
+      "duration": 0,
+      "text": "lists is empty. What's going to happen"
+    },
+    {
+      "start": 523.68,
+      "duration": 0,
+      "text": "lists is empty. What's going to happen if both of them is empty then we don't"
+    },
+    {
+      "start": 525.99,
+      "duration": 0,
+      "text": "if both of them is empty then we don't"
+    },
+    {
+      "start": 526.0,
+      "duration": 0,
+      "text": "if both of them is empty then we don't need to do anything right? If the right"
+    },
+    {
+      "start": 528.47,
+      "duration": 0,
+      "text": "need to do anything right? If the right"
+    },
+    {
+      "start": 528.48,
+      "duration": 0,
+      "text": "need to do anything right? If the right list is empty we still need to take the"
+    },
+    {
+      "start": 531.91,
+      "duration": 0,
+      "text": "list is empty we still need to take the"
+    },
+    {
+      "start": 531.92,
+      "duration": 0,
+      "text": "list is empty we still need to take the left list and then you know move it over"
+    },
+    {
+      "start": 535.03,
+      "duration": 0,
+      "text": "left list and then you know move it over"
+    },
+    {
+      "start": 535.04,
+      "duration": 0,
+      "text": "left list and then you know move it over to the right side. If the left side is"
+    },
+    {
+      "start": 538.71,
+      "duration": 0,
+      "text": "to the right side. If the left side is"
+    },
+    {
+      "start": 538.72,
+      "duration": 0,
+      "text": "to the right side. If the left side is empty but the right side is not empty we"
+    },
+    {
+      "start": 541.35,
+      "duration": 0,
+      "text": "empty but the right side is not empty we"
+    },
+    {
+      "start": 541.36,
+      "duration": 0,
+      "text": "empty but the right side is not empty we have flattened the right side but we"
+    },
+    {
+      "start": 543.35,
+      "duration": 0,
+      "text": "have flattened the right side but we"
+    },
+    {
+      "start": 543.36,
+      "duration": 0,
+      "text": "have flattened the right side but we don't have to do anything because it's"
+    },
+    {
+      "start": 544.87,
+      "duration": 0,
+      "text": "don't have to do anything because it's"
+    },
+    {
+      "start": 544.88,
+      "duration": 0,
+      "text": "don't have to do anything because it's already on the right side of the root."
+    },
+    {
+      "start": 547.03,
+      "duration": 0,
+      "text": "already on the right side of the root."
+    },
+    {
+      "start": 547.04,
+      "duration": 0,
+      "text": "already on the right side of the root. Right? and the left is already null. So"
+    },
+    {
+      "start": 548.79,
+      "duration": 0,
+      "text": "Right? and the left is already null. So"
+    },
+    {
+      "start": 548.8,
+      "duration": 0,
+      "text": "Right? and the left is already null. So we don't have to do anything. So the"
+    },
+    {
+      "start": 550.389,
+      "duration": 0,
+      "text": "we don't have to do anything. So the"
+    },
+    {
+      "start": 550.399,
+      "duration": 0,
+      "text": "we don't have to do anything. So the only case where we are going to do a uh"
+    },
+    {
+      "start": 553.509,
+      "duration": 0,
+      "text": "only case where we are going to do a uh"
+    },
+    {
+      "start": 553.519,
+      "duration": 0,
+      "text": "only case where we are going to do a uh insert operation is if the left tail is"
+    },
+    {
+      "start": 556.63,
+      "duration": 0,
+      "text": "insert operation is if the left tail is"
+    },
+    {
+      "start": 556.64,
+      "duration": 0,
+      "text": "insert operation is if the left tail is nonnull, right? That's the only case"
+    },
+    {
+      "start": 558.87,
+      "duration": 0,
+      "text": "nonnull, right? That's the only case"
+    },
+    {
+      "start": 558.88,
+      "duration": 0,
+      "text": "nonnull, right? That's the only case where we actually have to do the insert."
+    },
+    {
+      "start": 560.949,
+      "duration": 0,
+      "text": "where we actually have to do the insert."
+    },
+    {
+      "start": 560.959,
+      "duration": 0,
+      "text": "where we actually have to do the insert. Now this pointer manipulation can get a"
+    },
+    {
+      "start": 563.509,
+      "duration": 0,
+      "text": "Now this pointer manipulation can get a"
+    },
+    {
+      "start": 563.519,
+      "duration": 0,
+      "text": "Now this pointer manipulation can get a little bit abstract. So feel free to"
+    },
+    {
+      "start": 565.269,
+      "duration": 0,
+      "text": "little bit abstract. So feel free to"
+    },
+    {
+      "start": 565.279,
+      "duration": 0,
+      "text": "little bit abstract. So feel free to draw out a picture if you want, but"
+    },
+    {
+      "start": 567.11,
+      "duration": 0,
+      "text": "draw out a picture if you want, but"
+    },
+    {
+      "start": 567.12,
+      "duration": 0,
+      "text": "draw out a picture if you want, but we're basically going to be following"
+    },
+    {
+      "start": 568.31,
+      "duration": 0,
+      "text": "we're basically going to be following"
+    },
+    {
+      "start": 568.32,
+      "duration": 0,
+      "text": "we're basically going to be following what I did in the drawing. So remember"
+    },
+    {
+      "start": 571.509,
+      "duration": 0,
+      "text": "what I did in the drawing. So remember"
+    },
+    {
+      "start": 571.519,
+      "duration": 0,
+      "text": "what I did in the drawing. So remember we have a left tail and we want the next"
+    },
+    {
+      "start": 574.79,
+      "duration": 0,
+      "text": "we have a left tail and we want the next"
+    },
+    {
+      "start": 574.8,
+      "duration": 0,
+      "text": "we have a left tail and we want the next pointer of that left tail to be assigned"
+    },
+    {
+      "start": 578.15,
+      "duration": 0,
+      "text": "pointer of that left tail to be assigned"
+    },
+    {
+      "start": 578.16,
+      "duration": 0,
+      "text": "pointer of that left tail to be assigned to the current right child of the root."
+    },
+    {
+      "start": 581.75,
+      "duration": 0,
+      "text": "to the current right child of the root."
+    },
+    {
+      "start": 581.76,
+      "duration": 0,
+      "text": "to the current right child of the root. Right? So root.right."
+    },
+    {
+      "start": 584.389,
+      "duration": 0,
+      "text": "Right? So root.right."
+    },
+    {
+      "start": 584.399,
+      "duration": 0,
+      "text": "Right? So root.right. So this is basically uh inserting you"
+    },
+    {
+      "start": 587.43,
+      "duration": 0,
+      "text": "So this is basically uh inserting you"
+    },
+    {
+      "start": 587.44,
+      "duration": 0,
+      "text": "So this is basically uh inserting you know attaching the left uh linked list"
+    },
+    {
+      "start": 590.389,
+      "duration": 0,
+      "text": "know attaching the left uh linked list"
+    },
+    {
+      "start": 590.399,
+      "duration": 0,
+      "text": "know attaching the left uh linked list attaching it to the right linked list"
+    },
+    {
+      "start": 593.11,
+      "duration": 0,
+      "text": "attaching it to the right linked list"
+    },
+    {
+      "start": 593.12,
+      "duration": 0,
+      "text": "attaching it to the right linked list and we also have to make sure that the"
+    },
+    {
+      "start": 595.19,
+      "duration": 0,
+      "text": "and we also have to make sure that the"
+    },
+    {
+      "start": 595.2,
+      "duration": 0,
+      "text": "and we also have to make sure that the root is also attached to the left linked"
+    },
+    {
+      "start": 599.19,
+      "duration": 0,
+      "text": "root is also attached to the left linked"
+    },
+    {
+      "start": 599.2,
+      "duration": 0,
+      "text": "root is also attached to the left linked list. So we have to say root. Or root."
+    },
+    {
+      "start": 604.15,
+      "duration": 0,
+      "text": "list. So we have to say root. Or root."
+    },
+    {
+      "start": 604.16,
+      "duration": 0,
+      "text": "list. So we have to say root. Or root. Is going to be set to uh root."
+    },
+    {
+      "start": 608.71,
+      "duration": 0,
+      "text": "Is going to be set to uh root."
+    },
+    {
+      "start": 608.72,
+      "duration": 0,
+      "text": "Is going to be set to uh root. Right? Because this is the tail of the"
+    },
+    {
+      "start": 611.19,
+      "duration": 0,
+      "text": "Right? Because this is the tail of the"
+    },
+    {
+      "start": 611.2,
+      "duration": 0,
+      "text": "Right? Because this is the tail of the linked list, right? But we want the"
+    },
+    {
+      "start": 612.949,
+      "duration": 0,
+      "text": "linked list, right? But we want the"
+    },
+    {
+      "start": 612.959,
+      "duration": 0,
+      "text": "linked list, right? But we want the roots right pointer to be at the"
+    },
+    {
+      "start": 616.31,
+      "duration": 0,
+      "text": "roots right pointer to be at the"
+    },
+    {
+      "start": 616.32,
+      "duration": 0,
+      "text": "roots right pointer to be at the beginning of the left length list. And"
+    },
+    {
+      "start": 618.79,
+      "duration": 0,
+      "text": "beginning of the left length list. And"
+    },
+    {
+      "start": 618.8,
+      "duration": 0,
+      "text": "beginning of the left length list. And what's going to be the beginning of the"
+    },
+    {
+      "start": 620.389,
+      "duration": 0,
+      "text": "what's going to be the beginning of the"
+    },
+    {
+      "start": 620.399,
+      "duration": 0,
+      "text": "what's going to be the beginning of the left length list? It's just going to be"
+    },
+    {
+      "start": 621.99,
+      "duration": 0,
+      "text": "left length list? It's just going to be"
+    },
+    {
+      "start": 622.0,
+      "duration": 0,
+      "text": "left length list? It's just going to be the left child itself. uh feel free to"
+    },
+    {
+      "start": 625.19,
+      "duration": 0,
+      "text": "the left child itself. uh feel free to"
+    },
+    {
+      "start": 625.2,
+      "duration": 0,
+      "text": "the left child itself. uh feel free to refer back to the drawing or you know"
+    },
+    {
+      "start": 627.829,
+      "duration": 0,
+      "text": "refer back to the drawing or you know"
+    },
+    {
+      "start": 627.8389999999999,
+      "duration": 0,
+      "text": "refer back to the drawing or you know draw it out yourself if you need to for"
+    },
+    {
+      "start": 629.829,
+      "duration": 0,
+      "text": "draw it out yourself if you need to for"
+    },
+    {
+      "start": 629.8389999999999,
+      "duration": 0,
+      "text": "draw it out yourself if you need to for this. Uh and remember the last thing we"
+    },
+    {
+      "start": 632.15,
+      "duration": 0,
+      "text": "this. Uh and remember the last thing we"
+    },
+    {
+      "start": 632.16,
+      "duration": 0,
+      "text": "this. Uh and remember the last thing we need to do is the root we want to make"
+    },
+    {
+      "start": 634.55,
+      "duration": 0,
+      "text": "need to do is the root we want to make"
+    },
+    {
+      "start": 634.56,
+      "duration": 0,
+      "text": "need to do is the root we want to make sure that it's left pointer is set to"
+    },
+    {
+      "start": 636.71,
+      "duration": 0,
+      "text": "sure that it's left pointer is set to"
+    },
+    {
+      "start": 636.72,
+      "duration": 0,
+      "text": "sure that it's left pointer is set to null. Uh right so we're going to do that"
+    },
+    {
+      "start": 639.03,
+      "duration": 0,
+      "text": "null. Uh right so we're going to do that"
+    },
+    {
+      "start": 639.04,
+      "duration": 0,
+      "text": "null. Uh right so we're going to do that last obviously we're going to say root."
+    },
+    {
+      "start": 643.67,
+      "duration": 0,
+      "text": "last obviously we're going to say root."
+    },
+    {
+      "start": 643.68,
+      "duration": 0,
+      "text": "last obviously we're going to say root. null because you know we have to do it"
+    },
+    {
+      "start": 645.67,
+      "duration": 0,
+      "text": "null because you know we have to do it"
+    },
+    {
+      "start": 645.68,
+      "duration": 0,
+      "text": "null because you know we have to do it last because we we are using the root.'s"
+    },
+    {
+      "start": 648.23,
+      "duration": 0,
+      "text": "last because we we are using the root.'s"
+    },
+    {
+      "start": 648.24,
+      "duration": 0,
+      "text": "last because we we are using the root.'s 's original value in this statement up"
+    },
+    {
+      "start": 650.949,
+      "duration": 0,
+      "text": "'s original value in this statement up"
+    },
+    {
+      "start": 650.9590000000001,
+      "duration": 0,
+      "text": "'s original value in this statement up above. Right? And the reason why this"
+    },
+    {
+      "start": 653.91,
+      "duration": 0,
+      "text": "above. Right? And the reason why this"
+    },
+    {
+      "start": 653.92,
+      "duration": 0,
+      "text": "above. Right? And the reason why this line goes second is because we're"
+    },
+    {
+      "start": 656.15,
+      "duration": 0,
+      "text": "line goes second is because we're"
+    },
+    {
+      "start": 656.16,
+      "duration": 0,
+      "text": "line goes second is because we're reassigning root. And we are actually"
+    },
+    {
+      "start": 658.87,
+      "duration": 0,
+      "text": "reassigning root. And we are actually"
+    },
+    {
+      "start": 658.88,
+      "duration": 0,
+      "text": "reassigning root. And we are actually using root.right in the line up above."
+    },
+    {
+      "start": 662.069,
+      "duration": 0,
+      "text": "using root.right in the line up above."
+    },
+    {
+      "start": 662.079,
+      "duration": 0,
+      "text": "using root.right in the line up above. So this order that I wrote these three"
+    },
+    {
+      "start": 664.389,
+      "duration": 0,
+      "text": "So this order that I wrote these three"
+    },
+    {
+      "start": 664.399,
+      "duration": 0,
+      "text": "So this order that I wrote these three lines of code is not random. We had to"
+    },
+    {
+      "start": 666.87,
+      "duration": 0,
+      "text": "lines of code is not random. We had to"
+    },
+    {
+      "start": 666.88,
+      "duration": 0,
+      "text": "lines of code is not random. We had to do it this way because we had to use the"
+    },
+    {
+      "start": 669.19,
+      "duration": 0,
+      "text": "do it this way because we had to use the"
+    },
+    {
+      "start": 669.2,
+      "duration": 0,
+      "text": "do it this way because we had to use the original values of the pointers before"
+    },
+    {
+      "start": 671.11,
+      "duration": 0,
+      "text": "original values of the pointers before"
+    },
+    {
+      "start": 671.12,
+      "duration": 0,
+      "text": "original values of the pointers before we ended up changing them. But this is"
+    },
+    {
+      "start": 674.63,
+      "duration": 0,
+      "text": "we ended up changing them. But this is"
+    },
+    {
+      "start": 674.64,
+      "duration": 0,
+      "text": "we ended up changing them. But this is basically it. This is the entire insert"
+    },
+    {
+      "start": 677.03,
+      "duration": 0,
+      "text": "basically it. This is the entire insert"
+    },
+    {
+      "start": 677.04,
+      "duration": 0,
+      "text": "basically it. This is the entire insert operation and then setting the left to"
+    },
+    {
+      "start": 679.35,
+      "duration": 0,
+      "text": "operation and then setting the left to"
+    },
+    {
+      "start": 679.36,
+      "duration": 0,
+      "text": "operation and then setting the left to null. And we're only going to be doing"
+    },
+    {
+      "start": 680.87,
+      "duration": 0,
+      "text": "null. And we're only going to be doing"
+    },
+    {
+      "start": 680.88,
+      "duration": 0,
+      "text": "null. And we're only going to be doing that if the left uh link the left tree"
+    },
+    {
+      "start": 683.35,
+      "duration": 0,
+      "text": "that if the left uh link the left tree"
+    },
+    {
+      "start": 683.36,
+      "duration": 0,
+      "text": "that if the left uh link the left tree is non-null, right? And instead of even"
+    },
+    {
+      "start": 686.389,
+      "duration": 0,
+      "text": "is non-null, right? And instead of even"
+    },
+    {
+      "start": 686.399,
+      "duration": 0,
+      "text": "is non-null, right? And instead of even using left.tail, we could even just say"
+    },
+    {
+      "start": 688.47,
+      "duration": 0,
+      "text": "using left.tail, we could even just say"
+    },
+    {
+      "start": 688.48,
+      "duration": 0,
+      "text": "using left.tail, we could even just say root."
+    },
+    {
+      "start": 690.87,
+      "duration": 0,
+      "text": "root."
+    },
+    {
+      "start": 690.88,
+      "duration": 0,
+      "text": "root. You know, if this makes more sense."
+    },
+    {
+      "start": 692.949,
+      "duration": 0,
+      "text": "You know, if this makes more sense."
+    },
+    {
+      "start": 692.9590000000001,
+      "duration": 0,
+      "text": "You know, if this makes more sense. Either one is fine, I believe. Okay. And"
+    },
+    {
+      "start": 695.269,
+      "duration": 0,
+      "text": "Either one is fine, I believe. Okay. And"
+    },
+    {
+      "start": 695.279,
+      "duration": 0,
+      "text": "Either one is fine, I believe. Okay. And remember the last thing. Remember this"
+    },
+    {
+      "start": 696.949,
+      "duration": 0,
+      "text": "remember the last thing. Remember this"
+    },
+    {
+      "start": 696.9590000000001,
+      "duration": 0,
+      "text": "remember the last thing. Remember this DFS is supposed to flatten and it's"
+    },
+    {
+      "start": 699.269,
+      "duration": 0,
+      "text": "DFS is supposed to flatten and it's"
+    },
+    {
+      "start": 699.279,
+      "duration": 0,
+      "text": "DFS is supposed to flatten and it's supposed to return the list of the tail"
+    },
+    {
+      "start": 702.15,
+      "duration": 0,
+      "text": "supposed to return the list of the tail"
+    },
+    {
+      "start": 702.16,
+      "duration": 0,
+      "text": "supposed to return the list of the tail or you know the the tail of the list. So"
+    },
+    {
+      "start": 705.19,
+      "duration": 0,
+      "text": "or you know the the tail of the list. So"
+    },
+    {
+      "start": 705.2,
+      "duration": 0,
+      "text": "or you know the the tail of the list. So what is that going to be? Isn't it true"
+    },
+    {
+      "start": 707.99,
+      "duration": 0,
+      "text": "what is that going to be? Isn't it true"
+    },
+    {
+      "start": 708.0,
+      "duration": 0,
+      "text": "what is that going to be? Isn't it true that the right tail, you know, the right"
+    },
+    {
+      "start": 711.43,
+      "duration": 0,
+      "text": "that the right tail, you know, the right"
+    },
+    {
+      "start": 711.44,
+      "duration": 0,
+      "text": "that the right tail, you know, the right subre's tail is going to be the tail of"
+    },
+    {
+      "start": 713.99,
+      "duration": 0,
+      "text": "subre's tail is going to be the tail of"
+    },
+    {
+      "start": 714.0,
+      "duration": 0,
+      "text": "subre's tail is going to be the tail of the entire linked list or the entire"
+    },
+    {
+      "start": 716.389,
+      "duration": 0,
+      "text": "the entire linked list or the entire"
+    },
+    {
+      "start": 716.399,
+      "duration": 0,
+      "text": "the entire linked list or the entire tree? Like isn't that true? That makes"
+    },
+    {
+      "start": 718.47,
+      "duration": 0,
+      "text": "tree? Like isn't that true? That makes"
+    },
+    {
+      "start": 718.48,
+      "duration": 0,
+      "text": "tree? Like isn't that true? That makes sense, right? The the right tree's tail"
+    },
+    {
+      "start": 720.949,
+      "duration": 0,
+      "text": "sense, right? The the right tree's tail"
+    },
+    {
+      "start": 720.959,
+      "duration": 0,
+      "text": "sense, right? The the right tree's tail is going to be the entire tail. But what"
+    },
+    {
+      "start": 723.11,
+      "duration": 0,
+      "text": "is going to be the entire tail. But what"
+    },
+    {
+      "start": 723.12,
+      "duration": 0,
+      "text": "is going to be the entire tail. But what if the right tail is null? What if the"
+    },
+    {
+      "start": 726.23,
+      "duration": 0,
+      "text": "if the right tail is null? What if the"
+    },
+    {
+      "start": 726.24,
+      "duration": 0,
+      "text": "if the right tail is null? What if the right subree was empty? Then what's the"
+    },
+    {
+      "start": 728.55,
+      "duration": 0,
+      "text": "right subree was empty? Then what's the"
+    },
+    {
+      "start": 728.56,
+      "duration": 0,
+      "text": "right subree was empty? Then what's the tail going to be? Okay, in that case,"
+    },
+    {
+      "start": 730.55,
+      "duration": 0,
+      "text": "tail going to be? Okay, in that case,"
+    },
+    {
+      "start": 730.56,
+      "duration": 0,
+      "text": "tail going to be? Okay, in that case, the tail is going to be the left tail,"
+    },
+    {
+      "start": 733.19,
+      "duration": 0,
+      "text": "the tail is going to be the left tail,"
+    },
+    {
+      "start": 733.2,
+      "duration": 0,
+      "text": "the tail is going to be the left tail, right? But what if the left the right"
+    },
+    {
+      "start": 736.069,
+      "duration": 0,
+      "text": "right? But what if the left the right"
+    },
+    {
+      "start": 736.079,
+      "duration": 0,
+      "text": "right? But what if the left the right subree and the left subree were empty?"
+    },
+    {
+      "start": 738.949,
+      "duration": 0,
+      "text": "subree and the left subree were empty?"
+    },
+    {
+      "start": 738.959,
+      "duration": 0,
+      "text": "subree and the left subree were empty? So you know these tails happen to be"
+    },
+    {
+      "start": 740.87,
+      "duration": 0,
+      "text": "So you know these tails happen to be"
+    },
+    {
+      "start": 740.88,
+      "duration": 0,
+      "text": "So you know these tails happen to be null. In that case the tail is going to"
+    },
+    {
+      "start": 743.91,
+      "duration": 0,
+      "text": "null. In that case the tail is going to"
+    },
+    {
+      "start": 743.92,
+      "duration": 0,
+      "text": "null. In that case the tail is going to end up being whatever the root is,"
+    },
+    {
+      "start": 745.91,
+      "duration": 0,
+      "text": "end up being whatever the root is,"
+    },
+    {
+      "start": 745.92,
+      "duration": 0,
+      "text": "end up being whatever the root is, right? Because the root is the only"
+    },
+    {
+      "start": 747.43,
+      "duration": 0,
+      "text": "right? Because the root is the only"
+    },
+    {
+      "start": 747.44,
+      "duration": 0,
+      "text": "right? Because the root is the only node. It doesn't have any left or right"
+    },
+    {
+      "start": 749.91,
+      "duration": 0,
+      "text": "node. It doesn't have any left or right"
+    },
+    {
+      "start": 749.92,
+      "duration": 0,
+      "text": "node. It doesn't have any left or right sub trees. So this is the order. If one"
+    },
+    {
+      "start": 752.629,
+      "duration": 0,
+      "text": "sub trees. So this is the order. If one"
+    },
+    {
+      "start": 752.639,
+      "duration": 0,
+      "text": "sub trees. So this is the order. If one of if this is null, then we return this."
+    },
+    {
+      "start": 754.55,
+      "duration": 0,
+      "text": "of if this is null, then we return this."
+    },
+    {
+      "start": 754.56,
+      "duration": 0,
+      "text": "of if this is null, then we return this. If this is null, then we return this."
+    },
+    {
+      "start": 756.47,
+      "duration": 0,
+      "text": "If this is null, then we return this."
+    },
+    {
+      "start": 756.48,
+      "duration": 0,
+      "text": "If this is null, then we return this. You know, you could write some if"
+    },
+    {
+      "start": 757.75,
+      "duration": 0,
+      "text": "You know, you could write some if"
+    },
+    {
+      "start": 757.76,
+      "duration": 0,
+      "text": "You know, you could write some if statements uh depending on what language"
+    },
+    {
+      "start": 759.75,
+      "duration": 0,
+      "text": "statements uh depending on what language"
+    },
+    {
+      "start": 759.76,
+      "duration": 0,
+      "text": "statements uh depending on what language you're using. But at least in Python, a"
+    },
+    {
+      "start": 762.55,
+      "duration": 0,
+      "text": "you're using. But at least in Python, a"
+    },
+    {
+      "start": 762.56,
+      "duration": 0,
+      "text": "you're using. But at least in Python, a little easy and neat way to write this"
+    },
+    {
+      "start": 765.43,
+      "duration": 0,
+      "text": "little easy and neat way to write this"
+    },
+    {
+      "start": 765.44,
+      "duration": 0,
+      "text": "little easy and neat way to write this code out is to do with boolean. So, uh"
+    },
+    {
+      "start": 769.03,
+      "duration": 0,
+      "text": "code out is to do with boolean. So, uh"
+    },
+    {
+      "start": 769.04,
+      "duration": 0,
+      "text": "code out is to do with boolean. So, uh you know, just put an or in between each"
+    },
+    {
+      "start": 771.269,
+      "duration": 0,
+      "text": "you know, just put an or in between each"
+    },
+    {
+      "start": 771.279,
+      "duration": 0,
+      "text": "you know, just put an or in between each of these. And the reason this works is"
+    },
+    {
+      "start": 774.629,
+      "duration": 0,
+      "text": "of these. And the reason this works is"
+    },
+    {
+      "start": 774.639,
+      "duration": 0,
+      "text": "of these. And the reason this works is because the way Python evaluates it is"
+    },
+    {
+      "start": 776.949,
+      "duration": 0,
+      "text": "because the way Python evaluates it is"
+    },
+    {
+      "start": 776.9590000000001,
+      "duration": 0,
+      "text": "because the way Python evaluates it is if this ends up being non-null, then"
+    },
+    {
+      "start": 780.15,
+      "duration": 0,
+      "text": "if this ends up being non-null, then"
+    },
+    {
+      "start": 780.16,
+      "duration": 0,
+      "text": "if this ends up being non-null, then last will be assigned to the right tail."
+    },
+    {
+      "start": 782.87,
+      "duration": 0,
+      "text": "last will be assigned to the right tail."
+    },
+    {
+      "start": 782.88,
+      "duration": 0,
+      "text": "last will be assigned to the right tail. If it is null, then it'll look at the"
+    },
+    {
+      "start": 785.35,
+      "duration": 0,
+      "text": "If it is null, then it'll look at the"
+    },
+    {
+      "start": 785.36,
+      "duration": 0,
+      "text": "If it is null, then it'll look at the next value and say, okay, is this null?"
+    },
+    {
+      "start": 788.389,
+      "duration": 0,
+      "text": "next value and say, okay, is this null?"
+    },
+    {
+      "start": 788.399,
+      "duration": 0,
+      "text": "next value and say, okay, is this null? If it's nonnull, then this is what's"
+    },
+    {
+      "start": 790.71,
+      "duration": 0,
+      "text": "If it's nonnull, then this is what's"
+    },
+    {
+      "start": 790.72,
+      "duration": 0,
+      "text": "If it's nonnull, then this is what's going to be assigned to last. If both of"
+    },
+    {
+      "start": 793.03,
+      "duration": 0,
+      "text": "going to be assigned to last. If both of"
+    },
+    {
+      "start": 793.04,
+      "duration": 0,
+      "text": "going to be assigned to last. If both of these are null, then this one will"
+    },
+    {
+      "start": 795.269,
+      "duration": 0,
+      "text": "these are null, then this one will"
+    },
+    {
+      "start": 795.279,
+      "duration": 0,
+      "text": "these are null, then this one will definitely be nonnull. U and this one"
+    },
+    {
+      "start": 798.55,
+      "duration": 0,
+      "text": "definitely be nonnull. U and this one"
+    },
+    {
+      "start": 798.56,
+      "duration": 0,
+      "text": "definitely be nonnull. U and this one will be assigned to last. So, and then"
+    },
+    {
+      "start": 801.11,
+      "duration": 0,
+      "text": "will be assigned to last. So, and then"
+    },
+    {
+      "start": 801.12,
+      "duration": 0,
+      "text": "will be assigned to last. So, and then we can just return last. So, it's, you"
+    },
+    {
+      "start": 804.629,
+      "duration": 0,
+      "text": "we can just return last. So, it's, you"
+    },
+    {
+      "start": 804.639,
+      "duration": 0,
+      "text": "we can just return last. So, it's, you know, kind of an intuitive way for me at"
+    },
+    {
+      "start": 806.15,
+      "duration": 0,
+      "text": "know, kind of an intuitive way for me at"
+    },
+    {
+      "start": 806.16,
+      "duration": 0,
+      "text": "know, kind of an intuitive way for me at least and a concise way to write this"
+    },
+    {
+      "start": 808.15,
+      "duration": 0,
+      "text": "least and a concise way to write this"
+    },
+    {
+      "start": 808.16,
+      "duration": 0,
+      "text": "least and a concise way to write this out. So, that's how I'm going to do it."
+    },
+    {
+      "start": 809.91,
+      "duration": 0,
+      "text": "out. So, that's how I'm going to do it."
+    },
+    {
+      "start": 809.92,
+      "duration": 0,
+      "text": "out. So, that's how I'm going to do it. You could do with conditionals if you"
+    },
+    {
+      "start": 811.829,
+      "duration": 0,
+      "text": "You could do with conditionals if you"
+    },
+    {
+      "start": 811.8389999999999,
+      "duration": 0,
+      "text": "You could do with conditionals if you want. Uh, and then all we really need to"
+    },
+    {
+      "start": 813.509,
+      "duration": 0,
+      "text": "want. Uh, and then all we really need to"
+    },
+    {
+      "start": 813.519,
+      "duration": 0,
+      "text": "want. Uh, and then all we really need to do is call the the flatten function, the"
+    },
+    {
+      "start": 815.91,
+      "duration": 0,
+      "text": "do is call the the flatten function, the"
+    },
+    {
+      "start": 815.92,
+      "duration": 0,
+      "text": "do is call the the flatten function, the DFS function, passing in the root node."
+    },
+    {
+      "start": 818.23,
+      "duration": 0,
+      "text": "DFS function, passing in the root node."
+    },
+    {
+      "start": 818.24,
+      "duration": 0,
+      "text": "DFS function, passing in the root node. We don't have to return anything because"
+    },
+    {
+      "start": 819.99,
+      "duration": 0,
+      "text": "We don't have to return anything because"
+    },
+    {
+      "start": 820.0,
+      "duration": 0,
+      "text": "We don't have to return anything because remember our root function flatten"
+    },
+    {
+      "start": 821.829,
+      "duration": 0,
+      "text": "remember our root function flatten"
+    },
+    {
+      "start": 821.8389999999999,
+      "duration": 0,
+      "text": "remember our root function flatten doesn't require us to return anything."
+    },
+    {
+      "start": 823.43,
+      "duration": 0,
+      "text": "doesn't require us to return anything."
+    },
+    {
+      "start": 823.44,
+      "duration": 0,
+      "text": "doesn't require us to return anything. So just calling this function is good"
+    },
+    {
+      "start": 825.35,
+      "duration": 0,
+      "text": "So just calling this function is good"
+    },
+    {
+      "start": 825.36,
+      "duration": 0,
+      "text": "So just calling this function is good enough. Okay. And actually just caught a"
+    },
+    {
+      "start": 827.19,
+      "duration": 0,
+      "text": "enough. Okay. And actually just caught a"
+    },
+    {
+      "start": 827.2,
+      "duration": 0,
+      "text": "enough. Okay. And actually just caught a quick typo. So in this line, for some"
+    },
+    {
+      "start": 829.59,
+      "duration": 0,
+      "text": "quick typo. So in this line, for some"
+    },
+    {
+      "start": 829.6,
+      "duration": 0,
+      "text": "quick typo. So in this line, for some reason, I wrote left tail.next when we"
+    },
+    {
+      "start": 832.15,
+      "duration": 0,
+      "text": "reason, I wrote left tail.next when we"
+    },
+    {
+      "start": 832.16,
+      "duration": 0,
+      "text": "reason, I wrote left tail.next when we actually want the right pointer of left"
+    },
+    {
+      "start": 835.11,
+      "duration": 0,
+      "text": "actually want the right pointer of left"
+    },
+    {
+      "start": 835.12,
+      "duration": 0,
+      "text": "actually want the right pointer of left tail, right? Because we're actually"
+    },
+    {
+      "start": 836.389,
+      "duration": 0,
+      "text": "tail, right? Because we're actually"
+    },
+    {
+      "start": 836.399,
+      "duration": 0,
+      "text": "tail, right? Because we're actually using the right pointers. So sorry about"
+    },
+    {
+      "start": 838.87,
+      "duration": 0,
+      "text": "using the right pointers. So sorry about"
+    },
+    {
+      "start": 838.88,
+      "duration": 0,
+      "text": "using the right pointers. So sorry about that. I hope that you caught it and it"
+    },
+    {
+      "start": 840.949,
+      "duration": 0,
+      "text": "that. I hope that you caught it and it"
+    },
+    {
+      "start": 840.959,
+      "duration": 0,
+      "text": "that. I hope that you caught it and it wasn't too confusing, but otherwise,"
+    },
+    {
+      "start": 842.389,
+      "duration": 0,
+      "text": "wasn't too confusing, but otherwise,"
+    },
+    {
+      "start": 842.399,
+      "duration": 0,
+      "text": "wasn't too confusing, but otherwise, let's run the code. And it does work. As"
+    },
+    {
+      "start": 844.389,
+      "duration": 0,
+      "text": "let's run the code. And it does work. As"
+    },
+    {
+      "start": 844.399,
+      "duration": 0,
+      "text": "let's run the code. And it does work. As you can see on the left side, it is a"
+    },
+    {
+      "start": 846.55,
+      "duration": 0,
+      "text": "you can see on the left side, it is a"
+    },
+    {
+      "start": 846.56,
+      "duration": 0,
+      "text": "you can see on the left side, it is a linear time algorithm. It looks like the"
+    },
+    {
+      "start": 848.15,
+      "duration": 0,
+      "text": "linear time algorithm. It looks like the"
+    },
+    {
+      "start": 848.16,
+      "duration": 0,
+      "text": "linear time algorithm. It looks like the time complexity isn't super efficient"
+    },
+    {
+      "start": 849.75,
+      "duration": 0,
+      "text": "time complexity isn't super efficient"
+    },
+    {
+      "start": 849.76,
+      "duration": 0,
+      "text": "time complexity isn't super efficient for whatever reason, but I don't pay too"
+    },
+    {
+      "start": 852.069,
+      "duration": 0,
+      "text": "for whatever reason, but I don't pay too"
+    },
+    {
+      "start": 852.079,
+      "duration": 0,
+      "text": "for whatever reason, but I don't pay too much attention to that. So, I hope that"
+    },
+    {
+      "start": 853.91,
+      "duration": 0,
+      "text": "much attention to that. So, I hope that"
+    },
+    {
+      "start": 853.92,
+      "duration": 0,
+      "text": "much attention to that. So, I hope that this was helpful. If it was, please like"
+    },
+    {
+      "start": 856.31,
+      "duration": 0,
+      "text": "this was helpful. If it was, please like"
+    },
+    {
+      "start": 856.32,
+      "duration": 0,
+      "text": "this was helpful. If it was, please like and subscribe. It supports the channel a"
+    },
+    {
+      "start": 858.47,
+      "duration": 0,
+      "text": "and subscribe. It supports the channel a"
+    },
+    {
+      "start": 858.48,
+      "duration": 0,
+      "text": "and subscribe. It supports the channel a lot. Consider checking out my Patreon"
+    },
+    {
+      "start": 860.31,
+      "duration": 0,
+      "text": "lot. Consider checking out my Patreon"
+    },
+    {
+      "start": 860.32,
+      "duration": 0,
+      "text": "lot. Consider checking out my Patreon where you can further support the"
+    },
+    {
+      "start": 861.509,
+      "duration": 0,
+      "text": "where you can further support the"
+    },
+    {
+      "start": 861.519,
+      "duration": 0,
+      "text": "where you can further support the channel if you'd like. And hopefully,"
+    },
+    {
+      "start": 863.509,
+      "duration": 0,
+      "text": "channel if you'd like. And hopefully,"
+    },
+    {
+      "start": 863.519,
+      "duration": 0,
+      "text": "channel if you'd like. And hopefully, I'll see you pretty soon. Thanks for"
+    },
+    {
+      "start": 865.35,
+      "duration": 0,
+      "text": "I'll see you pretty soon. Thanks for"
+    },
+    {
+      "start": 865.36,
+      "duration": 0,
+      "text": "I'll see you pretty soon. Thanks for watching."
+    }
+  ],
+  "collected_at": "2026-01-21T16:18:07.095665",
+  "transcript_source": "yt-dlp-auto"
+}

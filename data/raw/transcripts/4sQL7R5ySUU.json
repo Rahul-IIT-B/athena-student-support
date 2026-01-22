@@ -1,0 +1,2952 @@
+{
+  "video_id": "4sQL7R5ySUU",
+  "title": "First and Last Position of Element in Sorted Array - Binary Search - Leetcode 34",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=4sQL7R5ySUU",
+  "duration": 572.0,
+  "transcript": "hey everyone welcome back and let's hey everyone welcome back and let's write some more neat code today so today write some more neat code today so today write some more neat code today so today let's solve let's solve let's solve first and last position of an element in first and last position of an element in first and last position of an element in a sorted array a sorted array a sorted array so we're given an array of numbers and so we're given an array of numbers and so we're given an array of numbers and they're in sorted order in ascending they're in sorted order in ascending they're in sorted order in ascending order and we just want to order and we just want to order and we just want to find a certain value so a target value find a certain value so a target value find a certain value so a target value that we're looking for that we're looking for that we're looking for and we want to find the starting and and we want to find the starting and and we want to find the starting and ending ending ending index of that value so in other words index of that value so in other words index of that value so in other words there could be there could be there could be multiple copies of this target value multiple copies of this target value multiple copies of this target value in our input array and if we cannot find in our input array and if we cannot find in our input array and if we cannot find the target then we can just return the target then we can just return the target then we can just return negative one as the start and ending negative one as the start and ending negative one as the start and ending indices indices indices but so let's look at the first example but so let's look at the first example but so let's look at the first example so we have a target so we have a target so we have a target a and you see that there's two eights in a and you see that there's two eights in a and you see that there's two eights in our example and the index of them is so our example and the index of them is so our example and the index of them is so we're starting at zero this is going to we're starting at zero this is going to we're starting at zero this is going to be be be three this is going to be four so the three this is going to be four so the three this is going to be four so the starting index is three the ending index starting index is three the ending index starting index is three the ending index is four so we can return is four so we can return is four so we can return three four and in another example we're three four and in another example we're three four and in another example we're looking for looking for looking for six but we see six does not exist in our six but we see six does not exist in our six but we see six does not exist in our input array so we just return negative input array so we just return negative input array so we just return negative one negative one one negative one one negative one now this problem is pretty easy and now this problem is pretty easy and now this problem is pretty easy and pretty obvious how to solve it right pretty obvious how to solve it right pretty obvious how to solve it right like like like the first thing you do is just scan the first thing you do is just scan the first thing you do is just scan through keep looking for eight through keep looking for eight through keep looking for eight this is the first date then we keep this is the first date then we keep this is the first date then we keep searching and then we find that this is searching and then we find that this is searching and then we find that this is the last eight because the next value is the last eight because the next value is the last eight because the next value is ten ten ten so then we can return the indices of so then we can return the indices of so then we can return the indices of these and that's pretty easy but that's these and that's pretty easy but that's these and that's pretty easy but that's going to be big going to be big going to be big o of n time but we wanna solve this in o of n time but we wanna solve this in o of n time but we wanna solve this in login time which isn't a problem either login time which isn't a problem either login time which isn't a problem either because we know there's a log n because we know there's a log n because we know there's a log n algorithm called binary search and algorithm called binary search and algorithm called binary search and that's what we're going to use to solve that's what we're going to use to solve that's what we're going to use to solve this problem this problem this problem efficiently so let's say that this is efficiently so let's say that this is efficiently so let's say that this is our input array our input array our input array we have six elements we want to look for we have six elements we want to look for we have six elements we want to look for the target which the target which the target which is a right let's assume we were just is a right let's assume we were just is a right let's assume we were just doing a regular binary search how would doing a regular binary search how would doing a regular binary search how would we do that we would have a we do that we would have a we do that we would have a left and right pointer right initially left and right pointer right initially left and right pointer right initially like this like this like this we'd compute the middle value by taking we'd compute the middle value by taking we'd compute the middle value by taking our left our left our left and right and dividing it by 2 gives us and right and dividing it by 2 gives us and right and dividing it by 2 gives us the middle so let's say we put our the middle so let's say we put our the middle so let's say we put our middle index over here we look at this middle index over here we look at this middle index over here we look at this value it's value it's value it's not our target which is 8 so then we not our target which is 8 so then we not our target which is 8 so then we have to update have to update have to update our pointers right so we're going to our pointers right so we're going to our pointers right so we're going to update the middle and we're going to update the middle and we're going to update the middle and we're going to update the left pointer because we know update the left pointer because we know update the left pointer because we know 8 is what we're looking for but 7 is too 8 is what we're looking for but 7 is too 8 is what we're looking for but 7 is too small so we're going to start looking at small so we're going to start looking at small so we're going to start looking at the values the values the values to the right of the array so we move to the right of the array so we move to the right of the array so we move our left pointer over here we don't have our left pointer over here we don't have our left pointer over here we don't have to consider to consider to consider these values anymore so now when we these values anymore so now when we these values anymore so now when we recompute the middle we're going to put recompute the middle we're going to put recompute the middle we're going to put it over here right it over here right it over here right in between the left and the right and in between the left and the right and in between the left and the right and now we look at the value over here and now we look at the value over here and now we look at the value over here and we see we see we see yes this is the target eight this is yes this is the target eight this is yes this is the target eight this is what we're looking for what we're looking for what we're looking for so are we done now that's how regular so are we done now that's how regular so are we done now that's how regular binary search would work binary search would work binary search would work right but in this case we want the left right but in this case we want the left right but in this case we want the left most most most eight value that occurs and the right eight value that occurs and the right eight value that occurs and the right most right we want most right we want most right we want both of these so how am i gonna both of these so how am i gonna both of these so how am i gonna implement that implement that implement that and actually it's technically possible and actually it's technically possible and actually it's technically possible that that that this value could also be eight right but this value could also be eight right but this value could also be eight right but our algorithm would stop our algorithm would stop our algorithm would stop here and if this value was eight then we here and if this value was eight then we here and if this value was eight then we would want this would want this would want this and this the indexes of these two and this the indexes of these two and this the indexes of these two positions right so how are we going to positions right so how are we going to positions right so how are we going to handle that handle that handle that well we can modify our binary search well we can modify our binary search well we can modify our binary search algorithm algorithm algorithm so let's actually assume that this value so let's actually assume that this value so let's actually assume that this value is a so i'm going to change this to an is a so i'm going to change this to an is a so i'm going to change this to an 8. i'm going to continue my binary 8. i'm going to continue my binary 8. i'm going to continue my binary search because even though this value is search because even though this value is search because even though this value is an an an a and let's say we know the indexes of a and let's say we know the indexes of a and let's say we know the indexes of these these these so we know this is an a and the index is so we know this is an a and the index is so we know this is an a and the index is four but we know that the four but we know that the four but we know that the rightmost a has an index of five which rightmost a has an index of five which rightmost a has an index of five which is what we actually want is what we actually want is what we actually want so i'm going to continue the binary so i'm going to continue the binary so i'm going to continue the binary search i'm going to search i'm going to search i'm going to update i'm going to look for the right update i'm going to look for the right update i'm going to look for the right most 8 value in our input array most 8 value in our input array most 8 value in our input array so what i'm going to do now is update so what i'm going to do now is update so what i'm going to do now is update our left pointer our left pointer our left pointer i'm going to shift the left pointer over i'm going to shift the left pointer over i'm going to shift the left pointer over here in the same position as the right here in the same position as the right here in the same position as the right pointer and i'm going to pointer and i'm going to pointer and i'm going to check this value hey it's 8 again it's check this value hey it's 8 again it's check this value hey it's 8 again it's exactly the target we're looking for and exactly the target we're looking for and exactly the target we're looking for and we have no more values to the right of we have no more values to the right of we have no more values to the right of it it it so the rightmost index that an eight so the rightmost index that an eight so the rightmost index that an eight occurs occurs occurs at is index five so in our result at is index five so in our result at is index five so in our result for the rightmost index we'd put five we for the rightmost index we'd put five we for the rightmost index we'd put five we don't have the left index don't have the left index don't have the left index yet but that's what we're gonna find yet but that's what we're gonna find yet but that's what we're gonna find next so now what we're gonna do is we're next so now what we're gonna do is we're next so now what we're gonna do is we're gonna look for the gonna look for the gonna look for the most index where an 8 occurs and we can most index where an 8 occurs and we can most index where an 8 occurs and we can see that this is the position but we're see that this is the position but we're see that this is the position but we're going to find it using binary search so going to find it using binary search so going to find it using binary search so we're going to restart our binary search we're going to restart our binary search we're going to restart our binary search so so so in this case we're going to run binary in this case we're going to run binary in this case we're going to run binary search twice but we know search twice but we know search twice but we know binary search is log n so the time binary search is log n so the time binary search is log n so the time complexity is still complexity is still complexity is still going to be big o of log n right going to be big o of log n right going to be big o of log n right so we initialize our pointers again we so we initialize our pointers again we so we initialize our pointers again we compute let's say the mid to be over compute let's say the mid to be over compute let's say the mid to be over here we see that this is seven it's too here we see that this is seven it's too here we see that this is seven it's too small so we're gonna update our pointers small so we're gonna update our pointers small so we're gonna update our pointers we're going to put we're going to put we're going to put the left pointer over here now and we're the left pointer over here now and we're the left pointer over here now and we're going to put the right pointer over here going to put the right pointer over here going to put the right pointer over here we don't have to check we don't have to check we don't have to check these elements next we're going to these elements next we're going to these elements next we're going to compute the mid to be over here right so compute the mid to be over here right so compute the mid to be over here right so great we found an 8 that's what we were great we found an 8 that's what we were great we found an 8 that's what we were looking for that's our target but we looking for that's our target but we looking for that's our target but we in this case we want the left most eight in this case we want the left most eight in this case we want the left most eight value that we can find value that we can find value that we can find so in this case i'm gonna cross out our so in this case i'm gonna cross out our so in this case i'm gonna cross out our right pointer right pointer right pointer and move the right pointer over here to and move the right pointer over here to and move the right pointer over here to mid mid mid minus one last time we put it over here minus one last time we put it over here minus one last time we put it over here we took our we took our we took our left pointer and put it over here which left pointer and put it over here which left pointer and put it over here which was mid plus one but in this case we're was mid plus one but in this case we're was mid plus one but in this case we're gonna take our right pointer gonna take our right pointer gonna take our right pointer shift it to mid minus one so now let me shift it to mid minus one so now let me shift it to mid minus one so now let me show you the code show you the code show you the code so the first thing i'm gonna do is so the first thing i'm gonna do is so the first thing i'm gonna do is create a helper function to actually do create a helper function to actually do create a helper function to actually do the binary search for us because when we the binary search for us because when we the binary search for us because when we know that we're gonna have to call the know that we're gonna have to call the know that we're gonna have to call the function function function twice to find the left and the right twice to find the left and the right twice to find the left and the right index so i'm gonna pass index so i'm gonna pass index so i'm gonna pass in nums and i'm gonna pass in the target in nums and i'm gonna pass in the target in nums and i'm gonna pass in the target that we're looking for that we're looking for that we're looking for and lastly i'm going to pass in a third and lastly i'm going to pass in a third and lastly i'm going to pass in a third variable called variable called variable called left bias so left bias can either be left bias so left bias can either be left bias so left bias can either be true or false and if it's true or false and if it's true or false and if it's false then we're assuming that the false then we're assuming that the false then we're assuming that the result result result is right biased and basically what that is right biased and basically what that is right biased and basically what that means is what i showed you in the means is what i showed you in the means is what i showed you in the picture so picture so picture so in if we're if left bias is true that in if we're if left bias is true that in if we're if left bias is true that means we're looking for the left most means we're looking for the left most means we're looking for the left most index if it's false that means we're index if it's false that means we're index if it's false that means we're going to look for the rightmost index going to look for the rightmost index going to look for the rightmost index the right biased index the right biased index the right biased index so we're running binary search so let's so we're running binary search so let's so we're running binary search so let's get our left and right pointers left is get our left and right pointers left is get our left and right pointers left is going to be 0 going to be 0 going to be 0 right is going to be the length of the right is going to be the length of the right is going to be the length of the input minus 1 input minus 1 input minus 1 and we're going to keep going while our and we're going to keep going while our and we're going to keep going while our left pointer is less than or equal to left pointer is less than or equal to left pointer is less than or equal to the the the right pointer so the first thing we're right pointer so the first thing we're right pointer so the first thing we're going to check is going to check is going to check is possibly if our target is even bigger possibly if our target is even bigger possibly if our target is even bigger than the number we're looking for and than the number we're looking for and than the number we're looking for and let's first compute that index so the let's first compute that index so the let's first compute that index so the middle index is going to be middle index is going to be middle index is going to be left plus right divided by two in python left plus right divided by two in python left plus right divided by two in python you need a double slash you need a double slash you need a double slash for integer division and so for integer division and so for integer division and so let's get that value so if the target is let's get that value so if the target is let's get that value so if the target is even bigger than the position we're at even bigger than the position we're at even bigger than the position we're at then we have to then we have to then we have to and then we have to search to the right and then we have to search to the right and then we have to search to the right position so we're going to take our left position so we're going to take our left position so we're going to take our left pointer and pointer and pointer and shift it to middle plus one otherwise if shift it to middle plus one otherwise if shift it to middle plus one otherwise if the opposite is true so if the target is the opposite is true so if the target is the opposite is true so if the target is too small it's smaller than too small it's smaller than too small it's smaller than the middle index then what we're going the middle index then what we're going the middle index then what we're going to do is search to the to do is search to the to do is search to the left so we're going to update our right left so we're going to update our right left so we're going to update our right pointer and take it to be pointer and take it to be pointer and take it to be middle minus 1. and lastly middle minus 1. and lastly middle minus 1. and lastly is the case where we do find the target is the case where we do find the target is the case where we do find the target value that we're looking for value that we're looking for value that we're looking for and so what i'm going to do is have and so what i'm going to do is have and so what i'm going to do is have another variable called i so we're going another variable called i so we're going another variable called i so we're going to store the index of it to store the index of it to store the index of it initially we're going to have this to be initially we're going to have this to be initially we're going to have this to be negative 1 but every time we find negative 1 but every time we find negative 1 but every time we find the target value we're going to set i the target value we're going to set i the target value we're going to set i equal equal equal to the middle index that we just found to the middle index that we just found to the middle index that we just found it at now this by itself right if we it at now this by itself right if we it at now this by itself right if we stop it like stop it like stop it like this this is so far basically this this is so far basically this this is so far basically just regular binary search right but to just regular binary search right but to just regular binary search right but to make the modification to have a bias to make the modification to have a bias to make the modification to have a bias to this what i'm going to do here is even this what i'm going to do here is even this what i'm going to do here is even if we if we if we find the target what i'm gonna do is if find the target what i'm gonna do is if find the target what i'm gonna do is if left bias is true that means we're left bias is true that means we're left bias is true that means we're looking for the left looking for the left looking for the left most value so even if we find the target most value so even if we find the target most value so even if we find the target value value value over here we're gonna still update our over here we're gonna still update our over here we're gonna still update our pointers pointers pointers so we're gonna search to the left so we're gonna search to the left so we're gonna search to the left meaning we're gonna update our right meaning we're gonna update our right meaning we're gonna update our right pointer pointer pointer m minus one else is if we're m minus one else is if we're m minus one else is if we're if we're right biased meaning we're if we're right biased meaning we're if we're right biased meaning we're searching to the right then we're gonna searching to the right then we're gonna searching to the right then we're gonna take our left pointer take our left pointer take our left pointer and set it to be m plus one and this is and set it to be m plus one and this is and set it to be m plus one and this is basically basically basically all you need to do to modify the binary all you need to do to modify the binary all you need to do to modify the binary search to add this search to add this search to add this bias condition to it so now our binary bias condition to it so now our binary bias condition to it so now our binary search function is complete search function is complete search function is complete well the only thing we really have to do well the only thing we really have to do well the only thing we really have to do now is call this function twice now is call this function twice now is call this function twice to get our left and right index and then to get our left and right index and then to get our left and right index and then return that so return that so return that so let's get left by calling our binary let's get left by calling our binary let's get left by calling our binary search function search function search function pass in nums the target value pass in nums the target value pass in nums the target value and since we're looking for the left and since we're looking for the left and since we're looking for the left index we're going to pass in true for index we're going to pass in true for index we're going to pass in true for left bias left bias left bias and then let's get the right one so and and then let's get the right one so and and then let's get the right one so and let's pass let's pass let's pass in false since this is going to be right in false since this is going to be right in false since this is going to be right biased and then we can return biased and then we can return biased and then we can return our left and right pointers and by our left and right pointers and by our left and right pointers and by default if we can't find the result in default if we can't find the result in default if we can't find the result in this binary function it's going to this binary function it's going to this binary function it's going to return negative one return negative one return negative one which is exactly what they wanted us to which is exactly what they wanted us to which is exactly what they wanted us to do so this is actually the entire code do so this is actually the entire code do so this is actually the entire code let me just prove to you that it works let me just prove to you that it works let me just prove to you that it works and prove to myself that i don't have and prove to myself that i don't have and prove to myself that i don't have any bugs in it any bugs in it any bugs in it and yes it does so you can see it's and yes it does so you can see it's and yes it does so you can see it's pretty efficient 90 pretty efficient 90 pretty efficient 90 and that is because we did this in log and that is because we did this in log and that is because we did this in log n time because we're doing binary search n time because we're doing binary search n time because we're doing binary search so i hope this was helpful i hope you so i hope this was helpful i hope you so i hope this was helpful i hope you learned something learned something learned something if it was please like and subscribe it if it was please like and subscribe it if it was please like and subscribe it supports the channel supports the channel supports the channel a lot and i'll hopefully see you pretty a lot and i'll hopefully see you pretty a lot and i'll hopefully see you pretty [Music]",
+  "segments": [
+    {
+      "start": 1.51,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's"
+    },
+    {
+      "start": 1.52,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's write some more neat code today so today"
+    },
+    {
+      "start": 3.27,
+      "duration": 0,
+      "text": "write some more neat code today so today"
+    },
+    {
+      "start": 3.28,
+      "duration": 0,
+      "text": "write some more neat code today so today let's solve"
+    },
+    {
+      "start": 3.99,
+      "duration": 0,
+      "text": "let's solve"
+    },
+    {
+      "start": 4.0,
+      "duration": 0,
+      "text": "let's solve first and last position of an element in"
+    },
+    {
+      "start": 7.11,
+      "duration": 0,
+      "text": "first and last position of an element in"
+    },
+    {
+      "start": 7.12,
+      "duration": 0,
+      "text": "first and last position of an element in a sorted array"
+    },
+    {
+      "start": 8.31,
+      "duration": 0,
+      "text": "a sorted array"
+    },
+    {
+      "start": 8.32,
+      "duration": 0,
+      "text": "a sorted array so we're given an array of numbers and"
+    },
+    {
+      "start": 11.03,
+      "duration": 0,
+      "text": "so we're given an array of numbers and"
+    },
+    {
+      "start": 11.04,
+      "duration": 0,
+      "text": "so we're given an array of numbers and they're in sorted order in ascending"
+    },
+    {
+      "start": 13.03,
+      "duration": 0,
+      "text": "they're in sorted order in ascending"
+    },
+    {
+      "start": 13.04,
+      "duration": 0,
+      "text": "they're in sorted order in ascending order and we just want to"
+    },
+    {
+      "start": 14.39,
+      "duration": 0,
+      "text": "order and we just want to"
+    },
+    {
+      "start": 14.4,
+      "duration": 0,
+      "text": "order and we just want to find a certain value so a target value"
+    },
+    {
+      "start": 17.59,
+      "duration": 0,
+      "text": "find a certain value so a target value"
+    },
+    {
+      "start": 17.6,
+      "duration": 0,
+      "text": "find a certain value so a target value that we're looking for"
+    },
+    {
+      "start": 18.95,
+      "duration": 0,
+      "text": "that we're looking for"
+    },
+    {
+      "start": 18.96,
+      "duration": 0,
+      "text": "that we're looking for and we want to find the starting and"
+    },
+    {
+      "start": 21.429,
+      "duration": 0,
+      "text": "and we want to find the starting and"
+    },
+    {
+      "start": 21.439,
+      "duration": 0,
+      "text": "and we want to find the starting and ending"
+    },
+    {
+      "start": 22.07,
+      "duration": 0,
+      "text": "ending"
+    },
+    {
+      "start": 22.08,
+      "duration": 0,
+      "text": "ending index of that value so in other words"
+    },
+    {
+      "start": 25.349,
+      "duration": 0,
+      "text": "index of that value so in other words"
+    },
+    {
+      "start": 25.359,
+      "duration": 0,
+      "text": "index of that value so in other words there could be"
+    },
+    {
+      "start": 26.07,
+      "duration": 0,
+      "text": "there could be"
+    },
+    {
+      "start": 26.08,
+      "duration": 0,
+      "text": "there could be multiple copies of this target value"
+    },
+    {
+      "start": 29.189,
+      "duration": 0,
+      "text": "multiple copies of this target value"
+    },
+    {
+      "start": 29.199,
+      "duration": 0,
+      "text": "multiple copies of this target value in our input array and if we cannot find"
+    },
+    {
+      "start": 32.63,
+      "duration": 0,
+      "text": "in our input array and if we cannot find"
+    },
+    {
+      "start": 32.64,
+      "duration": 0,
+      "text": "in our input array and if we cannot find the target then we can just return"
+    },
+    {
+      "start": 33.99,
+      "duration": 0,
+      "text": "the target then we can just return"
+    },
+    {
+      "start": 34.0,
+      "duration": 0,
+      "text": "the target then we can just return negative one as the start and ending"
+    },
+    {
+      "start": 36.15,
+      "duration": 0,
+      "text": "negative one as the start and ending"
+    },
+    {
+      "start": 36.16,
+      "duration": 0,
+      "text": "negative one as the start and ending indices"
+    },
+    {
+      "start": 36.87,
+      "duration": 0,
+      "text": "indices"
+    },
+    {
+      "start": 36.88,
+      "duration": 0,
+      "text": "indices but so let's look at the first example"
+    },
+    {
+      "start": 38.95,
+      "duration": 0,
+      "text": "but so let's look at the first example"
+    },
+    {
+      "start": 38.96,
+      "duration": 0,
+      "text": "but so let's look at the first example so we have a target"
+    },
+    {
+      "start": 40.15,
+      "duration": 0,
+      "text": "so we have a target"
+    },
+    {
+      "start": 40.16,
+      "duration": 0,
+      "text": "so we have a target a and you see that there's two eights in"
+    },
+    {
+      "start": 43.19,
+      "duration": 0,
+      "text": "a and you see that there's two eights in"
+    },
+    {
+      "start": 43.2,
+      "duration": 0,
+      "text": "a and you see that there's two eights in our example and the index of them is so"
+    },
+    {
+      "start": 46.229,
+      "duration": 0,
+      "text": "our example and the index of them is so"
+    },
+    {
+      "start": 46.239,
+      "duration": 0,
+      "text": "our example and the index of them is so we're starting at zero this is going to"
+    },
+    {
+      "start": 47.83,
+      "duration": 0,
+      "text": "we're starting at zero this is going to"
+    },
+    {
+      "start": 47.84,
+      "duration": 0,
+      "text": "we're starting at zero this is going to be"
+    },
+    {
+      "start": 48.15,
+      "duration": 0,
+      "text": "be"
+    },
+    {
+      "start": 48.16,
+      "duration": 0,
+      "text": "be three this is going to be four so the"
+    },
+    {
+      "start": 49.91,
+      "duration": 0,
+      "text": "three this is going to be four so the"
+    },
+    {
+      "start": 49.92,
+      "duration": 0,
+      "text": "three this is going to be four so the starting index is three the ending index"
+    },
+    {
+      "start": 52.31,
+      "duration": 0,
+      "text": "starting index is three the ending index"
+    },
+    {
+      "start": 52.32,
+      "duration": 0,
+      "text": "starting index is three the ending index is four so we can return"
+    },
+    {
+      "start": 53.91,
+      "duration": 0,
+      "text": "is four so we can return"
+    },
+    {
+      "start": 53.92,
+      "duration": 0,
+      "text": "is four so we can return three four and in another example we're"
+    },
+    {
+      "start": 56.63,
+      "duration": 0,
+      "text": "three four and in another example we're"
+    },
+    {
+      "start": 56.64,
+      "duration": 0,
+      "text": "three four and in another example we're looking for"
+    },
+    {
+      "start": 57.35,
+      "duration": 0,
+      "text": "looking for"
+    },
+    {
+      "start": 57.36,
+      "duration": 0,
+      "text": "looking for six but we see six does not exist in our"
+    },
+    {
+      "start": 59.67,
+      "duration": 0,
+      "text": "six but we see six does not exist in our"
+    },
+    {
+      "start": 59.68,
+      "duration": 0,
+      "text": "six but we see six does not exist in our input array so we just return negative"
+    },
+    {
+      "start": 61.43,
+      "duration": 0,
+      "text": "input array so we just return negative"
+    },
+    {
+      "start": 61.44,
+      "duration": 0,
+      "text": "input array so we just return negative one negative one"
+    },
+    {
+      "start": 62.549,
+      "duration": 0,
+      "text": "one negative one"
+    },
+    {
+      "start": 62.559,
+      "duration": 0,
+      "text": "one negative one now this problem is pretty easy and"
+    },
+    {
+      "start": 65.59,
+      "duration": 0,
+      "text": "now this problem is pretty easy and"
+    },
+    {
+      "start": 65.6,
+      "duration": 0,
+      "text": "now this problem is pretty easy and pretty obvious how to solve it right"
+    },
+    {
+      "start": 67.27,
+      "duration": 0,
+      "text": "pretty obvious how to solve it right"
+    },
+    {
+      "start": 67.28,
+      "duration": 0,
+      "text": "pretty obvious how to solve it right like"
+    },
+    {
+      "start": 67.59,
+      "duration": 0,
+      "text": "like"
+    },
+    {
+      "start": 67.6,
+      "duration": 0,
+      "text": "like the first thing you do is just scan"
+    },
+    {
+      "start": 69.429,
+      "duration": 0,
+      "text": "the first thing you do is just scan"
+    },
+    {
+      "start": 69.439,
+      "duration": 0,
+      "text": "the first thing you do is just scan through keep looking for eight"
+    },
+    {
+      "start": 71.19,
+      "duration": 0,
+      "text": "through keep looking for eight"
+    },
+    {
+      "start": 71.2,
+      "duration": 0,
+      "text": "through keep looking for eight this is the first date then we keep"
+    },
+    {
+      "start": 72.87,
+      "duration": 0,
+      "text": "this is the first date then we keep"
+    },
+    {
+      "start": 72.88,
+      "duration": 0,
+      "text": "this is the first date then we keep searching and then we find that this is"
+    },
+    {
+      "start": 74.23,
+      "duration": 0,
+      "text": "searching and then we find that this is"
+    },
+    {
+      "start": 74.24,
+      "duration": 0,
+      "text": "searching and then we find that this is the last eight because the next value is"
+    },
+    {
+      "start": 76.39,
+      "duration": 0,
+      "text": "the last eight because the next value is"
+    },
+    {
+      "start": 76.4,
+      "duration": 0,
+      "text": "the last eight because the next value is ten"
+    },
+    {
+      "start": 77.03,
+      "duration": 0,
+      "text": "ten"
+    },
+    {
+      "start": 77.03999999999999,
+      "duration": 0,
+      "text": "ten so then we can return the indices of"
+    },
+    {
+      "start": 79.10900000000001,
+      "duration": 0,
+      "text": "so then we can return the indices of"
+    },
+    {
+      "start": 79.119,
+      "duration": 0,
+      "text": "so then we can return the indices of these and that's pretty easy but that's"
+    },
+    {
+      "start": 80.71000000000001,
+      "duration": 0,
+      "text": "these and that's pretty easy but that's"
+    },
+    {
+      "start": 80.72,
+      "duration": 0,
+      "text": "these and that's pretty easy but that's going to be big"
+    },
+    {
+      "start": 81.429,
+      "duration": 0,
+      "text": "going to be big"
+    },
+    {
+      "start": 81.439,
+      "duration": 0,
+      "text": "going to be big o of n time but we wanna solve this in"
+    },
+    {
+      "start": 85.51,
+      "duration": 0,
+      "text": "o of n time but we wanna solve this in"
+    },
+    {
+      "start": 85.52,
+      "duration": 0,
+      "text": "o of n time but we wanna solve this in login time which isn't a problem either"
+    },
+    {
+      "start": 87.91,
+      "duration": 0,
+      "text": "login time which isn't a problem either"
+    },
+    {
+      "start": 87.92,
+      "duration": 0,
+      "text": "login time which isn't a problem either because we know there's a log n"
+    },
+    {
+      "start": 89.59,
+      "duration": 0,
+      "text": "because we know there's a log n"
+    },
+    {
+      "start": 89.6,
+      "duration": 0,
+      "text": "because we know there's a log n algorithm called binary search and"
+    },
+    {
+      "start": 92.789,
+      "duration": 0,
+      "text": "algorithm called binary search and"
+    },
+    {
+      "start": 92.799,
+      "duration": 0,
+      "text": "algorithm called binary search and that's what we're going to use to solve"
+    },
+    {
+      "start": 94.22999999999999,
+      "duration": 0,
+      "text": "that's what we're going to use to solve"
+    },
+    {
+      "start": 94.24000000000001,
+      "duration": 0,
+      "text": "that's what we're going to use to solve this problem"
+    },
+    {
+      "start": 95.19,
+      "duration": 0,
+      "text": "this problem"
+    },
+    {
+      "start": 95.2,
+      "duration": 0,
+      "text": "this problem efficiently so let's say that this is"
+    },
+    {
+      "start": 98.069,
+      "duration": 0,
+      "text": "efficiently so let's say that this is"
+    },
+    {
+      "start": 98.07900000000001,
+      "duration": 0,
+      "text": "efficiently so let's say that this is our input array"
+    },
+    {
+      "start": 99.429,
+      "duration": 0,
+      "text": "our input array"
+    },
+    {
+      "start": 99.439,
+      "duration": 0,
+      "text": "our input array we have six elements we want to look for"
+    },
+    {
+      "start": 101.83,
+      "duration": 0,
+      "text": "we have six elements we want to look for"
+    },
+    {
+      "start": 101.84,
+      "duration": 0,
+      "text": "we have six elements we want to look for the target which"
+    },
+    {
+      "start": 102.95,
+      "duration": 0,
+      "text": "the target which"
+    },
+    {
+      "start": 102.96000000000001,
+      "duration": 0,
+      "text": "the target which is a right let's assume we were just"
+    },
+    {
+      "start": 105.429,
+      "duration": 0,
+      "text": "is a right let's assume we were just"
+    },
+    {
+      "start": 105.439,
+      "duration": 0,
+      "text": "is a right let's assume we were just doing a regular binary search how would"
+    },
+    {
+      "start": 107.27000000000001,
+      "duration": 0,
+      "text": "doing a regular binary search how would"
+    },
+    {
+      "start": 107.28,
+      "duration": 0,
+      "text": "doing a regular binary search how would we do that we would have a"
+    },
+    {
+      "start": 108.789,
+      "duration": 0,
+      "text": "we do that we would have a"
+    },
+    {
+      "start": 108.799,
+      "duration": 0,
+      "text": "we do that we would have a left and right pointer right initially"
+    },
+    {
+      "start": 111.10900000000001,
+      "duration": 0,
+      "text": "left and right pointer right initially"
+    },
+    {
+      "start": 111.119,
+      "duration": 0,
+      "text": "left and right pointer right initially like this"
+    },
+    {
+      "start": 111.83,
+      "duration": 0,
+      "text": "like this"
+    },
+    {
+      "start": 111.84,
+      "duration": 0,
+      "text": "like this we'd compute the middle value by taking"
+    },
+    {
+      "start": 113.99000000000001,
+      "duration": 0,
+      "text": "we'd compute the middle value by taking"
+    },
+    {
+      "start": 114.0,
+      "duration": 0,
+      "text": "we'd compute the middle value by taking our left"
+    },
+    {
+      "start": 115.10900000000001,
+      "duration": 0,
+      "text": "our left"
+    },
+    {
+      "start": 115.119,
+      "duration": 0,
+      "text": "our left and right and dividing it by 2 gives us"
+    },
+    {
+      "start": 117.10900000000001,
+      "duration": 0,
+      "text": "and right and dividing it by 2 gives us"
+    },
+    {
+      "start": 117.119,
+      "duration": 0,
+      "text": "and right and dividing it by 2 gives us the middle so let's say we put our"
+    },
+    {
+      "start": 119.10900000000001,
+      "duration": 0,
+      "text": "the middle so let's say we put our"
+    },
+    {
+      "start": 119.119,
+      "duration": 0,
+      "text": "the middle so let's say we put our middle index over here we look at this"
+    },
+    {
+      "start": 121.109,
+      "duration": 0,
+      "text": "middle index over here we look at this"
+    },
+    {
+      "start": 121.119,
+      "duration": 0,
+      "text": "middle index over here we look at this value it's"
+    },
+    {
+      "start": 121.91,
+      "duration": 0,
+      "text": "value it's"
+    },
+    {
+      "start": 121.92,
+      "duration": 0,
+      "text": "value it's not our target which is 8 so then we"
+    },
+    {
+      "start": 124.069,
+      "duration": 0,
+      "text": "not our target which is 8 so then we"
+    },
+    {
+      "start": 124.079,
+      "duration": 0,
+      "text": "not our target which is 8 so then we have to update"
+    },
+    {
+      "start": 125.27,
+      "duration": 0,
+      "text": "have to update"
+    },
+    {
+      "start": 125.28,
+      "duration": 0,
+      "text": "have to update our pointers right so we're going to"
+    },
+    {
+      "start": 127.429,
+      "duration": 0,
+      "text": "our pointers right so we're going to"
+    },
+    {
+      "start": 127.439,
+      "duration": 0,
+      "text": "our pointers right so we're going to update the middle and we're going to"
+    },
+    {
+      "start": 128.55,
+      "duration": 0,
+      "text": "update the middle and we're going to"
+    },
+    {
+      "start": 128.56,
+      "duration": 0,
+      "text": "update the middle and we're going to update the left pointer because we know"
+    },
+    {
+      "start": 130.869,
+      "duration": 0,
+      "text": "update the left pointer because we know"
+    },
+    {
+      "start": 130.879,
+      "duration": 0,
+      "text": "update the left pointer because we know 8 is what we're looking for but 7 is too"
+    },
+    {
+      "start": 133.75,
+      "duration": 0,
+      "text": "8 is what we're looking for but 7 is too"
+    },
+    {
+      "start": 133.76,
+      "duration": 0,
+      "text": "8 is what we're looking for but 7 is too small so we're going to start looking at"
+    },
+    {
+      "start": 135.27,
+      "duration": 0,
+      "text": "small so we're going to start looking at"
+    },
+    {
+      "start": 135.28,
+      "duration": 0,
+      "text": "small so we're going to start looking at the values"
+    },
+    {
+      "start": 136.07,
+      "duration": 0,
+      "text": "the values"
+    },
+    {
+      "start": 136.07999999999998,
+      "duration": 0,
+      "text": "the values to the right of the array so we move"
+    },
+    {
+      "start": 139.67000000000002,
+      "duration": 0,
+      "text": "to the right of the array so we move"
+    },
+    {
+      "start": 139.68,
+      "duration": 0,
+      "text": "to the right of the array so we move our left pointer over here we don't have"
+    },
+    {
+      "start": 142.309,
+      "duration": 0,
+      "text": "our left pointer over here we don't have"
+    },
+    {
+      "start": 142.319,
+      "duration": 0,
+      "text": "our left pointer over here we don't have to consider"
+    },
+    {
+      "start": 143.03,
+      "duration": 0,
+      "text": "to consider"
+    },
+    {
+      "start": 143.04,
+      "duration": 0,
+      "text": "to consider these values anymore so now when we"
+    },
+    {
+      "start": 145.35,
+      "duration": 0,
+      "text": "these values anymore so now when we"
+    },
+    {
+      "start": 145.36,
+      "duration": 0,
+      "text": "these values anymore so now when we recompute the middle we're going to put"
+    },
+    {
+      "start": 146.949,
+      "duration": 0,
+      "text": "recompute the middle we're going to put"
+    },
+    {
+      "start": 146.959,
+      "duration": 0,
+      "text": "recompute the middle we're going to put it over here right"
+    },
+    {
+      "start": 148.15,
+      "duration": 0,
+      "text": "it over here right"
+    },
+    {
+      "start": 148.16,
+      "duration": 0,
+      "text": "it over here right in between the left and the right and"
+    },
+    {
+      "start": 150.39,
+      "duration": 0,
+      "text": "in between the left and the right and"
+    },
+    {
+      "start": 150.4,
+      "duration": 0,
+      "text": "in between the left and the right and now we look at the value over here and"
+    },
+    {
+      "start": 152.15,
+      "duration": 0,
+      "text": "now we look at the value over here and"
+    },
+    {
+      "start": 152.16,
+      "duration": 0,
+      "text": "now we look at the value over here and we see"
+    },
+    {
+      "start": 152.79,
+      "duration": 0,
+      "text": "we see"
+    },
+    {
+      "start": 152.8,
+      "duration": 0,
+      "text": "we see yes this is the target eight this is"
+    },
+    {
+      "start": 155.50900000000001,
+      "duration": 0,
+      "text": "yes this is the target eight this is"
+    },
+    {
+      "start": 155.519,
+      "duration": 0,
+      "text": "yes this is the target eight this is what we're looking for"
+    },
+    {
+      "start": 156.79,
+      "duration": 0,
+      "text": "what we're looking for"
+    },
+    {
+      "start": 156.8,
+      "duration": 0,
+      "text": "what we're looking for so are we done now that's how regular"
+    },
+    {
+      "start": 159.43,
+      "duration": 0,
+      "text": "so are we done now that's how regular"
+    },
+    {
+      "start": 159.44,
+      "duration": 0,
+      "text": "so are we done now that's how regular binary search would work"
+    },
+    {
+      "start": 160.869,
+      "duration": 0,
+      "text": "binary search would work"
+    },
+    {
+      "start": 160.879,
+      "duration": 0,
+      "text": "binary search would work right but in this case we want the left"
+    },
+    {
+      "start": 163.67000000000002,
+      "duration": 0,
+      "text": "right but in this case we want the left"
+    },
+    {
+      "start": 163.68,
+      "duration": 0,
+      "text": "right but in this case we want the left most"
+    },
+    {
+      "start": 164.22899999999998,
+      "duration": 0,
+      "text": "most"
+    },
+    {
+      "start": 164.239,
+      "duration": 0,
+      "text": "most eight value that occurs and the right"
+    },
+    {
+      "start": 166.22899999999998,
+      "duration": 0,
+      "text": "eight value that occurs and the right"
+    },
+    {
+      "start": 166.239,
+      "duration": 0,
+      "text": "eight value that occurs and the right most right we want"
+    },
+    {
+      "start": 167.589,
+      "duration": 0,
+      "text": "most right we want"
+    },
+    {
+      "start": 167.599,
+      "duration": 0,
+      "text": "most right we want both of these so how am i gonna"
+    },
+    {
+      "start": 169.91,
+      "duration": 0,
+      "text": "both of these so how am i gonna"
+    },
+    {
+      "start": 169.92000000000002,
+      "duration": 0,
+      "text": "both of these so how am i gonna implement that"
+    },
+    {
+      "start": 171.11,
+      "duration": 0,
+      "text": "implement that"
+    },
+    {
+      "start": 171.12,
+      "duration": 0,
+      "text": "implement that and actually it's technically possible"
+    },
+    {
+      "start": 173.589,
+      "duration": 0,
+      "text": "and actually it's technically possible"
+    },
+    {
+      "start": 173.599,
+      "duration": 0,
+      "text": "and actually it's technically possible that"
+    },
+    {
+      "start": 174.22899999999998,
+      "duration": 0,
+      "text": "that"
+    },
+    {
+      "start": 174.239,
+      "duration": 0,
+      "text": "that this value could also be eight right but"
+    },
+    {
+      "start": 177.19,
+      "duration": 0,
+      "text": "this value could also be eight right but"
+    },
+    {
+      "start": 177.2,
+      "duration": 0,
+      "text": "this value could also be eight right but our algorithm would stop"
+    },
+    {
+      "start": 178.63,
+      "duration": 0,
+      "text": "our algorithm would stop"
+    },
+    {
+      "start": 178.64,
+      "duration": 0,
+      "text": "our algorithm would stop here and if this value was eight then we"
+    },
+    {
+      "start": 181.03,
+      "duration": 0,
+      "text": "here and if this value was eight then we"
+    },
+    {
+      "start": 181.04,
+      "duration": 0,
+      "text": "here and if this value was eight then we would want this"
+    },
+    {
+      "start": 182.07,
+      "duration": 0,
+      "text": "would want this"
+    },
+    {
+      "start": 182.08,
+      "duration": 0,
+      "text": "would want this and this the indexes of these two"
+    },
+    {
+      "start": 184.869,
+      "duration": 0,
+      "text": "and this the indexes of these two"
+    },
+    {
+      "start": 184.879,
+      "duration": 0,
+      "text": "and this the indexes of these two positions right so how are we going to"
+    },
+    {
+      "start": 186.63,
+      "duration": 0,
+      "text": "positions right so how are we going to"
+    },
+    {
+      "start": 186.64,
+      "duration": 0,
+      "text": "positions right so how are we going to handle that"
+    },
+    {
+      "start": 187.43,
+      "duration": 0,
+      "text": "handle that"
+    },
+    {
+      "start": 187.44,
+      "duration": 0,
+      "text": "handle that well we can modify our binary search"
+    },
+    {
+      "start": 190.22899999999998,
+      "duration": 0,
+      "text": "well we can modify our binary search"
+    },
+    {
+      "start": 190.239,
+      "duration": 0,
+      "text": "well we can modify our binary search algorithm"
+    },
+    {
+      "start": 190.949,
+      "duration": 0,
+      "text": "algorithm"
+    },
+    {
+      "start": 190.959,
+      "duration": 0,
+      "text": "algorithm so let's actually assume that this value"
+    },
+    {
+      "start": 193.27,
+      "duration": 0,
+      "text": "so let's actually assume that this value"
+    },
+    {
+      "start": 193.28,
+      "duration": 0,
+      "text": "so let's actually assume that this value is a so i'm going to change this to an"
+    },
+    {
+      "start": 195.27,
+      "duration": 0,
+      "text": "is a so i'm going to change this to an"
+    },
+    {
+      "start": 195.28,
+      "duration": 0,
+      "text": "is a so i'm going to change this to an 8. i'm going to continue my binary"
+    },
+    {
+      "start": 197.82999999999998,
+      "duration": 0,
+      "text": "8. i'm going to continue my binary"
+    },
+    {
+      "start": 197.84,
+      "duration": 0,
+      "text": "8. i'm going to continue my binary search because even though this value is"
+    },
+    {
+      "start": 199.82999999999998,
+      "duration": 0,
+      "text": "search because even though this value is"
+    },
+    {
+      "start": 199.84,
+      "duration": 0,
+      "text": "search because even though this value is an"
+    },
+    {
+      "start": 200.07,
+      "duration": 0,
+      "text": "an"
+    },
+    {
+      "start": 200.07999999999998,
+      "duration": 0,
+      "text": "an a and let's say we know the indexes of"
+    },
+    {
+      "start": 202.71,
+      "duration": 0,
+      "text": "a and let's say we know the indexes of"
+    },
+    {
+      "start": 202.72,
+      "duration": 0,
+      "text": "a and let's say we know the indexes of these"
+    },
+    {
+      "start": 203.91,
+      "duration": 0,
+      "text": "these"
+    },
+    {
+      "start": 203.92000000000002,
+      "duration": 0,
+      "text": "these so we know this is an a and the index is"
+    },
+    {
+      "start": 206.71,
+      "duration": 0,
+      "text": "so we know this is an a and the index is"
+    },
+    {
+      "start": 206.72,
+      "duration": 0,
+      "text": "so we know this is an a and the index is four but we know that the"
+    },
+    {
+      "start": 207.99,
+      "duration": 0,
+      "text": "four but we know that the"
+    },
+    {
+      "start": 208.0,
+      "duration": 0,
+      "text": "four but we know that the rightmost a has an index of five which"
+    },
+    {
+      "start": 210.789,
+      "duration": 0,
+      "text": "rightmost a has an index of five which"
+    },
+    {
+      "start": 210.799,
+      "duration": 0,
+      "text": "rightmost a has an index of five which is what we actually want"
+    },
+    {
+      "start": 212.309,
+      "duration": 0,
+      "text": "is what we actually want"
+    },
+    {
+      "start": 212.31900000000002,
+      "duration": 0,
+      "text": "is what we actually want so i'm going to continue the binary"
+    },
+    {
+      "start": 214.309,
+      "duration": 0,
+      "text": "so i'm going to continue the binary"
+    },
+    {
+      "start": 214.31900000000002,
+      "duration": 0,
+      "text": "so i'm going to continue the binary search i'm going to"
+    },
+    {
+      "start": 215.589,
+      "duration": 0,
+      "text": "search i'm going to"
+    },
+    {
+      "start": 215.599,
+      "duration": 0,
+      "text": "search i'm going to update i'm going to look for the right"
+    },
+    {
+      "start": 217.75,
+      "duration": 0,
+      "text": "update i'm going to look for the right"
+    },
+    {
+      "start": 217.76,
+      "duration": 0,
+      "text": "update i'm going to look for the right most 8 value in our input array"
+    },
+    {
+      "start": 220.22899999999998,
+      "duration": 0,
+      "text": "most 8 value in our input array"
+    },
+    {
+      "start": 220.239,
+      "duration": 0,
+      "text": "most 8 value in our input array so what i'm going to do now is update"
+    },
+    {
+      "start": 221.99,
+      "duration": 0,
+      "text": "so what i'm going to do now is update"
+    },
+    {
+      "start": 222.0,
+      "duration": 0,
+      "text": "so what i'm going to do now is update our left pointer"
+    },
+    {
+      "start": 223.43,
+      "duration": 0,
+      "text": "our left pointer"
+    },
+    {
+      "start": 223.44,
+      "duration": 0,
+      "text": "our left pointer i'm going to shift the left pointer over"
+    },
+    {
+      "start": 225.19,
+      "duration": 0,
+      "text": "i'm going to shift the left pointer over"
+    },
+    {
+      "start": 225.2,
+      "duration": 0,
+      "text": "i'm going to shift the left pointer over here in the same position as the right"
+    },
+    {
+      "start": 227.43,
+      "duration": 0,
+      "text": "here in the same position as the right"
+    },
+    {
+      "start": 227.44,
+      "duration": 0,
+      "text": "here in the same position as the right pointer and i'm going to"
+    },
+    {
+      "start": 228.55,
+      "duration": 0,
+      "text": "pointer and i'm going to"
+    },
+    {
+      "start": 228.56,
+      "duration": 0,
+      "text": "pointer and i'm going to check this value hey it's 8 again it's"
+    },
+    {
+      "start": 231.99,
+      "duration": 0,
+      "text": "check this value hey it's 8 again it's"
+    },
+    {
+      "start": 232.0,
+      "duration": 0,
+      "text": "check this value hey it's 8 again it's exactly the target we're looking for and"
+    },
+    {
+      "start": 234.309,
+      "duration": 0,
+      "text": "exactly the target we're looking for and"
+    },
+    {
+      "start": 234.31900000000002,
+      "duration": 0,
+      "text": "exactly the target we're looking for and we have no more values to the right of"
+    },
+    {
+      "start": 236.22899999999998,
+      "duration": 0,
+      "text": "we have no more values to the right of"
+    },
+    {
+      "start": 236.239,
+      "duration": 0,
+      "text": "we have no more values to the right of it"
+    },
+    {
+      "start": 236.63,
+      "duration": 0,
+      "text": "it"
+    },
+    {
+      "start": 236.64,
+      "duration": 0,
+      "text": "it so the rightmost index that an eight"
+    },
+    {
+      "start": 239.50900000000001,
+      "duration": 0,
+      "text": "so the rightmost index that an eight"
+    },
+    {
+      "start": 239.519,
+      "duration": 0,
+      "text": "so the rightmost index that an eight occurs"
+    },
+    {
+      "start": 239.99,
+      "duration": 0,
+      "text": "occurs"
+    },
+    {
+      "start": 240.0,
+      "duration": 0,
+      "text": "occurs at is index five so in our result"
+    },
+    {
+      "start": 243.19,
+      "duration": 0,
+      "text": "at is index five so in our result"
+    },
+    {
+      "start": 243.2,
+      "duration": 0,
+      "text": "at is index five so in our result for the rightmost index we'd put five we"
+    },
+    {
+      "start": 245.99,
+      "duration": 0,
+      "text": "for the rightmost index we'd put five we"
+    },
+    {
+      "start": 246.0,
+      "duration": 0,
+      "text": "for the rightmost index we'd put five we don't have the left index"
+    },
+    {
+      "start": 247.589,
+      "duration": 0,
+      "text": "don't have the left index"
+    },
+    {
+      "start": 247.599,
+      "duration": 0,
+      "text": "don't have the left index yet but that's what we're gonna find"
+    },
+    {
+      "start": 249.35,
+      "duration": 0,
+      "text": "yet but that's what we're gonna find"
+    },
+    {
+      "start": 249.36,
+      "duration": 0,
+      "text": "yet but that's what we're gonna find next so now what we're gonna do is we're"
+    },
+    {
+      "start": 251.75,
+      "duration": 0,
+      "text": "next so now what we're gonna do is we're"
+    },
+    {
+      "start": 251.76,
+      "duration": 0,
+      "text": "next so now what we're gonna do is we're gonna look for the"
+    },
+    {
+      "start": 253.35,
+      "duration": 0,
+      "text": "gonna look for the"
+    },
+    {
+      "start": 253.36,
+      "duration": 0,
+      "text": "gonna look for the most index where an 8 occurs and we can"
+    },
+    {
+      "start": 255.99,
+      "duration": 0,
+      "text": "most index where an 8 occurs and we can"
+    },
+    {
+      "start": 256.0,
+      "duration": 0,
+      "text": "most index where an 8 occurs and we can see that this is the position but we're"
+    },
+    {
+      "start": 257.59,
+      "duration": 0,
+      "text": "see that this is the position but we're"
+    },
+    {
+      "start": 257.6,
+      "duration": 0,
+      "text": "see that this is the position but we're going to find it using binary search so"
+    },
+    {
+      "start": 259.909,
+      "duration": 0,
+      "text": "going to find it using binary search so"
+    },
+    {
+      "start": 259.919,
+      "duration": 0,
+      "text": "going to find it using binary search so we're going to restart our binary search"
+    },
+    {
+      "start": 261.909,
+      "duration": 0,
+      "text": "we're going to restart our binary search"
+    },
+    {
+      "start": 261.919,
+      "duration": 0,
+      "text": "we're going to restart our binary search so"
+    },
+    {
+      "start": 262.31,
+      "duration": 0,
+      "text": "so"
+    },
+    {
+      "start": 262.32,
+      "duration": 0,
+      "text": "so in this case we're going to run binary"
+    },
+    {
+      "start": 263.99,
+      "duration": 0,
+      "text": "in this case we're going to run binary"
+    },
+    {
+      "start": 264.0,
+      "duration": 0,
+      "text": "in this case we're going to run binary search twice but we know"
+    },
+    {
+      "start": 265.83,
+      "duration": 0,
+      "text": "search twice but we know"
+    },
+    {
+      "start": 265.84,
+      "duration": 0,
+      "text": "search twice but we know binary search is log n so the time"
+    },
+    {
+      "start": 267.909,
+      "duration": 0,
+      "text": "binary search is log n so the time"
+    },
+    {
+      "start": 267.919,
+      "duration": 0,
+      "text": "binary search is log n so the time complexity is still"
+    },
+    {
+      "start": 269.27,
+      "duration": 0,
+      "text": "complexity is still"
+    },
+    {
+      "start": 269.28,
+      "duration": 0,
+      "text": "complexity is still going to be big o of log n right"
+    },
+    {
+      "start": 272.95,
+      "duration": 0,
+      "text": "going to be big o of log n right"
+    },
+    {
+      "start": 272.96,
+      "duration": 0,
+      "text": "going to be big o of log n right so we initialize our pointers again we"
+    },
+    {
+      "start": 274.95,
+      "duration": 0,
+      "text": "so we initialize our pointers again we"
+    },
+    {
+      "start": 274.96,
+      "duration": 0,
+      "text": "so we initialize our pointers again we compute let's say the mid to be over"
+    },
+    {
+      "start": 276.71,
+      "duration": 0,
+      "text": "compute let's say the mid to be over"
+    },
+    {
+      "start": 276.72,
+      "duration": 0,
+      "text": "compute let's say the mid to be over here we see that this is seven it's too"
+    },
+    {
+      "start": 278.87,
+      "duration": 0,
+      "text": "here we see that this is seven it's too"
+    },
+    {
+      "start": 278.88,
+      "duration": 0,
+      "text": "here we see that this is seven it's too small so we're gonna update our pointers"
+    },
+    {
+      "start": 281.189,
+      "duration": 0,
+      "text": "small so we're gonna update our pointers"
+    },
+    {
+      "start": 281.199,
+      "duration": 0,
+      "text": "small so we're gonna update our pointers we're going to put"
+    },
+    {
+      "start": 282.07,
+      "duration": 0,
+      "text": "we're going to put"
+    },
+    {
+      "start": 282.08,
+      "duration": 0,
+      "text": "we're going to put the left pointer over here now and we're"
+    },
+    {
+      "start": 284.31,
+      "duration": 0,
+      "text": "the left pointer over here now and we're"
+    },
+    {
+      "start": 284.32,
+      "duration": 0,
+      "text": "the left pointer over here now and we're going to put the right pointer over here"
+    },
+    {
+      "start": 285.909,
+      "duration": 0,
+      "text": "going to put the right pointer over here"
+    },
+    {
+      "start": 285.919,
+      "duration": 0,
+      "text": "going to put the right pointer over here we don't have to check"
+    },
+    {
+      "start": 287.11,
+      "duration": 0,
+      "text": "we don't have to check"
+    },
+    {
+      "start": 287.12,
+      "duration": 0,
+      "text": "we don't have to check these elements next we're going to"
+    },
+    {
+      "start": 288.87,
+      "duration": 0,
+      "text": "these elements next we're going to"
+    },
+    {
+      "start": 288.88,
+      "duration": 0,
+      "text": "these elements next we're going to compute the mid to be over here right so"
+    },
+    {
+      "start": 291.27,
+      "duration": 0,
+      "text": "compute the mid to be over here right so"
+    },
+    {
+      "start": 291.28,
+      "duration": 0,
+      "text": "compute the mid to be over here right so great we found an 8 that's what we were"
+    },
+    {
+      "start": 293.51,
+      "duration": 0,
+      "text": "great we found an 8 that's what we were"
+    },
+    {
+      "start": 293.52,
+      "duration": 0,
+      "text": "great we found an 8 that's what we were looking for that's our target but we"
+    },
+    {
+      "start": 295.11,
+      "duration": 0,
+      "text": "looking for that's our target but we"
+    },
+    {
+      "start": 295.12,
+      "duration": 0,
+      "text": "looking for that's our target but we in this case we want the left most eight"
+    },
+    {
+      "start": 297.67,
+      "duration": 0,
+      "text": "in this case we want the left most eight"
+    },
+    {
+      "start": 297.68,
+      "duration": 0,
+      "text": "in this case we want the left most eight value that we can find"
+    },
+    {
+      "start": 299.189,
+      "duration": 0,
+      "text": "value that we can find"
+    },
+    {
+      "start": 299.199,
+      "duration": 0,
+      "text": "value that we can find so in this case i'm gonna cross out our"
+    },
+    {
+      "start": 302.07,
+      "duration": 0,
+      "text": "so in this case i'm gonna cross out our"
+    },
+    {
+      "start": 302.08,
+      "duration": 0,
+      "text": "so in this case i'm gonna cross out our right pointer"
+    },
+    {
+      "start": 303.43,
+      "duration": 0,
+      "text": "right pointer"
+    },
+    {
+      "start": 303.44,
+      "duration": 0,
+      "text": "right pointer and move the right pointer over here to"
+    },
+    {
+      "start": 306.15,
+      "duration": 0,
+      "text": "and move the right pointer over here to"
+    },
+    {
+      "start": 306.16,
+      "duration": 0,
+      "text": "and move the right pointer over here to mid"
+    },
+    {
+      "start": 306.629,
+      "duration": 0,
+      "text": "mid"
+    },
+    {
+      "start": 306.639,
+      "duration": 0,
+      "text": "mid minus one last time we put it over here"
+    },
+    {
+      "start": 309.35,
+      "duration": 0,
+      "text": "minus one last time we put it over here"
+    },
+    {
+      "start": 309.36,
+      "duration": 0,
+      "text": "minus one last time we put it over here we took our"
+    },
+    {
+      "start": 310.07,
+      "duration": 0,
+      "text": "we took our"
+    },
+    {
+      "start": 310.08,
+      "duration": 0,
+      "text": "we took our left pointer and put it over here which"
+    },
+    {
+      "start": 311.749,
+      "duration": 0,
+      "text": "left pointer and put it over here which"
+    },
+    {
+      "start": 311.759,
+      "duration": 0,
+      "text": "left pointer and put it over here which was mid plus one but in this case we're"
+    },
+    {
+      "start": 313.67,
+      "duration": 0,
+      "text": "was mid plus one but in this case we're"
+    },
+    {
+      "start": 313.68,
+      "duration": 0,
+      "text": "was mid plus one but in this case we're gonna take our right pointer"
+    },
+    {
+      "start": 315.11,
+      "duration": 0,
+      "text": "gonna take our right pointer"
+    },
+    {
+      "start": 315.12,
+      "duration": 0,
+      "text": "gonna take our right pointer shift it to mid minus one so now let me"
+    },
+    {
+      "start": 317.83,
+      "duration": 0,
+      "text": "shift it to mid minus one so now let me"
+    },
+    {
+      "start": 317.84,
+      "duration": 0,
+      "text": "shift it to mid minus one so now let me show you the code"
+    },
+    {
+      "start": 319.749,
+      "duration": 0,
+      "text": "show you the code"
+    },
+    {
+      "start": 319.759,
+      "duration": 0,
+      "text": "show you the code so the first thing i'm gonna do is"
+    },
+    {
+      "start": 321.749,
+      "duration": 0,
+      "text": "so the first thing i'm gonna do is"
+    },
+    {
+      "start": 321.759,
+      "duration": 0,
+      "text": "so the first thing i'm gonna do is create a helper function to actually do"
+    },
+    {
+      "start": 324.07,
+      "duration": 0,
+      "text": "create a helper function to actually do"
+    },
+    {
+      "start": 324.08,
+      "duration": 0,
+      "text": "create a helper function to actually do the binary search for us because when we"
+    },
+    {
+      "start": 326.07,
+      "duration": 0,
+      "text": "the binary search for us because when we"
+    },
+    {
+      "start": 326.08,
+      "duration": 0,
+      "text": "the binary search for us because when we know that we're gonna have to call the"
+    },
+    {
+      "start": 327.27,
+      "duration": 0,
+      "text": "know that we're gonna have to call the"
+    },
+    {
+      "start": 327.28,
+      "duration": 0,
+      "text": "know that we're gonna have to call the function"
+    },
+    {
+      "start": 327.83,
+      "duration": 0,
+      "text": "function"
+    },
+    {
+      "start": 327.84,
+      "duration": 0,
+      "text": "function twice to find the left and the right"
+    },
+    {
+      "start": 330.15,
+      "duration": 0,
+      "text": "twice to find the left and the right"
+    },
+    {
+      "start": 330.16,
+      "duration": 0,
+      "text": "twice to find the left and the right index so i'm gonna pass"
+    },
+    {
+      "start": 331.749,
+      "duration": 0,
+      "text": "index so i'm gonna pass"
+    },
+    {
+      "start": 331.759,
+      "duration": 0,
+      "text": "index so i'm gonna pass in nums and i'm gonna pass in the target"
+    },
+    {
+      "start": 334.87,
+      "duration": 0,
+      "text": "in nums and i'm gonna pass in the target"
+    },
+    {
+      "start": 334.88,
+      "duration": 0,
+      "text": "in nums and i'm gonna pass in the target that we're looking for"
+    },
+    {
+      "start": 335.909,
+      "duration": 0,
+      "text": "that we're looking for"
+    },
+    {
+      "start": 335.919,
+      "duration": 0,
+      "text": "that we're looking for and lastly i'm going to pass in a third"
+    },
+    {
+      "start": 338.31,
+      "duration": 0,
+      "text": "and lastly i'm going to pass in a third"
+    },
+    {
+      "start": 338.32,
+      "duration": 0,
+      "text": "and lastly i'm going to pass in a third variable called"
+    },
+    {
+      "start": 339.43,
+      "duration": 0,
+      "text": "variable called"
+    },
+    {
+      "start": 339.44,
+      "duration": 0,
+      "text": "variable called left bias so left bias can either be"
+    },
+    {
+      "start": 343.43,
+      "duration": 0,
+      "text": "left bias so left bias can either be"
+    },
+    {
+      "start": 343.44,
+      "duration": 0,
+      "text": "left bias so left bias can either be true or false and if it's"
+    },
+    {
+      "start": 346.55,
+      "duration": 0,
+      "text": "true or false and if it's"
+    },
+    {
+      "start": 346.56,
+      "duration": 0,
+      "text": "true or false and if it's false then we're assuming that the"
+    },
+    {
+      "start": 349.59000000000003,
+      "duration": 0,
+      "text": "false then we're assuming that the"
+    },
+    {
+      "start": 349.6,
+      "duration": 0,
+      "text": "false then we're assuming that the result"
+    },
+    {
+      "start": 350.469,
+      "duration": 0,
+      "text": "result"
+    },
+    {
+      "start": 350.479,
+      "duration": 0,
+      "text": "result is right biased and basically what that"
+    },
+    {
+      "start": 354.15,
+      "duration": 0,
+      "text": "is right biased and basically what that"
+    },
+    {
+      "start": 354.15999999999997,
+      "duration": 0,
+      "text": "is right biased and basically what that means is what i showed you in the"
+    },
+    {
+      "start": 355.51,
+      "duration": 0,
+      "text": "means is what i showed you in the"
+    },
+    {
+      "start": 355.52,
+      "duration": 0,
+      "text": "means is what i showed you in the picture so"
+    },
+    {
+      "start": 356.79,
+      "duration": 0,
+      "text": "picture so"
+    },
+    {
+      "start": 356.8,
+      "duration": 0,
+      "text": "picture so in if we're if left bias is true that"
+    },
+    {
+      "start": 359.029,
+      "duration": 0,
+      "text": "in if we're if left bias is true that"
+    },
+    {
+      "start": 359.039,
+      "duration": 0,
+      "text": "in if we're if left bias is true that means we're looking for the left most"
+    },
+    {
+      "start": 360.79,
+      "duration": 0,
+      "text": "means we're looking for the left most"
+    },
+    {
+      "start": 360.8,
+      "duration": 0,
+      "text": "means we're looking for the left most index if it's false that means we're"
+    },
+    {
+      "start": 362.55,
+      "duration": 0,
+      "text": "index if it's false that means we're"
+    },
+    {
+      "start": 362.56,
+      "duration": 0,
+      "text": "index if it's false that means we're going to look for the rightmost index"
+    },
+    {
+      "start": 364.469,
+      "duration": 0,
+      "text": "going to look for the rightmost index"
+    },
+    {
+      "start": 364.479,
+      "duration": 0,
+      "text": "going to look for the rightmost index the right biased index"
+    },
+    {
+      "start": 366.55,
+      "duration": 0,
+      "text": "the right biased index"
+    },
+    {
+      "start": 366.56,
+      "duration": 0,
+      "text": "the right biased index so we're running binary search so let's"
+    },
+    {
+      "start": 368.469,
+      "duration": 0,
+      "text": "so we're running binary search so let's"
+    },
+    {
+      "start": 368.479,
+      "duration": 0,
+      "text": "so we're running binary search so let's get our left and right pointers left is"
+    },
+    {
+      "start": 370.629,
+      "duration": 0,
+      "text": "get our left and right pointers left is"
+    },
+    {
+      "start": 370.639,
+      "duration": 0,
+      "text": "get our left and right pointers left is going to be 0"
+    },
+    {
+      "start": 371.749,
+      "duration": 0,
+      "text": "going to be 0"
+    },
+    {
+      "start": 371.759,
+      "duration": 0,
+      "text": "going to be 0 right is going to be the length of the"
+    },
+    {
+      "start": 373.59,
+      "duration": 0,
+      "text": "right is going to be the length of the"
+    },
+    {
+      "start": 373.6,
+      "duration": 0,
+      "text": "right is going to be the length of the input minus 1"
+    },
+    {
+      "start": 375.27,
+      "duration": 0,
+      "text": "input minus 1"
+    },
+    {
+      "start": 375.28,
+      "duration": 0,
+      "text": "input minus 1 and we're going to keep going while our"
+    },
+    {
+      "start": 377.83,
+      "duration": 0,
+      "text": "and we're going to keep going while our"
+    },
+    {
+      "start": 377.84,
+      "duration": 0,
+      "text": "and we're going to keep going while our left pointer is less than or equal to"
+    },
+    {
+      "start": 379.749,
+      "duration": 0,
+      "text": "left pointer is less than or equal to"
+    },
+    {
+      "start": 379.759,
+      "duration": 0,
+      "text": "left pointer is less than or equal to the"
+    },
+    {
+      "start": 379.99,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 380.0,
+      "duration": 0,
+      "text": "the right pointer so the first thing we're"
+    },
+    {
+      "start": 382.07,
+      "duration": 0,
+      "text": "right pointer so the first thing we're"
+    },
+    {
+      "start": 382.08,
+      "duration": 0,
+      "text": "right pointer so the first thing we're going to check is"
+    },
+    {
+      "start": 383.27,
+      "duration": 0,
+      "text": "going to check is"
+    },
+    {
+      "start": 383.28,
+      "duration": 0,
+      "text": "going to check is possibly if our target is even bigger"
+    },
+    {
+      "start": 387.029,
+      "duration": 0,
+      "text": "possibly if our target is even bigger"
+    },
+    {
+      "start": 387.039,
+      "duration": 0,
+      "text": "possibly if our target is even bigger than the number we're looking for and"
+    },
+    {
+      "start": 389.59,
+      "duration": 0,
+      "text": "than the number we're looking for and"
+    },
+    {
+      "start": 389.6,
+      "duration": 0,
+      "text": "than the number we're looking for and let's first compute that index so the"
+    },
+    {
+      "start": 391.43,
+      "duration": 0,
+      "text": "let's first compute that index so the"
+    },
+    {
+      "start": 391.44,
+      "duration": 0,
+      "text": "let's first compute that index so the middle index is going to be"
+    },
+    {
+      "start": 392.87,
+      "duration": 0,
+      "text": "middle index is going to be"
+    },
+    {
+      "start": 392.88,
+      "duration": 0,
+      "text": "middle index is going to be left plus right divided by two in python"
+    },
+    {
+      "start": 396.469,
+      "duration": 0,
+      "text": "left plus right divided by two in python"
+    },
+    {
+      "start": 396.479,
+      "duration": 0,
+      "text": "left plus right divided by two in python you need a double slash"
+    },
+    {
+      "start": 397.909,
+      "duration": 0,
+      "text": "you need a double slash"
+    },
+    {
+      "start": 397.919,
+      "duration": 0,
+      "text": "you need a double slash for integer division and so"
+    },
+    {
+      "start": 401.189,
+      "duration": 0,
+      "text": "for integer division and so"
+    },
+    {
+      "start": 401.199,
+      "duration": 0,
+      "text": "for integer division and so let's get that value so if the target is"
+    },
+    {
+      "start": 403.67,
+      "duration": 0,
+      "text": "let's get that value so if the target is"
+    },
+    {
+      "start": 403.68,
+      "duration": 0,
+      "text": "let's get that value so if the target is even bigger than the position we're at"
+    },
+    {
+      "start": 405.51,
+      "duration": 0,
+      "text": "even bigger than the position we're at"
+    },
+    {
+      "start": 405.52,
+      "duration": 0,
+      "text": "even bigger than the position we're at then we have to"
+    },
+    {
+      "start": 407.189,
+      "duration": 0,
+      "text": "then we have to"
+    },
+    {
+      "start": 407.199,
+      "duration": 0,
+      "text": "then we have to and then we have to search to the right"
+    },
+    {
+      "start": 408.95,
+      "duration": 0,
+      "text": "and then we have to search to the right"
+    },
+    {
+      "start": 408.96,
+      "duration": 0,
+      "text": "and then we have to search to the right position so we're going to take our left"
+    },
+    {
+      "start": 410.469,
+      "duration": 0,
+      "text": "position so we're going to take our left"
+    },
+    {
+      "start": 410.479,
+      "duration": 0,
+      "text": "position so we're going to take our left pointer and"
+    },
+    {
+      "start": 411.11,
+      "duration": 0,
+      "text": "pointer and"
+    },
+    {
+      "start": 411.12,
+      "duration": 0,
+      "text": "pointer and shift it to middle plus one otherwise if"
+    },
+    {
+      "start": 414.30899999999997,
+      "duration": 0,
+      "text": "shift it to middle plus one otherwise if"
+    },
+    {
+      "start": 414.319,
+      "duration": 0,
+      "text": "shift it to middle plus one otherwise if the opposite is true so if the target is"
+    },
+    {
+      "start": 416.71,
+      "duration": 0,
+      "text": "the opposite is true so if the target is"
+    },
+    {
+      "start": 416.72,
+      "duration": 0,
+      "text": "the opposite is true so if the target is too small it's smaller than"
+    },
+    {
+      "start": 418.71,
+      "duration": 0,
+      "text": "too small it's smaller than"
+    },
+    {
+      "start": 418.72,
+      "duration": 0,
+      "text": "too small it's smaller than the middle index then what we're going"
+    },
+    {
+      "start": 420.629,
+      "duration": 0,
+      "text": "the middle index then what we're going"
+    },
+    {
+      "start": 420.639,
+      "duration": 0,
+      "text": "the middle index then what we're going to do is search to the"
+    },
+    {
+      "start": 422.15,
+      "duration": 0,
+      "text": "to do is search to the"
+    },
+    {
+      "start": 422.16,
+      "duration": 0,
+      "text": "to do is search to the left so we're going to update our right"
+    },
+    {
+      "start": 423.83,
+      "duration": 0,
+      "text": "left so we're going to update our right"
+    },
+    {
+      "start": 423.84,
+      "duration": 0,
+      "text": "left so we're going to update our right pointer and take it to be"
+    },
+    {
+      "start": 426.309,
+      "duration": 0,
+      "text": "pointer and take it to be"
+    },
+    {
+      "start": 426.319,
+      "duration": 0,
+      "text": "pointer and take it to be middle minus 1. and lastly"
+    },
+    {
+      "start": 429.43,
+      "duration": 0,
+      "text": "middle minus 1. and lastly"
+    },
+    {
+      "start": 429.44,
+      "duration": 0,
+      "text": "middle minus 1. and lastly is the case where we do find the target"
+    },
+    {
+      "start": 432.309,
+      "duration": 0,
+      "text": "is the case where we do find the target"
+    },
+    {
+      "start": 432.319,
+      "duration": 0,
+      "text": "is the case where we do find the target value that we're looking for"
+    },
+    {
+      "start": 433.589,
+      "duration": 0,
+      "text": "value that we're looking for"
+    },
+    {
+      "start": 433.599,
+      "duration": 0,
+      "text": "value that we're looking for and so what i'm going to do is have"
+    },
+    {
+      "start": 434.87,
+      "duration": 0,
+      "text": "and so what i'm going to do is have"
+    },
+    {
+      "start": 434.88,
+      "duration": 0,
+      "text": "and so what i'm going to do is have another variable called i so we're going"
+    },
+    {
+      "start": 436.87,
+      "duration": 0,
+      "text": "another variable called i so we're going"
+    },
+    {
+      "start": 436.88,
+      "duration": 0,
+      "text": "another variable called i so we're going to store the index of it"
+    },
+    {
+      "start": 438.39,
+      "duration": 0,
+      "text": "to store the index of it"
+    },
+    {
+      "start": 438.4,
+      "duration": 0,
+      "text": "to store the index of it initially we're going to have this to be"
+    },
+    {
+      "start": 439.749,
+      "duration": 0,
+      "text": "initially we're going to have this to be"
+    },
+    {
+      "start": 439.759,
+      "duration": 0,
+      "text": "initially we're going to have this to be negative 1 but every time we find"
+    },
+    {
+      "start": 442.469,
+      "duration": 0,
+      "text": "negative 1 but every time we find"
+    },
+    {
+      "start": 442.479,
+      "duration": 0,
+      "text": "negative 1 but every time we find the target value we're going to set i"
+    },
+    {
+      "start": 445.43,
+      "duration": 0,
+      "text": "the target value we're going to set i"
+    },
+    {
+      "start": 445.44,
+      "duration": 0,
+      "text": "the target value we're going to set i equal"
+    },
+    {
+      "start": 446.15,
+      "duration": 0,
+      "text": "equal"
+    },
+    {
+      "start": 446.16,
+      "duration": 0,
+      "text": "equal to the middle index that we just found"
+    },
+    {
+      "start": 448.469,
+      "duration": 0,
+      "text": "to the middle index that we just found"
+    },
+    {
+      "start": 448.479,
+      "duration": 0,
+      "text": "to the middle index that we just found it at now this by itself right if we"
+    },
+    {
+      "start": 451.189,
+      "duration": 0,
+      "text": "it at now this by itself right if we"
+    },
+    {
+      "start": 451.199,
+      "duration": 0,
+      "text": "it at now this by itself right if we stop it like"
+    },
+    {
+      "start": 452.07,
+      "duration": 0,
+      "text": "stop it like"
+    },
+    {
+      "start": 452.08,
+      "duration": 0,
+      "text": "stop it like this this is so far basically"
+    },
+    {
+      "start": 455.27,
+      "duration": 0,
+      "text": "this this is so far basically"
+    },
+    {
+      "start": 455.28,
+      "duration": 0,
+      "text": "this this is so far basically just regular binary search right but to"
+    },
+    {
+      "start": 458.07,
+      "duration": 0,
+      "text": "just regular binary search right but to"
+    },
+    {
+      "start": 458.08,
+      "duration": 0,
+      "text": "just regular binary search right but to make the modification to have a bias to"
+    },
+    {
+      "start": 460.629,
+      "duration": 0,
+      "text": "make the modification to have a bias to"
+    },
+    {
+      "start": 460.639,
+      "duration": 0,
+      "text": "make the modification to have a bias to this what i'm going to do here is even"
+    },
+    {
+      "start": 462.30899999999997,
+      "duration": 0,
+      "text": "this what i'm going to do here is even"
+    },
+    {
+      "start": 462.319,
+      "duration": 0,
+      "text": "this what i'm going to do here is even if we"
+    },
+    {
+      "start": 462.87,
+      "duration": 0,
+      "text": "if we"
+    },
+    {
+      "start": 462.88,
+      "duration": 0,
+      "text": "if we find the target what i'm gonna do is if"
+    },
+    {
+      "start": 466.39,
+      "duration": 0,
+      "text": "find the target what i'm gonna do is if"
+    },
+    {
+      "start": 466.4,
+      "duration": 0,
+      "text": "find the target what i'm gonna do is if left bias is true that means we're"
+    },
+    {
+      "start": 468.39,
+      "duration": 0,
+      "text": "left bias is true that means we're"
+    },
+    {
+      "start": 468.4,
+      "duration": 0,
+      "text": "left bias is true that means we're looking for the left"
+    },
+    {
+      "start": 469.51,
+      "duration": 0,
+      "text": "looking for the left"
+    },
+    {
+      "start": 469.52,
+      "duration": 0,
+      "text": "looking for the left most value so even if we find the target"
+    },
+    {
+      "start": 472.15,
+      "duration": 0,
+      "text": "most value so even if we find the target"
+    },
+    {
+      "start": 472.15999999999997,
+      "duration": 0,
+      "text": "most value so even if we find the target value"
+    },
+    {
+      "start": 472.869,
+      "duration": 0,
+      "text": "value"
+    },
+    {
+      "start": 472.879,
+      "duration": 0,
+      "text": "value over here we're gonna still update our"
+    },
+    {
+      "start": 475.27,
+      "duration": 0,
+      "text": "over here we're gonna still update our"
+    },
+    {
+      "start": 475.28,
+      "duration": 0,
+      "text": "over here we're gonna still update our pointers"
+    },
+    {
+      "start": 476.15,
+      "duration": 0,
+      "text": "pointers"
+    },
+    {
+      "start": 476.15999999999997,
+      "duration": 0,
+      "text": "pointers so we're gonna search to the left"
+    },
+    {
+      "start": 477.99,
+      "duration": 0,
+      "text": "so we're gonna search to the left"
+    },
+    {
+      "start": 478.0,
+      "duration": 0,
+      "text": "so we're gonna search to the left meaning we're gonna update our right"
+    },
+    {
+      "start": 479.909,
+      "duration": 0,
+      "text": "meaning we're gonna update our right"
+    },
+    {
+      "start": 479.919,
+      "duration": 0,
+      "text": "meaning we're gonna update our right pointer"
+    },
+    {
+      "start": 480.629,
+      "duration": 0,
+      "text": "pointer"
+    },
+    {
+      "start": 480.639,
+      "duration": 0,
+      "text": "pointer m minus one else is if we're"
+    },
+    {
+      "start": 483.99,
+      "duration": 0,
+      "text": "m minus one else is if we're"
+    },
+    {
+      "start": 484.0,
+      "duration": 0,
+      "text": "m minus one else is if we're if we're right biased meaning we're"
+    },
+    {
+      "start": 485.67,
+      "duration": 0,
+      "text": "if we're right biased meaning we're"
+    },
+    {
+      "start": 485.68,
+      "duration": 0,
+      "text": "if we're right biased meaning we're searching to the right then we're gonna"
+    },
+    {
+      "start": 487.27,
+      "duration": 0,
+      "text": "searching to the right then we're gonna"
+    },
+    {
+      "start": 487.28,
+      "duration": 0,
+      "text": "searching to the right then we're gonna take our left pointer"
+    },
+    {
+      "start": 488.629,
+      "duration": 0,
+      "text": "take our left pointer"
+    },
+    {
+      "start": 488.639,
+      "duration": 0,
+      "text": "take our left pointer and set it to be m plus one and this is"
+    },
+    {
+      "start": 491.83,
+      "duration": 0,
+      "text": "and set it to be m plus one and this is"
+    },
+    {
+      "start": 491.84,
+      "duration": 0,
+      "text": "and set it to be m plus one and this is basically"
+    },
+    {
+      "start": 492.55,
+      "duration": 0,
+      "text": "basically"
+    },
+    {
+      "start": 492.56,
+      "duration": 0,
+      "text": "basically all you need to do to modify the binary"
+    },
+    {
+      "start": 495.35,
+      "duration": 0,
+      "text": "all you need to do to modify the binary"
+    },
+    {
+      "start": 495.36,
+      "duration": 0,
+      "text": "all you need to do to modify the binary search to add this"
+    },
+    {
+      "start": 496.869,
+      "duration": 0,
+      "text": "search to add this"
+    },
+    {
+      "start": 496.879,
+      "duration": 0,
+      "text": "search to add this bias condition to it so now our binary"
+    },
+    {
+      "start": 499.189,
+      "duration": 0,
+      "text": "bias condition to it so now our binary"
+    },
+    {
+      "start": 499.199,
+      "duration": 0,
+      "text": "bias condition to it so now our binary search function is complete"
+    },
+    {
+      "start": 500.71,
+      "duration": 0,
+      "text": "search function is complete"
+    },
+    {
+      "start": 500.72,
+      "duration": 0,
+      "text": "search function is complete well the only thing we really have to do"
+    },
+    {
+      "start": 502.309,
+      "duration": 0,
+      "text": "well the only thing we really have to do"
+    },
+    {
+      "start": 502.319,
+      "duration": 0,
+      "text": "well the only thing we really have to do now is call this function twice"
+    },
+    {
+      "start": 504.309,
+      "duration": 0,
+      "text": "now is call this function twice"
+    },
+    {
+      "start": 504.319,
+      "duration": 0,
+      "text": "now is call this function twice to get our left and right index and then"
+    },
+    {
+      "start": 507.27,
+      "duration": 0,
+      "text": "to get our left and right index and then"
+    },
+    {
+      "start": 507.28,
+      "duration": 0,
+      "text": "to get our left and right index and then return that so"
+    },
+    {
+      "start": 508.869,
+      "duration": 0,
+      "text": "return that so"
+    },
+    {
+      "start": 508.879,
+      "duration": 0,
+      "text": "return that so let's get left by calling our binary"
+    },
+    {
+      "start": 511.35,
+      "duration": 0,
+      "text": "let's get left by calling our binary"
+    },
+    {
+      "start": 511.36,
+      "duration": 0,
+      "text": "let's get left by calling our binary search function"
+    },
+    {
+      "start": 512.87,
+      "duration": 0,
+      "text": "search function"
+    },
+    {
+      "start": 512.88,
+      "duration": 0,
+      "text": "search function pass in nums the target value"
+    },
+    {
+      "start": 515.99,
+      "duration": 0,
+      "text": "pass in nums the target value"
+    },
+    {
+      "start": 516.0,
+      "duration": 0,
+      "text": "pass in nums the target value and since we're looking for the left"
+    },
+    {
+      "start": 517.75,
+      "duration": 0,
+      "text": "and since we're looking for the left"
+    },
+    {
+      "start": 517.76,
+      "duration": 0,
+      "text": "and since we're looking for the left index we're going to pass in true for"
+    },
+    {
+      "start": 519.5889999999999,
+      "duration": 0,
+      "text": "index we're going to pass in true for"
+    },
+    {
+      "start": 519.599,
+      "duration": 0,
+      "text": "index we're going to pass in true for left bias"
+    },
+    {
+      "start": 521.029,
+      "duration": 0,
+      "text": "left bias"
+    },
+    {
+      "start": 521.039,
+      "duration": 0,
+      "text": "left bias and then let's get the right one so and"
+    },
+    {
+      "start": 523.99,
+      "duration": 0,
+      "text": "and then let's get the right one so and"
+    },
+    {
+      "start": 524.0,
+      "duration": 0,
+      "text": "and then let's get the right one so and let's pass"
+    },
+    {
+      "start": 524.71,
+      "duration": 0,
+      "text": "let's pass"
+    },
+    {
+      "start": 524.72,
+      "duration": 0,
+      "text": "let's pass in false since this is going to be right"
+    },
+    {
+      "start": 527.43,
+      "duration": 0,
+      "text": "in false since this is going to be right"
+    },
+    {
+      "start": 527.44,
+      "duration": 0,
+      "text": "in false since this is going to be right biased and then we can return"
+    },
+    {
+      "start": 529.509,
+      "duration": 0,
+      "text": "biased and then we can return"
+    },
+    {
+      "start": 529.519,
+      "duration": 0,
+      "text": "biased and then we can return our left and right pointers and by"
+    },
+    {
+      "start": 532.389,
+      "duration": 0,
+      "text": "our left and right pointers and by"
+    },
+    {
+      "start": 532.399,
+      "duration": 0,
+      "text": "our left and right pointers and by default if we can't find the result in"
+    },
+    {
+      "start": 534.55,
+      "duration": 0,
+      "text": "default if we can't find the result in"
+    },
+    {
+      "start": 534.56,
+      "duration": 0,
+      "text": "default if we can't find the result in this binary function it's going to"
+    },
+    {
+      "start": 535.829,
+      "duration": 0,
+      "text": "this binary function it's going to"
+    },
+    {
+      "start": 535.8389999999999,
+      "duration": 0,
+      "text": "this binary function it's going to return negative one"
+    },
+    {
+      "start": 537.03,
+      "duration": 0,
+      "text": "return negative one"
+    },
+    {
+      "start": 537.04,
+      "duration": 0,
+      "text": "return negative one which is exactly what they wanted us to"
+    },
+    {
+      "start": 539.19,
+      "duration": 0,
+      "text": "which is exactly what they wanted us to"
+    },
+    {
+      "start": 539.2,
+      "duration": 0,
+      "text": "which is exactly what they wanted us to do so this is actually the entire code"
+    },
+    {
+      "start": 541.75,
+      "duration": 0,
+      "text": "do so this is actually the entire code"
+    },
+    {
+      "start": 541.76,
+      "duration": 0,
+      "text": "do so this is actually the entire code let me just prove to you that it works"
+    },
+    {
+      "start": 543.35,
+      "duration": 0,
+      "text": "let me just prove to you that it works"
+    },
+    {
+      "start": 543.36,
+      "duration": 0,
+      "text": "let me just prove to you that it works and prove to myself that i don't have"
+    },
+    {
+      "start": 544.87,
+      "duration": 0,
+      "text": "and prove to myself that i don't have"
+    },
+    {
+      "start": 544.88,
+      "duration": 0,
+      "text": "and prove to myself that i don't have any bugs in it"
+    },
+    {
+      "start": 546.31,
+      "duration": 0,
+      "text": "any bugs in it"
+    },
+    {
+      "start": 546.32,
+      "duration": 0,
+      "text": "any bugs in it and yes it does so you can see it's"
+    },
+    {
+      "start": 548.389,
+      "duration": 0,
+      "text": "and yes it does so you can see it's"
+    },
+    {
+      "start": 548.399,
+      "duration": 0,
+      "text": "and yes it does so you can see it's pretty efficient 90"
+    },
+    {
+      "start": 550.47,
+      "duration": 0,
+      "text": "pretty efficient 90"
+    },
+    {
+      "start": 550.48,
+      "duration": 0,
+      "text": "pretty efficient 90 and that is because we did this in log"
+    },
+    {
+      "start": 553.509,
+      "duration": 0,
+      "text": "and that is because we did this in log"
+    },
+    {
+      "start": 553.519,
+      "duration": 0,
+      "text": "and that is because we did this in log n time because we're doing binary search"
+    },
+    {
+      "start": 557.03,
+      "duration": 0,
+      "text": "n time because we're doing binary search"
+    },
+    {
+      "start": 557.04,
+      "duration": 0,
+      "text": "n time because we're doing binary search so i hope this was helpful i hope you"
+    },
+    {
+      "start": 559.19,
+      "duration": 0,
+      "text": "so i hope this was helpful i hope you"
+    },
+    {
+      "start": 559.2,
+      "duration": 0,
+      "text": "so i hope this was helpful i hope you learned something"
+    },
+    {
+      "start": 560.23,
+      "duration": 0,
+      "text": "learned something"
+    },
+    {
+      "start": 560.24,
+      "duration": 0,
+      "text": "learned something if it was please like and subscribe it"
+    },
+    {
+      "start": 562.389,
+      "duration": 0,
+      "text": "if it was please like and subscribe it"
+    },
+    {
+      "start": 562.399,
+      "duration": 0,
+      "text": "if it was please like and subscribe it supports the channel"
+    },
+    {
+      "start": 563.43,
+      "duration": 0,
+      "text": "supports the channel"
+    },
+    {
+      "start": 563.44,
+      "duration": 0,
+      "text": "supports the channel a lot and i'll hopefully see you pretty"
+    },
+    {
+      "start": 566.02,
+      "duration": 0,
+      "text": "a lot and i'll hopefully see you pretty"
+    },
+    {
+      "start": 566.03,
+      "duration": 0,
+      "text": "a lot and i'll hopefully see you pretty [Music]"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:55.395187",
+  "transcript_source": "yt-dlp-auto"
+}

@@ -1,0 +1,4622 @@
+{
+  "video_id": "htSwmFGdFUI",
+  "title": "Count and Say | Leetcode 38",
+  "uploader": "Techdose",
+  "url": "https://www.youtube.com/watch?v=htSwmFGdFUI",
+  "duration": 1122.0,
+  "transcript": "Hello guys, welcome back to takedos and Hello guys, welcome back to takedos and in this video we will look at count and in this video we will look at count and in this video we will look at count and say problem which is from lead code say problem which is from lead code say problem which is from lead code number 38. This is from string and uh number 38. This is from string and uh number 38. This is from string and uh the most challenging part of this the most challenging part of this the most challenging part of this problem is to analyze the time and space problem is to analyze the time and space problem is to analyze the time and space complexity. So we will be discussing complexity. So we will be discussing complexity. So we will be discussing about this at the end. Let's now read about this at the end. Let's now read about this at the end. Let's now read the problem statement. In this problem, the problem statement. In this problem, the problem statement. In this problem, the count and say sequence is a sequence the count and say sequence is a sequence the count and say sequence is a sequence of digit strings defined by the of digit strings defined by the of digit strings defined by the recursive formula count and say one is recursive formula count and say one is recursive formula count and say one is one and count at say n is the runlength one and count at say n is the runlength one and count at say n is the runlength encoding of count and say n minus one. encoding of count and say n minus one. encoding of count and say n minus one. So the runlength encoding is a string So the runlength encoding is a string So the runlength encoding is a string compression method that works by compression method that works by compression method that works by replacing consecutive identical replacing consecutive identical replacing consecutive identical characters repeated two or more times characters repeated two or more times characters repeated two or more times with the concatenation of the character with the concatenation of the character with the concatenation of the character and the number marking the count of the and the number marking the count of the and the number marking the count of the characters which is the length of the characters which is the length of the characters which is the length of the run. For example to compress the string run. For example to compress the string run. For example to compress the string 3 triple 2 and 51 we replace the double 3 triple 2 and 51 we replace the double 3 triple 2 and 51 we replace the double three with 2 * 3. So the first one is three with 2 * 3. So the first one is three with 2 * 3. So the first one is frequency and the second one is the frequency and the second one is the frequency and the second one is the digit that we are talking about. Then if digit that we are talking about. Then if digit that we are talking about. Then if we have to replace this triple 2 then we we have to replace this triple 2 then we we have to replace this triple 2 then we will say 3 * 2 that means 32 and if we will say 3 * 2 that means 32 and if we will say 3 * 2 that means 32 and if we have to replace five because it has have to replace five because it has have to replace five because it has occurred only one time consecutively occurred only one time consecutively occurred only one time consecutively right. So we will say 1 * 5. Thus the right. So we will say 1 * 5. Thus the right. So we will say 1 * 5. Thus the compressed string becomes uh 2 * 3 3 * 2 compressed string becomes uh 2 * 3 3 * 2 compressed string becomes uh 2 * 3 3 * 2 1 * 5 and 1 * 1. So the count will 1 * 5 and 1 * 1. So the count will 1 * 5 and 1 * 1. So the count will always be representing the consecutive always be representing the consecutive always be representing the consecutive run of items. it will never be run of items. it will never be run of items. it will never be representing non-consecutive items. So representing non-consecutive items. So representing non-consecutive items. So if I have 1 1 2 1 1 let's say somehow I if I have 1 1 2 1 1 let's say somehow I if I have 1 1 2 1 1 let's say somehow I got it. Okay, it may not be valid but got it. Okay, it may not be valid but got it. Okay, it may not be valid but let's say somehow I got it. Then if I let's say somehow I got it. Then if I let's say somehow I got it. Then if I have to convert this by compression then have to convert this by compression then have to convert this by compression then I will say 2 * 1 then I will say 1 * 2 I will say 2 * 1 then I will say 1 * 2 I will say 2 * 1 then I will say 1 * 2 and I will say 2 * 1. I will not say 4 * and I will say 2 * 1. I will not say 4 * and I will say 2 * 1. I will not say 4 * 1. Right? So only the consecutive run of 1. Right? So only the consecutive run of 1. Right? So only the consecutive run of uh same digits matter. If they are uh same digits matter. If they are uh same digits matter. If they are non-consecutive then they will be taken non-consecutive then they will be taken non-consecutive then they will be taken care separately. care separately. care separately. Given a positive integer n, return the Given a positive integer n, return the Given a positive integer n, return the nth element of the count and say nth element of the count and say nth element of the count and say sequence. Fine. Now I will be showing sequence. Fine. Now I will be showing sequence. Fine. Now I will be showing you a detailed uh example by building you a detailed uh example by building you a detailed uh example by building it. But let's look at one of the it. But let's look at one of the it. But let's look at one of the examples here uh which is with n equals examples here uh which is with n equals examples here uh which is with n equals to four. How they are building count and to four. How they are building count and to four. How they are building count and say 1 is 1. Then if you have to write say 1 is 1. Then if you have to write say 1 is 1. Then if you have to write count of uh count and say two, you have count of uh count and say two, you have count of uh count and say two, you have to say 1 * 1. If you have to make count to say 1 * 1. If you have to make count to say 1 * 1. If you have to make count and say three, then you have to make 2 * and say three, then you have to make 2 * and say three, then you have to make 2 * 1. Right? And if you have to go to the 1. Right? And if you have to go to the 1. Right? And if you have to go to the next count and say which is count and next count and say which is count and next count and say which is count and say four then with 21 you can say 1 * 2 say four then with 21 you can say 1 * 2 say four then with 21 you can say 1 * 2 and 1 * 1. So that is how you have got 1 and 1 * 1. So that is how you have got 1 and 1 * 1. So that is how you have got 1 to 1. If you have n equals to 1 then to 1. If you have n equals to 1 then to 1. If you have n equals to 1 then according to the problem it was the base according to the problem it was the base according to the problem it was the base case and you have to return one. Now if case and you have to return one. Now if case and you have to return one. Now if you check out uh the value of n then it you check out uh the value of n then it you check out uh the value of n then it will range from one which is the base will range from one which is the base will range from one which is the base case to maximum 30. case to maximum 30. case to maximum 30. Now if you try to generate all Now if you try to generate all Now if you try to generate all possibilities right I mean I will be possibilities right I mean I will be possibilities right I mean I will be showing you like if you want to generate showing you like if you want to generate showing you like if you want to generate all possibilities then it will be 2 to all possibilities then it will be 2 to all possibilities then it will be 2 to the^ of n you will understand this after the^ of n you will understand this after the^ of n you will understand this after having done the solution. So that will having done the solution. So that will having done the solution. So that will become 2 ^ of 30 which is equivalent to become 2 ^ of 30 which is equivalent to become 2 ^ of 30 which is equivalent to 10 ^ of 9 which is beyond your 10 ^ of8. 10 ^ of 9 which is beyond your 10 ^ of8. 10 ^ of 9 which is beyond your 10 ^ of8. So this should give you t but I will So this should give you t but I will So this should give you t but I will explain you at the end why this is explain you at the end why this is explain you at the end why this is working. Okay. Now let's understand working. Okay. Now let's understand working. Okay. Now let's understand about building the number. So I will be about building the number. So I will be about building the number. So I will be showing you from 1 to 7. Now it is showing you from 1 to 7. Now it is showing you from 1 to 7. Now it is always starting with the base case. always starting with the base case. always starting with the base case. Let's say that I wanted to uh build the Let's say that I wanted to uh build the Let's say that I wanted to uh build the number or get the count and say value number or get the count and say value number or get the count and say value for n equals to 7. So I will be starting for n equals to 7. So I will be starting for n equals to 7. So I will be starting with one and we have a value one. Now with one and we have a value one. Now with one and we have a value one. Now when I want to go to the next count and when I want to go to the next count and when I want to go to the next count and say which is count and say two then take say which is count and say two then take say which is count and say two then take the previous number and count the the previous number and count the the previous number and count the frequency of each of the consecutive frequency of each of the consecutive frequency of each of the consecutive same characters or you can say same same characters or you can say same same characters or you can say same digits. So one is occurring one time. So digits. So one is occurring one time. So digits. So one is occurring one time. So the frequency will be written first. So the frequency will be written first. So the frequency will be written first. So I have written frequency in green and I have written frequency in green and I have written frequency in green and the number itself in red color or orange the number itself in red color or orange the number itself in red color or orange color you can say. So 1 one. Okay. When color you can say. So 1 one. Okay. When color you can say. So 1 one. Okay. When you want to go to the next number three you want to go to the next number three you want to go to the next number three uh then one is occurring two times uh then one is occurring two times uh then one is occurring two times consecutively. So 2 * 1 and that's it. consecutively. So 2 * 1 and that's it. consecutively. So 2 * 1 and that's it. When you want to go to the next number When you want to go to the next number When you want to go to the next number then two is occurring one time. So one then two is occurring one time. So one then two is occurring one time. So one time two then one is occurring one time. time two then one is occurring one time. time two then one is occurring one time. One time one and you are done covering One time one and you are done covering One time one and you are done covering all the digits of three. Then when you all the digits of three. Then when you all the digits of three. Then when you want to go to count and say five then want to go to count and say five then want to go to count and say five then you can say 1 * 1 then you can say 1 * 2 you can say 1 * 1 then you can say 1 * 2 you can say 1 * 1 then you can say 1 * 2 then you can say 2 * 1 all the then you can say 2 * 1 all the then you can say 2 * 1 all the consecutive same elements will be consecutive same elements will be consecutive same elements will be counted together. So there are three counted together. So there are three counted together. So there are three groupings here right three groupings and groupings here right three groupings and groupings here right three groupings and that is how you got three groups. Now that is how you got three groups. Now that is how you got three groups. Now when you want to go to the next item when you want to go to the next item when you want to go to the next item then you can say that it will be you then you can say that it will be you then you can say that it will be you know u 3 * 1 because if you count one know u 3 * 1 because if you count one know u 3 * 1 because if you count one then it will be 3 * 1 then if you count then it will be 3 * 1 then if you count then it will be 3 * 1 then if you count twos then it will be 2 * 2 and if you twos then it will be 2 * 2 and if you twos then it will be 2 * 2 and if you count this last one then it will be 1 * count this last one then it will be 1 * count this last one then it will be 1 * 1 so three grouping again and if you go 1 so three grouping again and if you go 1 so three grouping again and if you go to the next number then you can say that to the next number then you can say that to the next number then you can say that it will be 1 * 3 then 1 * 1 then 2 * 2 it will be 1 * 3 then 1 * 1 then 2 * 2 it will be 1 * 3 then 1 * 1 then 2 * 2 and then uh 2 * one right so this is how and then uh 2 * one right so this is how and then uh 2 * one right so this is how you can get count and say value for you can get count and say value for you can get count and say value for seven fine now before we actually solve seven fine now before we actually solve seven fine now before we actually solve the problem you can analyze that if you the problem you can analyze that if you the problem you can analyze that if you have uh let's say k number of digits 1 2 have uh let's say k number of digits 1 2 have uh let's say k number of digits 1 2 1 2 1 2 1 2 right then the number of 1 2 1 2 1 2 right then the number of 1 2 1 2 1 2 right then the number of digits that you will get next time will digits that you will get next time will digits that you will get next time will be doubled if all the group are of size be doubled if all the group are of size be doubled if all the group are of size one in this case if I take a smaller one in this case if I take a smaller one in this case if I take a smaller example 1 to 1 in this case there There example 1 to 1 in this case there There example 1 to 1 in this case there There are four groups. A group is defined as are four groups. A group is defined as are four groups. A group is defined as the same run of digits. So there are the same run of digits. So there are the same run of digits. So there are four groups. That means one is lying four groups. That means one is lying four groups. That means one is lying alone. This two is lying alone. One is alone. This two is lying alone. One is alone. This two is lying alone. One is lying alone and two is lying alone. If I lying alone and two is lying alone. If I lying alone and two is lying alone. If I had written 1 22 then this will be two had written 1 22 then this will be two had written 1 22 then this will be two groups where the these two ones are groups where the these two ones are groups where the these two ones are lying together as the same digit and lying together as the same digit and lying together as the same digit and these two twos lying together as the these two twos lying together as the these two twos lying together as the same uh digits. Right? So if you have same uh digits. Right? So if you have same uh digits. Right? So if you have the number of digits as K and and the the number of digits as K and and the the number of digits as K and and the number of groups as K as well then number of groups as K as well then number of groups as K as well then surely the next uh count and say that surely the next uh count and say that surely the next uh count and say that you get will be of size 2k and how is you get will be of size 2k and how is you get will be of size 2k and how is that I can write 1* 1 because this one that I can write 1* 1 because this one that I can write 1* 1 because this one is occurring one time this I can write is occurring one time this I can write is occurring one time this I can write 1* 2 this I can write 1* 1 and this I 1* 2 this I can write 1* 1 and this I 1* 2 this I can write 1* 1 and this I can write you can say 1* 2 right so the can write you can say 1* 2 right so the can write you can say 1* 2 right so the size here will be doubled so if I take size here will be doubled so if I take size here will be doubled so if I take the worst case scenario that I will be the worst case scenario that I will be the worst case scenario that I will be doubling my size every time then it is doubling my size every time then it is doubling my size every time then it is as good as saying that I will be as good as saying that I will be as good as saying that I will be multiplying by two every time. This is a multiplying by two every time. This is a multiplying by two every time. This is a simple way to analyze the time simple way to analyze the time simple way to analyze the time complexity. Right? So before even complexity. Right? So before even complexity. Right? So before even solving the problem, I'm showing you the solving the problem, I'm showing you the solving the problem, I'm showing you the analysis for our uh entire solution. So analysis for our uh entire solution. So analysis for our uh entire solution. So the growth rate can be assumed to be 2 the growth rate can be assumed to be 2 the growth rate can be assumed to be 2 to the^ of n. I hope you have got this to the^ of n. I hope you have got this to the^ of n. I hope you have got this idea. But let's first look at the idea. But let's first look at the idea. But let's first look at the solution and dive into the complexity solution and dive into the complexity solution and dive into the complexity analysis. So in this case I will be analysis. So in this case I will be analysis. So in this case I will be showing you a dry run because this is showing you a dry run because this is showing you a dry run because this is more of a simulation rather than any more of a simulation rather than any more of a simulation rather than any algorithm. So here if the n value was algorithm. So here if the n value was algorithm. So here if the n value was equals to 1 then you will be returning a equals to 1 then you will be returning a equals to 1 then you will be returning a value one which is the base case. Let's value one which is the base case. Let's value one which is the base case. Let's solve for n equals to 5. So what I will solve for n equals to 5. So what I will solve for n equals to 5. So what I will do is I will be using two loops. The do is I will be using two loops. The do is I will be using two loops. The first loop will be uh for solving for first loop will be uh for solving for first loop will be uh for solving for the n value. That means we have to solve the n value. That means we have to solve the n value. That means we have to solve the count and say value. So the first the count and say value. So the first the count and say value. So the first loop will be covering the n value. Count loop will be covering the n value. Count loop will be covering the n value. Count and say value starting from two and and say value starting from two and and say value starting from two and going till the given n value. Right? So going till the given n value. Right? So going till the given n value. Right? So in this case it will be starting with in this case it will be starting with in this case it will be starting with two and going till the given n value. two and going till the given n value. two and going till the given n value. Why not from one? Because n value one Why not from one? Because n value one Why not from one? Because n value one will have count and say value one. That will have count and say value one. That will have count and say value one. That is the base case and that I will presume is the base case and that I will presume is the base case and that I will presume already. So the number that I will already. So the number that I will already. So the number that I will assume will be in the string format and assume will be in the string format and assume will be in the string format and that will be already assumed for i that will be already assumed for i that will be already assumed for i equals to 1. So we will be starting to equals to 1. So we will be starting to equals to 1. So we will be starting to calculate for i equals to 2 and I will calculate for i equals to 2 and I will calculate for i equals to 2 and I will be assuming the variables where the be assuming the variables where the be assuming the variables where the counter will be telling what is the counter will be telling what is the counter will be telling what is the frequency of number at zero. So if you frequency of number at zero. So if you frequency of number at zero. So if you check number at index zero then this is check number at index zero then this is check number at index zero then this is one. So this one will be assigned to one. So this one will be assigned to one. So this one will be assigned to this current digit that we are looking this current digit that we are looking this current digit that we are looking at and the count will tell me how many at and the count will tell me how many at and the count will tell me how many times this digit occurs uh in sequence times this digit occurs uh in sequence times this digit occurs uh in sequence adjacently. Okay. So that's what the adjacently. Okay. So that's what the adjacently. Okay. So that's what the count will tell me. So let's try to count will tell me. So let's try to count will tell me. So let's try to count it. So we can count it by using count it. So we can count it by using count it. So we can count it by using the J loop simply. So if I go uh to the the J loop simply. So if I go uh to the the J loop simply. So if I go uh to the J loop starting from index one, you see J loop starting from index one, you see J loop starting from index one, you see that there is no index one. It is that there is no index one. It is that there is no index one. It is already out of bound. So this for loop already out of bound. So this for loop already out of bound. So this for loop is not going to run. And when this for is not going to run. And when this for is not going to run. And when this for loop do not run then at the end you see loop do not run then at the end you see loop do not run then at the end you see I have written here two lines which will I have written here two lines which will I have written here two lines which will be updating my resultant string and that be updating my resultant string and that be updating my resultant string and that will be equals to the frequency that is will be equals to the frequency that is will be equals to the frequency that is present which is count equals to 1. So present which is count equals to 1. So present which is count equals to 1. So my new number which will be generated my new number which will be generated my new number which will be generated will be count equals to 1 right and the will be count equals to 1 right and the will be count equals to 1 right and the character which this current was storing character which this current was storing character which this current was storing it was storing one. So you can write 1 it was storing one. So you can write 1 it was storing one. So you can write 1 one and this is for i equals to2. So for one and this is for i equals to2. So for one and this is for i equals to2. So for i equals to2 the j loop will not run. i equals to2 the j loop will not run. i equals to2 the j loop will not run. Okay, you can even make this assignment Okay, you can even make this assignment Okay, you can even make this assignment in the same line but I have just made it in the same line but I have just made it in the same line but I have just made it separately so that the result actually separately so that the result actually separately so that the result actually stores the final result. Okay, otherwise stores the final result. Okay, otherwise stores the final result. Okay, otherwise you could you can actually write it in you could you can actually write it in you could you can actually write it in the same line. Now let's solve for i the same line. Now let's solve for i the same line. Now let's solve for i equals to 3. So for i equals to 3 let's equals to 3. So for i equals to 3 let's equals to 3. So for i equals to 3 let's see what is the result. So when you see what is the result. So when you see what is the result. So when you start then you have now two indices 0 start then you have now two indices 0 start then you have now two indices 0 and 1. So what will this current store? and 1. So what will this current store? and 1. So what will this current store? The current will be holding the value The current will be holding the value The current will be holding the value one which is number at zero. What will one which is number at zero. What will one which is number at zero. What will this count store? It will store the this count store? It will store the this count store? It will store the frequency of one being one. Now the J frequency of one being one. Now the J frequency of one being one. Now the J loop will start from index one and it loop will start from index one and it loop will start from index one and it will check if the number at J is equals will check if the number at J is equals will check if the number at J is equals to current. Yes, it is equals to to current. Yes, it is equals to to current. Yes, it is equals to current. They are the same digits. So current. They are the same digits. So current. They are the same digits. So increment the counter. The counter value increment the counter. The counter value increment the counter. The counter value will become two. Okay. The next time will become two. Okay. The next time will become two. Okay. The next time when J runs the J loop will break when J runs the J loop will break when J runs the J loop will break because it cannot run. Right? It is out because it cannot run. Right? It is out because it cannot run. Right? It is out of bound. So once this for loop breaks of bound. So once this for loop breaks of bound. So once this for loop breaks then again the result will be updated to then again the result will be updated to then again the result will be updated to the last uh character how many times uh the last uh character how many times uh the last uh character how many times uh it has occurred. Right? So how many it has occurred. Right? So how many it has occurred. Right? So how many times it has occurred two times. So times it has occurred two times. So times it has occurred two times. So convert this to string which is two convert this to string which is two convert this to string which is two times and we and which character has times and we and which character has times and we and which character has occurred two times? The one has occurred occurred two times? The one has occurred occurred two times? The one has occurred two times. So that is how you update the two times. So that is how you update the two times. So that is how you update the number number to 21. And again your number number to 21. And again your number number to 21. And again your digit is 0a 1. This is for i= to 3. digit is 0a 1. This is for i= to 3. digit is 0a 1. This is for i= to 3. Let's solve for i = 4. Let's solve for i = 4. Let's solve for i = 4. Again what will your current store? So Again what will your current store? So Again what will your current store? So let me write it here. Your current will let me write it here. Your current will let me write it here. Your current will be storing the nums at zero. Number at be storing the nums at zero. Number at be storing the nums at zero. Number at zero which is two. How what will be the zero which is two. How what will be the zero which is two. How what will be the count value? It is it is occurring one count value? It is it is occurring one count value? It is it is occurring one time. Okay. And then your J loop will time. Okay. And then your J loop will time. Okay. And then your J loop will start from index one. Now it will try to start from index one. Now it will try to start from index one. Now it will try to match with the assumed uh current match with the assumed uh current match with the assumed uh current character. Right? Assumed current character. Right? Assumed current character. Right? Assumed current character. So this is two and the character. So this is two and the character. So this is two and the current uh I mean this J character is current uh I mean this J character is current uh I mean this J character is one. So they are not matching. If they one. So they are not matching. If they one. So they are not matching. If they are not matching then the previous group are not matching then the previous group are not matching then the previous group has ended and I have to print it. So has ended and I have to print it. So has ended and I have to print it. So what I will print or what I will save in what I will print or what I will save in what I will print or what I will save in the number. So the new number which we the number. So the new number which we the number. So the new number which we will be building which which I will be will be building which which I will be will be building which which I will be saving in the result it will be equals saving in the result it will be equals saving in the result it will be equals to the count okay and uh the character to the count okay and uh the character to the count okay and uh the character that it was storing so 1 2 that means 1* that it was storing so 1 2 that means 1* that it was storing so 1 2 that means 1* 2 has occurred fine and now we will be 2 has occurred fine and now we will be 2 has occurred fine and now we will be overwriting I will be reassuming so my overwriting I will be reassuming so my overwriting I will be reassuming so my current character will become one and current character will become one and current character will become one and the count will remain to be one here the count will remain to be one here the count will remain to be one here okay it will be overwritten to one so okay it will be overwritten to one so okay it will be overwritten to one so I'll be going to the next position and I'll be going to the next position and I'll be going to the next position and this is out of bound so we will be this is out of bound so we will be this is out of bound so we will be stopping thing and this condition will stopping thing and this condition will stopping thing and this condition will run again. So what is my count? It is 1 run again. So what is my count? It is 1 run again. So what is my count? It is 1 and what is the character? It is 1. So and what is the character? It is 1. So and what is the character? It is 1. So 1* 1 has occurred. So this is how you 1* 1 has occurred. So this is how you 1* 1 has occurred. So this is how you build the number. Let's build for the build the number. Let's build for the build the number. Let's build for the next one which is I equals to next one which is I equals to next one which is I equals to 5. So for this case if you have to run 5. So for this case if you have to run 5. So for this case if you have to run then these are indices 0 1 2 3. Now what then these are indices 0 1 2 3. Now what then these are indices 0 1 2 3. Now what I will do is I will assume the first one I will do is I will assume the first one I will do is I will assume the first one to be the current character. So let's to be the current character. So let's to be the current character. So let's assume one to be the current character assume one to be the current character assume one to be the current character and the frequency to be one. and the J and the frequency to be one. and the J and the frequency to be one. and the J loop will start from the second value loop will start from the second value loop will start from the second value which is index one. So two is it equals which is index one. So two is it equals which is index one. So two is it equals to the uh previously assumed current to the uh previously assumed current to the uh previously assumed current character no. So that means I have to character no. So that means I have to character no. So that means I have to print whatever is there. So the count is print whatever is there. So the count is print whatever is there. So the count is one and the character is one that has to one and the character is one that has to one and the character is one that has to be printed and reassume these values to be printed and reassume these values to be printed and reassume these values to the current character being two and the the current character being two and the the current character being two and the count frequency being one and go to the count frequency being one and go to the count frequency being one and go to the next one. So if you look at this one the next one. So if you look at this one the next one. So if you look at this one the previous assumed character is not the previous assumed character is not the previous assumed character is not the same. So that's why you have to print it same. So that's why you have to print it same. So that's why you have to print it up. So one time two has occurred and up. So one time two has occurred and up. So one time two has occurred and then you reassume this to one and one then you reassume this to one and one then you reassume this to one and one because the character is one and one because the character is one and one because the character is one and one time it has occurred. Right? So you go time it has occurred. Right? So you go time it has occurred. Right? So you go to the next digit. This is one. to the next digit. This is one. to the next digit. This is one. Previously assumed character is one. So Previously assumed character is one. So Previously assumed character is one. So they are same. So increment the count. they are same. So increment the count. they are same. So increment the count. You go to the next character and you are You go to the next character and you are You go to the next character and you are out of bound. As soon as you are out of out of bound. As soon as you are out of out of bound. As soon as you are out of bound your for loop is going to break bound your for loop is going to break bound your for loop is going to break and this condition will run here. And and this condition will run here. And and this condition will run here. And again you have to append the same thing. again you have to append the same thing. again you have to append the same thing. this piece of code and you see this this piece of code and you see this this piece of code and you see this piece of code is is the same. So you piece of code is is the same. So you piece of code is is the same. So you append 2 * 1 right? So what has happened append 2 * 1 right? So what has happened append 2 * 1 right? So what has happened is I have written 1 * 1 as one grouping is I have written 1 * 1 as one grouping is I have written 1 * 1 as one grouping then I have written 1* 2 as one grouping then I have written 1* 2 as one grouping then I have written 1* 2 as one grouping and 2 * 1 as another grouping. Right? So and 2 * 1 as another grouping. Right? So and 2 * 1 as another grouping. Right? So this is how we will stop at i equals to this is how we will stop at i equals to this is how we will stop at i equals to 5 because we wanted to solve for count 5 because we wanted to solve for count 5 because we wanted to solve for count and say five and this will be returned and say five and this will be returned and say five and this will be returned as a result. Okay. 3 * uh 1 2 * 2 and 1 as a result. Okay. 3 * uh 1 2 * 2 and 1 as a result. Okay. 3 * uh 1 2 * 2 and 1 * 1 3 * 1 2 * 2 and 1 * 1. Okay. Now * 1 3 * 1 2 * 2 and 1 * 1. Okay. Now * 1 3 * 1 2 * 2 and 1 * 1. Okay. Now having understood this simulation having understood this simulation having understood this simulation approach let's analyze the complexity. approach let's analyze the complexity. approach let's analyze the complexity. So as I told you previously that the So as I told you previously that the So as I told you previously that the growth rate can be a multiple of two. So growth rate can be a multiple of two. So growth rate can be a multiple of two. So if you think the growth rate can be a if you think the growth rate can be a if you think the growth rate can be a multiple of two then the time complexity multiple of two then the time complexity multiple of two then the time complexity in such case will be 2 to the^ of n in such case will be 2 to the^ of n in such case will be 2 to the^ of n because we are doing it n steps right 1 because we are doing it n steps right 1 because we are doing it n steps right 1 2 3 4 and n steps. And if you always 2 3 4 and n steps. And if you always 2 3 4 and n steps. And if you always expand in multiples of two the size expand in multiples of two the size expand in multiples of two the size because we are iterating through the because we are iterating through the because we are iterating through the entire string isn't it? We are iterating entire string isn't it? We are iterating entire string isn't it? We are iterating through it. Therefore, the time through it. Therefore, the time through it. Therefore, the time complexity is going to be 2 ^ of n. But complexity is going to be 2 ^ of n. But complexity is going to be 2 ^ of n. But as we already saw in the problem as we already saw in the problem as we already saw in the problem statement that this 2 ^ 30 is not going statement that this 2 ^ 30 is not going statement that this 2 ^ 30 is not going to run and definitely that is true. But to run and definitely that is true. But to run and definitely that is true. But if you dig deep into this problem then if you dig deep into this problem then if you dig deep into this problem then you will find that you can explain you will find that you can explain you will find that you can explain simple time complexity to be 2 to the^ simple time complexity to be 2 to the^ simple time complexity to be 2 to the^ of n and that will be fine in your of n and that will be fine in your of n and that will be fine in your faceto-face round. But considering the faceto-face round. But considering the faceto-face round. But considering the online assessment you might think that online assessment you might think that online assessment you might think that this solution is not going to work and this solution is not going to work and this solution is not going to work and so you will try to think about some so you will try to think about some so you will try to think about some other solution. But the actual time other solution. But the actual time other solution. But the actual time complexity in this case is defined by complexity in this case is defined by complexity in this case is defined by the conveys constant. This is out of the conveys constant. This is out of the conveys constant. This is out of scope of this problem because this is scope of this problem because this is scope of this problem because this is much more advanced concept as what we much more advanced concept as what we much more advanced concept as what we are solving here. So I'll not dig into are solving here. So I'll not dig into are solving here. So I'll not dig into this problem. Here the k value is this problem. Here the k value is this problem. Here the k value is assumed to be let's say 1.3 in such a assumed to be let's say 1.3 in such a assumed to be let's say 1.3 in such a way that the time complexity is order of way that the time complexity is order of way that the time complexity is order of k to the^ of n. And if I just happen to k to the^ of n. And if I just happen to k to the^ of n. And if I just happen to compare these two numbers 2 ^ 30 versus compare these two numbers 2 ^ 30 versus compare these two numbers 2 ^ 30 versus 1.3 to the^ of 30 then 2 ^ 30 is 1.3 to the^ of 30 then 2 ^ 30 is 1.3 to the^ of 30 then 2 ^ 30 is approximated to be 10 ^ of 9 which will approximated to be 10 ^ of 9 which will approximated to be 10 ^ of 9 which will give you t because the number of give you t because the number of give you t because the number of operations are greater than 10 ^ of 8 operations are greater than 10 ^ of 8 operations are greater than 10 ^ of 8 but if you compare 1.3 ^ 30 it is just but if you compare 1.3 ^ 30 it is just but if you compare 1.3 ^ 30 it is just 2.6 * 10 ^ 5 which is definitely way 2.6 * 10 ^ 5 which is definitely way 2.6 * 10 ^ 5 which is definitely way below your 10 ^ 8 and it will get below your 10 ^ 8 and it will get below your 10 ^ 8 and it will get accepted. So that is a huge margin accepted. So that is a huge margin accepted. So that is a huge margin difference even for n equals to 30 and difference even for n equals to 30 and difference even for n equals to 30 and if the numbers keep increasing then you if the numbers keep increasing then you if the numbers keep increasing then you will find a lot of difference by using will find a lot of difference by using will find a lot of difference by using the converse constant and the actual the converse constant and the actual the converse constant and the actual time complexity a tighter bound is order time complexity a tighter bound is order time complexity a tighter bound is order of k to the power n where k value is 1.3 of k to the power n where k value is 1.3 of k to the power n where k value is 1.3 rather than 2 ^ of n but uh I think it rather than 2 ^ of n but uh I think it rather than 2 ^ of n but uh I think it will be almost impossible for you to will be almost impossible for you to will be almost impossible for you to even remember that this is the actual even remember that this is the actual even remember that this is the actual complexity so you can always answer 2 to complexity so you can always answer 2 to complexity so you can always answer 2 to the^ of n it is fine now even if If you the^ of n it is fine now even if If you the^ of n it is fine now even if If you look at the space complexity, I know look at the space complexity, I know look at the space complexity, I know that uh if we are generating uh the that uh if we are generating uh the that uh if we are generating uh the string, the last string will be probably string, the last string will be probably string, the last string will be probably the largest string, right? So if you are the largest string, right? So if you are the largest string, right? So if you are expanding it to two two times every expanding it to two two times every expanding it to two two times every time, then the space complexity is also time, then the space complexity is also time, then the space complexity is also going to be order of 2 to the^ of n going to be order of 2 to the^ of n going to be order of 2 to the^ of n which is the largest last string, right? which is the largest last string, right? which is the largest last string, right? So again with the same logic if you are So again with the same logic if you are So again with the same logic if you are consuming let's say one bite for every consuming let's say one bite for every consuming let's say one bite for every character then uh it will be a huge uh character then uh it will be a huge uh character then uh it will be a huge uh string and you can say that 10 ^ 9 * of string and you can say that 10 ^ 9 * of string and you can say that 10 ^ 9 * of 1 by is going to be 1 GB because 10 ^ 9 1 by is going to be 1 GB because 10 ^ 9 1 by is going to be 1 GB because 10 ^ 9 is g definitely this much of space is is g definitely this much of space is is g definitely this much of space is not available and you will be getting not available and you will be getting not available and you will be getting mle which is memory limit mle which is memory limit mle which is memory limit exceed therefore if you follow this exceed therefore if you follow this exceed therefore if you follow this approach then you get 2.6 6 into 10 ^ 5 approach then you get 2.6 6 into 10 ^ 5 approach then you get 2.6 6 into 10 ^ 5 as the longest string. And how much is as the longest string. And how much is as the longest string. And how much is this? If you just multiply it by one this? If you just multiply it by one this? If you just multiply it by one bite, then you can just convert this bite, then you can just convert this bite, then you can just convert this number to 0.26 * of 10 ^ of 6. And you number to 0.26 * of 10 ^ of 6. And you number to 0.26 * of 10 ^ of 6. And you know 10 ^ 6 is 1 million, right? So this know 10 ^ 6 is 1 million, right? So this know 10 ^ 6 is 1 million, right? So this will boil down to being 0.26 MB only. So will boil down to being 0.26 MB only. So will boil down to being 0.26 MB only. So you compare this 0 0.26 MB with 1 GB and you compare this 0 0.26 MB with 1 GB and you compare this 0 0.26 MB with 1 GB and there is a huge gap and that is why this there is a huge gap and that is why this there is a huge gap and that is why this will definitely pass. So the real reason will definitely pass. So the real reason will definitely pass. So the real reason of this problem passing by the given of this problem passing by the given of this problem passing by the given solution is because the complexity is solution is because the complexity is solution is because the complexity is much lower than 2 ^ of n. Okay. But it much lower than 2 ^ of n. Okay. But it much lower than 2 ^ of n. Okay. But it is fine by you even if you answer it 2 is fine by you even if you answer it 2 is fine by you even if you answer it 2 to the^ of n. No need to remember all to the^ of n. No need to remember all to the^ of n. No need to remember all these things. Fine. Let's now look at these things. Fine. Let's now look at these things. Fine. Let's now look at the code. If you are someone who is the code. If you are someone who is the code. If you are someone who is looking to prepare for top product based looking to prepare for top product based looking to prepare for top product based company within a limited time of just 3 company within a limited time of just 3 company within a limited time of just 3 months then we have brought for you both months then we have brought for you both months then we have brought for you both the DSA and the system design live the DSA and the system design live the DSA and the system design live interview training program. The most interview training program. The most interview training program. The most important feature of this program is you important feature of this program is you important feature of this program is you get a filtered and condensed structured get a filtered and condensed structured get a filtered and condensed structured curriculum, in-depth discussion of all curriculum, in-depth discussion of all curriculum, in-depth discussion of all the topics and my guarantee of your the topics and my guarantee of your the topics and my guarantee of your understanding, one-on-one guidance with understanding, one-on-one guidance with understanding, one-on-one guidance with me and live weekend classes. To know me and live weekend classes. To know me and live weekend classes. To know more about the training, you can more about the training, you can more about the training, you can WhatsApp us on this given number. In WhatsApp us on this given number. In WhatsApp us on this given number. In this problem, we are given the n value this problem, we are given the n value this problem, we are given the n value and I will be returning by just looking and I will be returning by just looking and I will be returning by just looking at the base case if it is the base case at the base case if it is the base case at the base case if it is the base case or not. If the n value is greater than 1 or not. If the n value is greater than 1 or not. If the n value is greater than 1 then I'll be trying to solve by starting then I'll be trying to solve by starting then I'll be trying to solve by starting with the number one which is for n= to 1 with the number one which is for n= to 1 with the number one which is for n= to 1 and I will be solving for all the values and I will be solving for all the values and I will be solving for all the values from i= to 2 to n. So every time I will from i= to 2 to n. So every time I will from i= to 2 to n. So every time I will be assuming the empty result string the be assuming the empty result string the be assuming the empty result string the count which is always one for the first count which is always one for the first count which is always one for the first character or the first digit and then I character or the first digit and then I character or the first digit and then I will be iterating for the rest of the will be iterating for the rest of the will be iterating for the rest of the digits. If the current digit is same as digits. If the current digit is same as digits. If the current digit is same as the next digit or you can say that the the next digit or you can say that the the next digit or you can say that the digit that we are looking at is the same digit that we are looking at is the same digit that we are looking at is the same as the previous uh previous digit that as the previous uh previous digit that as the previous uh previous digit that means the adjacent runoff items are same means the adjacent runoff items are same means the adjacent runoff items are same then we will just increment the then we will just increment the then we will just increment the frequency otherwise if the adjacent item frequency otherwise if the adjacent item frequency otherwise if the adjacent item is not the same then I will be taking is not the same then I will be taking is not the same then I will be taking the previous group and printing it as the previous group and printing it as the previous group and printing it as let's say three uh 3 * 1 that means let's say three uh 3 * 1 that means let's say three uh 3 * 1 that means count time the character count time count time the character count time count time the character count time character okay and then again reass character okay and then again reass character okay and then again reass assume this new character to be the assume this new character to be the assume this new character to be the start point of a new group and so I will start point of a new group and so I will start point of a new group and so I will be assuming the current character now as be assuming the current character now as be assuming the current character now as two and and start the frequency from one two and and start the frequency from one two and and start the frequency from one and go to the next character. Right? So and go to the next character. Right? So and go to the next character. Right? So this process was already explained and I this process was already explained and I this process was already explained and I think you will get it. This is for just think you will get it. This is for just think you will get it. This is for just adding the last group of the entire adding the last group of the entire adding the last group of the entire string and then finally return the string and then finally return the string and then finally return the number. So I think this problem is clear number. So I think this problem is clear number. So I think this problem is clear and if you still have any doubt then and if you still have any doubt then and if you still have any doubt then feel free to comment below and I'll try feel free to comment below and I'll try feel free to comment below and I'll try to help you as soon as possible. Like to help you as soon as possible. Like to help you as soon as possible. Like and share our video and subscribe to our and share our video and subscribe to our and share our video and subscribe to our channel in order to watch more of this channel in order to watch more of this channel in order to watch more of this programming videos. See you guys in the programming videos. See you guys in the programming videos. See you guys in the next video.",
+  "segments": [
+    {
+      "start": 6.71,
+      "duration": 0,
+      "text": "Hello guys, welcome back to takedos and"
+    },
+    {
+      "start": 6.72,
+      "duration": 0,
+      "text": "Hello guys, welcome back to takedos and in this video we will look at count and"
+    },
+    {
+      "start": 8.47,
+      "duration": 0,
+      "text": "in this video we will look at count and"
+    },
+    {
+      "start": 8.48,
+      "duration": 0,
+      "text": "in this video we will look at count and say problem which is from lead code"
+    },
+    {
+      "start": 10.07,
+      "duration": 0,
+      "text": "say problem which is from lead code"
+    },
+    {
+      "start": 10.08,
+      "duration": 0,
+      "text": "say problem which is from lead code number 38. This is from string and uh"
+    },
+    {
+      "start": 13.509,
+      "duration": 0,
+      "text": "number 38. This is from string and uh"
+    },
+    {
+      "start": 13.519,
+      "duration": 0,
+      "text": "number 38. This is from string and uh the most challenging part of this"
+    },
+    {
+      "start": 15.11,
+      "duration": 0,
+      "text": "the most challenging part of this"
+    },
+    {
+      "start": 15.12,
+      "duration": 0,
+      "text": "the most challenging part of this problem is to analyze the time and space"
+    },
+    {
+      "start": 17.109,
+      "duration": 0,
+      "text": "problem is to analyze the time and space"
+    },
+    {
+      "start": 17.119,
+      "duration": 0,
+      "text": "problem is to analyze the time and space complexity. So we will be discussing"
+    },
+    {
+      "start": 18.87,
+      "duration": 0,
+      "text": "complexity. So we will be discussing"
+    },
+    {
+      "start": 18.88,
+      "duration": 0,
+      "text": "complexity. So we will be discussing about this at the end. Let's now read"
+    },
+    {
+      "start": 21.109,
+      "duration": 0,
+      "text": "about this at the end. Let's now read"
+    },
+    {
+      "start": 21.119,
+      "duration": 0,
+      "text": "about this at the end. Let's now read the problem statement. In this problem,"
+    },
+    {
+      "start": 23.269,
+      "duration": 0,
+      "text": "the problem statement. In this problem,"
+    },
+    {
+      "start": 23.279,
+      "duration": 0,
+      "text": "the problem statement. In this problem, the count and say sequence is a sequence"
+    },
+    {
+      "start": 25.269,
+      "duration": 0,
+      "text": "the count and say sequence is a sequence"
+    },
+    {
+      "start": 25.279,
+      "duration": 0,
+      "text": "the count and say sequence is a sequence of digit strings defined by the"
+    },
+    {
+      "start": 27.429,
+      "duration": 0,
+      "text": "of digit strings defined by the"
+    },
+    {
+      "start": 27.439,
+      "duration": 0,
+      "text": "of digit strings defined by the recursive formula count and say one is"
+    },
+    {
+      "start": 29.91,
+      "duration": 0,
+      "text": "recursive formula count and say one is"
+    },
+    {
+      "start": 29.92,
+      "duration": 0,
+      "text": "recursive formula count and say one is one and count at say n is the runlength"
+    },
+    {
+      "start": 33.59,
+      "duration": 0,
+      "text": "one and count at say n is the runlength"
+    },
+    {
+      "start": 33.6,
+      "duration": 0,
+      "text": "one and count at say n is the runlength encoding of count and say n minus one."
+    },
+    {
+      "start": 36.87,
+      "duration": 0,
+      "text": "encoding of count and say n minus one."
+    },
+    {
+      "start": 36.88,
+      "duration": 0,
+      "text": "encoding of count and say n minus one. So the runlength encoding is a string"
+    },
+    {
+      "start": 39.11,
+      "duration": 0,
+      "text": "So the runlength encoding is a string"
+    },
+    {
+      "start": 39.12,
+      "duration": 0,
+      "text": "So the runlength encoding is a string compression method that works by"
+    },
+    {
+      "start": 41.19,
+      "duration": 0,
+      "text": "compression method that works by"
+    },
+    {
+      "start": 41.2,
+      "duration": 0,
+      "text": "compression method that works by replacing consecutive identical"
+    },
+    {
+      "start": 43.15,
+      "duration": 0,
+      "text": "replacing consecutive identical"
+    },
+    {
+      "start": 43.16,
+      "duration": 0,
+      "text": "replacing consecutive identical characters repeated two or more times"
+    },
+    {
+      "start": 46.15,
+      "duration": 0,
+      "text": "characters repeated two or more times"
+    },
+    {
+      "start": 46.16,
+      "duration": 0,
+      "text": "characters repeated two or more times with the concatenation of the character"
+    },
+    {
+      "start": 48.15,
+      "duration": 0,
+      "text": "with the concatenation of the character"
+    },
+    {
+      "start": 48.16,
+      "duration": 0,
+      "text": "with the concatenation of the character and the number marking the count of the"
+    },
+    {
+      "start": 50.709,
+      "duration": 0,
+      "text": "and the number marking the count of the"
+    },
+    {
+      "start": 50.719,
+      "duration": 0,
+      "text": "and the number marking the count of the characters which is the length of the"
+    },
+    {
+      "start": 52.709,
+      "duration": 0,
+      "text": "characters which is the length of the"
+    },
+    {
+      "start": 52.719,
+      "duration": 0,
+      "text": "characters which is the length of the run. For example to compress the string"
+    },
+    {
+      "start": 55.549,
+      "duration": 0,
+      "text": "run. For example to compress the string"
+    },
+    {
+      "start": 55.559,
+      "duration": 0,
+      "text": "run. For example to compress the string 3 triple 2 and 51 we replace the double"
+    },
+    {
+      "start": 60.47,
+      "duration": 0,
+      "text": "3 triple 2 and 51 we replace the double"
+    },
+    {
+      "start": 60.48,
+      "duration": 0,
+      "text": "3 triple 2 and 51 we replace the double three with 2 * 3. So the first one is"
+    },
+    {
+      "start": 63.028999999999996,
+      "duration": 0,
+      "text": "three with 2 * 3. So the first one is"
+    },
+    {
+      "start": 63.039,
+      "duration": 0,
+      "text": "three with 2 * 3. So the first one is frequency and the second one is the"
+    },
+    {
+      "start": 65.189,
+      "duration": 0,
+      "text": "frequency and the second one is the"
+    },
+    {
+      "start": 65.199,
+      "duration": 0,
+      "text": "frequency and the second one is the digit that we are talking about. Then if"
+    },
+    {
+      "start": 67.59,
+      "duration": 0,
+      "text": "digit that we are talking about. Then if"
+    },
+    {
+      "start": 67.6,
+      "duration": 0,
+      "text": "digit that we are talking about. Then if we have to replace this triple 2 then we"
+    },
+    {
+      "start": 70.07,
+      "duration": 0,
+      "text": "we have to replace this triple 2 then we"
+    },
+    {
+      "start": 70.08,
+      "duration": 0,
+      "text": "we have to replace this triple 2 then we will say 3 * 2 that means 32 and if we"
+    },
+    {
+      "start": 73.35,
+      "duration": 0,
+      "text": "will say 3 * 2 that means 32 and if we"
+    },
+    {
+      "start": 73.36,
+      "duration": 0,
+      "text": "will say 3 * 2 that means 32 and if we have to replace five because it has"
+    },
+    {
+      "start": 75.429,
+      "duration": 0,
+      "text": "have to replace five because it has"
+    },
+    {
+      "start": 75.439,
+      "duration": 0,
+      "text": "have to replace five because it has occurred only one time consecutively"
+    },
+    {
+      "start": 77.27,
+      "duration": 0,
+      "text": "occurred only one time consecutively"
+    },
+    {
+      "start": 77.28,
+      "duration": 0,
+      "text": "occurred only one time consecutively right. So we will say 1 * 5. Thus the"
+    },
+    {
+      "start": 80.789,
+      "duration": 0,
+      "text": "right. So we will say 1 * 5. Thus the"
+    },
+    {
+      "start": 80.799,
+      "duration": 0,
+      "text": "right. So we will say 1 * 5. Thus the compressed string becomes uh 2 * 3 3 * 2"
+    },
+    {
+      "start": 84.55,
+      "duration": 0,
+      "text": "compressed string becomes uh 2 * 3 3 * 2"
+    },
+    {
+      "start": 84.56,
+      "duration": 0,
+      "text": "compressed string becomes uh 2 * 3 3 * 2 1 * 5 and 1 * 1. So the count will"
+    },
+    {
+      "start": 88.31,
+      "duration": 0,
+      "text": "1 * 5 and 1 * 1. So the count will"
+    },
+    {
+      "start": 88.32,
+      "duration": 0,
+      "text": "1 * 5 and 1 * 1. So the count will always be representing the consecutive"
+    },
+    {
+      "start": 90.31,
+      "duration": 0,
+      "text": "always be representing the consecutive"
+    },
+    {
+      "start": 90.32,
+      "duration": 0,
+      "text": "always be representing the consecutive run of items. it will never be"
+    },
+    {
+      "start": 91.83,
+      "duration": 0,
+      "text": "run of items. it will never be"
+    },
+    {
+      "start": 91.84,
+      "duration": 0,
+      "text": "run of items. it will never be representing non-consecutive items. So"
+    },
+    {
+      "start": 93.749,
+      "duration": 0,
+      "text": "representing non-consecutive items. So"
+    },
+    {
+      "start": 93.759,
+      "duration": 0,
+      "text": "representing non-consecutive items. So if I have 1 1 2 1 1 let's say somehow I"
+    },
+    {
+      "start": 97.03,
+      "duration": 0,
+      "text": "if I have 1 1 2 1 1 let's say somehow I"
+    },
+    {
+      "start": 97.03999999999999,
+      "duration": 0,
+      "text": "if I have 1 1 2 1 1 let's say somehow I got it. Okay, it may not be valid but"
+    },
+    {
+      "start": 99.429,
+      "duration": 0,
+      "text": "got it. Okay, it may not be valid but"
+    },
+    {
+      "start": 99.439,
+      "duration": 0,
+      "text": "got it. Okay, it may not be valid but let's say somehow I got it. Then if I"
+    },
+    {
+      "start": 101.10900000000001,
+      "duration": 0,
+      "text": "let's say somehow I got it. Then if I"
+    },
+    {
+      "start": 101.119,
+      "duration": 0,
+      "text": "let's say somehow I got it. Then if I have to convert this by compression then"
+    },
+    {
+      "start": 103.59,
+      "duration": 0,
+      "text": "have to convert this by compression then"
+    },
+    {
+      "start": 103.6,
+      "duration": 0,
+      "text": "have to convert this by compression then I will say 2 * 1 then I will say 1 * 2"
+    },
+    {
+      "start": 107.03,
+      "duration": 0,
+      "text": "I will say 2 * 1 then I will say 1 * 2"
+    },
+    {
+      "start": 107.03999999999999,
+      "duration": 0,
+      "text": "I will say 2 * 1 then I will say 1 * 2 and I will say 2 * 1. I will not say 4 *"
+    },
+    {
+      "start": 110.149,
+      "duration": 0,
+      "text": "and I will say 2 * 1. I will not say 4 *"
+    },
+    {
+      "start": 110.15899999999999,
+      "duration": 0,
+      "text": "and I will say 2 * 1. I will not say 4 * 1. Right? So only the consecutive run of"
+    },
+    {
+      "start": 113.27000000000001,
+      "duration": 0,
+      "text": "1. Right? So only the consecutive run of"
+    },
+    {
+      "start": 113.28,
+      "duration": 0,
+      "text": "1. Right? So only the consecutive run of uh same digits matter. If they are"
+    },
+    {
+      "start": 115.91,
+      "duration": 0,
+      "text": "uh same digits matter. If they are"
+    },
+    {
+      "start": 115.92,
+      "duration": 0,
+      "text": "uh same digits matter. If they are non-consecutive then they will be taken"
+    },
+    {
+      "start": 118.069,
+      "duration": 0,
+      "text": "non-consecutive then they will be taken"
+    },
+    {
+      "start": 118.07900000000001,
+      "duration": 0,
+      "text": "non-consecutive then they will be taken care separately."
+    },
+    {
+      "start": 119.83,
+      "duration": 0,
+      "text": "care separately."
+    },
+    {
+      "start": 119.84,
+      "duration": 0,
+      "text": "care separately. Given a positive integer n, return the"
+    },
+    {
+      "start": 122.149,
+      "duration": 0,
+      "text": "Given a positive integer n, return the"
+    },
+    {
+      "start": 122.159,
+      "duration": 0,
+      "text": "Given a positive integer n, return the nth element of the count and say"
+    },
+    {
+      "start": 124.109,
+      "duration": 0,
+      "text": "nth element of the count and say"
+    },
+    {
+      "start": 124.119,
+      "duration": 0,
+      "text": "nth element of the count and say sequence. Fine. Now I will be showing"
+    },
+    {
+      "start": 127.109,
+      "duration": 0,
+      "text": "sequence. Fine. Now I will be showing"
+    },
+    {
+      "start": 127.119,
+      "duration": 0,
+      "text": "sequence. Fine. Now I will be showing you a detailed uh example by building"
+    },
+    {
+      "start": 129.589,
+      "duration": 0,
+      "text": "you a detailed uh example by building"
+    },
+    {
+      "start": 129.599,
+      "duration": 0,
+      "text": "you a detailed uh example by building it. But let's look at one of the"
+    },
+    {
+      "start": 131.27,
+      "duration": 0,
+      "text": "it. But let's look at one of the"
+    },
+    {
+      "start": 131.28,
+      "duration": 0,
+      "text": "it. But let's look at one of the examples here uh which is with n equals"
+    },
+    {
+      "start": 134.07,
+      "duration": 0,
+      "text": "examples here uh which is with n equals"
+    },
+    {
+      "start": 134.08,
+      "duration": 0,
+      "text": "examples here uh which is with n equals to four. How they are building count and"
+    },
+    {
+      "start": 135.91,
+      "duration": 0,
+      "text": "to four. How they are building count and"
+    },
+    {
+      "start": 135.92,
+      "duration": 0,
+      "text": "to four. How they are building count and say 1 is 1. Then if you have to write"
+    },
+    {
+      "start": 138.15,
+      "duration": 0,
+      "text": "say 1 is 1. Then if you have to write"
+    },
+    {
+      "start": 138.16,
+      "duration": 0,
+      "text": "say 1 is 1. Then if you have to write count of uh count and say two, you have"
+    },
+    {
+      "start": 140.949,
+      "duration": 0,
+      "text": "count of uh count and say two, you have"
+    },
+    {
+      "start": 140.959,
+      "duration": 0,
+      "text": "count of uh count and say two, you have to say 1 * 1. If you have to make count"
+    },
+    {
+      "start": 143.589,
+      "duration": 0,
+      "text": "to say 1 * 1. If you have to make count"
+    },
+    {
+      "start": 143.599,
+      "duration": 0,
+      "text": "to say 1 * 1. If you have to make count and say three, then you have to make 2 *"
+    },
+    {
+      "start": 146.55,
+      "duration": 0,
+      "text": "and say three, then you have to make 2 *"
+    },
+    {
+      "start": 146.56,
+      "duration": 0,
+      "text": "and say three, then you have to make 2 * 1. Right? And if you have to go to the"
+    },
+    {
+      "start": 149.03,
+      "duration": 0,
+      "text": "1. Right? And if you have to go to the"
+    },
+    {
+      "start": 149.04,
+      "duration": 0,
+      "text": "1. Right? And if you have to go to the next count and say which is count and"
+    },
+    {
+      "start": 150.47,
+      "duration": 0,
+      "text": "next count and say which is count and"
+    },
+    {
+      "start": 150.48,
+      "duration": 0,
+      "text": "next count and say which is count and say four then with 21 you can say 1 * 2"
+    },
+    {
+      "start": 154.22899999999998,
+      "duration": 0,
+      "text": "say four then with 21 you can say 1 * 2"
+    },
+    {
+      "start": 154.239,
+      "duration": 0,
+      "text": "say four then with 21 you can say 1 * 2 and 1 * 1. So that is how you have got 1"
+    },
+    {
+      "start": 157.11,
+      "duration": 0,
+      "text": "and 1 * 1. So that is how you have got 1"
+    },
+    {
+      "start": 157.12,
+      "duration": 0,
+      "text": "and 1 * 1. So that is how you have got 1 to 1. If you have n equals to 1 then"
+    },
+    {
+      "start": 160.63,
+      "duration": 0,
+      "text": "to 1. If you have n equals to 1 then"
+    },
+    {
+      "start": 160.64,
+      "duration": 0,
+      "text": "to 1. If you have n equals to 1 then according to the problem it was the base"
+    },
+    {
+      "start": 162.309,
+      "duration": 0,
+      "text": "according to the problem it was the base"
+    },
+    {
+      "start": 162.31900000000002,
+      "duration": 0,
+      "text": "according to the problem it was the base case and you have to return one. Now if"
+    },
+    {
+      "start": 164.47,
+      "duration": 0,
+      "text": "case and you have to return one. Now if"
+    },
+    {
+      "start": 164.48,
+      "duration": 0,
+      "text": "case and you have to return one. Now if you check out uh the value of n then it"
+    },
+    {
+      "start": 167.11,
+      "duration": 0,
+      "text": "you check out uh the value of n then it"
+    },
+    {
+      "start": 167.12,
+      "duration": 0,
+      "text": "you check out uh the value of n then it will range from one which is the base"
+    },
+    {
+      "start": 168.63,
+      "duration": 0,
+      "text": "will range from one which is the base"
+    },
+    {
+      "start": 168.64,
+      "duration": 0,
+      "text": "will range from one which is the base case to maximum 30."
+    },
+    {
+      "start": 171.11,
+      "duration": 0,
+      "text": "case to maximum 30."
+    },
+    {
+      "start": 171.12,
+      "duration": 0,
+      "text": "case to maximum 30. Now if you try to generate all"
+    },
+    {
+      "start": 174.75,
+      "duration": 0,
+      "text": "Now if you try to generate all"
+    },
+    {
+      "start": 174.76,
+      "duration": 0,
+      "text": "Now if you try to generate all possibilities right I mean I will be"
+    },
+    {
+      "start": 177.03,
+      "duration": 0,
+      "text": "possibilities right I mean I will be"
+    },
+    {
+      "start": 177.04,
+      "duration": 0,
+      "text": "possibilities right I mean I will be showing you like if you want to generate"
+    },
+    {
+      "start": 179.19,
+      "duration": 0,
+      "text": "showing you like if you want to generate"
+    },
+    {
+      "start": 179.2,
+      "duration": 0,
+      "text": "showing you like if you want to generate all possibilities then it will be 2 to"
+    },
+    {
+      "start": 180.869,
+      "duration": 0,
+      "text": "all possibilities then it will be 2 to"
+    },
+    {
+      "start": 180.879,
+      "duration": 0,
+      "text": "all possibilities then it will be 2 to the^ of n you will understand this after"
+    },
+    {
+      "start": 183.43,
+      "duration": 0,
+      "text": "the^ of n you will understand this after"
+    },
+    {
+      "start": 183.44,
+      "duration": 0,
+      "text": "the^ of n you will understand this after having done the solution. So that will"
+    },
+    {
+      "start": 185.589,
+      "duration": 0,
+      "text": "having done the solution. So that will"
+    },
+    {
+      "start": 185.599,
+      "duration": 0,
+      "text": "having done the solution. So that will become 2 ^ of 30 which is equivalent to"
+    },
+    {
+      "start": 187.83,
+      "duration": 0,
+      "text": "become 2 ^ of 30 which is equivalent to"
+    },
+    {
+      "start": 187.84,
+      "duration": 0,
+      "text": "become 2 ^ of 30 which is equivalent to 10 ^ of 9 which is beyond your 10 ^ of8."
+    },
+    {
+      "start": 191.589,
+      "duration": 0,
+      "text": "10 ^ of 9 which is beyond your 10 ^ of8."
+    },
+    {
+      "start": 191.599,
+      "duration": 0,
+      "text": "10 ^ of 9 which is beyond your 10 ^ of8. So this should give you t but I will"
+    },
+    {
+      "start": 194.149,
+      "duration": 0,
+      "text": "So this should give you t but I will"
+    },
+    {
+      "start": 194.159,
+      "duration": 0,
+      "text": "So this should give you t but I will explain you at the end why this is"
+    },
+    {
+      "start": 195.67,
+      "duration": 0,
+      "text": "explain you at the end why this is"
+    },
+    {
+      "start": 195.68,
+      "duration": 0,
+      "text": "explain you at the end why this is working. Okay. Now let's understand"
+    },
+    {
+      "start": 199.03,
+      "duration": 0,
+      "text": "working. Okay. Now let's understand"
+    },
+    {
+      "start": 199.04,
+      "duration": 0,
+      "text": "working. Okay. Now let's understand about building the number. So I will be"
+    },
+    {
+      "start": 201.50900000000001,
+      "duration": 0,
+      "text": "about building the number. So I will be"
+    },
+    {
+      "start": 201.519,
+      "duration": 0,
+      "text": "about building the number. So I will be showing you from 1 to 7. Now it is"
+    },
+    {
+      "start": 203.75,
+      "duration": 0,
+      "text": "showing you from 1 to 7. Now it is"
+    },
+    {
+      "start": 203.76,
+      "duration": 0,
+      "text": "showing you from 1 to 7. Now it is always starting with the base case."
+    },
+    {
+      "start": 205.27,
+      "duration": 0,
+      "text": "always starting with the base case."
+    },
+    {
+      "start": 205.28,
+      "duration": 0,
+      "text": "always starting with the base case. Let's say that I wanted to uh build the"
+    },
+    {
+      "start": 207.75,
+      "duration": 0,
+      "text": "Let's say that I wanted to uh build the"
+    },
+    {
+      "start": 207.76,
+      "duration": 0,
+      "text": "Let's say that I wanted to uh build the number or get the count and say value"
+    },
+    {
+      "start": 209.67000000000002,
+      "duration": 0,
+      "text": "number or get the count and say value"
+    },
+    {
+      "start": 209.68,
+      "duration": 0,
+      "text": "number or get the count and say value for n equals to 7. So I will be starting"
+    },
+    {
+      "start": 211.75,
+      "duration": 0,
+      "text": "for n equals to 7. So I will be starting"
+    },
+    {
+      "start": 211.76,
+      "duration": 0,
+      "text": "for n equals to 7. So I will be starting with one and we have a value one. Now"
+    },
+    {
+      "start": 214.309,
+      "duration": 0,
+      "text": "with one and we have a value one. Now"
+    },
+    {
+      "start": 214.31900000000002,
+      "duration": 0,
+      "text": "with one and we have a value one. Now when I want to go to the next count and"
+    },
+    {
+      "start": 216.39,
+      "duration": 0,
+      "text": "when I want to go to the next count and"
+    },
+    {
+      "start": 216.4,
+      "duration": 0,
+      "text": "when I want to go to the next count and say which is count and say two then take"
+    },
+    {
+      "start": 218.39,
+      "duration": 0,
+      "text": "say which is count and say two then take"
+    },
+    {
+      "start": 218.4,
+      "duration": 0,
+      "text": "say which is count and say two then take the previous number and count the"
+    },
+    {
+      "start": 219.99,
+      "duration": 0,
+      "text": "the previous number and count the"
+    },
+    {
+      "start": 220.0,
+      "duration": 0,
+      "text": "the previous number and count the frequency of each of the consecutive"
+    },
+    {
+      "start": 222.63,
+      "duration": 0,
+      "text": "frequency of each of the consecutive"
+    },
+    {
+      "start": 222.64,
+      "duration": 0,
+      "text": "frequency of each of the consecutive same characters or you can say same"
+    },
+    {
+      "start": 224.39,
+      "duration": 0,
+      "text": "same characters or you can say same"
+    },
+    {
+      "start": 224.4,
+      "duration": 0,
+      "text": "same characters or you can say same digits. So one is occurring one time. So"
+    },
+    {
+      "start": 227.03,
+      "duration": 0,
+      "text": "digits. So one is occurring one time. So"
+    },
+    {
+      "start": 227.04,
+      "duration": 0,
+      "text": "digits. So one is occurring one time. So the frequency will be written first. So"
+    },
+    {
+      "start": 228.71,
+      "duration": 0,
+      "text": "the frequency will be written first. So"
+    },
+    {
+      "start": 228.72,
+      "duration": 0,
+      "text": "the frequency will be written first. So I have written frequency in green and"
+    },
+    {
+      "start": 231.03,
+      "duration": 0,
+      "text": "I have written frequency in green and"
+    },
+    {
+      "start": 231.04,
+      "duration": 0,
+      "text": "I have written frequency in green and the number itself in red color or orange"
+    },
+    {
+      "start": 233.67000000000002,
+      "duration": 0,
+      "text": "the number itself in red color or orange"
+    },
+    {
+      "start": 233.68,
+      "duration": 0,
+      "text": "the number itself in red color or orange color you can say. So 1 one. Okay. When"
+    },
+    {
+      "start": 236.869,
+      "duration": 0,
+      "text": "color you can say. So 1 one. Okay. When"
+    },
+    {
+      "start": 236.879,
+      "duration": 0,
+      "text": "color you can say. So 1 one. Okay. When you want to go to the next number three"
+    },
+    {
+      "start": 240.07,
+      "duration": 0,
+      "text": "you want to go to the next number three"
+    },
+    {
+      "start": 240.08,
+      "duration": 0,
+      "text": "you want to go to the next number three uh then one is occurring two times"
+    },
+    {
+      "start": 242.47,
+      "duration": 0,
+      "text": "uh then one is occurring two times"
+    },
+    {
+      "start": 242.48,
+      "duration": 0,
+      "text": "uh then one is occurring two times consecutively. So 2 * 1 and that's it."
+    },
+    {
+      "start": 244.869,
+      "duration": 0,
+      "text": "consecutively. So 2 * 1 and that's it."
+    },
+    {
+      "start": 244.879,
+      "duration": 0,
+      "text": "consecutively. So 2 * 1 and that's it. When you want to go to the next number"
+    },
+    {
+      "start": 246.71,
+      "duration": 0,
+      "text": "When you want to go to the next number"
+    },
+    {
+      "start": 246.72,
+      "duration": 0,
+      "text": "When you want to go to the next number then two is occurring one time. So one"
+    },
+    {
+      "start": 248.55,
+      "duration": 0,
+      "text": "then two is occurring one time. So one"
+    },
+    {
+      "start": 248.56,
+      "duration": 0,
+      "text": "then two is occurring one time. So one time two then one is occurring one time."
+    },
+    {
+      "start": 250.789,
+      "duration": 0,
+      "text": "time two then one is occurring one time."
+    },
+    {
+      "start": 250.799,
+      "duration": 0,
+      "text": "time two then one is occurring one time. One time one and you are done covering"
+    },
+    {
+      "start": 252.789,
+      "duration": 0,
+      "text": "One time one and you are done covering"
+    },
+    {
+      "start": 252.799,
+      "duration": 0,
+      "text": "One time one and you are done covering all the digits of three. Then when you"
+    },
+    {
+      "start": 255.50900000000001,
+      "duration": 0,
+      "text": "all the digits of three. Then when you"
+    },
+    {
+      "start": 255.519,
+      "duration": 0,
+      "text": "all the digits of three. Then when you want to go to count and say five then"
+    },
+    {
+      "start": 257.67,
+      "duration": 0,
+      "text": "want to go to count and say five then"
+    },
+    {
+      "start": 257.68,
+      "duration": 0,
+      "text": "want to go to count and say five then you can say 1 * 1 then you can say 1 * 2"
+    },
+    {
+      "start": 261.03,
+      "duration": 0,
+      "text": "you can say 1 * 1 then you can say 1 * 2"
+    },
+    {
+      "start": 261.04,
+      "duration": 0,
+      "text": "you can say 1 * 1 then you can say 1 * 2 then you can say 2 * 1 all the"
+    },
+    {
+      "start": 263.83,
+      "duration": 0,
+      "text": "then you can say 2 * 1 all the"
+    },
+    {
+      "start": 263.84,
+      "duration": 0,
+      "text": "then you can say 2 * 1 all the consecutive same elements will be"
+    },
+    {
+      "start": 266.15,
+      "duration": 0,
+      "text": "consecutive same elements will be"
+    },
+    {
+      "start": 266.16,
+      "duration": 0,
+      "text": "consecutive same elements will be counted together. So there are three"
+    },
+    {
+      "start": 268.15,
+      "duration": 0,
+      "text": "counted together. So there are three"
+    },
+    {
+      "start": 268.16,
+      "duration": 0,
+      "text": "counted together. So there are three groupings here right three groupings and"
+    },
+    {
+      "start": 269.909,
+      "duration": 0,
+      "text": "groupings here right three groupings and"
+    },
+    {
+      "start": 269.919,
+      "duration": 0,
+      "text": "groupings here right three groupings and that is how you got three groups. Now"
+    },
+    {
+      "start": 272.39,
+      "duration": 0,
+      "text": "that is how you got three groups. Now"
+    },
+    {
+      "start": 272.4,
+      "duration": 0,
+      "text": "that is how you got three groups. Now when you want to go to the next item"
+    },
+    {
+      "start": 274.469,
+      "duration": 0,
+      "text": "when you want to go to the next item"
+    },
+    {
+      "start": 274.479,
+      "duration": 0,
+      "text": "when you want to go to the next item then you can say that it will be you"
+    },
+    {
+      "start": 277.43,
+      "duration": 0,
+      "text": "then you can say that it will be you"
+    },
+    {
+      "start": 277.44,
+      "duration": 0,
+      "text": "then you can say that it will be you know u 3 * 1 because if you count one"
+    },
+    {
+      "start": 280.629,
+      "duration": 0,
+      "text": "know u 3 * 1 because if you count one"
+    },
+    {
+      "start": 280.639,
+      "duration": 0,
+      "text": "know u 3 * 1 because if you count one then it will be 3 * 1 then if you count"
+    },
+    {
+      "start": 282.95,
+      "duration": 0,
+      "text": "then it will be 3 * 1 then if you count"
+    },
+    {
+      "start": 282.96,
+      "duration": 0,
+      "text": "then it will be 3 * 1 then if you count twos then it will be 2 * 2 and if you"
+    },
+    {
+      "start": 285.43,
+      "duration": 0,
+      "text": "twos then it will be 2 * 2 and if you"
+    },
+    {
+      "start": 285.44,
+      "duration": 0,
+      "text": "twos then it will be 2 * 2 and if you count this last one then it will be 1 *"
+    },
+    {
+      "start": 287.189,
+      "duration": 0,
+      "text": "count this last one then it will be 1 *"
+    },
+    {
+      "start": 287.199,
+      "duration": 0,
+      "text": "count this last one then it will be 1 * 1 so three grouping again and if you go"
+    },
+    {
+      "start": 289.909,
+      "duration": 0,
+      "text": "1 so three grouping again and if you go"
+    },
+    {
+      "start": 289.919,
+      "duration": 0,
+      "text": "1 so three grouping again and if you go to the next number then you can say that"
+    },
+    {
+      "start": 292.95,
+      "duration": 0,
+      "text": "to the next number then you can say that"
+    },
+    {
+      "start": 292.96,
+      "duration": 0,
+      "text": "to the next number then you can say that it will be 1 * 3 then 1 * 1 then 2 * 2"
+    },
+    {
+      "start": 299.67,
+      "duration": 0,
+      "text": "it will be 1 * 3 then 1 * 1 then 2 * 2"
+    },
+    {
+      "start": 299.68,
+      "duration": 0,
+      "text": "it will be 1 * 3 then 1 * 1 then 2 * 2 and then uh 2 * one right so this is how"
+    },
+    {
+      "start": 303.59,
+      "duration": 0,
+      "text": "and then uh 2 * one right so this is how"
+    },
+    {
+      "start": 303.6,
+      "duration": 0,
+      "text": "and then uh 2 * one right so this is how you can get count and say value for"
+    },
+    {
+      "start": 306.31,
+      "duration": 0,
+      "text": "you can get count and say value for"
+    },
+    {
+      "start": 306.32,
+      "duration": 0,
+      "text": "you can get count and say value for seven fine now before we actually solve"
+    },
+    {
+      "start": 310.39,
+      "duration": 0,
+      "text": "seven fine now before we actually solve"
+    },
+    {
+      "start": 310.4,
+      "duration": 0,
+      "text": "seven fine now before we actually solve the problem you can analyze that if you"
+    },
+    {
+      "start": 313.35,
+      "duration": 0,
+      "text": "the problem you can analyze that if you"
+    },
+    {
+      "start": 313.36,
+      "duration": 0,
+      "text": "the problem you can analyze that if you have uh let's say k number of digits 1 2"
+    },
+    {
+      "start": 317.11,
+      "duration": 0,
+      "text": "have uh let's say k number of digits 1 2"
+    },
+    {
+      "start": 317.12,
+      "duration": 0,
+      "text": "have uh let's say k number of digits 1 2 1 2 1 2 1 2 right then the number of"
+    },
+    {
+      "start": 320.469,
+      "duration": 0,
+      "text": "1 2 1 2 1 2 right then the number of"
+    },
+    {
+      "start": 320.479,
+      "duration": 0,
+      "text": "1 2 1 2 1 2 right then the number of digits that you will get next time will"
+    },
+    {
+      "start": 323.189,
+      "duration": 0,
+      "text": "digits that you will get next time will"
+    },
+    {
+      "start": 323.199,
+      "duration": 0,
+      "text": "digits that you will get next time will be doubled if all the group are of size"
+    },
+    {
+      "start": 326.31,
+      "duration": 0,
+      "text": "be doubled if all the group are of size"
+    },
+    {
+      "start": 326.32,
+      "duration": 0,
+      "text": "be doubled if all the group are of size one in this case if I take a smaller"
+    },
+    {
+      "start": 329.35,
+      "duration": 0,
+      "text": "one in this case if I take a smaller"
+    },
+    {
+      "start": 329.36,
+      "duration": 0,
+      "text": "one in this case if I take a smaller example 1 to 1 in this case there There"
+    },
+    {
+      "start": 331.51,
+      "duration": 0,
+      "text": "example 1 to 1 in this case there There"
+    },
+    {
+      "start": 331.52,
+      "duration": 0,
+      "text": "example 1 to 1 in this case there There are four groups. A group is defined as"
+    },
+    {
+      "start": 334.55,
+      "duration": 0,
+      "text": "are four groups. A group is defined as"
+    },
+    {
+      "start": 334.56,
+      "duration": 0,
+      "text": "are four groups. A group is defined as the same run of digits. So there are"
+    },
+    {
+      "start": 337.749,
+      "duration": 0,
+      "text": "the same run of digits. So there are"
+    },
+    {
+      "start": 337.759,
+      "duration": 0,
+      "text": "the same run of digits. So there are four groups. That means one is lying"
+    },
+    {
+      "start": 339.51,
+      "duration": 0,
+      "text": "four groups. That means one is lying"
+    },
+    {
+      "start": 339.52,
+      "duration": 0,
+      "text": "four groups. That means one is lying alone. This two is lying alone. One is"
+    },
+    {
+      "start": 341.67,
+      "duration": 0,
+      "text": "alone. This two is lying alone. One is"
+    },
+    {
+      "start": 341.68,
+      "duration": 0,
+      "text": "alone. This two is lying alone. One is lying alone and two is lying alone. If I"
+    },
+    {
+      "start": 344.31,
+      "duration": 0,
+      "text": "lying alone and two is lying alone. If I"
+    },
+    {
+      "start": 344.32,
+      "duration": 0,
+      "text": "lying alone and two is lying alone. If I had written 1 22 then this will be two"
+    },
+    {
+      "start": 346.55,
+      "duration": 0,
+      "text": "had written 1 22 then this will be two"
+    },
+    {
+      "start": 346.56,
+      "duration": 0,
+      "text": "had written 1 22 then this will be two groups where the these two ones are"
+    },
+    {
+      "start": 349.029,
+      "duration": 0,
+      "text": "groups where the these two ones are"
+    },
+    {
+      "start": 349.039,
+      "duration": 0,
+      "text": "groups where the these two ones are lying together as the same digit and"
+    },
+    {
+      "start": 350.71,
+      "duration": 0,
+      "text": "lying together as the same digit and"
+    },
+    {
+      "start": 350.72,
+      "duration": 0,
+      "text": "lying together as the same digit and these two twos lying together as the"
+    },
+    {
+      "start": 352.31,
+      "duration": 0,
+      "text": "these two twos lying together as the"
+    },
+    {
+      "start": 352.32,
+      "duration": 0,
+      "text": "these two twos lying together as the same uh digits. Right? So if you have"
+    },
+    {
+      "start": 354.79,
+      "duration": 0,
+      "text": "same uh digits. Right? So if you have"
+    },
+    {
+      "start": 354.8,
+      "duration": 0,
+      "text": "same uh digits. Right? So if you have the number of digits as K and and the"
+    },
+    {
+      "start": 356.95,
+      "duration": 0,
+      "text": "the number of digits as K and and the"
+    },
+    {
+      "start": 356.96,
+      "duration": 0,
+      "text": "the number of digits as K and and the number of groups as K as well then"
+    },
+    {
+      "start": 358.79,
+      "duration": 0,
+      "text": "number of groups as K as well then"
+    },
+    {
+      "start": 358.8,
+      "duration": 0,
+      "text": "number of groups as K as well then surely the next uh count and say that"
+    },
+    {
+      "start": 361.27,
+      "duration": 0,
+      "text": "surely the next uh count and say that"
+    },
+    {
+      "start": 361.28,
+      "duration": 0,
+      "text": "surely the next uh count and say that you get will be of size 2k and how is"
+    },
+    {
+      "start": 364.469,
+      "duration": 0,
+      "text": "you get will be of size 2k and how is"
+    },
+    {
+      "start": 364.479,
+      "duration": 0,
+      "text": "you get will be of size 2k and how is that I can write 1* 1 because this one"
+    },
+    {
+      "start": 367.749,
+      "duration": 0,
+      "text": "that I can write 1* 1 because this one"
+    },
+    {
+      "start": 367.759,
+      "duration": 0,
+      "text": "that I can write 1* 1 because this one is occurring one time this I can write"
+    },
+    {
+      "start": 369.51,
+      "duration": 0,
+      "text": "is occurring one time this I can write"
+    },
+    {
+      "start": 369.52,
+      "duration": 0,
+      "text": "is occurring one time this I can write 1* 2 this I can write 1* 1 and this I"
+    },
+    {
+      "start": 372.71,
+      "duration": 0,
+      "text": "1* 2 this I can write 1* 1 and this I"
+    },
+    {
+      "start": 372.72,
+      "duration": 0,
+      "text": "1* 2 this I can write 1* 1 and this I can write you can say 1* 2 right so the"
+    },
+    {
+      "start": 376.309,
+      "duration": 0,
+      "text": "can write you can say 1* 2 right so the"
+    },
+    {
+      "start": 376.319,
+      "duration": 0,
+      "text": "can write you can say 1* 2 right so the size here will be doubled so if I take"
+    },
+    {
+      "start": 379.35,
+      "duration": 0,
+      "text": "size here will be doubled so if I take"
+    },
+    {
+      "start": 379.36,
+      "duration": 0,
+      "text": "size here will be doubled so if I take the worst case scenario that I will be"
+    },
+    {
+      "start": 381.189,
+      "duration": 0,
+      "text": "the worst case scenario that I will be"
+    },
+    {
+      "start": 381.199,
+      "duration": 0,
+      "text": "the worst case scenario that I will be doubling my size every time then it is"
+    },
+    {
+      "start": 383.83,
+      "duration": 0,
+      "text": "doubling my size every time then it is"
+    },
+    {
+      "start": 383.84,
+      "duration": 0,
+      "text": "doubling my size every time then it is as good as saying that I will be"
+    },
+    {
+      "start": 385.27,
+      "duration": 0,
+      "text": "as good as saying that I will be"
+    },
+    {
+      "start": 385.28,
+      "duration": 0,
+      "text": "as good as saying that I will be multiplying by two every time. This is a"
+    },
+    {
+      "start": 387.67,
+      "duration": 0,
+      "text": "multiplying by two every time. This is a"
+    },
+    {
+      "start": 387.68,
+      "duration": 0,
+      "text": "multiplying by two every time. This is a simple way to analyze the time"
+    },
+    {
+      "start": 389.43,
+      "duration": 0,
+      "text": "simple way to analyze the time"
+    },
+    {
+      "start": 389.44,
+      "duration": 0,
+      "text": "simple way to analyze the time complexity. Right? So before even"
+    },
+    {
+      "start": 391.51,
+      "duration": 0,
+      "text": "complexity. Right? So before even"
+    },
+    {
+      "start": 391.52,
+      "duration": 0,
+      "text": "complexity. Right? So before even solving the problem, I'm showing you the"
+    },
+    {
+      "start": 393.99,
+      "duration": 0,
+      "text": "solving the problem, I'm showing you the"
+    },
+    {
+      "start": 394.0,
+      "duration": 0,
+      "text": "solving the problem, I'm showing you the analysis for our uh entire solution. So"
+    },
+    {
+      "start": 397.59000000000003,
+      "duration": 0,
+      "text": "analysis for our uh entire solution. So"
+    },
+    {
+      "start": 397.6,
+      "duration": 0,
+      "text": "analysis for our uh entire solution. So the growth rate can be assumed to be 2"
+    },
+    {
+      "start": 400.15,
+      "duration": 0,
+      "text": "the growth rate can be assumed to be 2"
+    },
+    {
+      "start": 400.15999999999997,
+      "duration": 0,
+      "text": "the growth rate can be assumed to be 2 to the^ of n. I hope you have got this"
+    },
+    {
+      "start": 402.79,
+      "duration": 0,
+      "text": "to the^ of n. I hope you have got this"
+    },
+    {
+      "start": 402.8,
+      "duration": 0,
+      "text": "to the^ of n. I hope you have got this idea. But let's first look at the"
+    },
+    {
+      "start": 404.629,
+      "duration": 0,
+      "text": "idea. But let's first look at the"
+    },
+    {
+      "start": 404.639,
+      "duration": 0,
+      "text": "idea. But let's first look at the solution and dive into the complexity"
+    },
+    {
+      "start": 406.59000000000003,
+      "duration": 0,
+      "text": "solution and dive into the complexity"
+    },
+    {
+      "start": 406.6,
+      "duration": 0,
+      "text": "solution and dive into the complexity analysis. So in this case I will be"
+    },
+    {
+      "start": 408.71,
+      "duration": 0,
+      "text": "analysis. So in this case I will be"
+    },
+    {
+      "start": 408.72,
+      "duration": 0,
+      "text": "analysis. So in this case I will be showing you a dry run because this is"
+    },
+    {
+      "start": 410.23,
+      "duration": 0,
+      "text": "showing you a dry run because this is"
+    },
+    {
+      "start": 410.24,
+      "duration": 0,
+      "text": "showing you a dry run because this is more of a simulation rather than any"
+    },
+    {
+      "start": 412.11,
+      "duration": 0,
+      "text": "more of a simulation rather than any"
+    },
+    {
+      "start": 412.12,
+      "duration": 0,
+      "text": "more of a simulation rather than any algorithm. So here if the n value was"
+    },
+    {
+      "start": 414.87,
+      "duration": 0,
+      "text": "algorithm. So here if the n value was"
+    },
+    {
+      "start": 414.88,
+      "duration": 0,
+      "text": "algorithm. So here if the n value was equals to 1 then you will be returning a"
+    },
+    {
+      "start": 418.23,
+      "duration": 0,
+      "text": "equals to 1 then you will be returning a"
+    },
+    {
+      "start": 418.24,
+      "duration": 0,
+      "text": "equals to 1 then you will be returning a value one which is the base case. Let's"
+    },
+    {
+      "start": 420.23,
+      "duration": 0,
+      "text": "value one which is the base case. Let's"
+    },
+    {
+      "start": 420.24,
+      "duration": 0,
+      "text": "value one which is the base case. Let's solve for n equals to 5. So what I will"
+    },
+    {
+      "start": 422.87,
+      "duration": 0,
+      "text": "solve for n equals to 5. So what I will"
+    },
+    {
+      "start": 422.88,
+      "duration": 0,
+      "text": "solve for n equals to 5. So what I will do is I will be using two loops. The"
+    },
+    {
+      "start": 424.87,
+      "duration": 0,
+      "text": "do is I will be using two loops. The"
+    },
+    {
+      "start": 424.88,
+      "duration": 0,
+      "text": "do is I will be using two loops. The first loop will be uh for solving for"
+    },
+    {
+      "start": 427.189,
+      "duration": 0,
+      "text": "first loop will be uh for solving for"
+    },
+    {
+      "start": 427.199,
+      "duration": 0,
+      "text": "first loop will be uh for solving for the n value. That means we have to solve"
+    },
+    {
+      "start": 429.11,
+      "duration": 0,
+      "text": "the n value. That means we have to solve"
+    },
+    {
+      "start": 429.12,
+      "duration": 0,
+      "text": "the n value. That means we have to solve the count and say value. So the first"
+    },
+    {
+      "start": 431.35,
+      "duration": 0,
+      "text": "the count and say value. So the first"
+    },
+    {
+      "start": 431.36,
+      "duration": 0,
+      "text": "the count and say value. So the first loop will be covering the n value. Count"
+    },
+    {
+      "start": 433.589,
+      "duration": 0,
+      "text": "loop will be covering the n value. Count"
+    },
+    {
+      "start": 433.599,
+      "duration": 0,
+      "text": "loop will be covering the n value. Count and say value starting from two and"
+    },
+    {
+      "start": 435.99,
+      "duration": 0,
+      "text": "and say value starting from two and"
+    },
+    {
+      "start": 436.0,
+      "duration": 0,
+      "text": "and say value starting from two and going till the given n value. Right? So"
+    },
+    {
+      "start": 438.629,
+      "duration": 0,
+      "text": "going till the given n value. Right? So"
+    },
+    {
+      "start": 438.639,
+      "duration": 0,
+      "text": "going till the given n value. Right? So in this case it will be starting with"
+    },
+    {
+      "start": 440.07,
+      "duration": 0,
+      "text": "in this case it will be starting with"
+    },
+    {
+      "start": 440.08,
+      "duration": 0,
+      "text": "in this case it will be starting with two and going till the given n value."
+    },
+    {
+      "start": 441.909,
+      "duration": 0,
+      "text": "two and going till the given n value."
+    },
+    {
+      "start": 441.919,
+      "duration": 0,
+      "text": "two and going till the given n value. Why not from one? Because n value one"
+    },
+    {
+      "start": 444.469,
+      "duration": 0,
+      "text": "Why not from one? Because n value one"
+    },
+    {
+      "start": 444.479,
+      "duration": 0,
+      "text": "Why not from one? Because n value one will have count and say value one. That"
+    },
+    {
+      "start": 446.309,
+      "duration": 0,
+      "text": "will have count and say value one. That"
+    },
+    {
+      "start": 446.319,
+      "duration": 0,
+      "text": "will have count and say value one. That is the base case and that I will presume"
+    },
+    {
+      "start": 447.99,
+      "duration": 0,
+      "text": "is the base case and that I will presume"
+    },
+    {
+      "start": 448.0,
+      "duration": 0,
+      "text": "is the base case and that I will presume already. So the number that I will"
+    },
+    {
+      "start": 450.309,
+      "duration": 0,
+      "text": "already. So the number that I will"
+    },
+    {
+      "start": 450.319,
+      "duration": 0,
+      "text": "already. So the number that I will assume will be in the string format and"
+    },
+    {
+      "start": 452.23,
+      "duration": 0,
+      "text": "assume will be in the string format and"
+    },
+    {
+      "start": 452.24,
+      "duration": 0,
+      "text": "assume will be in the string format and that will be already assumed for i"
+    },
+    {
+      "start": 453.909,
+      "duration": 0,
+      "text": "that will be already assumed for i"
+    },
+    {
+      "start": 453.919,
+      "duration": 0,
+      "text": "that will be already assumed for i equals to 1. So we will be starting to"
+    },
+    {
+      "start": 456.30899999999997,
+      "duration": 0,
+      "text": "equals to 1. So we will be starting to"
+    },
+    {
+      "start": 456.319,
+      "duration": 0,
+      "text": "equals to 1. So we will be starting to calculate for i equals to 2 and I will"
+    },
+    {
+      "start": 458.95,
+      "duration": 0,
+      "text": "calculate for i equals to 2 and I will"
+    },
+    {
+      "start": 458.96,
+      "duration": 0,
+      "text": "calculate for i equals to 2 and I will be assuming the variables where the"
+    },
+    {
+      "start": 461.029,
+      "duration": 0,
+      "text": "be assuming the variables where the"
+    },
+    {
+      "start": 461.039,
+      "duration": 0,
+      "text": "be assuming the variables where the counter will be telling what is the"
+    },
+    {
+      "start": 463.35,
+      "duration": 0,
+      "text": "counter will be telling what is the"
+    },
+    {
+      "start": 463.36,
+      "duration": 0,
+      "text": "counter will be telling what is the frequency of number at zero. So if you"
+    },
+    {
+      "start": 465.99,
+      "duration": 0,
+      "text": "frequency of number at zero. So if you"
+    },
+    {
+      "start": 466.0,
+      "duration": 0,
+      "text": "frequency of number at zero. So if you check number at index zero then this is"
+    },
+    {
+      "start": 467.909,
+      "duration": 0,
+      "text": "check number at index zero then this is"
+    },
+    {
+      "start": 467.919,
+      "duration": 0,
+      "text": "check number at index zero then this is one. So this one will be assigned to"
+    },
+    {
+      "start": 470.23,
+      "duration": 0,
+      "text": "one. So this one will be assigned to"
+    },
+    {
+      "start": 470.24,
+      "duration": 0,
+      "text": "one. So this one will be assigned to this current digit that we are looking"
+    },
+    {
+      "start": 472.07,
+      "duration": 0,
+      "text": "this current digit that we are looking"
+    },
+    {
+      "start": 472.08,
+      "duration": 0,
+      "text": "this current digit that we are looking at and the count will tell me how many"
+    },
+    {
+      "start": 474.07,
+      "duration": 0,
+      "text": "at and the count will tell me how many"
+    },
+    {
+      "start": 474.08,
+      "duration": 0,
+      "text": "at and the count will tell me how many times this digit occurs uh in sequence"
+    },
+    {
+      "start": 478.43,
+      "duration": 0,
+      "text": "times this digit occurs uh in sequence"
+    },
+    {
+      "start": 478.44,
+      "duration": 0,
+      "text": "times this digit occurs uh in sequence adjacently. Okay. So that's what the"
+    },
+    {
+      "start": 481.189,
+      "duration": 0,
+      "text": "adjacently. Okay. So that's what the"
+    },
+    {
+      "start": 481.199,
+      "duration": 0,
+      "text": "adjacently. Okay. So that's what the count will tell me. So let's try to"
+    },
+    {
+      "start": 483.27,
+      "duration": 0,
+      "text": "count will tell me. So let's try to"
+    },
+    {
+      "start": 483.28,
+      "duration": 0,
+      "text": "count will tell me. So let's try to count it. So we can count it by using"
+    },
+    {
+      "start": 485.51,
+      "duration": 0,
+      "text": "count it. So we can count it by using"
+    },
+    {
+      "start": 485.52,
+      "duration": 0,
+      "text": "count it. So we can count it by using the J loop simply. So if I go uh to the"
+    },
+    {
+      "start": 488.469,
+      "duration": 0,
+      "text": "the J loop simply. So if I go uh to the"
+    },
+    {
+      "start": 488.479,
+      "duration": 0,
+      "text": "the J loop simply. So if I go uh to the J loop starting from index one, you see"
+    },
+    {
+      "start": 490.39,
+      "duration": 0,
+      "text": "J loop starting from index one, you see"
+    },
+    {
+      "start": 490.4,
+      "duration": 0,
+      "text": "J loop starting from index one, you see that there is no index one. It is"
+    },
+    {
+      "start": 491.909,
+      "duration": 0,
+      "text": "that there is no index one. It is"
+    },
+    {
+      "start": 491.919,
+      "duration": 0,
+      "text": "that there is no index one. It is already out of bound. So this for loop"
+    },
+    {
+      "start": 493.589,
+      "duration": 0,
+      "text": "already out of bound. So this for loop"
+    },
+    {
+      "start": 493.599,
+      "duration": 0,
+      "text": "already out of bound. So this for loop is not going to run. And when this for"
+    },
+    {
+      "start": 495.749,
+      "duration": 0,
+      "text": "is not going to run. And when this for"
+    },
+    {
+      "start": 495.759,
+      "duration": 0,
+      "text": "is not going to run. And when this for loop do not run then at the end you see"
+    },
+    {
+      "start": 498.869,
+      "duration": 0,
+      "text": "loop do not run then at the end you see"
+    },
+    {
+      "start": 498.879,
+      "duration": 0,
+      "text": "loop do not run then at the end you see I have written here two lines which will"
+    },
+    {
+      "start": 500.629,
+      "duration": 0,
+      "text": "I have written here two lines which will"
+    },
+    {
+      "start": 500.639,
+      "duration": 0,
+      "text": "I have written here two lines which will be updating my resultant string and that"
+    },
+    {
+      "start": 503.51,
+      "duration": 0,
+      "text": "be updating my resultant string and that"
+    },
+    {
+      "start": 503.52,
+      "duration": 0,
+      "text": "be updating my resultant string and that will be equals to the frequency that is"
+    },
+    {
+      "start": 506.309,
+      "duration": 0,
+      "text": "will be equals to the frequency that is"
+    },
+    {
+      "start": 506.319,
+      "duration": 0,
+      "text": "will be equals to the frequency that is present which is count equals to 1. So"
+    },
+    {
+      "start": 509.27,
+      "duration": 0,
+      "text": "present which is count equals to 1. So"
+    },
+    {
+      "start": 509.28,
+      "duration": 0,
+      "text": "present which is count equals to 1. So my new number which will be generated"
+    },
+    {
+      "start": 512.07,
+      "duration": 0,
+      "text": "my new number which will be generated"
+    },
+    {
+      "start": 512.08,
+      "duration": 0,
+      "text": "my new number which will be generated will be count equals to 1 right and the"
+    },
+    {
+      "start": 514.31,
+      "duration": 0,
+      "text": "will be count equals to 1 right and the"
+    },
+    {
+      "start": 514.32,
+      "duration": 0,
+      "text": "will be count equals to 1 right and the character which this current was storing"
+    },
+    {
+      "start": 516.07,
+      "duration": 0,
+      "text": "character which this current was storing"
+    },
+    {
+      "start": 516.08,
+      "duration": 0,
+      "text": "character which this current was storing it was storing one. So you can write 1"
+    },
+    {
+      "start": 517.829,
+      "duration": 0,
+      "text": "it was storing one. So you can write 1"
+    },
+    {
+      "start": 517.8389999999999,
+      "duration": 0,
+      "text": "it was storing one. So you can write 1 one and this is for i equals to2. So for"
+    },
+    {
+      "start": 520.55,
+      "duration": 0,
+      "text": "one and this is for i equals to2. So for"
+    },
+    {
+      "start": 520.56,
+      "duration": 0,
+      "text": "one and this is for i equals to2. So for i equals to2 the j loop will not run."
+    },
+    {
+      "start": 523.269,
+      "duration": 0,
+      "text": "i equals to2 the j loop will not run."
+    },
+    {
+      "start": 523.279,
+      "duration": 0,
+      "text": "i equals to2 the j loop will not run. Okay, you can even make this assignment"
+    },
+    {
+      "start": 525.35,
+      "duration": 0,
+      "text": "Okay, you can even make this assignment"
+    },
+    {
+      "start": 525.36,
+      "duration": 0,
+      "text": "Okay, you can even make this assignment in the same line but I have just made it"
+    },
+    {
+      "start": 527.19,
+      "duration": 0,
+      "text": "in the same line but I have just made it"
+    },
+    {
+      "start": 527.2,
+      "duration": 0,
+      "text": "in the same line but I have just made it separately so that the result actually"
+    },
+    {
+      "start": 529.59,
+      "duration": 0,
+      "text": "separately so that the result actually"
+    },
+    {
+      "start": 529.6,
+      "duration": 0,
+      "text": "separately so that the result actually stores the final result. Okay, otherwise"
+    },
+    {
+      "start": 531.91,
+      "duration": 0,
+      "text": "stores the final result. Okay, otherwise"
+    },
+    {
+      "start": 531.92,
+      "duration": 0,
+      "text": "stores the final result. Okay, otherwise you could you can actually write it in"
+    },
+    {
+      "start": 533.509,
+      "duration": 0,
+      "text": "you could you can actually write it in"
+    },
+    {
+      "start": 533.519,
+      "duration": 0,
+      "text": "you could you can actually write it in the same line. Now let's solve for i"
+    },
+    {
+      "start": 535.67,
+      "duration": 0,
+      "text": "the same line. Now let's solve for i"
+    },
+    {
+      "start": 535.68,
+      "duration": 0,
+      "text": "the same line. Now let's solve for i equals to 3. So for i equals to 3 let's"
+    },
+    {
+      "start": 538.71,
+      "duration": 0,
+      "text": "equals to 3. So for i equals to 3 let's"
+    },
+    {
+      "start": 538.72,
+      "duration": 0,
+      "text": "equals to 3. So for i equals to 3 let's see what is the result. So when you"
+    },
+    {
+      "start": 540.63,
+      "duration": 0,
+      "text": "see what is the result. So when you"
+    },
+    {
+      "start": 540.64,
+      "duration": 0,
+      "text": "see what is the result. So when you start then you have now two indices 0"
+    },
+    {
+      "start": 543.03,
+      "duration": 0,
+      "text": "start then you have now two indices 0"
+    },
+    {
+      "start": 543.04,
+      "duration": 0,
+      "text": "start then you have now two indices 0 and 1. So what will this current store?"
+    },
+    {
+      "start": 545.509,
+      "duration": 0,
+      "text": "and 1. So what will this current store?"
+    },
+    {
+      "start": 545.519,
+      "duration": 0,
+      "text": "and 1. So what will this current store? The current will be holding the value"
+    },
+    {
+      "start": 547.19,
+      "duration": 0,
+      "text": "The current will be holding the value"
+    },
+    {
+      "start": 547.2,
+      "duration": 0,
+      "text": "The current will be holding the value one which is number at zero. What will"
+    },
+    {
+      "start": 550.15,
+      "duration": 0,
+      "text": "one which is number at zero. What will"
+    },
+    {
+      "start": 550.16,
+      "duration": 0,
+      "text": "one which is number at zero. What will this count store? It will store the"
+    },
+    {
+      "start": 551.59,
+      "duration": 0,
+      "text": "this count store? It will store the"
+    },
+    {
+      "start": 551.6,
+      "duration": 0,
+      "text": "this count store? It will store the frequency of one being one. Now the J"
+    },
+    {
+      "start": 553.75,
+      "duration": 0,
+      "text": "frequency of one being one. Now the J"
+    },
+    {
+      "start": 553.76,
+      "duration": 0,
+      "text": "frequency of one being one. Now the J loop will start from index one and it"
+    },
+    {
+      "start": 555.59,
+      "duration": 0,
+      "text": "loop will start from index one and it"
+    },
+    {
+      "start": 555.6,
+      "duration": 0,
+      "text": "loop will start from index one and it will check if the number at J is equals"
+    },
+    {
+      "start": 558.389,
+      "duration": 0,
+      "text": "will check if the number at J is equals"
+    },
+    {
+      "start": 558.399,
+      "duration": 0,
+      "text": "will check if the number at J is equals to current. Yes, it is equals to"
+    },
+    {
+      "start": 560.23,
+      "duration": 0,
+      "text": "to current. Yes, it is equals to"
+    },
+    {
+      "start": 560.24,
+      "duration": 0,
+      "text": "to current. Yes, it is equals to current. They are the same digits. So"
+    },
+    {
+      "start": 562.15,
+      "duration": 0,
+      "text": "current. They are the same digits. So"
+    },
+    {
+      "start": 562.16,
+      "duration": 0,
+      "text": "current. They are the same digits. So increment the counter. The counter value"
+    },
+    {
+      "start": 563.99,
+      "duration": 0,
+      "text": "increment the counter. The counter value"
+    },
+    {
+      "start": 564.0,
+      "duration": 0,
+      "text": "increment the counter. The counter value will become two. Okay. The next time"
+    },
+    {
+      "start": 566.55,
+      "duration": 0,
+      "text": "will become two. Okay. The next time"
+    },
+    {
+      "start": 566.56,
+      "duration": 0,
+      "text": "will become two. Okay. The next time when J runs the J loop will break"
+    },
+    {
+      "start": 568.949,
+      "duration": 0,
+      "text": "when J runs the J loop will break"
+    },
+    {
+      "start": 568.959,
+      "duration": 0,
+      "text": "when J runs the J loop will break because it cannot run. Right? It is out"
+    },
+    {
+      "start": 571.03,
+      "duration": 0,
+      "text": "because it cannot run. Right? It is out"
+    },
+    {
+      "start": 571.04,
+      "duration": 0,
+      "text": "because it cannot run. Right? It is out of bound. So once this for loop breaks"
+    },
+    {
+      "start": 573.11,
+      "duration": 0,
+      "text": "of bound. So once this for loop breaks"
+    },
+    {
+      "start": 573.12,
+      "duration": 0,
+      "text": "of bound. So once this for loop breaks then again the result will be updated to"
+    },
+    {
+      "start": 575.509,
+      "duration": 0,
+      "text": "then again the result will be updated to"
+    },
+    {
+      "start": 575.519,
+      "duration": 0,
+      "text": "then again the result will be updated to the last uh character how many times uh"
+    },
+    {
+      "start": 578.55,
+      "duration": 0,
+      "text": "the last uh character how many times uh"
+    },
+    {
+      "start": 578.56,
+      "duration": 0,
+      "text": "the last uh character how many times uh it has occurred. Right? So how many"
+    },
+    {
+      "start": 580.389,
+      "duration": 0,
+      "text": "it has occurred. Right? So how many"
+    },
+    {
+      "start": 580.399,
+      "duration": 0,
+      "text": "it has occurred. Right? So how many times it has occurred two times. So"
+    },
+    {
+      "start": 581.75,
+      "duration": 0,
+      "text": "times it has occurred two times. So"
+    },
+    {
+      "start": 581.76,
+      "duration": 0,
+      "text": "times it has occurred two times. So convert this to string which is two"
+    },
+    {
+      "start": 583.829,
+      "duration": 0,
+      "text": "convert this to string which is two"
+    },
+    {
+      "start": 583.8389999999999,
+      "duration": 0,
+      "text": "convert this to string which is two times and we and which character has"
+    },
+    {
+      "start": 585.67,
+      "duration": 0,
+      "text": "times and we and which character has"
+    },
+    {
+      "start": 585.68,
+      "duration": 0,
+      "text": "times and we and which character has occurred two times? The one has occurred"
+    },
+    {
+      "start": 587.269,
+      "duration": 0,
+      "text": "occurred two times? The one has occurred"
+    },
+    {
+      "start": 587.279,
+      "duration": 0,
+      "text": "occurred two times? The one has occurred two times. So that is how you update the"
+    },
+    {
+      "start": 588.949,
+      "duration": 0,
+      "text": "two times. So that is how you update the"
+    },
+    {
+      "start": 588.9590000000001,
+      "duration": 0,
+      "text": "two times. So that is how you update the number number to 21. And again your"
+    },
+    {
+      "start": 592.47,
+      "duration": 0,
+      "text": "number number to 21. And again your"
+    },
+    {
+      "start": 592.48,
+      "duration": 0,
+      "text": "number number to 21. And again your digit is 0a 1. This is for i= to 3."
+    },
+    {
+      "start": 596.55,
+      "duration": 0,
+      "text": "digit is 0a 1. This is for i= to 3."
+    },
+    {
+      "start": 596.56,
+      "duration": 0,
+      "text": "digit is 0a 1. This is for i= to 3. Let's solve for i = 4."
+    },
+    {
+      "start": 599.55,
+      "duration": 0,
+      "text": "Let's solve for i = 4."
+    },
+    {
+      "start": 599.56,
+      "duration": 0,
+      "text": "Let's solve for i = 4. Again what will your current store? So"
+    },
+    {
+      "start": 602.389,
+      "duration": 0,
+      "text": "Again what will your current store? So"
+    },
+    {
+      "start": 602.399,
+      "duration": 0,
+      "text": "Again what will your current store? So let me write it here. Your current will"
+    },
+    {
+      "start": 604.23,
+      "duration": 0,
+      "text": "let me write it here. Your current will"
+    },
+    {
+      "start": 604.24,
+      "duration": 0,
+      "text": "let me write it here. Your current will be storing the nums at zero. Number at"
+    },
+    {
+      "start": 606.79,
+      "duration": 0,
+      "text": "be storing the nums at zero. Number at"
+    },
+    {
+      "start": 606.8,
+      "duration": 0,
+      "text": "be storing the nums at zero. Number at zero which is two. How what will be the"
+    },
+    {
+      "start": 609.509,
+      "duration": 0,
+      "text": "zero which is two. How what will be the"
+    },
+    {
+      "start": 609.519,
+      "duration": 0,
+      "text": "zero which is two. How what will be the count value? It is it is occurring one"
+    },
+    {
+      "start": 611.43,
+      "duration": 0,
+      "text": "count value? It is it is occurring one"
+    },
+    {
+      "start": 611.44,
+      "duration": 0,
+      "text": "count value? It is it is occurring one time. Okay. And then your J loop will"
+    },
+    {
+      "start": 613.35,
+      "duration": 0,
+      "text": "time. Okay. And then your J loop will"
+    },
+    {
+      "start": 613.36,
+      "duration": 0,
+      "text": "time. Okay. And then your J loop will start from index one. Now it will try to"
+    },
+    {
+      "start": 615.35,
+      "duration": 0,
+      "text": "start from index one. Now it will try to"
+    },
+    {
+      "start": 615.36,
+      "duration": 0,
+      "text": "start from index one. Now it will try to match with the assumed uh current"
+    },
+    {
+      "start": 618.79,
+      "duration": 0,
+      "text": "match with the assumed uh current"
+    },
+    {
+      "start": 618.8,
+      "duration": 0,
+      "text": "match with the assumed uh current character. Right? Assumed current"
+    },
+    {
+      "start": 620.389,
+      "duration": 0,
+      "text": "character. Right? Assumed current"
+    },
+    {
+      "start": 620.399,
+      "duration": 0,
+      "text": "character. Right? Assumed current character. So this is two and the"
+    },
+    {
+      "start": 622.23,
+      "duration": 0,
+      "text": "character. So this is two and the"
+    },
+    {
+      "start": 622.24,
+      "duration": 0,
+      "text": "character. So this is two and the current uh I mean this J character is"
+    },
+    {
+      "start": 625.269,
+      "duration": 0,
+      "text": "current uh I mean this J character is"
+    },
+    {
+      "start": 625.279,
+      "duration": 0,
+      "text": "current uh I mean this J character is one. So they are not matching. If they"
+    },
+    {
+      "start": 627.11,
+      "duration": 0,
+      "text": "one. So they are not matching. If they"
+    },
+    {
+      "start": 627.12,
+      "duration": 0,
+      "text": "one. So they are not matching. If they are not matching then the previous group"
+    },
+    {
+      "start": 629.35,
+      "duration": 0,
+      "text": "are not matching then the previous group"
+    },
+    {
+      "start": 629.36,
+      "duration": 0,
+      "text": "are not matching then the previous group has ended and I have to print it. So"
+    },
+    {
+      "start": 631.91,
+      "duration": 0,
+      "text": "has ended and I have to print it. So"
+    },
+    {
+      "start": 631.92,
+      "duration": 0,
+      "text": "has ended and I have to print it. So what I will print or what I will save in"
+    },
+    {
+      "start": 634.63,
+      "duration": 0,
+      "text": "what I will print or what I will save in"
+    },
+    {
+      "start": 634.64,
+      "duration": 0,
+      "text": "what I will print or what I will save in the number. So the new number which we"
+    },
+    {
+      "start": 637.19,
+      "duration": 0,
+      "text": "the number. So the new number which we"
+    },
+    {
+      "start": 637.2,
+      "duration": 0,
+      "text": "the number. So the new number which we will be building which which I will be"
+    },
+    {
+      "start": 638.71,
+      "duration": 0,
+      "text": "will be building which which I will be"
+    },
+    {
+      "start": 638.72,
+      "duration": 0,
+      "text": "will be building which which I will be saving in the result it will be equals"
+    },
+    {
+      "start": 640.949,
+      "duration": 0,
+      "text": "saving in the result it will be equals"
+    },
+    {
+      "start": 640.9590000000001,
+      "duration": 0,
+      "text": "saving in the result it will be equals to the count okay and uh the character"
+    },
+    {
+      "start": 645.829,
+      "duration": 0,
+      "text": "to the count okay and uh the character"
+    },
+    {
+      "start": 645.8389999999999,
+      "duration": 0,
+      "text": "to the count okay and uh the character that it was storing so 1 2 that means 1*"
+    },
+    {
+      "start": 649.11,
+      "duration": 0,
+      "text": "that it was storing so 1 2 that means 1*"
+    },
+    {
+      "start": 649.12,
+      "duration": 0,
+      "text": "that it was storing so 1 2 that means 1* 2 has occurred fine and now we will be"
+    },
+    {
+      "start": 651.91,
+      "duration": 0,
+      "text": "2 has occurred fine and now we will be"
+    },
+    {
+      "start": 651.92,
+      "duration": 0,
+      "text": "2 has occurred fine and now we will be overwriting I will be reassuming so my"
+    },
+    {
+      "start": 654.31,
+      "duration": 0,
+      "text": "overwriting I will be reassuming so my"
+    },
+    {
+      "start": 654.32,
+      "duration": 0,
+      "text": "overwriting I will be reassuming so my current character will become one and"
+    },
+    {
+      "start": 656.87,
+      "duration": 0,
+      "text": "current character will become one and"
+    },
+    {
+      "start": 656.88,
+      "duration": 0,
+      "text": "current character will become one and the count will remain to be one here"
+    },
+    {
+      "start": 658.71,
+      "duration": 0,
+      "text": "the count will remain to be one here"
+    },
+    {
+      "start": 658.72,
+      "duration": 0,
+      "text": "the count will remain to be one here okay it will be overwritten to one so"
+    },
+    {
+      "start": 660.79,
+      "duration": 0,
+      "text": "okay it will be overwritten to one so"
+    },
+    {
+      "start": 660.8,
+      "duration": 0,
+      "text": "okay it will be overwritten to one so I'll be going to the next position and"
+    },
+    {
+      "start": 663.269,
+      "duration": 0,
+      "text": "I'll be going to the next position and"
+    },
+    {
+      "start": 663.279,
+      "duration": 0,
+      "text": "I'll be going to the next position and this is out of bound so we will be"
+    },
+    {
+      "start": 665.11,
+      "duration": 0,
+      "text": "this is out of bound so we will be"
+    },
+    {
+      "start": 665.12,
+      "duration": 0,
+      "text": "this is out of bound so we will be stopping thing and this condition will"
+    },
+    {
+      "start": 667.11,
+      "duration": 0,
+      "text": "stopping thing and this condition will"
+    },
+    {
+      "start": 667.12,
+      "duration": 0,
+      "text": "stopping thing and this condition will run again. So what is my count? It is 1"
+    },
+    {
+      "start": 669.43,
+      "duration": 0,
+      "text": "run again. So what is my count? It is 1"
+    },
+    {
+      "start": 669.44,
+      "duration": 0,
+      "text": "run again. So what is my count? It is 1 and what is the character? It is 1. So"
+    },
+    {
+      "start": 671.19,
+      "duration": 0,
+      "text": "and what is the character? It is 1. So"
+    },
+    {
+      "start": 671.2,
+      "duration": 0,
+      "text": "and what is the character? It is 1. So 1* 1 has occurred. So this is how you"
+    },
+    {
+      "start": 673.03,
+      "duration": 0,
+      "text": "1* 1 has occurred. So this is how you"
+    },
+    {
+      "start": 673.04,
+      "duration": 0,
+      "text": "1* 1 has occurred. So this is how you build the number. Let's build for the"
+    },
+    {
+      "start": 675.11,
+      "duration": 0,
+      "text": "build the number. Let's build for the"
+    },
+    {
+      "start": 675.12,
+      "duration": 0,
+      "text": "build the number. Let's build for the next one which is I equals to"
+    },
+    {
+      "start": 677.15,
+      "duration": 0,
+      "text": "next one which is I equals to"
+    },
+    {
+      "start": 677.16,
+      "duration": 0,
+      "text": "next one which is I equals to 5. So for this case if you have to run"
+    },
+    {
+      "start": 680.87,
+      "duration": 0,
+      "text": "5. So for this case if you have to run"
+    },
+    {
+      "start": 680.88,
+      "duration": 0,
+      "text": "5. So for this case if you have to run then these are indices 0 1 2 3. Now what"
+    },
+    {
+      "start": 684.949,
+      "duration": 0,
+      "text": "then these are indices 0 1 2 3. Now what"
+    },
+    {
+      "start": 684.959,
+      "duration": 0,
+      "text": "then these are indices 0 1 2 3. Now what I will do is I will assume the first one"
+    },
+    {
+      "start": 686.87,
+      "duration": 0,
+      "text": "I will do is I will assume the first one"
+    },
+    {
+      "start": 686.88,
+      "duration": 0,
+      "text": "I will do is I will assume the first one to be the current character. So let's"
+    },
+    {
+      "start": 689.35,
+      "duration": 0,
+      "text": "to be the current character. So let's"
+    },
+    {
+      "start": 689.36,
+      "duration": 0,
+      "text": "to be the current character. So let's assume one to be the current character"
+    },
+    {
+      "start": 691.11,
+      "duration": 0,
+      "text": "assume one to be the current character"
+    },
+    {
+      "start": 691.12,
+      "duration": 0,
+      "text": "assume one to be the current character and the frequency to be one. and the J"
+    },
+    {
+      "start": 693.43,
+      "duration": 0,
+      "text": "and the frequency to be one. and the J"
+    },
+    {
+      "start": 693.44,
+      "duration": 0,
+      "text": "and the frequency to be one. and the J loop will start from the second value"
+    },
+    {
+      "start": 695.509,
+      "duration": 0,
+      "text": "loop will start from the second value"
+    },
+    {
+      "start": 695.519,
+      "duration": 0,
+      "text": "loop will start from the second value which is index one. So two is it equals"
+    },
+    {
+      "start": 698.63,
+      "duration": 0,
+      "text": "which is index one. So two is it equals"
+    },
+    {
+      "start": 698.64,
+      "duration": 0,
+      "text": "which is index one. So two is it equals to the uh previously assumed current"
+    },
+    {
+      "start": 701.19,
+      "duration": 0,
+      "text": "to the uh previously assumed current"
+    },
+    {
+      "start": 701.2,
+      "duration": 0,
+      "text": "to the uh previously assumed current character no. So that means I have to"
+    },
+    {
+      "start": 703.509,
+      "duration": 0,
+      "text": "character no. So that means I have to"
+    },
+    {
+      "start": 703.519,
+      "duration": 0,
+      "text": "character no. So that means I have to print whatever is there. So the count is"
+    },
+    {
+      "start": 705.99,
+      "duration": 0,
+      "text": "print whatever is there. So the count is"
+    },
+    {
+      "start": 706.0,
+      "duration": 0,
+      "text": "print whatever is there. So the count is one and the character is one that has to"
+    },
+    {
+      "start": 707.829,
+      "duration": 0,
+      "text": "one and the character is one that has to"
+    },
+    {
+      "start": 707.8389999999999,
+      "duration": 0,
+      "text": "one and the character is one that has to be printed and reassume these values to"
+    },
+    {
+      "start": 710.55,
+      "duration": 0,
+      "text": "be printed and reassume these values to"
+    },
+    {
+      "start": 710.56,
+      "duration": 0,
+      "text": "be printed and reassume these values to the current character being two and the"
+    },
+    {
+      "start": 712.23,
+      "duration": 0,
+      "text": "the current character being two and the"
+    },
+    {
+      "start": 712.24,
+      "duration": 0,
+      "text": "the current character being two and the count frequency being one and go to the"
+    },
+    {
+      "start": 714.71,
+      "duration": 0,
+      "text": "count frequency being one and go to the"
+    },
+    {
+      "start": 714.72,
+      "duration": 0,
+      "text": "count frequency being one and go to the next one. So if you look at this one the"
+    },
+    {
+      "start": 717.87,
+      "duration": 0,
+      "text": "next one. So if you look at this one the"
+    },
+    {
+      "start": 717.88,
+      "duration": 0,
+      "text": "next one. So if you look at this one the previous assumed character is not the"
+    },
+    {
+      "start": 720.71,
+      "duration": 0,
+      "text": "previous assumed character is not the"
+    },
+    {
+      "start": 720.72,
+      "duration": 0,
+      "text": "previous assumed character is not the same. So that's why you have to print it"
+    },
+    {
+      "start": 723.11,
+      "duration": 0,
+      "text": "same. So that's why you have to print it"
+    },
+    {
+      "start": 723.12,
+      "duration": 0,
+      "text": "same. So that's why you have to print it up. So one time two has occurred and"
+    },
+    {
+      "start": 725.829,
+      "duration": 0,
+      "text": "up. So one time two has occurred and"
+    },
+    {
+      "start": 725.839,
+      "duration": 0,
+      "text": "up. So one time two has occurred and then you reassume this to one and one"
+    },
+    {
+      "start": 727.91,
+      "duration": 0,
+      "text": "then you reassume this to one and one"
+    },
+    {
+      "start": 727.92,
+      "duration": 0,
+      "text": "then you reassume this to one and one because the character is one and one"
+    },
+    {
+      "start": 729.43,
+      "duration": 0,
+      "text": "because the character is one and one"
+    },
+    {
+      "start": 729.44,
+      "duration": 0,
+      "text": "because the character is one and one time it has occurred. Right? So you go"
+    },
+    {
+      "start": 731.269,
+      "duration": 0,
+      "text": "time it has occurred. Right? So you go"
+    },
+    {
+      "start": 731.279,
+      "duration": 0,
+      "text": "time it has occurred. Right? So you go to the next digit. This is one."
+    },
+    {
+      "start": 733.43,
+      "duration": 0,
+      "text": "to the next digit. This is one."
+    },
+    {
+      "start": 733.44,
+      "duration": 0,
+      "text": "to the next digit. This is one. Previously assumed character is one. So"
+    },
+    {
+      "start": 735.829,
+      "duration": 0,
+      "text": "Previously assumed character is one. So"
+    },
+    {
+      "start": 735.839,
+      "duration": 0,
+      "text": "Previously assumed character is one. So they are same. So increment the count."
+    },
+    {
+      "start": 738.069,
+      "duration": 0,
+      "text": "they are same. So increment the count."
+    },
+    {
+      "start": 738.079,
+      "duration": 0,
+      "text": "they are same. So increment the count. You go to the next character and you are"
+    },
+    {
+      "start": 739.59,
+      "duration": 0,
+      "text": "You go to the next character and you are"
+    },
+    {
+      "start": 739.6,
+      "duration": 0,
+      "text": "You go to the next character and you are out of bound. As soon as you are out of"
+    },
+    {
+      "start": 741.43,
+      "duration": 0,
+      "text": "out of bound. As soon as you are out of"
+    },
+    {
+      "start": 741.44,
+      "duration": 0,
+      "text": "out of bound. As soon as you are out of bound your for loop is going to break"
+    },
+    {
+      "start": 743.35,
+      "duration": 0,
+      "text": "bound your for loop is going to break"
+    },
+    {
+      "start": 743.36,
+      "duration": 0,
+      "text": "bound your for loop is going to break and this condition will run here. And"
+    },
+    {
+      "start": 745.35,
+      "duration": 0,
+      "text": "and this condition will run here. And"
+    },
+    {
+      "start": 745.36,
+      "duration": 0,
+      "text": "and this condition will run here. And again you have to append the same thing."
+    },
+    {
+      "start": 747.43,
+      "duration": 0,
+      "text": "again you have to append the same thing."
+    },
+    {
+      "start": 747.44,
+      "duration": 0,
+      "text": "again you have to append the same thing. this piece of code and you see this"
+    },
+    {
+      "start": 749.35,
+      "duration": 0,
+      "text": "this piece of code and you see this"
+    },
+    {
+      "start": 749.36,
+      "duration": 0,
+      "text": "this piece of code and you see this piece of code is is the same. So you"
+    },
+    {
+      "start": 751.99,
+      "duration": 0,
+      "text": "piece of code is is the same. So you"
+    },
+    {
+      "start": 752.0,
+      "duration": 0,
+      "text": "piece of code is is the same. So you append 2 * 1 right? So what has happened"
+    },
+    {
+      "start": 756.069,
+      "duration": 0,
+      "text": "append 2 * 1 right? So what has happened"
+    },
+    {
+      "start": 756.079,
+      "duration": 0,
+      "text": "append 2 * 1 right? So what has happened is I have written 1 * 1 as one grouping"
+    },
+    {
+      "start": 759.269,
+      "duration": 0,
+      "text": "is I have written 1 * 1 as one grouping"
+    },
+    {
+      "start": 759.279,
+      "duration": 0,
+      "text": "is I have written 1 * 1 as one grouping then I have written 1* 2 as one grouping"
+    },
+    {
+      "start": 761.35,
+      "duration": 0,
+      "text": "then I have written 1* 2 as one grouping"
+    },
+    {
+      "start": 761.36,
+      "duration": 0,
+      "text": "then I have written 1* 2 as one grouping and 2 * 1 as another grouping. Right? So"
+    },
+    {
+      "start": 763.99,
+      "duration": 0,
+      "text": "and 2 * 1 as another grouping. Right? So"
+    },
+    {
+      "start": 764.0,
+      "duration": 0,
+      "text": "and 2 * 1 as another grouping. Right? So this is how we will stop at i equals to"
+    },
+    {
+      "start": 766.15,
+      "duration": 0,
+      "text": "this is how we will stop at i equals to"
+    },
+    {
+      "start": 766.16,
+      "duration": 0,
+      "text": "this is how we will stop at i equals to 5 because we wanted to solve for count"
+    },
+    {
+      "start": 768.15,
+      "duration": 0,
+      "text": "5 because we wanted to solve for count"
+    },
+    {
+      "start": 768.16,
+      "duration": 0,
+      "text": "5 because we wanted to solve for count and say five and this will be returned"
+    },
+    {
+      "start": 770.79,
+      "duration": 0,
+      "text": "and say five and this will be returned"
+    },
+    {
+      "start": 770.8,
+      "duration": 0,
+      "text": "and say five and this will be returned as a result. Okay. 3 * uh 1 2 * 2 and 1"
+    },
+    {
+      "start": 774.949,
+      "duration": 0,
+      "text": "as a result. Okay. 3 * uh 1 2 * 2 and 1"
+    },
+    {
+      "start": 774.9590000000001,
+      "duration": 0,
+      "text": "as a result. Okay. 3 * uh 1 2 * 2 and 1 * 1 3 * 1 2 * 2 and 1 * 1. Okay. Now"
+    },
+    {
+      "start": 779.509,
+      "duration": 0,
+      "text": "* 1 3 * 1 2 * 2 and 1 * 1. Okay. Now"
+    },
+    {
+      "start": 779.519,
+      "duration": 0,
+      "text": "* 1 3 * 1 2 * 2 and 1 * 1. Okay. Now having understood this simulation"
+    },
+    {
+      "start": 781.03,
+      "duration": 0,
+      "text": "having understood this simulation"
+    },
+    {
+      "start": 781.04,
+      "duration": 0,
+      "text": "having understood this simulation approach let's analyze the complexity."
+    },
+    {
+      "start": 783.19,
+      "duration": 0,
+      "text": "approach let's analyze the complexity."
+    },
+    {
+      "start": 783.2,
+      "duration": 0,
+      "text": "approach let's analyze the complexity. So as I told you previously that the"
+    },
+    {
+      "start": 785.91,
+      "duration": 0,
+      "text": "So as I told you previously that the"
+    },
+    {
+      "start": 785.92,
+      "duration": 0,
+      "text": "So as I told you previously that the growth rate can be a multiple of two. So"
+    },
+    {
+      "start": 788.31,
+      "duration": 0,
+      "text": "growth rate can be a multiple of two. So"
+    },
+    {
+      "start": 788.32,
+      "duration": 0,
+      "text": "growth rate can be a multiple of two. So if you think the growth rate can be a"
+    },
+    {
+      "start": 790.069,
+      "duration": 0,
+      "text": "if you think the growth rate can be a"
+    },
+    {
+      "start": 790.079,
+      "duration": 0,
+      "text": "if you think the growth rate can be a multiple of two then the time complexity"
+    },
+    {
+      "start": 793.35,
+      "duration": 0,
+      "text": "multiple of two then the time complexity"
+    },
+    {
+      "start": 793.36,
+      "duration": 0,
+      "text": "multiple of two then the time complexity in such case will be 2 to the^ of n"
+    },
+    {
+      "start": 795.67,
+      "duration": 0,
+      "text": "in such case will be 2 to the^ of n"
+    },
+    {
+      "start": 795.68,
+      "duration": 0,
+      "text": "in such case will be 2 to the^ of n because we are doing it n steps right 1"
+    },
+    {
+      "start": 797.91,
+      "duration": 0,
+      "text": "because we are doing it n steps right 1"
+    },
+    {
+      "start": 797.92,
+      "duration": 0,
+      "text": "because we are doing it n steps right 1 2 3 4 and n steps. And if you always"
+    },
+    {
+      "start": 801.11,
+      "duration": 0,
+      "text": "2 3 4 and n steps. And if you always"
+    },
+    {
+      "start": 801.12,
+      "duration": 0,
+      "text": "2 3 4 and n steps. And if you always expand in multiples of two the size"
+    },
+    {
+      "start": 803.67,
+      "duration": 0,
+      "text": "expand in multiples of two the size"
+    },
+    {
+      "start": 803.68,
+      "duration": 0,
+      "text": "expand in multiples of two the size because we are iterating through the"
+    },
+    {
+      "start": 805.11,
+      "duration": 0,
+      "text": "because we are iterating through the"
+    },
+    {
+      "start": 805.12,
+      "duration": 0,
+      "text": "because we are iterating through the entire string isn't it? We are iterating"
+    },
+    {
+      "start": 807.03,
+      "duration": 0,
+      "text": "entire string isn't it? We are iterating"
+    },
+    {
+      "start": 807.04,
+      "duration": 0,
+      "text": "entire string isn't it? We are iterating through it. Therefore, the time"
+    },
+    {
+      "start": 808.069,
+      "duration": 0,
+      "text": "through it. Therefore, the time"
+    },
+    {
+      "start": 808.079,
+      "duration": 0,
+      "text": "through it. Therefore, the time complexity is going to be 2 ^ of n. But"
+    },
+    {
+      "start": 810.949,
+      "duration": 0,
+      "text": "complexity is going to be 2 ^ of n. But"
+    },
+    {
+      "start": 810.959,
+      "duration": 0,
+      "text": "complexity is going to be 2 ^ of n. But as we already saw in the problem"
+    },
+    {
+      "start": 812.79,
+      "duration": 0,
+      "text": "as we already saw in the problem"
+    },
+    {
+      "start": 812.8,
+      "duration": 0,
+      "text": "as we already saw in the problem statement that this 2 ^ 30 is not going"
+    },
+    {
+      "start": 816.47,
+      "duration": 0,
+      "text": "statement that this 2 ^ 30 is not going"
+    },
+    {
+      "start": 816.48,
+      "duration": 0,
+      "text": "statement that this 2 ^ 30 is not going to run and definitely that is true. But"
+    },
+    {
+      "start": 819.43,
+      "duration": 0,
+      "text": "to run and definitely that is true. But"
+    },
+    {
+      "start": 819.44,
+      "duration": 0,
+      "text": "to run and definitely that is true. But if you dig deep into this problem then"
+    },
+    {
+      "start": 821.35,
+      "duration": 0,
+      "text": "if you dig deep into this problem then"
+    },
+    {
+      "start": 821.36,
+      "duration": 0,
+      "text": "if you dig deep into this problem then you will find that you can explain"
+    },
+    {
+      "start": 823.67,
+      "duration": 0,
+      "text": "you will find that you can explain"
+    },
+    {
+      "start": 823.68,
+      "duration": 0,
+      "text": "you will find that you can explain simple time complexity to be 2 to the^"
+    },
+    {
+      "start": 825.75,
+      "duration": 0,
+      "text": "simple time complexity to be 2 to the^"
+    },
+    {
+      "start": 825.76,
+      "duration": 0,
+      "text": "simple time complexity to be 2 to the^ of n and that will be fine in your"
+    },
+    {
+      "start": 827.67,
+      "duration": 0,
+      "text": "of n and that will be fine in your"
+    },
+    {
+      "start": 827.68,
+      "duration": 0,
+      "text": "of n and that will be fine in your faceto-face round. But considering the"
+    },
+    {
+      "start": 830.069,
+      "duration": 0,
+      "text": "faceto-face round. But considering the"
+    },
+    {
+      "start": 830.079,
+      "duration": 0,
+      "text": "faceto-face round. But considering the online assessment you might think that"
+    },
+    {
+      "start": 831.75,
+      "duration": 0,
+      "text": "online assessment you might think that"
+    },
+    {
+      "start": 831.76,
+      "duration": 0,
+      "text": "online assessment you might think that this solution is not going to work and"
+    },
+    {
+      "start": 833.67,
+      "duration": 0,
+      "text": "this solution is not going to work and"
+    },
+    {
+      "start": 833.68,
+      "duration": 0,
+      "text": "this solution is not going to work and so you will try to think about some"
+    },
+    {
+      "start": 835.269,
+      "duration": 0,
+      "text": "so you will try to think about some"
+    },
+    {
+      "start": 835.279,
+      "duration": 0,
+      "text": "so you will try to think about some other solution. But the actual time"
+    },
+    {
+      "start": 836.949,
+      "duration": 0,
+      "text": "other solution. But the actual time"
+    },
+    {
+      "start": 836.9590000000001,
+      "duration": 0,
+      "text": "other solution. But the actual time complexity in this case is defined by"
+    },
+    {
+      "start": 839.35,
+      "duration": 0,
+      "text": "complexity in this case is defined by"
+    },
+    {
+      "start": 839.36,
+      "duration": 0,
+      "text": "complexity in this case is defined by the conveys constant. This is out of"
+    },
+    {
+      "start": 841.75,
+      "duration": 0,
+      "text": "the conveys constant. This is out of"
+    },
+    {
+      "start": 841.76,
+      "duration": 0,
+      "text": "the conveys constant. This is out of scope of this problem because this is"
+    },
+    {
+      "start": 844.31,
+      "duration": 0,
+      "text": "scope of this problem because this is"
+    },
+    {
+      "start": 844.32,
+      "duration": 0,
+      "text": "scope of this problem because this is much more advanced concept as what we"
+    },
+    {
+      "start": 846.15,
+      "duration": 0,
+      "text": "much more advanced concept as what we"
+    },
+    {
+      "start": 846.16,
+      "duration": 0,
+      "text": "much more advanced concept as what we are solving here. So I'll not dig into"
+    },
+    {
+      "start": 848.79,
+      "duration": 0,
+      "text": "are solving here. So I'll not dig into"
+    },
+    {
+      "start": 848.8,
+      "duration": 0,
+      "text": "are solving here. So I'll not dig into this problem. Here the k value is"
+    },
+    {
+      "start": 851.91,
+      "duration": 0,
+      "text": "this problem. Here the k value is"
+    },
+    {
+      "start": 851.92,
+      "duration": 0,
+      "text": "this problem. Here the k value is assumed to be let's say 1.3 in such a"
+    },
+    {
+      "start": 854.71,
+      "duration": 0,
+      "text": "assumed to be let's say 1.3 in such a"
+    },
+    {
+      "start": 854.72,
+      "duration": 0,
+      "text": "assumed to be let's say 1.3 in such a way that the time complexity is order of"
+    },
+    {
+      "start": 856.55,
+      "duration": 0,
+      "text": "way that the time complexity is order of"
+    },
+    {
+      "start": 856.56,
+      "duration": 0,
+      "text": "way that the time complexity is order of k to the^ of n. And if I just happen to"
+    },
+    {
+      "start": 859.11,
+      "duration": 0,
+      "text": "k to the^ of n. And if I just happen to"
+    },
+    {
+      "start": 859.12,
+      "duration": 0,
+      "text": "k to the^ of n. And if I just happen to compare these two numbers 2 ^ 30 versus"
+    },
+    {
+      "start": 862.75,
+      "duration": 0,
+      "text": "compare these two numbers 2 ^ 30 versus"
+    },
+    {
+      "start": 862.76,
+      "duration": 0,
+      "text": "compare these two numbers 2 ^ 30 versus 1.3 to the^ of 30 then 2 ^ 30 is"
+    },
+    {
+      "start": 866.23,
+      "duration": 0,
+      "text": "1.3 to the^ of 30 then 2 ^ 30 is"
+    },
+    {
+      "start": 866.24,
+      "duration": 0,
+      "text": "1.3 to the^ of 30 then 2 ^ 30 is approximated to be 10 ^ of 9 which will"
+    },
+    {
+      "start": 868.47,
+      "duration": 0,
+      "text": "approximated to be 10 ^ of 9 which will"
+    },
+    {
+      "start": 868.48,
+      "duration": 0,
+      "text": "approximated to be 10 ^ of 9 which will give you t because the number of"
+    },
+    {
+      "start": 870.389,
+      "duration": 0,
+      "text": "give you t because the number of"
+    },
+    {
+      "start": 870.399,
+      "duration": 0,
+      "text": "give you t because the number of operations are greater than 10 ^ of 8"
+    },
+    {
+      "start": 872.79,
+      "duration": 0,
+      "text": "operations are greater than 10 ^ of 8"
+    },
+    {
+      "start": 872.8,
+      "duration": 0,
+      "text": "operations are greater than 10 ^ of 8 but if you compare 1.3 ^ 30 it is just"
+    },
+    {
+      "start": 875.91,
+      "duration": 0,
+      "text": "but if you compare 1.3 ^ 30 it is just"
+    },
+    {
+      "start": 875.92,
+      "duration": 0,
+      "text": "but if you compare 1.3 ^ 30 it is just 2.6 * 10 ^ 5 which is definitely way"
+    },
+    {
+      "start": 879.43,
+      "duration": 0,
+      "text": "2.6 * 10 ^ 5 which is definitely way"
+    },
+    {
+      "start": 879.44,
+      "duration": 0,
+      "text": "2.6 * 10 ^ 5 which is definitely way below your 10 ^ 8 and it will get"
+    },
+    {
+      "start": 881.47,
+      "duration": 0,
+      "text": "below your 10 ^ 8 and it will get"
+    },
+    {
+      "start": 881.48,
+      "duration": 0,
+      "text": "below your 10 ^ 8 and it will get accepted. So that is a huge margin"
+    },
+    {
+      "start": 883.99,
+      "duration": 0,
+      "text": "accepted. So that is a huge margin"
+    },
+    {
+      "start": 884.0,
+      "duration": 0,
+      "text": "accepted. So that is a huge margin difference even for n equals to 30 and"
+    },
+    {
+      "start": 886.23,
+      "duration": 0,
+      "text": "difference even for n equals to 30 and"
+    },
+    {
+      "start": 886.24,
+      "duration": 0,
+      "text": "difference even for n equals to 30 and if the numbers keep increasing then you"
+    },
+    {
+      "start": 887.99,
+      "duration": 0,
+      "text": "if the numbers keep increasing then you"
+    },
+    {
+      "start": 888.0,
+      "duration": 0,
+      "text": "if the numbers keep increasing then you will find a lot of difference by using"
+    },
+    {
+      "start": 890.55,
+      "duration": 0,
+      "text": "will find a lot of difference by using"
+    },
+    {
+      "start": 890.56,
+      "duration": 0,
+      "text": "will find a lot of difference by using the converse constant and the actual"
+    },
+    {
+      "start": 892.47,
+      "duration": 0,
+      "text": "the converse constant and the actual"
+    },
+    {
+      "start": 892.48,
+      "duration": 0,
+      "text": "the converse constant and the actual time complexity a tighter bound is order"
+    },
+    {
+      "start": 894.79,
+      "duration": 0,
+      "text": "time complexity a tighter bound is order"
+    },
+    {
+      "start": 894.8,
+      "duration": 0,
+      "text": "time complexity a tighter bound is order of k to the power n where k value is 1.3"
+    },
+    {
+      "start": 898.069,
+      "duration": 0,
+      "text": "of k to the power n where k value is 1.3"
+    },
+    {
+      "start": 898.079,
+      "duration": 0,
+      "text": "of k to the power n where k value is 1.3 rather than 2 ^ of n but uh I think it"
+    },
+    {
+      "start": 901.75,
+      "duration": 0,
+      "text": "rather than 2 ^ of n but uh I think it"
+    },
+    {
+      "start": 901.76,
+      "duration": 0,
+      "text": "rather than 2 ^ of n but uh I think it will be almost impossible for you to"
+    },
+    {
+      "start": 904.069,
+      "duration": 0,
+      "text": "will be almost impossible for you to"
+    },
+    {
+      "start": 904.079,
+      "duration": 0,
+      "text": "will be almost impossible for you to even remember that this is the actual"
+    },
+    {
+      "start": 906.189,
+      "duration": 0,
+      "text": "even remember that this is the actual"
+    },
+    {
+      "start": 906.199,
+      "duration": 0,
+      "text": "even remember that this is the actual complexity so you can always answer 2 to"
+    },
+    {
+      "start": 908.87,
+      "duration": 0,
+      "text": "complexity so you can always answer 2 to"
+    },
+    {
+      "start": 908.88,
+      "duration": 0,
+      "text": "complexity so you can always answer 2 to the^ of n it is fine now even if If you"
+    },
+    {
+      "start": 912.389,
+      "duration": 0,
+      "text": "the^ of n it is fine now even if If you"
+    },
+    {
+      "start": 912.399,
+      "duration": 0,
+      "text": "the^ of n it is fine now even if If you look at the space complexity, I know"
+    },
+    {
+      "start": 914.069,
+      "duration": 0,
+      "text": "look at the space complexity, I know"
+    },
+    {
+      "start": 914.079,
+      "duration": 0,
+      "text": "look at the space complexity, I know that uh if we are generating uh the"
+    },
+    {
+      "start": 917.43,
+      "duration": 0,
+      "text": "that uh if we are generating uh the"
+    },
+    {
+      "start": 917.44,
+      "duration": 0,
+      "text": "that uh if we are generating uh the string, the last string will be probably"
+    },
+    {
+      "start": 919.67,
+      "duration": 0,
+      "text": "string, the last string will be probably"
+    },
+    {
+      "start": 919.68,
+      "duration": 0,
+      "text": "string, the last string will be probably the largest string, right? So if you are"
+    },
+    {
+      "start": 922.389,
+      "duration": 0,
+      "text": "the largest string, right? So if you are"
+    },
+    {
+      "start": 922.399,
+      "duration": 0,
+      "text": "the largest string, right? So if you are expanding it to two two times every"
+    },
+    {
+      "start": 924.31,
+      "duration": 0,
+      "text": "expanding it to two two times every"
+    },
+    {
+      "start": 924.32,
+      "duration": 0,
+      "text": "expanding it to two two times every time, then the space complexity is also"
+    },
+    {
+      "start": 926.389,
+      "duration": 0,
+      "text": "time, then the space complexity is also"
+    },
+    {
+      "start": 926.399,
+      "duration": 0,
+      "text": "time, then the space complexity is also going to be order of 2 to the^ of n"
+    },
+    {
+      "start": 928.15,
+      "duration": 0,
+      "text": "going to be order of 2 to the^ of n"
+    },
+    {
+      "start": 928.16,
+      "duration": 0,
+      "text": "going to be order of 2 to the^ of n which is the largest last string, right?"
+    },
+    {
+      "start": 930.79,
+      "duration": 0,
+      "text": "which is the largest last string, right?"
+    },
+    {
+      "start": 930.8,
+      "duration": 0,
+      "text": "which is the largest last string, right? So again with the same logic if you are"
+    },
+    {
+      "start": 933.829,
+      "duration": 0,
+      "text": "So again with the same logic if you are"
+    },
+    {
+      "start": 933.8389999999999,
+      "duration": 0,
+      "text": "So again with the same logic if you are consuming let's say one bite for every"
+    },
+    {
+      "start": 936.269,
+      "duration": 0,
+      "text": "consuming let's say one bite for every"
+    },
+    {
+      "start": 936.279,
+      "duration": 0,
+      "text": "consuming let's say one bite for every character then uh it will be a huge uh"
+    },
+    {
+      "start": 939.509,
+      "duration": 0,
+      "text": "character then uh it will be a huge uh"
+    },
+    {
+      "start": 939.519,
+      "duration": 0,
+      "text": "character then uh it will be a huge uh string and you can say that 10 ^ 9 * of"
+    },
+    {
+      "start": 942.23,
+      "duration": 0,
+      "text": "string and you can say that 10 ^ 9 * of"
+    },
+    {
+      "start": 942.24,
+      "duration": 0,
+      "text": "string and you can say that 10 ^ 9 * of 1 by is going to be 1 GB because 10 ^ 9"
+    },
+    {
+      "start": 946.47,
+      "duration": 0,
+      "text": "1 by is going to be 1 GB because 10 ^ 9"
+    },
+    {
+      "start": 946.48,
+      "duration": 0,
+      "text": "1 by is going to be 1 GB because 10 ^ 9 is g definitely this much of space is"
+    },
+    {
+      "start": 948.949,
+      "duration": 0,
+      "text": "is g definitely this much of space is"
+    },
+    {
+      "start": 948.9590000000001,
+      "duration": 0,
+      "text": "is g definitely this much of space is not available and you will be getting"
+    },
+    {
+      "start": 950.79,
+      "duration": 0,
+      "text": "not available and you will be getting"
+    },
+    {
+      "start": 950.8,
+      "duration": 0,
+      "text": "not available and you will be getting mle which is memory limit"
+    },
+    {
+      "start": 952.99,
+      "duration": 0,
+      "text": "mle which is memory limit"
+    },
+    {
+      "start": 953.0,
+      "duration": 0,
+      "text": "mle which is memory limit exceed therefore if you follow this"
+    },
+    {
+      "start": 955.71,
+      "duration": 0,
+      "text": "exceed therefore if you follow this"
+    },
+    {
+      "start": 955.72,
+      "duration": 0,
+      "text": "exceed therefore if you follow this approach then you get 2.6 6 into 10 ^ 5"
+    },
+    {
+      "start": 959.43,
+      "duration": 0,
+      "text": "approach then you get 2.6 6 into 10 ^ 5"
+    },
+    {
+      "start": 959.44,
+      "duration": 0,
+      "text": "approach then you get 2.6 6 into 10 ^ 5 as the longest string. And how much is"
+    },
+    {
+      "start": 962.23,
+      "duration": 0,
+      "text": "as the longest string. And how much is"
+    },
+    {
+      "start": 962.24,
+      "duration": 0,
+      "text": "as the longest string. And how much is this? If you just multiply it by one"
+    },
+    {
+      "start": 964.829,
+      "duration": 0,
+      "text": "this? If you just multiply it by one"
+    },
+    {
+      "start": 964.839,
+      "duration": 0,
+      "text": "this? If you just multiply it by one bite, then you can just convert this"
+    },
+    {
+      "start": 967.269,
+      "duration": 0,
+      "text": "bite, then you can just convert this"
+    },
+    {
+      "start": 967.279,
+      "duration": 0,
+      "text": "bite, then you can just convert this number to 0.26 * of 10 ^ of 6. And you"
+    },
+    {
+      "start": 970.71,
+      "duration": 0,
+      "text": "number to 0.26 * of 10 ^ of 6. And you"
+    },
+    {
+      "start": 970.72,
+      "duration": 0,
+      "text": "number to 0.26 * of 10 ^ of 6. And you know 10 ^ 6 is 1 million, right? So this"
+    },
+    {
+      "start": 973.59,
+      "duration": 0,
+      "text": "know 10 ^ 6 is 1 million, right? So this"
+    },
+    {
+      "start": 973.6,
+      "duration": 0,
+      "text": "know 10 ^ 6 is 1 million, right? So this will boil down to being 0.26 MB only. So"
+    },
+    {
+      "start": 977.11,
+      "duration": 0,
+      "text": "will boil down to being 0.26 MB only. So"
+    },
+    {
+      "start": 977.12,
+      "duration": 0,
+      "text": "will boil down to being 0.26 MB only. So you compare this 0 0.26 MB with 1 GB and"
+    },
+    {
+      "start": 981.35,
+      "duration": 0,
+      "text": "you compare this 0 0.26 MB with 1 GB and"
+    },
+    {
+      "start": 981.36,
+      "duration": 0,
+      "text": "you compare this 0 0.26 MB with 1 GB and there is a huge gap and that is why this"
+    },
+    {
+      "start": 983.59,
+      "duration": 0,
+      "text": "there is a huge gap and that is why this"
+    },
+    {
+      "start": 983.6,
+      "duration": 0,
+      "text": "there is a huge gap and that is why this will definitely pass. So the real reason"
+    },
+    {
+      "start": 986.31,
+      "duration": 0,
+      "text": "will definitely pass. So the real reason"
+    },
+    {
+      "start": 986.32,
+      "duration": 0,
+      "text": "will definitely pass. So the real reason of this problem passing by the given"
+    },
+    {
+      "start": 989.269,
+      "duration": 0,
+      "text": "of this problem passing by the given"
+    },
+    {
+      "start": 989.279,
+      "duration": 0,
+      "text": "of this problem passing by the given solution is because the complexity is"
+    },
+    {
+      "start": 991.829,
+      "duration": 0,
+      "text": "solution is because the complexity is"
+    },
+    {
+      "start": 991.8389999999999,
+      "duration": 0,
+      "text": "solution is because the complexity is much lower than 2 ^ of n. Okay. But it"
+    },
+    {
+      "start": 995.03,
+      "duration": 0,
+      "text": "much lower than 2 ^ of n. Okay. But it"
+    },
+    {
+      "start": 995.04,
+      "duration": 0,
+      "text": "much lower than 2 ^ of n. Okay. But it is fine by you even if you answer it 2"
+    },
+    {
+      "start": 997.11,
+      "duration": 0,
+      "text": "is fine by you even if you answer it 2"
+    },
+    {
+      "start": 997.12,
+      "duration": 0,
+      "text": "is fine by you even if you answer it 2 to the^ of n. No need to remember all"
+    },
+    {
+      "start": 998.79,
+      "duration": 0,
+      "text": "to the^ of n. No need to remember all"
+    },
+    {
+      "start": 998.8,
+      "duration": 0,
+      "text": "to the^ of n. No need to remember all these things. Fine. Let's now look at"
+    },
+    {
+      "start": 1000.79,
+      "duration": 0,
+      "text": "these things. Fine. Let's now look at"
+    },
+    {
+      "start": 1000.8,
+      "duration": 0,
+      "text": "these things. Fine. Let's now look at the code. If you are someone who is"
+    },
+    {
+      "start": 1002.87,
+      "duration": 0,
+      "text": "the code. If you are someone who is"
+    },
+    {
+      "start": 1002.88,
+      "duration": 0,
+      "text": "the code. If you are someone who is looking to prepare for top product based"
+    },
+    {
+      "start": 1004.949,
+      "duration": 0,
+      "text": "looking to prepare for top product based"
+    },
+    {
+      "start": 1004.9590000000001,
+      "duration": 0,
+      "text": "looking to prepare for top product based company within a limited time of just 3"
+    },
+    {
+      "start": 1007.11,
+      "duration": 0,
+      "text": "company within a limited time of just 3"
+    },
+    {
+      "start": 1007.12,
+      "duration": 0,
+      "text": "company within a limited time of just 3 months then we have brought for you both"
+    },
+    {
+      "start": 1009.43,
+      "duration": 0,
+      "text": "months then we have brought for you both"
+    },
+    {
+      "start": 1009.44,
+      "duration": 0,
+      "text": "months then we have brought for you both the DSA and the system design live"
+    },
+    {
+      "start": 1011.99,
+      "duration": 0,
+      "text": "the DSA and the system design live"
+    },
+    {
+      "start": 1012.0,
+      "duration": 0,
+      "text": "the DSA and the system design live interview training program. The most"
+    },
+    {
+      "start": 1014.23,
+      "duration": 0,
+      "text": "interview training program. The most"
+    },
+    {
+      "start": 1014.24,
+      "duration": 0,
+      "text": "interview training program. The most important feature of this program is you"
+    },
+    {
+      "start": 1016.55,
+      "duration": 0,
+      "text": "important feature of this program is you"
+    },
+    {
+      "start": 1016.56,
+      "duration": 0,
+      "text": "important feature of this program is you get a filtered and condensed structured"
+    },
+    {
+      "start": 1019.03,
+      "duration": 0,
+      "text": "get a filtered and condensed structured"
+    },
+    {
+      "start": 1019.04,
+      "duration": 0,
+      "text": "get a filtered and condensed structured curriculum, in-depth discussion of all"
+    },
+    {
+      "start": 1021.269,
+      "duration": 0,
+      "text": "curriculum, in-depth discussion of all"
+    },
+    {
+      "start": 1021.279,
+      "duration": 0,
+      "text": "curriculum, in-depth discussion of all the topics and my guarantee of your"
+    },
+    {
+      "start": 1023.59,
+      "duration": 0,
+      "text": "the topics and my guarantee of your"
+    },
+    {
+      "start": 1023.6,
+      "duration": 0,
+      "text": "the topics and my guarantee of your understanding, one-on-one guidance with"
+    },
+    {
+      "start": 1025.829,
+      "duration": 0,
+      "text": "understanding, one-on-one guidance with"
+    },
+    {
+      "start": 1025.839,
+      "duration": 0,
+      "text": "understanding, one-on-one guidance with me and live weekend classes. To know"
+    },
+    {
+      "start": 1028.23,
+      "duration": 0,
+      "text": "me and live weekend classes. To know"
+    },
+    {
+      "start": 1028.24,
+      "duration": 0,
+      "text": "me and live weekend classes. To know more about the training, you can"
+    },
+    {
+      "start": 1029.75,
+      "duration": 0,
+      "text": "more about the training, you can"
+    },
+    {
+      "start": 1029.76,
+      "duration": 0,
+      "text": "more about the training, you can WhatsApp us on this given number. In"
+    },
+    {
+      "start": 1031.51,
+      "duration": 0,
+      "text": "WhatsApp us on this given number. In"
+    },
+    {
+      "start": 1031.52,
+      "duration": 0,
+      "text": "WhatsApp us on this given number. In this problem, we are given the n value"
+    },
+    {
+      "start": 1033.189,
+      "duration": 0,
+      "text": "this problem, we are given the n value"
+    },
+    {
+      "start": 1033.199,
+      "duration": 0,
+      "text": "this problem, we are given the n value and I will be returning by just looking"
+    },
+    {
+      "start": 1035.59,
+      "duration": 0,
+      "text": "and I will be returning by just looking"
+    },
+    {
+      "start": 1035.6,
+      "duration": 0,
+      "text": "and I will be returning by just looking at the base case if it is the base case"
+    },
+    {
+      "start": 1037.27,
+      "duration": 0,
+      "text": "at the base case if it is the base case"
+    },
+    {
+      "start": 1037.28,
+      "duration": 0,
+      "text": "at the base case if it is the base case or not. If the n value is greater than 1"
+    },
+    {
+      "start": 1039.429,
+      "duration": 0,
+      "text": "or not. If the n value is greater than 1"
+    },
+    {
+      "start": 1039.439,
+      "duration": 0,
+      "text": "or not. If the n value is greater than 1 then I'll be trying to solve by starting"
+    },
+    {
+      "start": 1041.11,
+      "duration": 0,
+      "text": "then I'll be trying to solve by starting"
+    },
+    {
+      "start": 1041.12,
+      "duration": 0,
+      "text": "then I'll be trying to solve by starting with the number one which is for n= to 1"
+    },
+    {
+      "start": 1044.15,
+      "duration": 0,
+      "text": "with the number one which is for n= to 1"
+    },
+    {
+      "start": 1044.16,
+      "duration": 0,
+      "text": "with the number one which is for n= to 1 and I will be solving for all the values"
+    },
+    {
+      "start": 1045.99,
+      "duration": 0,
+      "text": "and I will be solving for all the values"
+    },
+    {
+      "start": 1046.0,
+      "duration": 0,
+      "text": "and I will be solving for all the values from i= to 2 to n. So every time I will"
+    },
+    {
+      "start": 1049.51,
+      "duration": 0,
+      "text": "from i= to 2 to n. So every time I will"
+    },
+    {
+      "start": 1049.52,
+      "duration": 0,
+      "text": "from i= to 2 to n. So every time I will be assuming the empty result string the"
+    },
+    {
+      "start": 1052.47,
+      "duration": 0,
+      "text": "be assuming the empty result string the"
+    },
+    {
+      "start": 1052.48,
+      "duration": 0,
+      "text": "be assuming the empty result string the count which is always one for the first"
+    },
+    {
+      "start": 1055.35,
+      "duration": 0,
+      "text": "count which is always one for the first"
+    },
+    {
+      "start": 1055.36,
+      "duration": 0,
+      "text": "count which is always one for the first character or the first digit and then I"
+    },
+    {
+      "start": 1057.75,
+      "duration": 0,
+      "text": "character or the first digit and then I"
+    },
+    {
+      "start": 1057.76,
+      "duration": 0,
+      "text": "character or the first digit and then I will be iterating for the rest of the"
+    },
+    {
+      "start": 1059.35,
+      "duration": 0,
+      "text": "will be iterating for the rest of the"
+    },
+    {
+      "start": 1059.36,
+      "duration": 0,
+      "text": "will be iterating for the rest of the digits. If the current digit is same as"
+    },
+    {
+      "start": 1062.63,
+      "duration": 0,
+      "text": "digits. If the current digit is same as"
+    },
+    {
+      "start": 1062.64,
+      "duration": 0,
+      "text": "digits. If the current digit is same as the next digit or you can say that the"
+    },
+    {
+      "start": 1065.59,
+      "duration": 0,
+      "text": "the next digit or you can say that the"
+    },
+    {
+      "start": 1065.6,
+      "duration": 0,
+      "text": "the next digit or you can say that the digit that we are looking at is the same"
+    },
+    {
+      "start": 1067.43,
+      "duration": 0,
+      "text": "digit that we are looking at is the same"
+    },
+    {
+      "start": 1067.44,
+      "duration": 0,
+      "text": "digit that we are looking at is the same as the previous uh previous digit that"
+    },
+    {
+      "start": 1070.15,
+      "duration": 0,
+      "text": "as the previous uh previous digit that"
+    },
+    {
+      "start": 1070.16,
+      "duration": 0,
+      "text": "as the previous uh previous digit that means the adjacent runoff items are same"
+    },
+    {
+      "start": 1072.95,
+      "duration": 0,
+      "text": "means the adjacent runoff items are same"
+    },
+    {
+      "start": 1072.96,
+      "duration": 0,
+      "text": "means the adjacent runoff items are same then we will just increment the"
+    },
+    {
+      "start": 1074.71,
+      "duration": 0,
+      "text": "then we will just increment the"
+    },
+    {
+      "start": 1074.72,
+      "duration": 0,
+      "text": "then we will just increment the frequency otherwise if the adjacent item"
+    },
+    {
+      "start": 1077.029,
+      "duration": 0,
+      "text": "frequency otherwise if the adjacent item"
+    },
+    {
+      "start": 1077.039,
+      "duration": 0,
+      "text": "frequency otherwise if the adjacent item is not the same then I will be taking"
+    },
+    {
+      "start": 1078.789,
+      "duration": 0,
+      "text": "is not the same then I will be taking"
+    },
+    {
+      "start": 1078.799,
+      "duration": 0,
+      "text": "is not the same then I will be taking the previous group and printing it as"
+    },
+    {
+      "start": 1081.029,
+      "duration": 0,
+      "text": "the previous group and printing it as"
+    },
+    {
+      "start": 1081.039,
+      "duration": 0,
+      "text": "the previous group and printing it as let's say three uh 3 * 1 that means"
+    },
+    {
+      "start": 1083.51,
+      "duration": 0,
+      "text": "let's say three uh 3 * 1 that means"
+    },
+    {
+      "start": 1083.52,
+      "duration": 0,
+      "text": "let's say three uh 3 * 1 that means count time the character count time"
+    },
+    {
+      "start": 1086.87,
+      "duration": 0,
+      "text": "count time the character count time"
+    },
+    {
+      "start": 1086.88,
+      "duration": 0,
+      "text": "count time the character count time character okay and then again reass"
+    },
+    {
+      "start": 1089.43,
+      "duration": 0,
+      "text": "character okay and then again reass"
+    },
+    {
+      "start": 1089.44,
+      "duration": 0,
+      "text": "character okay and then again reass assume this new character to be the"
+    },
+    {
+      "start": 1092.47,
+      "duration": 0,
+      "text": "assume this new character to be the"
+    },
+    {
+      "start": 1092.48,
+      "duration": 0,
+      "text": "assume this new character to be the start point of a new group and so I will"
+    },
+    {
+      "start": 1095.11,
+      "duration": 0,
+      "text": "start point of a new group and so I will"
+    },
+    {
+      "start": 1095.12,
+      "duration": 0,
+      "text": "start point of a new group and so I will be assuming the current character now as"
+    },
+    {
+      "start": 1097.59,
+      "duration": 0,
+      "text": "be assuming the current character now as"
+    },
+    {
+      "start": 1097.6,
+      "duration": 0,
+      "text": "be assuming the current character now as two and and start the frequency from one"
+    },
+    {
+      "start": 1099.669,
+      "duration": 0,
+      "text": "two and and start the frequency from one"
+    },
+    {
+      "start": 1099.679,
+      "duration": 0,
+      "text": "two and and start the frequency from one and go to the next character. Right? So"
+    },
+    {
+      "start": 1101.43,
+      "duration": 0,
+      "text": "and go to the next character. Right? So"
+    },
+    {
+      "start": 1101.44,
+      "duration": 0,
+      "text": "and go to the next character. Right? So this process was already explained and I"
+    },
+    {
+      "start": 1103.83,
+      "duration": 0,
+      "text": "this process was already explained and I"
+    },
+    {
+      "start": 1103.84,
+      "duration": 0,
+      "text": "this process was already explained and I think you will get it. This is for just"
+    },
+    {
+      "start": 1105.83,
+      "duration": 0,
+      "text": "think you will get it. This is for just"
+    },
+    {
+      "start": 1105.84,
+      "duration": 0,
+      "text": "think you will get it. This is for just adding the last group of the entire"
+    },
+    {
+      "start": 1107.59,
+      "duration": 0,
+      "text": "adding the last group of the entire"
+    },
+    {
+      "start": 1107.6,
+      "duration": 0,
+      "text": "adding the last group of the entire string and then finally return the"
+    },
+    {
+      "start": 1109.75,
+      "duration": 0,
+      "text": "string and then finally return the"
+    },
+    {
+      "start": 1109.76,
+      "duration": 0,
+      "text": "string and then finally return the number. So I think this problem is clear"
+    },
+    {
+      "start": 1112.07,
+      "duration": 0,
+      "text": "number. So I think this problem is clear"
+    },
+    {
+      "start": 1112.08,
+      "duration": 0,
+      "text": "number. So I think this problem is clear and if you still have any doubt then"
+    },
+    {
+      "start": 1113.75,
+      "duration": 0,
+      "text": "and if you still have any doubt then"
+    },
+    {
+      "start": 1113.76,
+      "duration": 0,
+      "text": "and if you still have any doubt then feel free to comment below and I'll try"
+    },
+    {
+      "start": 1115.27,
+      "duration": 0,
+      "text": "feel free to comment below and I'll try"
+    },
+    {
+      "start": 1115.28,
+      "duration": 0,
+      "text": "feel free to comment below and I'll try to help you as soon as possible. Like"
+    },
+    {
+      "start": 1116.87,
+      "duration": 0,
+      "text": "to help you as soon as possible. Like"
+    },
+    {
+      "start": 1116.88,
+      "duration": 0,
+      "text": "to help you as soon as possible. Like and share our video and subscribe to our"
+    },
+    {
+      "start": 1118.549,
+      "duration": 0,
+      "text": "and share our video and subscribe to our"
+    },
+    {
+      "start": 1118.559,
+      "duration": 0,
+      "text": "and share our video and subscribe to our channel in order to watch more of this"
+    },
+    {
+      "start": 1119.909,
+      "duration": 0,
+      "text": "channel in order to watch more of this"
+    },
+    {
+      "start": 1119.919,
+      "duration": 0,
+      "text": "channel in order to watch more of this programming videos. See you guys in the"
+    },
+    {
+      "start": 1121.19,
+      "duration": 0,
+      "text": "programming videos. See you guys in the"
+    },
+    {
+      "start": 1121.2,
+      "duration": 0,
+      "text": "programming videos. See you guys in the next video."
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:49.402782",
+  "transcript_source": "yt-dlp-auto"
+}

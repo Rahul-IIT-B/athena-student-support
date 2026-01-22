@@ -1,0 +1,4552 @@
+{
+  "video_id": "CWDQJGaN1gY",
+  "title": "Fenwick Tree or Binary Indexed Tree",
+  "uploader": "Tushar Roy - Coding Made Simple",
+  "url": "https://www.youtube.com/watch?v=CWDQJGaN1gY",
+  "duration": 1363.0,
+  "transcript": "Hello friends my name is tar and today Hello friends my name is tar and today I'm going to talk about Fen Victory or I'm going to talk about Fen Victory or I'm going to talk about Fen Victory or binary index tree before going into the binary index tree before going into the binary index tree before going into the details of what fenvi Tre is let's look details of what fenvi Tre is let's look details of what fenvi Tre is let's look at the use case which fenvi Tre is at the use case which fenvi Tre is at the use case which fenvi Tre is trying to solve so fenvi Tre is used to trying to solve so fenvi Tre is used to trying to solve so fenvi Tre is used to get prefix sum of an array for example get prefix sum of an array for example get prefix sum of an array for example if I'm given an array of seven elements if I'm given an array of seven elements if I'm given an array of seven elements from 0 to six so fic 3 will help me from 0 to six so fic 3 will help me from 0 to six so fic 3 will help me answer queries like what is a sum from 0 answer queries like what is a sum from 0 answer queries like what is a sum from 0 to 4 so the sum from 0 to 4 is 3 + 2 5 5 to 4 so the sum from 0 to 4 is 3 + 2 5 5 to 4 so the sum from 0 to 4 is 3 + 2 5 5 + 6 11 11 + 5 16 what is the sum from 0 + 6 11 11 + 5 16 what is the sum from 0 + 6 11 11 + 5 16 what is the sum from 0 to 6 so the sum from 0 to 6 is uh 16 -5 to 6 so the sum from 0 to 6 is uh 16 -5 to 6 so the sum from 0 to 6 is uh 16 -5 + + + 27 so queries like this is why I use fic 27 so queries like this is why I use fic 27 so queries like this is why I use fic tree what are the other alternate tree what are the other alternate tree what are the other alternate Solutions if we did not use Fen tree one Solutions if we did not use Fen tree one Solutions if we did not use Fen tree one solution is to keep a prefix sum based solution is to keep a prefix sum based solution is to keep a prefix sum based array so for zero it's the sum till z is array so for zero it's the sum till z is array so for zero it's the sum till z is three for one the sum till 1 is 3 + 2 5 three for one the sum till 1 is 3 + 2 5 three for one the sum till 1 is 3 + 2 5 for two the sum till 2 is 5 + 0 5 sum for two the sum till 2 is 5 + 0 5 sum for two the sum till 2 is 5 + 0 5 sum till 3 is 5 + 6 11 sum till 4 is 11 + 5 till 3 is 5 + 6 11 sum till 4 is 11 + 5 till 3 is 5 + 6 11 sum till 4 is 11 + 5 16 16 - 1 15 and 15 + 2 17 and this 16 16 - 1 15 and 15 + 2 17 and this 16 16 - 1 15 and 15 + 2 17 and this would also help me answer the same query would also help me answer the same query would also help me answer the same query what is a sum from 0 to 4 and you what is a sum from 0 to 4 and you what is a sum from 0 to 4 and you directly go here and that's 16 what is a directly go here and that's 16 what is a directly go here and that's 16 what is a sum from 0 to 6 and that's 17 but the sum from 0 to 6 and that's 17 but the sum from 0 to 6 and that's 17 but the problem with this approach is if there problem with this approach is if there problem with this approach is if there are many updates in the original array are many updates in the original array are many updates in the original array it takes for every update it takes o of it takes for every update it takes o of it takes for every update it takes o of n end time to update this uh this array n end time to update this uh this array n end time to update this uh this array so if if a array is large and if there so if if a array is large and if there so if if a array is large and if there are many updates in an array this prefix are many updates in an array this prefix are many updates in an array this prefix Su based ARR doesn't scale very well Su based ARR doesn't scale very well Su based ARR doesn't scale very well another possible alternate is to use another possible alternate is to use another possible alternate is to use segment tree if you don't know what segment tree if you don't know what segment tree if you don't know what segment Tre tree is I have another video segment Tre tree is I have another video segment Tre tree is I have another video going over the details of segment 3 and going over the details of segment 3 and going over the details of segment 3 and you can watch that video the problem you can watch that video the problem you can watch that video the problem with segment 3 is it's slightly more with segment 3 is it's slightly more with segment 3 is it's slightly more complicated it takes in worst case four complicated it takes in worst case four complicated it takes in worst case four of n space to store segment 3 for n of n space to store segment 3 for n of n space to store segment 3 for n array n ments in an array and in worst array n ments in an array and in worst array n ments in an array and in worst case it takes four of login time to case it takes four of login time to case it takes four of login time to search into a to do arrange some query search into a to do arrange some query search into a to do arrange some query in a segment tree for an array of size in a segment tree for an array of size in a segment tree for an array of size length n so this is where Fen Tre comes length n so this is where Fen Tre comes length n so this is where Fen Tre comes into the picture the space it takes to into the picture the space it takes to into the picture the space it takes to uh store fanic tree is O of n the amount uh store fanic tree is O of n the amount uh store fanic tree is O of n the amount of time it takes to search into fragment of time it takes to search into fragment of time it takes to search into fragment fanic Tre is O of login the amount of uh fanic Tre is O of login the amount of uh fanic Tre is O of login the amount of uh time it takes to update every element in time it takes to update every element in time it takes to update every element in fic 3 is or login and the amount of time fic 3 is or login and the amount of time fic 3 is or login and the amount of time it takes to create a fenic Tre for the it takes to create a fenic Tre for the it takes to create a fenic Tre for the first time is and login next let's look first time is and login next let's look first time is and login next let's look at the implementation details of fenic at the implementation details of fenic at the implementation details of fenic tre so now I'm going to create a fenic tre so now I'm going to create a fenic tre so now I'm going to create a fenic tree based on a given array so I'm given tree based on a given array so I'm given tree based on a given array so I'm given an array of 11 elements starting from an array of 11 elements starting from an array of 11 elements starting from index to 10 uh soing from index 0 to 10 index to 10 uh soing from index 0 to 10 index to 10 uh soing from index 0 to 10 so my fic tree will go from index 0 to so my fic tree will go from index 0 to so my fic tree will go from index 0 to 11 one more one more node than the 11 one more one more node than the 11 one more one more node than the actual array so let's see how how I actual array so let's see how how I actual array so let's see how how I built this tree right here so so this is built this tree right here so so this is built this tree right here so so this is a conceptual tree my actual tree will be a conceptual tree my actual tree will be a conceptual tree my actual tree will be stored in a form of array but this is stored in a form of array but this is stored in a form of array but this is easier to understand which is why I have easier to understand which is why I have easier to understand which is why I have it this way so zero is a dummy node and it this way so zero is a dummy node and it this way so zero is a dummy node and doesn't store any information and rest doesn't store any information and rest doesn't store any information and rest of the nodes 1 to 11 will store the of the nodes 1 to 11 will store the of the nodes 1 to 11 will store the prefix sum why I have the tree this way prefix sum why I have the tree this way prefix sum why I have the tree this way let's look at it why Z is parent of two let's look at it why Z is parent of two let's look at it why Z is parent of two if you look at the if you look at the if you look at the if you look at the if you look at the if you look at the binary representation of two that's 1 Z binary representation of two that's 1 Z binary representation of two that's 1 Z and if you flip the rightmost side bit and if you flip the rightmost side bit and if you flip the rightmost side bit it becomes 0 0 which is 0o which is why it becomes 0 0 which is 0o which is why it becomes 0 0 which is 0o which is why 0 is parent of two if you look at binary 0 is parent of two if you look at binary 0 is parent of two if you look at binary representation of 8 that's 1 0 0 0 if representation of 8 that's 1 0 0 0 if representation of 8 that's 1 0 0 0 if you flip the rightmost set bit it you flip the rightmost set bit it you flip the rightmost set bit it becomes 0 0 0 0 which is again zero becomes 0 0 0 0 which is again zero becomes 0 0 0 0 which is again zero which is why eight parent is also zero which is why eight parent is also zero which is why eight parent is also zero if you look at 10 binary representation if you look at 10 binary representation if you look at 10 binary representation of 10 is 1 1 0 if you flip the rightmost of 10 is 1 1 0 if you flip the rightmost of 10 is 1 1 0 if you flip the rightmost set bit it becomes 1 0 0 0 this is eight set bit it becomes 1 0 0 0 this is eight set bit it becomes 1 0 0 0 this is eight which is why uh 10 parent is 8 uh let's which is why uh 10 parent is 8 uh let's which is why uh 10 parent is 8 uh let's look at 11 1 0 1 1 if you flip the look at 11 1 0 1 1 if you flip the look at 11 1 0 1 1 if you flip the rightmost set bit it becomes 1 0 1 0 rightmost set bit it becomes 1 0 1 0 rightmost set bit it becomes 1 0 1 0 this is 10 which is why 10 11 11 parent this is 10 which is why 10 11 11 parent this is 10 which is why 10 11 11 parent is 10 so hopefully it is clear how why is 10 so hopefully it is clear how why is 10 so hopefully it is clear how why our tree looks like this to get the our tree looks like this to get the our tree looks like this to get the parent all you have to do is get the parent all you have to do is get the parent all you have to do is get the binary representation flip the rightmost binary representation flip the rightmost binary representation flip the rightmost set bit and then it gets a parent later set bit and then it gets a parent later set bit and then it gets a parent later on we will look at how you can on we will look at how you can on we will look at how you can efficiently flip the right move set bit efficiently flip the right move set bit efficiently flip the right move set bit now let's try to fill up this tree here now let's try to fill up this tree here now let's try to fill up this tree here with the perfect sum information one with the perfect sum information one with the perfect sum information one thing to notice is that every number can thing to notice is that every number can thing to notice is that every number can be represent ented as a sum of power of be represent ented as a sum of power of be represent ented as a sum of power of Twos for example Twos for example Twos for example 10 is 2 3 + 2 to 1 11 is 2 3 + 2 1 + 2 0 10 is 2 3 + 2 to 1 11 is 2 3 + 2 1 + 2 0 10 is 2 3 + 2 to 1 11 is 2 3 + 2 1 + 2 0 5 is 2 to 2 + 2 0 so F tree uses this 5 is 2 to 2 + 2 0 so F tree uses this 5 is 2 to 2 + 2 0 so F tree uses this information to store the prefix sum information to store the prefix sum information to store the prefix sum let's see how this works as I said zero let's see how this works as I said zero let's see how this works as I said zero is a dummy node so the only information is a dummy node so the only information is a dummy node so the only information it has in its node is zero let's start it has in its node is zero let's start it has in its node is zero let's start with one 1 can be represented as 0 + 2 0 with one 1 can be represented as 0 + 2 0 with one 1 can be represented as 0 + 2 0 so what I'm saying is in my original so what I'm saying is in my original so what I'm saying is in my original array starting from index zero the sum array starting from index zero the sum array starting from index zero the sum of next one element will be stored at of next one element will be stored at of next one element will be stored at one so one so one so three and I'm indicating that the range three and I'm indicating that the range three and I'm indicating that the range Z sum of range 0 comma 0 is stored at Z sum of range 0 comma 0 is stored at Z sum of range 0 comma 0 is stored at one let's look at one let's look at one let's look at two 2 can be represented as 0 + 2 to 1 two 2 can be represented as 0 + 2 to 1 two 2 can be represented as 0 + 2 to 1 so again starting from zero the sum of so again starting from zero the sum of so again starting from zero the sum of next two elements will be stored at two next two elements will be stored at two next two elements will be stored at two so 3 + 2 is so 3 + 2 is so 3 + 2 is 5 and this is 0a 1 let's look at three so in my original array starting three so in my original array starting from index 2 the sum of next one element from index 2 the sum of next one element from index 2 the sum of next one element will be stored at three so that's Min will be stored at three so that's Min will be stored at three so that's Min -1 and this is -1 and this is -1 and this is uh one uh this is 2 comma 2 4 4 is 0 + 2 to 2 so starting from 2 4 4 is 0 + 2 to 2 so starting from zero the sum of next four elements will zero the sum of next four elements will zero the sum of next four elements will be stored at four so 3 + 2 is 5 5 - 1 is be stored at four so 3 + 2 is 5 5 - 1 is be stored at four so 3 + 2 is 5 5 - 1 is 4 4 + 6 is 4 4 + 6 is 4 4 + 6 is 10 so 10 is stored at 4 and this is 10 so 10 is stored at 4 and this is 10 so 10 is stored at 4 and this is uh 0 comma 3 uh 0 comma 3 uh 0 comma 3 let's look at five 5 is 2 2 + 2 0 so let's look at five 5 is 2 2 + 2 0 so let's look at five 5 is 2 2 + 2 0 so starting from four the sum of starting starting from four the sum of starting starting from four the sum of starting from four the sum of next one element from four the sum of next one element from four the sum of next one element will be stored at five so five and this will be stored at five so five and this will be stored at five so five and this is 4 comma is 4 comma is 4 comma 4 6 6 is 2 2 + 2 1 so starting from 4 4 6 6 is 2 2 + 2 1 so starting from 4 4 6 6 is 2 2 + 2 1 so starting from 4 the sum of next two elements will be the sum of next two elements will be the sum of next two elements will be stored at six so that's N9 and this is 4 stored at six so that's N9 and this is 4 stored at six so that's N9 and this is 4 comma five let's try to fill up 7 7 is 2 2 + 2 five let's try to fill up 7 7 is 2 2 + 2 1 + 2 0 if you combine this two starting 1 + 2 0 if you combine this two starting 1 + 2 0 if you combine this two starting from 2 2 + 2 to 1 so starting from six from 2 2 + 2 to 1 so starting from six from 2 2 + 2 to 1 so starting from six the sum of next one element will be the sum of next one element will be the sum of next one element will be stored here so that's Min stored here so that's Min stored here so that's Min -3 and this is storing 6A -3 and this is storing 6A -3 and this is storing 6A 6 let's look at 8 8 is is 0 + 2 3 so 6 let's look at 8 8 is is 0 + 2 3 so 6 let's look at 8 8 is is 0 + 2 3 so starting from zero the sum of next eight starting from zero the sum of next eight starting from zero the sum of next eight elements will be stored at 8 so that's 5 elements will be stored at 8 so that's 5 elements will be stored at 8 so that's 5 5 - 1 is uh 5 - 1 is 4 4 + 6 is 10 10 + 5 - 1 is uh 5 - 1 is 4 4 + 6 is 10 10 + 5 - 1 is uh 5 - 1 is 4 4 + 6 is 10 10 + 5 is uh uh 15 15 + 4 is 19 19 - 2 is 16 5 is uh uh 15 15 + 4 is 19 19 - 2 is 16 5 is uh uh 15 15 + 4 is 19 19 - 2 is 16 and 16 + 3 is and 16 + 3 is and 16 + 3 is 19 so that's 19 and this is 0 comma 19 so that's 19 and this is 0 comma 19 so that's 19 and this is 0 comma 7 7 7 9 uh 2 to 3 + 2 0 so starting from 8 the 9 uh 2 to 3 + 2 0 so starting from 8 the 9 uh 2 to 3 + 2 0 so starting from 8 the sum of next one element will be stored sum of next one element will be stored sum of next one element will be stored here so that's 7 and we'll say 8A 8 is here so that's 7 and we'll say 8A 8 is here so that's 7 and we'll say 8A 8 is here 10 2 to 3 + 2 to 1 so starting from here 10 2 to 3 + 2 to 1 so starting from here 10 2 to 3 + 2 to 1 so starting from 8 the sum of next two elements will be 8 the sum of next two elements will be 8 the sum of next two elements will be stored here so that's stored here so that's stored here so that's 9 and that's 8 comma 9 and finally 9 and that's 8 comma 9 and finally 9 and that's 8 comma 9 and finally 11 2 3 + 2 1 + 2 0 so starting from uh 8 11 2 3 + 2 1 + 2 0 so starting from uh 8 11 2 3 + 2 1 + 2 0 so starting from uh 8 + 2 10 the sum of next one element is + 2 10 the sum of next one element is + 2 10 the sum of next one element is stored here the range is 10 comma 10 all right so hopefully you understood 10 all right so hopefully you understood how I created this tree I did not show how I created this tree I did not show how I created this tree I did not show you the efficient way of creating this you the efficient way of creating this you the efficient way of creating this tree but hopefully this gives you an tree but hopefully this gives you an tree but hopefully this gives you an idea how I filled up the nodes of this idea how I filled up the nodes of this idea how I filled up the nodes of this tree using the prefix sum so next let's tree using the prefix sum so next let's tree using the prefix sum so next let's look at how we are going to search into look at how we are going to search into look at how we are going to search into this uh into this binary index tree so this uh into this binary index tree so this uh into this binary index tree so our aim is to get the prefix sum given a our aim is to get the prefix sum given a our aim is to get the prefix sum given a range so for example give me the prefix range so for example give me the prefix range so for example give me the prefix sum from 0 to five so we want to get sum from 0 to five so we want to get sum from 0 to five so we want to get this prefix sum 0 to 5 so to get the this prefix sum 0 to 5 so to get the this prefix sum 0 to 5 so to get the prefix sum you got to start from node prefix sum you got to start from node prefix sum you got to start from node six because the end is five you start six because the end is five you start six because the end is five you start from six you go to node six you take from six you go to node six you take from six you go to node six you take that value nine so value here so nine that value nine so value here so nine that value nine so value here so nine plus you go to its parent so to go to plus you go to its parent so to go to plus you go to its parent so to go to the parent of six from four all you have the parent of six from four all you have the parent of six from four all you have to do is flip the rightmost set bit so to do is flip the rightmost set bit so to do is flip the rightmost set bit so you come here so that's you come here so that's you come here so that's 10 and then you flip the rightmost set 10 and then you flip the rightmost set 10 and then you flip the rightmost set bit and you reach zero so that doesn't bit and you reach zero so that doesn't bit and you reach zero so that doesn't add anything so 19 so 19 is the sum from add anything so 19 so 19 is the sum from add anything so 19 so 19 is the sum from 0 to 5 in my original array so let's 0 to 5 in my original array so let's 0 to 5 in my original array so let's look at another example let's try to get look at another example let's try to get look at another example let's try to get sum from 0 to 9 sum from 0 to 9 sum from 0 to 9 so 0 to 99 so since this is 9 I'll start so 0 to 99 so since this is 9 I'll start so 0 to 99 so since this is 9 I'll start from the 10th node in my f Victory so I from the 10th node in my f Victory so I from the 10th node in my f Victory so I start from 10 so the value here is start from 10 so the value here is start from 10 so the value here is 9 plus I go to its parent so that's 19 9 plus I go to its parent so that's 19 9 plus I go to its parent so that's 19 and then I go to its parent so that's and then I go to its parent so that's and then I go to its parent so that's zero so that doesn't add anything so zero so that doesn't add anything so zero so that doesn't add anything so this is this is this is 28 so the sum of 0 to 9 will be 28 why 28 so the sum of 0 to 9 will be 28 why 28 so the sum of 0 to 9 will be 28 why this works is let's see why it would this works is let's see why it would this works is let's see why it would work if we're trying to get get the sum work if we're trying to get get the sum work if we're trying to get get the sum from 0 to 9 uh you we know that this from 0 to 9 uh you we know that this from 0 to 9 uh you we know that this 10th node here is storing the range 8A 9 10th node here is storing the range 8A 9 10th node here is storing the range 8A 9 so 8A 9 of this 0 to 9 is stored at 10 so 8A 9 of this 0 to 9 is stored at 10 so 8A 9 of this 0 to 9 is stored at 10 also we know that its parent 8 is also we know that its parent 8 is also we know that its parent 8 is storing the range a sum of range 0 to 7 storing the range a sum of range 0 to 7 storing the range a sum of range 0 to 7 sum of range 0 to 7 is stored at 8 so sum of range 0 to 7 is stored at 8 so sum of range 0 to 7 is stored at 8 so the sum of range 0 to 9 is the sum of the sum of range 0 to 9 is the sum of the sum of range 0 to 9 is the sum of range 0 to 7 + 8A 9 which is 8 9 + 19 range 0 to 7 + 8A 9 which is 8 9 + 19 range 0 to 7 + 8A 9 which is 8 9 + 19 let's look at another example so I was let's look at another example so I was let's look at another example so I was trying to get the sum from 0 to trying to get the sum from 0 to trying to get the sum from 0 to 7 so I start from eth uh so I was trying 7 so I start from eth uh so I was trying 7 so I start from eth uh so I was trying to get a sum from 0 to six for to get a sum from 0 to six for to get a sum from 0 to six for example so I'll start from the seventh example so I'll start from the seventh example so I'll start from the seventh index so seven stores a sum of six 6A 6 index so seven stores a sum of six 6A 6 index so seven stores a sum of six 6A 6 so this is coming from seven so that's so this is coming from seven so that's so this is coming from seven so that's minus minus minus 3 then I go to its parent so that's six 3 then I go to its parent so that's six 3 then I go to its parent so that's six and six is storing the sum of 4A 5 so and six is storing the sum of 4A 5 so and six is storing the sum of 4A 5 so this is coming from here and this is this is coming from here and this is this is coming from here and this is nine then I go to its parent four and nine then I go to its parent four and nine then I go to its parent four and four is storing the sum of 0 to three four is storing the sum of 0 to three four is storing the sum of 0 to three and that's and that's and that's 10 so this value here is uh 10 so this value here is uh 10 so this value here is uh 16 so this is how we get the sum of 0 to 16 so this is how we get the sum of 0 to 16 so this is how we get the sum of 0 to 6 by getting the sum of 0 to 3 getting 6 by getting the sum of 0 to 3 getting 6 by getting the sum of 0 to 3 getting sum of four to 5 and getting the sum of sum of four to 5 and getting the sum of sum of four to 5 and getting the sum of six the amount of time it would take to six the amount of time it would take to six the amount of time it would take to get the prefix c will be the height of get the prefix c will be the height of get the prefix c will be the height of the binary height of this uh binary the binary height of this uh binary the binary height of this uh binary index 3 and in worst case the height of index 3 and in worst case the height of index 3 and in worst case the height of this binary index 3 will be o of log n this binary index 3 will be o of log n this binary index 3 will be o of log n so the amount of time to get the prefix so the amount of time to get the prefix so the amount of time to get the prefix sum will also be o of log n next let's sum will also be o of log n next let's sum will also be o of log n next let's look at how we are going to actually look at how we are going to actually look at how we are going to actually create how we going to actually enter create how we going to actually enter create how we going to actually enter the values in this binary index 3 in an the values in this binary index 3 in an the values in this binary index 3 in an efficient way and how we're going to efficient way and how we're going to efficient way and how we're going to update the values in this binary index 3 update the values in this binary index 3 update the values in this binary index 3 Let's quickly look at how we going to Let's quickly look at how we going to Let's quickly look at how we going to get a parent of a node so I have our get a parent of a node so I have our get a parent of a node so I have our steps right here get this two's steps right here get this two's steps right here get this two's complement of a number and it and this complement of a number and it and this complement of a number and it and this with the original number and then with the original number and then with the original number and then subtract that result from the original subtract that result from the original subtract that result from the original number let's try to get a parent of number let's try to get a parent of number let's try to get a parent of seven so binary representation of s is 1 seven so binary representation of s is 1 seven so binary representation of s is 1 1 1 two's complement of s will be 0 0 0 1 1 two's complement of s will be 0 0 0 1 1 two's complement of s will be 0 0 0 flip all the bits and then add one to it flip all the bits and then add one to it flip all the bits and then add one to it so that's two's compl so that's 0 0 1 so that's two's compl so that's 0 0 1 so that's two's compl so that's 0 0 1 then and this 0 0 1 with this one so then and this 0 0 1 with this one so then and this 0 0 1 with this one so that's 1 1 1 0 0 1 so this is uh 0 0 1 that's 1 1 1 0 0 1 so this is uh 0 0 1 that's 1 1 1 0 0 1 so this is uh 0 0 1 and then subtract this result from here and then subtract this result from here and then subtract this result from here so 1 1 1 - 0 0 1 so that's 6 which is so 1 1 1 - 0 0 1 so that's 6 which is so 1 1 1 - 0 0 1 so that's 6 which is why seven parenes 7 parent is six let's why seven parenes 7 parent is six let's why seven parenes 7 parent is six let's try another try another try another example let's try to get binary example let's try to get binary example let's try to get binary representation uh let's get try to get representation uh let's get try to get representation uh let's get try to get the parent of 10 so binary the parent of 10 so binary the parent of 10 so binary representation of 10 is 1 0 1 0 two's representation of 10 is 1 0 1 0 two's representation of 10 is 1 0 1 0 two's complement of 10 is 0 1 0 1 + 1 so this complement of 10 is 0 1 0 1 + 1 so this complement of 10 is 0 1 0 1 + 1 so this is 0 1 1 0 subtract and it and this with is 0 1 1 0 subtract and it and this with is 0 1 1 0 subtract and it and this with this so this becomes 1 0 1 0 and then 0 this so this becomes 1 0 1 0 and then 0 this so this becomes 1 0 1 0 and then 0 1 1 0 so this is 0 1 0 0 and then 1 1 0 so this is 0 1 0 0 and then 1 1 0 so this is 0 1 0 0 and then subtract this from this so 1 0 1 0 - 0 subtract this from this so 1 0 1 0 - 0 subtract this from this so 1 0 1 0 - 0 0 1 0 so this is 1 0 0 0 so that is 8 0 1 0 so this is 1 0 0 0 so that is 8 0 1 0 so this is 1 0 0 0 so that is 8 which is why 10's parent is eight to get which is why 10's parent is eight to get which is why 10's parent is eight to get the parent or you do need to do these the parent or you do need to do these the parent or you do need to do these three steps and that is an O of one three steps and that is an O of one three steps and that is an O of one operation so to get the parent is O of operation so to get the parent is O of operation so to get the parent is O of one operation next let's look at how we one operation next let's look at how we one operation next let's look at how we going to fill up this table this B going to fill up this table this B going to fill up this table this B previously in the video I showed you how previously in the video I showed you how previously in the video I showed you how I filled up this binary index 3 from the I filled up this binary index 3 from the I filled up this binary index 3 from the original array let's try to do that original array let's try to do that original array let's try to do that efficiently this time so we know that efficiently this time so we know that efficiently this time so we know that zero doesn't store any information so zero doesn't store any information so zero doesn't store any information so the only thing it has here is zero let's the only thing it has here is zero let's the only thing it has here is zero let's start from one so when I'm trying to start from one so when I'm trying to start from one so when I'm trying to fill zero I try to fill 0 + 1 so one fill zero I try to fill 0 + 1 so one fill zero I try to fill 0 + 1 so one node in my binary index 3 so I come here node in my binary index 3 so I come here node in my binary index 3 so I come here I make whatever values here we add three I make whatever values here we add three I make whatever values here we add three to it so this becomes three but updating to it so this becomes three but updating to it so this becomes three but updating this one is not enough you have to also this one is not enough you have to also this one is not enough you have to also get update all the other nodes which get update all the other nodes which get update all the other nodes which could be affected and to get those nodes could be affected and to get those nodes could be affected and to get those nodes we'll use this formula get next we'll use this formula get next we'll use this formula get next so let's start from one so one is uh so let's start from one so one is uh so let's start from one so one is uh let's the binary representation of one let's the binary representation of one let's the binary representation of one can be written as 0 0 0 0 0 0 0 1 can be written as 0 0 0 0 0 0 0 1 can be written as 0 0 0 0 0 0 0 1 assuming that we are storing one by to assuming that we are storing one by to assuming that we are storing one by to store this information so two's store this information so two's store this information so two's complement of 1 is 1 1 one one one one complement of 1 is 1 1 one one one one complement of 1 is 1 1 one one one one one and one if you add them together one and one if you add them together one and one if you add them together this becomes uh 0 0 0 0 0 0 0 1 and if this becomes uh 0 0 0 0 0 0 0 1 and if this becomes uh 0 0 0 0 0 0 0 1 and if you add this to the original number that you add this to the original number that you add this to the original number that becomes two so you go to two and and you becomes two so you go to two and and you becomes two so you go to two and and you whatever value is St at two you add this whatever value is St at two you add this whatever value is St at two you add this number to that so this becomes number to that so this becomes number to that so this becomes three then we find the next number that three then we find the next number that three then we find the next number that needs to be updated next node which needs to be updated next node which needs to be updated next node which needs to be updated so we repeat the needs to be updated so we repeat the needs to be updated so we repeat the same process again of get next so two's same process again of get next so two's same process again of get next so two's uh com two can be represented as 0 0 0 0 uh com two can be represented as 0 0 0 0 uh com two can be represented as 0 0 0 0 0 0 1 0 two's complement of this is uh 1 0 0 1 0 two's complement of this is uh 1 0 0 1 0 two's complement of this is uh 1 1 1 one one one uh zero and one and if 1 1 one one one uh zero and one and if 1 1 one one one uh zero and one and if we uh we uh we uh 0 one so 1 0 one so 1 0 one so 1 Z if we uh add it with the original Z if we uh add it with the original Z if we uh add it with the original number this becomes uh 0 0 0 0 0 1 0 so number this becomes uh 0 0 0 0 0 1 0 so number this becomes uh 0 0 0 0 0 1 0 so this is two so we add this two to the this is two so we add this two to the this is two so we add this two to the original number so we go to four and original number so we go to four and original number so we go to four and whatever number is there we add uh this whatever number is there we add uh this whatever number is there we add uh this three to that guy so that becomes three three to that guy so that becomes three three to that guy so that becomes three then we again use the same formula 4 then we again use the same formula 4 then we again use the same formula 4 four and get the next one which will be four and get the next one which will be four and get the next one which will be eight so this will also become three and eight so this will also become three and eight so this will also become three and then we go to use the same formula to then we go to use the same formula to then we go to use the same formula to get the next after eight and that will get the next after eight and that will get the next after eight and that will be greater than 11 so we stop the be greater than 11 so we stop the be greater than 11 so we stop the process so we have updated zero here the process so we have updated zero here the process so we have updated zero here the amount of time it took was O of log n if amount of time it took was O of log n if amount of time it took was O of log n if you look at if you look at how how much you look at if you look at how how much you look at if you look at how how much how many uh times how many nodes I had how many uh times how many nodes I had how many uh times how many nodes I had to update here let's start with one so to update here let's start with one so to update here let's start with one so now I go here so I'm going to update one now I go here so I'm going to update one now I go here so I'm going to update one into my or into my binary index 3 so for into my or into my binary index 3 so for into my or into my binary index 3 so for one I go to two so the value s at two is one I go to two so the value s at two is one I go to two so the value s at two is three so 2 + 3 this becomes three so 2 + 3 this becomes three so 2 + 3 this becomes 5 and then I need to update everything 5 and then I need to update everything 5 and then I need to update everything after next of two so next of two is four after next of two so next of two is four after next of two so next of two is four so this becomes so this becomes so this becomes five and next of four is eight so this five and next of four is eight so this five and next of four is eight so this also becomes five and next we are also becomes five and next we are also becomes five and next we are getting using this formula so next let's getting using this formula so next let's getting using this formula so next let's look at and after next of eight is look at and after next of eight is look at and after next of eight is greater than the length of this binary greater than the length of this binary greater than the length of this binary index 3 so we stop let's look at two so index 3 so we stop let's look at two so index 3 so we stop let's look at two so for two we go to three so this becomes for two we go to three so this becomes for two we go to three so this becomes minus1 next we'll see which is the next minus1 next we'll see which is the next minus1 next we'll see which is the next number that needs to be updated number that needs to be updated number that needs to be updated so the next of three will be binary so the next of three will be binary so the next of three will be binary representation of three is 0 0 0 0 0 0 1 representation of three is 0 0 0 0 0 0 1 representation of three is 0 0 0 0 0 0 1 1 so two's complement will be zero will 1 so two's complement will be zero will 1 so two's complement will be zero will be 1 1 1 1 1 1 0 1 if you add them it be 1 1 1 1 1 1 0 1 if you add them it be 1 1 1 1 1 1 0 1 if you add them it become 0 0 0 0 0 0 1 so this is one so become 0 0 0 0 0 0 1 so this is one so become 0 0 0 0 0 0 1 so this is one so you have to add one to the original you have to add one to the original you have to add one to the original number so three's next will be four so number so three's next will be four so number so three's next will be four so you go here and this becomes 5 - 1 4 and you go here and this becomes 5 - 1 4 and you go here and this becomes 5 - 1 4 and then Four's next is8 so this also then Four's next is8 so this also then Four's next is8 so this also becomes becomes becomes four and then eight next is uh 16 which four and then eight next is uh 16 which four and then eight next is uh 16 which is outside the range so we stop then we is outside the range so we stop then we is outside the range so we stop then we go go go to uh three so to go to three we come to uh three so to go to three we come to uh three so to go to three we come here and we update whatever is at four here and we update whatever is at four here and we update whatever is at four plus uh six so that becomes plus uh six so that becomes plus uh six so that becomes 10 so now Four's next is 8 so this also 10 so now Four's next is 8 so this also 10 so now Four's next is 8 so this also becomes 10 and eight next is 16 so we becomes 10 and eight next is 16 so we becomes 10 and eight next is 16 so we don't do anything about it don't do anything about it don't do anything about it so next let's look at uh five so we go so next let's look at uh five so we go so next let's look at uh five so we go here uh let's look at four so we go to here uh let's look at four so we go to here uh let's look at four so we go to Five we put five Five we put five Five we put five here if you apply the same formula five here if you apply the same formula five here if you apply the same formula five next will turn out to be six so this next will turn out to be six so this next will turn out to be six so this becomes becomes becomes five and then six next will turn out to five and then six next will turn out to five and then six next will turn out to be eight so this will become be eight so this will become be eight so this will become 15 and then it's next is outside the 15 and then it's next is outside the 15 and then it's next is outside the range so next let's look at uh let's range so next let's look at uh let's range so next let's look at uh let's update this five here so we start from update this five here so we start from update this five here so we start from six we put nine here then six next is uh uh six next is here then six next is uh uh six next is uh8 so this becomes of 15 + 4 so 19 and then eight next is a really big 19 and then eight next is a really big number it's 16 which is outside the number it's 16 which is outside the number it's 16 which is outside the range so let's try to update this guy range so let's try to update this guy range so let's try to update this guy here so uh so this is uh so we are up here so uh so this is uh so we are up here so uh so this is uh so we are up six so we go here and this is- six so we go here and this is- six so we go here and this is- 3 then s's next is also 8 so this 3 then s's next is also 8 so this 3 then s's next is also 8 so this becomes becomes becomes 16 19 - 3 16 and eight next is uh 16 16 19 - 3 16 and eight next is uh 16 16 19 - 3 16 and eight next is uh 16 which is outside the range then we go which is outside the range then we go which is outside the range then we go and update seven so we updating eight so and update seven so we updating eight so and update seven so we updating eight so 3 + 16 so this becomes 3 + 16 so this becomes 3 + 16 so this becomes 19 and then Eight's next is outside the 19 and then Eight's next is outside the 19 and then Eight's next is outside the range then we go to eight so we come range then we go to eight so we come range then we go to eight so we come here so this becomes seven here so this becomes seven here so this becomes seven so for when I'm dating eight I go to so for when I'm dating eight I go to so for when I'm dating eight I go to ninth node so this becomes seven Seven's ninth node so this becomes seven Seven's ninth node so this becomes seven Seven's next n9th next will turn out to be 10 so next n9th next will turn out to be 10 so next n9th next will turn out to be 10 so this also becomes seven and then 10 next this also becomes seven and then 10 next this also becomes seven and then 10 next will be outside the range of this index will be outside the range of this index will be outside the range of this index tree so then we go to uh N9 so 9 so we tree so then we go to uh N9 so 9 so we tree so then we go to uh N9 so 9 so we update here so this becomes 9 7 + 2 9 update here so this becomes 9 7 + 2 9 update here so this becomes 9 7 + 2 9 and then it's outside the range and then and then it's outside the range and then and then it's outside the range and then finally 10 we're going to update 11 so finally 10 we're going to update 11 so finally 10 we're going to update 11 so this becomes three and then the 11 next this becomes three and then the 11 next this becomes three and then the 11 next will be outside the range of this uh of will be outside the range of this uh of will be outside the range of this uh of this binary index 3 so this is how we this binary index 3 so this is how we this binary index 3 so this is how we would actually update this is how we'll would actually update this is how we'll would actually update this is how we'll actually create our binary index tree actually create our binary index tree actually create our binary index tree for the perect sum of the original array for the perect sum of the original array for the perect sum of the original array all you have to do is apply this formula all you have to do is apply this formula all you have to do is apply this formula if you're are going to update seven go if you're are going to update seven go if you're are going to update seven go to the eighth node then you put the to the eighth node then you put the to the eighth node then you put the value there add whatever is there plus value there add whatever is there plus value there add whatever is there plus this plus this value and then they get this plus this value and then they get this plus this value and then they get the next value and if that next value is the next value and if that next value is the next value and if that next value is in the range of this binary index 3 in the range of this binary index 3 in the range of this binary index 3 update that guy and then keep getting update that guy and then keep getting update that guy and then keep getting next next until we are outside the range next next until we are outside the range next next until we are outside the range of this boundary index tree so again the of this boundary index tree so again the of this boundary index tree so again the amount of time that would take is O of amount of time that would take is O of amount of time that would take is O of log n so the amount of time to create log n so the amount of time to create log n so the amount of time to create this binary index 3 if there are n this binary index 3 if there are n this binary index 3 if there are n elements will be n log of n since we are elements will be n log of n since we are elements will be n log of n since we are doing every for every operation it's doing every for every operation it's doing every for every operation it's taking o of log n time and since there taking o of log n time and since there taking o of log n time and since there are n elements the amount of time it are n elements the amount of time it are n elements the amount of time it will take to create this binary index 3 will take to create this binary index 3 will take to create this binary index 3 will be n log n finally let's look at will be n log n finally let's look at will be n log n finally let's look at how I'm going to update a value say I how I'm going to update a value say I how I'm going to update a value say I came over and I updated three so this came over and I updated three so this came over and I updated three so this three three three becomes uh so the value at three so six becomes uh so the value at three so six becomes uh so the value at three so six becomes say n so the difference between becomes say n so the difference between becomes say n so the difference between them is three so I need to update this them is three so I need to update this them is three so I need to update this three all over my uh binary index three three all over my uh binary index three three all over my uh binary index three so again I start from four so I go to so so again I start from four so I go to so so again I start from four so I go to so 3 + 1 4 so the difference here was three 3 + 1 4 so the difference here was three 3 + 1 4 so the difference here was three so I add three here so this becomes 13 so I add three here so this becomes 13 so I add three here so this becomes 13 then fource next is eight so we go here then fource next is eight so we go here then fource next is eight so we go here and then this becomes and then this becomes and then this becomes 22 and then it's next is outside the 22 and then it's next is outside the 22 and then it's next is outside the range so again the amount of time it range so again the amount of time it range so again the amount of time it took to update it every any element will took to update it every any element will took to update it every any element will be over log in let's try another number be over log in let's try another number be over log in let's try another number let's try to update four so we go to let's try to update four so we go to let's try to update four so we go to four so we go so let's try to make this four so we go so let's try to make this four so we go so let's try to make this five as six so the difference here is five as six so the difference here is five as six so the difference here is one so we go to four so we add the one so we go to four so we add the one so we go to four so we add the difference here so this becomes uh six difference here so this becomes uh six difference here so this becomes uh six and then we go to FES next which will be and then we go to FES next which will be and then we go to FES next which will be which will be six so this becomes which will be six so this becomes which will be six so this becomes 10 and then we go to Six next which is 10 and then we go to Six next which is 10 and then we go to Six next which is uh 8 so this becomes 23 and then it's uh 8 so this becomes 23 and then it's uh 8 so this becomes 23 and then it's next is outside the range of the binary next is outside the range of the binary next is outside the range of the binary index 3 so as you can see the amount of index 3 so as you can see the amount of index 3 so as you can see the amount of time it takes to update any value and time it takes to update any value and time it takes to update any value and into this binary index tree is O of log into this binary index tree is O of log into this binary index tree is O of log n so this is all I have to talk about n so this is all I have to talk about n so this is all I have to talk about the fenic tree or the binary index tree the fenic tree or the binary index tree the fenic tree or the binary index tree the link to the code will be in the the link to the code will be in the the link to the code will be in the description section of the video so you description section of the video so you description section of the video so you can just go to the link and see the code can just go to the link and see the code can just go to the link and see the code and it's exactly same as I discussed and it's exactly same as I discussed and it's exactly same as I discussed right here also you can check out my my right here also you can check out my my right here also you can check out my my GitHub link github.com Mission Piece GitHub link github.com Mission Piece GitHub link github.com Mission Piece interiew Wiki and you could also interiew Wiki and you could also interiew Wiki and you could also subscribe my YouTube channel youtube.com subscribe my YouTube channel youtube.com subscribe my YouTube channel youtube.com user user user T225 thanks for watching this video",
+  "segments": [
+    {
+      "start": 5.269,
+      "duration": 0,
+      "text": "Hello friends my name is tar and today"
+    },
+    {
+      "start": 5.279,
+      "duration": 0,
+      "text": "Hello friends my name is tar and today I'm going to talk about Fen Victory or"
+    },
+    {
+      "start": 7.23,
+      "duration": 0,
+      "text": "I'm going to talk about Fen Victory or"
+    },
+    {
+      "start": 7.24,
+      "duration": 0,
+      "text": "I'm going to talk about Fen Victory or binary index tree before going into the"
+    },
+    {
+      "start": 9.629,
+      "duration": 0,
+      "text": "binary index tree before going into the"
+    },
+    {
+      "start": 9.639,
+      "duration": 0,
+      "text": "binary index tree before going into the details of what fenvi Tre is let's look"
+    },
+    {
+      "start": 11.83,
+      "duration": 0,
+      "text": "details of what fenvi Tre is let's look"
+    },
+    {
+      "start": 11.84,
+      "duration": 0,
+      "text": "details of what fenvi Tre is let's look at the use case which fenvi Tre is"
+    },
+    {
+      "start": 13.549,
+      "duration": 0,
+      "text": "at the use case which fenvi Tre is"
+    },
+    {
+      "start": 13.559,
+      "duration": 0,
+      "text": "at the use case which fenvi Tre is trying to solve so fenvi Tre is used to"
+    },
+    {
+      "start": 15.829,
+      "duration": 0,
+      "text": "trying to solve so fenvi Tre is used to"
+    },
+    {
+      "start": 15.839,
+      "duration": 0,
+      "text": "trying to solve so fenvi Tre is used to get prefix sum of an array for example"
+    },
+    {
+      "start": 18.59,
+      "duration": 0,
+      "text": "get prefix sum of an array for example"
+    },
+    {
+      "start": 18.6,
+      "duration": 0,
+      "text": "get prefix sum of an array for example if I'm given an array of seven elements"
+    },
+    {
+      "start": 20.39,
+      "duration": 0,
+      "text": "if I'm given an array of seven elements"
+    },
+    {
+      "start": 20.4,
+      "duration": 0,
+      "text": "if I'm given an array of seven elements from 0 to six so fic 3 will help me"
+    },
+    {
+      "start": 23.39,
+      "duration": 0,
+      "text": "from 0 to six so fic 3 will help me"
+    },
+    {
+      "start": 23.4,
+      "duration": 0,
+      "text": "from 0 to six so fic 3 will help me answer queries like what is a sum from 0"
+    },
+    {
+      "start": 26.189,
+      "duration": 0,
+      "text": "answer queries like what is a sum from 0"
+    },
+    {
+      "start": 26.199,
+      "duration": 0,
+      "text": "answer queries like what is a sum from 0 to 4 so the sum from 0 to 4 is 3 + 2 5 5"
+    },
+    {
+      "start": 30.349,
+      "duration": 0,
+      "text": "to 4 so the sum from 0 to 4 is 3 + 2 5 5"
+    },
+    {
+      "start": 30.359,
+      "duration": 0,
+      "text": "to 4 so the sum from 0 to 4 is 3 + 2 5 5 + 6 11 11 + 5 16 what is the sum from 0"
+    },
+    {
+      "start": 35.069,
+      "duration": 0,
+      "text": "+ 6 11 11 + 5 16 what is the sum from 0"
+    },
+    {
+      "start": 35.079,
+      "duration": 0,
+      "text": "+ 6 11 11 + 5 16 what is the sum from 0 to 6 so the sum from 0 to 6 is uh 16 -5"
+    },
+    {
+      "start": 40.83,
+      "duration": 0,
+      "text": "to 6 so the sum from 0 to 6 is uh 16 -5"
+    },
+    {
+      "start": 40.84,
+      "duration": 0,
+      "text": "to 6 so the sum from 0 to 6 is uh 16 -5 +"
+    },
+    {
+      "start": 42.029,
+      "duration": 0,
+      "text": "+"
+    },
+    {
+      "start": 42.039,
+      "duration": 0,
+      "text": "+ 27 so queries like this is why I use fic"
+    },
+    {
+      "start": 45.95,
+      "duration": 0,
+      "text": "27 so queries like this is why I use fic"
+    },
+    {
+      "start": 45.96,
+      "duration": 0,
+      "text": "27 so queries like this is why I use fic tree what are the other alternate"
+    },
+    {
+      "start": 47.79,
+      "duration": 0,
+      "text": "tree what are the other alternate"
+    },
+    {
+      "start": 47.8,
+      "duration": 0,
+      "text": "tree what are the other alternate Solutions if we did not use Fen tree one"
+    },
+    {
+      "start": 50.229,
+      "duration": 0,
+      "text": "Solutions if we did not use Fen tree one"
+    },
+    {
+      "start": 50.239,
+      "duration": 0,
+      "text": "Solutions if we did not use Fen tree one solution is to keep a prefix sum based"
+    },
+    {
+      "start": 52.27,
+      "duration": 0,
+      "text": "solution is to keep a prefix sum based"
+    },
+    {
+      "start": 52.28,
+      "duration": 0,
+      "text": "solution is to keep a prefix sum based array so for zero it's the sum till z is"
+    },
+    {
+      "start": 55.869,
+      "duration": 0,
+      "text": "array so for zero it's the sum till z is"
+    },
+    {
+      "start": 55.879,
+      "duration": 0,
+      "text": "array so for zero it's the sum till z is three for one the sum till 1 is 3 + 2 5"
+    },
+    {
+      "start": 59.99,
+      "duration": 0,
+      "text": "three for one the sum till 1 is 3 + 2 5"
+    },
+    {
+      "start": 60.0,
+      "duration": 0,
+      "text": "three for one the sum till 1 is 3 + 2 5 for two the sum till 2 is 5 + 0 5 sum"
+    },
+    {
+      "start": 63.95,
+      "duration": 0,
+      "text": "for two the sum till 2 is 5 + 0 5 sum"
+    },
+    {
+      "start": 63.96,
+      "duration": 0,
+      "text": "for two the sum till 2 is 5 + 0 5 sum till 3 is 5 + 6 11 sum till 4 is 11 + 5"
+    },
+    {
+      "start": 68.63,
+      "duration": 0,
+      "text": "till 3 is 5 + 6 11 sum till 4 is 11 + 5"
+    },
+    {
+      "start": 68.64,
+      "duration": 0,
+      "text": "till 3 is 5 + 6 11 sum till 4 is 11 + 5 16 16 - 1 15 and 15 + 2 17 and this"
+    },
+    {
+      "start": 74.23,
+      "duration": 0,
+      "text": "16 16 - 1 15 and 15 + 2 17 and this"
+    },
+    {
+      "start": 74.24,
+      "duration": 0,
+      "text": "16 16 - 1 15 and 15 + 2 17 and this would also help me answer the same query"
+    },
+    {
+      "start": 75.95,
+      "duration": 0,
+      "text": "would also help me answer the same query"
+    },
+    {
+      "start": 75.96000000000001,
+      "duration": 0,
+      "text": "would also help me answer the same query what is a sum from 0 to 4 and you"
+    },
+    {
+      "start": 77.67,
+      "duration": 0,
+      "text": "what is a sum from 0 to 4 and you"
+    },
+    {
+      "start": 77.68,
+      "duration": 0,
+      "text": "what is a sum from 0 to 4 and you directly go here and that's 16 what is a"
+    },
+    {
+      "start": 79.51,
+      "duration": 0,
+      "text": "directly go here and that's 16 what is a"
+    },
+    {
+      "start": 79.52,
+      "duration": 0,
+      "text": "directly go here and that's 16 what is a sum from 0 to 6 and that's 17 but the"
+    },
+    {
+      "start": 82.67,
+      "duration": 0,
+      "text": "sum from 0 to 6 and that's 17 but the"
+    },
+    {
+      "start": 82.68,
+      "duration": 0,
+      "text": "sum from 0 to 6 and that's 17 but the problem with this approach is if there"
+    },
+    {
+      "start": 84.27,
+      "duration": 0,
+      "text": "problem with this approach is if there"
+    },
+    {
+      "start": 84.28,
+      "duration": 0,
+      "text": "problem with this approach is if there are many updates in the original array"
+    },
+    {
+      "start": 87.27,
+      "duration": 0,
+      "text": "are many updates in the original array"
+    },
+    {
+      "start": 87.28,
+      "duration": 0,
+      "text": "are many updates in the original array it takes for every update it takes o of"
+    },
+    {
+      "start": 89.749,
+      "duration": 0,
+      "text": "it takes for every update it takes o of"
+    },
+    {
+      "start": 89.759,
+      "duration": 0,
+      "text": "it takes for every update it takes o of n end time to update this uh this array"
+    },
+    {
+      "start": 92.87,
+      "duration": 0,
+      "text": "n end time to update this uh this array"
+    },
+    {
+      "start": 92.88,
+      "duration": 0,
+      "text": "n end time to update this uh this array so if if a array is large and if there"
+    },
+    {
+      "start": 95.03,
+      "duration": 0,
+      "text": "so if if a array is large and if there"
+    },
+    {
+      "start": 95.03999999999999,
+      "duration": 0,
+      "text": "so if if a array is large and if there are many updates in an array this prefix"
+    },
+    {
+      "start": 97.63,
+      "duration": 0,
+      "text": "are many updates in an array this prefix"
+    },
+    {
+      "start": 97.64,
+      "duration": 0,
+      "text": "are many updates in an array this prefix Su based ARR doesn't scale very well"
+    },
+    {
+      "start": 100.55,
+      "duration": 0,
+      "text": "Su based ARR doesn't scale very well"
+    },
+    {
+      "start": 100.56,
+      "duration": 0,
+      "text": "Su based ARR doesn't scale very well another possible alternate is to use"
+    },
+    {
+      "start": 102.429,
+      "duration": 0,
+      "text": "another possible alternate is to use"
+    },
+    {
+      "start": 102.439,
+      "duration": 0,
+      "text": "another possible alternate is to use segment tree if you don't know what"
+    },
+    {
+      "start": 104.149,
+      "duration": 0,
+      "text": "segment tree if you don't know what"
+    },
+    {
+      "start": 104.15899999999999,
+      "duration": 0,
+      "text": "segment tree if you don't know what segment Tre tree is I have another video"
+    },
+    {
+      "start": 107.069,
+      "duration": 0,
+      "text": "segment Tre tree is I have another video"
+    },
+    {
+      "start": 107.07900000000001,
+      "duration": 0,
+      "text": "segment Tre tree is I have another video going over the details of segment 3 and"
+    },
+    {
+      "start": 108.99000000000001,
+      "duration": 0,
+      "text": "going over the details of segment 3 and"
+    },
+    {
+      "start": 109.0,
+      "duration": 0,
+      "text": "going over the details of segment 3 and you can watch that video the problem"
+    },
+    {
+      "start": 110.789,
+      "duration": 0,
+      "text": "you can watch that video the problem"
+    },
+    {
+      "start": 110.799,
+      "duration": 0,
+      "text": "you can watch that video the problem with segment 3 is it's slightly more"
+    },
+    {
+      "start": 113.19,
+      "duration": 0,
+      "text": "with segment 3 is it's slightly more"
+    },
+    {
+      "start": 113.2,
+      "duration": 0,
+      "text": "with segment 3 is it's slightly more complicated it takes in worst case four"
+    },
+    {
+      "start": 115.749,
+      "duration": 0,
+      "text": "complicated it takes in worst case four"
+    },
+    {
+      "start": 115.759,
+      "duration": 0,
+      "text": "complicated it takes in worst case four of n space to store segment 3 for n"
+    },
+    {
+      "start": 119.10900000000001,
+      "duration": 0,
+      "text": "of n space to store segment 3 for n"
+    },
+    {
+      "start": 119.119,
+      "duration": 0,
+      "text": "of n space to store segment 3 for n array n ments in an array and in worst"
+    },
+    {
+      "start": 121.63,
+      "duration": 0,
+      "text": "array n ments in an array and in worst"
+    },
+    {
+      "start": 121.64,
+      "duration": 0,
+      "text": "array n ments in an array and in worst case it takes four of login time to"
+    },
+    {
+      "start": 124.35,
+      "duration": 0,
+      "text": "case it takes four of login time to"
+    },
+    {
+      "start": 124.36,
+      "duration": 0,
+      "text": "case it takes four of login time to search into a to do arrange some query"
+    },
+    {
+      "start": 126.99,
+      "duration": 0,
+      "text": "search into a to do arrange some query"
+    },
+    {
+      "start": 127.0,
+      "duration": 0,
+      "text": "search into a to do arrange some query in a segment tree for an array of size"
+    },
+    {
+      "start": 129.55,
+      "duration": 0,
+      "text": "in a segment tree for an array of size"
+    },
+    {
+      "start": 129.56,
+      "duration": 0,
+      "text": "in a segment tree for an array of size length n so this is where Fen Tre comes"
+    },
+    {
+      "start": 132.79,
+      "duration": 0,
+      "text": "length n so this is where Fen Tre comes"
+    },
+    {
+      "start": 132.8,
+      "duration": 0,
+      "text": "length n so this is where Fen Tre comes into the picture the space it takes to"
+    },
+    {
+      "start": 135.55,
+      "duration": 0,
+      "text": "into the picture the space it takes to"
+    },
+    {
+      "start": 135.56,
+      "duration": 0,
+      "text": "into the picture the space it takes to uh store fanic tree is O of n the amount"
+    },
+    {
+      "start": 138.50900000000001,
+      "duration": 0,
+      "text": "uh store fanic tree is O of n the amount"
+    },
+    {
+      "start": 138.519,
+      "duration": 0,
+      "text": "uh store fanic tree is O of n the amount of time it takes to search into fragment"
+    },
+    {
+      "start": 141.19,
+      "duration": 0,
+      "text": "of time it takes to search into fragment"
+    },
+    {
+      "start": 141.2,
+      "duration": 0,
+      "text": "of time it takes to search into fragment fanic Tre is O of login the amount of uh"
+    },
+    {
+      "start": 144.63,
+      "duration": 0,
+      "text": "fanic Tre is O of login the amount of uh"
+    },
+    {
+      "start": 144.64,
+      "duration": 0,
+      "text": "fanic Tre is O of login the amount of uh time it takes to update every element in"
+    },
+    {
+      "start": 146.75,
+      "duration": 0,
+      "text": "time it takes to update every element in"
+    },
+    {
+      "start": 146.76,
+      "duration": 0,
+      "text": "time it takes to update every element in fic 3 is or login and the amount of time"
+    },
+    {
+      "start": 149.99,
+      "duration": 0,
+      "text": "fic 3 is or login and the amount of time"
+    },
+    {
+      "start": 150.0,
+      "duration": 0,
+      "text": "fic 3 is or login and the amount of time it takes to create a fenic Tre for the"
+    },
+    {
+      "start": 151.71,
+      "duration": 0,
+      "text": "it takes to create a fenic Tre for the"
+    },
+    {
+      "start": 151.72,
+      "duration": 0,
+      "text": "it takes to create a fenic Tre for the first time is and login next let's look"
+    },
+    {
+      "start": 154.43,
+      "duration": 0,
+      "text": "first time is and login next let's look"
+    },
+    {
+      "start": 154.44,
+      "duration": 0,
+      "text": "first time is and login next let's look at the implementation details of fenic"
+    },
+    {
+      "start": 158.07,
+      "duration": 0,
+      "text": "at the implementation details of fenic"
+    },
+    {
+      "start": 158.07999999999998,
+      "duration": 0,
+      "text": "at the implementation details of fenic tre so now I'm going to create a fenic"
+    },
+    {
+      "start": 160.71,
+      "duration": 0,
+      "text": "tre so now I'm going to create a fenic"
+    },
+    {
+      "start": 160.72,
+      "duration": 0,
+      "text": "tre so now I'm going to create a fenic tree based on a given array so I'm given"
+    },
+    {
+      "start": 163.39,
+      "duration": 0,
+      "text": "tree based on a given array so I'm given"
+    },
+    {
+      "start": 163.4,
+      "duration": 0,
+      "text": "tree based on a given array so I'm given an array of 11 elements starting from"
+    },
+    {
+      "start": 165.47,
+      "duration": 0,
+      "text": "an array of 11 elements starting from"
+    },
+    {
+      "start": 165.48,
+      "duration": 0,
+      "text": "an array of 11 elements starting from index to 10 uh soing from index 0 to 10"
+    },
+    {
+      "start": 169.35,
+      "duration": 0,
+      "text": "index to 10 uh soing from index 0 to 10"
+    },
+    {
+      "start": 169.36,
+      "duration": 0,
+      "text": "index to 10 uh soing from index 0 to 10 so my fic tree will go from index 0 to"
+    },
+    {
+      "start": 172.39,
+      "duration": 0,
+      "text": "so my fic tree will go from index 0 to"
+    },
+    {
+      "start": 172.4,
+      "duration": 0,
+      "text": "so my fic tree will go from index 0 to 11 one more one more node than the"
+    },
+    {
+      "start": 175.39,
+      "duration": 0,
+      "text": "11 one more one more node than the"
+    },
+    {
+      "start": 175.4,
+      "duration": 0,
+      "text": "11 one more one more node than the actual array so let's see how how I"
+    },
+    {
+      "start": 178.22899999999998,
+      "duration": 0,
+      "text": "actual array so let's see how how I"
+    },
+    {
+      "start": 178.239,
+      "duration": 0,
+      "text": "actual array so let's see how how I built this tree right here so so this is"
+    },
+    {
+      "start": 180.149,
+      "duration": 0,
+      "text": "built this tree right here so so this is"
+    },
+    {
+      "start": 180.159,
+      "duration": 0,
+      "text": "built this tree right here so so this is a conceptual tree my actual tree will be"
+    },
+    {
+      "start": 182.309,
+      "duration": 0,
+      "text": "a conceptual tree my actual tree will be"
+    },
+    {
+      "start": 182.319,
+      "duration": 0,
+      "text": "a conceptual tree my actual tree will be stored in a form of array but this is"
+    },
+    {
+      "start": 184.11,
+      "duration": 0,
+      "text": "stored in a form of array but this is"
+    },
+    {
+      "start": 184.12,
+      "duration": 0,
+      "text": "stored in a form of array but this is easier to understand which is why I have"
+    },
+    {
+      "start": 185.91,
+      "duration": 0,
+      "text": "easier to understand which is why I have"
+    },
+    {
+      "start": 185.92,
+      "duration": 0,
+      "text": "easier to understand which is why I have it this way so zero is a dummy node and"
+    },
+    {
+      "start": 188.47,
+      "duration": 0,
+      "text": "it this way so zero is a dummy node and"
+    },
+    {
+      "start": 188.48,
+      "duration": 0,
+      "text": "it this way so zero is a dummy node and doesn't store any information and rest"
+    },
+    {
+      "start": 190.22899999999998,
+      "duration": 0,
+      "text": "doesn't store any information and rest"
+    },
+    {
+      "start": 190.239,
+      "duration": 0,
+      "text": "doesn't store any information and rest of the nodes 1 to 11 will store the"
+    },
+    {
+      "start": 193.149,
+      "duration": 0,
+      "text": "of the nodes 1 to 11 will store the"
+    },
+    {
+      "start": 193.159,
+      "duration": 0,
+      "text": "of the nodes 1 to 11 will store the prefix sum why I have the tree this way"
+    },
+    {
+      "start": 196.19,
+      "duration": 0,
+      "text": "prefix sum why I have the tree this way"
+    },
+    {
+      "start": 196.2,
+      "duration": 0,
+      "text": "prefix sum why I have the tree this way let's look at it why Z is parent of two"
+    },
+    {
+      "start": 198.71,
+      "duration": 0,
+      "text": "let's look at it why Z is parent of two"
+    },
+    {
+      "start": 198.72,
+      "duration": 0,
+      "text": "let's look at it why Z is parent of two if you look at the if you look at the"
+    },
+    {
+      "start": 200.82999999999998,
+      "duration": 0,
+      "text": "if you look at the if you look at the"
+    },
+    {
+      "start": 200.84,
+      "duration": 0,
+      "text": "if you look at the if you look at the binary representation of two that's 1 Z"
+    },
+    {
+      "start": 203.55,
+      "duration": 0,
+      "text": "binary representation of two that's 1 Z"
+    },
+    {
+      "start": 203.56,
+      "duration": 0,
+      "text": "binary representation of two that's 1 Z and if you flip the rightmost side bit"
+    },
+    {
+      "start": 205.27,
+      "duration": 0,
+      "text": "and if you flip the rightmost side bit"
+    },
+    {
+      "start": 205.28,
+      "duration": 0,
+      "text": "and if you flip the rightmost side bit it becomes 0 0 which is 0o which is why"
+    },
+    {
+      "start": 208.71,
+      "duration": 0,
+      "text": "it becomes 0 0 which is 0o which is why"
+    },
+    {
+      "start": 208.72,
+      "duration": 0,
+      "text": "it becomes 0 0 which is 0o which is why 0 is parent of two if you look at binary"
+    },
+    {
+      "start": 211.07,
+      "duration": 0,
+      "text": "0 is parent of two if you look at binary"
+    },
+    {
+      "start": 211.07999999999998,
+      "duration": 0,
+      "text": "0 is parent of two if you look at binary representation of 8 that's 1 0 0 0 if"
+    },
+    {
+      "start": 213.789,
+      "duration": 0,
+      "text": "representation of 8 that's 1 0 0 0 if"
+    },
+    {
+      "start": 213.799,
+      "duration": 0,
+      "text": "representation of 8 that's 1 0 0 0 if you flip the rightmost set bit it"
+    },
+    {
+      "start": 215.39,
+      "duration": 0,
+      "text": "you flip the rightmost set bit it"
+    },
+    {
+      "start": 215.4,
+      "duration": 0,
+      "text": "you flip the rightmost set bit it becomes 0 0 0 0 which is again zero"
+    },
+    {
+      "start": 218.91,
+      "duration": 0,
+      "text": "becomes 0 0 0 0 which is again zero"
+    },
+    {
+      "start": 218.92000000000002,
+      "duration": 0,
+      "text": "becomes 0 0 0 0 which is again zero which is why eight parent is also zero"
+    },
+    {
+      "start": 221.35,
+      "duration": 0,
+      "text": "which is why eight parent is also zero"
+    },
+    {
+      "start": 221.36,
+      "duration": 0,
+      "text": "which is why eight parent is also zero if you look at 10 binary representation"
+    },
+    {
+      "start": 223.22899999999998,
+      "duration": 0,
+      "text": "if you look at 10 binary representation"
+    },
+    {
+      "start": 223.239,
+      "duration": 0,
+      "text": "if you look at 10 binary representation of 10 is 1 1 0 if you flip the rightmost"
+    },
+    {
+      "start": 226.949,
+      "duration": 0,
+      "text": "of 10 is 1 1 0 if you flip the rightmost"
+    },
+    {
+      "start": 226.959,
+      "duration": 0,
+      "text": "of 10 is 1 1 0 if you flip the rightmost set bit it becomes 1 0 0 0 this is eight"
+    },
+    {
+      "start": 231.07,
+      "duration": 0,
+      "text": "set bit it becomes 1 0 0 0 this is eight"
+    },
+    {
+      "start": 231.07999999999998,
+      "duration": 0,
+      "text": "set bit it becomes 1 0 0 0 this is eight which is why uh 10 parent is 8 uh let's"
+    },
+    {
+      "start": 235.149,
+      "duration": 0,
+      "text": "which is why uh 10 parent is 8 uh let's"
+    },
+    {
+      "start": 235.159,
+      "duration": 0,
+      "text": "which is why uh 10 parent is 8 uh let's look at 11 1 0 1 1 if you flip the"
+    },
+    {
+      "start": 238.309,
+      "duration": 0,
+      "text": "look at 11 1 0 1 1 if you flip the"
+    },
+    {
+      "start": 238.31900000000002,
+      "duration": 0,
+      "text": "look at 11 1 0 1 1 if you flip the rightmost set bit it becomes 1 0 1 0"
+    },
+    {
+      "start": 241.67,
+      "duration": 0,
+      "text": "rightmost set bit it becomes 1 0 1 0"
+    },
+    {
+      "start": 241.68,
+      "duration": 0,
+      "text": "rightmost set bit it becomes 1 0 1 0 this is 10 which is why 10 11 11 parent"
+    },
+    {
+      "start": 245.75,
+      "duration": 0,
+      "text": "this is 10 which is why 10 11 11 parent"
+    },
+    {
+      "start": 245.76,
+      "duration": 0,
+      "text": "this is 10 which is why 10 11 11 parent is 10 so hopefully it is clear how why"
+    },
+    {
+      "start": 249.50900000000001,
+      "duration": 0,
+      "text": "is 10 so hopefully it is clear how why"
+    },
+    {
+      "start": 249.519,
+      "duration": 0,
+      "text": "is 10 so hopefully it is clear how why our tree looks like this to get the"
+    },
+    {
+      "start": 251.39,
+      "duration": 0,
+      "text": "our tree looks like this to get the"
+    },
+    {
+      "start": 251.4,
+      "duration": 0,
+      "text": "our tree looks like this to get the parent all you have to do is get the"
+    },
+    {
+      "start": 253.11,
+      "duration": 0,
+      "text": "parent all you have to do is get the"
+    },
+    {
+      "start": 253.12,
+      "duration": 0,
+      "text": "parent all you have to do is get the binary representation flip the rightmost"
+    },
+    {
+      "start": 255.869,
+      "duration": 0,
+      "text": "binary representation flip the rightmost"
+    },
+    {
+      "start": 255.879,
+      "duration": 0,
+      "text": "binary representation flip the rightmost set bit and then it gets a parent later"
+    },
+    {
+      "start": 258.509,
+      "duration": 0,
+      "text": "set bit and then it gets a parent later"
+    },
+    {
+      "start": 258.519,
+      "duration": 0,
+      "text": "set bit and then it gets a parent later on we will look at how you can"
+    },
+    {
+      "start": 260.15,
+      "duration": 0,
+      "text": "on we will look at how you can"
+    },
+    {
+      "start": 260.16,
+      "duration": 0,
+      "text": "on we will look at how you can efficiently flip the right move set bit"
+    },
+    {
+      "start": 262.51,
+      "duration": 0,
+      "text": "efficiently flip the right move set bit"
+    },
+    {
+      "start": 262.52,
+      "duration": 0,
+      "text": "efficiently flip the right move set bit now let's try to fill up this tree here"
+    },
+    {
+      "start": 265.15,
+      "duration": 0,
+      "text": "now let's try to fill up this tree here"
+    },
+    {
+      "start": 265.16,
+      "duration": 0,
+      "text": "now let's try to fill up this tree here with the perfect sum information one"
+    },
+    {
+      "start": 267.55,
+      "duration": 0,
+      "text": "with the perfect sum information one"
+    },
+    {
+      "start": 267.56,
+      "duration": 0,
+      "text": "with the perfect sum information one thing to notice is that every number can"
+    },
+    {
+      "start": 269.23,
+      "duration": 0,
+      "text": "thing to notice is that every number can"
+    },
+    {
+      "start": 269.24,
+      "duration": 0,
+      "text": "thing to notice is that every number can be represent ented as a sum of power of"
+    },
+    {
+      "start": 271.27,
+      "duration": 0,
+      "text": "be represent ented as a sum of power of"
+    },
+    {
+      "start": 271.28,
+      "duration": 0,
+      "text": "be represent ented as a sum of power of Twos for example"
+    },
+    {
+      "start": 273.59000000000003,
+      "duration": 0,
+      "text": "Twos for example"
+    },
+    {
+      "start": 273.6,
+      "duration": 0,
+      "text": "Twos for example 10 is 2 3 + 2 to 1 11 is 2 3 + 2 1 + 2 0"
+    },
+    {
+      "start": 284.189,
+      "duration": 0,
+      "text": "10 is 2 3 + 2 to 1 11 is 2 3 + 2 1 + 2 0"
+    },
+    {
+      "start": 284.199,
+      "duration": 0,
+      "text": "10 is 2 3 + 2 to 1 11 is 2 3 + 2 1 + 2 0 5 is 2 to 2 + 2 0 so F tree uses this"
+    },
+    {
+      "start": 290.79,
+      "duration": 0,
+      "text": "5 is 2 to 2 + 2 0 so F tree uses this"
+    },
+    {
+      "start": 290.8,
+      "duration": 0,
+      "text": "5 is 2 to 2 + 2 0 so F tree uses this information to store the prefix sum"
+    },
+    {
+      "start": 293.029,
+      "duration": 0,
+      "text": "information to store the prefix sum"
+    },
+    {
+      "start": 293.039,
+      "duration": 0,
+      "text": "information to store the prefix sum let's see how this works as I said zero"
+    },
+    {
+      "start": 296.15,
+      "duration": 0,
+      "text": "let's see how this works as I said zero"
+    },
+    {
+      "start": 296.15999999999997,
+      "duration": 0,
+      "text": "let's see how this works as I said zero is a dummy node so the only information"
+    },
+    {
+      "start": 297.71,
+      "duration": 0,
+      "text": "is a dummy node so the only information"
+    },
+    {
+      "start": 297.72,
+      "duration": 0,
+      "text": "is a dummy node so the only information it has in its node is zero let's start"
+    },
+    {
+      "start": 300.43,
+      "duration": 0,
+      "text": "it has in its node is zero let's start"
+    },
+    {
+      "start": 300.44,
+      "duration": 0,
+      "text": "it has in its node is zero let's start with one 1 can be represented as 0 + 2 0"
+    },
+    {
+      "start": 306.23,
+      "duration": 0,
+      "text": "with one 1 can be represented as 0 + 2 0"
+    },
+    {
+      "start": 306.24,
+      "duration": 0,
+      "text": "with one 1 can be represented as 0 + 2 0 so what I'm saying is in my original"
+    },
+    {
+      "start": 308.189,
+      "duration": 0,
+      "text": "so what I'm saying is in my original"
+    },
+    {
+      "start": 308.199,
+      "duration": 0,
+      "text": "so what I'm saying is in my original array starting from index zero the sum"
+    },
+    {
+      "start": 310.83,
+      "duration": 0,
+      "text": "array starting from index zero the sum"
+    },
+    {
+      "start": 310.84,
+      "duration": 0,
+      "text": "array starting from index zero the sum of next one element will be stored at"
+    },
+    {
+      "start": 313.35,
+      "duration": 0,
+      "text": "of next one element will be stored at"
+    },
+    {
+      "start": 313.36,
+      "duration": 0,
+      "text": "of next one element will be stored at one so"
+    },
+    {
+      "start": 315.35,
+      "duration": 0,
+      "text": "one so"
+    },
+    {
+      "start": 315.36,
+      "duration": 0,
+      "text": "one so three and I'm indicating that the range"
+    },
+    {
+      "start": 318.71,
+      "duration": 0,
+      "text": "three and I'm indicating that the range"
+    },
+    {
+      "start": 318.72,
+      "duration": 0,
+      "text": "three and I'm indicating that the range Z sum of range 0 comma 0 is stored at"
+    },
+    {
+      "start": 321.029,
+      "duration": 0,
+      "text": "Z sum of range 0 comma 0 is stored at"
+    },
+    {
+      "start": 321.039,
+      "duration": 0,
+      "text": "Z sum of range 0 comma 0 is stored at one let's look at"
+    },
+    {
+      "start": 324.469,
+      "duration": 0,
+      "text": "one let's look at"
+    },
+    {
+      "start": 324.479,
+      "duration": 0,
+      "text": "one let's look at two 2 can be represented as 0 + 2 to 1"
+    },
+    {
+      "start": 327.99,
+      "duration": 0,
+      "text": "two 2 can be represented as 0 + 2 to 1"
+    },
+    {
+      "start": 328.0,
+      "duration": 0,
+      "text": "two 2 can be represented as 0 + 2 to 1 so again starting from zero the sum of"
+    },
+    {
+      "start": 330.11,
+      "duration": 0,
+      "text": "so again starting from zero the sum of"
+    },
+    {
+      "start": 330.12,
+      "duration": 0,
+      "text": "so again starting from zero the sum of next two elements will be stored at two"
+    },
+    {
+      "start": 333.30899999999997,
+      "duration": 0,
+      "text": "next two elements will be stored at two"
+    },
+    {
+      "start": 333.319,
+      "duration": 0,
+      "text": "next two elements will be stored at two so 3 + 2 is"
+    },
+    {
+      "start": 334.95,
+      "duration": 0,
+      "text": "so 3 + 2 is"
+    },
+    {
+      "start": 334.96,
+      "duration": 0,
+      "text": "so 3 + 2 is 5 and this is 0a 1 let's look at"
+    },
+    {
+      "start": 345.43,
+      "duration": 0,
+      "text": "three so in my original array starting"
+    },
+    {
+      "start": 345.44,
+      "duration": 0,
+      "text": "three so in my original array starting from index 2 the sum of next one element"
+    },
+    {
+      "start": 348.51,
+      "duration": 0,
+      "text": "from index 2 the sum of next one element"
+    },
+    {
+      "start": 348.52,
+      "duration": 0,
+      "text": "from index 2 the sum of next one element will be stored at three so that's Min"
+    },
+    {
+      "start": 351.15,
+      "duration": 0,
+      "text": "will be stored at three so that's Min"
+    },
+    {
+      "start": 351.15999999999997,
+      "duration": 0,
+      "text": "will be stored at three so that's Min -1 and this is"
+    },
+    {
+      "start": 353.71,
+      "duration": 0,
+      "text": "-1 and this is"
+    },
+    {
+      "start": 353.72,
+      "duration": 0,
+      "text": "-1 and this is uh one uh this is 2 comma"
+    },
+    {
+      "start": 370.07,
+      "duration": 0,
+      "text": "2 4 4 is 0 + 2 to 2 so starting from"
+    },
+    {
+      "start": 370.08,
+      "duration": 0,
+      "text": "2 4 4 is 0 + 2 to 2 so starting from zero the sum of next four elements will"
+    },
+    {
+      "start": 373.629,
+      "duration": 0,
+      "text": "zero the sum of next four elements will"
+    },
+    {
+      "start": 373.639,
+      "duration": 0,
+      "text": "zero the sum of next four elements will be stored at four so 3 + 2 is 5 5 - 1 is"
+    },
+    {
+      "start": 378.309,
+      "duration": 0,
+      "text": "be stored at four so 3 + 2 is 5 5 - 1 is"
+    },
+    {
+      "start": 378.319,
+      "duration": 0,
+      "text": "be stored at four so 3 + 2 is 5 5 - 1 is 4 4 + 6 is"
+    },
+    {
+      "start": 380.07,
+      "duration": 0,
+      "text": "4 4 + 6 is"
+    },
+    {
+      "start": 380.08,
+      "duration": 0,
+      "text": "4 4 + 6 is 10 so 10 is stored at 4 and this is"
+    },
+    {
+      "start": 386.189,
+      "duration": 0,
+      "text": "10 so 10 is stored at 4 and this is"
+    },
+    {
+      "start": 386.199,
+      "duration": 0,
+      "text": "10 so 10 is stored at 4 and this is uh 0 comma 3"
+    },
+    {
+      "start": 390.55,
+      "duration": 0,
+      "text": "uh 0 comma 3"
+    },
+    {
+      "start": 390.56,
+      "duration": 0,
+      "text": "uh 0 comma 3 let's look at five 5 is 2 2 + 2 0 so"
+    },
+    {
+      "start": 395.51,
+      "duration": 0,
+      "text": "let's look at five 5 is 2 2 + 2 0 so"
+    },
+    {
+      "start": 395.52,
+      "duration": 0,
+      "text": "let's look at five 5 is 2 2 + 2 0 so starting from four the sum of starting"
+    },
+    {
+      "start": 398.11,
+      "duration": 0,
+      "text": "starting from four the sum of starting"
+    },
+    {
+      "start": 398.12,
+      "duration": 0,
+      "text": "starting from four the sum of starting from four the sum of next one element"
+    },
+    {
+      "start": 400.51,
+      "duration": 0,
+      "text": "from four the sum of next one element"
+    },
+    {
+      "start": 400.52,
+      "duration": 0,
+      "text": "from four the sum of next one element will be stored at five so five and this"
+    },
+    {
+      "start": 403.55,
+      "duration": 0,
+      "text": "will be stored at five so five and this"
+    },
+    {
+      "start": 403.56,
+      "duration": 0,
+      "text": "will be stored at five so five and this is 4 comma"
+    },
+    {
+      "start": 406.189,
+      "duration": 0,
+      "text": "is 4 comma"
+    },
+    {
+      "start": 406.199,
+      "duration": 0,
+      "text": "is 4 comma 4 6 6 is 2 2 + 2 1 so starting from 4"
+    },
+    {
+      "start": 414.07,
+      "duration": 0,
+      "text": "4 6 6 is 2 2 + 2 1 so starting from 4"
+    },
+    {
+      "start": 414.08,
+      "duration": 0,
+      "text": "4 6 6 is 2 2 + 2 1 so starting from 4 the sum of next two elements will be"
+    },
+    {
+      "start": 415.749,
+      "duration": 0,
+      "text": "the sum of next two elements will be"
+    },
+    {
+      "start": 415.759,
+      "duration": 0,
+      "text": "the sum of next two elements will be stored at six so that's N9 and this is 4"
+    },
+    {
+      "start": 419.15,
+      "duration": 0,
+      "text": "stored at six so that's N9 and this is 4"
+    },
+    {
+      "start": 419.15999999999997,
+      "duration": 0,
+      "text": "stored at six so that's N9 and this is 4 comma"
+    },
+    {
+      "start": 431.55,
+      "duration": 0,
+      "text": "five let's try to fill up 7 7 is 2 2 + 2"
+    },
+    {
+      "start": 431.56,
+      "duration": 0,
+      "text": "five let's try to fill up 7 7 is 2 2 + 2 1 + 2 0 if you combine this two starting"
+    },
+    {
+      "start": 436.43,
+      "duration": 0,
+      "text": "1 + 2 0 if you combine this two starting"
+    },
+    {
+      "start": 436.44,
+      "duration": 0,
+      "text": "1 + 2 0 if you combine this two starting from 2 2 + 2 to 1 so starting from six"
+    },
+    {
+      "start": 440.029,
+      "duration": 0,
+      "text": "from 2 2 + 2 to 1 so starting from six"
+    },
+    {
+      "start": 440.039,
+      "duration": 0,
+      "text": "from 2 2 + 2 to 1 so starting from six the sum of next one element will be"
+    },
+    {
+      "start": 441.749,
+      "duration": 0,
+      "text": "the sum of next one element will be"
+    },
+    {
+      "start": 441.759,
+      "duration": 0,
+      "text": "the sum of next one element will be stored here so that's Min"
+    },
+    {
+      "start": 443.749,
+      "duration": 0,
+      "text": "stored here so that's Min"
+    },
+    {
+      "start": 443.759,
+      "duration": 0,
+      "text": "stored here so that's Min -3 and this is storing 6A"
+    },
+    {
+      "start": 447.07,
+      "duration": 0,
+      "text": "-3 and this is storing 6A"
+    },
+    {
+      "start": 447.08,
+      "duration": 0,
+      "text": "-3 and this is storing 6A 6 let's look at 8 8 is is 0 + 2 3 so"
+    },
+    {
+      "start": 453.189,
+      "duration": 0,
+      "text": "6 let's look at 8 8 is is 0 + 2 3 so"
+    },
+    {
+      "start": 453.199,
+      "duration": 0,
+      "text": "6 let's look at 8 8 is is 0 + 2 3 so starting from zero the sum of next eight"
+    },
+    {
+      "start": 455.23,
+      "duration": 0,
+      "text": "starting from zero the sum of next eight"
+    },
+    {
+      "start": 455.24,
+      "duration": 0,
+      "text": "starting from zero the sum of next eight elements will be stored at 8 so that's 5"
+    },
+    {
+      "start": 457.589,
+      "duration": 0,
+      "text": "elements will be stored at 8 so that's 5"
+    },
+    {
+      "start": 457.599,
+      "duration": 0,
+      "text": "elements will be stored at 8 so that's 5 5 - 1 is uh 5 - 1 is 4 4 + 6 is 10 10 +"
+    },
+    {
+      "start": 462.189,
+      "duration": 0,
+      "text": "5 - 1 is uh 5 - 1 is 4 4 + 6 is 10 10 +"
+    },
+    {
+      "start": 462.199,
+      "duration": 0,
+      "text": "5 - 1 is uh 5 - 1 is 4 4 + 6 is 10 10 + 5 is uh uh 15 15 + 4 is 19 19 - 2 is 16"
+    },
+    {
+      "start": 467.869,
+      "duration": 0,
+      "text": "5 is uh uh 15 15 + 4 is 19 19 - 2 is 16"
+    },
+    {
+      "start": 467.879,
+      "duration": 0,
+      "text": "5 is uh uh 15 15 + 4 is 19 19 - 2 is 16 and 16 + 3 is"
+    },
+    {
+      "start": 469.51,
+      "duration": 0,
+      "text": "and 16 + 3 is"
+    },
+    {
+      "start": 469.52,
+      "duration": 0,
+      "text": "and 16 + 3 is 19 so that's 19 and this is 0 comma"
+    },
+    {
+      "start": 474.55,
+      "duration": 0,
+      "text": "19 so that's 19 and this is 0 comma"
+    },
+    {
+      "start": 474.56,
+      "duration": 0,
+      "text": "19 so that's 19 and this is 0 comma 7"
+    },
+    {
+      "start": 476.71,
+      "duration": 0,
+      "text": "7"
+    },
+    {
+      "start": 476.72,
+      "duration": 0,
+      "text": "7 9 uh 2 to 3 + 2 0 so starting from 8 the"
+    },
+    {
+      "start": 483.39,
+      "duration": 0,
+      "text": "9 uh 2 to 3 + 2 0 so starting from 8 the"
+    },
+    {
+      "start": 483.4,
+      "duration": 0,
+      "text": "9 uh 2 to 3 + 2 0 so starting from 8 the sum of next one element will be stored"
+    },
+    {
+      "start": 485.11,
+      "duration": 0,
+      "text": "sum of next one element will be stored"
+    },
+    {
+      "start": 485.12,
+      "duration": 0,
+      "text": "sum of next one element will be stored here so that's 7 and we'll say 8A 8 is"
+    },
+    {
+      "start": 488.909,
+      "duration": 0,
+      "text": "here so that's 7 and we'll say 8A 8 is"
+    },
+    {
+      "start": 488.919,
+      "duration": 0,
+      "text": "here so that's 7 and we'll say 8A 8 is here 10 2 to 3 + 2 to 1 so starting from"
+    },
+    {
+      "start": 495.029,
+      "duration": 0,
+      "text": "here 10 2 to 3 + 2 to 1 so starting from"
+    },
+    {
+      "start": 495.039,
+      "duration": 0,
+      "text": "here 10 2 to 3 + 2 to 1 so starting from 8 the sum of next two elements will be"
+    },
+    {
+      "start": 497.07,
+      "duration": 0,
+      "text": "8 the sum of next two elements will be"
+    },
+    {
+      "start": 497.08,
+      "duration": 0,
+      "text": "8 the sum of next two elements will be stored here so that's"
+    },
+    {
+      "start": 498.469,
+      "duration": 0,
+      "text": "stored here so that's"
+    },
+    {
+      "start": 498.479,
+      "duration": 0,
+      "text": "stored here so that's 9 and that's 8 comma 9 and finally"
+    },
+    {
+      "start": 503.749,
+      "duration": 0,
+      "text": "9 and that's 8 comma 9 and finally"
+    },
+    {
+      "start": 503.759,
+      "duration": 0,
+      "text": "9 and that's 8 comma 9 and finally 11 2 3 + 2 1 + 2 0 so starting from uh 8"
+    },
+    {
+      "start": 511.11,
+      "duration": 0,
+      "text": "11 2 3 + 2 1 + 2 0 so starting from uh 8"
+    },
+    {
+      "start": 511.12,
+      "duration": 0,
+      "text": "11 2 3 + 2 1 + 2 0 so starting from uh 8 + 2 10 the sum of next one element is"
+    },
+    {
+      "start": 514.07,
+      "duration": 0,
+      "text": "+ 2 10 the sum of next one element is"
+    },
+    {
+      "start": 514.08,
+      "duration": 0,
+      "text": "+ 2 10 the sum of next one element is stored here the range is 10 comma"
+    },
+    {
+      "start": 529.55,
+      "duration": 0,
+      "text": "10 all right so hopefully you understood"
+    },
+    {
+      "start": 529.56,
+      "duration": 0,
+      "text": "10 all right so hopefully you understood how I created this tree I did not show"
+    },
+    {
+      "start": 531.949,
+      "duration": 0,
+      "text": "how I created this tree I did not show"
+    },
+    {
+      "start": 531.9590000000001,
+      "duration": 0,
+      "text": "how I created this tree I did not show you the efficient way of creating this"
+    },
+    {
+      "start": 533.59,
+      "duration": 0,
+      "text": "you the efficient way of creating this"
+    },
+    {
+      "start": 533.6,
+      "duration": 0,
+      "text": "you the efficient way of creating this tree but hopefully this gives you an"
+    },
+    {
+      "start": 535.59,
+      "duration": 0,
+      "text": "tree but hopefully this gives you an"
+    },
+    {
+      "start": 535.6,
+      "duration": 0,
+      "text": "tree but hopefully this gives you an idea how I filled up the nodes of this"
+    },
+    {
+      "start": 538.509,
+      "duration": 0,
+      "text": "idea how I filled up the nodes of this"
+    },
+    {
+      "start": 538.519,
+      "duration": 0,
+      "text": "idea how I filled up the nodes of this tree using the prefix sum so next let's"
+    },
+    {
+      "start": 541.829,
+      "duration": 0,
+      "text": "tree using the prefix sum so next let's"
+    },
+    {
+      "start": 541.839,
+      "duration": 0,
+      "text": "tree using the prefix sum so next let's look at how we are going to search into"
+    },
+    {
+      "start": 543.949,
+      "duration": 0,
+      "text": "look at how we are going to search into"
+    },
+    {
+      "start": 543.959,
+      "duration": 0,
+      "text": "look at how we are going to search into this uh into this binary index tree so"
+    },
+    {
+      "start": 547.389,
+      "duration": 0,
+      "text": "this uh into this binary index tree so"
+    },
+    {
+      "start": 547.399,
+      "duration": 0,
+      "text": "this uh into this binary index tree so our aim is to get the prefix sum given a"
+    },
+    {
+      "start": 550.31,
+      "duration": 0,
+      "text": "our aim is to get the prefix sum given a"
+    },
+    {
+      "start": 550.32,
+      "duration": 0,
+      "text": "our aim is to get the prefix sum given a range so for example give me the prefix"
+    },
+    {
+      "start": 553.269,
+      "duration": 0,
+      "text": "range so for example give me the prefix"
+    },
+    {
+      "start": 553.279,
+      "duration": 0,
+      "text": "range so for example give me the prefix sum from 0 to five so we want to get"
+    },
+    {
+      "start": 557.87,
+      "duration": 0,
+      "text": "sum from 0 to five so we want to get"
+    },
+    {
+      "start": 557.88,
+      "duration": 0,
+      "text": "sum from 0 to five so we want to get this prefix sum 0 to 5 so to get the"
+    },
+    {
+      "start": 560.55,
+      "duration": 0,
+      "text": "this prefix sum 0 to 5 so to get the"
+    },
+    {
+      "start": 560.56,
+      "duration": 0,
+      "text": "this prefix sum 0 to 5 so to get the prefix sum you got to start from node"
+    },
+    {
+      "start": 563.03,
+      "duration": 0,
+      "text": "prefix sum you got to start from node"
+    },
+    {
+      "start": 563.04,
+      "duration": 0,
+      "text": "prefix sum you got to start from node six because the end is five you start"
+    },
+    {
+      "start": 565.87,
+      "duration": 0,
+      "text": "six because the end is five you start"
+    },
+    {
+      "start": 565.88,
+      "duration": 0,
+      "text": "six because the end is five you start from six you go to node six you take"
+    },
+    {
+      "start": 569.43,
+      "duration": 0,
+      "text": "from six you go to node six you take"
+    },
+    {
+      "start": 569.44,
+      "duration": 0,
+      "text": "from six you go to node six you take that value nine so value here so nine"
+    },
+    {
+      "start": 573.15,
+      "duration": 0,
+      "text": "that value nine so value here so nine"
+    },
+    {
+      "start": 573.16,
+      "duration": 0,
+      "text": "that value nine so value here so nine plus you go to its parent so to go to"
+    },
+    {
+      "start": 575.949,
+      "duration": 0,
+      "text": "plus you go to its parent so to go to"
+    },
+    {
+      "start": 575.9590000000001,
+      "duration": 0,
+      "text": "plus you go to its parent so to go to the parent of six from four all you have"
+    },
+    {
+      "start": 578.03,
+      "duration": 0,
+      "text": "the parent of six from four all you have"
+    },
+    {
+      "start": 578.04,
+      "duration": 0,
+      "text": "the parent of six from four all you have to do is flip the rightmost set bit so"
+    },
+    {
+      "start": 580.99,
+      "duration": 0,
+      "text": "to do is flip the rightmost set bit so"
+    },
+    {
+      "start": 581.0,
+      "duration": 0,
+      "text": "to do is flip the rightmost set bit so you come here so that's"
+    },
+    {
+      "start": 583.15,
+      "duration": 0,
+      "text": "you come here so that's"
+    },
+    {
+      "start": 583.16,
+      "duration": 0,
+      "text": "you come here so that's 10 and then you flip the rightmost set"
+    },
+    {
+      "start": 585.67,
+      "duration": 0,
+      "text": "10 and then you flip the rightmost set"
+    },
+    {
+      "start": 585.68,
+      "duration": 0,
+      "text": "10 and then you flip the rightmost set bit and you reach zero so that doesn't"
+    },
+    {
+      "start": 587.79,
+      "duration": 0,
+      "text": "bit and you reach zero so that doesn't"
+    },
+    {
+      "start": 587.8,
+      "duration": 0,
+      "text": "bit and you reach zero so that doesn't add anything so 19 so 19 is the sum from"
+    },
+    {
+      "start": 591.31,
+      "duration": 0,
+      "text": "add anything so 19 so 19 is the sum from"
+    },
+    {
+      "start": 591.32,
+      "duration": 0,
+      "text": "add anything so 19 so 19 is the sum from 0 to 5 in my original array so let's"
+    },
+    {
+      "start": 595.63,
+      "duration": 0,
+      "text": "0 to 5 in my original array so let's"
+    },
+    {
+      "start": 595.64,
+      "duration": 0,
+      "text": "0 to 5 in my original array so let's look at another example let's try to get"
+    },
+    {
+      "start": 597.55,
+      "duration": 0,
+      "text": "look at another example let's try to get"
+    },
+    {
+      "start": 597.56,
+      "duration": 0,
+      "text": "look at another example let's try to get sum from 0 to 9"
+    },
+    {
+      "start": 600.23,
+      "duration": 0,
+      "text": "sum from 0 to 9"
+    },
+    {
+      "start": 600.24,
+      "duration": 0,
+      "text": "sum from 0 to 9 so 0 to 99 so since this is 9 I'll start"
+    },
+    {
+      "start": 604.19,
+      "duration": 0,
+      "text": "so 0 to 99 so since this is 9 I'll start"
+    },
+    {
+      "start": 604.2,
+      "duration": 0,
+      "text": "so 0 to 99 so since this is 9 I'll start from the 10th node in my f Victory so I"
+    },
+    {
+      "start": 607.67,
+      "duration": 0,
+      "text": "from the 10th node in my f Victory so I"
+    },
+    {
+      "start": 607.68,
+      "duration": 0,
+      "text": "from the 10th node in my f Victory so I start from 10 so the value here is"
+    },
+    {
+      "start": 610.67,
+      "duration": 0,
+      "text": "start from 10 so the value here is"
+    },
+    {
+      "start": 610.68,
+      "duration": 0,
+      "text": "start from 10 so the value here is 9 plus I go to its parent so that's 19"
+    },
+    {
+      "start": 615.389,
+      "duration": 0,
+      "text": "9 plus I go to its parent so that's 19"
+    },
+    {
+      "start": 615.399,
+      "duration": 0,
+      "text": "9 plus I go to its parent so that's 19 and then I go to its parent so that's"
+    },
+    {
+      "start": 616.79,
+      "duration": 0,
+      "text": "and then I go to its parent so that's"
+    },
+    {
+      "start": 616.8,
+      "duration": 0,
+      "text": "and then I go to its parent so that's zero so that doesn't add anything so"
+    },
+    {
+      "start": 618.55,
+      "duration": 0,
+      "text": "zero so that doesn't add anything so"
+    },
+    {
+      "start": 618.56,
+      "duration": 0,
+      "text": "zero so that doesn't add anything so this is"
+    },
+    {
+      "start": 619.59,
+      "duration": 0,
+      "text": "this is"
+    },
+    {
+      "start": 619.6,
+      "duration": 0,
+      "text": "this is 28 so the sum of 0 to 9 will be 28 why"
+    },
+    {
+      "start": 625.91,
+      "duration": 0,
+      "text": "28 so the sum of 0 to 9 will be 28 why"
+    },
+    {
+      "start": 625.92,
+      "duration": 0,
+      "text": "28 so the sum of 0 to 9 will be 28 why this works is let's see why it would"
+    },
+    {
+      "start": 627.79,
+      "duration": 0,
+      "text": "this works is let's see why it would"
+    },
+    {
+      "start": 627.8,
+      "duration": 0,
+      "text": "this works is let's see why it would work if we're trying to get get the sum"
+    },
+    {
+      "start": 629.87,
+      "duration": 0,
+      "text": "work if we're trying to get get the sum"
+    },
+    {
+      "start": 629.88,
+      "duration": 0,
+      "text": "work if we're trying to get get the sum from 0 to 9 uh you we know that this"
+    },
+    {
+      "start": 633.99,
+      "duration": 0,
+      "text": "from 0 to 9 uh you we know that this"
+    },
+    {
+      "start": 634.0,
+      "duration": 0,
+      "text": "from 0 to 9 uh you we know that this 10th node here is storing the range 8A 9"
+    },
+    {
+      "start": 638.79,
+      "duration": 0,
+      "text": "10th node here is storing the range 8A 9"
+    },
+    {
+      "start": 638.8,
+      "duration": 0,
+      "text": "10th node here is storing the range 8A 9 so 8A 9 of this 0 to 9 is stored at 10"
+    },
+    {
+      "start": 642.949,
+      "duration": 0,
+      "text": "so 8A 9 of this 0 to 9 is stored at 10"
+    },
+    {
+      "start": 642.9590000000001,
+      "duration": 0,
+      "text": "so 8A 9 of this 0 to 9 is stored at 10 also we know that its parent 8 is"
+    },
+    {
+      "start": 645.47,
+      "duration": 0,
+      "text": "also we know that its parent 8 is"
+    },
+    {
+      "start": 645.48,
+      "duration": 0,
+      "text": "also we know that its parent 8 is storing the range a sum of range 0 to 7"
+    },
+    {
+      "start": 648.43,
+      "duration": 0,
+      "text": "storing the range a sum of range 0 to 7"
+    },
+    {
+      "start": 648.44,
+      "duration": 0,
+      "text": "storing the range a sum of range 0 to 7 sum of range 0 to 7 is stored at 8 so"
+    },
+    {
+      "start": 650.91,
+      "duration": 0,
+      "text": "sum of range 0 to 7 is stored at 8 so"
+    },
+    {
+      "start": 650.92,
+      "duration": 0,
+      "text": "sum of range 0 to 7 is stored at 8 so the sum of range 0 to 9 is the sum of"
+    },
+    {
+      "start": 653.269,
+      "duration": 0,
+      "text": "the sum of range 0 to 9 is the sum of"
+    },
+    {
+      "start": 653.279,
+      "duration": 0,
+      "text": "the sum of range 0 to 9 is the sum of range 0 to 7 + 8A 9 which is 8 9 + 19"
+    },
+    {
+      "start": 659.35,
+      "duration": 0,
+      "text": "range 0 to 7 + 8A 9 which is 8 9 + 19"
+    },
+    {
+      "start": 659.36,
+      "duration": 0,
+      "text": "range 0 to 7 + 8A 9 which is 8 9 + 19 let's look at another example so I was"
+    },
+    {
+      "start": 661.43,
+      "duration": 0,
+      "text": "let's look at another example so I was"
+    },
+    {
+      "start": 661.44,
+      "duration": 0,
+      "text": "let's look at another example so I was trying to get the sum from 0 to"
+    },
+    {
+      "start": 664.59,
+      "duration": 0,
+      "text": "trying to get the sum from 0 to"
+    },
+    {
+      "start": 664.6,
+      "duration": 0,
+      "text": "trying to get the sum from 0 to 7 so I start from eth uh so I was trying"
+    },
+    {
+      "start": 668.389,
+      "duration": 0,
+      "text": "7 so I start from eth uh so I was trying"
+    },
+    {
+      "start": 668.399,
+      "duration": 0,
+      "text": "7 so I start from eth uh so I was trying to get a sum from 0 to six for"
+    },
+    {
+      "start": 670.99,
+      "duration": 0,
+      "text": "to get a sum from 0 to six for"
+    },
+    {
+      "start": 671.0,
+      "duration": 0,
+      "text": "to get a sum from 0 to six for example so I'll start from the seventh"
+    },
+    {
+      "start": 673.55,
+      "duration": 0,
+      "text": "example so I'll start from the seventh"
+    },
+    {
+      "start": 673.56,
+      "duration": 0,
+      "text": "example so I'll start from the seventh index so seven stores a sum of six 6A 6"
+    },
+    {
+      "start": 677.99,
+      "duration": 0,
+      "text": "index so seven stores a sum of six 6A 6"
+    },
+    {
+      "start": 678.0,
+      "duration": 0,
+      "text": "index so seven stores a sum of six 6A 6 so this is coming from seven so that's"
+    },
+    {
+      "start": 679.91,
+      "duration": 0,
+      "text": "so this is coming from seven so that's"
+    },
+    {
+      "start": 679.92,
+      "duration": 0,
+      "text": "so this is coming from seven so that's minus"
+    },
+    {
+      "start": 681.11,
+      "duration": 0,
+      "text": "minus"
+    },
+    {
+      "start": 681.12,
+      "duration": 0,
+      "text": "minus 3 then I go to its parent so that's six"
+    },
+    {
+      "start": 685.47,
+      "duration": 0,
+      "text": "3 then I go to its parent so that's six"
+    },
+    {
+      "start": 685.48,
+      "duration": 0,
+      "text": "3 then I go to its parent so that's six and six is storing the sum of 4A 5 so"
+    },
+    {
+      "start": 688.389,
+      "duration": 0,
+      "text": "and six is storing the sum of 4A 5 so"
+    },
+    {
+      "start": 688.399,
+      "duration": 0,
+      "text": "and six is storing the sum of 4A 5 so this is coming from here and this is"
+    },
+    {
+      "start": 690.629,
+      "duration": 0,
+      "text": "this is coming from here and this is"
+    },
+    {
+      "start": 690.639,
+      "duration": 0,
+      "text": "this is coming from here and this is nine then I go to its parent four and"
+    },
+    {
+      "start": 693.949,
+      "duration": 0,
+      "text": "nine then I go to its parent four and"
+    },
+    {
+      "start": 693.9590000000001,
+      "duration": 0,
+      "text": "nine then I go to its parent four and four is storing the sum of 0 to three"
+    },
+    {
+      "start": 696.31,
+      "duration": 0,
+      "text": "four is storing the sum of 0 to three"
+    },
+    {
+      "start": 696.32,
+      "duration": 0,
+      "text": "four is storing the sum of 0 to three and that's"
+    },
+    {
+      "start": 697.389,
+      "duration": 0,
+      "text": "and that's"
+    },
+    {
+      "start": 697.399,
+      "duration": 0,
+      "text": "and that's 10 so this value here is uh"
+    },
+    {
+      "start": 701.069,
+      "duration": 0,
+      "text": "10 so this value here is uh"
+    },
+    {
+      "start": 701.079,
+      "duration": 0,
+      "text": "10 so this value here is uh 16 so this is how we get the sum of 0 to"
+    },
+    {
+      "start": 705.75,
+      "duration": 0,
+      "text": "16 so this is how we get the sum of 0 to"
+    },
+    {
+      "start": 705.76,
+      "duration": 0,
+      "text": "16 so this is how we get the sum of 0 to 6 by getting the sum of 0 to 3 getting"
+    },
+    {
+      "start": 708.55,
+      "duration": 0,
+      "text": "6 by getting the sum of 0 to 3 getting"
+    },
+    {
+      "start": 708.56,
+      "duration": 0,
+      "text": "6 by getting the sum of 0 to 3 getting sum of four to 5 and getting the sum of"
+    },
+    {
+      "start": 710.829,
+      "duration": 0,
+      "text": "sum of four to 5 and getting the sum of"
+    },
+    {
+      "start": 710.8389999999999,
+      "duration": 0,
+      "text": "sum of four to 5 and getting the sum of six the amount of time it would take to"
+    },
+    {
+      "start": 713.35,
+      "duration": 0,
+      "text": "six the amount of time it would take to"
+    },
+    {
+      "start": 713.36,
+      "duration": 0,
+      "text": "six the amount of time it would take to get the prefix c will be the height of"
+    },
+    {
+      "start": 715.15,
+      "duration": 0,
+      "text": "get the prefix c will be the height of"
+    },
+    {
+      "start": 715.16,
+      "duration": 0,
+      "text": "get the prefix c will be the height of the binary height of this uh binary"
+    },
+    {
+      "start": 717.87,
+      "duration": 0,
+      "text": "the binary height of this uh binary"
+    },
+    {
+      "start": 717.88,
+      "duration": 0,
+      "text": "the binary height of this uh binary index 3 and in worst case the height of"
+    },
+    {
+      "start": 719.629,
+      "duration": 0,
+      "text": "index 3 and in worst case the height of"
+    },
+    {
+      "start": 719.639,
+      "duration": 0,
+      "text": "index 3 and in worst case the height of this binary index 3 will be o of log n"
+    },
+    {
+      "start": 722.069,
+      "duration": 0,
+      "text": "this binary index 3 will be o of log n"
+    },
+    {
+      "start": 722.079,
+      "duration": 0,
+      "text": "this binary index 3 will be o of log n so the amount of time to get the prefix"
+    },
+    {
+      "start": 723.79,
+      "duration": 0,
+      "text": "so the amount of time to get the prefix"
+    },
+    {
+      "start": 723.8,
+      "duration": 0,
+      "text": "so the amount of time to get the prefix sum will also be o of log n next let's"
+    },
+    {
+      "start": 726.55,
+      "duration": 0,
+      "text": "sum will also be o of log n next let's"
+    },
+    {
+      "start": 726.56,
+      "duration": 0,
+      "text": "sum will also be o of log n next let's look at how we are going to actually"
+    },
+    {
+      "start": 728.069,
+      "duration": 0,
+      "text": "look at how we are going to actually"
+    },
+    {
+      "start": 728.079,
+      "duration": 0,
+      "text": "look at how we are going to actually create how we going to actually enter"
+    },
+    {
+      "start": 730.19,
+      "duration": 0,
+      "text": "create how we going to actually enter"
+    },
+    {
+      "start": 730.2,
+      "duration": 0,
+      "text": "create how we going to actually enter the values in this binary index 3 in an"
+    },
+    {
+      "start": 732.55,
+      "duration": 0,
+      "text": "the values in this binary index 3 in an"
+    },
+    {
+      "start": 732.56,
+      "duration": 0,
+      "text": "the values in this binary index 3 in an efficient way and how we're going to"
+    },
+    {
+      "start": 734.069,
+      "duration": 0,
+      "text": "efficient way and how we're going to"
+    },
+    {
+      "start": 734.079,
+      "duration": 0,
+      "text": "efficient way and how we're going to update the values in this binary index 3"
+    },
+    {
+      "start": 737.069,
+      "duration": 0,
+      "text": "update the values in this binary index 3"
+    },
+    {
+      "start": 737.079,
+      "duration": 0,
+      "text": "update the values in this binary index 3 Let's quickly look at how we going to"
+    },
+    {
+      "start": 738.389,
+      "duration": 0,
+      "text": "Let's quickly look at how we going to"
+    },
+    {
+      "start": 738.399,
+      "duration": 0,
+      "text": "Let's quickly look at how we going to get a parent of a node so I have our"
+    },
+    {
+      "start": 740.389,
+      "duration": 0,
+      "text": "get a parent of a node so I have our"
+    },
+    {
+      "start": 740.399,
+      "duration": 0,
+      "text": "get a parent of a node so I have our steps right here get this two's"
+    },
+    {
+      "start": 741.829,
+      "duration": 0,
+      "text": "steps right here get this two's"
+    },
+    {
+      "start": 741.8389999999999,
+      "duration": 0,
+      "text": "steps right here get this two's complement of a number and it and this"
+    },
+    {
+      "start": 744.35,
+      "duration": 0,
+      "text": "complement of a number and it and this"
+    },
+    {
+      "start": 744.36,
+      "duration": 0,
+      "text": "complement of a number and it and this with the original number and then"
+    },
+    {
+      "start": 746.11,
+      "duration": 0,
+      "text": "with the original number and then"
+    },
+    {
+      "start": 746.12,
+      "duration": 0,
+      "text": "with the original number and then subtract that result from the original"
+    },
+    {
+      "start": 747.71,
+      "duration": 0,
+      "text": "subtract that result from the original"
+    },
+    {
+      "start": 747.72,
+      "duration": 0,
+      "text": "subtract that result from the original number let's try to get a parent of"
+    },
+    {
+      "start": 749.79,
+      "duration": 0,
+      "text": "number let's try to get a parent of"
+    },
+    {
+      "start": 749.8,
+      "duration": 0,
+      "text": "number let's try to get a parent of seven so binary representation of s is 1"
+    },
+    {
+      "start": 752.189,
+      "duration": 0,
+      "text": "seven so binary representation of s is 1"
+    },
+    {
+      "start": 752.199,
+      "duration": 0,
+      "text": "seven so binary representation of s is 1 1 1 two's complement of s will be 0 0 0"
+    },
+    {
+      "start": 757.189,
+      "duration": 0,
+      "text": "1 1 two's complement of s will be 0 0 0"
+    },
+    {
+      "start": 757.199,
+      "duration": 0,
+      "text": "1 1 two's complement of s will be 0 0 0 flip all the bits and then add one to it"
+    },
+    {
+      "start": 759.069,
+      "duration": 0,
+      "text": "flip all the bits and then add one to it"
+    },
+    {
+      "start": 759.079,
+      "duration": 0,
+      "text": "flip all the bits and then add one to it so that's two's compl so that's 0 0 1"
+    },
+    {
+      "start": 762.03,
+      "duration": 0,
+      "text": "so that's two's compl so that's 0 0 1"
+    },
+    {
+      "start": 762.04,
+      "duration": 0,
+      "text": "so that's two's compl so that's 0 0 1 then and this 0 0 1 with this one so"
+    },
+    {
+      "start": 765.43,
+      "duration": 0,
+      "text": "then and this 0 0 1 with this one so"
+    },
+    {
+      "start": 765.44,
+      "duration": 0,
+      "text": "then and this 0 0 1 with this one so that's 1 1 1 0 0 1 so this is uh 0 0 1"
+    },
+    {
+      "start": 771.03,
+      "duration": 0,
+      "text": "that's 1 1 1 0 0 1 so this is uh 0 0 1"
+    },
+    {
+      "start": 771.04,
+      "duration": 0,
+      "text": "that's 1 1 1 0 0 1 so this is uh 0 0 1 and then subtract this result from here"
+    },
+    {
+      "start": 772.91,
+      "duration": 0,
+      "text": "and then subtract this result from here"
+    },
+    {
+      "start": 772.92,
+      "duration": 0,
+      "text": "and then subtract this result from here so 1 1 1 - 0 0 1 so that's 6 which is"
+    },
+    {
+      "start": 777.71,
+      "duration": 0,
+      "text": "so 1 1 1 - 0 0 1 so that's 6 which is"
+    },
+    {
+      "start": 777.72,
+      "duration": 0,
+      "text": "so 1 1 1 - 0 0 1 so that's 6 which is why seven parenes 7 parent is six let's"
+    },
+    {
+      "start": 781.03,
+      "duration": 0,
+      "text": "why seven parenes 7 parent is six let's"
+    },
+    {
+      "start": 781.04,
+      "duration": 0,
+      "text": "why seven parenes 7 parent is six let's try another"
+    },
+    {
+      "start": 782.75,
+      "duration": 0,
+      "text": "try another"
+    },
+    {
+      "start": 782.76,
+      "duration": 0,
+      "text": "try another example let's try to get binary"
+    },
+    {
+      "start": 785.23,
+      "duration": 0,
+      "text": "example let's try to get binary"
+    },
+    {
+      "start": 785.24,
+      "duration": 0,
+      "text": "example let's try to get binary representation uh let's get try to get"
+    },
+    {
+      "start": 786.99,
+      "duration": 0,
+      "text": "representation uh let's get try to get"
+    },
+    {
+      "start": 787.0,
+      "duration": 0,
+      "text": "representation uh let's get try to get the parent of 10 so binary"
+    },
+    {
+      "start": 788.91,
+      "duration": 0,
+      "text": "the parent of 10 so binary"
+    },
+    {
+      "start": 788.92,
+      "duration": 0,
+      "text": "the parent of 10 so binary representation of 10 is 1 0 1 0 two's"
+    },
+    {
+      "start": 792.47,
+      "duration": 0,
+      "text": "representation of 10 is 1 0 1 0 two's"
+    },
+    {
+      "start": 792.48,
+      "duration": 0,
+      "text": "representation of 10 is 1 0 1 0 two's complement of 10 is 0 1 0 1 + 1 so this"
+    },
+    {
+      "start": 796.75,
+      "duration": 0,
+      "text": "complement of 10 is 0 1 0 1 + 1 so this"
+    },
+    {
+      "start": 796.76,
+      "duration": 0,
+      "text": "complement of 10 is 0 1 0 1 + 1 so this is 0 1 1 0 subtract and it and this with"
+    },
+    {
+      "start": 802.91,
+      "duration": 0,
+      "text": "is 0 1 1 0 subtract and it and this with"
+    },
+    {
+      "start": 802.92,
+      "duration": 0,
+      "text": "is 0 1 1 0 subtract and it and this with this so this becomes 1 0 1 0 and then 0"
+    },
+    {
+      "start": 806.629,
+      "duration": 0,
+      "text": "this so this becomes 1 0 1 0 and then 0"
+    },
+    {
+      "start": 806.639,
+      "duration": 0,
+      "text": "this so this becomes 1 0 1 0 and then 0 1 1 0 so this is 0 1 0 0 and then"
+    },
+    {
+      "start": 810.43,
+      "duration": 0,
+      "text": "1 1 0 so this is 0 1 0 0 and then"
+    },
+    {
+      "start": 810.44,
+      "duration": 0,
+      "text": "1 1 0 so this is 0 1 0 0 and then subtract this from this so 1 0 1 0 - 0"
+    },
+    {
+      "start": 814.99,
+      "duration": 0,
+      "text": "subtract this from this so 1 0 1 0 - 0"
+    },
+    {
+      "start": 815.0,
+      "duration": 0,
+      "text": "subtract this from this so 1 0 1 0 - 0 0 1 0 so this is 1 0 0 0 so that is 8"
+    },
+    {
+      "start": 820.509,
+      "duration": 0,
+      "text": "0 1 0 so this is 1 0 0 0 so that is 8"
+    },
+    {
+      "start": 820.519,
+      "duration": 0,
+      "text": "0 1 0 so this is 1 0 0 0 so that is 8 which is why 10's parent is eight to get"
+    },
+    {
+      "start": 823.67,
+      "duration": 0,
+      "text": "which is why 10's parent is eight to get"
+    },
+    {
+      "start": 823.68,
+      "duration": 0,
+      "text": "which is why 10's parent is eight to get the parent or you do need to do these"
+    },
+    {
+      "start": 826.11,
+      "duration": 0,
+      "text": "the parent or you do need to do these"
+    },
+    {
+      "start": 826.12,
+      "duration": 0,
+      "text": "the parent or you do need to do these three steps and that is an O of one"
+    },
+    {
+      "start": 827.91,
+      "duration": 0,
+      "text": "three steps and that is an O of one"
+    },
+    {
+      "start": 827.92,
+      "duration": 0,
+      "text": "three steps and that is an O of one operation so to get the parent is O of"
+    },
+    {
+      "start": 830.59,
+      "duration": 0,
+      "text": "operation so to get the parent is O of"
+    },
+    {
+      "start": 830.6,
+      "duration": 0,
+      "text": "operation so to get the parent is O of one operation next let's look at how we"
+    },
+    {
+      "start": 832.949,
+      "duration": 0,
+      "text": "one operation next let's look at how we"
+    },
+    {
+      "start": 832.9590000000001,
+      "duration": 0,
+      "text": "one operation next let's look at how we going to fill up this table this B"
+    },
+    {
+      "start": 835.269,
+      "duration": 0,
+      "text": "going to fill up this table this B"
+    },
+    {
+      "start": 835.279,
+      "duration": 0,
+      "text": "going to fill up this table this B previously in the video I showed you how"
+    },
+    {
+      "start": 837.11,
+      "duration": 0,
+      "text": "previously in the video I showed you how"
+    },
+    {
+      "start": 837.12,
+      "duration": 0,
+      "text": "previously in the video I showed you how I filled up this binary index 3 from the"
+    },
+    {
+      "start": 839.47,
+      "duration": 0,
+      "text": "I filled up this binary index 3 from the"
+    },
+    {
+      "start": 839.48,
+      "duration": 0,
+      "text": "I filled up this binary index 3 from the original array let's try to do that"
+    },
+    {
+      "start": 841.47,
+      "duration": 0,
+      "text": "original array let's try to do that"
+    },
+    {
+      "start": 841.48,
+      "duration": 0,
+      "text": "original array let's try to do that efficiently this time so we know that"
+    },
+    {
+      "start": 843.99,
+      "duration": 0,
+      "text": "efficiently this time so we know that"
+    },
+    {
+      "start": 844.0,
+      "duration": 0,
+      "text": "efficiently this time so we know that zero doesn't store any information so"
+    },
+    {
+      "start": 845.55,
+      "duration": 0,
+      "text": "zero doesn't store any information so"
+    },
+    {
+      "start": 845.56,
+      "duration": 0,
+      "text": "zero doesn't store any information so the only thing it has here is zero let's"
+    },
+    {
+      "start": 847.55,
+      "duration": 0,
+      "text": "the only thing it has here is zero let's"
+    },
+    {
+      "start": 847.56,
+      "duration": 0,
+      "text": "the only thing it has here is zero let's start from one so when I'm trying to"
+    },
+    {
+      "start": 849.87,
+      "duration": 0,
+      "text": "start from one so when I'm trying to"
+    },
+    {
+      "start": 849.88,
+      "duration": 0,
+      "text": "start from one so when I'm trying to fill zero I try to fill 0 + 1 so one"
+    },
+    {
+      "start": 853.23,
+      "duration": 0,
+      "text": "fill zero I try to fill 0 + 1 so one"
+    },
+    {
+      "start": 853.24,
+      "duration": 0,
+      "text": "fill zero I try to fill 0 + 1 so one node in my binary index 3 so I come here"
+    },
+    {
+      "start": 856.79,
+      "duration": 0,
+      "text": "node in my binary index 3 so I come here"
+    },
+    {
+      "start": 856.8,
+      "duration": 0,
+      "text": "node in my binary index 3 so I come here I make whatever values here we add three"
+    },
+    {
+      "start": 859.31,
+      "duration": 0,
+      "text": "I make whatever values here we add three"
+    },
+    {
+      "start": 859.32,
+      "duration": 0,
+      "text": "I make whatever values here we add three to it so this becomes three but updating"
+    },
+    {
+      "start": 861.87,
+      "duration": 0,
+      "text": "to it so this becomes three but updating"
+    },
+    {
+      "start": 861.88,
+      "duration": 0,
+      "text": "to it so this becomes three but updating this one is not enough you have to also"
+    },
+    {
+      "start": 863.67,
+      "duration": 0,
+      "text": "this one is not enough you have to also"
+    },
+    {
+      "start": 863.68,
+      "duration": 0,
+      "text": "this one is not enough you have to also get update all the other nodes which"
+    },
+    {
+      "start": 865.23,
+      "duration": 0,
+      "text": "get update all the other nodes which"
+    },
+    {
+      "start": 865.24,
+      "duration": 0,
+      "text": "get update all the other nodes which could be affected and to get those nodes"
+    },
+    {
+      "start": 867.35,
+      "duration": 0,
+      "text": "could be affected and to get those nodes"
+    },
+    {
+      "start": 867.36,
+      "duration": 0,
+      "text": "could be affected and to get those nodes we'll use this formula get next"
+    },
+    {
+      "start": 869.59,
+      "duration": 0,
+      "text": "we'll use this formula get next"
+    },
+    {
+      "start": 869.6,
+      "duration": 0,
+      "text": "we'll use this formula get next so let's start from one so one is uh"
+    },
+    {
+      "start": 872.389,
+      "duration": 0,
+      "text": "so let's start from one so one is uh"
+    },
+    {
+      "start": 872.399,
+      "duration": 0,
+      "text": "so let's start from one so one is uh let's the binary representation of one"
+    },
+    {
+      "start": 874.11,
+      "duration": 0,
+      "text": "let's the binary representation of one"
+    },
+    {
+      "start": 874.12,
+      "duration": 0,
+      "text": "let's the binary representation of one can be written as 0 0 0 0 0 0 0 1"
+    },
+    {
+      "start": 878.629,
+      "duration": 0,
+      "text": "can be written as 0 0 0 0 0 0 0 1"
+    },
+    {
+      "start": 878.639,
+      "duration": 0,
+      "text": "can be written as 0 0 0 0 0 0 0 1 assuming that we are storing one by to"
+    },
+    {
+      "start": 880.949,
+      "duration": 0,
+      "text": "assuming that we are storing one by to"
+    },
+    {
+      "start": 880.9590000000001,
+      "duration": 0,
+      "text": "assuming that we are storing one by to store this information so two's"
+    },
+    {
+      "start": 882.91,
+      "duration": 0,
+      "text": "store this information so two's"
+    },
+    {
+      "start": 882.92,
+      "duration": 0,
+      "text": "store this information so two's complement of 1 is 1 1 one one one one"
+    },
+    {
+      "start": 886.59,
+      "duration": 0,
+      "text": "complement of 1 is 1 1 one one one one"
+    },
+    {
+      "start": 886.6,
+      "duration": 0,
+      "text": "complement of 1 is 1 1 one one one one one and one if you add them together"
+    },
+    {
+      "start": 889.91,
+      "duration": 0,
+      "text": "one and one if you add them together"
+    },
+    {
+      "start": 889.92,
+      "duration": 0,
+      "text": "one and one if you add them together this becomes uh 0 0 0 0 0 0 0 1 and if"
+    },
+    {
+      "start": 894.67,
+      "duration": 0,
+      "text": "this becomes uh 0 0 0 0 0 0 0 1 and if"
+    },
+    {
+      "start": 894.68,
+      "duration": 0,
+      "text": "this becomes uh 0 0 0 0 0 0 0 1 and if you add this to the original number that"
+    },
+    {
+      "start": 896.31,
+      "duration": 0,
+      "text": "you add this to the original number that"
+    },
+    {
+      "start": 896.32,
+      "duration": 0,
+      "text": "you add this to the original number that becomes two so you go to two and and you"
+    },
+    {
+      "start": 899.35,
+      "duration": 0,
+      "text": "becomes two so you go to two and and you"
+    },
+    {
+      "start": 899.36,
+      "duration": 0,
+      "text": "becomes two so you go to two and and you whatever value is St at two you add this"
+    },
+    {
+      "start": 901.87,
+      "duration": 0,
+      "text": "whatever value is St at two you add this"
+    },
+    {
+      "start": 901.88,
+      "duration": 0,
+      "text": "whatever value is St at two you add this number to that so this becomes"
+    },
+    {
+      "start": 904.71,
+      "duration": 0,
+      "text": "number to that so this becomes"
+    },
+    {
+      "start": 904.72,
+      "duration": 0,
+      "text": "number to that so this becomes three then we find the next number that"
+    },
+    {
+      "start": 907.43,
+      "duration": 0,
+      "text": "three then we find the next number that"
+    },
+    {
+      "start": 907.44,
+      "duration": 0,
+      "text": "three then we find the next number that needs to be updated next node which"
+    },
+    {
+      "start": 908.829,
+      "duration": 0,
+      "text": "needs to be updated next node which"
+    },
+    {
+      "start": 908.839,
+      "duration": 0,
+      "text": "needs to be updated next node which needs to be updated so we repeat the"
+    },
+    {
+      "start": 910.99,
+      "duration": 0,
+      "text": "needs to be updated so we repeat the"
+    },
+    {
+      "start": 911.0,
+      "duration": 0,
+      "text": "needs to be updated so we repeat the same process again of get next so two's"
+    },
+    {
+      "start": 914.269,
+      "duration": 0,
+      "text": "same process again of get next so two's"
+    },
+    {
+      "start": 914.279,
+      "duration": 0,
+      "text": "same process again of get next so two's uh com two can be represented as 0 0 0 0"
+    },
+    {
+      "start": 917.87,
+      "duration": 0,
+      "text": "uh com two can be represented as 0 0 0 0"
+    },
+    {
+      "start": 917.88,
+      "duration": 0,
+      "text": "uh com two can be represented as 0 0 0 0 0 0 1 0 two's complement of this is uh 1"
+    },
+    {
+      "start": 922.43,
+      "duration": 0,
+      "text": "0 0 1 0 two's complement of this is uh 1"
+    },
+    {
+      "start": 922.44,
+      "duration": 0,
+      "text": "0 0 1 0 two's complement of this is uh 1 1 1 one one one uh zero and one and if"
+    },
+    {
+      "start": 927.949,
+      "duration": 0,
+      "text": "1 1 one one one uh zero and one and if"
+    },
+    {
+      "start": 927.959,
+      "duration": 0,
+      "text": "1 1 one one one uh zero and one and if we uh"
+    },
+    {
+      "start": 930.11,
+      "duration": 0,
+      "text": "we uh"
+    },
+    {
+      "start": 930.12,
+      "duration": 0,
+      "text": "we uh 0 one so 1"
+    },
+    {
+      "start": 932.15,
+      "duration": 0,
+      "text": "0 one so 1"
+    },
+    {
+      "start": 932.16,
+      "duration": 0,
+      "text": "0 one so 1 Z if we uh add it with the original"
+    },
+    {
+      "start": 935.43,
+      "duration": 0,
+      "text": "Z if we uh add it with the original"
+    },
+    {
+      "start": 935.44,
+      "duration": 0,
+      "text": "Z if we uh add it with the original number this becomes uh 0 0 0 0 0 1 0 so"
+    },
+    {
+      "start": 940.47,
+      "duration": 0,
+      "text": "number this becomes uh 0 0 0 0 0 1 0 so"
+    },
+    {
+      "start": 940.48,
+      "duration": 0,
+      "text": "number this becomes uh 0 0 0 0 0 1 0 so this is two so we add this two to the"
+    },
+    {
+      "start": 943.189,
+      "duration": 0,
+      "text": "this is two so we add this two to the"
+    },
+    {
+      "start": 943.199,
+      "duration": 0,
+      "text": "this is two so we add this two to the original number so we go to four and"
+    },
+    {
+      "start": 945.43,
+      "duration": 0,
+      "text": "original number so we go to four and"
+    },
+    {
+      "start": 945.44,
+      "duration": 0,
+      "text": "original number so we go to four and whatever number is there we add uh this"
+    },
+    {
+      "start": 947.55,
+      "duration": 0,
+      "text": "whatever number is there we add uh this"
+    },
+    {
+      "start": 947.56,
+      "duration": 0,
+      "text": "whatever number is there we add uh this three to that guy so that becomes three"
+    },
+    {
+      "start": 949.629,
+      "duration": 0,
+      "text": "three to that guy so that becomes three"
+    },
+    {
+      "start": 949.639,
+      "duration": 0,
+      "text": "three to that guy so that becomes three then we again use the same formula 4"
+    },
+    {
+      "start": 951.35,
+      "duration": 0,
+      "text": "then we again use the same formula 4"
+    },
+    {
+      "start": 951.36,
+      "duration": 0,
+      "text": "then we again use the same formula 4 four and get the next one which will be"
+    },
+    {
+      "start": 952.99,
+      "duration": 0,
+      "text": "four and get the next one which will be"
+    },
+    {
+      "start": 953.0,
+      "duration": 0,
+      "text": "four and get the next one which will be eight so this will also become three and"
+    },
+    {
+      "start": 955.71,
+      "duration": 0,
+      "text": "eight so this will also become three and"
+    },
+    {
+      "start": 955.72,
+      "duration": 0,
+      "text": "eight so this will also become three and then we go to use the same formula to"
+    },
+    {
+      "start": 957.67,
+      "duration": 0,
+      "text": "then we go to use the same formula to"
+    },
+    {
+      "start": 957.68,
+      "duration": 0,
+      "text": "then we go to use the same formula to get the next after eight and that will"
+    },
+    {
+      "start": 959.35,
+      "duration": 0,
+      "text": "get the next after eight and that will"
+    },
+    {
+      "start": 959.36,
+      "duration": 0,
+      "text": "get the next after eight and that will be greater than 11 so we stop the"
+    },
+    {
+      "start": 961.15,
+      "duration": 0,
+      "text": "be greater than 11 so we stop the"
+    },
+    {
+      "start": 961.16,
+      "duration": 0,
+      "text": "be greater than 11 so we stop the process so we have updated zero here the"
+    },
+    {
+      "start": 964.069,
+      "duration": 0,
+      "text": "process so we have updated zero here the"
+    },
+    {
+      "start": 964.079,
+      "duration": 0,
+      "text": "process so we have updated zero here the amount of time it took was O of log n if"
+    },
+    {
+      "start": 966.47,
+      "duration": 0,
+      "text": "amount of time it took was O of log n if"
+    },
+    {
+      "start": 966.48,
+      "duration": 0,
+      "text": "amount of time it took was O of log n if you look at if you look at how how much"
+    },
+    {
+      "start": 968.749,
+      "duration": 0,
+      "text": "you look at if you look at how how much"
+    },
+    {
+      "start": 968.759,
+      "duration": 0,
+      "text": "you look at if you look at how how much how many uh times how many nodes I had"
+    },
+    {
+      "start": 970.43,
+      "duration": 0,
+      "text": "how many uh times how many nodes I had"
+    },
+    {
+      "start": 970.44,
+      "duration": 0,
+      "text": "how many uh times how many nodes I had to update here let's start with one so"
+    },
+    {
+      "start": 974.47,
+      "duration": 0,
+      "text": "to update here let's start with one so"
+    },
+    {
+      "start": 974.48,
+      "duration": 0,
+      "text": "to update here let's start with one so now I go here so I'm going to update one"
+    },
+    {
+      "start": 978.35,
+      "duration": 0,
+      "text": "now I go here so I'm going to update one"
+    },
+    {
+      "start": 978.36,
+      "duration": 0,
+      "text": "now I go here so I'm going to update one into my or into my binary index 3 so for"
+    },
+    {
+      "start": 981.069,
+      "duration": 0,
+      "text": "into my or into my binary index 3 so for"
+    },
+    {
+      "start": 981.079,
+      "duration": 0,
+      "text": "into my or into my binary index 3 so for one I go to two so the value s at two is"
+    },
+    {
+      "start": 983.829,
+      "duration": 0,
+      "text": "one I go to two so the value s at two is"
+    },
+    {
+      "start": 983.8389999999999,
+      "duration": 0,
+      "text": "one I go to two so the value s at two is three so 2 + 3 this becomes"
+    },
+    {
+      "start": 987.47,
+      "duration": 0,
+      "text": "three so 2 + 3 this becomes"
+    },
+    {
+      "start": 987.48,
+      "duration": 0,
+      "text": "three so 2 + 3 this becomes 5 and then I need to update everything"
+    },
+    {
+      "start": 991.47,
+      "duration": 0,
+      "text": "5 and then I need to update everything"
+    },
+    {
+      "start": 991.48,
+      "duration": 0,
+      "text": "5 and then I need to update everything after next of two so next of two is four"
+    },
+    {
+      "start": 994.35,
+      "duration": 0,
+      "text": "after next of two so next of two is four"
+    },
+    {
+      "start": 994.36,
+      "duration": 0,
+      "text": "after next of two so next of two is four so this becomes"
+    },
+    {
+      "start": 995.71,
+      "duration": 0,
+      "text": "so this becomes"
+    },
+    {
+      "start": 995.72,
+      "duration": 0,
+      "text": "so this becomes five and next of four is eight so this"
+    },
+    {
+      "start": 998.71,
+      "duration": 0,
+      "text": "five and next of four is eight so this"
+    },
+    {
+      "start": 998.72,
+      "duration": 0,
+      "text": "five and next of four is eight so this also becomes five and next we are"
+    },
+    {
+      "start": 1001.23,
+      "duration": 0,
+      "text": "also becomes five and next we are"
+    },
+    {
+      "start": 1001.24,
+      "duration": 0,
+      "text": "also becomes five and next we are getting using this formula so next let's"
+    },
+    {
+      "start": 1003.71,
+      "duration": 0,
+      "text": "getting using this formula so next let's"
+    },
+    {
+      "start": 1003.72,
+      "duration": 0,
+      "text": "getting using this formula so next let's look at and after next of eight is"
+    },
+    {
+      "start": 1005.91,
+      "duration": 0,
+      "text": "look at and after next of eight is"
+    },
+    {
+      "start": 1005.92,
+      "duration": 0,
+      "text": "look at and after next of eight is greater than the length of this binary"
+    },
+    {
+      "start": 1008.47,
+      "duration": 0,
+      "text": "greater than the length of this binary"
+    },
+    {
+      "start": 1008.48,
+      "duration": 0,
+      "text": "greater than the length of this binary index 3 so we stop let's look at two so"
+    },
+    {
+      "start": 1011.11,
+      "duration": 0,
+      "text": "index 3 so we stop let's look at two so"
+    },
+    {
+      "start": 1011.12,
+      "duration": 0,
+      "text": "index 3 so we stop let's look at two so for two we go to three so this becomes"
+    },
+    {
+      "start": 1015.35,
+      "duration": 0,
+      "text": "for two we go to three so this becomes"
+    },
+    {
+      "start": 1015.36,
+      "duration": 0,
+      "text": "for two we go to three so this becomes minus1 next we'll see which is the next"
+    },
+    {
+      "start": 1017.71,
+      "duration": 0,
+      "text": "minus1 next we'll see which is the next"
+    },
+    {
+      "start": 1017.72,
+      "duration": 0,
+      "text": "minus1 next we'll see which is the next number that needs to be updated"
+    },
+    {
+      "start": 1019.509,
+      "duration": 0,
+      "text": "number that needs to be updated"
+    },
+    {
+      "start": 1019.519,
+      "duration": 0,
+      "text": "number that needs to be updated so the next of three will be binary"
+    },
+    {
+      "start": 1022.03,
+      "duration": 0,
+      "text": "so the next of three will be binary"
+    },
+    {
+      "start": 1022.04,
+      "duration": 0,
+      "text": "so the next of three will be binary representation of three is 0 0 0 0 0 0 1"
+    },
+    {
+      "start": 1026.309,
+      "duration": 0,
+      "text": "representation of three is 0 0 0 0 0 0 1"
+    },
+    {
+      "start": 1026.319,
+      "duration": 0,
+      "text": "representation of three is 0 0 0 0 0 0 1 1 so two's complement will be zero will"
+    },
+    {
+      "start": 1029.59,
+      "duration": 0,
+      "text": "1 so two's complement will be zero will"
+    },
+    {
+      "start": 1029.6,
+      "duration": 0,
+      "text": "1 so two's complement will be zero will be 1 1 1 1 1 1 0 1 if you add them it"
+    },
+    {
+      "start": 1034.789,
+      "duration": 0,
+      "text": "be 1 1 1 1 1 1 0 1 if you add them it"
+    },
+    {
+      "start": 1034.799,
+      "duration": 0,
+      "text": "be 1 1 1 1 1 1 0 1 if you add them it become 0 0 0 0 0 0 1 so this is one so"
+    },
+    {
+      "start": 1039.189,
+      "duration": 0,
+      "text": "become 0 0 0 0 0 0 1 so this is one so"
+    },
+    {
+      "start": 1039.199,
+      "duration": 0,
+      "text": "become 0 0 0 0 0 0 1 so this is one so you have to add one to the original"
+    },
+    {
+      "start": 1040.75,
+      "duration": 0,
+      "text": "you have to add one to the original"
+    },
+    {
+      "start": 1040.76,
+      "duration": 0,
+      "text": "you have to add one to the original number so three's next will be four so"
+    },
+    {
+      "start": 1043.789,
+      "duration": 0,
+      "text": "number so three's next will be four so"
+    },
+    {
+      "start": 1043.799,
+      "duration": 0,
+      "text": "number so three's next will be four so you go here and this becomes 5 - 1 4 and"
+    },
+    {
+      "start": 1047.27,
+      "duration": 0,
+      "text": "you go here and this becomes 5 - 1 4 and"
+    },
+    {
+      "start": 1047.28,
+      "duration": 0,
+      "text": "you go here and this becomes 5 - 1 4 and then Four's next is8 so this also"
+    },
+    {
+      "start": 1049.51,
+      "duration": 0,
+      "text": "then Four's next is8 so this also"
+    },
+    {
+      "start": 1049.52,
+      "duration": 0,
+      "text": "then Four's next is8 so this also becomes"
+    },
+    {
+      "start": 1051.11,
+      "duration": 0,
+      "text": "becomes"
+    },
+    {
+      "start": 1051.12,
+      "duration": 0,
+      "text": "becomes four and then eight next is uh 16 which"
+    },
+    {
+      "start": 1054.27,
+      "duration": 0,
+      "text": "four and then eight next is uh 16 which"
+    },
+    {
+      "start": 1054.28,
+      "duration": 0,
+      "text": "four and then eight next is uh 16 which is outside the range so we stop then we"
+    },
+    {
+      "start": 1057.35,
+      "duration": 0,
+      "text": "is outside the range so we stop then we"
+    },
+    {
+      "start": 1057.36,
+      "duration": 0,
+      "text": "is outside the range so we stop then we go"
+    },
+    {
+      "start": 1058.51,
+      "duration": 0,
+      "text": "go"
+    },
+    {
+      "start": 1058.52,
+      "duration": 0,
+      "text": "go to uh three so to go to three we come"
+    },
+    {
+      "start": 1062.47,
+      "duration": 0,
+      "text": "to uh three so to go to three we come"
+    },
+    {
+      "start": 1062.48,
+      "duration": 0,
+      "text": "to uh three so to go to three we come here and we update whatever is at four"
+    },
+    {
+      "start": 1064.71,
+      "duration": 0,
+      "text": "here and we update whatever is at four"
+    },
+    {
+      "start": 1064.72,
+      "duration": 0,
+      "text": "here and we update whatever is at four plus uh six so that becomes"
+    },
+    {
+      "start": 1067.95,
+      "duration": 0,
+      "text": "plus uh six so that becomes"
+    },
+    {
+      "start": 1067.96,
+      "duration": 0,
+      "text": "plus uh six so that becomes 10 so now Four's next is 8 so this also"
+    },
+    {
+      "start": 1073.51,
+      "duration": 0,
+      "text": "10 so now Four's next is 8 so this also"
+    },
+    {
+      "start": 1073.52,
+      "duration": 0,
+      "text": "10 so now Four's next is 8 so this also becomes 10 and eight next is 16 so we"
+    },
+    {
+      "start": 1076.75,
+      "duration": 0,
+      "text": "becomes 10 and eight next is 16 so we"
+    },
+    {
+      "start": 1076.76,
+      "duration": 0,
+      "text": "becomes 10 and eight next is 16 so we don't do anything about it"
+    },
+    {
+      "start": 1079.549,
+      "duration": 0,
+      "text": "don't do anything about it"
+    },
+    {
+      "start": 1079.559,
+      "duration": 0,
+      "text": "don't do anything about it so next let's look at uh five so we go"
+    },
+    {
+      "start": 1083.63,
+      "duration": 0,
+      "text": "so next let's look at uh five so we go"
+    },
+    {
+      "start": 1083.64,
+      "duration": 0,
+      "text": "so next let's look at uh five so we go here uh let's look at four so we go to"
+    },
+    {
+      "start": 1086.39,
+      "duration": 0,
+      "text": "here uh let's look at four so we go to"
+    },
+    {
+      "start": 1086.4,
+      "duration": 0,
+      "text": "here uh let's look at four so we go to Five we put five"
+    },
+    {
+      "start": 1088.95,
+      "duration": 0,
+      "text": "Five we put five"
+    },
+    {
+      "start": 1088.96,
+      "duration": 0,
+      "text": "Five we put five here if you apply the same formula five"
+    },
+    {
+      "start": 1092.669,
+      "duration": 0,
+      "text": "here if you apply the same formula five"
+    },
+    {
+      "start": 1092.679,
+      "duration": 0,
+      "text": "here if you apply the same formula five next will turn out to be six so this"
+    },
+    {
+      "start": 1094.47,
+      "duration": 0,
+      "text": "next will turn out to be six so this"
+    },
+    {
+      "start": 1094.48,
+      "duration": 0,
+      "text": "next will turn out to be six so this becomes"
+    },
+    {
+      "start": 1095.789,
+      "duration": 0,
+      "text": "becomes"
+    },
+    {
+      "start": 1095.799,
+      "duration": 0,
+      "text": "becomes five and then six next will turn out to"
+    },
+    {
+      "start": 1098.47,
+      "duration": 0,
+      "text": "five and then six next will turn out to"
+    },
+    {
+      "start": 1098.48,
+      "duration": 0,
+      "text": "five and then six next will turn out to be eight so this will become"
+    },
+    {
+      "start": 1101.99,
+      "duration": 0,
+      "text": "be eight so this will become"
+    },
+    {
+      "start": 1102.0,
+      "duration": 0,
+      "text": "be eight so this will become 15 and then it's next is outside the"
+    },
+    {
+      "start": 1104.59,
+      "duration": 0,
+      "text": "15 and then it's next is outside the"
+    },
+    {
+      "start": 1104.6,
+      "duration": 0,
+      "text": "15 and then it's next is outside the range so next let's look at uh let's"
+    },
+    {
+      "start": 1108.95,
+      "duration": 0,
+      "text": "range so next let's look at uh let's"
+    },
+    {
+      "start": 1108.96,
+      "duration": 0,
+      "text": "range so next let's look at uh let's update this five here so we start from"
+    },
+    {
+      "start": 1110.95,
+      "duration": 0,
+      "text": "update this five here so we start from"
+    },
+    {
+      "start": 1110.96,
+      "duration": 0,
+      "text": "update this five here so we start from six we put nine"
+    },
+    {
+      "start": 1120.31,
+      "duration": 0,
+      "text": "here then six next is uh uh six next is"
+    },
+    {
+      "start": 1120.32,
+      "duration": 0,
+      "text": "here then six next is uh uh six next is uh8 so this becomes of 15 + 4 so"
+    },
+    {
+      "start": 1129.99,
+      "duration": 0,
+      "text": "19 and then eight next is a really big"
+    },
+    {
+      "start": 1130.0,
+      "duration": 0,
+      "text": "19 and then eight next is a really big number it's 16 which is outside the"
+    },
+    {
+      "start": 1131.83,
+      "duration": 0,
+      "text": "number it's 16 which is outside the"
+    },
+    {
+      "start": 1131.84,
+      "duration": 0,
+      "text": "number it's 16 which is outside the range so let's try to update this guy"
+    },
+    {
+      "start": 1134.83,
+      "duration": 0,
+      "text": "range so let's try to update this guy"
+    },
+    {
+      "start": 1134.84,
+      "duration": 0,
+      "text": "range so let's try to update this guy here so uh so this is uh so we are up"
+    },
+    {
+      "start": 1138.99,
+      "duration": 0,
+      "text": "here so uh so this is uh so we are up"
+    },
+    {
+      "start": 1139.0,
+      "duration": 0,
+      "text": "here so uh so this is uh so we are up six so we go here and this is-"
+    },
+    {
+      "start": 1142.11,
+      "duration": 0,
+      "text": "six so we go here and this is-"
+    },
+    {
+      "start": 1142.12,
+      "duration": 0,
+      "text": "six so we go here and this is- 3 then s's next is also 8 so this"
+    },
+    {
+      "start": 1145.27,
+      "duration": 0,
+      "text": "3 then s's next is also 8 so this"
+    },
+    {
+      "start": 1145.28,
+      "duration": 0,
+      "text": "3 then s's next is also 8 so this becomes"
+    },
+    {
+      "start": 1147.23,
+      "duration": 0,
+      "text": "becomes"
+    },
+    {
+      "start": 1147.24,
+      "duration": 0,
+      "text": "becomes 16 19 - 3 16 and eight next is uh 16"
+    },
+    {
+      "start": 1153.549,
+      "duration": 0,
+      "text": "16 19 - 3 16 and eight next is uh 16"
+    },
+    {
+      "start": 1153.559,
+      "duration": 0,
+      "text": "16 19 - 3 16 and eight next is uh 16 which is outside the range then we go"
+    },
+    {
+      "start": 1155.39,
+      "duration": 0,
+      "text": "which is outside the range then we go"
+    },
+    {
+      "start": 1155.4,
+      "duration": 0,
+      "text": "which is outside the range then we go and update seven so we updating eight so"
+    },
+    {
+      "start": 1158.23,
+      "duration": 0,
+      "text": "and update seven so we updating eight so"
+    },
+    {
+      "start": 1158.24,
+      "duration": 0,
+      "text": "and update seven so we updating eight so 3 + 16 so this becomes"
+    },
+    {
+      "start": 1160.75,
+      "duration": 0,
+      "text": "3 + 16 so this becomes"
+    },
+    {
+      "start": 1160.76,
+      "duration": 0,
+      "text": "3 + 16 so this becomes 19 and then Eight's next is outside the"
+    },
+    {
+      "start": 1163.99,
+      "duration": 0,
+      "text": "19 and then Eight's next is outside the"
+    },
+    {
+      "start": 1164.0,
+      "duration": 0,
+      "text": "19 and then Eight's next is outside the range then we go to eight so we come"
+    },
+    {
+      "start": 1167.27,
+      "duration": 0,
+      "text": "range then we go to eight so we come"
+    },
+    {
+      "start": 1167.28,
+      "duration": 0,
+      "text": "range then we go to eight so we come here so this becomes seven"
+    },
+    {
+      "start": 1170.39,
+      "duration": 0,
+      "text": "here so this becomes seven"
+    },
+    {
+      "start": 1170.4,
+      "duration": 0,
+      "text": "here so this becomes seven so for when I'm dating eight I go to"
+    },
+    {
+      "start": 1172.35,
+      "duration": 0,
+      "text": "so for when I'm dating eight I go to"
+    },
+    {
+      "start": 1172.36,
+      "duration": 0,
+      "text": "so for when I'm dating eight I go to ninth node so this becomes seven Seven's"
+    },
+    {
+      "start": 1175.83,
+      "duration": 0,
+      "text": "ninth node so this becomes seven Seven's"
+    },
+    {
+      "start": 1175.84,
+      "duration": 0,
+      "text": "ninth node so this becomes seven Seven's next n9th next will turn out to be 10 so"
+    },
+    {
+      "start": 1177.95,
+      "duration": 0,
+      "text": "next n9th next will turn out to be 10 so"
+    },
+    {
+      "start": 1177.96,
+      "duration": 0,
+      "text": "next n9th next will turn out to be 10 so this also becomes seven and then 10 next"
+    },
+    {
+      "start": 1180.669,
+      "duration": 0,
+      "text": "this also becomes seven and then 10 next"
+    },
+    {
+      "start": 1180.679,
+      "duration": 0,
+      "text": "this also becomes seven and then 10 next will be outside the range of this index"
+    },
+    {
+      "start": 1182.909,
+      "duration": 0,
+      "text": "will be outside the range of this index"
+    },
+    {
+      "start": 1182.919,
+      "duration": 0,
+      "text": "will be outside the range of this index tree so then we go to uh N9 so 9 so we"
+    },
+    {
+      "start": 1187.029,
+      "duration": 0,
+      "text": "tree so then we go to uh N9 so 9 so we"
+    },
+    {
+      "start": 1187.039,
+      "duration": 0,
+      "text": "tree so then we go to uh N9 so 9 so we update here so this becomes 9 7 + 2 9"
+    },
+    {
+      "start": 1190.669,
+      "duration": 0,
+      "text": "update here so this becomes 9 7 + 2 9"
+    },
+    {
+      "start": 1190.679,
+      "duration": 0,
+      "text": "update here so this becomes 9 7 + 2 9 and then it's outside the range and then"
+    },
+    {
+      "start": 1192.87,
+      "duration": 0,
+      "text": "and then it's outside the range and then"
+    },
+    {
+      "start": 1192.88,
+      "duration": 0,
+      "text": "and then it's outside the range and then finally 10 we're going to update 11 so"
+    },
+    {
+      "start": 1196.149,
+      "duration": 0,
+      "text": "finally 10 we're going to update 11 so"
+    },
+    {
+      "start": 1196.159,
+      "duration": 0,
+      "text": "finally 10 we're going to update 11 so this becomes three and then the 11 next"
+    },
+    {
+      "start": 1199.39,
+      "duration": 0,
+      "text": "this becomes three and then the 11 next"
+    },
+    {
+      "start": 1199.4,
+      "duration": 0,
+      "text": "this becomes three and then the 11 next will be outside the range of this uh of"
+    },
+    {
+      "start": 1201.87,
+      "duration": 0,
+      "text": "will be outside the range of this uh of"
+    },
+    {
+      "start": 1201.88,
+      "duration": 0,
+      "text": "will be outside the range of this uh of this binary index 3 so this is how we"
+    },
+    {
+      "start": 1204.149,
+      "duration": 0,
+      "text": "this binary index 3 so this is how we"
+    },
+    {
+      "start": 1204.159,
+      "duration": 0,
+      "text": "this binary index 3 so this is how we would actually update this is how we'll"
+    },
+    {
+      "start": 1206.549,
+      "duration": 0,
+      "text": "would actually update this is how we'll"
+    },
+    {
+      "start": 1206.559,
+      "duration": 0,
+      "text": "would actually update this is how we'll actually create our binary index tree"
+    },
+    {
+      "start": 1209.07,
+      "duration": 0,
+      "text": "actually create our binary index tree"
+    },
+    {
+      "start": 1209.08,
+      "duration": 0,
+      "text": "actually create our binary index tree for the perect sum of the original array"
+    },
+    {
+      "start": 1211.39,
+      "duration": 0,
+      "text": "for the perect sum of the original array"
+    },
+    {
+      "start": 1211.4,
+      "duration": 0,
+      "text": "for the perect sum of the original array all you have to do is apply this formula"
+    },
+    {
+      "start": 1214.029,
+      "duration": 0,
+      "text": "all you have to do is apply this formula"
+    },
+    {
+      "start": 1214.039,
+      "duration": 0,
+      "text": "all you have to do is apply this formula if you're are going to update seven go"
+    },
+    {
+      "start": 1215.63,
+      "duration": 0,
+      "text": "if you're are going to update seven go"
+    },
+    {
+      "start": 1215.64,
+      "duration": 0,
+      "text": "if you're are going to update seven go to the eighth node then you put the"
+    },
+    {
+      "start": 1218.47,
+      "duration": 0,
+      "text": "to the eighth node then you put the"
+    },
+    {
+      "start": 1218.48,
+      "duration": 0,
+      "text": "to the eighth node then you put the value there add whatever is there plus"
+    },
+    {
+      "start": 1220.669,
+      "duration": 0,
+      "text": "value there add whatever is there plus"
+    },
+    {
+      "start": 1220.679,
+      "duration": 0,
+      "text": "value there add whatever is there plus this plus this value and then they get"
+    },
+    {
+      "start": 1222.75,
+      "duration": 0,
+      "text": "this plus this value and then they get"
+    },
+    {
+      "start": 1222.76,
+      "duration": 0,
+      "text": "this plus this value and then they get the next value and if that next value is"
+    },
+    {
+      "start": 1224.59,
+      "duration": 0,
+      "text": "the next value and if that next value is"
+    },
+    {
+      "start": 1224.6,
+      "duration": 0,
+      "text": "the next value and if that next value is in the range of this binary index 3"
+    },
+    {
+      "start": 1226.39,
+      "duration": 0,
+      "text": "in the range of this binary index 3"
+    },
+    {
+      "start": 1226.4,
+      "duration": 0,
+      "text": "in the range of this binary index 3 update that guy and then keep getting"
+    },
+    {
+      "start": 1228.47,
+      "duration": 0,
+      "text": "update that guy and then keep getting"
+    },
+    {
+      "start": 1228.48,
+      "duration": 0,
+      "text": "update that guy and then keep getting next next until we are outside the range"
+    },
+    {
+      "start": 1230.71,
+      "duration": 0,
+      "text": "next next until we are outside the range"
+    },
+    {
+      "start": 1230.72,
+      "duration": 0,
+      "text": "next next until we are outside the range of this boundary index tree so again the"
+    },
+    {
+      "start": 1233.27,
+      "duration": 0,
+      "text": "of this boundary index tree so again the"
+    },
+    {
+      "start": 1233.28,
+      "duration": 0,
+      "text": "of this boundary index tree so again the amount of time that would take is O of"
+    },
+    {
+      "start": 1235.39,
+      "duration": 0,
+      "text": "amount of time that would take is O of"
+    },
+    {
+      "start": 1235.4,
+      "duration": 0,
+      "text": "amount of time that would take is O of log n so the amount of time to create"
+    },
+    {
+      "start": 1237.669,
+      "duration": 0,
+      "text": "log n so the amount of time to create"
+    },
+    {
+      "start": 1237.679,
+      "duration": 0,
+      "text": "log n so the amount of time to create this binary index 3 if there are n"
+    },
+    {
+      "start": 1239.43,
+      "duration": 0,
+      "text": "this binary index 3 if there are n"
+    },
+    {
+      "start": 1239.44,
+      "duration": 0,
+      "text": "this binary index 3 if there are n elements will be n log of n since we are"
+    },
+    {
+      "start": 1243.99,
+      "duration": 0,
+      "text": "elements will be n log of n since we are"
+    },
+    {
+      "start": 1244.0,
+      "duration": 0,
+      "text": "elements will be n log of n since we are doing every for every operation it's"
+    },
+    {
+      "start": 1246.39,
+      "duration": 0,
+      "text": "doing every for every operation it's"
+    },
+    {
+      "start": 1246.4,
+      "duration": 0,
+      "text": "doing every for every operation it's taking o of log n time and since there"
+    },
+    {
+      "start": 1248.71,
+      "duration": 0,
+      "text": "taking o of log n time and since there"
+    },
+    {
+      "start": 1248.72,
+      "duration": 0,
+      "text": "taking o of log n time and since there are n elements the amount of time it"
+    },
+    {
+      "start": 1250.35,
+      "duration": 0,
+      "text": "are n elements the amount of time it"
+    },
+    {
+      "start": 1250.36,
+      "duration": 0,
+      "text": "are n elements the amount of time it will take to create this binary index 3"
+    },
+    {
+      "start": 1253.83,
+      "duration": 0,
+      "text": "will take to create this binary index 3"
+    },
+    {
+      "start": 1253.84,
+      "duration": 0,
+      "text": "will take to create this binary index 3 will be n log n finally let's look at"
+    },
+    {
+      "start": 1256.63,
+      "duration": 0,
+      "text": "will be n log n finally let's look at"
+    },
+    {
+      "start": 1256.64,
+      "duration": 0,
+      "text": "will be n log n finally let's look at how I'm going to update a value say I"
+    },
+    {
+      "start": 1259.029,
+      "duration": 0,
+      "text": "how I'm going to update a value say I"
+    },
+    {
+      "start": 1259.039,
+      "duration": 0,
+      "text": "how I'm going to update a value say I came over and I updated three so this"
+    },
+    {
+      "start": 1262.27,
+      "duration": 0,
+      "text": "came over and I updated three so this"
+    },
+    {
+      "start": 1262.28,
+      "duration": 0,
+      "text": "came over and I updated three so this three"
+    },
+    {
+      "start": 1263.63,
+      "duration": 0,
+      "text": "three"
+    },
+    {
+      "start": 1263.64,
+      "duration": 0,
+      "text": "three becomes uh so the value at three so six"
+    },
+    {
+      "start": 1266.789,
+      "duration": 0,
+      "text": "becomes uh so the value at three so six"
+    },
+    {
+      "start": 1266.799,
+      "duration": 0,
+      "text": "becomes uh so the value at three so six becomes say n so the difference between"
+    },
+    {
+      "start": 1269.23,
+      "duration": 0,
+      "text": "becomes say n so the difference between"
+    },
+    {
+      "start": 1269.24,
+      "duration": 0,
+      "text": "becomes say n so the difference between them is three so I need to update this"
+    },
+    {
+      "start": 1271.39,
+      "duration": 0,
+      "text": "them is three so I need to update this"
+    },
+    {
+      "start": 1271.4,
+      "duration": 0,
+      "text": "them is three so I need to update this three all over my uh binary index three"
+    },
+    {
+      "start": 1274.269,
+      "duration": 0,
+      "text": "three all over my uh binary index three"
+    },
+    {
+      "start": 1274.279,
+      "duration": 0,
+      "text": "three all over my uh binary index three so again I start from four so I go to so"
+    },
+    {
+      "start": 1278.11,
+      "duration": 0,
+      "text": "so again I start from four so I go to so"
+    },
+    {
+      "start": 1278.12,
+      "duration": 0,
+      "text": "so again I start from four so I go to so 3 + 1 4 so the difference here was three"
+    },
+    {
+      "start": 1280.99,
+      "duration": 0,
+      "text": "3 + 1 4 so the difference here was three"
+    },
+    {
+      "start": 1281.0,
+      "duration": 0,
+      "text": "3 + 1 4 so the difference here was three so I add three here so this becomes 13"
+    },
+    {
+      "start": 1285.51,
+      "duration": 0,
+      "text": "so I add three here so this becomes 13"
+    },
+    {
+      "start": 1285.52,
+      "duration": 0,
+      "text": "so I add three here so this becomes 13 then fource next is eight so we go here"
+    },
+    {
+      "start": 1288.23,
+      "duration": 0,
+      "text": "then fource next is eight so we go here"
+    },
+    {
+      "start": 1288.24,
+      "duration": 0,
+      "text": "then fource next is eight so we go here and then this becomes"
+    },
+    {
+      "start": 1289.789,
+      "duration": 0,
+      "text": "and then this becomes"
+    },
+    {
+      "start": 1289.799,
+      "duration": 0,
+      "text": "and then this becomes 22 and then it's next is outside the"
+    },
+    {
+      "start": 1292.23,
+      "duration": 0,
+      "text": "22 and then it's next is outside the"
+    },
+    {
+      "start": 1292.24,
+      "duration": 0,
+      "text": "22 and then it's next is outside the range so again the amount of time it"
+    },
+    {
+      "start": 1294.149,
+      "duration": 0,
+      "text": "range so again the amount of time it"
+    },
+    {
+      "start": 1294.159,
+      "duration": 0,
+      "text": "range so again the amount of time it took to update it every any element will"
+    },
+    {
+      "start": 1296.549,
+      "duration": 0,
+      "text": "took to update it every any element will"
+    },
+    {
+      "start": 1296.559,
+      "duration": 0,
+      "text": "took to update it every any element will be over log in let's try another number"
+    },
+    {
+      "start": 1298.909,
+      "duration": 0,
+      "text": "be over log in let's try another number"
+    },
+    {
+      "start": 1298.919,
+      "duration": 0,
+      "text": "be over log in let's try another number let's try to update four so we go to"
+    },
+    {
+      "start": 1302.59,
+      "duration": 0,
+      "text": "let's try to update four so we go to"
+    },
+    {
+      "start": 1302.6,
+      "duration": 0,
+      "text": "let's try to update four so we go to four so we go so let's try to make this"
+    },
+    {
+      "start": 1305.07,
+      "duration": 0,
+      "text": "four so we go so let's try to make this"
+    },
+    {
+      "start": 1305.08,
+      "duration": 0,
+      "text": "four so we go so let's try to make this five as six so the difference here is"
+    },
+    {
+      "start": 1307.59,
+      "duration": 0,
+      "text": "five as six so the difference here is"
+    },
+    {
+      "start": 1307.6,
+      "duration": 0,
+      "text": "five as six so the difference here is one so we go to four so we add the"
+    },
+    {
+      "start": 1310.669,
+      "duration": 0,
+      "text": "one so we go to four so we add the"
+    },
+    {
+      "start": 1310.679,
+      "duration": 0,
+      "text": "one so we go to four so we add the difference here so this becomes uh six"
+    },
+    {
+      "start": 1314.71,
+      "duration": 0,
+      "text": "difference here so this becomes uh six"
+    },
+    {
+      "start": 1314.72,
+      "duration": 0,
+      "text": "difference here so this becomes uh six and then we go to FES next which will be"
+    },
+    {
+      "start": 1318.59,
+      "duration": 0,
+      "text": "and then we go to FES next which will be"
+    },
+    {
+      "start": 1318.6,
+      "duration": 0,
+      "text": "and then we go to FES next which will be which will be six so this becomes"
+    },
+    {
+      "start": 1321.35,
+      "duration": 0,
+      "text": "which will be six so this becomes"
+    },
+    {
+      "start": 1321.36,
+      "duration": 0,
+      "text": "which will be six so this becomes 10 and then we go to Six next which is"
+    },
+    {
+      "start": 1324.269,
+      "duration": 0,
+      "text": "10 and then we go to Six next which is"
+    },
+    {
+      "start": 1324.279,
+      "duration": 0,
+      "text": "10 and then we go to Six next which is uh 8 so this becomes 23 and then it's"
+    },
+    {
+      "start": 1327.269,
+      "duration": 0,
+      "text": "uh 8 so this becomes 23 and then it's"
+    },
+    {
+      "start": 1327.279,
+      "duration": 0,
+      "text": "uh 8 so this becomes 23 and then it's next is outside the range of the binary"
+    },
+    {
+      "start": 1329.83,
+      "duration": 0,
+      "text": "next is outside the range of the binary"
+    },
+    {
+      "start": 1329.84,
+      "duration": 0,
+      "text": "next is outside the range of the binary index 3 so as you can see the amount of"
+    },
+    {
+      "start": 1332.19,
+      "duration": 0,
+      "text": "index 3 so as you can see the amount of"
+    },
+    {
+      "start": 1332.2,
+      "duration": 0,
+      "text": "index 3 so as you can see the amount of time it takes to update any value and"
+    },
+    {
+      "start": 1335.71,
+      "duration": 0,
+      "text": "time it takes to update any value and"
+    },
+    {
+      "start": 1335.72,
+      "duration": 0,
+      "text": "time it takes to update any value and into this binary index tree is O of log"
+    },
+    {
+      "start": 1337.99,
+      "duration": 0,
+      "text": "into this binary index tree is O of log"
+    },
+    {
+      "start": 1338.0,
+      "duration": 0,
+      "text": "into this binary index tree is O of log n so this is all I have to talk about"
+    },
+    {
+      "start": 1340.31,
+      "duration": 0,
+      "text": "n so this is all I have to talk about"
+    },
+    {
+      "start": 1340.32,
+      "duration": 0,
+      "text": "n so this is all I have to talk about the fenic tree or the binary index tree"
+    },
+    {
+      "start": 1342.83,
+      "duration": 0,
+      "text": "the fenic tree or the binary index tree"
+    },
+    {
+      "start": 1342.84,
+      "duration": 0,
+      "text": "the fenic tree or the binary index tree the link to the code will be in the"
+    },
+    {
+      "start": 1344.63,
+      "duration": 0,
+      "text": "the link to the code will be in the"
+    },
+    {
+      "start": 1344.64,
+      "duration": 0,
+      "text": "the link to the code will be in the description section of the video so you"
+    },
+    {
+      "start": 1346.39,
+      "duration": 0,
+      "text": "description section of the video so you"
+    },
+    {
+      "start": 1346.4,
+      "duration": 0,
+      "text": "description section of the video so you can just go to the link and see the code"
+    },
+    {
+      "start": 1348.269,
+      "duration": 0,
+      "text": "can just go to the link and see the code"
+    },
+    {
+      "start": 1348.279,
+      "duration": 0,
+      "text": "can just go to the link and see the code and it's exactly same as I discussed"
+    },
+    {
+      "start": 1350.149,
+      "duration": 0,
+      "text": "and it's exactly same as I discussed"
+    },
+    {
+      "start": 1350.159,
+      "duration": 0,
+      "text": "and it's exactly same as I discussed right here also you can check out my my"
+    },
+    {
+      "start": 1353.23,
+      "duration": 0,
+      "text": "right here also you can check out my my"
+    },
+    {
+      "start": 1353.24,
+      "duration": 0,
+      "text": "right here also you can check out my my GitHub link github.com Mission Piece"
+    },
+    {
+      "start": 1354.95,
+      "duration": 0,
+      "text": "GitHub link github.com Mission Piece"
+    },
+    {
+      "start": 1354.96,
+      "duration": 0,
+      "text": "GitHub link github.com Mission Piece interiew Wiki and you could also"
+    },
+    {
+      "start": 1357.11,
+      "duration": 0,
+      "text": "interiew Wiki and you could also"
+    },
+    {
+      "start": 1357.12,
+      "duration": 0,
+      "text": "interiew Wiki and you could also subscribe my YouTube channel youtube.com"
+    },
+    {
+      "start": 1358.99,
+      "duration": 0,
+      "text": "subscribe my YouTube channel youtube.com"
+    },
+    {
+      "start": 1359.0,
+      "duration": 0,
+      "text": "subscribe my YouTube channel youtube.com user"
+    },
+    {
+      "start": 1360.029,
+      "duration": 0,
+      "text": "user"
+    },
+    {
+      "start": 1360.039,
+      "duration": 0,
+      "text": "user T225 thanks for watching this video"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:01.793291",
+  "transcript_source": "yt-dlp-auto"
+}

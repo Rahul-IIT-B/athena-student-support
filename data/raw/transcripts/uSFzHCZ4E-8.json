@@ -1,0 +1,1982 @@
+{
+  "video_id": "uSFzHCZ4E-8",
+  "title": "Fenwick Tree (Binary Index Tree) - Quick Tutorial and Source Code Explanation",
+  "uploader": "Stable Sort",
+  "url": "https://www.youtube.com/watch?v=uSFzHCZ4E-8",
+  "duration": 568.0,
+  "transcript": "welcome to stable sort in this episode welcome to stable sort in this episode we're going to discuss a data structure we're going to discuss a data structure we're going to discuss a data structure called fin victory also known as binary called fin victory also known as binary called fin victory also known as binary index tree will develop simple visual index tree will develop simple visual index tree will develop simple visual explanations of how it works and then explanations of how it works and then explanations of how it works and then dive into the details by walking of a dive into the details by walking of a dive into the details by walking of a source code to learn how to implement it source code to learn how to implement it source code to learn how to implement it and also efficiently populated with Aden and also efficiently populated with Aden and also efficiently populated with Aden [Music] [Music] [Music] Fenwick tree is very special it allows Fenwick tree is very special it allows Fenwick tree is very special it allows to do range calculations such as to do range calculations such as to do range calculations such as computing the total across a range of computing the total across a range of computing the total across a range of numbers without having to examine every numbers without having to examine every numbers without having to examine every single number in the range so really single number in the range so really single number in the range so really quick suppose we have an array of length quick suppose we have an array of length quick suppose we have an array of length 10 and we want to find the total between 10 and we want to find the total between 10 and we want to find the total between the indices IJ the simplest approach is the indices IJ the simplest approach is the indices IJ the simplest approach is of course to loop over the array from in of course to loop over the array from in of course to loop over the array from in society J and sum it up if the array is society J and sum it up if the array is society J and sum it up if the array is length n then this of course takes order length n then this of course takes order length n then this of course takes order n running time now how can we do better n running time now how can we do better n running time now how can we do better suppose we pre compute the running total suppose we pre compute the running total suppose we pre compute the running total in a separate array so the value at in a separate array so the value at in a separate array so the value at index 0 would be the same value as the index 0 would be the same value as the index 0 would be the same value as the first item in the original array the first item in the original array the first item in the original array the value at index 1 would be the sum of the value at index 1 would be the sum of the value at index 1 would be the sum of the first two items the value at index 2 first two items the value at index 2 first two items the value at index 2 would be the sum of the first three would be the sum of the first three would be the sum of the first three items and so on using this array you'd items and so on using this array you'd items and so on using this array you'd be able to get the total in a range of i be able to get the total in a range of i be able to get the total in a range of i to j simply by taking the value at index to j simply by taking the value at index to j simply by taking the value at index j and subtracting the value at index i j and subtracting the value at index i j and subtracting the value at index i minus 1 this is a custom time operation minus 1 this is a custom time operation minus 1 this is a custom time operation life is good oh yeah except if a change life is good oh yeah except if a change life is good oh yeah except if a change is made to the data array let's say is made to the data array let's say is made to the data array let's say someplace in the middle you didn't have someplace in the middle you didn't have someplace in the middle you didn't have to propagate this change to the running to propagate this change to the running to propagate this change to the running sum array and affect every single sum array and affect every single sum array and affect every single element to the right of that index which element to the right of that index which element to the right of that index which is again a linear time operation here's is again a linear time operation here's is again a linear time operation here's an idea what if you were to split the an idea what if you were to split the an idea what if you were to split the running sum array into two Health's the running sum array into two Health's the running sum array into two Health's the first half would be exactly the same as first half would be exactly the same as first half would be exactly the same as before while the second half would before while the second half would before while the second half would restart the summation restart the summation restart the summation in this scenario calculating the range in this scenario calculating the range in this scenario calculating the range that includes both halves would be a that includes both halves would be a that includes both halves would be a little more complicated you'd have to little more complicated you'd have to little more complicated you'd have to add the total from the first half to the add the total from the first half to the add the total from the first half to the total from the second half the benefit total from the second half the benefit total from the second half the benefit however would be that updates made to however would be that updates made to however would be that updates made to the first half would not need to be the first half would not need to be the first half would not need to be propagated up to the second half propagated up to the second half propagated up to the second half Fenwick tree data structure takes this Fenwick tree data structure takes this Fenwick tree data structure takes this idea a step further recursively idea a step further recursively idea a step further recursively splitting the array into smaller and splitting the array into smaller and splitting the array into smaller and smaller sections while it is called a smaller sections while it is called a smaller sections while it is called a Finley tree you don't actually need tree Finley tree you don't actually need tree Finley tree you don't actually need tree nodes with pointers instead it's an nodes with pointers instead it's an nodes with pointers instead it's an additional array where half of the additional array where half of the additional array where half of the elements correspond to sections of elements correspond to sections of elements correspond to sections of length one 1/4 of elements correspond to length one 1/4 of elements correspond to length one 1/4 of elements correspond to sections of length 2 and so on which sections of length 2 and so on which sections of length 2 and so on which resembles a tree structure let's take a resembles a tree structure let's take a resembles a tree structure let's take a look at this more carefully this is the look at this more carefully this is the look at this more carefully this is the same array as before but its display same array as before but its display same array as before but its display going from top to bottom this makes going from top to bottom this makes going from top to bottom this makes reading the binary encoding of index reading the binary encoding of index reading the binary encoding of index numbers a little more intuitive also numbers a little more intuitive also numbers a little more intuitive also we're going to assume that the array we're going to assume that the array we're going to assume that the array index starts with 1 in most computer index starts with 1 in most computer index starts with 1 in most computer languages the array index normally languages the array index normally languages the array index normally starts with 0 so just create an array of starts with 0 so just create an array of starts with 0 so just create an array of length n plus 1 and ignore the element length n plus 1 and ignore the element length n plus 1 and ignore the element at index 0 in 1993 paper Peter Fenwick at index 0 in 1993 paper Peter Fenwick at index 0 in 1993 paper Peter Fenwick describes a very intuitive way of describes a very intuitive way of describes a very intuitive way of assigning each array index to a node on assigning each array index to a node on assigning each array index to a node on a tree using the index number itself a tree using the index number itself a tree using the index number itself start off by just looking at the start off by just looking at the start off by just looking at the rightmost bit of the index number rightmost bit of the index number rightmost bit of the index number encoded in binary if the bit is 1 then encoded in binary if the bit is 1 then encoded in binary if the bit is 1 then the Fenwick tree will simply store a the Fenwick tree will simply store a the Fenwick tree will simply store a copy of the value from the original copy of the value from the original copy of the value from the original array half of all index numbers the array half of all index numbers the array half of all index numbers the advance have the rightmost bit set to 1 advance have the rightmost bit set to 1 advance have the rightmost bit set to 1 you could imagine this being the you could imagine this being the you could imagine this being the bottommost layer of a tree for the bottommost layer of a tree for the bottommost layer of a tree for the remaining indices if it's the second remaining indices if it's the second remaining indices if it's the second rightmost bit that's set to 1 then we rightmost bit that's set to 1 then we rightmost bit that's set to 1 then we sum up two values note that only half as sum up two values note that only half as sum up two values note that only half as many indices fit this criteria many indices fit this criteria many indices fit this criteria likewise if it's the third rightmost bit likewise if it's the third rightmost bit likewise if it's the third rightmost bit that's at 1 then with some 4 values that's at 1 then with some 4 values that's at 1 then with some 4 values again doubling the range of segments again doubling the range of segments again doubling the range of segments that the sum encompasses and so on that the sum encompasses and so on that the sum encompasses and so on following an exponential progression following an exponential progression following an exponential progression let's try using this field let's try using this field let's try using this field three to get the total in the range from three to get the total in the range from three to get the total in the range from one to seven the sum function is one to seven the sum function is one to seven the sum function is incredibly simple start at the given incredibly simple start at the given incredibly simple start at the given index I and add the value add that index index I and add the value add that index index I and add the value add that index to the running sum then flip the last to the running sum then flip the last to the running sum then flip the last set bit of I will discuss this in detail set bit of I will discuss this in detail set bit of I will discuss this in detail shortly and repeat until all bits of I shortly and repeat until all bits of I shortly and repeat until all bits of I are zero for example suppose we want to are zero for example suppose we want to are zero for example suppose we want to get the sum from 1 to 7 we call this get the sum from 1 to 7 we call this get the sum from 1 to 7 we call this function with I equals 7 which in binary function with I equals 7 which in binary function with I equals 7 which in binary is 0 0 1 1 1 so it has 3 bits that are is 0 0 1 1 1 so it has 3 bits that are is 0 0 1 1 1 so it has 3 bits that are set to 1 thus the loop will repeat 3 set to 1 thus the loop will repeat 3 set to 1 thus the loop will repeat 3 times adding values at index 7 6 &amp; 4 not times adding values at index 7 6 &amp; 4 not times adding values at index 7 6 &amp; 4 not how we didn't have to iterate over each how we didn't have to iterate over each how we didn't have to iterate over each item in the array from 1 to 7 we were item in the array from 1 to 7 we were item in the array from 1 to 7 we were able to skip some of the items this is able to skip some of the items this is able to skip some of the items this is what makes the computation significantly what makes the computation significantly what makes the computation significantly faster when dealing with larger arrays faster when dealing with larger arrays faster when dealing with larger arrays here is another example the running sum here is another example the running sum here is another example the running sum from 1 to 8 is simply the value at index from 1 to 8 is simply the value at index from 1 to 8 is simply the value at index 8 18 binary is 0 1 0 0 0 so there's only 8 18 binary is 0 1 0 0 0 so there's only 8 18 binary is 0 1 0 0 0 so there's only a single one bit a single one bit a single one bit thus the loop will execute only once in thus the loop will execute only once in thus the loop will execute only once in other words the value at index 8 other words the value at index 8 other words the value at index 8 encompasses the whole sub range of 1 to encompasses the whole sub range of 1 to encompasses the whole sub range of 1 to 8 the running time of this function is a 8 the running time of this function is a 8 the running time of this function is a VC log base 2 of n since the while loop VC log base 2 of n since the while loop VC log base 2 of n since the while loop repeats however many 1 bits there in repeats however many 1 bits there in repeats however many 1 bits there in index number going back to the line of index number going back to the line of index number going back to the line of code that flips the last set bit of AI code that flips the last set bit of AI code that flips the last set bit of AI let's walk through an example the number let's walk through an example the number let's walk through an example the number 7 in binary encoding is 0 0 1 1 1 the 7 in binary encoding is 0 0 1 1 1 the 7 in binary encoding is 0 0 1 1 1 the number negative 7 is 1 1 0 0 1 this is number negative 7 is 1 1 0 0 1 this is number negative 7 is 1 1 0 0 1 this is how most computers store negative how most computers store negative how most computers store negative numbers this encoding scheme is called numbers this encoding scheme is called numbers this encoding scheme is called two's complement and it's calculated by two's complement and it's calculated by two's complement and it's calculated by flipping all of the bits and then adding flipping all of the bits and then adding flipping all of the bits and then adding one finally subtracting from the one finally subtracting from the one finally subtracting from the original value flips the rightmost set original value flips the rightmost set original value flips the rightmost set bit from 1 to 0 bit from 1 to 0 bit from 1 to 0 now let's check what happens when an now let's check what happens when an now let's check what happens when an update is made to the data array update is made to the data array update is made to the data array hopefully recomputing the filmic tree hopefully recomputing the filmic tree hopefully recomputing the filmic tree will not be too costly suppose we want will not be too costly suppose we want will not be too costly suppose we want to change the data array at index four to change the data array at index four to change the data array at index four from negative three to seven effectively from negative three to seven effectively from negative three to seven effectively adding ten this process is very similar adding ten this process is very similar adding ten this process is very similar except after updating the value at a except after updating the value at a except after updating the value at a particular index we need to propagate particular index we need to propagate particular index we need to propagate the change to the end of the array we the change to the end of the array we the change to the end of the array we don't need to touch each and every item don't need to touch each and every item don't need to touch each and every item rather only the items that exponentially rather only the items that exponentially rather only the items that exponentially increasing intervals the algorithm for increasing intervals the algorithm for increasing intervals the algorithm for picking the index to propagate to is picking the index to propagate to is picking the index to propagate to is almost exactly the same except we now almost exactly the same except we now almost exactly the same except we now add the least significant set bit add the least significant set bit add the least significant set bit instead of subtracting it in this instead of subtracting it in this instead of subtracting it in this example after updating the Fenwick tree example after updating the Fenwick tree example after updating the Fenwick tree at index 4 adding the least significant at index 4 adding the least significant at index 4 adding the least significant set bit results in 8 on the following set bit results in 8 on the following set bit results in 8 on the following iteration of the loop iteration of the loop iteration of the loop adding the least significant set bit adding the least significant set bit adding the least significant set bit results in 16 which is longer than the results in 16 which is longer than the results in 16 which is longer than the length of our array so the function length of our array so the function length of our array so the function halts the last point to cover is how to halts the last point to cover is how to halts the last point to cover is how to populate the finding tree you could populate the finding tree you could populate the finding tree you could start with an array initialized to 0 and start with an array initialized to 0 and start with an array initialized to 0 and keep calling the add sub routine for keep calling the add sub routine for keep calling the add sub routine for every element in the data array the every element in the data array the every element in the data array the subroutine runs in order of log n so the subroutine runs in order of log n so the subroutine runs in order of log n so the total time would be order n log n but if total time would be order n log n but if total time would be order n log n but if you wanna be cool and with in linear you wanna be cool and with in linear you wanna be cool and with in linear time you could use the following very time you could use the following very time you could use the following very simple algorithm make a copy of the simple algorithm make a copy of the simple algorithm make a copy of the original array again we're going to original array again we're going to original array again we're going to assume that data starts at index 1 not 0 assume that data starts at index 1 not 0 assume that data starts at index 1 not 0 iterate from the beginning of the array iterate from the beginning of the array iterate from the beginning of the array adding the value at index I to its adding the value at index I to its adding the value at index I to its parent range not all the parent ranges parent range not all the parent ranges parent range not all the parent ranges just the immediate one the index of the just the immediate one the index of the just the immediate one the index of the parent range is calculated by taking the parent range is calculated by taking the parent range is calculated by taking the number of the last set bit and adding it number of the last set bit and adding it number of the last set bit and adding it to the index itself to the index itself to the index itself the examples here were using addition as the examples here were using addition as the examples here were using addition as the range operation but multiplication the range operation but multiplication the range operation but multiplication as well as XOR operation work equally as well as XOR operation work equally as well as XOR operation work equally well perhaps the one major drawback is well perhaps the one major drawback is well perhaps the one major drawback is that if you need to inserts or deletes that if you need to inserts or deletes that if you need to inserts or deletes those are expensive to compute but still those are expensive to compute but still those are expensive to compute but still being able to do range operations as being able to do range operations as being able to do range operations as well as point updates in log n running well as point updates in log n running well as point updates in log n running time is pretty awesome time is pretty awesome time is pretty awesome there is even a special scenario where a there is even a special scenario where a there is even a special scenario where a finook tree could be used to facilitate finook tree could be used to facilitate finook tree could be used to facilitate updates done to a whole set of elements updates done to a whole set of elements updates done to a whole set of elements in log n running time if you're curious in log n running time if you're curious in log n running time if you're curious about it please subscribe so as not to about it please subscribe so as not to about it please subscribe so as not to miss our next episode of stable sort and miss our next episode of stable sort and miss our next episode of stable sort and which we'll discuss exactly this use which we'll discuss exactly this use which we'll discuss exactly this use case case case [Music]",
+  "segments": [
+    {
+      "start": 3.26,
+      "duration": 0,
+      "text": "welcome to stable sort in this episode"
+    },
+    {
+      "start": 3.27,
+      "duration": 0,
+      "text": "welcome to stable sort in this episode we're going to discuss a data structure"
+    },
+    {
+      "start": 4.82,
+      "duration": 0,
+      "text": "we're going to discuss a data structure"
+    },
+    {
+      "start": 4.83,
+      "duration": 0,
+      "text": "we're going to discuss a data structure called fin victory also known as binary"
+    },
+    {
+      "start": 7.76,
+      "duration": 0,
+      "text": "called fin victory also known as binary"
+    },
+    {
+      "start": 7.77,
+      "duration": 0,
+      "text": "called fin victory also known as binary index tree will develop simple visual"
+    },
+    {
+      "start": 11.18,
+      "duration": 0,
+      "text": "index tree will develop simple visual"
+    },
+    {
+      "start": 11.19,
+      "duration": 0,
+      "text": "index tree will develop simple visual explanations of how it works and then"
+    },
+    {
+      "start": 13.37,
+      "duration": 0,
+      "text": "explanations of how it works and then"
+    },
+    {
+      "start": 13.38,
+      "duration": 0,
+      "text": "explanations of how it works and then dive into the details by walking of a"
+    },
+    {
+      "start": 16.039,
+      "duration": 0,
+      "text": "dive into the details by walking of a"
+    },
+    {
+      "start": 16.049,
+      "duration": 0,
+      "text": "dive into the details by walking of a source code to learn how to implement it"
+    },
+    {
+      "start": 18.019,
+      "duration": 0,
+      "text": "source code to learn how to implement it"
+    },
+    {
+      "start": 18.029,
+      "duration": 0,
+      "text": "source code to learn how to implement it and also efficiently populated with Aden"
+    },
+    {
+      "start": 21.02,
+      "duration": 0,
+      "text": "and also efficiently populated with Aden"
+    },
+    {
+      "start": 21.03,
+      "duration": 0,
+      "text": "and also efficiently populated with Aden [Music]"
+    },
+    {
+      "start": 27.64,
+      "duration": 0,
+      "text": "[Music]"
+    },
+    {
+      "start": 27.65,
+      "duration": 0,
+      "text": "[Music] Fenwick tree is very special it allows"
+    },
+    {
+      "start": 31.339,
+      "duration": 0,
+      "text": "Fenwick tree is very special it allows"
+    },
+    {
+      "start": 31.349,
+      "duration": 0,
+      "text": "Fenwick tree is very special it allows to do range calculations such as"
+    },
+    {
+      "start": 34.22,
+      "duration": 0,
+      "text": "to do range calculations such as"
+    },
+    {
+      "start": 34.23,
+      "duration": 0,
+      "text": "to do range calculations such as computing the total across a range of"
+    },
+    {
+      "start": 36.709,
+      "duration": 0,
+      "text": "computing the total across a range of"
+    },
+    {
+      "start": 36.719,
+      "duration": 0,
+      "text": "computing the total across a range of numbers without having to examine every"
+    },
+    {
+      "start": 39.799,
+      "duration": 0,
+      "text": "numbers without having to examine every"
+    },
+    {
+      "start": 39.809,
+      "duration": 0,
+      "text": "numbers without having to examine every single number in the range so really"
+    },
+    {
+      "start": 44.959,
+      "duration": 0,
+      "text": "single number in the range so really"
+    },
+    {
+      "start": 44.969,
+      "duration": 0,
+      "text": "single number in the range so really quick suppose we have an array of length"
+    },
+    {
+      "start": 46.91,
+      "duration": 0,
+      "text": "quick suppose we have an array of length"
+    },
+    {
+      "start": 46.92,
+      "duration": 0,
+      "text": "quick suppose we have an array of length 10 and we want to find the total between"
+    },
+    {
+      "start": 49.31,
+      "duration": 0,
+      "text": "10 and we want to find the total between"
+    },
+    {
+      "start": 49.32,
+      "duration": 0,
+      "text": "10 and we want to find the total between the indices IJ the simplest approach is"
+    },
+    {
+      "start": 52.25,
+      "duration": 0,
+      "text": "the indices IJ the simplest approach is"
+    },
+    {
+      "start": 52.26,
+      "duration": 0,
+      "text": "the indices IJ the simplest approach is of course to loop over the array from in"
+    },
+    {
+      "start": 54.02,
+      "duration": 0,
+      "text": "of course to loop over the array from in"
+    },
+    {
+      "start": 54.03,
+      "duration": 0,
+      "text": "of course to loop over the array from in society J and sum it up if the array is"
+    },
+    {
+      "start": 59.63,
+      "duration": 0,
+      "text": "society J and sum it up if the array is"
+    },
+    {
+      "start": 59.64,
+      "duration": 0,
+      "text": "society J and sum it up if the array is length n then this of course takes order"
+    },
+    {
+      "start": 62.18,
+      "duration": 0,
+      "text": "length n then this of course takes order"
+    },
+    {
+      "start": 62.19,
+      "duration": 0,
+      "text": "length n then this of course takes order n running time now how can we do better"
+    },
+    {
+      "start": 65.98,
+      "duration": 0,
+      "text": "n running time now how can we do better"
+    },
+    {
+      "start": 65.99,
+      "duration": 0,
+      "text": "n running time now how can we do better suppose we pre compute the running total"
+    },
+    {
+      "start": 68.929,
+      "duration": 0,
+      "text": "suppose we pre compute the running total"
+    },
+    {
+      "start": 68.939,
+      "duration": 0,
+      "text": "suppose we pre compute the running total in a separate array so the value at"
+    },
+    {
+      "start": 72.95,
+      "duration": 0,
+      "text": "in a separate array so the value at"
+    },
+    {
+      "start": 72.96000000000001,
+      "duration": 0,
+      "text": "in a separate array so the value at index 0 would be the same value as the"
+    },
+    {
+      "start": 75.35,
+      "duration": 0,
+      "text": "index 0 would be the same value as the"
+    },
+    {
+      "start": 75.36,
+      "duration": 0,
+      "text": "index 0 would be the same value as the first item in the original array the"
+    },
+    {
+      "start": 78.23,
+      "duration": 0,
+      "text": "first item in the original array the"
+    },
+    {
+      "start": 78.24,
+      "duration": 0,
+      "text": "first item in the original array the value at index 1 would be the sum of the"
+    },
+    {
+      "start": 80.63,
+      "duration": 0,
+      "text": "value at index 1 would be the sum of the"
+    },
+    {
+      "start": 80.64,
+      "duration": 0,
+      "text": "value at index 1 would be the sum of the first two items the value at index 2"
+    },
+    {
+      "start": 82.91,
+      "duration": 0,
+      "text": "first two items the value at index 2"
+    },
+    {
+      "start": 82.92,
+      "duration": 0,
+      "text": "first two items the value at index 2 would be the sum of the first three"
+    },
+    {
+      "start": 84.08,
+      "duration": 0,
+      "text": "would be the sum of the first three"
+    },
+    {
+      "start": 84.09,
+      "duration": 0,
+      "text": "would be the sum of the first three items and so on using this array you'd"
+    },
+    {
+      "start": 87.53,
+      "duration": 0,
+      "text": "items and so on using this array you'd"
+    },
+    {
+      "start": 87.53999999999999,
+      "duration": 0,
+      "text": "items and so on using this array you'd be able to get the total in a range of i"
+    },
+    {
+      "start": 90.08,
+      "duration": 0,
+      "text": "be able to get the total in a range of i"
+    },
+    {
+      "start": 90.09,
+      "duration": 0,
+      "text": "be able to get the total in a range of i to j simply by taking the value at index"
+    },
+    {
+      "start": 93.319,
+      "duration": 0,
+      "text": "to j simply by taking the value at index"
+    },
+    {
+      "start": 93.32900000000001,
+      "duration": 0,
+      "text": "to j simply by taking the value at index j and subtracting the value at index i"
+    },
+    {
+      "start": 96.2,
+      "duration": 0,
+      "text": "j and subtracting the value at index i"
+    },
+    {
+      "start": 96.21000000000001,
+      "duration": 0,
+      "text": "j and subtracting the value at index i minus 1 this is a custom time operation"
+    },
+    {
+      "start": 99.41,
+      "duration": 0,
+      "text": "minus 1 this is a custom time operation"
+    },
+    {
+      "start": 99.42,
+      "duration": 0,
+      "text": "minus 1 this is a custom time operation life is good oh yeah except if a change"
+    },
+    {
+      "start": 104.84,
+      "duration": 0,
+      "text": "life is good oh yeah except if a change"
+    },
+    {
+      "start": 104.85,
+      "duration": 0,
+      "text": "life is good oh yeah except if a change is made to the data array let's say"
+    },
+    {
+      "start": 107.35900000000001,
+      "duration": 0,
+      "text": "is made to the data array let's say"
+    },
+    {
+      "start": 107.369,
+      "duration": 0,
+      "text": "is made to the data array let's say someplace in the middle you didn't have"
+    },
+    {
+      "start": 109.7,
+      "duration": 0,
+      "text": "someplace in the middle you didn't have"
+    },
+    {
+      "start": 109.71000000000001,
+      "duration": 0,
+      "text": "someplace in the middle you didn't have to propagate this change to the running"
+    },
+    {
+      "start": 111.59,
+      "duration": 0,
+      "text": "to propagate this change to the running"
+    },
+    {
+      "start": 111.6,
+      "duration": 0,
+      "text": "to propagate this change to the running sum array and affect every single"
+    },
+    {
+      "start": 113.47999999999999,
+      "duration": 0,
+      "text": "sum array and affect every single"
+    },
+    {
+      "start": 113.49000000000001,
+      "duration": 0,
+      "text": "sum array and affect every single element to the right of that index which"
+    },
+    {
+      "start": 116.42,
+      "duration": 0,
+      "text": "element to the right of that index which"
+    },
+    {
+      "start": 116.43,
+      "duration": 0,
+      "text": "element to the right of that index which is again a linear time operation here's"
+    },
+    {
+      "start": 120.2,
+      "duration": 0,
+      "text": "is again a linear time operation here's"
+    },
+    {
+      "start": 120.21,
+      "duration": 0,
+      "text": "is again a linear time operation here's an idea what if you were to split the"
+    },
+    {
+      "start": 122.929,
+      "duration": 0,
+      "text": "an idea what if you were to split the"
+    },
+    {
+      "start": 122.939,
+      "duration": 0,
+      "text": "an idea what if you were to split the running sum array into two Health's the"
+    },
+    {
+      "start": 126.95,
+      "duration": 0,
+      "text": "running sum array into two Health's the"
+    },
+    {
+      "start": 126.96,
+      "duration": 0,
+      "text": "running sum array into two Health's the first half would be exactly the same as"
+    },
+    {
+      "start": 129.29,
+      "duration": 0,
+      "text": "first half would be exactly the same as"
+    },
+    {
+      "start": 129.3,
+      "duration": 0,
+      "text": "first half would be exactly the same as before while the second half would"
+    },
+    {
+      "start": 131.69,
+      "duration": 0,
+      "text": "before while the second half would"
+    },
+    {
+      "start": 131.7,
+      "duration": 0,
+      "text": "before while the second half would restart the summation"
+    },
+    {
+      "start": 133.58,
+      "duration": 0,
+      "text": "restart the summation"
+    },
+    {
+      "start": 133.59,
+      "duration": 0,
+      "text": "restart the summation in this scenario calculating the range"
+    },
+    {
+      "start": 136.16,
+      "duration": 0,
+      "text": "in this scenario calculating the range"
+    },
+    {
+      "start": 136.17000000000002,
+      "duration": 0,
+      "text": "in this scenario calculating the range that includes both halves would be a"
+    },
+    {
+      "start": 137.9,
+      "duration": 0,
+      "text": "that includes both halves would be a"
+    },
+    {
+      "start": 137.91,
+      "duration": 0,
+      "text": "that includes both halves would be a little more complicated you'd have to"
+    },
+    {
+      "start": 140.18,
+      "duration": 0,
+      "text": "little more complicated you'd have to"
+    },
+    {
+      "start": 140.19,
+      "duration": 0,
+      "text": "little more complicated you'd have to add the total from the first half to the"
+    },
+    {
+      "start": 141.89,
+      "duration": 0,
+      "text": "add the total from the first half to the"
+    },
+    {
+      "start": 141.9,
+      "duration": 0,
+      "text": "add the total from the first half to the total from the second half the benefit"
+    },
+    {
+      "start": 144.35,
+      "duration": 0,
+      "text": "total from the second half the benefit"
+    },
+    {
+      "start": 144.36,
+      "duration": 0,
+      "text": "total from the second half the benefit however would be that updates made to"
+    },
+    {
+      "start": 146.6,
+      "duration": 0,
+      "text": "however would be that updates made to"
+    },
+    {
+      "start": 146.61,
+      "duration": 0,
+      "text": "however would be that updates made to the first half would not need to be"
+    },
+    {
+      "start": 148.49,
+      "duration": 0,
+      "text": "the first half would not need to be"
+    },
+    {
+      "start": 148.5,
+      "duration": 0,
+      "text": "the first half would not need to be propagated up to the second half"
+    },
+    {
+      "start": 151.089,
+      "duration": 0,
+      "text": "propagated up to the second half"
+    },
+    {
+      "start": 151.099,
+      "duration": 0,
+      "text": "propagated up to the second half Fenwick tree data structure takes this"
+    },
+    {
+      "start": 154.07,
+      "duration": 0,
+      "text": "Fenwick tree data structure takes this"
+    },
+    {
+      "start": 154.07999999999998,
+      "duration": 0,
+      "text": "Fenwick tree data structure takes this idea a step further recursively"
+    },
+    {
+      "start": 156.199,
+      "duration": 0,
+      "text": "idea a step further recursively"
+    },
+    {
+      "start": 156.209,
+      "duration": 0,
+      "text": "idea a step further recursively splitting the array into smaller and"
+    },
+    {
+      "start": 158.32999999999998,
+      "duration": 0,
+      "text": "splitting the array into smaller and"
+    },
+    {
+      "start": 158.34,
+      "duration": 0,
+      "text": "splitting the array into smaller and smaller sections while it is called a"
+    },
+    {
+      "start": 160.85,
+      "duration": 0,
+      "text": "smaller sections while it is called a"
+    },
+    {
+      "start": 160.86,
+      "duration": 0,
+      "text": "smaller sections while it is called a Finley tree you don't actually need tree"
+    },
+    {
+      "start": 163.97,
+      "duration": 0,
+      "text": "Finley tree you don't actually need tree"
+    },
+    {
+      "start": 163.98,
+      "duration": 0,
+      "text": "Finley tree you don't actually need tree nodes with pointers instead it's an"
+    },
+    {
+      "start": 166.94,
+      "duration": 0,
+      "text": "nodes with pointers instead it's an"
+    },
+    {
+      "start": 166.95,
+      "duration": 0,
+      "text": "nodes with pointers instead it's an additional array where half of the"
+    },
+    {
+      "start": 168.92000000000002,
+      "duration": 0,
+      "text": "additional array where half of the"
+    },
+    {
+      "start": 168.93,
+      "duration": 0,
+      "text": "additional array where half of the elements correspond to sections of"
+    },
+    {
+      "start": 170.63,
+      "duration": 0,
+      "text": "elements correspond to sections of"
+    },
+    {
+      "start": 170.64,
+      "duration": 0,
+      "text": "elements correspond to sections of length one 1/4 of elements correspond to"
+    },
+    {
+      "start": 173.75,
+      "duration": 0,
+      "text": "length one 1/4 of elements correspond to"
+    },
+    {
+      "start": 173.76,
+      "duration": 0,
+      "text": "length one 1/4 of elements correspond to sections of length 2 and so on which"
+    },
+    {
+      "start": 176.6,
+      "duration": 0,
+      "text": "sections of length 2 and so on which"
+    },
+    {
+      "start": 176.61,
+      "duration": 0,
+      "text": "sections of length 2 and so on which resembles a tree structure let's take a"
+    },
+    {
+      "start": 179.39,
+      "duration": 0,
+      "text": "resembles a tree structure let's take a"
+    },
+    {
+      "start": 179.4,
+      "duration": 0,
+      "text": "resembles a tree structure let's take a look at this more carefully this is the"
+    },
+    {
+      "start": 182.36,
+      "duration": 0,
+      "text": "look at this more carefully this is the"
+    },
+    {
+      "start": 182.37,
+      "duration": 0,
+      "text": "look at this more carefully this is the same array as before but its display"
+    },
+    {
+      "start": 185.059,
+      "duration": 0,
+      "text": "same array as before but its display"
+    },
+    {
+      "start": 185.069,
+      "duration": 0,
+      "text": "same array as before but its display going from top to bottom this makes"
+    },
+    {
+      "start": 188.059,
+      "duration": 0,
+      "text": "going from top to bottom this makes"
+    },
+    {
+      "start": 188.069,
+      "duration": 0,
+      "text": "going from top to bottom this makes reading the binary encoding of index"
+    },
+    {
+      "start": 189.8,
+      "duration": 0,
+      "text": "reading the binary encoding of index"
+    },
+    {
+      "start": 189.81,
+      "duration": 0,
+      "text": "reading the binary encoding of index numbers a little more intuitive also"
+    },
+    {
+      "start": 192.32,
+      "duration": 0,
+      "text": "numbers a little more intuitive also"
+    },
+    {
+      "start": 192.33,
+      "duration": 0,
+      "text": "numbers a little more intuitive also we're going to assume that the array"
+    },
+    {
+      "start": 194.12,
+      "duration": 0,
+      "text": "we're going to assume that the array"
+    },
+    {
+      "start": 194.13,
+      "duration": 0,
+      "text": "we're going to assume that the array index starts with 1 in most computer"
+    },
+    {
+      "start": 196.75900000000001,
+      "duration": 0,
+      "text": "index starts with 1 in most computer"
+    },
+    {
+      "start": 196.769,
+      "duration": 0,
+      "text": "index starts with 1 in most computer languages the array index normally"
+    },
+    {
+      "start": 198.14,
+      "duration": 0,
+      "text": "languages the array index normally"
+    },
+    {
+      "start": 198.15,
+      "duration": 0,
+      "text": "languages the array index normally starts with 0 so just create an array of"
+    },
+    {
+      "start": 200.03,
+      "duration": 0,
+      "text": "starts with 0 so just create an array of"
+    },
+    {
+      "start": 200.04,
+      "duration": 0,
+      "text": "starts with 0 so just create an array of length n plus 1 and ignore the element"
+    },
+    {
+      "start": 202.4,
+      "duration": 0,
+      "text": "length n plus 1 and ignore the element"
+    },
+    {
+      "start": 202.41,
+      "duration": 0,
+      "text": "length n plus 1 and ignore the element at index 0 in 1993 paper Peter Fenwick"
+    },
+    {
+      "start": 207.07999999999998,
+      "duration": 0,
+      "text": "at index 0 in 1993 paper Peter Fenwick"
+    },
+    {
+      "start": 207.09,
+      "duration": 0,
+      "text": "at index 0 in 1993 paper Peter Fenwick describes a very intuitive way of"
+    },
+    {
+      "start": 209.50900000000001,
+      "duration": 0,
+      "text": "describes a very intuitive way of"
+    },
+    {
+      "start": 209.519,
+      "duration": 0,
+      "text": "describes a very intuitive way of assigning each array index to a node on"
+    },
+    {
+      "start": 212.0,
+      "duration": 0,
+      "text": "assigning each array index to a node on"
+    },
+    {
+      "start": 212.01,
+      "duration": 0,
+      "text": "assigning each array index to a node on a tree using the index number itself"
+    },
+    {
+      "start": 215.07999999999998,
+      "duration": 0,
+      "text": "a tree using the index number itself"
+    },
+    {
+      "start": 215.09,
+      "duration": 0,
+      "text": "a tree using the index number itself start off by just looking at the"
+    },
+    {
+      "start": 217.16,
+      "duration": 0,
+      "text": "start off by just looking at the"
+    },
+    {
+      "start": 217.17000000000002,
+      "duration": 0,
+      "text": "start off by just looking at the rightmost bit of the index number"
+    },
+    {
+      "start": 218.809,
+      "duration": 0,
+      "text": "rightmost bit of the index number"
+    },
+    {
+      "start": 218.81900000000002,
+      "duration": 0,
+      "text": "rightmost bit of the index number encoded in binary if the bit is 1 then"
+    },
+    {
+      "start": 223.75900000000001,
+      "duration": 0,
+      "text": "encoded in binary if the bit is 1 then"
+    },
+    {
+      "start": 223.769,
+      "duration": 0,
+      "text": "encoded in binary if the bit is 1 then the Fenwick tree will simply store a"
+    },
+    {
+      "start": 225.559,
+      "duration": 0,
+      "text": "the Fenwick tree will simply store a"
+    },
+    {
+      "start": 225.56900000000002,
+      "duration": 0,
+      "text": "the Fenwick tree will simply store a copy of the value from the original"
+    },
+    {
+      "start": 227.42000000000002,
+      "duration": 0,
+      "text": "copy of the value from the original"
+    },
+    {
+      "start": 227.43,
+      "duration": 0,
+      "text": "copy of the value from the original array half of all index numbers the"
+    },
+    {
+      "start": 230.75,
+      "duration": 0,
+      "text": "array half of all index numbers the"
+    },
+    {
+      "start": 230.76,
+      "duration": 0,
+      "text": "array half of all index numbers the advance have the rightmost bit set to 1"
+    },
+    {
+      "start": 233.379,
+      "duration": 0,
+      "text": "advance have the rightmost bit set to 1"
+    },
+    {
+      "start": 233.389,
+      "duration": 0,
+      "text": "advance have the rightmost bit set to 1 you could imagine this being the"
+    },
+    {
+      "start": 235.57999999999998,
+      "duration": 0,
+      "text": "you could imagine this being the"
+    },
+    {
+      "start": 235.59,
+      "duration": 0,
+      "text": "you could imagine this being the bottommost layer of a tree for the"
+    },
+    {
+      "start": 238.97,
+      "duration": 0,
+      "text": "bottommost layer of a tree for the"
+    },
+    {
+      "start": 238.98,
+      "duration": 0,
+      "text": "bottommost layer of a tree for the remaining indices if it's the second"
+    },
+    {
+      "start": 241.759,
+      "duration": 0,
+      "text": "remaining indices if it's the second"
+    },
+    {
+      "start": 241.769,
+      "duration": 0,
+      "text": "remaining indices if it's the second rightmost bit that's set to 1 then we"
+    },
+    {
+      "start": 244.22,
+      "duration": 0,
+      "text": "rightmost bit that's set to 1 then we"
+    },
+    {
+      "start": 244.23,
+      "duration": 0,
+      "text": "rightmost bit that's set to 1 then we sum up two values note that only half as"
+    },
+    {
+      "start": 247.58,
+      "duration": 0,
+      "text": "sum up two values note that only half as"
+    },
+    {
+      "start": 247.59,
+      "duration": 0,
+      "text": "sum up two values note that only half as many indices fit this criteria"
+    },
+    {
+      "start": 249.72899999999998,
+      "duration": 0,
+      "text": "many indices fit this criteria"
+    },
+    {
+      "start": 249.739,
+      "duration": 0,
+      "text": "many indices fit this criteria likewise if it's the third rightmost bit"
+    },
+    {
+      "start": 252.89,
+      "duration": 0,
+      "text": "likewise if it's the third rightmost bit"
+    },
+    {
+      "start": 252.9,
+      "duration": 0,
+      "text": "likewise if it's the third rightmost bit that's at 1 then with some 4 values"
+    },
+    {
+      "start": 255.5,
+      "duration": 0,
+      "text": "that's at 1 then with some 4 values"
+    },
+    {
+      "start": 255.51,
+      "duration": 0,
+      "text": "that's at 1 then with some 4 values again doubling the range of segments"
+    },
+    {
+      "start": 258.56,
+      "duration": 0,
+      "text": "again doubling the range of segments"
+    },
+    {
+      "start": 258.57,
+      "duration": 0,
+      "text": "again doubling the range of segments that the sum encompasses and so on"
+    },
+    {
+      "start": 261.92,
+      "duration": 0,
+      "text": "that the sum encompasses and so on"
+    },
+    {
+      "start": 261.93,
+      "duration": 0,
+      "text": "that the sum encompasses and so on following an exponential progression"
+    },
+    {
+      "start": 264.43,
+      "duration": 0,
+      "text": "following an exponential progression"
+    },
+    {
+      "start": 264.44,
+      "duration": 0,
+      "text": "following an exponential progression let's try using this field"
+    },
+    {
+      "start": 266.76,
+      "duration": 0,
+      "text": "let's try using this field"
+    },
+    {
+      "start": 266.77,
+      "duration": 0,
+      "text": "let's try using this field three to get the total in the range from"
+    },
+    {
+      "start": 269.309,
+      "duration": 0,
+      "text": "three to get the total in the range from"
+    },
+    {
+      "start": 269.319,
+      "duration": 0,
+      "text": "three to get the total in the range from one to seven the sum function is"
+    },
+    {
+      "start": 273.51,
+      "duration": 0,
+      "text": "one to seven the sum function is"
+    },
+    {
+      "start": 273.52,
+      "duration": 0,
+      "text": "one to seven the sum function is incredibly simple start at the given"
+    },
+    {
+      "start": 276.749,
+      "duration": 0,
+      "text": "incredibly simple start at the given"
+    },
+    {
+      "start": 276.759,
+      "duration": 0,
+      "text": "incredibly simple start at the given index I and add the value add that index"
+    },
+    {
+      "start": 279.80899999999997,
+      "duration": 0,
+      "text": "index I and add the value add that index"
+    },
+    {
+      "start": 279.819,
+      "duration": 0,
+      "text": "index I and add the value add that index to the running sum then flip the last"
+    },
+    {
+      "start": 282.719,
+      "duration": 0,
+      "text": "to the running sum then flip the last"
+    },
+    {
+      "start": 282.729,
+      "duration": 0,
+      "text": "to the running sum then flip the last set bit of I will discuss this in detail"
+    },
+    {
+      "start": 285.48,
+      "duration": 0,
+      "text": "set bit of I will discuss this in detail"
+    },
+    {
+      "start": 285.49,
+      "duration": 0,
+      "text": "set bit of I will discuss this in detail shortly and repeat until all bits of I"
+    },
+    {
+      "start": 289.379,
+      "duration": 0,
+      "text": "shortly and repeat until all bits of I"
+    },
+    {
+      "start": 289.389,
+      "duration": 0,
+      "text": "shortly and repeat until all bits of I are zero for example suppose we want to"
+    },
+    {
+      "start": 293.76,
+      "duration": 0,
+      "text": "are zero for example suppose we want to"
+    },
+    {
+      "start": 293.77,
+      "duration": 0,
+      "text": "are zero for example suppose we want to get the sum from 1 to 7 we call this"
+    },
+    {
+      "start": 296.909,
+      "duration": 0,
+      "text": "get the sum from 1 to 7 we call this"
+    },
+    {
+      "start": 296.919,
+      "duration": 0,
+      "text": "get the sum from 1 to 7 we call this function with I equals 7 which in binary"
+    },
+    {
+      "start": 299.37,
+      "duration": 0,
+      "text": "function with I equals 7 which in binary"
+    },
+    {
+      "start": 299.38,
+      "duration": 0,
+      "text": "function with I equals 7 which in binary is 0 0 1 1 1 so it has 3 bits that are"
+    },
+    {
+      "start": 303.659,
+      "duration": 0,
+      "text": "is 0 0 1 1 1 so it has 3 bits that are"
+    },
+    {
+      "start": 303.669,
+      "duration": 0,
+      "text": "is 0 0 1 1 1 so it has 3 bits that are set to 1 thus the loop will repeat 3"
+    },
+    {
+      "start": 306.99,
+      "duration": 0,
+      "text": "set to 1 thus the loop will repeat 3"
+    },
+    {
+      "start": 307.0,
+      "duration": 0,
+      "text": "set to 1 thus the loop will repeat 3 times adding values at index 7 6 &amp; 4 not"
+    },
+    {
+      "start": 312.24,
+      "duration": 0,
+      "text": "times adding values at index 7 6 &amp; 4 not"
+    },
+    {
+      "start": 312.25,
+      "duration": 0,
+      "text": "times adding values at index 7 6 &amp; 4 not how we didn't have to iterate over each"
+    },
+    {
+      "start": 314.43,
+      "duration": 0,
+      "text": "how we didn't have to iterate over each"
+    },
+    {
+      "start": 314.44,
+      "duration": 0,
+      "text": "how we didn't have to iterate over each item in the array from 1 to 7 we were"
+    },
+    {
+      "start": 317.46,
+      "duration": 0,
+      "text": "item in the array from 1 to 7 we were"
+    },
+    {
+      "start": 317.47,
+      "duration": 0,
+      "text": "item in the array from 1 to 7 we were able to skip some of the items this is"
+    },
+    {
+      "start": 320.219,
+      "duration": 0,
+      "text": "able to skip some of the items this is"
+    },
+    {
+      "start": 320.229,
+      "duration": 0,
+      "text": "able to skip some of the items this is what makes the computation significantly"
+    },
+    {
+      "start": 322.02,
+      "duration": 0,
+      "text": "what makes the computation significantly"
+    },
+    {
+      "start": 322.03,
+      "duration": 0,
+      "text": "what makes the computation significantly faster when dealing with larger arrays"
+    },
+    {
+      "start": 324.409,
+      "duration": 0,
+      "text": "faster when dealing with larger arrays"
+    },
+    {
+      "start": 324.419,
+      "duration": 0,
+      "text": "faster when dealing with larger arrays here is another example the running sum"
+    },
+    {
+      "start": 328.05,
+      "duration": 0,
+      "text": "here is another example the running sum"
+    },
+    {
+      "start": 328.06,
+      "duration": 0,
+      "text": "here is another example the running sum from 1 to 8 is simply the value at index"
+    },
+    {
+      "start": 330.689,
+      "duration": 0,
+      "text": "from 1 to 8 is simply the value at index"
+    },
+    {
+      "start": 330.699,
+      "duration": 0,
+      "text": "from 1 to 8 is simply the value at index 8 18 binary is 0 1 0 0 0 so there's only"
+    },
+    {
+      "start": 336.51,
+      "duration": 0,
+      "text": "8 18 binary is 0 1 0 0 0 so there's only"
+    },
+    {
+      "start": 336.52,
+      "duration": 0,
+      "text": "8 18 binary is 0 1 0 0 0 so there's only a single one bit"
+    },
+    {
+      "start": 337.74,
+      "duration": 0,
+      "text": "a single one bit"
+    },
+    {
+      "start": 337.75,
+      "duration": 0,
+      "text": "a single one bit thus the loop will execute only once in"
+    },
+    {
+      "start": 341.64,
+      "duration": 0,
+      "text": "thus the loop will execute only once in"
+    },
+    {
+      "start": 341.65,
+      "duration": 0,
+      "text": "thus the loop will execute only once in other words the value at index 8"
+    },
+    {
+      "start": 343.409,
+      "duration": 0,
+      "text": "other words the value at index 8"
+    },
+    {
+      "start": 343.419,
+      "duration": 0,
+      "text": "other words the value at index 8 encompasses the whole sub range of 1 to"
+    },
+    {
+      "start": 345.959,
+      "duration": 0,
+      "text": "encompasses the whole sub range of 1 to"
+    },
+    {
+      "start": 345.969,
+      "duration": 0,
+      "text": "encompasses the whole sub range of 1 to 8 the running time of this function is a"
+    },
+    {
+      "start": 349.589,
+      "duration": 0,
+      "text": "8 the running time of this function is a"
+    },
+    {
+      "start": 349.599,
+      "duration": 0,
+      "text": "8 the running time of this function is a VC log base 2 of n since the while loop"
+    },
+    {
+      "start": 353.189,
+      "duration": 0,
+      "text": "VC log base 2 of n since the while loop"
+    },
+    {
+      "start": 353.199,
+      "duration": 0,
+      "text": "VC log base 2 of n since the while loop repeats however many 1 bits there in"
+    },
+    {
+      "start": 355.649,
+      "duration": 0,
+      "text": "repeats however many 1 bits there in"
+    },
+    {
+      "start": 355.659,
+      "duration": 0,
+      "text": "repeats however many 1 bits there in index number going back to the line of"
+    },
+    {
+      "start": 360.3,
+      "duration": 0,
+      "text": "index number going back to the line of"
+    },
+    {
+      "start": 360.31,
+      "duration": 0,
+      "text": "index number going back to the line of code that flips the last set bit of AI"
+    },
+    {
+      "start": 362.64,
+      "duration": 0,
+      "text": "code that flips the last set bit of AI"
+    },
+    {
+      "start": 362.65,
+      "duration": 0,
+      "text": "code that flips the last set bit of AI let's walk through an example the number"
+    },
+    {
+      "start": 366.209,
+      "duration": 0,
+      "text": "let's walk through an example the number"
+    },
+    {
+      "start": 366.219,
+      "duration": 0,
+      "text": "let's walk through an example the number 7 in binary encoding is 0 0 1 1 1 the"
+    },
+    {
+      "start": 370.92,
+      "duration": 0,
+      "text": "7 in binary encoding is 0 0 1 1 1 the"
+    },
+    {
+      "start": 370.93,
+      "duration": 0,
+      "text": "7 in binary encoding is 0 0 1 1 1 the number negative 7 is 1 1 0 0 1 this is"
+    },
+    {
+      "start": 375.54,
+      "duration": 0,
+      "text": "number negative 7 is 1 1 0 0 1 this is"
+    },
+    {
+      "start": 375.55,
+      "duration": 0,
+      "text": "number negative 7 is 1 1 0 0 1 this is how most computers store negative"
+    },
+    {
+      "start": 377.43,
+      "duration": 0,
+      "text": "how most computers store negative"
+    },
+    {
+      "start": 377.44,
+      "duration": 0,
+      "text": "how most computers store negative numbers this encoding scheme is called"
+    },
+    {
+      "start": 380.76,
+      "duration": 0,
+      "text": "numbers this encoding scheme is called"
+    },
+    {
+      "start": 380.77,
+      "duration": 0,
+      "text": "numbers this encoding scheme is called two's complement and it's calculated by"
+    },
+    {
+      "start": 383.64,
+      "duration": 0,
+      "text": "two's complement and it's calculated by"
+    },
+    {
+      "start": 383.65,
+      "duration": 0,
+      "text": "two's complement and it's calculated by flipping all of the bits and then adding"
+    },
+    {
+      "start": 385.83,
+      "duration": 0,
+      "text": "flipping all of the bits and then adding"
+    },
+    {
+      "start": 385.84,
+      "duration": 0,
+      "text": "flipping all of the bits and then adding one finally subtracting from the"
+    },
+    {
+      "start": 389.279,
+      "duration": 0,
+      "text": "one finally subtracting from the"
+    },
+    {
+      "start": 389.289,
+      "duration": 0,
+      "text": "one finally subtracting from the original value flips the rightmost set"
+    },
+    {
+      "start": 392.30899999999997,
+      "duration": 0,
+      "text": "original value flips the rightmost set"
+    },
+    {
+      "start": 392.319,
+      "duration": 0,
+      "text": "original value flips the rightmost set bit from 1 to 0"
+    },
+    {
+      "start": 394.709,
+      "duration": 0,
+      "text": "bit from 1 to 0"
+    },
+    {
+      "start": 394.719,
+      "duration": 0,
+      "text": "bit from 1 to 0 now let's check what happens when an"
+    },
+    {
+      "start": 397.379,
+      "duration": 0,
+      "text": "now let's check what happens when an"
+    },
+    {
+      "start": 397.389,
+      "duration": 0,
+      "text": "now let's check what happens when an update is made to the data array"
+    },
+    {
+      "start": 399.289,
+      "duration": 0,
+      "text": "update is made to the data array"
+    },
+    {
+      "start": 399.299,
+      "duration": 0,
+      "text": "update is made to the data array hopefully recomputing the filmic tree"
+    },
+    {
+      "start": 401.969,
+      "duration": 0,
+      "text": "hopefully recomputing the filmic tree"
+    },
+    {
+      "start": 401.979,
+      "duration": 0,
+      "text": "hopefully recomputing the filmic tree will not be too costly suppose we want"
+    },
+    {
+      "start": 406.769,
+      "duration": 0,
+      "text": "will not be too costly suppose we want"
+    },
+    {
+      "start": 406.779,
+      "duration": 0,
+      "text": "will not be too costly suppose we want to change the data array at index four"
+    },
+    {
+      "start": 409.729,
+      "duration": 0,
+      "text": "to change the data array at index four"
+    },
+    {
+      "start": 409.739,
+      "duration": 0,
+      "text": "to change the data array at index four from negative three to seven effectively"
+    },
+    {
+      "start": 413.249,
+      "duration": 0,
+      "text": "from negative three to seven effectively"
+    },
+    {
+      "start": 413.259,
+      "duration": 0,
+      "text": "from negative three to seven effectively adding ten this process is very similar"
+    },
+    {
+      "start": 416.639,
+      "duration": 0,
+      "text": "adding ten this process is very similar"
+    },
+    {
+      "start": 416.649,
+      "duration": 0,
+      "text": "adding ten this process is very similar except after updating the value at a"
+    },
+    {
+      "start": 418.859,
+      "duration": 0,
+      "text": "except after updating the value at a"
+    },
+    {
+      "start": 418.869,
+      "duration": 0,
+      "text": "except after updating the value at a particular index we need to propagate"
+    },
+    {
+      "start": 421.139,
+      "duration": 0,
+      "text": "particular index we need to propagate"
+    },
+    {
+      "start": 421.149,
+      "duration": 0,
+      "text": "particular index we need to propagate the change to the end of the array we"
+    },
+    {
+      "start": 424.079,
+      "duration": 0,
+      "text": "the change to the end of the array we"
+    },
+    {
+      "start": 424.089,
+      "duration": 0,
+      "text": "the change to the end of the array we don't need to touch each and every item"
+    },
+    {
+      "start": 425.759,
+      "duration": 0,
+      "text": "don't need to touch each and every item"
+    },
+    {
+      "start": 425.769,
+      "duration": 0,
+      "text": "don't need to touch each and every item rather only the items that exponentially"
+    },
+    {
+      "start": 429.059,
+      "duration": 0,
+      "text": "rather only the items that exponentially"
+    },
+    {
+      "start": 429.069,
+      "duration": 0,
+      "text": "rather only the items that exponentially increasing intervals the algorithm for"
+    },
+    {
+      "start": 431.939,
+      "duration": 0,
+      "text": "increasing intervals the algorithm for"
+    },
+    {
+      "start": 431.949,
+      "duration": 0,
+      "text": "increasing intervals the algorithm for picking the index to propagate to is"
+    },
+    {
+      "start": 433.859,
+      "duration": 0,
+      "text": "picking the index to propagate to is"
+    },
+    {
+      "start": 433.869,
+      "duration": 0,
+      "text": "picking the index to propagate to is almost exactly the same except we now"
+    },
+    {
+      "start": 436.199,
+      "duration": 0,
+      "text": "almost exactly the same except we now"
+    },
+    {
+      "start": 436.209,
+      "duration": 0,
+      "text": "almost exactly the same except we now add the least significant set bit"
+    },
+    {
+      "start": 438.419,
+      "duration": 0,
+      "text": "add the least significant set bit"
+    },
+    {
+      "start": 438.429,
+      "duration": 0,
+      "text": "add the least significant set bit instead of subtracting it in this"
+    },
+    {
+      "start": 441.959,
+      "duration": 0,
+      "text": "instead of subtracting it in this"
+    },
+    {
+      "start": 441.969,
+      "duration": 0,
+      "text": "instead of subtracting it in this example after updating the Fenwick tree"
+    },
+    {
+      "start": 444.749,
+      "duration": 0,
+      "text": "example after updating the Fenwick tree"
+    },
+    {
+      "start": 444.759,
+      "duration": 0,
+      "text": "example after updating the Fenwick tree at index 4 adding the least significant"
+    },
+    {
+      "start": 448.019,
+      "duration": 0,
+      "text": "at index 4 adding the least significant"
+    },
+    {
+      "start": 448.029,
+      "duration": 0,
+      "text": "at index 4 adding the least significant set bit results in 8 on the following"
+    },
+    {
+      "start": 451.589,
+      "duration": 0,
+      "text": "set bit results in 8 on the following"
+    },
+    {
+      "start": 451.599,
+      "duration": 0,
+      "text": "set bit results in 8 on the following iteration of the loop"
+    },
+    {
+      "start": 452.819,
+      "duration": 0,
+      "text": "iteration of the loop"
+    },
+    {
+      "start": 452.829,
+      "duration": 0,
+      "text": "iteration of the loop adding the least significant set bit"
+    },
+    {
+      "start": 454.589,
+      "duration": 0,
+      "text": "adding the least significant set bit"
+    },
+    {
+      "start": 454.599,
+      "duration": 0,
+      "text": "adding the least significant set bit results in 16 which is longer than the"
+    },
+    {
+      "start": 457.379,
+      "duration": 0,
+      "text": "results in 16 which is longer than the"
+    },
+    {
+      "start": 457.389,
+      "duration": 0,
+      "text": "results in 16 which is longer than the length of our array so the function"
+    },
+    {
+      "start": 459.54,
+      "duration": 0,
+      "text": "length of our array so the function"
+    },
+    {
+      "start": 459.55,
+      "duration": 0,
+      "text": "length of our array so the function halts the last point to cover is how to"
+    },
+    {
+      "start": 464.369,
+      "duration": 0,
+      "text": "halts the last point to cover is how to"
+    },
+    {
+      "start": 464.379,
+      "duration": 0,
+      "text": "halts the last point to cover is how to populate the finding tree you could"
+    },
+    {
+      "start": 467.189,
+      "duration": 0,
+      "text": "populate the finding tree you could"
+    },
+    {
+      "start": 467.199,
+      "duration": 0,
+      "text": "populate the finding tree you could start with an array initialized to 0 and"
+    },
+    {
+      "start": 469.379,
+      "duration": 0,
+      "text": "start with an array initialized to 0 and"
+    },
+    {
+      "start": 469.389,
+      "duration": 0,
+      "text": "start with an array initialized to 0 and keep calling the add sub routine for"
+    },
+    {
+      "start": 472.499,
+      "duration": 0,
+      "text": "keep calling the add sub routine for"
+    },
+    {
+      "start": 472.509,
+      "duration": 0,
+      "text": "keep calling the add sub routine for every element in the data array the"
+    },
+    {
+      "start": 475.109,
+      "duration": 0,
+      "text": "every element in the data array the"
+    },
+    {
+      "start": 475.119,
+      "duration": 0,
+      "text": "every element in the data array the subroutine runs in order of log n so the"
+    },
+    {
+      "start": 478.709,
+      "duration": 0,
+      "text": "subroutine runs in order of log n so the"
+    },
+    {
+      "start": 478.719,
+      "duration": 0,
+      "text": "subroutine runs in order of log n so the total time would be order n log n but if"
+    },
+    {
+      "start": 482.609,
+      "duration": 0,
+      "text": "total time would be order n log n but if"
+    },
+    {
+      "start": 482.619,
+      "duration": 0,
+      "text": "total time would be order n log n but if you wanna be cool and with in linear"
+    },
+    {
+      "start": 484.949,
+      "duration": 0,
+      "text": "you wanna be cool and with in linear"
+    },
+    {
+      "start": 484.959,
+      "duration": 0,
+      "text": "you wanna be cool and with in linear time you could use the following very"
+    },
+    {
+      "start": 487.799,
+      "duration": 0,
+      "text": "time you could use the following very"
+    },
+    {
+      "start": 487.809,
+      "duration": 0,
+      "text": "time you could use the following very simple algorithm make a copy of the"
+    },
+    {
+      "start": 492.119,
+      "duration": 0,
+      "text": "simple algorithm make a copy of the"
+    },
+    {
+      "start": 492.129,
+      "duration": 0,
+      "text": "simple algorithm make a copy of the original array again we're going to"
+    },
+    {
+      "start": 494.489,
+      "duration": 0,
+      "text": "original array again we're going to"
+    },
+    {
+      "start": 494.499,
+      "duration": 0,
+      "text": "original array again we're going to assume that data starts at index 1 not 0"
+    },
+    {
+      "start": 498.169,
+      "duration": 0,
+      "text": "assume that data starts at index 1 not 0"
+    },
+    {
+      "start": 498.179,
+      "duration": 0,
+      "text": "assume that data starts at index 1 not 0 iterate from the beginning of the array"
+    },
+    {
+      "start": 500.339,
+      "duration": 0,
+      "text": "iterate from the beginning of the array"
+    },
+    {
+      "start": 500.349,
+      "duration": 0,
+      "text": "iterate from the beginning of the array adding the value at index I to its"
+    },
+    {
+      "start": 503.1,
+      "duration": 0,
+      "text": "adding the value at index I to its"
+    },
+    {
+      "start": 503.11,
+      "duration": 0,
+      "text": "adding the value at index I to its parent range not all the parent ranges"
+    },
+    {
+      "start": 506.279,
+      "duration": 0,
+      "text": "parent range not all the parent ranges"
+    },
+    {
+      "start": 506.289,
+      "duration": 0,
+      "text": "parent range not all the parent ranges just the immediate one the index of the"
+    },
+    {
+      "start": 509.429,
+      "duration": 0,
+      "text": "just the immediate one the index of the"
+    },
+    {
+      "start": 509.439,
+      "duration": 0,
+      "text": "just the immediate one the index of the parent range is calculated by taking the"
+    },
+    {
+      "start": 511.679,
+      "duration": 0,
+      "text": "parent range is calculated by taking the"
+    },
+    {
+      "start": 511.689,
+      "duration": 0,
+      "text": "parent range is calculated by taking the number of the last set bit and adding it"
+    },
+    {
+      "start": 514.199,
+      "duration": 0,
+      "text": "number of the last set bit and adding it"
+    },
+    {
+      "start": 514.2090000000001,
+      "duration": 0,
+      "text": "number of the last set bit and adding it to the index itself"
+    },
+    {
+      "start": 516.76,
+      "duration": 0,
+      "text": "to the index itself"
+    },
+    {
+      "start": 516.77,
+      "duration": 0,
+      "text": "to the index itself the examples here were using addition as"
+    },
+    {
+      "start": 519.519,
+      "duration": 0,
+      "text": "the examples here were using addition as"
+    },
+    {
+      "start": 519.529,
+      "duration": 0,
+      "text": "the examples here were using addition as the range operation but multiplication"
+    },
+    {
+      "start": 522.19,
+      "duration": 0,
+      "text": "the range operation but multiplication"
+    },
+    {
+      "start": 522.2,
+      "duration": 0,
+      "text": "the range operation but multiplication as well as XOR operation work equally"
+    },
+    {
+      "start": 525.22,
+      "duration": 0,
+      "text": "as well as XOR operation work equally"
+    },
+    {
+      "start": 525.23,
+      "duration": 0,
+      "text": "as well as XOR operation work equally well perhaps the one major drawback is"
+    },
+    {
+      "start": 528.55,
+      "duration": 0,
+      "text": "well perhaps the one major drawback is"
+    },
+    {
+      "start": 528.56,
+      "duration": 0,
+      "text": "well perhaps the one major drawback is that if you need to inserts or deletes"
+    },
+    {
+      "start": 530.22,
+      "duration": 0,
+      "text": "that if you need to inserts or deletes"
+    },
+    {
+      "start": 530.23,
+      "duration": 0,
+      "text": "that if you need to inserts or deletes those are expensive to compute but still"
+    },
+    {
+      "start": 533.829,
+      "duration": 0,
+      "text": "those are expensive to compute but still"
+    },
+    {
+      "start": 533.8389999999999,
+      "duration": 0,
+      "text": "those are expensive to compute but still being able to do range operations as"
+    },
+    {
+      "start": 537.01,
+      "duration": 0,
+      "text": "being able to do range operations as"
+    },
+    {
+      "start": 537.02,
+      "duration": 0,
+      "text": "being able to do range operations as well as point updates in log n running"
+    },
+    {
+      "start": 539.26,
+      "duration": 0,
+      "text": "well as point updates in log n running"
+    },
+    {
+      "start": 539.27,
+      "duration": 0,
+      "text": "well as point updates in log n running time is pretty awesome"
+    },
+    {
+      "start": 541.17,
+      "duration": 0,
+      "text": "time is pretty awesome"
+    },
+    {
+      "start": 541.18,
+      "duration": 0,
+      "text": "time is pretty awesome there is even a special scenario where a"
+    },
+    {
+      "start": 544.96,
+      "duration": 0,
+      "text": "there is even a special scenario where a"
+    },
+    {
+      "start": 544.97,
+      "duration": 0,
+      "text": "there is even a special scenario where a finook tree could be used to facilitate"
+    },
+    {
+      "start": 547.09,
+      "duration": 0,
+      "text": "finook tree could be used to facilitate"
+    },
+    {
+      "start": 547.1,
+      "duration": 0,
+      "text": "finook tree could be used to facilitate updates done to a whole set of elements"
+    },
+    {
+      "start": 550.18,
+      "duration": 0,
+      "text": "updates done to a whole set of elements"
+    },
+    {
+      "start": 550.19,
+      "duration": 0,
+      "text": "updates done to a whole set of elements in log n running time if you're curious"
+    },
+    {
+      "start": 553.24,
+      "duration": 0,
+      "text": "in log n running time if you're curious"
+    },
+    {
+      "start": 553.25,
+      "duration": 0,
+      "text": "in log n running time if you're curious about it please subscribe so as not to"
+    },
+    {
+      "start": 555.699,
+      "duration": 0,
+      "text": "about it please subscribe so as not to"
+    },
+    {
+      "start": 555.709,
+      "duration": 0,
+      "text": "about it please subscribe so as not to miss our next episode of stable sort and"
+    },
+    {
+      "start": 558.13,
+      "duration": 0,
+      "text": "miss our next episode of stable sort and"
+    },
+    {
+      "start": 558.14,
+      "duration": 0,
+      "text": "miss our next episode of stable sort and which we'll discuss exactly this use"
+    },
+    {
+      "start": 560.59,
+      "duration": 0,
+      "text": "which we'll discuss exactly this use"
+    },
+    {
+      "start": 560.6,
+      "duration": 0,
+      "text": "which we'll discuss exactly this use case"
+    },
+    {
+      "start": 561.56,
+      "duration": 0,
+      "text": "case"
+    },
+    {
+      "start": 561.57,
+      "duration": 0,
+      "text": "case [Music]"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:03.017650",
+  "transcript_source": "yt-dlp-auto"
+}

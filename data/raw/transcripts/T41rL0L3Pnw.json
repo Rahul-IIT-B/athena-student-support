@@ -1,0 +1,4942 @@
+{
+  "video_id": "T41rL0L3Pnw",
+  "title": "Set Matrix Zeroes - In-place - Leetcode 73",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=T41rL0L3Pnw",
+  "duration": 1085.0,
+  "transcript": "hey everyone welcome back and let's hey everyone welcome back and let's write some more neat code today write some more neat code today write some more neat code today so today let's look at set matrix zeros so today let's look at set matrix zeros so today let's look at set matrix zeros we are given an m by n matrix we are given an m by n matrix we are given an m by n matrix and we want to go through every element and we want to go through every element and we want to go through every element if we see that an element is zero we're if we see that an element is zero we're if we see that an element is zero we're gonna set the entire row gonna set the entire row gonna set the entire row and the entire column to zero so for and the entire column to zero so for and the entire column to zero so for example we're given example we're given example we're given a grid there's only one zero so what are a grid there's only one zero so what are a grid there's only one zero so what are we gonna do we're gonna set everything we gonna do we're gonna set everything we gonna do we're gonna set everything in the column to zero we're gonna set in the column to zero we're gonna set in the column to zero we're gonna set everything everything everything in the row to zero and then we see in the row to zero and then we see in the row to zero and then we see the output is exactly that right we got the output is exactly that right we got the output is exactly that right we got some some some zeros and then this is going to be our zeros and then this is going to be our zeros and then this is going to be our output output output and as you can see there's a bunch of and as you can see there's a bunch of and as you can see there's a bunch of ways to solve this problem ways to solve this problem ways to solve this problem with better and better complexities so with better and better complexities so with better and better complexities so i'm gonna i'm gonna i'm gonna show you the like bad solutions and then show you the like bad solutions and then show you the like bad solutions and then show you how you can use that to get the show you how you can use that to get the show you how you can use that to get the best solution best solution best solution because it's actually pretty intuitive because it's actually pretty intuitive because it's actually pretty intuitive so first so first so first let's say that this is our input array let's say that this is our input array let's say that this is our input array and and and we declare a copy of that array we declare a copy of that array we declare a copy of that array a copy of that matrix right so a copy of that matrix right so a copy of that matrix right so then we can what we can do is go through then we can what we can do is go through then we can what we can do is go through every position right so every position right so every position right so the first one is a one so we don't have the first one is a one so we don't have the first one is a one so we don't have to do anything then to do anything then to do anything then we get a zero what does that tell us we get a zero what does that tell us we get a zero what does that tell us that tells us that tells us that tells us that the entire column is going to be that the entire column is going to be that the entire column is going to be set to zero set to zero set to zero and the row is going to be set to zero and the row is going to be set to zero and the row is going to be set to zero so why can't we just do that in place so why can't we just do that in place so why can't we just do that in place like why can't i just put a zero here like why can't i just put a zero here like why can't i just put a zero here and then a zero here and now a zero here and then a zero here and now a zero here and then a zero here and now a zero here right right right because because there there's actually a because because there there's actually a because because there there's actually a good reason because good reason because good reason because so far we've checked off these spots we so far we've checked off these spots we so far we've checked off these spots we checked off checked off checked off this spot now we're over here right but this spot now we're over here right but this spot now we're over here right but we replaced that we replaced that we replaced that one with a zero now so now we're going one with a zero now so now we're going one with a zero now so now we're going to end up to end up to end up making this a zero and this is zero but making this a zero and this is zero but making this a zero and this is zero but that's not that's not that's not really what we want to do and that's the really what we want to do and that's the really what we want to do and that's the reason why we start off with a copy reason why we start off with a copy reason why we start off with a copy so when we make changes we're going to so when we make changes we're going to so when we make changes we're going to make changes to make changes to make changes to our copy and when we read the values our copy and when we read the values our copy and when we read the values we're going to read from our input so we're going to read from our input so we're going to read from our input so remember remember remember we did see a zero over here so we did see a zero over here so we did see a zero over here so in the copy we are gonna update in the copy we are gonna update in the copy we are gonna update the entire row so this is gonna be a the entire row so this is gonna be a the entire row so this is gonna be a zero zero zero this is gonna be a zero so every value this is gonna be a zero so every value this is gonna be a zero so every value in the row but we also have to do the in the row but we also have to do the in the row but we also have to do the column column column we see this is already a zero but this we see this is already a zero but this we see this is already a zero but this is gonna be changed so now we made is gonna be changed so now we made is gonna be changed so now we made changes to the copy so this is a zero changes to the copy so this is a zero changes to the copy so this is a zero but we see that this is still but we see that this is still but we see that this is still a one right because because now when we a one right because because now when we a one right because because now when we go to the next position which is this we go to the next position which is this we go to the next position which is this we see it's a one see it's a one see it's a one so we don't actually have to modify so we don't actually have to modify so we don't actually have to modify this column and this road this column and this road this column and this road right because we haven't even read this right because we haven't even read this right because we haven't even read this value yet value yet value yet and now we're just gonna continue so and now we're just gonna continue so and now we're just gonna continue so this is the next position this is the next position this is the next position in our matrix it's a one so we don't in our matrix it's a one so we don't in our matrix it's a one so we don't have to do anything have to do anything have to do anything and this is the next one it's a zero so and this is the next one it's a zero so and this is the next one it's a zero so it's time to it's time to it's time to set the entire column to zero and set set the entire column to zero and set set the entire column to zero and set the entire the entire the entire row to zero so in our copy we row to zero so in our copy we row to zero so in our copy we see that we actually already did this see that we actually already did this see that we actually already did this column so column so column so this is kind of an example of the this is kind of an example of the this is kind of an example of the repeated work that we're having to do repeated work that we're having to do repeated work that we're having to do right it kind of shows you that maybe right it kind of shows you that maybe right it kind of shows you that maybe having a copy having a copy having a copy is not the best solution but we still is not the best solution but we still is not the best solution but we still need to update the row so we're gonna need to update the row so we're gonna need to update the row so we're gonna change this to a zero change this to a zero change this to a zero and we're gonna change this to a zero so and we're gonna change this to a zero so and we're gonna change this to a zero so next we go to next we go to next we go to this position it's a one we don't have this position it's a one we don't have this position it's a one we don't have to do anything to do anything to do anything and then we go to the next position this and then we go to the next position this and then we go to the next position this is a zero so it's time to make some is a zero so it's time to make some is a zero so it's time to make some changes changes changes we're gonna set the entire column to we're gonna set the entire column to we're gonna set the entire column to zero and we're gonna set the entire zero and we're gonna set the entire zero and we're gonna set the entire row to zero in our copy so we see that row to zero in our copy so we see that row to zero in our copy so we see that this is already a zero so this is the this is already a zero so this is the this is already a zero so this is the only other value only other value only other value in the output that needs to be changed in the output that needs to be changed in the output that needs to be changed to zero to zero to zero and we see that the column has already and we see that the column has already and we see that the column has already been set to zero so clearly having a been set to zero so clearly having a been set to zero so clearly having a copy copy copy of the input array takes m by n memory of the input array takes m by n memory of the input array takes m by n memory and it's also not the most time and it's also not the most time and it's also not the most time efficient algorithm efficient algorithm efficient algorithm either so how can we do better we're either so how can we do better we're either so how can we do better we're noticing for noticing for noticing for every single cell in our input we're every single cell in our input we're every single cell in our input we're potentially having to update an potentially having to update an potentially having to update an entire row and an entire column entire row and an entire column entire row and an entire column can we prevent this repeated work yes can we prevent this repeated work yes can we prevent this repeated work yes i'm going to show you how so i'm going to show you how so i'm going to show you how so we see that we actually have a fixed we see that we actually have a fixed we see that we actually have a fixed amount of amount of amount of rows right let's call that m we have a rows right let's call that m we have a rows right let's call that m we have a fixed amount fixed amount fixed amount of columns n so worst case scenario of columns n so worst case scenario of columns n so worst case scenario all we're gonna have to do is make sure all we're gonna have to do is make sure all we're gonna have to do is make sure that every that every that every row is set to zero and then every column row is set to zero and then every column row is set to zero and then every column is set to zero so as we iterate is set to zero so as we iterate is set to zero so as we iterate through every single value in our input through every single value in our input through every single value in our input let's not update the copy we let's not update the copy we let's not update the copy we actually don't need the copy actually don't need the copy actually don't need the copy we need less memory we can have one we need less memory we can have one we need less memory we can have one array for the number array for the number array for the number of columns and one array for the number of columns and one array for the number of columns and one array for the number of of of rows and then we can mark these whether rows and then we can mark these whether rows and then we can mark these whether we want to we want to we want to fill in zeros or not and then at the fill in zeros or not and then at the fill in zeros or not and then at the end we can actually fill in the zeros end we can actually fill in the zeros end we can actually fill in the zeros in our input array without even needing in our input array without even needing in our input array without even needing a copy a copy a copy so let me show you this algorithm so we so let me show you this algorithm so we so let me show you this algorithm so we have a one have a one have a one so we don't have to do anything so this so we don't have to do anything so this so we don't have to do anything so this empty indicates that we don't have to uh empty indicates that we don't have to uh empty indicates that we don't have to uh zero the row or the column zero the row or the column zero the row or the column next we see a zero so what are we going next we see a zero so what are we going next we see a zero so what are we going to do well we're gonna to do well we're gonna to do well we're gonna say okay in this column we're gonna fill say okay in this column we're gonna fill say okay in this column we're gonna fill it it it we're gonna fill it with zero so this is we're gonna fill it with zero so this is we're gonna fill it with zero so this is some work that we have to do some work that we have to do some work that we have to do in this row we are going to fill it with in this row we are going to fill it with in this row we are going to fill it with zeros but we're not gonna do it yet zeros but we're not gonna do it yet zeros but we're not gonna do it yet because we don't want to because we don't want to because we don't want to overwrite this value that we haven't overwrite this value that we haven't overwrite this value that we haven't even visited yet and we definitely don't even visited yet and we definitely don't even visited yet and we definitely don't want to overwrite this value want to overwrite this value want to overwrite this value yet which we haven't visited yet next we yet which we haven't visited yet next we yet which we haven't visited yet next we go to this position it's a 1 so we don't go to this position it's a 1 so we don't go to this position it's a 1 so we don't have to do anything have to do anything have to do anything this is also a one this is a zero so this is also a one this is a zero so this is also a one this is a zero so technically we have to mark this spot technically we have to mark this spot technically we have to mark this spot but we already did that we already know but we already did that we already know but we already did that we already know this column is going to be set to zero this column is going to be set to zero this column is going to be set to zero but we want to say that this row needs but we want to say that this row needs but we want to say that this row needs to be set to zero to be set to zero to be set to zero we're not going to fill the zeros yet we're not going to fill the zeros yet we're not going to fill the zeros yet but we're definitely gonna mark it but we're definitely gonna mark it but we're definitely gonna mark it so this is a one we don't do anything so this is a one we don't do anything so this is a one we don't do anything this is a zero this is a zero this is a zero we know that this column has to be set we know that this column has to be set we know that this column has to be set to zero to zero to zero and this row has to be set and this row has to be set and this row has to be set to zero now technically we see that to zero now technically we see that to zero now technically we see that every row is gonna be set to zero so every row is gonna be set to zero so every row is gonna be set to zero so so therefore like the entire matrix is so therefore like the entire matrix is so therefore like the entire matrix is just gonna be zero but just gonna be zero but just gonna be zero but we're still gonna continue our algorithm we're still gonna continue our algorithm we're still gonna continue our algorithm so this is a one we don't have to do so this is a one we don't have to do so this is a one we don't have to do anything anything anything this is a one we don't have to do this is a one we don't have to do this is a one we don't have to do anything so now what we're gonna do anything so now what we're gonna do anything so now what we're gonna do is we're gonna look at this memory and is we're gonna look at this memory and is we're gonna look at this memory and it's gonna tell us which columns need to it's gonna tell us which columns need to it's gonna tell us which columns need to be set to zero so we see the first be set to zero so we see the first be set to zero so we see the first column does need to be set to zero column does need to be set to zero column does need to be set to zero we're gonna do that the second column we're gonna do that the second column we're gonna do that the second column needs to be set to zero needs to be set to zero needs to be set to zero we're gonna do that the third column we're gonna do that the third column we're gonna do that the third column does not need to be set to zero does not need to be set to zero does not need to be set to zero next we look at the rows the first row next we look at the rows the first row next we look at the rows the first row needs to be set to zero we mostly needs to be set to zero we mostly needs to be set to zero we mostly already did that but already did that but already did that but don't forget about this one the second don't forget about this one the second don't forget about this one the second row is going to be set to zero row is going to be set to zero row is going to be set to zero the third row is going to be set to zero the third row is going to be set to zero the third row is going to be set to zero and obviously the entire matrix is now and obviously the entire matrix is now and obviously the entire matrix is now zero but zero but zero but the advantage of this is the memory we the advantage of this is the memory we the advantage of this is the memory we used used used we didn't need to create an entire copy we didn't need to create an entire copy we didn't need to create an entire copy we just needed we just needed we just needed two arrays so the memory complexity is two arrays so the memory complexity is two arrays so the memory complexity is actually actually actually big o m plus n where these are the big o m plus n where these are the big o m plus n where these are the dimensions dimensions dimensions the time complexity is m the time complexity is m the time complexity is m by n because we're really just iterating by n because we're really just iterating by n because we're really just iterating over the entire matrix over the entire matrix over the entire matrix at most three times one where we iterate at most three times one where we iterate at most three times one where we iterate through every position through every position through every position one where we fill in the columns and one where we fill in the columns and one where we fill in the columns and another time where we fill in the rows another time where we fill in the rows another time where we fill in the rows and i didn't tell you the time and i didn't tell you the time and i didn't tell you the time complexity of this one but it is complexity of this one but it is complexity of this one but it is actually greater than the time actually greater than the time actually greater than the time complexity complexity complexity of this so this is actually a better of this so this is actually a better of this so this is actually a better time time time solution and a better memory solution solution and a better memory solution solution and a better memory solution now my only now my only now my only question is can we get a o of question is can we get a o of question is can we get a o of one memory solution we know the time one memory solution we know the time one memory solution we know the time the best time complexity we can do is m the best time complexity we can do is m the best time complexity we can do is m by n because we do by n because we do by n because we do have to iterate through every single have to iterate through every single have to iterate through every single position in position in position in the matrix but we can save some space the matrix but we can save some space the matrix but we can save some space is it possible yes i'm going to show you is it possible yes i'm going to show you is it possible yes i'm going to show you how how how is there a way where we can take this is there a way where we can take this is there a way where we can take this array array array and put it into the matrix so we're we and put it into the matrix so we're we and put it into the matrix so we're we can do this in can do this in can do this in place is that possible if i put that place is that possible if i put that place is that possible if i put that over here is it possible for over here is it possible for over here is it possible for us to take this uh array us to take this uh array us to take this uh array and put it in to and put it in to and put it in to our matrix the answer is yes we can take our matrix the answer is yes we can take our matrix the answer is yes we can take these two arrays that we have and put these two arrays that we have and put these two arrays that we have and put them them them in our matrix so we do this in place in our matrix so we do this in place in our matrix so we do this in place with with with o of one memory but you see just one o of one memory but you see just one o of one memory but you see just one problem problem problem right just one little problem notice right just one little problem notice right just one little problem notice how this position is overlapping the two how this position is overlapping the two how this position is overlapping the two arrays are overlapping in this position arrays are overlapping in this position arrays are overlapping in this position so we so we so we we do need a tiny bit more memory we we do need a tiny bit more memory we we do need a tiny bit more memory we just need just need just need one more uh cell right we just need one one more uh cell right we just need one one more uh cell right we just need one more more more variable but we know that that's still variable but we know that that's still variable but we know that that's still big o big o big o of one so i'm actually for the purple of one so i'm actually for the purple of one so i'm actually for the purple one which tells us which rows we need to one which tells us which rows we need to one which tells us which rows we need to zero i'm going to zero i'm going to zero i'm going to have it be one less we don't want them have it be one less we don't want them have it be one less we don't want them to overlap to overlap to overlap so we can get rid of this we don't so we can get rid of this we don't so we can get rid of this we don't actually need the extra memory actually need the extra memory actually need the extra memory from these input arrays we don't need from these input arrays we don't need from these input arrays we don't need this extra memory but we do need this this extra memory but we do need this this extra memory but we do need this one one one single last cell because we see that single last cell because we see that single last cell because we see that there's no room for it over here the there's no room for it over here the there's no room for it over here the green one green one green one took that from us so you can see this is took that from us so you can see this is took that from us so you can see this is big o big o big o of one memory right we're just using one of one memory right we're just using one of one memory right we're just using one extra cell that's constant memory extra cell that's constant memory extra cell that's constant memory and so this is going to tell us whether and so this is going to tell us whether and so this is going to tell us whether we need to zero out the first we need to zero out the first we need to zero out the first row or not so now we're just going to row or not so now we're just going to row or not so now we're just going to run through run through run through the matrix for the third and last time the matrix for the third and last time the matrix for the third and last time so this is a one we don't have to do so this is a one we don't have to do so this is a one we don't have to do anything anything anything this is a zero so what are we gonna do this is a zero so what are we gonna do this is a zero so what are we gonna do we're gonna mark we're gonna mark we're gonna mark this cell and how are we gonna mark it this cell and how are we gonna mark it this cell and how are we gonna mark it well we're gonna set well we're gonna set well we're gonna set this to zero which it already is right this to zero which it already is right this to zero which it already is right and we're gonna set this to zero and we're gonna set this to zero and we're gonna set this to zero indicating that this indicating that this indicating that this row needs to be zeroed out this row needs to be zeroed out this row needs to be zeroed out this zero tells us that this column needs to zero tells us that this column needs to zero tells us that this column needs to be zeroed out be zeroed out be zeroed out next we go to this cell it's a one great next we go to this cell it's a one great next we go to this cell it's a one great we don't have to do anything we don't have to do anything we don't have to do anything this is a one great we don't have to do this is a one great we don't have to do this is a one great we don't have to do anything this is a zero anything this is a zero anything this is a zero so what are we gonna do well we're gonna so what are we gonna do well we're gonna so what are we gonna do well we're gonna set set set this cell to zero to indicate that this this cell to zero to indicate that this this cell to zero to indicate that this column needs to be zeroed out but it's column needs to be zeroed out but it's column needs to be zeroed out but it's already zero good for already zero good for already zero good for us but we also need to set us but we also need to set us but we also need to set this to zero to tell us that this this to zero to tell us that this this to zero to tell us that this row needs to be zeroed out and you see row needs to be zeroed out and you see row needs to be zeroed out and you see why this solution works right so now why this solution works right so now why this solution works right so now we're gonna set this to zero we're gonna set this to zero we're gonna set this to zero and that's okay for us because we and that's okay for us because we and that's okay for us because we already already already visited that cell we already saw that it visited that cell we already saw that it visited that cell we already saw that it initially had a one initially had a one initially had a one so we can overwrite it we're allowed to so we can overwrite it we're allowed to so we can overwrite it we're allowed to do that do that do that the reason this works is we start at the the reason this works is we start at the the reason this works is we start at the top top top left over here and then work our way left over here and then work our way left over here and then work our way down right we start here down right we start here down right we start here and work our way top to bottom left and work our way top to bottom left and work our way top to bottom left to right so now we visit this cell it's to right so now we visit this cell it's to right so now we visit this cell it's a one a one a one nothing to do we visit this zero so we nothing to do we visit this zero so we nothing to do we visit this zero so we got got got we got some work to do we need to set we got some work to do we need to set we got some work to do we need to set this top value to zero to indicate that this top value to zero to indicate that this top value to zero to indicate that this column needs to be zeroed out this column needs to be zeroed out this column needs to be zeroed out and we need to set this position to zero and we need to set this position to zero and we need to set this position to zero to indicate that the row needs to be to indicate that the row needs to be to indicate that the row needs to be zeroed out but it's already zero zeroed out but it's already zero zeroed out but it's already zero which is good for us so now we get a one which is good for us so now we get a one which is good for us so now we get a one nothing to do we get another one nothing nothing to do we get another one nothing nothing to do we get another one nothing to do to do to do okay so now that we know we know which okay so now that we know we know which okay so now that we know we know which rows rows rows we need to zero out and we know which we need to zero out and we know which we need to zero out and we know which columns we have to zero out so all we columns we have to zero out so all we columns we have to zero out so all we have to do is fill in those zeros have to do is fill in those zeros have to do is fill in those zeros so we start we start here we know this so we start we start here we know this so we start we start here we know this entire entire entire column needs to be zero it already is we column needs to be zero it already is we column needs to be zero it already is we know this column needs to be zero it know this column needs to be zero it know this column needs to be zero it mostly is we just have to change this mostly is we just have to change this mostly is we just have to change this last value last value last value this is a one so we don't have to zero this is a one so we don't have to zero this is a one so we don't have to zero out this column out this column out this column next let's go through the rows so this next let's go through the rows so this next let's go through the rows so this row needs to be zeroed out so we can row needs to be zeroed out so we can row needs to be zeroed out so we can change this change this change this to a zero this row needs to be zeroed to a zero this row needs to be zeroed to a zero this row needs to be zeroed out out out so we can change this to a zero the so we can change this to a zero the so we can change this to a zero the third row third row third row also needs to be zeroed out so we can also needs to be zeroed out so we can also needs to be zeroed out so we can change change change this to a zero now the entire thing is this to a zero now the entire thing is this to a zero now the entire thing is zero which is the result that we zero which is the result that we zero which is the result that we expected expected expected but the good thing about the solution is but the good thing about the solution is but the good thing about the solution is we did it we did it we did it in place all we really needed was one in place all we really needed was one in place all we really needed was one extra variable so with all that being extra variable so with all that being extra variable so with all that being said let's said let's said let's finally write the big o of finally write the big o of finally write the big o of one memory solution so the first thing one memory solution so the first thing one memory solution so the first thing i'm just gonna do is i'm just gonna do is i'm just gonna do is get the number of rows and columns and get the number of rows and columns and get the number of rows and columns and put them in some variables so we don't put them in some variables so we don't put them in some variables so we don't have to have to have to keep computing that we can get the keep computing that we can get the keep computing that we can get the length of the matrix and get the length length of the matrix and get the length length of the matrix and get the length of the first of the first of the first row of the matrix which tells us the row of the matrix which tells us the row of the matrix which tells us the number of columns number of columns number of columns remember we don't need extra arrays but remember we don't need extra arrays but remember we don't need extra arrays but we just we just we just need one extra variable to tell us if need one extra variable to tell us if need one extra variable to tell us if the first row is the first row is the first row is zero or not so initially i'm going to zero or not so initially i'm going to zero or not so initially i'm going to set this set this set this to false to say that the first row is to false to say that the first row is to false to say that the first row is not zero but we'll not zero but we'll not zero but we'll update it to true if we need to so update it to true if we need to so update it to true if we need to so remember that the first thing we want to remember that the first thing we want to remember that the first thing we want to know is know is know is determine which rows and columns determine which rows and columns determine which rows and columns need to be zeroed so we can need to be zeroed so we can need to be zeroed so we can iterate through every position in our iterate through every position in our iterate through every position in our cell cell cell so we're gonna go through every row and so we're gonna go through every row and so we're gonna go through every row and we're gonna go through we're gonna go through we're gonna go through every column if we ever find a every column if we ever find a every column if we ever find a value that is zeros in this case value that is zeros in this case value that is zeros in this case what we so if we find a zero what are we what we so if we find a zero what are we what we so if we find a zero what are we gonna do we're gonna gonna do we're gonna gonna do we're gonna set the first row so row set the first row so row set the first row so row zero in this column we're going to set zero in this column we're going to set zero in this column we're going to set that value that value that value to zero what we also want to do is to zero what we also want to do is to zero what we also want to do is in the first column so in the first column so in the first column so column is zero we want to set that column is zero we want to set that column is zero we want to set that row position to zero as well row position to zero as well row position to zero as well but just one catch we cannot set that but just one catch we cannot set that but just one catch we cannot set that for the top leftmost position so for the top leftmost position so for the top leftmost position so only we're only gonna do this if row only we're only gonna do this if row only we're only gonna do this if row is greater than zero because remember is greater than zero because remember is greater than zero because remember for row 0 we for row 0 we for row 0 we actually have a dedicated value so actually have a dedicated value so actually have a dedicated value so if rho 0 is greater than 0 then we do if rho 0 is greater than 0 then we do if rho 0 is greater than 0 then we do this this this but otherwise we're going to actually but otherwise we're going to actually but otherwise we're going to actually update update update this value our boolean so this value our boolean so this value our boolean so we're going to set that to true and so we're going to set that to true and so we're going to set that to true and so that's that's that's it we're just marking which rows and it we're just marking which rows and it we're just marking which rows and columns to zero columns to zero columns to zero out so now the way i'm actually going to out so now the way i'm actually going to out so now the way i'm actually going to zero them out is going to be a little zero them out is going to be a little zero them out is going to be a little bit different than how i showed in the bit different than how i showed in the bit different than how i showed in the picture i'm actually gonna go through picture i'm actually gonna go through picture i'm actually gonna go through every position one more time every position one more time every position one more time so every uh row column pair and i'm so every uh row column pair and i'm so every uh row column pair and i'm gonna check gonna check gonna check for each position so for this row column for each position so for this row column for each position so for this row column pair is pair is pair is the do we need to zero it out and how do the do we need to zero it out and how do the do we need to zero it out and how do we know if we're gonna zero it out we know if we're gonna zero it out we know if we're gonna zero it out well see up here we would set the first well see up here we would set the first well see up here we would set the first row to zero so if row to zero so if row to zero so if the first row value is zero that means the first row value is zero that means the first row value is zero that means that we're going to zero this out but that we're going to zero this out but that we're going to zero this out but also also also if the column is zero so if if the column is zero so if if the column is zero so if matrix of the first column matrix of the first column matrix of the first column of this row is equal to zero of this row is equal to zero of this row is equal to zero then in either of these cases we wanna then in either of these cases we wanna then in either of these cases we wanna set set set the current position that we're at to the current position that we're at to the current position that we're at to zero zero zero and so we cannot actually just do this and so we cannot actually just do this and so we cannot actually just do this by iterating through every row column by iterating through every row column by iterating through every row column we have to actually skip the first row we have to actually skip the first row we have to actually skip the first row and we have to skip the first column and we have to skip the first column and we have to skip the first column because we're gonna handle that after so because we're gonna handle that after so because we're gonna handle that after so now that we zeroed out now that we zeroed out now that we zeroed out the main part of our matrix we can the main part of our matrix we can the main part of our matrix we can potentially potentially potentially zero out the first row and the first zero out the first row and the first zero out the first row and the first column if we need to so column if we need to so column if we need to so for we're gonna check if the for we're gonna check if the for we're gonna check if the origin of our matrix is zero origin of our matrix is zero origin of our matrix is zero so remember the first row of the matrix so remember the first row of the matrix so remember the first row of the matrix tells us tells us tells us which columns we can zero out so if this which columns we can zero out so if this which columns we can zero out so if this is equal to zero that means we can set is equal to zero that means we can set is equal to zero that means we can set every every every value we can set every value value we can set every value value we can set every value in our matrix in the first column in our matrix in the first column in our matrix in the first column so i'm gonna say column is zero so i'm gonna say column is zero so i'm gonna say column is zero so if the first column in the first row so if the first column in the first row so if the first column in the first row is zero is zero is zero then every value so what we're doing then every value so what we're doing then every value so what we're doing here is basically zeroing out the first here is basically zeroing out the first here is basically zeroing out the first column of our matrix and column of our matrix and column of our matrix and last but not least we have to take a last but not least we have to take a last but not least we have to take a look at look at look at our last uh variable that we declared so our last uh variable that we declared so our last uh variable that we declared so row zero this tells us if we're going to row zero this tells us if we're going to row zero this tells us if we're going to zero out the first zero out the first zero out the first row so if row zero is true row so if row zero is true row so if row zero is true meaning we have to zero out the first meaning we have to zero out the first meaning we have to zero out the first row we're gonna go through every row we're gonna go through every row we're gonna go through every value in the first row value in the first row value in the first row and zero it out so matrix of the first and zero it out so matrix of the first and zero it out so matrix of the first row row row row index zero and every position in row index zero and every position in row index zero and every position in that row that row that row we're gonna zero it out so that's the we're gonna zero it out so that's the we're gonna zero it out so that's the algorithm algorithm algorithm first we've determined which rows and first we've determined which rows and first we've determined which rows and columns to zero out columns to zero out columns to zero out then we zero out most of them then we zero out most of them then we zero out most of them then we zero out the first column then we zero out the first column then we zero out the first column if we need to and lastly we zero out the if we need to and lastly we zero out the if we need to and lastly we zero out the first first first row if we need to and we don't have to row if we need to and we don't have to row if we need to and we don't have to return anything return anything return anything because we did this in place which is because we did this in place which is because we did this in place which is what the problem wanted us to do what the problem wanted us to do what the problem wanted us to do okay i'm so dumb i don't know why i okay i'm so dumb i don't know why i okay i'm so dumb i don't know why i didn't finish this line of code don't didn't finish this line of code don't didn't finish this line of code don't forget to forget to forget to put this to zero",
+  "segments": [
+    {
+      "start": 1.589,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's"
+    },
+    {
+      "start": 1.599,
+      "duration": 0,
+      "text": "hey everyone welcome back and let's write some more neat code today"
+    },
+    {
+      "start": 3.27,
+      "duration": 0,
+      "text": "write some more neat code today"
+    },
+    {
+      "start": 3.28,
+      "duration": 0,
+      "text": "write some more neat code today so today let's look at set matrix zeros"
+    },
+    {
+      "start": 7.19,
+      "duration": 0,
+      "text": "so today let's look at set matrix zeros"
+    },
+    {
+      "start": 7.2,
+      "duration": 0,
+      "text": "so today let's look at set matrix zeros we are given an m by n matrix"
+    },
+    {
+      "start": 10.629,
+      "duration": 0,
+      "text": "we are given an m by n matrix"
+    },
+    {
+      "start": 10.639,
+      "duration": 0,
+      "text": "we are given an m by n matrix and we want to go through every element"
+    },
+    {
+      "start": 13.91,
+      "duration": 0,
+      "text": "and we want to go through every element"
+    },
+    {
+      "start": 13.92,
+      "duration": 0,
+      "text": "and we want to go through every element if we see that an element is zero we're"
+    },
+    {
+      "start": 16.23,
+      "duration": 0,
+      "text": "if we see that an element is zero we're"
+    },
+    {
+      "start": 16.24,
+      "duration": 0,
+      "text": "if we see that an element is zero we're gonna set the entire row"
+    },
+    {
+      "start": 18.31,
+      "duration": 0,
+      "text": "gonna set the entire row"
+    },
+    {
+      "start": 18.32,
+      "duration": 0,
+      "text": "gonna set the entire row and the entire column to zero so for"
+    },
+    {
+      "start": 21.67,
+      "duration": 0,
+      "text": "and the entire column to zero so for"
+    },
+    {
+      "start": 21.68,
+      "duration": 0,
+      "text": "and the entire column to zero so for example we're given"
+    },
+    {
+      "start": 23.189,
+      "duration": 0,
+      "text": "example we're given"
+    },
+    {
+      "start": 23.199,
+      "duration": 0,
+      "text": "example we're given a grid there's only one zero so what are"
+    },
+    {
+      "start": 25.589,
+      "duration": 0,
+      "text": "a grid there's only one zero so what are"
+    },
+    {
+      "start": 25.599,
+      "duration": 0,
+      "text": "a grid there's only one zero so what are we gonna do we're gonna set everything"
+    },
+    {
+      "start": 27.189,
+      "duration": 0,
+      "text": "we gonna do we're gonna set everything"
+    },
+    {
+      "start": 27.199,
+      "duration": 0,
+      "text": "we gonna do we're gonna set everything in the column to zero we're gonna set"
+    },
+    {
+      "start": 29.109,
+      "duration": 0,
+      "text": "in the column to zero we're gonna set"
+    },
+    {
+      "start": 29.119,
+      "duration": 0,
+      "text": "in the column to zero we're gonna set everything"
+    },
+    {
+      "start": 30.07,
+      "duration": 0,
+      "text": "everything"
+    },
+    {
+      "start": 30.08,
+      "duration": 0,
+      "text": "everything in the row to zero and then we see"
+    },
+    {
+      "start": 33.27,
+      "duration": 0,
+      "text": "in the row to zero and then we see"
+    },
+    {
+      "start": 33.28,
+      "duration": 0,
+      "text": "in the row to zero and then we see the output is exactly that right we got"
+    },
+    {
+      "start": 35.91,
+      "duration": 0,
+      "text": "the output is exactly that right we got"
+    },
+    {
+      "start": 35.92,
+      "duration": 0,
+      "text": "the output is exactly that right we got some"
+    },
+    {
+      "start": 36.63,
+      "duration": 0,
+      "text": "some"
+    },
+    {
+      "start": 36.64,
+      "duration": 0,
+      "text": "some zeros and then this is going to be our"
+    },
+    {
+      "start": 39.19,
+      "duration": 0,
+      "text": "zeros and then this is going to be our"
+    },
+    {
+      "start": 39.2,
+      "duration": 0,
+      "text": "zeros and then this is going to be our output"
+    },
+    {
+      "start": 39.91,
+      "duration": 0,
+      "text": "output"
+    },
+    {
+      "start": 39.92,
+      "duration": 0,
+      "text": "output and as you can see there's a bunch of"
+    },
+    {
+      "start": 42.549,
+      "duration": 0,
+      "text": "and as you can see there's a bunch of"
+    },
+    {
+      "start": 42.559,
+      "duration": 0,
+      "text": "and as you can see there's a bunch of ways to solve this problem"
+    },
+    {
+      "start": 43.99,
+      "duration": 0,
+      "text": "ways to solve this problem"
+    },
+    {
+      "start": 44.0,
+      "duration": 0,
+      "text": "ways to solve this problem with better and better complexities so"
+    },
+    {
+      "start": 46.79,
+      "duration": 0,
+      "text": "with better and better complexities so"
+    },
+    {
+      "start": 46.8,
+      "duration": 0,
+      "text": "with better and better complexities so i'm gonna"
+    },
+    {
+      "start": 47.35,
+      "duration": 0,
+      "text": "i'm gonna"
+    },
+    {
+      "start": 47.36,
+      "duration": 0,
+      "text": "i'm gonna show you the like bad solutions and then"
+    },
+    {
+      "start": 50.389,
+      "duration": 0,
+      "text": "show you the like bad solutions and then"
+    },
+    {
+      "start": 50.399,
+      "duration": 0,
+      "text": "show you the like bad solutions and then show you how you can use that to get the"
+    },
+    {
+      "start": 52.63,
+      "duration": 0,
+      "text": "show you how you can use that to get the"
+    },
+    {
+      "start": 52.64,
+      "duration": 0,
+      "text": "show you how you can use that to get the best solution"
+    },
+    {
+      "start": 53.75,
+      "duration": 0,
+      "text": "best solution"
+    },
+    {
+      "start": 53.76,
+      "duration": 0,
+      "text": "best solution because it's actually pretty intuitive"
+    },
+    {
+      "start": 55.99,
+      "duration": 0,
+      "text": "because it's actually pretty intuitive"
+    },
+    {
+      "start": 56.0,
+      "duration": 0,
+      "text": "because it's actually pretty intuitive so first"
+    },
+    {
+      "start": 56.869,
+      "duration": 0,
+      "text": "so first"
+    },
+    {
+      "start": 56.879,
+      "duration": 0,
+      "text": "so first let's say that this is our input array"
+    },
+    {
+      "start": 59.75,
+      "duration": 0,
+      "text": "let's say that this is our input array"
+    },
+    {
+      "start": 59.76,
+      "duration": 0,
+      "text": "let's say that this is our input array and"
+    },
+    {
+      "start": 60.229,
+      "duration": 0,
+      "text": "and"
+    },
+    {
+      "start": 60.239,
+      "duration": 0,
+      "text": "and we declare a copy of that array"
+    },
+    {
+      "start": 63.99,
+      "duration": 0,
+      "text": "we declare a copy of that array"
+    },
+    {
+      "start": 64.0,
+      "duration": 0,
+      "text": "we declare a copy of that array a copy of that matrix right so"
+    },
+    {
+      "start": 67.03,
+      "duration": 0,
+      "text": "a copy of that matrix right so"
+    },
+    {
+      "start": 67.04,
+      "duration": 0,
+      "text": "a copy of that matrix right so then we can what we can do is go through"
+    },
+    {
+      "start": 69.75,
+      "duration": 0,
+      "text": "then we can what we can do is go through"
+    },
+    {
+      "start": 69.76,
+      "duration": 0,
+      "text": "then we can what we can do is go through every position right so"
+    },
+    {
+      "start": 71.19,
+      "duration": 0,
+      "text": "every position right so"
+    },
+    {
+      "start": 71.2,
+      "duration": 0,
+      "text": "every position right so the first one is a one so we don't have"
+    },
+    {
+      "start": 73.109,
+      "duration": 0,
+      "text": "the first one is a one so we don't have"
+    },
+    {
+      "start": 73.119,
+      "duration": 0,
+      "text": "the first one is a one so we don't have to do anything then"
+    },
+    {
+      "start": 74.71000000000001,
+      "duration": 0,
+      "text": "to do anything then"
+    },
+    {
+      "start": 74.72,
+      "duration": 0,
+      "text": "to do anything then we get a zero what does that tell us"
+    },
+    {
+      "start": 77.19,
+      "duration": 0,
+      "text": "we get a zero what does that tell us"
+    },
+    {
+      "start": 77.2,
+      "duration": 0,
+      "text": "we get a zero what does that tell us that tells us"
+    },
+    {
+      "start": 77.99,
+      "duration": 0,
+      "text": "that tells us"
+    },
+    {
+      "start": 78.0,
+      "duration": 0,
+      "text": "that tells us that the entire column is going to be"
+    },
+    {
+      "start": 80.87,
+      "duration": 0,
+      "text": "that the entire column is going to be"
+    },
+    {
+      "start": 80.88,
+      "duration": 0,
+      "text": "that the entire column is going to be set to zero"
+    },
+    {
+      "start": 82.31,
+      "duration": 0,
+      "text": "set to zero"
+    },
+    {
+      "start": 82.32,
+      "duration": 0,
+      "text": "set to zero and the row is going to be set to zero"
+    },
+    {
+      "start": 86.31,
+      "duration": 0,
+      "text": "and the row is going to be set to zero"
+    },
+    {
+      "start": 86.32,
+      "duration": 0,
+      "text": "and the row is going to be set to zero so why can't we just do that in place"
+    },
+    {
+      "start": 88.789,
+      "duration": 0,
+      "text": "so why can't we just do that in place"
+    },
+    {
+      "start": 88.799,
+      "duration": 0,
+      "text": "so why can't we just do that in place like why can't i just put a zero here"
+    },
+    {
+      "start": 90.789,
+      "duration": 0,
+      "text": "like why can't i just put a zero here"
+    },
+    {
+      "start": 90.799,
+      "duration": 0,
+      "text": "like why can't i just put a zero here and then a zero here and now a zero here"
+    },
+    {
+      "start": 93.67,
+      "duration": 0,
+      "text": "and then a zero here and now a zero here"
+    },
+    {
+      "start": 93.68,
+      "duration": 0,
+      "text": "and then a zero here and now a zero here right"
+    },
+    {
+      "start": 94.149,
+      "duration": 0,
+      "text": "right"
+    },
+    {
+      "start": 94.15899999999999,
+      "duration": 0,
+      "text": "right because because there there's actually a"
+    },
+    {
+      "start": 96.39,
+      "duration": 0,
+      "text": "because because there there's actually a"
+    },
+    {
+      "start": 96.4,
+      "duration": 0,
+      "text": "because because there there's actually a good reason because"
+    },
+    {
+      "start": 97.59,
+      "duration": 0,
+      "text": "good reason because"
+    },
+    {
+      "start": 97.6,
+      "duration": 0,
+      "text": "good reason because so far we've checked off these spots we"
+    },
+    {
+      "start": 100.63,
+      "duration": 0,
+      "text": "so far we've checked off these spots we"
+    },
+    {
+      "start": 100.64,
+      "duration": 0,
+      "text": "so far we've checked off these spots we checked off"
+    },
+    {
+      "start": 101.27000000000001,
+      "duration": 0,
+      "text": "checked off"
+    },
+    {
+      "start": 101.28,
+      "duration": 0,
+      "text": "checked off this spot now we're over here right but"
+    },
+    {
+      "start": 103.27000000000001,
+      "duration": 0,
+      "text": "this spot now we're over here right but"
+    },
+    {
+      "start": 103.28,
+      "duration": 0,
+      "text": "this spot now we're over here right but we replaced that"
+    },
+    {
+      "start": 105.03,
+      "duration": 0,
+      "text": "we replaced that"
+    },
+    {
+      "start": 105.03999999999999,
+      "duration": 0,
+      "text": "we replaced that one with a zero now so now we're going"
+    },
+    {
+      "start": 107.19,
+      "duration": 0,
+      "text": "one with a zero now so now we're going"
+    },
+    {
+      "start": 107.2,
+      "duration": 0,
+      "text": "one with a zero now so now we're going to end up"
+    },
+    {
+      "start": 108.31,
+      "duration": 0,
+      "text": "to end up"
+    },
+    {
+      "start": 108.32,
+      "duration": 0,
+      "text": "to end up making this a zero and this is zero but"
+    },
+    {
+      "start": 111.10900000000001,
+      "duration": 0,
+      "text": "making this a zero and this is zero but"
+    },
+    {
+      "start": 111.119,
+      "duration": 0,
+      "text": "making this a zero and this is zero but that's not"
+    },
+    {
+      "start": 111.83,
+      "duration": 0,
+      "text": "that's not"
+    },
+    {
+      "start": 111.84,
+      "duration": 0,
+      "text": "that's not really what we want to do and that's the"
+    },
+    {
+      "start": 114.95,
+      "duration": 0,
+      "text": "really what we want to do and that's the"
+    },
+    {
+      "start": 114.96000000000001,
+      "duration": 0,
+      "text": "really what we want to do and that's the reason why we start off with a copy"
+    },
+    {
+      "start": 117.59,
+      "duration": 0,
+      "text": "reason why we start off with a copy"
+    },
+    {
+      "start": 117.6,
+      "duration": 0,
+      "text": "reason why we start off with a copy so when we make changes we're going to"
+    },
+    {
+      "start": 119.50999999999999,
+      "duration": 0,
+      "text": "so when we make changes we're going to"
+    },
+    {
+      "start": 119.52000000000001,
+      "duration": 0,
+      "text": "so when we make changes we're going to make changes to"
+    },
+    {
+      "start": 120.789,
+      "duration": 0,
+      "text": "make changes to"
+    },
+    {
+      "start": 120.799,
+      "duration": 0,
+      "text": "make changes to our copy and when we read the values"
+    },
+    {
+      "start": 124.55,
+      "duration": 0,
+      "text": "our copy and when we read the values"
+    },
+    {
+      "start": 124.56,
+      "duration": 0,
+      "text": "our copy and when we read the values we're going to read from our input so"
+    },
+    {
+      "start": 127.59,
+      "duration": 0,
+      "text": "we're going to read from our input so"
+    },
+    {
+      "start": 127.6,
+      "duration": 0,
+      "text": "we're going to read from our input so remember"
+    },
+    {
+      "start": 128.15,
+      "duration": 0,
+      "text": "remember"
+    },
+    {
+      "start": 128.16,
+      "duration": 0,
+      "text": "remember we did see a zero over here so"
+    },
+    {
+      "start": 131.35,
+      "duration": 0,
+      "text": "we did see a zero over here so"
+    },
+    {
+      "start": 131.36,
+      "duration": 0,
+      "text": "we did see a zero over here so in the copy we are gonna update"
+    },
+    {
+      "start": 134.63,
+      "duration": 0,
+      "text": "in the copy we are gonna update"
+    },
+    {
+      "start": 134.64,
+      "duration": 0,
+      "text": "in the copy we are gonna update the entire row so this is gonna be a"
+    },
+    {
+      "start": 137.43,
+      "duration": 0,
+      "text": "the entire row so this is gonna be a"
+    },
+    {
+      "start": 137.44,
+      "duration": 0,
+      "text": "the entire row so this is gonna be a zero"
+    },
+    {
+      "start": 138.309,
+      "duration": 0,
+      "text": "zero"
+    },
+    {
+      "start": 138.319,
+      "duration": 0,
+      "text": "zero this is gonna be a zero so every value"
+    },
+    {
+      "start": 140.949,
+      "duration": 0,
+      "text": "this is gonna be a zero so every value"
+    },
+    {
+      "start": 140.959,
+      "duration": 0,
+      "text": "this is gonna be a zero so every value in the row but we also have to do the"
+    },
+    {
+      "start": 142.869,
+      "duration": 0,
+      "text": "in the row but we also have to do the"
+    },
+    {
+      "start": 142.879,
+      "duration": 0,
+      "text": "in the row but we also have to do the column"
+    },
+    {
+      "start": 143.589,
+      "duration": 0,
+      "text": "column"
+    },
+    {
+      "start": 143.599,
+      "duration": 0,
+      "text": "column we see this is already a zero but this"
+    },
+    {
+      "start": 147.27,
+      "duration": 0,
+      "text": "we see this is already a zero but this"
+    },
+    {
+      "start": 147.28,
+      "duration": 0,
+      "text": "we see this is already a zero but this is gonna be changed so now we made"
+    },
+    {
+      "start": 150.22899999999998,
+      "duration": 0,
+      "text": "is gonna be changed so now we made"
+    },
+    {
+      "start": 150.239,
+      "duration": 0,
+      "text": "is gonna be changed so now we made changes to the copy so this is a zero"
+    },
+    {
+      "start": 152.55,
+      "duration": 0,
+      "text": "changes to the copy so this is a zero"
+    },
+    {
+      "start": 152.56,
+      "duration": 0,
+      "text": "changes to the copy so this is a zero but we see that this is still"
+    },
+    {
+      "start": 154.15,
+      "duration": 0,
+      "text": "but we see that this is still"
+    },
+    {
+      "start": 154.16,
+      "duration": 0,
+      "text": "but we see that this is still a one right because because now when we"
+    },
+    {
+      "start": 157.75,
+      "duration": 0,
+      "text": "a one right because because now when we"
+    },
+    {
+      "start": 157.76,
+      "duration": 0,
+      "text": "a one right because because now when we go to the next position which is this we"
+    },
+    {
+      "start": 160.55,
+      "duration": 0,
+      "text": "go to the next position which is this we"
+    },
+    {
+      "start": 160.56,
+      "duration": 0,
+      "text": "go to the next position which is this we see it's a one"
+    },
+    {
+      "start": 161.589,
+      "duration": 0,
+      "text": "see it's a one"
+    },
+    {
+      "start": 161.599,
+      "duration": 0,
+      "text": "see it's a one so we don't actually have to modify"
+    },
+    {
+      "start": 164.63,
+      "duration": 0,
+      "text": "so we don't actually have to modify"
+    },
+    {
+      "start": 164.64,
+      "duration": 0,
+      "text": "so we don't actually have to modify this column and this road"
+    },
+    {
+      "start": 167.67000000000002,
+      "duration": 0,
+      "text": "this column and this road"
+    },
+    {
+      "start": 167.68,
+      "duration": 0,
+      "text": "this column and this road right because we haven't even read this"
+    },
+    {
+      "start": 169.99,
+      "duration": 0,
+      "text": "right because we haven't even read this"
+    },
+    {
+      "start": 170.0,
+      "duration": 0,
+      "text": "right because we haven't even read this value yet"
+    },
+    {
+      "start": 171.03,
+      "duration": 0,
+      "text": "value yet"
+    },
+    {
+      "start": 171.04,
+      "duration": 0,
+      "text": "value yet and now we're just gonna continue so"
+    },
+    {
+      "start": 172.949,
+      "duration": 0,
+      "text": "and now we're just gonna continue so"
+    },
+    {
+      "start": 172.959,
+      "duration": 0,
+      "text": "and now we're just gonna continue so this is the next position"
+    },
+    {
+      "start": 174.63,
+      "duration": 0,
+      "text": "this is the next position"
+    },
+    {
+      "start": 174.64,
+      "duration": 0,
+      "text": "this is the next position in our matrix it's a one so we don't"
+    },
+    {
+      "start": 176.71,
+      "duration": 0,
+      "text": "in our matrix it's a one so we don't"
+    },
+    {
+      "start": 176.72,
+      "duration": 0,
+      "text": "in our matrix it's a one so we don't have to do anything"
+    },
+    {
+      "start": 178.39,
+      "duration": 0,
+      "text": "have to do anything"
+    },
+    {
+      "start": 178.4,
+      "duration": 0,
+      "text": "have to do anything and this is the next one it's a zero so"
+    },
+    {
+      "start": 180.869,
+      "duration": 0,
+      "text": "and this is the next one it's a zero so"
+    },
+    {
+      "start": 180.879,
+      "duration": 0,
+      "text": "and this is the next one it's a zero so it's time to"
+    },
+    {
+      "start": 182.39,
+      "duration": 0,
+      "text": "it's time to"
+    },
+    {
+      "start": 182.4,
+      "duration": 0,
+      "text": "it's time to set the entire column to zero and set"
+    },
+    {
+      "start": 185.50900000000001,
+      "duration": 0,
+      "text": "set the entire column to zero and set"
+    },
+    {
+      "start": 185.519,
+      "duration": 0,
+      "text": "set the entire column to zero and set the entire"
+    },
+    {
+      "start": 186.63,
+      "duration": 0,
+      "text": "the entire"
+    },
+    {
+      "start": 186.64,
+      "duration": 0,
+      "text": "the entire row to zero so in our copy we"
+    },
+    {
+      "start": 189.83,
+      "duration": 0,
+      "text": "row to zero so in our copy we"
+    },
+    {
+      "start": 189.84,
+      "duration": 0,
+      "text": "row to zero so in our copy we see that we actually already did this"
+    },
+    {
+      "start": 192.55,
+      "duration": 0,
+      "text": "see that we actually already did this"
+    },
+    {
+      "start": 192.56,
+      "duration": 0,
+      "text": "see that we actually already did this column so"
+    },
+    {
+      "start": 193.27,
+      "duration": 0,
+      "text": "column so"
+    },
+    {
+      "start": 193.28,
+      "duration": 0,
+      "text": "column so this is kind of an example of the"
+    },
+    {
+      "start": 196.07,
+      "duration": 0,
+      "text": "this is kind of an example of the"
+    },
+    {
+      "start": 196.07999999999998,
+      "duration": 0,
+      "text": "this is kind of an example of the repeated work that we're having to do"
+    },
+    {
+      "start": 198.07,
+      "duration": 0,
+      "text": "repeated work that we're having to do"
+    },
+    {
+      "start": 198.07999999999998,
+      "duration": 0,
+      "text": "repeated work that we're having to do right it kind of shows you that maybe"
+    },
+    {
+      "start": 200.71,
+      "duration": 0,
+      "text": "right it kind of shows you that maybe"
+    },
+    {
+      "start": 200.72,
+      "duration": 0,
+      "text": "right it kind of shows you that maybe having a copy"
+    },
+    {
+      "start": 201.91,
+      "duration": 0,
+      "text": "having a copy"
+    },
+    {
+      "start": 201.92000000000002,
+      "duration": 0,
+      "text": "having a copy is not the best solution but we still"
+    },
+    {
+      "start": 204.949,
+      "duration": 0,
+      "text": "is not the best solution but we still"
+    },
+    {
+      "start": 204.959,
+      "duration": 0,
+      "text": "is not the best solution but we still need to update the row so we're gonna"
+    },
+    {
+      "start": 207.82999999999998,
+      "duration": 0,
+      "text": "need to update the row so we're gonna"
+    },
+    {
+      "start": 207.84,
+      "duration": 0,
+      "text": "need to update the row so we're gonna change this to a zero"
+    },
+    {
+      "start": 209.27,
+      "duration": 0,
+      "text": "change this to a zero"
+    },
+    {
+      "start": 209.28,
+      "duration": 0,
+      "text": "change this to a zero and we're gonna change this to a zero so"
+    },
+    {
+      "start": 212.39,
+      "duration": 0,
+      "text": "and we're gonna change this to a zero so"
+    },
+    {
+      "start": 212.4,
+      "duration": 0,
+      "text": "and we're gonna change this to a zero so next we go to"
+    },
+    {
+      "start": 213.67000000000002,
+      "duration": 0,
+      "text": "next we go to"
+    },
+    {
+      "start": 213.68,
+      "duration": 0,
+      "text": "next we go to this position it's a one we don't have"
+    },
+    {
+      "start": 215.82999999999998,
+      "duration": 0,
+      "text": "this position it's a one we don't have"
+    },
+    {
+      "start": 215.84,
+      "duration": 0,
+      "text": "this position it's a one we don't have to do anything"
+    },
+    {
+      "start": 216.869,
+      "duration": 0,
+      "text": "to do anything"
+    },
+    {
+      "start": 216.879,
+      "duration": 0,
+      "text": "to do anything and then we go to the next position this"
+    },
+    {
+      "start": 219.50900000000001,
+      "duration": 0,
+      "text": "and then we go to the next position this"
+    },
+    {
+      "start": 219.519,
+      "duration": 0,
+      "text": "and then we go to the next position this is a zero so it's time to make some"
+    },
+    {
+      "start": 221.43,
+      "duration": 0,
+      "text": "is a zero so it's time to make some"
+    },
+    {
+      "start": 221.44,
+      "duration": 0,
+      "text": "is a zero so it's time to make some changes"
+    },
+    {
+      "start": 222.07,
+      "duration": 0,
+      "text": "changes"
+    },
+    {
+      "start": 222.07999999999998,
+      "duration": 0,
+      "text": "changes we're gonna set the entire column to"
+    },
+    {
+      "start": 224.39,
+      "duration": 0,
+      "text": "we're gonna set the entire column to"
+    },
+    {
+      "start": 224.4,
+      "duration": 0,
+      "text": "we're gonna set the entire column to zero and we're gonna set the entire"
+    },
+    {
+      "start": 226.55,
+      "duration": 0,
+      "text": "zero and we're gonna set the entire"
+    },
+    {
+      "start": 226.56,
+      "duration": 0,
+      "text": "zero and we're gonna set the entire row to zero in our copy so we see that"
+    },
+    {
+      "start": 229.99,
+      "duration": 0,
+      "text": "row to zero in our copy so we see that"
+    },
+    {
+      "start": 230.0,
+      "duration": 0,
+      "text": "row to zero in our copy so we see that this is already a zero so this is the"
+    },
+    {
+      "start": 232.949,
+      "duration": 0,
+      "text": "this is already a zero so this is the"
+    },
+    {
+      "start": 232.959,
+      "duration": 0,
+      "text": "this is already a zero so this is the only other value"
+    },
+    {
+      "start": 234.39,
+      "duration": 0,
+      "text": "only other value"
+    },
+    {
+      "start": 234.4,
+      "duration": 0,
+      "text": "only other value in the output that needs to be changed"
+    },
+    {
+      "start": 236.789,
+      "duration": 0,
+      "text": "in the output that needs to be changed"
+    },
+    {
+      "start": 236.799,
+      "duration": 0,
+      "text": "in the output that needs to be changed to zero"
+    },
+    {
+      "start": 237.50900000000001,
+      "duration": 0,
+      "text": "to zero"
+    },
+    {
+      "start": 237.519,
+      "duration": 0,
+      "text": "to zero and we see that the column has already"
+    },
+    {
+      "start": 240.71,
+      "duration": 0,
+      "text": "and we see that the column has already"
+    },
+    {
+      "start": 240.72,
+      "duration": 0,
+      "text": "and we see that the column has already been set to zero so clearly having a"
+    },
+    {
+      "start": 243.91,
+      "duration": 0,
+      "text": "been set to zero so clearly having a"
+    },
+    {
+      "start": 243.92,
+      "duration": 0,
+      "text": "been set to zero so clearly having a copy"
+    },
+    {
+      "start": 244.47,
+      "duration": 0,
+      "text": "copy"
+    },
+    {
+      "start": 244.48,
+      "duration": 0,
+      "text": "copy of the input array takes m by n memory"
+    },
+    {
+      "start": 247.75,
+      "duration": 0,
+      "text": "of the input array takes m by n memory"
+    },
+    {
+      "start": 247.76,
+      "duration": 0,
+      "text": "of the input array takes m by n memory and it's also not the most time"
+    },
+    {
+      "start": 250.47,
+      "duration": 0,
+      "text": "and it's also not the most time"
+    },
+    {
+      "start": 250.48,
+      "duration": 0,
+      "text": "and it's also not the most time efficient algorithm"
+    },
+    {
+      "start": 251.83,
+      "duration": 0,
+      "text": "efficient algorithm"
+    },
+    {
+      "start": 251.84,
+      "duration": 0,
+      "text": "efficient algorithm either so how can we do better we're"
+    },
+    {
+      "start": 254.309,
+      "duration": 0,
+      "text": "either so how can we do better we're"
+    },
+    {
+      "start": 254.319,
+      "duration": 0,
+      "text": "either so how can we do better we're noticing for"
+    },
+    {
+      "start": 255.27,
+      "duration": 0,
+      "text": "noticing for"
+    },
+    {
+      "start": 255.28,
+      "duration": 0,
+      "text": "noticing for every single cell in our input we're"
+    },
+    {
+      "start": 258.71,
+      "duration": 0,
+      "text": "every single cell in our input we're"
+    },
+    {
+      "start": 258.72,
+      "duration": 0,
+      "text": "every single cell in our input we're potentially having to update an"
+    },
+    {
+      "start": 260.55,
+      "duration": 0,
+      "text": "potentially having to update an"
+    },
+    {
+      "start": 260.56,
+      "duration": 0,
+      "text": "potentially having to update an entire row and an entire column"
+    },
+    {
+      "start": 263.83,
+      "duration": 0,
+      "text": "entire row and an entire column"
+    },
+    {
+      "start": 263.84,
+      "duration": 0,
+      "text": "entire row and an entire column can we prevent this repeated work yes"
+    },
+    {
+      "start": 266.469,
+      "duration": 0,
+      "text": "can we prevent this repeated work yes"
+    },
+    {
+      "start": 266.479,
+      "duration": 0,
+      "text": "can we prevent this repeated work yes i'm going to show you how so"
+    },
+    {
+      "start": 267.99,
+      "duration": 0,
+      "text": "i'm going to show you how so"
+    },
+    {
+      "start": 268.0,
+      "duration": 0,
+      "text": "i'm going to show you how so we see that we actually have a fixed"
+    },
+    {
+      "start": 270.71,
+      "duration": 0,
+      "text": "we see that we actually have a fixed"
+    },
+    {
+      "start": 270.72,
+      "duration": 0,
+      "text": "we see that we actually have a fixed amount of"
+    },
+    {
+      "start": 271.51,
+      "duration": 0,
+      "text": "amount of"
+    },
+    {
+      "start": 271.52,
+      "duration": 0,
+      "text": "amount of rows right let's call that m we have a"
+    },
+    {
+      "start": 274.39,
+      "duration": 0,
+      "text": "rows right let's call that m we have a"
+    },
+    {
+      "start": 274.4,
+      "duration": 0,
+      "text": "rows right let's call that m we have a fixed amount"
+    },
+    {
+      "start": 275.43,
+      "duration": 0,
+      "text": "fixed amount"
+    },
+    {
+      "start": 275.44,
+      "duration": 0,
+      "text": "fixed amount of columns n so worst case scenario"
+    },
+    {
+      "start": 279.11,
+      "duration": 0,
+      "text": "of columns n so worst case scenario"
+    },
+    {
+      "start": 279.12,
+      "duration": 0,
+      "text": "of columns n so worst case scenario all we're gonna have to do is make sure"
+    },
+    {
+      "start": 280.95,
+      "duration": 0,
+      "text": "all we're gonna have to do is make sure"
+    },
+    {
+      "start": 280.96,
+      "duration": 0,
+      "text": "all we're gonna have to do is make sure that every"
+    },
+    {
+      "start": 282.55,
+      "duration": 0,
+      "text": "that every"
+    },
+    {
+      "start": 282.56,
+      "duration": 0,
+      "text": "that every row is set to zero and then every column"
+    },
+    {
+      "start": 285.99,
+      "duration": 0,
+      "text": "row is set to zero and then every column"
+    },
+    {
+      "start": 286.0,
+      "duration": 0,
+      "text": "row is set to zero and then every column is set to zero so as we iterate"
+    },
+    {
+      "start": 289.51,
+      "duration": 0,
+      "text": "is set to zero so as we iterate"
+    },
+    {
+      "start": 289.52,
+      "duration": 0,
+      "text": "is set to zero so as we iterate through every single value in our input"
+    },
+    {
+      "start": 292.55,
+      "duration": 0,
+      "text": "through every single value in our input"
+    },
+    {
+      "start": 292.56,
+      "duration": 0,
+      "text": "through every single value in our input let's not update the copy we"
+    },
+    {
+      "start": 295.67,
+      "duration": 0,
+      "text": "let's not update the copy we"
+    },
+    {
+      "start": 295.68,
+      "duration": 0,
+      "text": "let's not update the copy we actually don't need the copy"
+    },
+    {
+      "start": 298.71,
+      "duration": 0,
+      "text": "actually don't need the copy"
+    },
+    {
+      "start": 298.72,
+      "duration": 0,
+      "text": "actually don't need the copy we need less memory we can have one"
+    },
+    {
+      "start": 301.59,
+      "duration": 0,
+      "text": "we need less memory we can have one"
+    },
+    {
+      "start": 301.6,
+      "duration": 0,
+      "text": "we need less memory we can have one array for the number"
+    },
+    {
+      "start": 302.95,
+      "duration": 0,
+      "text": "array for the number"
+    },
+    {
+      "start": 302.96,
+      "duration": 0,
+      "text": "array for the number of columns and one array for the number"
+    },
+    {
+      "start": 306.87,
+      "duration": 0,
+      "text": "of columns and one array for the number"
+    },
+    {
+      "start": 306.88,
+      "duration": 0,
+      "text": "of columns and one array for the number of"
+    },
+    {
+      "start": 307.59,
+      "duration": 0,
+      "text": "of"
+    },
+    {
+      "start": 307.6,
+      "duration": 0,
+      "text": "of rows and then we can mark these whether"
+    },
+    {
+      "start": 310.55,
+      "duration": 0,
+      "text": "rows and then we can mark these whether"
+    },
+    {
+      "start": 310.56,
+      "duration": 0,
+      "text": "rows and then we can mark these whether we want to"
+    },
+    {
+      "start": 311.35,
+      "duration": 0,
+      "text": "we want to"
+    },
+    {
+      "start": 311.36,
+      "duration": 0,
+      "text": "we want to fill in zeros or not and then at the"
+    },
+    {
+      "start": 314.87,
+      "duration": 0,
+      "text": "fill in zeros or not and then at the"
+    },
+    {
+      "start": 314.88,
+      "duration": 0,
+      "text": "fill in zeros or not and then at the end we can actually fill in the zeros"
+    },
+    {
+      "start": 318.469,
+      "duration": 0,
+      "text": "end we can actually fill in the zeros"
+    },
+    {
+      "start": 318.479,
+      "duration": 0,
+      "text": "end we can actually fill in the zeros in our input array without even needing"
+    },
+    {
+      "start": 321.909,
+      "duration": 0,
+      "text": "in our input array without even needing"
+    },
+    {
+      "start": 321.919,
+      "duration": 0,
+      "text": "in our input array without even needing a copy"
+    },
+    {
+      "start": 322.87,
+      "duration": 0,
+      "text": "a copy"
+    },
+    {
+      "start": 322.88,
+      "duration": 0,
+      "text": "a copy so let me show you this algorithm so we"
+    },
+    {
+      "start": 324.71,
+      "duration": 0,
+      "text": "so let me show you this algorithm so we"
+    },
+    {
+      "start": 324.72,
+      "duration": 0,
+      "text": "so let me show you this algorithm so we have a one"
+    },
+    {
+      "start": 325.909,
+      "duration": 0,
+      "text": "have a one"
+    },
+    {
+      "start": 325.919,
+      "duration": 0,
+      "text": "have a one so we don't have to do anything so this"
+    },
+    {
+      "start": 329.029,
+      "duration": 0,
+      "text": "so we don't have to do anything so this"
+    },
+    {
+      "start": 329.039,
+      "duration": 0,
+      "text": "so we don't have to do anything so this empty indicates that we don't have to uh"
+    },
+    {
+      "start": 331.99,
+      "duration": 0,
+      "text": "empty indicates that we don't have to uh"
+    },
+    {
+      "start": 332.0,
+      "duration": 0,
+      "text": "empty indicates that we don't have to uh zero the row or the column"
+    },
+    {
+      "start": 334.15,
+      "duration": 0,
+      "text": "zero the row or the column"
+    },
+    {
+      "start": 334.15999999999997,
+      "duration": 0,
+      "text": "zero the row or the column next we see a zero so what are we going"
+    },
+    {
+      "start": 336.23,
+      "duration": 0,
+      "text": "next we see a zero so what are we going"
+    },
+    {
+      "start": 336.24,
+      "duration": 0,
+      "text": "next we see a zero so what are we going to do well we're gonna"
+    },
+    {
+      "start": 337.35,
+      "duration": 0,
+      "text": "to do well we're gonna"
+    },
+    {
+      "start": 337.36,
+      "duration": 0,
+      "text": "to do well we're gonna say okay in this column we're gonna fill"
+    },
+    {
+      "start": 340.79,
+      "duration": 0,
+      "text": "say okay in this column we're gonna fill"
+    },
+    {
+      "start": 340.8,
+      "duration": 0,
+      "text": "say okay in this column we're gonna fill it"
+    },
+    {
+      "start": 341.35,
+      "duration": 0,
+      "text": "it"
+    },
+    {
+      "start": 341.36,
+      "duration": 0,
+      "text": "it we're gonna fill it with zero so this is"
+    },
+    {
+      "start": 344.23,
+      "duration": 0,
+      "text": "we're gonna fill it with zero so this is"
+    },
+    {
+      "start": 344.24,
+      "duration": 0,
+      "text": "we're gonna fill it with zero so this is some work that we have to do"
+    },
+    {
+      "start": 346.469,
+      "duration": 0,
+      "text": "some work that we have to do"
+    },
+    {
+      "start": 346.479,
+      "duration": 0,
+      "text": "some work that we have to do in this row we are going to fill it with"
+    },
+    {
+      "start": 349.51,
+      "duration": 0,
+      "text": "in this row we are going to fill it with"
+    },
+    {
+      "start": 349.52,
+      "duration": 0,
+      "text": "in this row we are going to fill it with zeros but we're not gonna do it yet"
+    },
+    {
+      "start": 351.35,
+      "duration": 0,
+      "text": "zeros but we're not gonna do it yet"
+    },
+    {
+      "start": 351.36,
+      "duration": 0,
+      "text": "zeros but we're not gonna do it yet because we don't want to"
+    },
+    {
+      "start": 352.629,
+      "duration": 0,
+      "text": "because we don't want to"
+    },
+    {
+      "start": 352.639,
+      "duration": 0,
+      "text": "because we don't want to overwrite this value that we haven't"
+    },
+    {
+      "start": 354.629,
+      "duration": 0,
+      "text": "overwrite this value that we haven't"
+    },
+    {
+      "start": 354.639,
+      "duration": 0,
+      "text": "overwrite this value that we haven't even visited yet and we definitely don't"
+    },
+    {
+      "start": 356.71,
+      "duration": 0,
+      "text": "even visited yet and we definitely don't"
+    },
+    {
+      "start": 356.72,
+      "duration": 0,
+      "text": "even visited yet and we definitely don't want to overwrite this value"
+    },
+    {
+      "start": 358.30899999999997,
+      "duration": 0,
+      "text": "want to overwrite this value"
+    },
+    {
+      "start": 358.319,
+      "duration": 0,
+      "text": "want to overwrite this value yet which we haven't visited yet next we"
+    },
+    {
+      "start": 360.95,
+      "duration": 0,
+      "text": "yet which we haven't visited yet next we"
+    },
+    {
+      "start": 360.96,
+      "duration": 0,
+      "text": "yet which we haven't visited yet next we go to this position it's a 1 so we don't"
+    },
+    {
+      "start": 363.35,
+      "duration": 0,
+      "text": "go to this position it's a 1 so we don't"
+    },
+    {
+      "start": 363.36,
+      "duration": 0,
+      "text": "go to this position it's a 1 so we don't have to do anything"
+    },
+    {
+      "start": 364.55,
+      "duration": 0,
+      "text": "have to do anything"
+    },
+    {
+      "start": 364.56,
+      "duration": 0,
+      "text": "have to do anything this is also a one this is a zero so"
+    },
+    {
+      "start": 367.749,
+      "duration": 0,
+      "text": "this is also a one this is a zero so"
+    },
+    {
+      "start": 367.759,
+      "duration": 0,
+      "text": "this is also a one this is a zero so technically we have to mark this spot"
+    },
+    {
+      "start": 369.749,
+      "duration": 0,
+      "text": "technically we have to mark this spot"
+    },
+    {
+      "start": 369.759,
+      "duration": 0,
+      "text": "technically we have to mark this spot but we already did that we already know"
+    },
+    {
+      "start": 371.83,
+      "duration": 0,
+      "text": "but we already did that we already know"
+    },
+    {
+      "start": 371.84,
+      "duration": 0,
+      "text": "but we already did that we already know this column is going to be set to zero"
+    },
+    {
+      "start": 373.909,
+      "duration": 0,
+      "text": "this column is going to be set to zero"
+    },
+    {
+      "start": 373.919,
+      "duration": 0,
+      "text": "this column is going to be set to zero but we want to say that this row needs"
+    },
+    {
+      "start": 376.71,
+      "duration": 0,
+      "text": "but we want to say that this row needs"
+    },
+    {
+      "start": 376.72,
+      "duration": 0,
+      "text": "but we want to say that this row needs to be set to zero"
+    },
+    {
+      "start": 377.99,
+      "duration": 0,
+      "text": "to be set to zero"
+    },
+    {
+      "start": 378.0,
+      "duration": 0,
+      "text": "to be set to zero we're not going to fill the zeros yet"
+    },
+    {
+      "start": 379.99,
+      "duration": 0,
+      "text": "we're not going to fill the zeros yet"
+    },
+    {
+      "start": 380.0,
+      "duration": 0,
+      "text": "we're not going to fill the zeros yet but we're definitely gonna mark it"
+    },
+    {
+      "start": 381.99,
+      "duration": 0,
+      "text": "but we're definitely gonna mark it"
+    },
+    {
+      "start": 382.0,
+      "duration": 0,
+      "text": "but we're definitely gonna mark it so this is a one we don't do anything"
+    },
+    {
+      "start": 383.749,
+      "duration": 0,
+      "text": "so this is a one we don't do anything"
+    },
+    {
+      "start": 383.759,
+      "duration": 0,
+      "text": "so this is a one we don't do anything this is a zero"
+    },
+    {
+      "start": 385.27,
+      "duration": 0,
+      "text": "this is a zero"
+    },
+    {
+      "start": 385.28,
+      "duration": 0,
+      "text": "this is a zero we know that this column has to be set"
+    },
+    {
+      "start": 387.99,
+      "duration": 0,
+      "text": "we know that this column has to be set"
+    },
+    {
+      "start": 388.0,
+      "duration": 0,
+      "text": "we know that this column has to be set to zero"
+    },
+    {
+      "start": 389.029,
+      "duration": 0,
+      "text": "to zero"
+    },
+    {
+      "start": 389.039,
+      "duration": 0,
+      "text": "to zero and this row has to be set"
+    },
+    {
+      "start": 392.23,
+      "duration": 0,
+      "text": "and this row has to be set"
+    },
+    {
+      "start": 392.24,
+      "duration": 0,
+      "text": "and this row has to be set to zero now technically we see that"
+    },
+    {
+      "start": 394.71,
+      "duration": 0,
+      "text": "to zero now technically we see that"
+    },
+    {
+      "start": 394.72,
+      "duration": 0,
+      "text": "to zero now technically we see that every row is gonna be set to zero so"
+    },
+    {
+      "start": 396.95,
+      "duration": 0,
+      "text": "every row is gonna be set to zero so"
+    },
+    {
+      "start": 396.96,
+      "duration": 0,
+      "text": "every row is gonna be set to zero so so therefore like the entire matrix is"
+    },
+    {
+      "start": 398.71,
+      "duration": 0,
+      "text": "so therefore like the entire matrix is"
+    },
+    {
+      "start": 398.72,
+      "duration": 0,
+      "text": "so therefore like the entire matrix is just gonna be zero but"
+    },
+    {
+      "start": 400.15,
+      "duration": 0,
+      "text": "just gonna be zero but"
+    },
+    {
+      "start": 400.15999999999997,
+      "duration": 0,
+      "text": "just gonna be zero but we're still gonna continue our algorithm"
+    },
+    {
+      "start": 402.23,
+      "duration": 0,
+      "text": "we're still gonna continue our algorithm"
+    },
+    {
+      "start": 402.24,
+      "duration": 0,
+      "text": "we're still gonna continue our algorithm so this is a one we don't have to do"
+    },
+    {
+      "start": 403.83,
+      "duration": 0,
+      "text": "so this is a one we don't have to do"
+    },
+    {
+      "start": 403.84000000000003,
+      "duration": 0,
+      "text": "so this is a one we don't have to do anything"
+    },
+    {
+      "start": 404.55,
+      "duration": 0,
+      "text": "anything"
+    },
+    {
+      "start": 404.56,
+      "duration": 0,
+      "text": "anything this is a one we don't have to do"
+    },
+    {
+      "start": 406.15,
+      "duration": 0,
+      "text": "this is a one we don't have to do"
+    },
+    {
+      "start": 406.15999999999997,
+      "duration": 0,
+      "text": "this is a one we don't have to do anything so now what we're gonna do"
+    },
+    {
+      "start": 408.469,
+      "duration": 0,
+      "text": "anything so now what we're gonna do"
+    },
+    {
+      "start": 408.479,
+      "duration": 0,
+      "text": "anything so now what we're gonna do is we're gonna look at this memory and"
+    },
+    {
+      "start": 410.55,
+      "duration": 0,
+      "text": "is we're gonna look at this memory and"
+    },
+    {
+      "start": 410.56,
+      "duration": 0,
+      "text": "is we're gonna look at this memory and it's gonna tell us which columns need to"
+    },
+    {
+      "start": 412.469,
+      "duration": 0,
+      "text": "it's gonna tell us which columns need to"
+    },
+    {
+      "start": 412.479,
+      "duration": 0,
+      "text": "it's gonna tell us which columns need to be set to zero so we see the first"
+    },
+    {
+      "start": 414.23,
+      "duration": 0,
+      "text": "be set to zero so we see the first"
+    },
+    {
+      "start": 414.24,
+      "duration": 0,
+      "text": "be set to zero so we see the first column does need to be set to zero"
+    },
+    {
+      "start": 416.469,
+      "duration": 0,
+      "text": "column does need to be set to zero"
+    },
+    {
+      "start": 416.479,
+      "duration": 0,
+      "text": "column does need to be set to zero we're gonna do that the second column"
+    },
+    {
+      "start": 418.55,
+      "duration": 0,
+      "text": "we're gonna do that the second column"
+    },
+    {
+      "start": 418.56,
+      "duration": 0,
+      "text": "we're gonna do that the second column needs to be set to zero"
+    },
+    {
+      "start": 420.15,
+      "duration": 0,
+      "text": "needs to be set to zero"
+    },
+    {
+      "start": 420.16,
+      "duration": 0,
+      "text": "needs to be set to zero we're gonna do that the third column"
+    },
+    {
+      "start": 422.87,
+      "duration": 0,
+      "text": "we're gonna do that the third column"
+    },
+    {
+      "start": 422.88,
+      "duration": 0,
+      "text": "we're gonna do that the third column does not need to be set to zero"
+    },
+    {
+      "start": 424.87,
+      "duration": 0,
+      "text": "does not need to be set to zero"
+    },
+    {
+      "start": 424.88,
+      "duration": 0,
+      "text": "does not need to be set to zero next we look at the rows the first row"
+    },
+    {
+      "start": 427.749,
+      "duration": 0,
+      "text": "next we look at the rows the first row"
+    },
+    {
+      "start": 427.759,
+      "duration": 0,
+      "text": "next we look at the rows the first row needs to be set to zero we mostly"
+    },
+    {
+      "start": 429.589,
+      "duration": 0,
+      "text": "needs to be set to zero we mostly"
+    },
+    {
+      "start": 429.599,
+      "duration": 0,
+      "text": "needs to be set to zero we mostly already did that but"
+    },
+    {
+      "start": 431.27,
+      "duration": 0,
+      "text": "already did that but"
+    },
+    {
+      "start": 431.28,
+      "duration": 0,
+      "text": "already did that but don't forget about this one the second"
+    },
+    {
+      "start": 433.83,
+      "duration": 0,
+      "text": "don't forget about this one the second"
+    },
+    {
+      "start": 433.84,
+      "duration": 0,
+      "text": "don't forget about this one the second row is going to be set to zero"
+    },
+    {
+      "start": 437.35,
+      "duration": 0,
+      "text": "row is going to be set to zero"
+    },
+    {
+      "start": 437.36,
+      "duration": 0,
+      "text": "row is going to be set to zero the third row is going to be set to zero"
+    },
+    {
+      "start": 441.43,
+      "duration": 0,
+      "text": "the third row is going to be set to zero"
+    },
+    {
+      "start": 441.44,
+      "duration": 0,
+      "text": "the third row is going to be set to zero and obviously the entire matrix is now"
+    },
+    {
+      "start": 443.749,
+      "duration": 0,
+      "text": "and obviously the entire matrix is now"
+    },
+    {
+      "start": 443.759,
+      "duration": 0,
+      "text": "and obviously the entire matrix is now zero but"
+    },
+    {
+      "start": 445.11,
+      "duration": 0,
+      "text": "zero but"
+    },
+    {
+      "start": 445.12,
+      "duration": 0,
+      "text": "zero but the advantage of this is the memory we"
+    },
+    {
+      "start": 448.309,
+      "duration": 0,
+      "text": "the advantage of this is the memory we"
+    },
+    {
+      "start": 448.319,
+      "duration": 0,
+      "text": "the advantage of this is the memory we used"
+    },
+    {
+      "start": 449.029,
+      "duration": 0,
+      "text": "used"
+    },
+    {
+      "start": 449.039,
+      "duration": 0,
+      "text": "used we didn't need to create an entire copy"
+    },
+    {
+      "start": 451.43,
+      "duration": 0,
+      "text": "we didn't need to create an entire copy"
+    },
+    {
+      "start": 451.44,
+      "duration": 0,
+      "text": "we didn't need to create an entire copy we just needed"
+    },
+    {
+      "start": 452.30899999999997,
+      "duration": 0,
+      "text": "we just needed"
+    },
+    {
+      "start": 452.319,
+      "duration": 0,
+      "text": "we just needed two arrays so the memory complexity is"
+    },
+    {
+      "start": 455.43,
+      "duration": 0,
+      "text": "two arrays so the memory complexity is"
+    },
+    {
+      "start": 455.44,
+      "duration": 0,
+      "text": "two arrays so the memory complexity is actually"
+    },
+    {
+      "start": 456.07,
+      "duration": 0,
+      "text": "actually"
+    },
+    {
+      "start": 456.08,
+      "duration": 0,
+      "text": "actually big o m plus n where these are the"
+    },
+    {
+      "start": 459.27,
+      "duration": 0,
+      "text": "big o m plus n where these are the"
+    },
+    {
+      "start": 459.28,
+      "duration": 0,
+      "text": "big o m plus n where these are the dimensions"
+    },
+    {
+      "start": 460.30899999999997,
+      "duration": 0,
+      "text": "dimensions"
+    },
+    {
+      "start": 460.319,
+      "duration": 0,
+      "text": "dimensions the time complexity is m"
+    },
+    {
+      "start": 463.43,
+      "duration": 0,
+      "text": "the time complexity is m"
+    },
+    {
+      "start": 463.44,
+      "duration": 0,
+      "text": "the time complexity is m by n because we're really just iterating"
+    },
+    {
+      "start": 466.30899999999997,
+      "duration": 0,
+      "text": "by n because we're really just iterating"
+    },
+    {
+      "start": 466.319,
+      "duration": 0,
+      "text": "by n because we're really just iterating over the entire matrix"
+    },
+    {
+      "start": 467.83,
+      "duration": 0,
+      "text": "over the entire matrix"
+    },
+    {
+      "start": 467.84000000000003,
+      "duration": 0,
+      "text": "over the entire matrix at most three times one where we iterate"
+    },
+    {
+      "start": 471.67,
+      "duration": 0,
+      "text": "at most three times one where we iterate"
+    },
+    {
+      "start": 471.68,
+      "duration": 0,
+      "text": "at most three times one where we iterate through every position"
+    },
+    {
+      "start": 473.029,
+      "duration": 0,
+      "text": "through every position"
+    },
+    {
+      "start": 473.039,
+      "duration": 0,
+      "text": "through every position one where we fill in the columns and"
+    },
+    {
+      "start": 475.589,
+      "duration": 0,
+      "text": "one where we fill in the columns and"
+    },
+    {
+      "start": 475.599,
+      "duration": 0,
+      "text": "one where we fill in the columns and another time where we fill in the rows"
+    },
+    {
+      "start": 478.869,
+      "duration": 0,
+      "text": "another time where we fill in the rows"
+    },
+    {
+      "start": 478.879,
+      "duration": 0,
+      "text": "another time where we fill in the rows and i didn't tell you the time"
+    },
+    {
+      "start": 480.23,
+      "duration": 0,
+      "text": "and i didn't tell you the time"
+    },
+    {
+      "start": 480.24,
+      "duration": 0,
+      "text": "and i didn't tell you the time complexity of this one but it is"
+    },
+    {
+      "start": 482.79,
+      "duration": 0,
+      "text": "complexity of this one but it is"
+    },
+    {
+      "start": 482.8,
+      "duration": 0,
+      "text": "complexity of this one but it is actually greater than the time"
+    },
+    {
+      "start": 485.11,
+      "duration": 0,
+      "text": "actually greater than the time"
+    },
+    {
+      "start": 485.12,
+      "duration": 0,
+      "text": "actually greater than the time complexity"
+    },
+    {
+      "start": 486.23,
+      "duration": 0,
+      "text": "complexity"
+    },
+    {
+      "start": 486.24,
+      "duration": 0,
+      "text": "complexity of this so this is actually a better"
+    },
+    {
+      "start": 489.11,
+      "duration": 0,
+      "text": "of this so this is actually a better"
+    },
+    {
+      "start": 489.12,
+      "duration": 0,
+      "text": "of this so this is actually a better time"
+    },
+    {
+      "start": 489.83,
+      "duration": 0,
+      "text": "time"
+    },
+    {
+      "start": 489.84,
+      "duration": 0,
+      "text": "time solution and a better memory solution"
+    },
+    {
+      "start": 492.55,
+      "duration": 0,
+      "text": "solution and a better memory solution"
+    },
+    {
+      "start": 492.56,
+      "duration": 0,
+      "text": "solution and a better memory solution now my only"
+    },
+    {
+      "start": 493.51,
+      "duration": 0,
+      "text": "now my only"
+    },
+    {
+      "start": 493.52,
+      "duration": 0,
+      "text": "now my only question is can we get a o of"
+    },
+    {
+      "start": 496.55,
+      "duration": 0,
+      "text": "question is can we get a o of"
+    },
+    {
+      "start": 496.56,
+      "duration": 0,
+      "text": "question is can we get a o of one memory solution we know the time"
+    },
+    {
+      "start": 499.67,
+      "duration": 0,
+      "text": "one memory solution we know the time"
+    },
+    {
+      "start": 499.68,
+      "duration": 0,
+      "text": "one memory solution we know the time the best time complexity we can do is m"
+    },
+    {
+      "start": 501.67,
+      "duration": 0,
+      "text": "the best time complexity we can do is m"
+    },
+    {
+      "start": 501.68,
+      "duration": 0,
+      "text": "the best time complexity we can do is m by n because we do"
+    },
+    {
+      "start": 503.11,
+      "duration": 0,
+      "text": "by n because we do"
+    },
+    {
+      "start": 503.12,
+      "duration": 0,
+      "text": "by n because we do have to iterate through every single"
+    },
+    {
+      "start": 504.869,
+      "duration": 0,
+      "text": "have to iterate through every single"
+    },
+    {
+      "start": 504.879,
+      "duration": 0,
+      "text": "have to iterate through every single position in"
+    },
+    {
+      "start": 506.15,
+      "duration": 0,
+      "text": "position in"
+    },
+    {
+      "start": 506.16,
+      "duration": 0,
+      "text": "position in the matrix but we can save some space"
+    },
+    {
+      "start": 509.27,
+      "duration": 0,
+      "text": "the matrix but we can save some space"
+    },
+    {
+      "start": 509.28,
+      "duration": 0,
+      "text": "the matrix but we can save some space is it possible yes i'm going to show you"
+    },
+    {
+      "start": 511.83,
+      "duration": 0,
+      "text": "is it possible yes i'm going to show you"
+    },
+    {
+      "start": 511.84,
+      "duration": 0,
+      "text": "is it possible yes i'm going to show you how"
+    },
+    {
+      "start": 512.389,
+      "duration": 0,
+      "text": "how"
+    },
+    {
+      "start": 512.399,
+      "duration": 0,
+      "text": "how is there a way where we can take this"
+    },
+    {
+      "start": 515.029,
+      "duration": 0,
+      "text": "is there a way where we can take this"
+    },
+    {
+      "start": 515.039,
+      "duration": 0,
+      "text": "is there a way where we can take this array"
+    },
+    {
+      "start": 515.75,
+      "duration": 0,
+      "text": "array"
+    },
+    {
+      "start": 515.76,
+      "duration": 0,
+      "text": "array and put it into the matrix so we're we"
+    },
+    {
+      "start": 518.79,
+      "duration": 0,
+      "text": "and put it into the matrix so we're we"
+    },
+    {
+      "start": 518.8,
+      "duration": 0,
+      "text": "and put it into the matrix so we're we can do this in"
+    },
+    {
+      "start": 519.99,
+      "duration": 0,
+      "text": "can do this in"
+    },
+    {
+      "start": 520.0,
+      "duration": 0,
+      "text": "can do this in place is that possible if i put that"
+    },
+    {
+      "start": 523.43,
+      "duration": 0,
+      "text": "place is that possible if i put that"
+    },
+    {
+      "start": 523.44,
+      "duration": 0,
+      "text": "place is that possible if i put that over here is it possible for"
+    },
+    {
+      "start": 526.79,
+      "duration": 0,
+      "text": "over here is it possible for"
+    },
+    {
+      "start": 526.8,
+      "duration": 0,
+      "text": "over here is it possible for us to take this uh array"
+    },
+    {
+      "start": 530.389,
+      "duration": 0,
+      "text": "us to take this uh array"
+    },
+    {
+      "start": 530.399,
+      "duration": 0,
+      "text": "us to take this uh array and put it in to"
+    },
+    {
+      "start": 534.15,
+      "duration": 0,
+      "text": "and put it in to"
+    },
+    {
+      "start": 534.16,
+      "duration": 0,
+      "text": "and put it in to our matrix the answer is yes we can take"
+    },
+    {
+      "start": 537.75,
+      "duration": 0,
+      "text": "our matrix the answer is yes we can take"
+    },
+    {
+      "start": 537.76,
+      "duration": 0,
+      "text": "our matrix the answer is yes we can take these two arrays that we have and put"
+    },
+    {
+      "start": 540.55,
+      "duration": 0,
+      "text": "these two arrays that we have and put"
+    },
+    {
+      "start": 540.56,
+      "duration": 0,
+      "text": "these two arrays that we have and put them"
+    },
+    {
+      "start": 540.949,
+      "duration": 0,
+      "text": "them"
+    },
+    {
+      "start": 540.959,
+      "duration": 0,
+      "text": "them in our matrix so we do this in place"
+    },
+    {
+      "start": 543.75,
+      "duration": 0,
+      "text": "in our matrix so we do this in place"
+    },
+    {
+      "start": 543.76,
+      "duration": 0,
+      "text": "in our matrix so we do this in place with"
+    },
+    {
+      "start": 544.31,
+      "duration": 0,
+      "text": "with"
+    },
+    {
+      "start": 544.32,
+      "duration": 0,
+      "text": "with o of one memory but you see just one"
+    },
+    {
+      "start": 547.509,
+      "duration": 0,
+      "text": "o of one memory but you see just one"
+    },
+    {
+      "start": 547.519,
+      "duration": 0,
+      "text": "o of one memory but you see just one problem"
+    },
+    {
+      "start": 547.99,
+      "duration": 0,
+      "text": "problem"
+    },
+    {
+      "start": 548.0,
+      "duration": 0,
+      "text": "problem right just one little problem notice"
+    },
+    {
+      "start": 551.269,
+      "duration": 0,
+      "text": "right just one little problem notice"
+    },
+    {
+      "start": 551.279,
+      "duration": 0,
+      "text": "right just one little problem notice how this position is overlapping the two"
+    },
+    {
+      "start": 555.67,
+      "duration": 0,
+      "text": "how this position is overlapping the two"
+    },
+    {
+      "start": 555.68,
+      "duration": 0,
+      "text": "how this position is overlapping the two arrays are overlapping in this position"
+    },
+    {
+      "start": 558.47,
+      "duration": 0,
+      "text": "arrays are overlapping in this position"
+    },
+    {
+      "start": 558.48,
+      "duration": 0,
+      "text": "arrays are overlapping in this position so we"
+    },
+    {
+      "start": 559.19,
+      "duration": 0,
+      "text": "so we"
+    },
+    {
+      "start": 559.2,
+      "duration": 0,
+      "text": "so we we do need a tiny bit more memory we"
+    },
+    {
+      "start": 562.23,
+      "duration": 0,
+      "text": "we do need a tiny bit more memory we"
+    },
+    {
+      "start": 562.24,
+      "duration": 0,
+      "text": "we do need a tiny bit more memory we just need"
+    },
+    {
+      "start": 562.949,
+      "duration": 0,
+      "text": "just need"
+    },
+    {
+      "start": 562.959,
+      "duration": 0,
+      "text": "just need one more uh cell right we just need one"
+    },
+    {
+      "start": 566.47,
+      "duration": 0,
+      "text": "one more uh cell right we just need one"
+    },
+    {
+      "start": 566.48,
+      "duration": 0,
+      "text": "one more uh cell right we just need one more"
+    },
+    {
+      "start": 567.35,
+      "duration": 0,
+      "text": "more"
+    },
+    {
+      "start": 567.36,
+      "duration": 0,
+      "text": "more variable but we know that that's still"
+    },
+    {
+      "start": 569.67,
+      "duration": 0,
+      "text": "variable but we know that that's still"
+    },
+    {
+      "start": 569.68,
+      "duration": 0,
+      "text": "variable but we know that that's still big o"
+    },
+    {
+      "start": 570.47,
+      "duration": 0,
+      "text": "big o"
+    },
+    {
+      "start": 570.48,
+      "duration": 0,
+      "text": "big o of one so i'm actually for the purple"
+    },
+    {
+      "start": 573.11,
+      "duration": 0,
+      "text": "of one so i'm actually for the purple"
+    },
+    {
+      "start": 573.12,
+      "duration": 0,
+      "text": "of one so i'm actually for the purple one which tells us which rows we need to"
+    },
+    {
+      "start": 575.35,
+      "duration": 0,
+      "text": "one which tells us which rows we need to"
+    },
+    {
+      "start": 575.36,
+      "duration": 0,
+      "text": "one which tells us which rows we need to zero i'm going to"
+    },
+    {
+      "start": 577.35,
+      "duration": 0,
+      "text": "zero i'm going to"
+    },
+    {
+      "start": 577.36,
+      "duration": 0,
+      "text": "zero i'm going to have it be one less we don't want them"
+    },
+    {
+      "start": 580.15,
+      "duration": 0,
+      "text": "have it be one less we don't want them"
+    },
+    {
+      "start": 580.16,
+      "duration": 0,
+      "text": "have it be one less we don't want them to overlap"
+    },
+    {
+      "start": 581.509,
+      "duration": 0,
+      "text": "to overlap"
+    },
+    {
+      "start": 581.519,
+      "duration": 0,
+      "text": "to overlap so we can get rid of this we don't"
+    },
+    {
+      "start": 583.509,
+      "duration": 0,
+      "text": "so we can get rid of this we don't"
+    },
+    {
+      "start": 583.519,
+      "duration": 0,
+      "text": "so we can get rid of this we don't actually need the extra memory"
+    },
+    {
+      "start": 585.509,
+      "duration": 0,
+      "text": "actually need the extra memory"
+    },
+    {
+      "start": 585.519,
+      "duration": 0,
+      "text": "actually need the extra memory from these input arrays we don't need"
+    },
+    {
+      "start": 588.79,
+      "duration": 0,
+      "text": "from these input arrays we don't need"
+    },
+    {
+      "start": 588.8,
+      "duration": 0,
+      "text": "from these input arrays we don't need this extra memory but we do need this"
+    },
+    {
+      "start": 591.59,
+      "duration": 0,
+      "text": "this extra memory but we do need this"
+    },
+    {
+      "start": 591.6,
+      "duration": 0,
+      "text": "this extra memory but we do need this one"
+    },
+    {
+      "start": 592.389,
+      "duration": 0,
+      "text": "one"
+    },
+    {
+      "start": 592.399,
+      "duration": 0,
+      "text": "one single last cell because we see that"
+    },
+    {
+      "start": 594.79,
+      "duration": 0,
+      "text": "single last cell because we see that"
+    },
+    {
+      "start": 594.8,
+      "duration": 0,
+      "text": "single last cell because we see that there's no room for it over here the"
+    },
+    {
+      "start": 596.55,
+      "duration": 0,
+      "text": "there's no room for it over here the"
+    },
+    {
+      "start": 596.56,
+      "duration": 0,
+      "text": "there's no room for it over here the green one"
+    },
+    {
+      "start": 597.35,
+      "duration": 0,
+      "text": "green one"
+    },
+    {
+      "start": 597.36,
+      "duration": 0,
+      "text": "green one took that from us so you can see this is"
+    },
+    {
+      "start": 599.829,
+      "duration": 0,
+      "text": "took that from us so you can see this is"
+    },
+    {
+      "start": 599.8389999999999,
+      "duration": 0,
+      "text": "took that from us so you can see this is big o"
+    },
+    {
+      "start": 600.389,
+      "duration": 0,
+      "text": "big o"
+    },
+    {
+      "start": 600.399,
+      "duration": 0,
+      "text": "big o of one memory right we're just using one"
+    },
+    {
+      "start": 602.63,
+      "duration": 0,
+      "text": "of one memory right we're just using one"
+    },
+    {
+      "start": 602.64,
+      "duration": 0,
+      "text": "of one memory right we're just using one extra cell that's constant memory"
+    },
+    {
+      "start": 605.03,
+      "duration": 0,
+      "text": "extra cell that's constant memory"
+    },
+    {
+      "start": 605.04,
+      "duration": 0,
+      "text": "extra cell that's constant memory and so this is going to tell us whether"
+    },
+    {
+      "start": 607.75,
+      "duration": 0,
+      "text": "and so this is going to tell us whether"
+    },
+    {
+      "start": 607.76,
+      "duration": 0,
+      "text": "and so this is going to tell us whether we need to zero out the first"
+    },
+    {
+      "start": 609.91,
+      "duration": 0,
+      "text": "we need to zero out the first"
+    },
+    {
+      "start": 609.92,
+      "duration": 0,
+      "text": "we need to zero out the first row or not so now we're just going to"
+    },
+    {
+      "start": 612.31,
+      "duration": 0,
+      "text": "row or not so now we're just going to"
+    },
+    {
+      "start": 612.32,
+      "duration": 0,
+      "text": "row or not so now we're just going to run through"
+    },
+    {
+      "start": 612.949,
+      "duration": 0,
+      "text": "run through"
+    },
+    {
+      "start": 612.959,
+      "duration": 0,
+      "text": "run through the matrix for the third and last time"
+    },
+    {
+      "start": 615.269,
+      "duration": 0,
+      "text": "the matrix for the third and last time"
+    },
+    {
+      "start": 615.279,
+      "duration": 0,
+      "text": "the matrix for the third and last time so this is a one we don't have to do"
+    },
+    {
+      "start": 616.949,
+      "duration": 0,
+      "text": "so this is a one we don't have to do"
+    },
+    {
+      "start": 616.959,
+      "duration": 0,
+      "text": "so this is a one we don't have to do anything"
+    },
+    {
+      "start": 617.75,
+      "duration": 0,
+      "text": "anything"
+    },
+    {
+      "start": 617.76,
+      "duration": 0,
+      "text": "anything this is a zero so what are we gonna do"
+    },
+    {
+      "start": 619.91,
+      "duration": 0,
+      "text": "this is a zero so what are we gonna do"
+    },
+    {
+      "start": 619.92,
+      "duration": 0,
+      "text": "this is a zero so what are we gonna do we're gonna mark"
+    },
+    {
+      "start": 620.949,
+      "duration": 0,
+      "text": "we're gonna mark"
+    },
+    {
+      "start": 620.959,
+      "duration": 0,
+      "text": "we're gonna mark this cell and how are we gonna mark it"
+    },
+    {
+      "start": 623.91,
+      "duration": 0,
+      "text": "this cell and how are we gonna mark it"
+    },
+    {
+      "start": 623.92,
+      "duration": 0,
+      "text": "this cell and how are we gonna mark it well we're gonna set"
+    },
+    {
+      "start": 625.59,
+      "duration": 0,
+      "text": "well we're gonna set"
+    },
+    {
+      "start": 625.6,
+      "duration": 0,
+      "text": "well we're gonna set this to zero which it already is right"
+    },
+    {
+      "start": 628.63,
+      "duration": 0,
+      "text": "this to zero which it already is right"
+    },
+    {
+      "start": 628.64,
+      "duration": 0,
+      "text": "this to zero which it already is right and we're gonna set this to zero"
+    },
+    {
+      "start": 631.35,
+      "duration": 0,
+      "text": "and we're gonna set this to zero"
+    },
+    {
+      "start": 631.36,
+      "duration": 0,
+      "text": "and we're gonna set this to zero indicating that this"
+    },
+    {
+      "start": 633.11,
+      "duration": 0,
+      "text": "indicating that this"
+    },
+    {
+      "start": 633.12,
+      "duration": 0,
+      "text": "indicating that this row needs to be zeroed out this"
+    },
+    {
+      "start": 636.47,
+      "duration": 0,
+      "text": "row needs to be zeroed out this"
+    },
+    {
+      "start": 636.48,
+      "duration": 0,
+      "text": "row needs to be zeroed out this zero tells us that this column needs to"
+    },
+    {
+      "start": 639.509,
+      "duration": 0,
+      "text": "zero tells us that this column needs to"
+    },
+    {
+      "start": 639.519,
+      "duration": 0,
+      "text": "zero tells us that this column needs to be zeroed out"
+    },
+    {
+      "start": 640.87,
+      "duration": 0,
+      "text": "be zeroed out"
+    },
+    {
+      "start": 640.88,
+      "duration": 0,
+      "text": "be zeroed out next we go to this cell it's a one great"
+    },
+    {
+      "start": 643.35,
+      "duration": 0,
+      "text": "next we go to this cell it's a one great"
+    },
+    {
+      "start": 643.36,
+      "duration": 0,
+      "text": "next we go to this cell it's a one great we don't have to do anything"
+    },
+    {
+      "start": 644.949,
+      "duration": 0,
+      "text": "we don't have to do anything"
+    },
+    {
+      "start": 644.9590000000001,
+      "duration": 0,
+      "text": "we don't have to do anything this is a one great we don't have to do"
+    },
+    {
+      "start": 647.19,
+      "duration": 0,
+      "text": "this is a one great we don't have to do"
+    },
+    {
+      "start": 647.2,
+      "duration": 0,
+      "text": "this is a one great we don't have to do anything this is a zero"
+    },
+    {
+      "start": 649.11,
+      "duration": 0,
+      "text": "anything this is a zero"
+    },
+    {
+      "start": 649.12,
+      "duration": 0,
+      "text": "anything this is a zero so what are we gonna do well we're gonna"
+    },
+    {
+      "start": 652.069,
+      "duration": 0,
+      "text": "so what are we gonna do well we're gonna"
+    },
+    {
+      "start": 652.079,
+      "duration": 0,
+      "text": "so what are we gonna do well we're gonna set"
+    },
+    {
+      "start": 652.87,
+      "duration": 0,
+      "text": "set"
+    },
+    {
+      "start": 652.88,
+      "duration": 0,
+      "text": "set this cell to zero to indicate that this"
+    },
+    {
+      "start": 656.63,
+      "duration": 0,
+      "text": "this cell to zero to indicate that this"
+    },
+    {
+      "start": 656.64,
+      "duration": 0,
+      "text": "this cell to zero to indicate that this column needs to be zeroed out but it's"
+    },
+    {
+      "start": 658.63,
+      "duration": 0,
+      "text": "column needs to be zeroed out but it's"
+    },
+    {
+      "start": 658.64,
+      "duration": 0,
+      "text": "column needs to be zeroed out but it's already zero good for"
+    },
+    {
+      "start": 660.069,
+      "duration": 0,
+      "text": "already zero good for"
+    },
+    {
+      "start": 660.079,
+      "duration": 0,
+      "text": "already zero good for us but we also need to set"
+    },
+    {
+      "start": 663.67,
+      "duration": 0,
+      "text": "us but we also need to set"
+    },
+    {
+      "start": 663.68,
+      "duration": 0,
+      "text": "us but we also need to set this to zero to tell us that this"
+    },
+    {
+      "start": 667.03,
+      "duration": 0,
+      "text": "this to zero to tell us that this"
+    },
+    {
+      "start": 667.04,
+      "duration": 0,
+      "text": "this to zero to tell us that this row needs to be zeroed out and you see"
+    },
+    {
+      "start": 670.71,
+      "duration": 0,
+      "text": "row needs to be zeroed out and you see"
+    },
+    {
+      "start": 670.72,
+      "duration": 0,
+      "text": "row needs to be zeroed out and you see why this solution works right so now"
+    },
+    {
+      "start": 672.79,
+      "duration": 0,
+      "text": "why this solution works right so now"
+    },
+    {
+      "start": 672.8,
+      "duration": 0,
+      "text": "why this solution works right so now we're gonna set this to zero"
+    },
+    {
+      "start": 674.55,
+      "duration": 0,
+      "text": "we're gonna set this to zero"
+    },
+    {
+      "start": 674.56,
+      "duration": 0,
+      "text": "we're gonna set this to zero and that's okay for us because we"
+    },
+    {
+      "start": 676.949,
+      "duration": 0,
+      "text": "and that's okay for us because we"
+    },
+    {
+      "start": 676.959,
+      "duration": 0,
+      "text": "and that's okay for us because we already"
+    },
+    {
+      "start": 677.67,
+      "duration": 0,
+      "text": "already"
+    },
+    {
+      "start": 677.68,
+      "duration": 0,
+      "text": "already visited that cell we already saw that it"
+    },
+    {
+      "start": 680.47,
+      "duration": 0,
+      "text": "visited that cell we already saw that it"
+    },
+    {
+      "start": 680.48,
+      "duration": 0,
+      "text": "visited that cell we already saw that it initially had a one"
+    },
+    {
+      "start": 682.069,
+      "duration": 0,
+      "text": "initially had a one"
+    },
+    {
+      "start": 682.079,
+      "duration": 0,
+      "text": "initially had a one so we can overwrite it we're allowed to"
+    },
+    {
+      "start": 684.389,
+      "duration": 0,
+      "text": "so we can overwrite it we're allowed to"
+    },
+    {
+      "start": 684.399,
+      "duration": 0,
+      "text": "so we can overwrite it we're allowed to do that"
+    },
+    {
+      "start": 685.11,
+      "duration": 0,
+      "text": "do that"
+    },
+    {
+      "start": 685.12,
+      "duration": 0,
+      "text": "do that the reason this works is we start at the"
+    },
+    {
+      "start": 688.069,
+      "duration": 0,
+      "text": "the reason this works is we start at the"
+    },
+    {
+      "start": 688.079,
+      "duration": 0,
+      "text": "the reason this works is we start at the top"
+    },
+    {
+      "start": 688.55,
+      "duration": 0,
+      "text": "top"
+    },
+    {
+      "start": 688.56,
+      "duration": 0,
+      "text": "top left over here and then work our way"
+    },
+    {
+      "start": 691.269,
+      "duration": 0,
+      "text": "left over here and then work our way"
+    },
+    {
+      "start": 691.279,
+      "duration": 0,
+      "text": "left over here and then work our way down right we start here"
+    },
+    {
+      "start": 692.87,
+      "duration": 0,
+      "text": "down right we start here"
+    },
+    {
+      "start": 692.88,
+      "duration": 0,
+      "text": "down right we start here and work our way top to bottom left"
+    },
+    {
+      "start": 696.23,
+      "duration": 0,
+      "text": "and work our way top to bottom left"
+    },
+    {
+      "start": 696.24,
+      "duration": 0,
+      "text": "and work our way top to bottom left to right so now we visit this cell it's"
+    },
+    {
+      "start": 699.509,
+      "duration": 0,
+      "text": "to right so now we visit this cell it's"
+    },
+    {
+      "start": 699.519,
+      "duration": 0,
+      "text": "to right so now we visit this cell it's a one"
+    },
+    {
+      "start": 700.069,
+      "duration": 0,
+      "text": "a one"
+    },
+    {
+      "start": 700.079,
+      "duration": 0,
+      "text": "a one nothing to do we visit this zero so we"
+    },
+    {
+      "start": 703.19,
+      "duration": 0,
+      "text": "nothing to do we visit this zero so we"
+    },
+    {
+      "start": 703.2,
+      "duration": 0,
+      "text": "nothing to do we visit this zero so we got"
+    },
+    {
+      "start": 703.509,
+      "duration": 0,
+      "text": "got"
+    },
+    {
+      "start": 703.519,
+      "duration": 0,
+      "text": "got we got some work to do we need to set"
+    },
+    {
+      "start": 706.55,
+      "duration": 0,
+      "text": "we got some work to do we need to set"
+    },
+    {
+      "start": 706.56,
+      "duration": 0,
+      "text": "we got some work to do we need to set this top value to zero to indicate that"
+    },
+    {
+      "start": 709.59,
+      "duration": 0,
+      "text": "this top value to zero to indicate that"
+    },
+    {
+      "start": 709.6,
+      "duration": 0,
+      "text": "this top value to zero to indicate that this column needs to be zeroed out"
+    },
+    {
+      "start": 711.91,
+      "duration": 0,
+      "text": "this column needs to be zeroed out"
+    },
+    {
+      "start": 711.92,
+      "duration": 0,
+      "text": "this column needs to be zeroed out and we need to set this position to zero"
+    },
+    {
+      "start": 715.35,
+      "duration": 0,
+      "text": "and we need to set this position to zero"
+    },
+    {
+      "start": 715.36,
+      "duration": 0,
+      "text": "and we need to set this position to zero to indicate that the row needs to be"
+    },
+    {
+      "start": 717.59,
+      "duration": 0,
+      "text": "to indicate that the row needs to be"
+    },
+    {
+      "start": 717.6,
+      "duration": 0,
+      "text": "to indicate that the row needs to be zeroed out but it's already zero"
+    },
+    {
+      "start": 719.59,
+      "duration": 0,
+      "text": "zeroed out but it's already zero"
+    },
+    {
+      "start": 719.6,
+      "duration": 0,
+      "text": "zeroed out but it's already zero which is good for us so now we get a one"
+    },
+    {
+      "start": 722.79,
+      "duration": 0,
+      "text": "which is good for us so now we get a one"
+    },
+    {
+      "start": 722.8,
+      "duration": 0,
+      "text": "which is good for us so now we get a one nothing to do we get another one nothing"
+    },
+    {
+      "start": 725.59,
+      "duration": 0,
+      "text": "nothing to do we get another one nothing"
+    },
+    {
+      "start": 725.6,
+      "duration": 0,
+      "text": "nothing to do we get another one nothing to do"
+    },
+    {
+      "start": 726.47,
+      "duration": 0,
+      "text": "to do"
+    },
+    {
+      "start": 726.48,
+      "duration": 0,
+      "text": "to do okay so now that we know we know which"
+    },
+    {
+      "start": 729.43,
+      "duration": 0,
+      "text": "okay so now that we know we know which"
+    },
+    {
+      "start": 729.44,
+      "duration": 0,
+      "text": "okay so now that we know we know which rows"
+    },
+    {
+      "start": 730.069,
+      "duration": 0,
+      "text": "rows"
+    },
+    {
+      "start": 730.079,
+      "duration": 0,
+      "text": "rows we need to zero out and we know which"
+    },
+    {
+      "start": 732.389,
+      "duration": 0,
+      "text": "we need to zero out and we know which"
+    },
+    {
+      "start": 732.399,
+      "duration": 0,
+      "text": "we need to zero out and we know which columns we have to zero out so all we"
+    },
+    {
+      "start": 733.99,
+      "duration": 0,
+      "text": "columns we have to zero out so all we"
+    },
+    {
+      "start": 734.0,
+      "duration": 0,
+      "text": "columns we have to zero out so all we have to do is fill in those zeros"
+    },
+    {
+      "start": 736.15,
+      "duration": 0,
+      "text": "have to do is fill in those zeros"
+    },
+    {
+      "start": 736.16,
+      "duration": 0,
+      "text": "have to do is fill in those zeros so we start we start here we know this"
+    },
+    {
+      "start": 738.949,
+      "duration": 0,
+      "text": "so we start we start here we know this"
+    },
+    {
+      "start": 738.959,
+      "duration": 0,
+      "text": "so we start we start here we know this entire"
+    },
+    {
+      "start": 739.75,
+      "duration": 0,
+      "text": "entire"
+    },
+    {
+      "start": 739.76,
+      "duration": 0,
+      "text": "entire column needs to be zero it already is we"
+    },
+    {
+      "start": 741.91,
+      "duration": 0,
+      "text": "column needs to be zero it already is we"
+    },
+    {
+      "start": 741.92,
+      "duration": 0,
+      "text": "column needs to be zero it already is we know this column needs to be zero it"
+    },
+    {
+      "start": 744.069,
+      "duration": 0,
+      "text": "know this column needs to be zero it"
+    },
+    {
+      "start": 744.079,
+      "duration": 0,
+      "text": "know this column needs to be zero it mostly is we just have to change this"
+    },
+    {
+      "start": 746.23,
+      "duration": 0,
+      "text": "mostly is we just have to change this"
+    },
+    {
+      "start": 746.24,
+      "duration": 0,
+      "text": "mostly is we just have to change this last value"
+    },
+    {
+      "start": 747.59,
+      "duration": 0,
+      "text": "last value"
+    },
+    {
+      "start": 747.6,
+      "duration": 0,
+      "text": "last value this is a one so we don't have to zero"
+    },
+    {
+      "start": 750.15,
+      "duration": 0,
+      "text": "this is a one so we don't have to zero"
+    },
+    {
+      "start": 750.16,
+      "duration": 0,
+      "text": "this is a one so we don't have to zero out this column"
+    },
+    {
+      "start": 751.43,
+      "duration": 0,
+      "text": "out this column"
+    },
+    {
+      "start": 751.44,
+      "duration": 0,
+      "text": "out this column next let's go through the rows so this"
+    },
+    {
+      "start": 755.269,
+      "duration": 0,
+      "text": "next let's go through the rows so this"
+    },
+    {
+      "start": 755.279,
+      "duration": 0,
+      "text": "next let's go through the rows so this row needs to be zeroed out so we can"
+    },
+    {
+      "start": 758.55,
+      "duration": 0,
+      "text": "row needs to be zeroed out so we can"
+    },
+    {
+      "start": 758.56,
+      "duration": 0,
+      "text": "row needs to be zeroed out so we can change this"
+    },
+    {
+      "start": 759.35,
+      "duration": 0,
+      "text": "change this"
+    },
+    {
+      "start": 759.36,
+      "duration": 0,
+      "text": "change this to a zero this row needs to be zeroed"
+    },
+    {
+      "start": 763.19,
+      "duration": 0,
+      "text": "to a zero this row needs to be zeroed"
+    },
+    {
+      "start": 763.2,
+      "duration": 0,
+      "text": "to a zero this row needs to be zeroed out"
+    },
+    {
+      "start": 763.509,
+      "duration": 0,
+      "text": "out"
+    },
+    {
+      "start": 763.519,
+      "duration": 0,
+      "text": "out so we can change this to a zero the"
+    },
+    {
+      "start": 766.629,
+      "duration": 0,
+      "text": "so we can change this to a zero the"
+    },
+    {
+      "start": 766.639,
+      "duration": 0,
+      "text": "so we can change this to a zero the third row"
+    },
+    {
+      "start": 767.509,
+      "duration": 0,
+      "text": "third row"
+    },
+    {
+      "start": 767.519,
+      "duration": 0,
+      "text": "third row also needs to be zeroed out so we can"
+    },
+    {
+      "start": 769.99,
+      "duration": 0,
+      "text": "also needs to be zeroed out so we can"
+    },
+    {
+      "start": 770.0,
+      "duration": 0,
+      "text": "also needs to be zeroed out so we can change"
+    },
+    {
+      "start": 770.629,
+      "duration": 0,
+      "text": "change"
+    },
+    {
+      "start": 770.639,
+      "duration": 0,
+      "text": "change this to a zero now the entire thing is"
+    },
+    {
+      "start": 773.03,
+      "duration": 0,
+      "text": "this to a zero now the entire thing is"
+    },
+    {
+      "start": 773.04,
+      "duration": 0,
+      "text": "this to a zero now the entire thing is zero which is the result that we"
+    },
+    {
+      "start": 774.87,
+      "duration": 0,
+      "text": "zero which is the result that we"
+    },
+    {
+      "start": 774.88,
+      "duration": 0,
+      "text": "zero which is the result that we expected"
+    },
+    {
+      "start": 775.99,
+      "duration": 0,
+      "text": "expected"
+    },
+    {
+      "start": 776.0,
+      "duration": 0,
+      "text": "expected but the good thing about the solution is"
+    },
+    {
+      "start": 778.629,
+      "duration": 0,
+      "text": "but the good thing about the solution is"
+    },
+    {
+      "start": 778.639,
+      "duration": 0,
+      "text": "but the good thing about the solution is we did it"
+    },
+    {
+      "start": 779.35,
+      "duration": 0,
+      "text": "we did it"
+    },
+    {
+      "start": 779.36,
+      "duration": 0,
+      "text": "we did it in place all we really needed was one"
+    },
+    {
+      "start": 782.47,
+      "duration": 0,
+      "text": "in place all we really needed was one"
+    },
+    {
+      "start": 782.48,
+      "duration": 0,
+      "text": "in place all we really needed was one extra variable so with all that being"
+    },
+    {
+      "start": 785.35,
+      "duration": 0,
+      "text": "extra variable so with all that being"
+    },
+    {
+      "start": 785.36,
+      "duration": 0,
+      "text": "extra variable so with all that being said let's"
+    },
+    {
+      "start": 785.99,
+      "duration": 0,
+      "text": "said let's"
+    },
+    {
+      "start": 786.0,
+      "duration": 0,
+      "text": "said let's finally write the big o of"
+    },
+    {
+      "start": 789.11,
+      "duration": 0,
+      "text": "finally write the big o of"
+    },
+    {
+      "start": 789.12,
+      "duration": 0,
+      "text": "finally write the big o of one memory solution so the first thing"
+    },
+    {
+      "start": 791.829,
+      "duration": 0,
+      "text": "one memory solution so the first thing"
+    },
+    {
+      "start": 791.839,
+      "duration": 0,
+      "text": "one memory solution so the first thing i'm just gonna do is"
+    },
+    {
+      "start": 793.11,
+      "duration": 0,
+      "text": "i'm just gonna do is"
+    },
+    {
+      "start": 793.12,
+      "duration": 0,
+      "text": "i'm just gonna do is get the number of rows and columns and"
+    },
+    {
+      "start": 795.35,
+      "duration": 0,
+      "text": "get the number of rows and columns and"
+    },
+    {
+      "start": 795.36,
+      "duration": 0,
+      "text": "get the number of rows and columns and put them in some variables so we don't"
+    },
+    {
+      "start": 797.11,
+      "duration": 0,
+      "text": "put them in some variables so we don't"
+    },
+    {
+      "start": 797.12,
+      "duration": 0,
+      "text": "put them in some variables so we don't have to"
+    },
+    {
+      "start": 797.509,
+      "duration": 0,
+      "text": "have to"
+    },
+    {
+      "start": 797.519,
+      "duration": 0,
+      "text": "have to keep computing that we can get the"
+    },
+    {
+      "start": 799.35,
+      "duration": 0,
+      "text": "keep computing that we can get the"
+    },
+    {
+      "start": 799.36,
+      "duration": 0,
+      "text": "keep computing that we can get the length of the matrix and get the length"
+    },
+    {
+      "start": 801.43,
+      "duration": 0,
+      "text": "length of the matrix and get the length"
+    },
+    {
+      "start": 801.44,
+      "duration": 0,
+      "text": "length of the matrix and get the length of the first"
+    },
+    {
+      "start": 802.15,
+      "duration": 0,
+      "text": "of the first"
+    },
+    {
+      "start": 802.16,
+      "duration": 0,
+      "text": "of the first row of the matrix which tells us the"
+    },
+    {
+      "start": 803.829,
+      "duration": 0,
+      "text": "row of the matrix which tells us the"
+    },
+    {
+      "start": 803.8389999999999,
+      "duration": 0,
+      "text": "row of the matrix which tells us the number of columns"
+    },
+    {
+      "start": 805.19,
+      "duration": 0,
+      "text": "number of columns"
+    },
+    {
+      "start": 805.2,
+      "duration": 0,
+      "text": "number of columns remember we don't need extra arrays but"
+    },
+    {
+      "start": 807.75,
+      "duration": 0,
+      "text": "remember we don't need extra arrays but"
+    },
+    {
+      "start": 807.76,
+      "duration": 0,
+      "text": "remember we don't need extra arrays but we just"
+    },
+    {
+      "start": 808.47,
+      "duration": 0,
+      "text": "we just"
+    },
+    {
+      "start": 808.48,
+      "duration": 0,
+      "text": "we just need one extra variable to tell us if"
+    },
+    {
+      "start": 811.19,
+      "duration": 0,
+      "text": "need one extra variable to tell us if"
+    },
+    {
+      "start": 811.2,
+      "duration": 0,
+      "text": "need one extra variable to tell us if the first row is"
+    },
+    {
+      "start": 812.79,
+      "duration": 0,
+      "text": "the first row is"
+    },
+    {
+      "start": 812.8,
+      "duration": 0,
+      "text": "the first row is zero or not so initially i'm going to"
+    },
+    {
+      "start": 815.43,
+      "duration": 0,
+      "text": "zero or not so initially i'm going to"
+    },
+    {
+      "start": 815.44,
+      "duration": 0,
+      "text": "zero or not so initially i'm going to set this"
+    },
+    {
+      "start": 816.15,
+      "duration": 0,
+      "text": "set this"
+    },
+    {
+      "start": 816.16,
+      "duration": 0,
+      "text": "set this to false to say that the first row is"
+    },
+    {
+      "start": 818.79,
+      "duration": 0,
+      "text": "to false to say that the first row is"
+    },
+    {
+      "start": 818.8,
+      "duration": 0,
+      "text": "to false to say that the first row is not zero but we'll"
+    },
+    {
+      "start": 819.829,
+      "duration": 0,
+      "text": "not zero but we'll"
+    },
+    {
+      "start": 819.8389999999999,
+      "duration": 0,
+      "text": "not zero but we'll update it to true if we need to so"
+    },
+    {
+      "start": 822.389,
+      "duration": 0,
+      "text": "update it to true if we need to so"
+    },
+    {
+      "start": 822.399,
+      "duration": 0,
+      "text": "update it to true if we need to so remember that the first thing we want to"
+    },
+    {
+      "start": 824.31,
+      "duration": 0,
+      "text": "remember that the first thing we want to"
+    },
+    {
+      "start": 824.32,
+      "duration": 0,
+      "text": "remember that the first thing we want to know is"
+    },
+    {
+      "start": 825.03,
+      "duration": 0,
+      "text": "know is"
+    },
+    {
+      "start": 825.04,
+      "duration": 0,
+      "text": "know is determine which rows and columns"
+    },
+    {
+      "start": 828.389,
+      "duration": 0,
+      "text": "determine which rows and columns"
+    },
+    {
+      "start": 828.399,
+      "duration": 0,
+      "text": "determine which rows and columns need to be zeroed so we can"
+    },
+    {
+      "start": 831.67,
+      "duration": 0,
+      "text": "need to be zeroed so we can"
+    },
+    {
+      "start": 831.68,
+      "duration": 0,
+      "text": "need to be zeroed so we can iterate through every position in our"
+    },
+    {
+      "start": 834.55,
+      "duration": 0,
+      "text": "iterate through every position in our"
+    },
+    {
+      "start": 834.56,
+      "duration": 0,
+      "text": "iterate through every position in our cell"
+    },
+    {
+      "start": 835.03,
+      "duration": 0,
+      "text": "cell"
+    },
+    {
+      "start": 835.04,
+      "duration": 0,
+      "text": "cell so we're gonna go through every row and"
+    },
+    {
+      "start": 837.43,
+      "duration": 0,
+      "text": "so we're gonna go through every row and"
+    },
+    {
+      "start": 837.44,
+      "duration": 0,
+      "text": "so we're gonna go through every row and we're gonna go through"
+    },
+    {
+      "start": 838.47,
+      "duration": 0,
+      "text": "we're gonna go through"
+    },
+    {
+      "start": 838.48,
+      "duration": 0,
+      "text": "we're gonna go through every column if we ever find a"
+    },
+    {
+      "start": 842.55,
+      "duration": 0,
+      "text": "every column if we ever find a"
+    },
+    {
+      "start": 842.56,
+      "duration": 0,
+      "text": "every column if we ever find a value that is zeros in this case"
+    },
+    {
+      "start": 846.31,
+      "duration": 0,
+      "text": "value that is zeros in this case"
+    },
+    {
+      "start": 846.32,
+      "duration": 0,
+      "text": "value that is zeros in this case what we so if we find a zero what are we"
+    },
+    {
+      "start": 848.389,
+      "duration": 0,
+      "text": "what we so if we find a zero what are we"
+    },
+    {
+      "start": 848.399,
+      "duration": 0,
+      "text": "what we so if we find a zero what are we gonna do we're gonna"
+    },
+    {
+      "start": 849.35,
+      "duration": 0,
+      "text": "gonna do we're gonna"
+    },
+    {
+      "start": 849.36,
+      "duration": 0,
+      "text": "gonna do we're gonna set the first row so row"
+    },
+    {
+      "start": 852.71,
+      "duration": 0,
+      "text": "set the first row so row"
+    },
+    {
+      "start": 852.72,
+      "duration": 0,
+      "text": "set the first row so row zero in this column we're going to set"
+    },
+    {
+      "start": 855.91,
+      "duration": 0,
+      "text": "zero in this column we're going to set"
+    },
+    {
+      "start": 855.92,
+      "duration": 0,
+      "text": "zero in this column we're going to set that value"
+    },
+    {
+      "start": 856.949,
+      "duration": 0,
+      "text": "that value"
+    },
+    {
+      "start": 856.959,
+      "duration": 0,
+      "text": "that value to zero what we also want to do is"
+    },
+    {
+      "start": 860.55,
+      "duration": 0,
+      "text": "to zero what we also want to do is"
+    },
+    {
+      "start": 860.56,
+      "duration": 0,
+      "text": "to zero what we also want to do is in the first column so"
+    },
+    {
+      "start": 863.59,
+      "duration": 0,
+      "text": "in the first column so"
+    },
+    {
+      "start": 863.6,
+      "duration": 0,
+      "text": "in the first column so column is zero we want to set that"
+    },
+    {
+      "start": 866.629,
+      "duration": 0,
+      "text": "column is zero we want to set that"
+    },
+    {
+      "start": 866.639,
+      "duration": 0,
+      "text": "column is zero we want to set that row position to zero as well"
+    },
+    {
+      "start": 869.99,
+      "duration": 0,
+      "text": "row position to zero as well"
+    },
+    {
+      "start": 870.0,
+      "duration": 0,
+      "text": "row position to zero as well but just one catch we cannot set that"
+    },
+    {
+      "start": 873.75,
+      "duration": 0,
+      "text": "but just one catch we cannot set that"
+    },
+    {
+      "start": 873.76,
+      "duration": 0,
+      "text": "but just one catch we cannot set that for the top leftmost position so"
+    },
+    {
+      "start": 877.03,
+      "duration": 0,
+      "text": "for the top leftmost position so"
+    },
+    {
+      "start": 877.04,
+      "duration": 0,
+      "text": "for the top leftmost position so only we're only gonna do this if row"
+    },
+    {
+      "start": 880.47,
+      "duration": 0,
+      "text": "only we're only gonna do this if row"
+    },
+    {
+      "start": 880.48,
+      "duration": 0,
+      "text": "only we're only gonna do this if row is greater than zero because remember"
+    },
+    {
+      "start": 882.949,
+      "duration": 0,
+      "text": "is greater than zero because remember"
+    },
+    {
+      "start": 882.9590000000001,
+      "duration": 0,
+      "text": "is greater than zero because remember for row 0 we"
+    },
+    {
+      "start": 884.31,
+      "duration": 0,
+      "text": "for row 0 we"
+    },
+    {
+      "start": 884.32,
+      "duration": 0,
+      "text": "for row 0 we actually have a dedicated value so"
+    },
+    {
+      "start": 887.43,
+      "duration": 0,
+      "text": "actually have a dedicated value so"
+    },
+    {
+      "start": 887.44,
+      "duration": 0,
+      "text": "actually have a dedicated value so if rho 0 is greater than 0 then we do"
+    },
+    {
+      "start": 889.99,
+      "duration": 0,
+      "text": "if rho 0 is greater than 0 then we do"
+    },
+    {
+      "start": 890.0,
+      "duration": 0,
+      "text": "if rho 0 is greater than 0 then we do this"
+    },
+    {
+      "start": 890.71,
+      "duration": 0,
+      "text": "this"
+    },
+    {
+      "start": 890.72,
+      "duration": 0,
+      "text": "this but otherwise we're going to actually"
+    },
+    {
+      "start": 893.75,
+      "duration": 0,
+      "text": "but otherwise we're going to actually"
+    },
+    {
+      "start": 893.76,
+      "duration": 0,
+      "text": "but otherwise we're going to actually update"
+    },
+    {
+      "start": 894.389,
+      "duration": 0,
+      "text": "update"
+    },
+    {
+      "start": 894.399,
+      "duration": 0,
+      "text": "update this value our boolean so"
+    },
+    {
+      "start": 897.509,
+      "duration": 0,
+      "text": "this value our boolean so"
+    },
+    {
+      "start": 897.519,
+      "duration": 0,
+      "text": "this value our boolean so we're going to set that to true and so"
+    },
+    {
+      "start": 900.31,
+      "duration": 0,
+      "text": "we're going to set that to true and so"
+    },
+    {
+      "start": 900.32,
+      "duration": 0,
+      "text": "we're going to set that to true and so that's"
+    },
+    {
+      "start": 900.79,
+      "duration": 0,
+      "text": "that's"
+    },
+    {
+      "start": 900.8,
+      "duration": 0,
+      "text": "that's it we're just marking which rows and"
+    },
+    {
+      "start": 903.11,
+      "duration": 0,
+      "text": "it we're just marking which rows and"
+    },
+    {
+      "start": 903.12,
+      "duration": 0,
+      "text": "it we're just marking which rows and columns to zero"
+    },
+    {
+      "start": 904.47,
+      "duration": 0,
+      "text": "columns to zero"
+    },
+    {
+      "start": 904.48,
+      "duration": 0,
+      "text": "columns to zero out so now the way i'm actually going to"
+    },
+    {
+      "start": 907.03,
+      "duration": 0,
+      "text": "out so now the way i'm actually going to"
+    },
+    {
+      "start": 907.04,
+      "duration": 0,
+      "text": "out so now the way i'm actually going to zero them out is going to be a little"
+    },
+    {
+      "start": 908.629,
+      "duration": 0,
+      "text": "zero them out is going to be a little"
+    },
+    {
+      "start": 908.639,
+      "duration": 0,
+      "text": "zero them out is going to be a little bit different than how i showed in the"
+    },
+    {
+      "start": 910.23,
+      "duration": 0,
+      "text": "bit different than how i showed in the"
+    },
+    {
+      "start": 910.24,
+      "duration": 0,
+      "text": "bit different than how i showed in the picture i'm actually gonna go through"
+    },
+    {
+      "start": 911.91,
+      "duration": 0,
+      "text": "picture i'm actually gonna go through"
+    },
+    {
+      "start": 911.92,
+      "duration": 0,
+      "text": "picture i'm actually gonna go through every position one more time"
+    },
+    {
+      "start": 913.67,
+      "duration": 0,
+      "text": "every position one more time"
+    },
+    {
+      "start": 913.68,
+      "duration": 0,
+      "text": "every position one more time so every uh row column pair and i'm"
+    },
+    {
+      "start": 916.389,
+      "duration": 0,
+      "text": "so every uh row column pair and i'm"
+    },
+    {
+      "start": 916.399,
+      "duration": 0,
+      "text": "so every uh row column pair and i'm gonna check"
+    },
+    {
+      "start": 917.35,
+      "duration": 0,
+      "text": "gonna check"
+    },
+    {
+      "start": 917.36,
+      "duration": 0,
+      "text": "gonna check for each position so for this row column"
+    },
+    {
+      "start": 919.67,
+      "duration": 0,
+      "text": "for each position so for this row column"
+    },
+    {
+      "start": 919.68,
+      "duration": 0,
+      "text": "for each position so for this row column pair is"
+    },
+    {
+      "start": 920.55,
+      "duration": 0,
+      "text": "pair is"
+    },
+    {
+      "start": 920.56,
+      "duration": 0,
+      "text": "pair is the do we need to zero it out and how do"
+    },
+    {
+      "start": 923.59,
+      "duration": 0,
+      "text": "the do we need to zero it out and how do"
+    },
+    {
+      "start": 923.6,
+      "duration": 0,
+      "text": "the do we need to zero it out and how do we know if we're gonna zero it out"
+    },
+    {
+      "start": 925.11,
+      "duration": 0,
+      "text": "we know if we're gonna zero it out"
+    },
+    {
+      "start": 925.12,
+      "duration": 0,
+      "text": "we know if we're gonna zero it out well see up here we would set the first"
+    },
+    {
+      "start": 928.31,
+      "duration": 0,
+      "text": "well see up here we would set the first"
+    },
+    {
+      "start": 928.32,
+      "duration": 0,
+      "text": "well see up here we would set the first row to zero so if"
+    },
+    {
+      "start": 929.99,
+      "duration": 0,
+      "text": "row to zero so if"
+    },
+    {
+      "start": 930.0,
+      "duration": 0,
+      "text": "row to zero so if the first row value is zero that means"
+    },
+    {
+      "start": 934.069,
+      "duration": 0,
+      "text": "the first row value is zero that means"
+    },
+    {
+      "start": 934.079,
+      "duration": 0,
+      "text": "the first row value is zero that means that we're going to zero this out but"
+    },
+    {
+      "start": 936.23,
+      "duration": 0,
+      "text": "that we're going to zero this out but"
+    },
+    {
+      "start": 936.24,
+      "duration": 0,
+      "text": "that we're going to zero this out but also"
+    },
+    {
+      "start": 937.11,
+      "duration": 0,
+      "text": "also"
+    },
+    {
+      "start": 937.12,
+      "duration": 0,
+      "text": "also if the column is zero so if"
+    },
+    {
+      "start": 941.43,
+      "duration": 0,
+      "text": "if the column is zero so if"
+    },
+    {
+      "start": 941.44,
+      "duration": 0,
+      "text": "if the column is zero so if matrix of the first column"
+    },
+    {
+      "start": 944.87,
+      "duration": 0,
+      "text": "matrix of the first column"
+    },
+    {
+      "start": 944.88,
+      "duration": 0,
+      "text": "matrix of the first column of this row is equal to zero"
+    },
+    {
+      "start": 948.15,
+      "duration": 0,
+      "text": "of this row is equal to zero"
+    },
+    {
+      "start": 948.16,
+      "duration": 0,
+      "text": "of this row is equal to zero then in either of these cases we wanna"
+    },
+    {
+      "start": 951.829,
+      "duration": 0,
+      "text": "then in either of these cases we wanna"
+    },
+    {
+      "start": 951.8389999999999,
+      "duration": 0,
+      "text": "then in either of these cases we wanna set"
+    },
+    {
+      "start": 952.47,
+      "duration": 0,
+      "text": "set"
+    },
+    {
+      "start": 952.48,
+      "duration": 0,
+      "text": "set the current position that we're at to"
+    },
+    {
+      "start": 955.11,
+      "duration": 0,
+      "text": "the current position that we're at to"
+    },
+    {
+      "start": 955.12,
+      "duration": 0,
+      "text": "the current position that we're at to zero"
+    },
+    {
+      "start": 955.99,
+      "duration": 0,
+      "text": "zero"
+    },
+    {
+      "start": 956.0,
+      "duration": 0,
+      "text": "zero and so we cannot actually just do this"
+    },
+    {
+      "start": 958.87,
+      "duration": 0,
+      "text": "and so we cannot actually just do this"
+    },
+    {
+      "start": 958.88,
+      "duration": 0,
+      "text": "and so we cannot actually just do this by iterating through every row column"
+    },
+    {
+      "start": 961.11,
+      "duration": 0,
+      "text": "by iterating through every row column"
+    },
+    {
+      "start": 961.12,
+      "duration": 0,
+      "text": "by iterating through every row column we have to actually skip the first row"
+    },
+    {
+      "start": 964.87,
+      "duration": 0,
+      "text": "we have to actually skip the first row"
+    },
+    {
+      "start": 964.88,
+      "duration": 0,
+      "text": "we have to actually skip the first row and we have to skip the first column"
+    },
+    {
+      "start": 967.99,
+      "duration": 0,
+      "text": "and we have to skip the first column"
+    },
+    {
+      "start": 968.0,
+      "duration": 0,
+      "text": "and we have to skip the first column because we're gonna handle that after so"
+    },
+    {
+      "start": 970.71,
+      "duration": 0,
+      "text": "because we're gonna handle that after so"
+    },
+    {
+      "start": 970.72,
+      "duration": 0,
+      "text": "because we're gonna handle that after so now that we zeroed out"
+    },
+    {
+      "start": 972.31,
+      "duration": 0,
+      "text": "now that we zeroed out"
+    },
+    {
+      "start": 972.32,
+      "duration": 0,
+      "text": "now that we zeroed out the main part of our matrix we can"
+    },
+    {
+      "start": 975.03,
+      "duration": 0,
+      "text": "the main part of our matrix we can"
+    },
+    {
+      "start": 975.04,
+      "duration": 0,
+      "text": "the main part of our matrix we can potentially"
+    },
+    {
+      "start": 976.15,
+      "duration": 0,
+      "text": "potentially"
+    },
+    {
+      "start": 976.16,
+      "duration": 0,
+      "text": "potentially zero out the first row and the first"
+    },
+    {
+      "start": 978.389,
+      "duration": 0,
+      "text": "zero out the first row and the first"
+    },
+    {
+      "start": 978.399,
+      "duration": 0,
+      "text": "zero out the first row and the first column if we need to so"
+    },
+    {
+      "start": 980.629,
+      "duration": 0,
+      "text": "column if we need to so"
+    },
+    {
+      "start": 980.639,
+      "duration": 0,
+      "text": "column if we need to so for we're gonna check if the"
+    },
+    {
+      "start": 983.829,
+      "duration": 0,
+      "text": "for we're gonna check if the"
+    },
+    {
+      "start": 983.8389999999999,
+      "duration": 0,
+      "text": "for we're gonna check if the origin of our matrix is zero"
+    },
+    {
+      "start": 986.949,
+      "duration": 0,
+      "text": "origin of our matrix is zero"
+    },
+    {
+      "start": 986.959,
+      "duration": 0,
+      "text": "origin of our matrix is zero so remember the first row of the matrix"
+    },
+    {
+      "start": 989.749,
+      "duration": 0,
+      "text": "so remember the first row of the matrix"
+    },
+    {
+      "start": 989.759,
+      "duration": 0,
+      "text": "so remember the first row of the matrix tells us"
+    },
+    {
+      "start": 990.389,
+      "duration": 0,
+      "text": "tells us"
+    },
+    {
+      "start": 990.399,
+      "duration": 0,
+      "text": "tells us which columns we can zero out so if this"
+    },
+    {
+      "start": 992.79,
+      "duration": 0,
+      "text": "which columns we can zero out so if this"
+    },
+    {
+      "start": 992.8,
+      "duration": 0,
+      "text": "which columns we can zero out so if this is equal to zero that means we can set"
+    },
+    {
+      "start": 995.829,
+      "duration": 0,
+      "text": "is equal to zero that means we can set"
+    },
+    {
+      "start": 995.8389999999999,
+      "duration": 0,
+      "text": "is equal to zero that means we can set every"
+    },
+    {
+      "start": 996.47,
+      "duration": 0,
+      "text": "every"
+    },
+    {
+      "start": 996.48,
+      "duration": 0,
+      "text": "every value we can set every value"
+    },
+    {
+      "start": 1000.069,
+      "duration": 0,
+      "text": "value we can set every value"
+    },
+    {
+      "start": 1000.079,
+      "duration": 0,
+      "text": "value we can set every value in our matrix in the first column"
+    },
+    {
+      "start": 1003.43,
+      "duration": 0,
+      "text": "in our matrix in the first column"
+    },
+    {
+      "start": 1003.44,
+      "duration": 0,
+      "text": "in our matrix in the first column so i'm gonna say column is zero"
+    },
+    {
+      "start": 1006.47,
+      "duration": 0,
+      "text": "so i'm gonna say column is zero"
+    },
+    {
+      "start": 1006.48,
+      "duration": 0,
+      "text": "so i'm gonna say column is zero so if the first column in the first row"
+    },
+    {
+      "start": 1009.67,
+      "duration": 0,
+      "text": "so if the first column in the first row"
+    },
+    {
+      "start": 1009.68,
+      "duration": 0,
+      "text": "so if the first column in the first row is zero"
+    },
+    {
+      "start": 1010.069,
+      "duration": 0,
+      "text": "is zero"
+    },
+    {
+      "start": 1010.079,
+      "duration": 0,
+      "text": "is zero then every value so what we're doing"
+    },
+    {
+      "start": 1013.829,
+      "duration": 0,
+      "text": "then every value so what we're doing"
+    },
+    {
+      "start": 1013.8389999999999,
+      "duration": 0,
+      "text": "then every value so what we're doing here is basically zeroing out the first"
+    },
+    {
+      "start": 1017.03,
+      "duration": 0,
+      "text": "here is basically zeroing out the first"
+    },
+    {
+      "start": 1017.04,
+      "duration": 0,
+      "text": "here is basically zeroing out the first column of our matrix and"
+    },
+    {
+      "start": 1020.47,
+      "duration": 0,
+      "text": "column of our matrix and"
+    },
+    {
+      "start": 1020.48,
+      "duration": 0,
+      "text": "column of our matrix and last but not least we have to take a"
+    },
+    {
+      "start": 1022.79,
+      "duration": 0,
+      "text": "last but not least we have to take a"
+    },
+    {
+      "start": 1022.8,
+      "duration": 0,
+      "text": "last but not least we have to take a look at"
+    },
+    {
+      "start": 1023.67,
+      "duration": 0,
+      "text": "look at"
+    },
+    {
+      "start": 1023.68,
+      "duration": 0,
+      "text": "look at our last uh variable that we declared so"
+    },
+    {
+      "start": 1027.59,
+      "duration": 0,
+      "text": "our last uh variable that we declared so"
+    },
+    {
+      "start": 1027.6,
+      "duration": 0,
+      "text": "our last uh variable that we declared so row zero this tells us if we're going to"
+    },
+    {
+      "start": 1029.51,
+      "duration": 0,
+      "text": "row zero this tells us if we're going to"
+    },
+    {
+      "start": 1029.52,
+      "duration": 0,
+      "text": "row zero this tells us if we're going to zero out the first"
+    },
+    {
+      "start": 1031.029,
+      "duration": 0,
+      "text": "zero out the first"
+    },
+    {
+      "start": 1031.039,
+      "duration": 0,
+      "text": "zero out the first row so if row zero is true"
+    },
+    {
+      "start": 1034.23,
+      "duration": 0,
+      "text": "row so if row zero is true"
+    },
+    {
+      "start": 1034.24,
+      "duration": 0,
+      "text": "row so if row zero is true meaning we have to zero out the first"
+    },
+    {
+      "start": 1036.15,
+      "duration": 0,
+      "text": "meaning we have to zero out the first"
+    },
+    {
+      "start": 1036.16,
+      "duration": 0,
+      "text": "meaning we have to zero out the first row we're gonna go through every"
+    },
+    {
+      "start": 1038.949,
+      "duration": 0,
+      "text": "row we're gonna go through every"
+    },
+    {
+      "start": 1038.959,
+      "duration": 0,
+      "text": "row we're gonna go through every value in the first row"
+    },
+    {
+      "start": 1042.069,
+      "duration": 0,
+      "text": "value in the first row"
+    },
+    {
+      "start": 1042.079,
+      "duration": 0,
+      "text": "value in the first row and zero it out so matrix of the first"
+    },
+    {
+      "start": 1045.909,
+      "duration": 0,
+      "text": "and zero it out so matrix of the first"
+    },
+    {
+      "start": 1045.919,
+      "duration": 0,
+      "text": "and zero it out so matrix of the first row"
+    },
+    {
+      "start": 1046.549,
+      "duration": 0,
+      "text": "row"
+    },
+    {
+      "start": 1046.559,
+      "duration": 0,
+      "text": "row row index zero and every position in"
+    },
+    {
+      "start": 1049.669,
+      "duration": 0,
+      "text": "row index zero and every position in"
+    },
+    {
+      "start": 1049.679,
+      "duration": 0,
+      "text": "row index zero and every position in that row"
+    },
+    {
+      "start": 1050.39,
+      "duration": 0,
+      "text": "that row"
+    },
+    {
+      "start": 1050.4,
+      "duration": 0,
+      "text": "that row we're gonna zero it out so that's the"
+    },
+    {
+      "start": 1052.95,
+      "duration": 0,
+      "text": "we're gonna zero it out so that's the"
+    },
+    {
+      "start": 1052.96,
+      "duration": 0,
+      "text": "we're gonna zero it out so that's the algorithm"
+    },
+    {
+      "start": 1053.669,
+      "duration": 0,
+      "text": "algorithm"
+    },
+    {
+      "start": 1053.679,
+      "duration": 0,
+      "text": "algorithm first we've determined which rows and"
+    },
+    {
+      "start": 1055.909,
+      "duration": 0,
+      "text": "first we've determined which rows and"
+    },
+    {
+      "start": 1055.919,
+      "duration": 0,
+      "text": "first we've determined which rows and columns to zero out"
+    },
+    {
+      "start": 1057.35,
+      "duration": 0,
+      "text": "columns to zero out"
+    },
+    {
+      "start": 1057.36,
+      "duration": 0,
+      "text": "columns to zero out then we zero out most of them"
+    },
+    {
+      "start": 1060.87,
+      "duration": 0,
+      "text": "then we zero out most of them"
+    },
+    {
+      "start": 1060.88,
+      "duration": 0,
+      "text": "then we zero out most of them then we zero out the first column"
+    },
+    {
+      "start": 1064.07,
+      "duration": 0,
+      "text": "then we zero out the first column"
+    },
+    {
+      "start": 1064.08,
+      "duration": 0,
+      "text": "then we zero out the first column if we need to and lastly we zero out the"
+    },
+    {
+      "start": 1067.27,
+      "duration": 0,
+      "text": "if we need to and lastly we zero out the"
+    },
+    {
+      "start": 1067.28,
+      "duration": 0,
+      "text": "if we need to and lastly we zero out the first"
+    },
+    {
+      "start": 1067.909,
+      "duration": 0,
+      "text": "first"
+    },
+    {
+      "start": 1067.919,
+      "duration": 0,
+      "text": "first row if we need to and we don't have to"
+    },
+    {
+      "start": 1070.47,
+      "duration": 0,
+      "text": "row if we need to and we don't have to"
+    },
+    {
+      "start": 1070.48,
+      "duration": 0,
+      "text": "row if we need to and we don't have to return anything"
+    },
+    {
+      "start": 1071.43,
+      "duration": 0,
+      "text": "return anything"
+    },
+    {
+      "start": 1071.44,
+      "duration": 0,
+      "text": "return anything because we did this in place which is"
+    },
+    {
+      "start": 1073.35,
+      "duration": 0,
+      "text": "because we did this in place which is"
+    },
+    {
+      "start": 1073.36,
+      "duration": 0,
+      "text": "because we did this in place which is what the problem wanted us to do"
+    },
+    {
+      "start": 1075.75,
+      "duration": 0,
+      "text": "what the problem wanted us to do"
+    },
+    {
+      "start": 1075.76,
+      "duration": 0,
+      "text": "what the problem wanted us to do okay i'm so dumb i don't know why i"
+    },
+    {
+      "start": 1077.909,
+      "duration": 0,
+      "text": "okay i'm so dumb i don't know why i"
+    },
+    {
+      "start": 1077.919,
+      "duration": 0,
+      "text": "okay i'm so dumb i don't know why i didn't finish this line of code don't"
+    },
+    {
+      "start": 1079.99,
+      "duration": 0,
+      "text": "didn't finish this line of code don't"
+    },
+    {
+      "start": 1080.0,
+      "duration": 0,
+      "text": "didn't finish this line of code don't forget to"
+    },
+    {
+      "start": 1080.95,
+      "duration": 0,
+      "text": "forget to"
+    },
+    {
+      "start": 1080.96,
+      "duration": 0,
+      "text": "forget to put this to zero"
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:48.843797",
+  "transcript_source": "yt-dlp-auto"
+}

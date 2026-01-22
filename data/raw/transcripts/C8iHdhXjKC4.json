@@ -1,0 +1,1362 @@
+{
+  "video_id": "C8iHdhXjKC4",
+  "title": "Binary Search Tree Iterator | Live Coding with Explanation | Leetcode - 173",
+  "uploader": "Algorithms Made Easy",
+  "url": "https://www.youtube.com/watch?v=C8iHdhXjKC4",
+  "duration": 359.0,
+  "transcript": "hello guys welcome to algorithms made hello guys welcome to algorithms made easy today we will be discussing the easy today we will be discussing the easy today we will be discussing the question binary herry iterator in this question binary herry iterator in this question binary herry iterator in this question we need to implement the BST question we need to implement the BST question we need to implement the BST iterator class that represents an iterator class that represents an iterator class that represents an iterator over the in ordered traversal iterator over the in ordered traversal iterator over the in ordered traversal of a binary search tree there are three of a binary search tree there are three of a binary search tree there are three methods first is the Constructor in methods first is the Constructor in methods first is the Constructor in which we needs to initialize the BST which we needs to initialize the BST which we needs to initialize the BST trer class the second method is has next trer class the second method is has next trer class the second method is has next which will return true if there exist a which will return true if there exist a which will return true if there exist a number in the traversal to the right of number in the traversal to the right of number in the traversal to the right of the pointer otherwise written false and the pointer otherwise written false and the pointer otherwise written false and lastly the next function which moves the lastly the next function which moves the lastly the next function which moves the pointer to the right and then Returns pointer to the right and then Returns pointer to the right and then Returns the number at the pointer it is given the number at the pointer it is given the number at the pointer it is given that all the next calls will be valid that all the next calls will be valid that all the next calls will be valid and there will be at least a next number and there will be at least a next number and there will be at least a next number in the in reversal when the next is in the in reversal when the next is in the in reversal when the next is called in the first example as we can called in the first example as we can called in the first example as we can see we need to First return three then 7 see we need to First return three then 7 see we need to First return three then 7 then 9 15 and 20 that is the in ordered then 9 15 and 20 that is the in ordered then 9 15 and 20 that is the in ordered traversal we are given the constraint of traversal we are given the constraint of traversal we are given the constraint of the problem there's also a follow-up the problem there's also a follow-up the problem there's also a follow-up question attached with the problem and question attached with the problem and question attached with the problem and we will see that in the later part of we will see that in the later part of we will see that in the later part of the video so do watch it till the end the video so do watch it till the end the video so do watch it till the end the simplest way of doing this problem the simplest way of doing this problem the simplest way of doing this problem will be to take all the values in in will be to take all the values in in will be to take all the values in in order fashion into a list and then order fashion into a list and then order fashion into a list and then iterate over the list and return iterate over the list and return iterate over the list and return whatever that is in the particular index whatever that is in the particular index whatever that is in the particular index so we'll first see that approach so so we'll first see that approach so so we'll first see that approach so we'll have a list which will hold all we'll have a list which will hold all we'll have a list which will hold all the the the values and index we need to put all the values and index we need to put all the values and index we need to put all the values in in order fashion into this values in in order fashion into this values in in order fashion into this list so we will do an in ordered traval list so we will do an in ordered traval list so we will do an in ordered traval on the rout so the data will be ready in the so the data will be ready in the Constructor itself we will have a list Constructor itself we will have a list Constructor itself we will have a list of all the values in an order fashion of all the values in an order fashion of all the values in an order fashion and we just need to return the value and we just need to return the value and we just need to return the value presented index so in the next as we presented index so in the next as we presented index so in the next as we know all the next calls will be valid we know all the next calls will be valid we know all the next calls will be valid we just need to return the value present at just need to return the value present at just need to return the value present at index and post increment it in the head index and post increment it in the head index and post increment it in the head next we just need to check if the index next we just need to check if the index next we just need to check if the index is less than the list is less than the list is less than the list size so when we run this code size so when we run this code size so when we run this code it gives proper result let's submit this it gives proper result let's submit this it gives proper result let's submit this so it got submitted so it got submitted so it got submitted successfully the time complexity for successfully the time complexity for successfully the time complexity for both the methods is O of one but as we both the methods is O of one but as we both the methods is O of one but as we are using a list to hold all the values are using a list to hold all the values are using a list to hold all the values the space complexity becomes o of n now the space complexity becomes o of n now the space complexity becomes o of n now this is not in line with what the this is not in line with what the this is not in line with what the question is asking us as in the followup question is asking us as in the followup question is asking us as in the followup problem it ask us to implement the next problem it ask us to implement the next problem it ask us to implement the next and has next to run an average o of one and has next to run an average o of one and has next to run an average o of one time using only o of H memory where H is time using only o of H memory where H is time using only o of H memory where H is the height of the tree there's a way we the height of the tree there's a way we the height of the tree there's a way we can solve this problem without having can solve this problem without having can solve this problem without having all the values in the list initially we all the values in the list initially we all the values in the list initially we can do the partial in order traversal can do the partial in order traversal can do the partial in order traversal let's see how we can use this technique let's see how we can use this technique let's see how we can use this technique in order to solve this problem suppose in order to solve this problem suppose in order to solve this problem suppose this is the tree that we have now in this is the tree that we have now in this is the tree that we have now in this concept we will be using stack uh this concept we will be using stack uh this concept we will be using stack uh it can be a bit tricky at the very start it can be a bit tricky at the very start it can be a bit tricky at the very start but uh do bear with me we'll have a but uh do bear with me we'll have a but uh do bear with me we'll have a stack and we will start pushing all the stack and we will start pushing all the stack and we will start pushing all the left values into the stack starting from left values into the stack starting from left values into the stack starting from the root node so we will start pushing the root node so we will start pushing the root node so we will start pushing 10 then comes to five then three then 10 then comes to five then three then 10 then comes to five then three then two and then the next function function two and then the next function function two and then the next function function is called when this next function is is called when this next function is is called when this next function is called what we need to do is we need to called what we need to do is we need to called what we need to do is we need to pop the element from the stack and pop the element from the stack and pop the element from the stack and return this element but before returning return this element but before returning return this element but before returning this element what we need to do is if this element what we need to do is if this element what we need to do is if there exist any right value we need to there exist any right value we need to there exist any right value we need to call the partial in order on that and do call the partial in order on that and do call the partial in order on that and do the in ordering again now it will be the in ordering again now it will be the in ordering again now it will be more clear when we reach the node five more clear when we reach the node five more clear when we reach the node five so again the next will be called and so again the next will be called and so again the next will be called and three will be popped out and as no right three will be popped out and as no right three will be popped out and as no right child exist for it uh it will be the child exist for it uh it will be the child exist for it uh it will be the same as two when the next function is same as two when the next function is same as two when the next function is called now and five is popped out we called now and five is popped out we called now and five is popped out we need to call the partial in ordering on need to call the partial in ordering on need to call the partial in ordering on six again when we call that as there is six again when we call that as there is six again when we call that as there is only one value six gets inserted into only one value six gets inserted into only one value six gets inserted into the stack now the next is called so the the stack now the next is called so the the stack now the next is called so the six gets popped out and when six gets six gets popped out and when six gets six gets popped out and when six gets popped out we are done with the left popped out we are done with the left popped out we are done with the left side of the tree there only remain value side of the tree there only remain value side of the tree there only remain value 10 so the again when next is called and 10 so the again when next is called and 10 so the again when next is called and 10 is popped out we need to call the 10 is popped out we need to call the 10 is popped out we need to call the partial in order on its right sub tree partial in order on its right sub tree partial in order on its right sub tree when we call that the two values that when we call that the two values that when we call that the two values that get inserted into the stack are 14 and get inserted into the stack are 14 and get inserted into the stack are 14 and 12 the same logic is called again and 12 the same logic is called again and 12 the same logic is called again and again in the next call and as we know again in the next call and as we know again in the next call and as we know the all the next call will be valid so the all the next call will be valid so the all the next call will be valid so we need not to take care of that that we need not to take care of that that we need not to take care of that that the next will be null in the head next the next will be null in the head next the next will be null in the head next we'll always give the answer till the we'll always give the answer till the we'll always give the answer till the stack is not empty now let's see how we stack is not empty now let's see how we stack is not empty now let's see how we can do this codewise so let's start can do this codewise so let's start can do this codewise so let's start fresh we won't need any uh list now we fresh we won't need any uh list now we fresh we won't need any uh list now we just need a stack to hold the node just need a stack to hold the node just need a stack to hold the node values in the BST we will start with the values in the BST we will start with the values in the BST we will start with the partial order so we'll call that partial order so we'll call that partial order so we'll call that function as partial in order and call function as partial in order and call function as partial in order and call that on the root the Declaration of this function we need to push values into the function we need to push values into the stack till the node is not null till we stack till the node is not null till we stack till the node is not null till we reach the leftmost note push values into reach the leftmost note push values into reach the leftmost note push values into the stack and move the value to the left the stack and move the value to the left the stack and move the value to the left now in the next method we know that we now in the next method we know that we now in the next method we know that we just need to First Take the Top just need to First Take the Top just need to First Take the Top Value and before returning the value of Value and before returning the value of Value and before returning the value of this top node we need to First Call the this top node we need to First Call the this top node we need to First Call the in order function on its right sub tree in order function on its right sub tree in order function on its right sub tree first and then simply return the value first and then simply return the value first and then simply return the value of the top node in the ha we just need of the top node in the ha we just need of the top node in the ha we just need to to check if the size of the stack is to to check if the size of the stack is to to check if the size of the stack is greater than zero stack has a function greater than zero stack has a function greater than zero stack has a function for that let's run this for that let's run this for that let's run this code so it ran successfully let's submit code so it ran successfully let's submit code so it ran successfully let's submit this so the code got submitted this so the code got submitted this so the code got submitted successfully the average time complexity successfully the average time complexity successfully the average time complexity of both the approaches is O of one while of both the approaches is O of one while of both the approaches is O of one while the space complexity now becomes o of H the space complexity now becomes o of H the space complexity now becomes o of H thanks for watching the video see you in thanks for watching the video see you in thanks for watching the video see you in the next one the next one the next one [Music]",
+  "segments": [
+    {
+      "start": 1.99,
+      "duration": 0,
+      "text": "hello guys welcome to algorithms made"
+    },
+    {
+      "start": 2.0,
+      "duration": 0,
+      "text": "hello guys welcome to algorithms made easy today we will be discussing the"
+    },
+    {
+      "start": 3.55,
+      "duration": 0,
+      "text": "easy today we will be discussing the"
+    },
+    {
+      "start": 3.56,
+      "duration": 0,
+      "text": "easy today we will be discussing the question binary herry iterator in this"
+    },
+    {
+      "start": 6.23,
+      "duration": 0,
+      "text": "question binary herry iterator in this"
+    },
+    {
+      "start": 6.24,
+      "duration": 0,
+      "text": "question binary herry iterator in this question we need to implement the BST"
+    },
+    {
+      "start": 8.03,
+      "duration": 0,
+      "text": "question we need to implement the BST"
+    },
+    {
+      "start": 8.04,
+      "duration": 0,
+      "text": "question we need to implement the BST iterator class that represents an"
+    },
+    {
+      "start": 9.509,
+      "duration": 0,
+      "text": "iterator class that represents an"
+    },
+    {
+      "start": 9.519,
+      "duration": 0,
+      "text": "iterator class that represents an iterator over the in ordered traversal"
+    },
+    {
+      "start": 11.39,
+      "duration": 0,
+      "text": "iterator over the in ordered traversal"
+    },
+    {
+      "start": 11.4,
+      "duration": 0,
+      "text": "iterator over the in ordered traversal of a binary search tree there are three"
+    },
+    {
+      "start": 13.43,
+      "duration": 0,
+      "text": "of a binary search tree there are three"
+    },
+    {
+      "start": 13.44,
+      "duration": 0,
+      "text": "of a binary search tree there are three methods first is the Constructor in"
+    },
+    {
+      "start": 15.629,
+      "duration": 0,
+      "text": "methods first is the Constructor in"
+    },
+    {
+      "start": 15.639,
+      "duration": 0,
+      "text": "methods first is the Constructor in which we needs to initialize the BST"
+    },
+    {
+      "start": 17.55,
+      "duration": 0,
+      "text": "which we needs to initialize the BST"
+    },
+    {
+      "start": 17.56,
+      "duration": 0,
+      "text": "which we needs to initialize the BST trer class the second method is has next"
+    },
+    {
+      "start": 20.95,
+      "duration": 0,
+      "text": "trer class the second method is has next"
+    },
+    {
+      "start": 20.96,
+      "duration": 0,
+      "text": "trer class the second method is has next which will return true if there exist a"
+    },
+    {
+      "start": 22.75,
+      "duration": 0,
+      "text": "which will return true if there exist a"
+    },
+    {
+      "start": 22.76,
+      "duration": 0,
+      "text": "which will return true if there exist a number in the traversal to the right of"
+    },
+    {
+      "start": 24.75,
+      "duration": 0,
+      "text": "number in the traversal to the right of"
+    },
+    {
+      "start": 24.76,
+      "duration": 0,
+      "text": "number in the traversal to the right of the pointer otherwise written false and"
+    },
+    {
+      "start": 27.269,
+      "duration": 0,
+      "text": "the pointer otherwise written false and"
+    },
+    {
+      "start": 27.279,
+      "duration": 0,
+      "text": "the pointer otherwise written false and lastly the next function which moves the"
+    },
+    {
+      "start": 28.91,
+      "duration": 0,
+      "text": "lastly the next function which moves the"
+    },
+    {
+      "start": 28.92,
+      "duration": 0,
+      "text": "lastly the next function which moves the pointer to the right and then Returns"
+    },
+    {
+      "start": 30.509,
+      "duration": 0,
+      "text": "pointer to the right and then Returns"
+    },
+    {
+      "start": 30.519,
+      "duration": 0,
+      "text": "pointer to the right and then Returns the number at the pointer it is given"
+    },
+    {
+      "start": 32.749,
+      "duration": 0,
+      "text": "the number at the pointer it is given"
+    },
+    {
+      "start": 32.759,
+      "duration": 0,
+      "text": "the number at the pointer it is given that all the next calls will be valid"
+    },
+    {
+      "start": 35.069,
+      "duration": 0,
+      "text": "that all the next calls will be valid"
+    },
+    {
+      "start": 35.079,
+      "duration": 0,
+      "text": "that all the next calls will be valid and there will be at least a next number"
+    },
+    {
+      "start": 36.79,
+      "duration": 0,
+      "text": "and there will be at least a next number"
+    },
+    {
+      "start": 36.8,
+      "duration": 0,
+      "text": "and there will be at least a next number in the in reversal when the next is"
+    },
+    {
+      "start": 38.99,
+      "duration": 0,
+      "text": "in the in reversal when the next is"
+    },
+    {
+      "start": 39.0,
+      "duration": 0,
+      "text": "in the in reversal when the next is called in the first example as we can"
+    },
+    {
+      "start": 41.27,
+      "duration": 0,
+      "text": "called in the first example as we can"
+    },
+    {
+      "start": 41.28,
+      "duration": 0,
+      "text": "called in the first example as we can see we need to First return three then 7"
+    },
+    {
+      "start": 44.029,
+      "duration": 0,
+      "text": "see we need to First return three then 7"
+    },
+    {
+      "start": 44.039,
+      "duration": 0,
+      "text": "see we need to First return three then 7 then 9 15 and 20 that is the in ordered"
+    },
+    {
+      "start": 47.229,
+      "duration": 0,
+      "text": "then 9 15 and 20 that is the in ordered"
+    },
+    {
+      "start": 47.239,
+      "duration": 0,
+      "text": "then 9 15 and 20 that is the in ordered traversal we are given the constraint of"
+    },
+    {
+      "start": 49.389,
+      "duration": 0,
+      "text": "traversal we are given the constraint of"
+    },
+    {
+      "start": 49.399,
+      "duration": 0,
+      "text": "traversal we are given the constraint of the problem there's also a follow-up"
+    },
+    {
+      "start": 51.15,
+      "duration": 0,
+      "text": "the problem there's also a follow-up"
+    },
+    {
+      "start": 51.16,
+      "duration": 0,
+      "text": "the problem there's also a follow-up question attached with the problem and"
+    },
+    {
+      "start": 53.15,
+      "duration": 0,
+      "text": "question attached with the problem and"
+    },
+    {
+      "start": 53.16,
+      "duration": 0,
+      "text": "question attached with the problem and we will see that in the later part of"
+    },
+    {
+      "start": 54.79,
+      "duration": 0,
+      "text": "we will see that in the later part of"
+    },
+    {
+      "start": 54.8,
+      "duration": 0,
+      "text": "we will see that in the later part of the video so do watch it till the end"
+    },
+    {
+      "start": 56.709,
+      "duration": 0,
+      "text": "the video so do watch it till the end"
+    },
+    {
+      "start": 56.719,
+      "duration": 0,
+      "text": "the video so do watch it till the end the simplest way of doing this problem"
+    },
+    {
+      "start": 58.709,
+      "duration": 0,
+      "text": "the simplest way of doing this problem"
+    },
+    {
+      "start": 58.719,
+      "duration": 0,
+      "text": "the simplest way of doing this problem will be to take all the values in in"
+    },
+    {
+      "start": 61.15,
+      "duration": 0,
+      "text": "will be to take all the values in in"
+    },
+    {
+      "start": 61.16,
+      "duration": 0,
+      "text": "will be to take all the values in in order fashion into a list and then"
+    },
+    {
+      "start": 63.509,
+      "duration": 0,
+      "text": "order fashion into a list and then"
+    },
+    {
+      "start": 63.519,
+      "duration": 0,
+      "text": "order fashion into a list and then iterate over the list and return"
+    },
+    {
+      "start": 65.109,
+      "duration": 0,
+      "text": "iterate over the list and return"
+    },
+    {
+      "start": 65.119,
+      "duration": 0,
+      "text": "iterate over the list and return whatever that is in the particular index"
+    },
+    {
+      "start": 68.03,
+      "duration": 0,
+      "text": "whatever that is in the particular index"
+    },
+    {
+      "start": 68.03999999999999,
+      "duration": 0,
+      "text": "whatever that is in the particular index so we'll first see that approach so"
+    },
+    {
+      "start": 70.27,
+      "duration": 0,
+      "text": "so we'll first see that approach so"
+    },
+    {
+      "start": 70.28,
+      "duration": 0,
+      "text": "so we'll first see that approach so we'll have a list which will hold all"
+    },
+    {
+      "start": 72.749,
+      "duration": 0,
+      "text": "we'll have a list which will hold all"
+    },
+    {
+      "start": 72.759,
+      "duration": 0,
+      "text": "we'll have a list which will hold all the"
+    },
+    {
+      "start": 74.39,
+      "duration": 0,
+      "text": "the"
+    },
+    {
+      "start": 74.4,
+      "duration": 0,
+      "text": "the values and index we need to put all the"
+    },
+    {
+      "start": 78.149,
+      "duration": 0,
+      "text": "values and index we need to put all the"
+    },
+    {
+      "start": 78.15899999999999,
+      "duration": 0,
+      "text": "values and index we need to put all the values in in order fashion into this"
+    },
+    {
+      "start": 80.67,
+      "duration": 0,
+      "text": "values in in order fashion into this"
+    },
+    {
+      "start": 80.68,
+      "duration": 0,
+      "text": "values in in order fashion into this list so we will do an in ordered traval"
+    },
+    {
+      "start": 84.35,
+      "duration": 0,
+      "text": "list so we will do an in ordered traval"
+    },
+    {
+      "start": 84.36,
+      "duration": 0,
+      "text": "list so we will do an in ordered traval on the rout"
+    },
+    {
+      "start": 93.31,
+      "duration": 0,
+      "text": "so the data will be ready in the"
+    },
+    {
+      "start": 93.32,
+      "duration": 0,
+      "text": "so the data will be ready in the Constructor itself we will have a list"
+    },
+    {
+      "start": 95.10900000000001,
+      "duration": 0,
+      "text": "Constructor itself we will have a list"
+    },
+    {
+      "start": 95.119,
+      "duration": 0,
+      "text": "Constructor itself we will have a list of all the values in an order fashion"
+    },
+    {
+      "start": 97.63,
+      "duration": 0,
+      "text": "of all the values in an order fashion"
+    },
+    {
+      "start": 97.64,
+      "duration": 0,
+      "text": "of all the values in an order fashion and we just need to return the value"
+    },
+    {
+      "start": 99.429,
+      "duration": 0,
+      "text": "and we just need to return the value"
+    },
+    {
+      "start": 99.439,
+      "duration": 0,
+      "text": "and we just need to return the value presented index so in the next as we"
+    },
+    {
+      "start": 101.99000000000001,
+      "duration": 0,
+      "text": "presented index so in the next as we"
+    },
+    {
+      "start": 102.0,
+      "duration": 0,
+      "text": "presented index so in the next as we know all the next calls will be valid we"
+    },
+    {
+      "start": 104.31,
+      "duration": 0,
+      "text": "know all the next calls will be valid we"
+    },
+    {
+      "start": 104.32,
+      "duration": 0,
+      "text": "know all the next calls will be valid we just need to return the value present at"
+    },
+    {
+      "start": 107.91,
+      "duration": 0,
+      "text": "just need to return the value present at"
+    },
+    {
+      "start": 107.92,
+      "duration": 0,
+      "text": "just need to return the value present at index and post increment it in the head"
+    },
+    {
+      "start": 111.31,
+      "duration": 0,
+      "text": "index and post increment it in the head"
+    },
+    {
+      "start": 111.32,
+      "duration": 0,
+      "text": "index and post increment it in the head next we just need to check if the index"
+    },
+    {
+      "start": 114.22999999999999,
+      "duration": 0,
+      "text": "next we just need to check if the index"
+    },
+    {
+      "start": 114.24000000000001,
+      "duration": 0,
+      "text": "next we just need to check if the index is less than the list"
+    },
+    {
+      "start": 116.95,
+      "duration": 0,
+      "text": "is less than the list"
+    },
+    {
+      "start": 116.96000000000001,
+      "duration": 0,
+      "text": "is less than the list size so when we run this code"
+    },
+    {
+      "start": 120.67,
+      "duration": 0,
+      "text": "size so when we run this code"
+    },
+    {
+      "start": 120.68,
+      "duration": 0,
+      "text": "size so when we run this code it gives proper result let's submit this"
+    },
+    {
+      "start": 123.99,
+      "duration": 0,
+      "text": "it gives proper result let's submit this"
+    },
+    {
+      "start": 124.0,
+      "duration": 0,
+      "text": "it gives proper result let's submit this so it got submitted"
+    },
+    {
+      "start": 125.59,
+      "duration": 0,
+      "text": "so it got submitted"
+    },
+    {
+      "start": 125.6,
+      "duration": 0,
+      "text": "so it got submitted successfully the time complexity for"
+    },
+    {
+      "start": 127.63,
+      "duration": 0,
+      "text": "successfully the time complexity for"
+    },
+    {
+      "start": 127.64,
+      "duration": 0,
+      "text": "successfully the time complexity for both the methods is O of one but as we"
+    },
+    {
+      "start": 130.63,
+      "duration": 0,
+      "text": "both the methods is O of one but as we"
+    },
+    {
+      "start": 130.64,
+      "duration": 0,
+      "text": "both the methods is O of one but as we are using a list to hold all the values"
+    },
+    {
+      "start": 132.27,
+      "duration": 0,
+      "text": "are using a list to hold all the values"
+    },
+    {
+      "start": 132.28,
+      "duration": 0,
+      "text": "are using a list to hold all the values the space complexity becomes o of n now"
+    },
+    {
+      "start": 134.67,
+      "duration": 0,
+      "text": "the space complexity becomes o of n now"
+    },
+    {
+      "start": 134.68,
+      "duration": 0,
+      "text": "the space complexity becomes o of n now this is not in line with what the"
+    },
+    {
+      "start": 136.63,
+      "duration": 0,
+      "text": "this is not in line with what the"
+    },
+    {
+      "start": 136.64,
+      "duration": 0,
+      "text": "this is not in line with what the question is asking us as in the followup"
+    },
+    {
+      "start": 139.309,
+      "duration": 0,
+      "text": "question is asking us as in the followup"
+    },
+    {
+      "start": 139.319,
+      "duration": 0,
+      "text": "question is asking us as in the followup problem it ask us to implement the next"
+    },
+    {
+      "start": 141.63,
+      "duration": 0,
+      "text": "problem it ask us to implement the next"
+    },
+    {
+      "start": 141.64,
+      "duration": 0,
+      "text": "problem it ask us to implement the next and has next to run an average o of one"
+    },
+    {
+      "start": 143.91,
+      "duration": 0,
+      "text": "and has next to run an average o of one"
+    },
+    {
+      "start": 143.92000000000002,
+      "duration": 0,
+      "text": "and has next to run an average o of one time using only o of H memory where H is"
+    },
+    {
+      "start": 147.03,
+      "duration": 0,
+      "text": "time using only o of H memory where H is"
+    },
+    {
+      "start": 147.04,
+      "duration": 0,
+      "text": "time using only o of H memory where H is the height of the tree there's a way we"
+    },
+    {
+      "start": 149.19,
+      "duration": 0,
+      "text": "the height of the tree there's a way we"
+    },
+    {
+      "start": 149.2,
+      "duration": 0,
+      "text": "the height of the tree there's a way we can solve this problem without having"
+    },
+    {
+      "start": 150.91,
+      "duration": 0,
+      "text": "can solve this problem without having"
+    },
+    {
+      "start": 150.92000000000002,
+      "duration": 0,
+      "text": "can solve this problem without having all the values in the list initially we"
+    },
+    {
+      "start": 153.22899999999998,
+      "duration": 0,
+      "text": "all the values in the list initially we"
+    },
+    {
+      "start": 153.239,
+      "duration": 0,
+      "text": "all the values in the list initially we can do the partial in order traversal"
+    },
+    {
+      "start": 155.22899999999998,
+      "duration": 0,
+      "text": "can do the partial in order traversal"
+    },
+    {
+      "start": 155.239,
+      "duration": 0,
+      "text": "can do the partial in order traversal let's see how we can use this technique"
+    },
+    {
+      "start": 156.99,
+      "duration": 0,
+      "text": "let's see how we can use this technique"
+    },
+    {
+      "start": 157.0,
+      "duration": 0,
+      "text": "let's see how we can use this technique in order to solve this problem suppose"
+    },
+    {
+      "start": 159.589,
+      "duration": 0,
+      "text": "in order to solve this problem suppose"
+    },
+    {
+      "start": 159.599,
+      "duration": 0,
+      "text": "in order to solve this problem suppose this is the tree that we have now in"
+    },
+    {
+      "start": 161.43,
+      "duration": 0,
+      "text": "this is the tree that we have now in"
+    },
+    {
+      "start": 161.44,
+      "duration": 0,
+      "text": "this is the tree that we have now in this concept we will be using stack uh"
+    },
+    {
+      "start": 163.67000000000002,
+      "duration": 0,
+      "text": "this concept we will be using stack uh"
+    },
+    {
+      "start": 163.68,
+      "duration": 0,
+      "text": "this concept we will be using stack uh it can be a bit tricky at the very start"
+    },
+    {
+      "start": 165.63,
+      "duration": 0,
+      "text": "it can be a bit tricky at the very start"
+    },
+    {
+      "start": 165.64,
+      "duration": 0,
+      "text": "it can be a bit tricky at the very start but uh do bear with me we'll have a"
+    },
+    {
+      "start": 167.869,
+      "duration": 0,
+      "text": "but uh do bear with me we'll have a"
+    },
+    {
+      "start": 167.879,
+      "duration": 0,
+      "text": "but uh do bear with me we'll have a stack and we will start pushing all the"
+    },
+    {
+      "start": 170.19,
+      "duration": 0,
+      "text": "stack and we will start pushing all the"
+    },
+    {
+      "start": 170.2,
+      "duration": 0,
+      "text": "stack and we will start pushing all the left values into the stack starting from"
+    },
+    {
+      "start": 172.63,
+      "duration": 0,
+      "text": "left values into the stack starting from"
+    },
+    {
+      "start": 172.64,
+      "duration": 0,
+      "text": "left values into the stack starting from the root node so we will start pushing"
+    },
+    {
+      "start": 174.43,
+      "duration": 0,
+      "text": "the root node so we will start pushing"
+    },
+    {
+      "start": 174.44,
+      "duration": 0,
+      "text": "the root node so we will start pushing 10 then comes to five then three then"
+    },
+    {
+      "start": 177.309,
+      "duration": 0,
+      "text": "10 then comes to five then three then"
+    },
+    {
+      "start": 177.31900000000002,
+      "duration": 0,
+      "text": "10 then comes to five then three then two and then the next function function"
+    },
+    {
+      "start": 180.149,
+      "duration": 0,
+      "text": "two and then the next function function"
+    },
+    {
+      "start": 180.159,
+      "duration": 0,
+      "text": "two and then the next function function is called when this next function is"
+    },
+    {
+      "start": 182.07,
+      "duration": 0,
+      "text": "is called when this next function is"
+    },
+    {
+      "start": 182.08,
+      "duration": 0,
+      "text": "is called when this next function is called what we need to do is we need to"
+    },
+    {
+      "start": 183.789,
+      "duration": 0,
+      "text": "called what we need to do is we need to"
+    },
+    {
+      "start": 183.799,
+      "duration": 0,
+      "text": "called what we need to do is we need to pop the element from the stack and"
+    },
+    {
+      "start": 186.229,
+      "duration": 0,
+      "text": "pop the element from the stack and"
+    },
+    {
+      "start": 186.239,
+      "duration": 0,
+      "text": "pop the element from the stack and return this element but before returning"
+    },
+    {
+      "start": 188.75,
+      "duration": 0,
+      "text": "return this element but before returning"
+    },
+    {
+      "start": 188.76,
+      "duration": 0,
+      "text": "return this element but before returning this element what we need to do is if"
+    },
+    {
+      "start": 190.869,
+      "duration": 0,
+      "text": "this element what we need to do is if"
+    },
+    {
+      "start": 190.879,
+      "duration": 0,
+      "text": "this element what we need to do is if there exist any right value we need to"
+    },
+    {
+      "start": 194.03,
+      "duration": 0,
+      "text": "there exist any right value we need to"
+    },
+    {
+      "start": 194.04,
+      "duration": 0,
+      "text": "there exist any right value we need to call the partial in order on that and do"
+    },
+    {
+      "start": 196.869,
+      "duration": 0,
+      "text": "call the partial in order on that and do"
+    },
+    {
+      "start": 196.879,
+      "duration": 0,
+      "text": "call the partial in order on that and do the in ordering again now it will be"
+    },
+    {
+      "start": 199.75,
+      "duration": 0,
+      "text": "the in ordering again now it will be"
+    },
+    {
+      "start": 199.76,
+      "duration": 0,
+      "text": "the in ordering again now it will be more clear when we reach the node five"
+    },
+    {
+      "start": 202.07,
+      "duration": 0,
+      "text": "more clear when we reach the node five"
+    },
+    {
+      "start": 202.07999999999998,
+      "duration": 0,
+      "text": "more clear when we reach the node five so again the next will be called and"
+    },
+    {
+      "start": 204.39,
+      "duration": 0,
+      "text": "so again the next will be called and"
+    },
+    {
+      "start": 204.4,
+      "duration": 0,
+      "text": "so again the next will be called and three will be popped out and as no right"
+    },
+    {
+      "start": 206.869,
+      "duration": 0,
+      "text": "three will be popped out and as no right"
+    },
+    {
+      "start": 206.879,
+      "duration": 0,
+      "text": "three will be popped out and as no right child exist for it uh it will be the"
+    },
+    {
+      "start": 209.03,
+      "duration": 0,
+      "text": "child exist for it uh it will be the"
+    },
+    {
+      "start": 209.04,
+      "duration": 0,
+      "text": "child exist for it uh it will be the same as two when the next function is"
+    },
+    {
+      "start": 211.19,
+      "duration": 0,
+      "text": "same as two when the next function is"
+    },
+    {
+      "start": 211.2,
+      "duration": 0,
+      "text": "same as two when the next function is called now and five is popped out we"
+    },
+    {
+      "start": 214.11,
+      "duration": 0,
+      "text": "called now and five is popped out we"
+    },
+    {
+      "start": 214.12,
+      "duration": 0,
+      "text": "called now and five is popped out we need to call the partial in ordering on"
+    },
+    {
+      "start": 216.589,
+      "duration": 0,
+      "text": "need to call the partial in ordering on"
+    },
+    {
+      "start": 216.599,
+      "duration": 0,
+      "text": "need to call the partial in ordering on six again when we call that as there is"
+    },
+    {
+      "start": 219.27,
+      "duration": 0,
+      "text": "six again when we call that as there is"
+    },
+    {
+      "start": 219.28,
+      "duration": 0,
+      "text": "six again when we call that as there is only one value six gets inserted into"
+    },
+    {
+      "start": 222.11,
+      "duration": 0,
+      "text": "only one value six gets inserted into"
+    },
+    {
+      "start": 222.12,
+      "duration": 0,
+      "text": "only one value six gets inserted into the stack now the next is called so the"
+    },
+    {
+      "start": 226.149,
+      "duration": 0,
+      "text": "the stack now the next is called so the"
+    },
+    {
+      "start": 226.159,
+      "duration": 0,
+      "text": "the stack now the next is called so the six gets popped out and when six gets"
+    },
+    {
+      "start": 228.869,
+      "duration": 0,
+      "text": "six gets popped out and when six gets"
+    },
+    {
+      "start": 228.879,
+      "duration": 0,
+      "text": "six gets popped out and when six gets popped out we are done with the left"
+    },
+    {
+      "start": 230.99,
+      "duration": 0,
+      "text": "popped out we are done with the left"
+    },
+    {
+      "start": 231.0,
+      "duration": 0,
+      "text": "popped out we are done with the left side of the tree there only remain value"
+    },
+    {
+      "start": 233.82999999999998,
+      "duration": 0,
+      "text": "side of the tree there only remain value"
+    },
+    {
+      "start": 233.84,
+      "duration": 0,
+      "text": "side of the tree there only remain value 10 so the again when next is called and"
+    },
+    {
+      "start": 237.35,
+      "duration": 0,
+      "text": "10 so the again when next is called and"
+    },
+    {
+      "start": 237.36,
+      "duration": 0,
+      "text": "10 so the again when next is called and 10 is popped out we need to call the"
+    },
+    {
+      "start": 240.429,
+      "duration": 0,
+      "text": "10 is popped out we need to call the"
+    },
+    {
+      "start": 240.439,
+      "duration": 0,
+      "text": "10 is popped out we need to call the partial in order on its right sub tree"
+    },
+    {
+      "start": 244.869,
+      "duration": 0,
+      "text": "partial in order on its right sub tree"
+    },
+    {
+      "start": 244.879,
+      "duration": 0,
+      "text": "partial in order on its right sub tree when we call that the two values that"
+    },
+    {
+      "start": 247.229,
+      "duration": 0,
+      "text": "when we call that the two values that"
+    },
+    {
+      "start": 247.239,
+      "duration": 0,
+      "text": "when we call that the two values that get inserted into the stack are 14 and"
+    },
+    {
+      "start": 251.22899999999998,
+      "duration": 0,
+      "text": "get inserted into the stack are 14 and"
+    },
+    {
+      "start": 251.239,
+      "duration": 0,
+      "text": "get inserted into the stack are 14 and 12 the same logic is called again and"
+    },
+    {
+      "start": 253.91,
+      "duration": 0,
+      "text": "12 the same logic is called again and"
+    },
+    {
+      "start": 253.92,
+      "duration": 0,
+      "text": "12 the same logic is called again and again in the next call and as we know"
+    },
+    {
+      "start": 256.55,
+      "duration": 0,
+      "text": "again in the next call and as we know"
+    },
+    {
+      "start": 256.56,
+      "duration": 0,
+      "text": "again in the next call and as we know the all the next call will be valid so"
+    },
+    {
+      "start": 258.789,
+      "duration": 0,
+      "text": "the all the next call will be valid so"
+    },
+    {
+      "start": 258.799,
+      "duration": 0,
+      "text": "the all the next call will be valid so we need not to take care of that that"
+    },
+    {
+      "start": 260.67,
+      "duration": 0,
+      "text": "we need not to take care of that that"
+    },
+    {
+      "start": 260.68,
+      "duration": 0,
+      "text": "we need not to take care of that that the next will be null in the head next"
+    },
+    {
+      "start": 262.909,
+      "duration": 0,
+      "text": "the next will be null in the head next"
+    },
+    {
+      "start": 262.919,
+      "duration": 0,
+      "text": "the next will be null in the head next we'll always give the answer till the"
+    },
+    {
+      "start": 265.27,
+      "duration": 0,
+      "text": "we'll always give the answer till the"
+    },
+    {
+      "start": 265.28,
+      "duration": 0,
+      "text": "we'll always give the answer till the stack is not empty now let's see how we"
+    },
+    {
+      "start": 267.67,
+      "duration": 0,
+      "text": "stack is not empty now let's see how we"
+    },
+    {
+      "start": 267.68,
+      "duration": 0,
+      "text": "stack is not empty now let's see how we can do this codewise so let's start"
+    },
+    {
+      "start": 269.909,
+      "duration": 0,
+      "text": "can do this codewise so let's start"
+    },
+    {
+      "start": 269.919,
+      "duration": 0,
+      "text": "can do this codewise so let's start fresh we won't need any uh list now we"
+    },
+    {
+      "start": 273.189,
+      "duration": 0,
+      "text": "fresh we won't need any uh list now we"
+    },
+    {
+      "start": 273.199,
+      "duration": 0,
+      "text": "fresh we won't need any uh list now we just need a stack to hold the node"
+    },
+    {
+      "start": 277.029,
+      "duration": 0,
+      "text": "just need a stack to hold the node"
+    },
+    {
+      "start": 277.039,
+      "duration": 0,
+      "text": "just need a stack to hold the node values in the BST we will start with the"
+    },
+    {
+      "start": 280.749,
+      "duration": 0,
+      "text": "values in the BST we will start with the"
+    },
+    {
+      "start": 280.759,
+      "duration": 0,
+      "text": "values in the BST we will start with the partial order so we'll call that"
+    },
+    {
+      "start": 282.749,
+      "duration": 0,
+      "text": "partial order so we'll call that"
+    },
+    {
+      "start": 282.759,
+      "duration": 0,
+      "text": "partial order so we'll call that function as partial in order and call"
+    },
+    {
+      "start": 287.23,
+      "duration": 0,
+      "text": "function as partial in order and call"
+    },
+    {
+      "start": 287.24,
+      "duration": 0,
+      "text": "function as partial in order and call that on the root the Declaration of this"
+    },
+    {
+      "start": 295.59000000000003,
+      "duration": 0,
+      "text": "function we need to push values into the"
+    },
+    {
+      "start": 295.6,
+      "duration": 0,
+      "text": "function we need to push values into the stack till the node is not null till we"
+    },
+    {
+      "start": 298.67,
+      "duration": 0,
+      "text": "stack till the node is not null till we"
+    },
+    {
+      "start": 298.68,
+      "duration": 0,
+      "text": "stack till the node is not null till we reach the leftmost note push values into"
+    },
+    {
+      "start": 302.51,
+      "duration": 0,
+      "text": "reach the leftmost note push values into"
+    },
+    {
+      "start": 302.52,
+      "duration": 0,
+      "text": "reach the leftmost note push values into the stack and move the value to the left"
+    },
+    {
+      "start": 307.15,
+      "duration": 0,
+      "text": "the stack and move the value to the left"
+    },
+    {
+      "start": 307.16,
+      "duration": 0,
+      "text": "the stack and move the value to the left now in the next method we know that we"
+    },
+    {
+      "start": 310.189,
+      "duration": 0,
+      "text": "now in the next method we know that we"
+    },
+    {
+      "start": 310.199,
+      "duration": 0,
+      "text": "now in the next method we know that we just need to First Take the Top"
+    },
+    {
+      "start": 313.55,
+      "duration": 0,
+      "text": "just need to First Take the Top"
+    },
+    {
+      "start": 313.56,
+      "duration": 0,
+      "text": "just need to First Take the Top Value and before returning the value of"
+    },
+    {
+      "start": 316.39,
+      "duration": 0,
+      "text": "Value and before returning the value of"
+    },
+    {
+      "start": 316.4,
+      "duration": 0,
+      "text": "Value and before returning the value of this top node we need to First Call the"
+    },
+    {
+      "start": 319.27,
+      "duration": 0,
+      "text": "this top node we need to First Call the"
+    },
+    {
+      "start": 319.28,
+      "duration": 0,
+      "text": "this top node we need to First Call the in order function on its right sub tree"
+    },
+    {
+      "start": 322.39,
+      "duration": 0,
+      "text": "in order function on its right sub tree"
+    },
+    {
+      "start": 322.4,
+      "duration": 0,
+      "text": "in order function on its right sub tree first and then simply return the value"
+    },
+    {
+      "start": 326.749,
+      "duration": 0,
+      "text": "first and then simply return the value"
+    },
+    {
+      "start": 326.759,
+      "duration": 0,
+      "text": "first and then simply return the value of the top node in the ha we just need"
+    },
+    {
+      "start": 329.51,
+      "duration": 0,
+      "text": "of the top node in the ha we just need"
+    },
+    {
+      "start": 329.52,
+      "duration": 0,
+      "text": "of the top node in the ha we just need to to check if the size of the stack is"
+    },
+    {
+      "start": 332.23,
+      "duration": 0,
+      "text": "to to check if the size of the stack is"
+    },
+    {
+      "start": 332.24,
+      "duration": 0,
+      "text": "to to check if the size of the stack is greater than zero stack has a function"
+    },
+    {
+      "start": 334.11,
+      "duration": 0,
+      "text": "greater than zero stack has a function"
+    },
+    {
+      "start": 334.12,
+      "duration": 0,
+      "text": "greater than zero stack has a function for that let's run this"
+    },
+    {
+      "start": 336.67,
+      "duration": 0,
+      "text": "for that let's run this"
+    },
+    {
+      "start": 336.68,
+      "duration": 0,
+      "text": "for that let's run this code so it ran successfully let's submit"
+    },
+    {
+      "start": 340.469,
+      "duration": 0,
+      "text": "code so it ran successfully let's submit"
+    },
+    {
+      "start": 340.479,
+      "duration": 0,
+      "text": "code so it ran successfully let's submit this so the code got submitted"
+    },
+    {
+      "start": 342.71,
+      "duration": 0,
+      "text": "this so the code got submitted"
+    },
+    {
+      "start": 342.72,
+      "duration": 0,
+      "text": "this so the code got submitted successfully the average time complexity"
+    },
+    {
+      "start": 345.029,
+      "duration": 0,
+      "text": "successfully the average time complexity"
+    },
+    {
+      "start": 345.039,
+      "duration": 0,
+      "text": "successfully the average time complexity of both the approaches is O of one while"
+    },
+    {
+      "start": 347.39,
+      "duration": 0,
+      "text": "of both the approaches is O of one while"
+    },
+    {
+      "start": 347.4,
+      "duration": 0,
+      "text": "of both the approaches is O of one while the space complexity now becomes o of H"
+    },
+    {
+      "start": 349.95,
+      "duration": 0,
+      "text": "the space complexity now becomes o of H"
+    },
+    {
+      "start": 349.96,
+      "duration": 0,
+      "text": "the space complexity now becomes o of H thanks for watching the video see you in"
+    },
+    {
+      "start": 351.30899999999997,
+      "duration": 0,
+      "text": "thanks for watching the video see you in"
+    },
+    {
+      "start": 351.319,
+      "duration": 0,
+      "text": "thanks for watching the video see you in the next one"
+    },
+    {
+      "start": 354.32,
+      "duration": 0,
+      "text": "the next one"
+    },
+    {
+      "start": 354.33,
+      "duration": 0,
+      "text": "the next one [Music]"
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:59.627989",
+  "transcript_source": "yt-dlp-auto"
+}

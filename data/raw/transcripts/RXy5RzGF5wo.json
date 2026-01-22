@@ -1,0 +1,3422 @@
+{
+  "video_id": "RXy5RzGF5wo",
+  "title": "Binary Search Tree Iterator - Leetcode 173 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=RXy5RzGF5wo",
+  "duration": 767.0,
+  "transcript": "Hey everyone, welcome back and let's Hey everyone, welcome back and let's write some more neat code today. So write some more neat code today. So write some more neat code today. So today, let's solve the problem binary today, let's solve the problem binary today, let's solve the problem binary search tree iterator. We're basically search tree iterator. We're basically search tree iterator. We're basically implementing a class that represents an implementing a class that represents an implementing a class that represents an iterator over a binary search tree iterator over a binary search tree iterator over a binary search tree that's supposed to be implemented by in that's supposed to be implemented by in that's supposed to be implemented by in order traversal. Basically what you order traversal. Basically what you order traversal. Basically what you would expect from a binary search tree would expect from a binary search tree would expect from a binary search tree if you've ever used, you know, a real if you've ever used, you know, a real if you've ever used, you know, a real iterator before like in Java or iterator before like in Java or iterator before like in Java or something like that because that's kind something like that because that's kind something like that because that's kind of one of the purposes of a binary of one of the purposes of a binary of one of the purposes of a binary search tree to have the values in some search tree to have the values in some search tree to have the values in some kind of sorted order. It's not literally kind of sorted order. It's not literally kind of sorted order. It's not literally sorted, but it's in a way that you could sorted, but it's in a way that you could sorted, but it's in a way that you could iterate through them in sorted order iterate through them in sorted order iterate through them in sorted order pretty efficiently. There's really three pretty efficiently. There's really three pretty efficiently. There's really three methods we want to implement. One is methods we want to implement. One is methods we want to implement. One is just the constructor and then two are just the constructor and then two are just the constructor and then two are the actual ones that have some the actual ones that have some the actual ones that have some functionality that we need to do. So one functionality that we need to do. So one functionality that we need to do. So one is has next. It's going to return true is has next. It's going to return true is has next. It's going to return true if there still exists a value in the if there still exists a value in the if there still exists a value in the iterator that we can return. So suppose iterator that we can return. So suppose iterator that we can return. So suppose this input the iterator is going to go this input the iterator is going to go this input the iterator is going to go through all the nodes in in order. So at through all the nodes in in order. So at through all the nodes in in order. So at first it would do the three then the first it would do the three then the first it would do the three then the seven then the nine then the 15 and then seven then the nine then the 15 and then seven then the nine then the 15 and then the 20 and then it would be done right the 20 and then it would be done right the 20 and then it would be done right after all five values the has next after all five values the has next after all five values the has next should return false because there aren't should return false because there aren't should return false because there aren't any values left for us to return while any values left for us to return while any values left for us to return while there are still values though then we're there are still values though then we're there are still values though then we're going to return true but we're not going to return true but we're not going to return true but we're not actually returning the value itself with actually returning the value itself with actually returning the value itself with the has next function. The next function the has next function. The next function the has next function. The next function though is the one where we're going to though is the one where we're going to though is the one where we're going to be returning the value. So the kind of be returning the value. So the kind of be returning the value. So the kind of trivial solution to this that you might trivial solution to this that you might trivial solution to this that you might be thinking of, why not just implement be thinking of, why not just implement be thinking of, why not just implement in order traversal, run it on the tree, in order traversal, run it on the tree, in order traversal, run it on the tree, have every single value put inside of an have every single value put inside of an have every single value put inside of an array, and then uh we can just have array, and then uh we can just have array, and then uh we can just have maintain like a single pointer, right? maintain like a single pointer, right? maintain like a single pointer, right? Start at the first value, return this, Start at the first value, return this, Start at the first value, return this, return this, return this, etc., etc., return this, return this, etc., etc., return this, return this, etc., etc., right? Until we're done with the array, right? Until we're done with the array, right? Until we're done with the array, and then we're good. Before we implement and then we're good. Before we implement and then we're good. Before we implement this solution, let's understand how this solution, let's understand how this solution, let's understand how efficient it would be. Well, overall efficient it would be. Well, overall efficient it would be. Well, overall time complexity is pretty good. O of N. time complexity is pretty good. O of N. time complexity is pretty good. O of N. We're just iterating over the entire We're just iterating over the entire We're just iterating over the entire array or not the array, the tree. And I array or not the array, the tree. And I array or not the array, the tree. And I guess we can put that in the constructor guess we can put that in the constructor guess we can put that in the constructor if we want to. So the constructor will if we want to. So the constructor will if we want to. So the constructor will be O of N time. Not bad. And then each be O of N time. Not bad. And then each be O of N time. Not bad. And then each uh has next uh and the next function. uh has next uh and the next function. uh has next uh and the next function. Each of those can just be done in big O Each of those can just be done in big O Each of those can just be done in big O of one time because we're just uh of one time because we're just uh of one time because we're just uh incrementing a single pointer over this incrementing a single pointer over this incrementing a single pointer over this array. Now, the memory complexity is array. Now, the memory complexity is array. Now, the memory complexity is also clearly going to be big O of N also clearly going to be big O of N also clearly going to be big O of N because we're putting every single node because we're putting every single node because we're putting every single node in an array. And if I showed you kind of in an array. And if I showed you kind of in an array. And if I showed you kind of the bottom part of this problem, they the bottom part of this problem, they the bottom part of this problem, they ask us, can we do better? Can we ask us, can we do better? Can we ask us, can we do better? Can we actually implement a solution where the actually implement a solution where the actually implement a solution where the memory is not the size of the tree, but memory is not the size of the tree, but memory is not the size of the tree, but the memory is actually big O of H, where the memory is actually big O of H, where the memory is actually big O of H, where H is the height of the tree. And can we H is the height of the tree. And can we H is the height of the tree. And can we make it so uh that has next and next make it so uh that has next and next make it so uh that has next and next don't necessarily have a big of one time don't necessarily have a big of one time don't necessarily have a big of one time complexity but they have an average uh complexity but they have an average uh complexity but they have an average uh time complexity that's constant. Meaning time complexity that's constant. Meaning time complexity that's constant. Meaning if we ran the has next and the next if we ran the has next and the next if we ran the has next and the next function for every single node in the function for every single node in the function for every single node in the tree what would have been the average tree what would have been the average tree what would have been the average time complexity it would have to be bigo time complexity it would have to be bigo time complexity it would have to be bigo of one. So that's kind of the of one. So that's kind of the of one. So that's kind of the restriction. So you can see that it's restriction. So you can see that it's restriction. So you can see that it's kind of a trade-off. We're getting kind of a trade-off. We're getting kind of a trade-off. We're getting better memory complexity and slightly better memory complexity and slightly better memory complexity and slightly worse time complexity because this is no worse time complexity because this is no worse time complexity because this is no longer big O. This is the average. So longer big O. This is the average. So longer big O. This is the average. So how would we go about implementing this how would we go about implementing this how would we go about implementing this kind of more efficient solution? Well, kind of more efficient solution? Well, kind of more efficient solution? Well, I'll tell you how. But first, let me I'll tell you how. But first, let me I'll tell you how. But first, let me just tell you a couple problem solving just tell you a couple problem solving just tell you a couple problem solving techniques that you can use if you were techniques that you can use if you were techniques that you can use if you were stuck on this. First of all, this is a stuck on this. First of all, this is a stuck on this. First of all, this is a tree problem clearly. And usually the tree problem clearly. And usually the tree problem clearly. And usually the solution to tree problems is always solution to tree problems is always solution to tree problems is always going to be some tree traversal whether going to be some tree traversal whether going to be some tree traversal whether it's you know a DFS or a BFS. And of it's you know a DFS or a BFS. And of it's you know a DFS or a BFS. And of course these methods can be uh course these methods can be uh course these methods can be uh implemented. DFS can be implemented implemented. DFS can be implemented implemented. DFS can be implemented recursively and it can also be recursively and it can also be recursively and it can also be implemented iteratively. So that's implemented iteratively. So that's implemented iteratively. So that's really your options here. You have to really your options here. You have to really your options here. You have to try to see which kind of solution will try to see which kind of solution will try to see which kind of solution will be somewhat effective on this problem. be somewhat effective on this problem. be somewhat effective on this problem. And if none of these are effective, then And if none of these are effective, then And if none of these are effective, then there might be some kind of special there might be some kind of special there might be some kind of special algorithm that might, you know, be algorithm that might, you know, be algorithm that might, you know, be needed to solve this problem. Probably needed to solve this problem. Probably needed to solve this problem. Probably an algorithm you wouldn't be able to an algorithm you wouldn't be able to an algorithm you wouldn't be able to figure out by yourself to be honest. And figure out by yourself to be honest. And figure out by yourself to be honest. And in that case, you would need a hint from in that case, you would need a hint from in that case, you would need a hint from your interviewer. But the good thing is your interviewer. But the good thing is your interviewer. But the good thing is we don't need a special algorithm. We we don't need a special algorithm. We we don't need a special algorithm. We can do this with a regular in order can do this with a regular in order can do this with a regular in order traversal. But first let's try the traversal. But first let's try the traversal. But first let's try the recursive traversal and then understand recursive traversal and then understand recursive traversal and then understand why that's not going to work. And then why that's not going to work. And then why that's not going to work. And then I'll show you why the iterative I'll show you why the iterative I'll show you why the iterative traversal is going to work. So let's say traversal is going to work. So let's say traversal is going to work. So let's say we're doing it recursively. We start at we're doing it recursively. We start at we're doing it recursively. We start at the root. We try to go left as much as the root. We try to go left as much as the root. We try to go left as much as we can because we're trying to do this we can because we're trying to do this we can because we're trying to do this in order. So you know we visit here, in order. So you know we visit here, in order. So you know we visit here, then we visit here, and then we keep then we visit here, and then we keep then we visit here, and then we keep going left until we reach here, which is going left until we reach here, which is going left until we reach here, which is null. So then we're going to pop back up null. So then we're going to pop back up null. So then we're going to pop back up here and then say okay this is the here and then say okay this is the here and then say okay this is the return value. So for the next this is return value. So for the next this is return value. So for the next this is what we would return. But how can we do what we would return. But how can we do what we would return. But how can we do that if you know we're two functions that if you know we're two functions that if you know we're two functions deep? Because we did this recursively. deep? Because we did this recursively. deep? Because we did this recursively. We can't just return from the next We can't just return from the next We can't just return from the next function. We'd have to pop back to the function. We'd have to pop back to the function. We'd have to pop back to the root which is okay because let's say we root which is okay because let's say we root which is okay because let's say we just decide to record these in some kind just decide to record these in some kind just decide to record these in some kind of list or some kind of array data of list or some kind of array data of list or some kind of array data structure. that would work. But at that structure. that would work. But at that structure. that would work. But at that point, you're kind of doing extra work. point, you're kind of doing extra work. point, you're kind of doing extra work. While this is probably feasible, what While this is probably feasible, what While this is probably feasible, what we're noticing is we already have these we're noticing is we already have these we're noticing is we already have these in memory because we're doing this with in memory because we're doing this with in memory because we're doing this with recursion and then we're just adding it recursion and then we're just adding it recursion and then we're just adding it to a list. We can maybe just skip the to a list. We can maybe just skip the to a list. We can maybe just skip the recursion anyway and just initially add recursion anyway and just initially add recursion anyway and just initially add these values to a list. So instead of these values to a list. So instead of these values to a list. So instead of even doing this recursively, let's do it even doing this recursively, let's do it even doing this recursively, let's do it iteratively and then just start adding iteratively and then just start adding iteratively and then just start adding the values to a list or rather a stack the values to a list or rather a stack the values to a list or rather a stack which is used for iterative DFS. So this which is used for iterative DFS. So this which is used for iterative DFS. So this does satisfy the overall memory does satisfy the overall memory does satisfy the overall memory complexity of big O of H because any in complexity of big O of H because any in complexity of big O of H because any in order traversal whether it's uh order traversal whether it's uh order traversal whether it's uh recursive or iterative is going to have recursive or iterative is going to have recursive or iterative is going to have bigo of H memory. But the thing here is bigo of H memory. But the thing here is bigo of H memory. But the thing here is we're not adding every single value to we're not adding every single value to we're not adding every single value to the stack. We're only adding up to the the stack. We're only adding up to the the stack. We're only adding up to the height. And by the way, if you're not height. And by the way, if you're not height. And by the way, if you're not familiar with iterative DFS, I actually familiar with iterative DFS, I actually familiar with iterative DFS, I actually did a video on it a few days ago, so I did a video on it a few days ago, so I did a video on it a few days ago, so I recommend checking that out if you're recommend checking that out if you're recommend checking that out if you're not too familiar with it. But basically, not too familiar with it. But basically, not too familiar with it. But basically, this is how it's going to work. We're this is how it's going to work. We're this is how it's going to work. We're going to add these two values to our going to add these two values to our going to add these two values to our stack. Basically, we're adding as many stack. Basically, we're adding as many stack. Basically, we're adding as many values as we can. So, let's say our values as we can. So, let's say our values as we can. So, let's say our stack looks something like this. And stack looks something like this. And stack looks something like this. And then, if we called the next function, we then, if we called the next function, we then, if we called the next function, we would just go ahead and pop the value would just go ahead and pop the value would just go ahead and pop the value and then return the three. But what's and then return the three. But what's and then return the three. But what's going to happen after we pop that three going to happen after we pop that three going to happen after we pop that three value? Should we do anything different value? Should we do anything different value? Should we do anything different in that case? Because what if we in that case? Because what if we in that case? Because what if we actually had a right child of this actually had a right child of this actually had a right child of this three? We know for sure it doesn't have three? We know for sure it doesn't have three? We know for sure it doesn't have any left children because if we if they any left children because if we if they any left children because if we if they did, we would have either popped them did, we would have either popped them did, we would have either popped them already or they would be on the stack already or they would be on the stack already or they would be on the stack right now. So three doesn't have any right now. So three doesn't have any right now. So three doesn't have any left children, but it could have some left children, but it could have some left children, but it could have some right children. So what we're going to right children. So what we're going to right children. So what we're going to do after we pop that is check, does it do after we pop that is check, does it do after we pop that is check, does it have a right child? It doesn't in this have a right child? It doesn't in this have a right child? It doesn't in this case, but if it did have a right child, case, but if it did have a right child, case, but if it did have a right child, we would take that right child, add it we would take that right child, add it we would take that right child, add it to the stack, and then basically do what to the stack, and then basically do what to the stack, and then basically do what we did when we originally started at the we did when we originally started at the we did when we originally started at the seven. From that node, just go as far seven. From that node, just go as far seven. From that node, just go as far left as we can, adding each of the nodes left as we can, adding each of the nodes left as we can, adding each of the nodes to the stack. That's how in order to the stack. That's how in order to the stack. That's how in order iterative DFS works. In this case, we iterative DFS works. In this case, we iterative DFS works. In this case, we don't though. By the way, what if we don't though. By the way, what if we don't though. By the way, what if we called our has next right now? Would we called our has next right now? Would we called our has next right now? Would we return true or false? Well, since our return true or false? Well, since our return true or false? Well, since our stack is non-MP, we know for sure that stack is non-MP, we know for sure that stack is non-MP, we know for sure that we do have some nodes left. But is that we do have some nodes left. But is that we do have some nodes left. But is that the only criteria? We'll have to revisit the only criteria? We'll have to revisit the only criteria? We'll have to revisit to confirm that we can just check if our to confirm that we can just check if our to confirm that we can just check if our stack is non-MP to return true for the stack is non-MP to return true for the stack is non-MP to return true for the has next. We're not 100% sure about that has next. We're not 100% sure about that has next. We're not 100% sure about that yet. So, we'll have to revisit. So now, yet. So, we'll have to revisit. So now, yet. So, we'll have to revisit. So now, if we call next again, we're just going if we call next again, we're just going if we call next again, we're just going to pop seven. And similarly, from seven, to pop seven. And similarly, from seven, to pop seven. And similarly, from seven, now we're going to go to the right now we're going to go to the right now we're going to go to the right child. In this case, it does have a child. In this case, it does have a child. In this case, it does have a right child, 15. So, we add 15 to the right child, 15. So, we add 15 to the right child, 15. So, we add 15 to the stack. And then we go as far left as we stack. And then we go as far left as we stack. And then we go as far left as we can. So we go to the nine, add nine to can. So we go to the nine, add nine to can. So we go to the nine, add nine to the stack. We go to the left child of the stack. We go to the left child of the stack. We go to the left child of nine, but it doesn't have one. So then nine, but it doesn't have one. So then nine, but it doesn't have one. So then we know we can stop. So notice how we we know we can stop. So notice how we we know we can stop. So notice how we still have a 20 left. It hasn't yet been still have a 20 left. It hasn't yet been still have a 20 left. It hasn't yet been added to the stack, and it won't be added to the stack, and it won't be added to the stack, and it won't be added to the stack until we have popped added to the stack until we have popped added to the stack until we have popped these values. That is to ensure first of these values. That is to ensure first of these values. That is to ensure first of all, that's just how iterative DFS works all, that's just how iterative DFS works all, that's just how iterative DFS works in general. But that is also to ensure in general. But that is also to ensure in general. But that is also to ensure that we stay within the O of H height that we stay within the O of H height that we stay within the O of H height the memory limit. So now literally the the memory limit. So now literally the the memory limit. So now literally the only thing we can do is either call has only thing we can do is either call has only thing we can do is either call has next which is going to return true next which is going to return true next which is going to return true because we know for sure we have some because we know for sure we have some because we know for sure we have some values left on our stack. Uh and we can values left on our stack. Uh and we can values left on our stack. Uh and we can also call next a couple times. So we're also call next a couple times. So we're also call next a couple times. So we're going to pop this nine. It doesn't have going to pop this nine. It doesn't have going to pop this nine. It doesn't have any right children so we don't do any right children so we don't do any right children so we don't do anything with it. Uh we can also pop anything with it. Uh we can also pop anything with it. Uh we can also pop this 15. It does have a right child in this 15. It does have a right child in this 15. It does have a right child in this case. So now we're going to go this case. So now we're going to go this case. So now we're going to go ahead and add 20 to the stack. And then ahead and add 20 to the stack. And then ahead and add 20 to the stack. And then from 20, we're going to try to go as far from 20, we're going to try to go as far from 20, we're going to try to go as far left as we can, but it doesn't have any left as we can, but it doesn't have any left as we can, but it doesn't have any left children. So at this point, we've left children. So at this point, we've left children. So at this point, we've pretty much solved the problem, right? pretty much solved the problem, right? pretty much solved the problem, right? If we're going to call next again, we're If we're going to call next again, we're If we're going to call next again, we're just going to pop the 20. Then we'd just going to pop the 20. Then we'd just going to pop the 20. Then we'd look, does the 20 have any right look, does the 20 have any right look, does the 20 have any right children? No, it doesn't. So at that children? No, it doesn't. So at that children? No, it doesn't. So at that point, the stack would be empty. And point, the stack would be empty. And point, the stack would be empty. And we're pretty much done. So the question we're pretty much done. So the question we're pretty much done. So the question we had left was how are we going to we had left was how are we going to we had left was how are we going to implement this has next? Can we just implement this has next? Can we just implement this has next? Can we just check if the stack is non-MP to return check if the stack is non-MP to return check if the stack is non-MP to return true? Yes, we can. Because notice how true? Yes, we can. Because notice how true? Yes, we can. Because notice how before we return any of the values, we before we return any of the values, we before we return any of the values, we have to add them to the stack. Even if have to add them to the stack. Even if have to add them to the stack. Even if we just had a node with a single value, we just had a node with a single value, we just had a node with a single value, we'd have to add it to the stack before we'd have to add it to the stack before we'd have to add it to the stack before we uh returned it. You know, suppose we we uh returned it. You know, suppose we we uh returned it. You know, suppose we had a tree like this, we'd add all of had a tree like this, we'd add all of had a tree like this, we'd add all of these to the stack and then as we call these to the stack and then as we call these to the stack and then as we call the next, we'd pop them one by one until the next, we'd pop them one by one until the next, we'd pop them one by one until the stack is empty. And that's how you the stack is empty. And that's how you the stack is empty. And that's how you know that we're done. Now, what if uh know that we're done. Now, what if uh know that we're done. Now, what if uh the tree had some more nodes like this? the tree had some more nodes like this? the tree had some more nodes like this? Well, in that case, we do the same Well, in that case, we do the same Well, in that case, we do the same thing. Pop until we can't pop anymore. thing. Pop until we can't pop anymore. thing. Pop until we can't pop anymore. But as soon as we popped this one, our But as soon as we popped this one, our But as soon as we popped this one, our stack would become empty. But then as stack would become empty. But then as stack would become empty. But then as soon as that happened, we would end up soon as that happened, we would end up soon as that happened, we would end up adding these values. Well, not both of adding these values. Well, not both of adding these values. Well, not both of them. I think we just add this one to them. I think we just add this one to them. I think we just add this one to the stack. So, our stack would still be the stack. So, our stack would still be the stack. So, our stack would still be non-MP. And then we'd pop that and then non-MP. And then we'd pop that and then non-MP. And then we'd pop that and then add this one to the stack. So, as long add this one to the stack. So, as long add this one to the stack. So, as long as our stack is non-MP, we still have as our stack is non-MP, we still have as our stack is non-MP, we still have some nodes that we need to traverse. some nodes that we need to traverse. some nodes that we need to traverse. Okay. So now let's code it up. And so Okay. So now let's code it up. And so Okay. So now let's code it up. And so the way I'm going to call our the way I'm going to call our the way I'm going to call our initializer, our constructor is initializer, our constructor is initializer, our constructor is basically by initializing the stack. And basically by initializing the stack. And basically by initializing the stack. And since we're going to have to remember since we're going to have to remember since we're going to have to remember the state of the stack uh in between the state of the stack uh in between the state of the stack uh in between next calls, we should make the stack a next calls, we should make the stack a next calls, we should make the stack a class variable. It should be a part of class variable. It should be a part of class variable. It should be a part of the object. And we should also the object. And we should also the object. And we should also initialize the stack in the constructor initialize the stack in the constructor initialize the stack in the constructor because we could be given a non-mpy tree because we could be given a non-mpy tree because we could be given a non-mpy tree as a parameter in the constructor. And as a parameter in the constructor. And as a parameter in the constructor. And if we don't initialize our stack, then if we don't initialize our stack, then if we don't initialize our stack, then if we call has next, it's going to if we call has next, it's going to if we call has next, it's going to return false even though we do have some return false even though we do have some return false even though we do have some nodes left. So uh let's initialize our nodes left. So uh let's initialize our nodes left. So uh let's initialize our uh stack. And we're going to do it very uh stack. And we're going to do it very uh stack. And we're going to do it very easily. While the root is not null, easily. While the root is not null, easily. While the root is not null, we're going to add that node to the we're going to add that node to the we're going to add that node to the stack and then just update the pointer stack and then just update the pointer stack and then just update the pointer that root is pointing at and just set it that root is pointing at and just set it that root is pointing at and just set it to be root. to be root. to be root. Maybe to make this more clear, I could Maybe to make this more clear, I could Maybe to make this more clear, I could have used like a cur variable. I could have used like a cur variable. I could have used like a cur variable. I could have said cur is equal to root and then have said cur is equal to root and then have said cur is equal to root and then have updated that cur variable, but I have updated that cur variable, but I have updated that cur variable, but I guess it just saves one line of code. guess it just saves one line of code. guess it just saves one line of code. So, as long as it's not too confusing to So, as long as it's not too confusing to So, as long as it's not too confusing to you, I think this is fine to do. It's you, I think this is fine to do. It's you, I think this is fine to do. It's not like we're actually modifying the not like we're actually modifying the not like we're actually modifying the tree or anything. Now for the has next tree or anything. Now for the has next tree or anything. Now for the has next function which we know is pretty easy. function which we know is pretty easy. function which we know is pretty easy. As long as the stack is non-mpy then we As long as the stack is non-mpy then we As long as the stack is non-mpy then we can return true. If it's empty we can can return true. If it's empty we can can return true. If it's empty we can return false. Okay. Now for the next return false. Okay. Now for the next return false. Okay. Now for the next function what uh node are we going to function what uh node are we going to function what uh node are we going to return? Well basically whatever's on the return? Well basically whatever's on the return? Well basically whatever's on the top of the stack. And by the way they top of the stack. And by the way they top of the stack. And by the way they tell us that next is only but going to tell us that next is only but going to tell us that next is only but going to be called if it's valid. So basically if be called if it's valid. So basically if be called if it's valid. So basically if there still are nodes left then next is there still are nodes left then next is there still are nodes left then next is going to be called. So we know for sure going to be called. So we know for sure going to be called. So we know for sure that our stack is non-mpy. So we're that our stack is non-mpy. So we're that our stack is non-mpy. So we're going to go ahead and pop from the stack going to go ahead and pop from the stack going to go ahead and pop from the stack and we're going to get that node. And and we're going to get that node. And and we're going to get that node. And when we're returning, we're going to when we're returning, we're going to when we're returning, we're going to return the value of that node. But return the value of that node. But return the value of that node. But before we do that, we know that there's before we do that, we know that there's before we do that, we know that there's a little bit of work left for us to do. a little bit of work left for us to do. a little bit of work left for us to do. That node that we pop could have some it That node that we pop could have some it That node that we pop could have some it could have a right child. So let's get could have a right child. So let's get could have a right child. So let's get that right child. It could be null that right child. It could be null that right child. It could be null though. So, let's have a loop. While the though. So, let's have a loop. While the though. So, let's have a loop. While the current pointer is nonnull, we're going current pointer is nonnull, we're going current pointer is nonnull, we're going to go ahead and add that to our stack. to go ahead and add that to our stack. to go ahead and add that to our stack. And we're going to go ahead and update And we're going to go ahead and update And we're going to go ahead and update that current pointer to be cur.left. that current pointer to be cur.left. that current pointer to be cur.left. We're going to keep going left as far as We're going to keep going left as far as We're going to keep going left as far as we can, adding each node to the stack. we can, adding each node to the stack. we can, adding each node to the stack. Notice how that's pretty much exactly Notice how that's pretty much exactly Notice how that's pretty much exactly what we did in the constructor. So, if what we did in the constructor. So, if what we did in the constructor. So, if you really want to, you can create like you really want to, you can create like you really want to, you can create like a helper function for these three lines a helper function for these three lines a helper function for these three lines of code so you don't have to, you know, of code so you don't have to, you know, of code so you don't have to, you know, rewrite them. I'm not going to do that rewrite them. I'm not going to do that rewrite them. I'm not going to do that though because I'm pretty lazy. I don't though because I'm pretty lazy. I don't though because I'm pretty lazy. I don't think it's a huge deal if you repeat think it's a huge deal if you repeat think it's a huge deal if you repeat yourself and it's just three lines of yourself and it's just three lines of yourself and it's just three lines of code. So, I'm going to run this as is. code. So, I'm going to run this as is. code. So, I'm going to run this as is. Hopefully, we implemented it correctly. Hopefully, we implemented it correctly. Hopefully, we implemented it correctly. And as you can see on the left, yes, we And as you can see on the left, yes, we And as you can see on the left, yes, we did. It's very efficient. So, I really did. It's very efficient. So, I really did. It's very efficient. So, I really hope that this was helpful. If it was, hope that this was helpful. If it was, hope that this was helpful. If it was, please like and subscribe. It really please like and subscribe. It really please like and subscribe. It really supports the channel a lot. Consider supports the channel a lot. Consider supports the channel a lot. Consider checking out my Patreon where you can checking out my Patreon where you can checking out my Patreon where you can further support the channel. And further support the channel. And further support the channel. And hopefully I'll see you pretty soon.",
+  "segments": [
+    {
+      "start": 1.91,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's"
+    },
+    {
+      "start": 1.92,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's write some more neat code today. So"
+    },
+    {
+      "start": 3.51,
+      "duration": 0,
+      "text": "write some more neat code today. So"
+    },
+    {
+      "start": 3.52,
+      "duration": 0,
+      "text": "write some more neat code today. So today, let's solve the problem binary"
+    },
+    {
+      "start": 5.59,
+      "duration": 0,
+      "text": "today, let's solve the problem binary"
+    },
+    {
+      "start": 5.6,
+      "duration": 0,
+      "text": "today, let's solve the problem binary search tree iterator. We're basically"
+    },
+    {
+      "start": 8.15,
+      "duration": 0,
+      "text": "search tree iterator. We're basically"
+    },
+    {
+      "start": 8.16,
+      "duration": 0,
+      "text": "search tree iterator. We're basically implementing a class that represents an"
+    },
+    {
+      "start": 10.47,
+      "duration": 0,
+      "text": "implementing a class that represents an"
+    },
+    {
+      "start": 10.48,
+      "duration": 0,
+      "text": "implementing a class that represents an iterator over a binary search tree"
+    },
+    {
+      "start": 12.709,
+      "duration": 0,
+      "text": "iterator over a binary search tree"
+    },
+    {
+      "start": 12.719,
+      "duration": 0,
+      "text": "iterator over a binary search tree that's supposed to be implemented by in"
+    },
+    {
+      "start": 14.95,
+      "duration": 0,
+      "text": "that's supposed to be implemented by in"
+    },
+    {
+      "start": 14.96,
+      "duration": 0,
+      "text": "that's supposed to be implemented by in order traversal. Basically what you"
+    },
+    {
+      "start": 16.79,
+      "duration": 0,
+      "text": "order traversal. Basically what you"
+    },
+    {
+      "start": 16.8,
+      "duration": 0,
+      "text": "order traversal. Basically what you would expect from a binary search tree"
+    },
+    {
+      "start": 19.109,
+      "duration": 0,
+      "text": "would expect from a binary search tree"
+    },
+    {
+      "start": 19.119,
+      "duration": 0,
+      "text": "would expect from a binary search tree if you've ever used, you know, a real"
+    },
+    {
+      "start": 20.87,
+      "duration": 0,
+      "text": "if you've ever used, you know, a real"
+    },
+    {
+      "start": 20.88,
+      "duration": 0,
+      "text": "if you've ever used, you know, a real iterator before like in Java or"
+    },
+    {
+      "start": 22.71,
+      "duration": 0,
+      "text": "iterator before like in Java or"
+    },
+    {
+      "start": 22.72,
+      "duration": 0,
+      "text": "iterator before like in Java or something like that because that's kind"
+    },
+    {
+      "start": 24.23,
+      "duration": 0,
+      "text": "something like that because that's kind"
+    },
+    {
+      "start": 24.24,
+      "duration": 0,
+      "text": "something like that because that's kind of one of the purposes of a binary"
+    },
+    {
+      "start": 25.83,
+      "duration": 0,
+      "text": "of one of the purposes of a binary"
+    },
+    {
+      "start": 25.84,
+      "duration": 0,
+      "text": "of one of the purposes of a binary search tree to have the values in some"
+    },
+    {
+      "start": 28.31,
+      "duration": 0,
+      "text": "search tree to have the values in some"
+    },
+    {
+      "start": 28.32,
+      "duration": 0,
+      "text": "search tree to have the values in some kind of sorted order. It's not literally"
+    },
+    {
+      "start": 30.47,
+      "duration": 0,
+      "text": "kind of sorted order. It's not literally"
+    },
+    {
+      "start": 30.48,
+      "duration": 0,
+      "text": "kind of sorted order. It's not literally sorted, but it's in a way that you could"
+    },
+    {
+      "start": 32.95,
+      "duration": 0,
+      "text": "sorted, but it's in a way that you could"
+    },
+    {
+      "start": 32.96,
+      "duration": 0,
+      "text": "sorted, but it's in a way that you could iterate through them in sorted order"
+    },
+    {
+      "start": 34.79,
+      "duration": 0,
+      "text": "iterate through them in sorted order"
+    },
+    {
+      "start": 34.8,
+      "duration": 0,
+      "text": "iterate through them in sorted order pretty efficiently. There's really three"
+    },
+    {
+      "start": 36.79,
+      "duration": 0,
+      "text": "pretty efficiently. There's really three"
+    },
+    {
+      "start": 36.8,
+      "duration": 0,
+      "text": "pretty efficiently. There's really three methods we want to implement. One is"
+    },
+    {
+      "start": 38.709,
+      "duration": 0,
+      "text": "methods we want to implement. One is"
+    },
+    {
+      "start": 38.719,
+      "duration": 0,
+      "text": "methods we want to implement. One is just the constructor and then two are"
+    },
+    {
+      "start": 40.869,
+      "duration": 0,
+      "text": "just the constructor and then two are"
+    },
+    {
+      "start": 40.879,
+      "duration": 0,
+      "text": "just the constructor and then two are the actual ones that have some"
+    },
+    {
+      "start": 42.47,
+      "duration": 0,
+      "text": "the actual ones that have some"
+    },
+    {
+      "start": 42.48,
+      "duration": 0,
+      "text": "the actual ones that have some functionality that we need to do. So one"
+    },
+    {
+      "start": 44.229,
+      "duration": 0,
+      "text": "functionality that we need to do. So one"
+    },
+    {
+      "start": 44.239,
+      "duration": 0,
+      "text": "functionality that we need to do. So one is has next. It's going to return true"
+    },
+    {
+      "start": 46.709,
+      "duration": 0,
+      "text": "is has next. It's going to return true"
+    },
+    {
+      "start": 46.719,
+      "duration": 0,
+      "text": "is has next. It's going to return true if there still exists a value in the"
+    },
+    {
+      "start": 49.75,
+      "duration": 0,
+      "text": "if there still exists a value in the"
+    },
+    {
+      "start": 49.76,
+      "duration": 0,
+      "text": "if there still exists a value in the iterator that we can return. So suppose"
+    },
+    {
+      "start": 53.59,
+      "duration": 0,
+      "text": "iterator that we can return. So suppose"
+    },
+    {
+      "start": 53.6,
+      "duration": 0,
+      "text": "iterator that we can return. So suppose this input the iterator is going to go"
+    },
+    {
+      "start": 55.91,
+      "duration": 0,
+      "text": "this input the iterator is going to go"
+    },
+    {
+      "start": 55.92,
+      "duration": 0,
+      "text": "this input the iterator is going to go through all the nodes in in order. So at"
+    },
+    {
+      "start": 57.99,
+      "duration": 0,
+      "text": "through all the nodes in in order. So at"
+    },
+    {
+      "start": 58.0,
+      "duration": 0,
+      "text": "through all the nodes in in order. So at first it would do the three then the"
+    },
+    {
+      "start": 59.349,
+      "duration": 0,
+      "text": "first it would do the three then the"
+    },
+    {
+      "start": 59.359,
+      "duration": 0,
+      "text": "first it would do the three then the seven then the nine then the 15 and then"
+    },
+    {
+      "start": 61.349,
+      "duration": 0,
+      "text": "seven then the nine then the 15 and then"
+    },
+    {
+      "start": 61.359,
+      "duration": 0,
+      "text": "seven then the nine then the 15 and then the 20 and then it would be done right"
+    },
+    {
+      "start": 62.95,
+      "duration": 0,
+      "text": "the 20 and then it would be done right"
+    },
+    {
+      "start": 62.96,
+      "duration": 0,
+      "text": "the 20 and then it would be done right after all five values the has next"
+    },
+    {
+      "start": 65.75,
+      "duration": 0,
+      "text": "after all five values the has next"
+    },
+    {
+      "start": 65.76,
+      "duration": 0,
+      "text": "after all five values the has next should return false because there aren't"
+    },
+    {
+      "start": 68.07,
+      "duration": 0,
+      "text": "should return false because there aren't"
+    },
+    {
+      "start": 68.08,
+      "duration": 0,
+      "text": "should return false because there aren't any values left for us to return while"
+    },
+    {
+      "start": 71.75,
+      "duration": 0,
+      "text": "any values left for us to return while"
+    },
+    {
+      "start": 71.76,
+      "duration": 0,
+      "text": "any values left for us to return while there are still values though then we're"
+    },
+    {
+      "start": 73.83,
+      "duration": 0,
+      "text": "there are still values though then we're"
+    },
+    {
+      "start": 73.84,
+      "duration": 0,
+      "text": "there are still values though then we're going to return true but we're not"
+    },
+    {
+      "start": 75.109,
+      "duration": 0,
+      "text": "going to return true but we're not"
+    },
+    {
+      "start": 75.119,
+      "duration": 0,
+      "text": "going to return true but we're not actually returning the value itself with"
+    },
+    {
+      "start": 77.27,
+      "duration": 0,
+      "text": "actually returning the value itself with"
+    },
+    {
+      "start": 77.28,
+      "duration": 0,
+      "text": "actually returning the value itself with the has next function. The next function"
+    },
+    {
+      "start": 79.99,
+      "duration": 0,
+      "text": "the has next function. The next function"
+    },
+    {
+      "start": 80.0,
+      "duration": 0,
+      "text": "the has next function. The next function though is the one where we're going to"
+    },
+    {
+      "start": 82.07,
+      "duration": 0,
+      "text": "though is the one where we're going to"
+    },
+    {
+      "start": 82.08,
+      "duration": 0,
+      "text": "though is the one where we're going to be returning the value. So the kind of"
+    },
+    {
+      "start": 84.789,
+      "duration": 0,
+      "text": "be returning the value. So the kind of"
+    },
+    {
+      "start": 84.799,
+      "duration": 0,
+      "text": "be returning the value. So the kind of trivial solution to this that you might"
+    },
+    {
+      "start": 86.469,
+      "duration": 0,
+      "text": "trivial solution to this that you might"
+    },
+    {
+      "start": 86.479,
+      "duration": 0,
+      "text": "trivial solution to this that you might be thinking of, why not just implement"
+    },
+    {
+      "start": 88.95,
+      "duration": 0,
+      "text": "be thinking of, why not just implement"
+    },
+    {
+      "start": 88.96000000000001,
+      "duration": 0,
+      "text": "be thinking of, why not just implement in order traversal, run it on the tree,"
+    },
+    {
+      "start": 91.91,
+      "duration": 0,
+      "text": "in order traversal, run it on the tree,"
+    },
+    {
+      "start": 91.92,
+      "duration": 0,
+      "text": "in order traversal, run it on the tree, have every single value put inside of an"
+    },
+    {
+      "start": 95.83,
+      "duration": 0,
+      "text": "have every single value put inside of an"
+    },
+    {
+      "start": 95.84,
+      "duration": 0,
+      "text": "have every single value put inside of an array, and then uh we can just have"
+    },
+    {
+      "start": 99.03,
+      "duration": 0,
+      "text": "array, and then uh we can just have"
+    },
+    {
+      "start": 99.03999999999999,
+      "duration": 0,
+      "text": "array, and then uh we can just have maintain like a single pointer, right?"
+    },
+    {
+      "start": 100.789,
+      "duration": 0,
+      "text": "maintain like a single pointer, right?"
+    },
+    {
+      "start": 100.799,
+      "duration": 0,
+      "text": "maintain like a single pointer, right? Start at the first value, return this,"
+    },
+    {
+      "start": 103.19,
+      "duration": 0,
+      "text": "Start at the first value, return this,"
+    },
+    {
+      "start": 103.2,
+      "duration": 0,
+      "text": "Start at the first value, return this, return this, return this, etc., etc.,"
+    },
+    {
+      "start": 105.35,
+      "duration": 0,
+      "text": "return this, return this, etc., etc.,"
+    },
+    {
+      "start": 105.36,
+      "duration": 0,
+      "text": "return this, return this, etc., etc., right? Until we're done with the array,"
+    },
+    {
+      "start": 106.95,
+      "duration": 0,
+      "text": "right? Until we're done with the array,"
+    },
+    {
+      "start": 106.96000000000001,
+      "duration": 0,
+      "text": "right? Until we're done with the array, and then we're good. Before we implement"
+    },
+    {
+      "start": 108.87,
+      "duration": 0,
+      "text": "and then we're good. Before we implement"
+    },
+    {
+      "start": 108.88,
+      "duration": 0,
+      "text": "and then we're good. Before we implement this solution, let's understand how"
+    },
+    {
+      "start": 110.95,
+      "duration": 0,
+      "text": "this solution, let's understand how"
+    },
+    {
+      "start": 110.96000000000001,
+      "duration": 0,
+      "text": "this solution, let's understand how efficient it would be. Well, overall"
+    },
+    {
+      "start": 112.87,
+      "duration": 0,
+      "text": "efficient it would be. Well, overall"
+    },
+    {
+      "start": 112.88,
+      "duration": 0,
+      "text": "efficient it would be. Well, overall time complexity is pretty good. O of N."
+    },
+    {
+      "start": 115.27000000000001,
+      "duration": 0,
+      "text": "time complexity is pretty good. O of N."
+    },
+    {
+      "start": 115.28,
+      "duration": 0,
+      "text": "time complexity is pretty good. O of N. We're just iterating over the entire"
+    },
+    {
+      "start": 117.83,
+      "duration": 0,
+      "text": "We're just iterating over the entire"
+    },
+    {
+      "start": 117.84,
+      "duration": 0,
+      "text": "We're just iterating over the entire array or not the array, the tree. And I"
+    },
+    {
+      "start": 120.149,
+      "duration": 0,
+      "text": "array or not the array, the tree. And I"
+    },
+    {
+      "start": 120.159,
+      "duration": 0,
+      "text": "array or not the array, the tree. And I guess we can put that in the constructor"
+    },
+    {
+      "start": 122.23,
+      "duration": 0,
+      "text": "guess we can put that in the constructor"
+    },
+    {
+      "start": 122.24,
+      "duration": 0,
+      "text": "guess we can put that in the constructor if we want to. So the constructor will"
+    },
+    {
+      "start": 123.83,
+      "duration": 0,
+      "text": "if we want to. So the constructor will"
+    },
+    {
+      "start": 123.84,
+      "duration": 0,
+      "text": "if we want to. So the constructor will be O of N time. Not bad. And then each"
+    },
+    {
+      "start": 127.59,
+      "duration": 0,
+      "text": "be O of N time. Not bad. And then each"
+    },
+    {
+      "start": 127.6,
+      "duration": 0,
+      "text": "be O of N time. Not bad. And then each uh has next uh and the next function."
+    },
+    {
+      "start": 130.55,
+      "duration": 0,
+      "text": "uh has next uh and the next function."
+    },
+    {
+      "start": 130.56,
+      "duration": 0,
+      "text": "uh has next uh and the next function. Each of those can just be done in big O"
+    },
+    {
+      "start": 132.22899999999998,
+      "duration": 0,
+      "text": "Each of those can just be done in big O"
+    },
+    {
+      "start": 132.239,
+      "duration": 0,
+      "text": "Each of those can just be done in big O of one time because we're just uh"
+    },
+    {
+      "start": 133.75,
+      "duration": 0,
+      "text": "of one time because we're just uh"
+    },
+    {
+      "start": 133.76,
+      "duration": 0,
+      "text": "of one time because we're just uh incrementing a single pointer over this"
+    },
+    {
+      "start": 136.15,
+      "duration": 0,
+      "text": "incrementing a single pointer over this"
+    },
+    {
+      "start": 136.16,
+      "duration": 0,
+      "text": "incrementing a single pointer over this array. Now, the memory complexity is"
+    },
+    {
+      "start": 138.71,
+      "duration": 0,
+      "text": "array. Now, the memory complexity is"
+    },
+    {
+      "start": 138.72,
+      "duration": 0,
+      "text": "array. Now, the memory complexity is also clearly going to be big O of N"
+    },
+    {
+      "start": 140.869,
+      "duration": 0,
+      "text": "also clearly going to be big O of N"
+    },
+    {
+      "start": 140.879,
+      "duration": 0,
+      "text": "also clearly going to be big O of N because we're putting every single node"
+    },
+    {
+      "start": 142.71,
+      "duration": 0,
+      "text": "because we're putting every single node"
+    },
+    {
+      "start": 142.72,
+      "duration": 0,
+      "text": "because we're putting every single node in an array. And if I showed you kind of"
+    },
+    {
+      "start": 145.51,
+      "duration": 0,
+      "text": "in an array. And if I showed you kind of"
+    },
+    {
+      "start": 145.52,
+      "duration": 0,
+      "text": "in an array. And if I showed you kind of the bottom part of this problem, they"
+    },
+    {
+      "start": 148.309,
+      "duration": 0,
+      "text": "the bottom part of this problem, they"
+    },
+    {
+      "start": 148.319,
+      "duration": 0,
+      "text": "the bottom part of this problem, they ask us, can we do better? Can we"
+    },
+    {
+      "start": 150.79,
+      "duration": 0,
+      "text": "ask us, can we do better? Can we"
+    },
+    {
+      "start": 150.8,
+      "duration": 0,
+      "text": "ask us, can we do better? Can we actually implement a solution where the"
+    },
+    {
+      "start": 153.27,
+      "duration": 0,
+      "text": "actually implement a solution where the"
+    },
+    {
+      "start": 153.28,
+      "duration": 0,
+      "text": "actually implement a solution where the memory is not the size of the tree, but"
+    },
+    {
+      "start": 155.19,
+      "duration": 0,
+      "text": "memory is not the size of the tree, but"
+    },
+    {
+      "start": 155.2,
+      "duration": 0,
+      "text": "memory is not the size of the tree, but the memory is actually big O of H, where"
+    },
+    {
+      "start": 157.27,
+      "duration": 0,
+      "text": "the memory is actually big O of H, where"
+    },
+    {
+      "start": 157.28,
+      "duration": 0,
+      "text": "the memory is actually big O of H, where H is the height of the tree. And can we"
+    },
+    {
+      "start": 160.79,
+      "duration": 0,
+      "text": "H is the height of the tree. And can we"
+    },
+    {
+      "start": 160.8,
+      "duration": 0,
+      "text": "H is the height of the tree. And can we make it so uh that has next and next"
+    },
+    {
+      "start": 164.07,
+      "duration": 0,
+      "text": "make it so uh that has next and next"
+    },
+    {
+      "start": 164.07999999999998,
+      "duration": 0,
+      "text": "make it so uh that has next and next don't necessarily have a big of one time"
+    },
+    {
+      "start": 166.71,
+      "duration": 0,
+      "text": "don't necessarily have a big of one time"
+    },
+    {
+      "start": 166.72,
+      "duration": 0,
+      "text": "don't necessarily have a big of one time complexity but they have an average uh"
+    },
+    {
+      "start": 170.15,
+      "duration": 0,
+      "text": "complexity but they have an average uh"
+    },
+    {
+      "start": 170.16,
+      "duration": 0,
+      "text": "complexity but they have an average uh time complexity that's constant. Meaning"
+    },
+    {
+      "start": 172.949,
+      "duration": 0,
+      "text": "time complexity that's constant. Meaning"
+    },
+    {
+      "start": 172.959,
+      "duration": 0,
+      "text": "time complexity that's constant. Meaning if we ran the has next and the next"
+    },
+    {
+      "start": 176.22899999999998,
+      "duration": 0,
+      "text": "if we ran the has next and the next"
+    },
+    {
+      "start": 176.239,
+      "duration": 0,
+      "text": "if we ran the has next and the next function for every single node in the"
+    },
+    {
+      "start": 178.79,
+      "duration": 0,
+      "text": "function for every single node in the"
+    },
+    {
+      "start": 178.8,
+      "duration": 0,
+      "text": "function for every single node in the tree what would have been the average"
+    },
+    {
+      "start": 180.79,
+      "duration": 0,
+      "text": "tree what would have been the average"
+    },
+    {
+      "start": 180.8,
+      "duration": 0,
+      "text": "tree what would have been the average time complexity it would have to be bigo"
+    },
+    {
+      "start": 183.19,
+      "duration": 0,
+      "text": "time complexity it would have to be bigo"
+    },
+    {
+      "start": 183.2,
+      "duration": 0,
+      "text": "time complexity it would have to be bigo of one. So that's kind of the"
+    },
+    {
+      "start": 184.229,
+      "duration": 0,
+      "text": "of one. So that's kind of the"
+    },
+    {
+      "start": 184.239,
+      "duration": 0,
+      "text": "of one. So that's kind of the restriction. So you can see that it's"
+    },
+    {
+      "start": 186.07,
+      "duration": 0,
+      "text": "restriction. So you can see that it's"
+    },
+    {
+      "start": 186.08,
+      "duration": 0,
+      "text": "restriction. So you can see that it's kind of a trade-off. We're getting"
+    },
+    {
+      "start": 187.67,
+      "duration": 0,
+      "text": "kind of a trade-off. We're getting"
+    },
+    {
+      "start": 187.68,
+      "duration": 0,
+      "text": "kind of a trade-off. We're getting better memory complexity and slightly"
+    },
+    {
+      "start": 190.47,
+      "duration": 0,
+      "text": "better memory complexity and slightly"
+    },
+    {
+      "start": 190.48,
+      "duration": 0,
+      "text": "better memory complexity and slightly worse time complexity because this is no"
+    },
+    {
+      "start": 192.39,
+      "duration": 0,
+      "text": "worse time complexity because this is no"
+    },
+    {
+      "start": 192.4,
+      "duration": 0,
+      "text": "worse time complexity because this is no longer big O. This is the average. So"
+    },
+    {
+      "start": 194.55,
+      "duration": 0,
+      "text": "longer big O. This is the average. So"
+    },
+    {
+      "start": 194.56,
+      "duration": 0,
+      "text": "longer big O. This is the average. So how would we go about implementing this"
+    },
+    {
+      "start": 196.47,
+      "duration": 0,
+      "text": "how would we go about implementing this"
+    },
+    {
+      "start": 196.48,
+      "duration": 0,
+      "text": "how would we go about implementing this kind of more efficient solution? Well,"
+    },
+    {
+      "start": 198.309,
+      "duration": 0,
+      "text": "kind of more efficient solution? Well,"
+    },
+    {
+      "start": 198.319,
+      "duration": 0,
+      "text": "kind of more efficient solution? Well, I'll tell you how. But first, let me"
+    },
+    {
+      "start": 199.91,
+      "duration": 0,
+      "text": "I'll tell you how. But first, let me"
+    },
+    {
+      "start": 199.92000000000002,
+      "duration": 0,
+      "text": "I'll tell you how. But first, let me just tell you a couple problem solving"
+    },
+    {
+      "start": 201.589,
+      "duration": 0,
+      "text": "just tell you a couple problem solving"
+    },
+    {
+      "start": 201.599,
+      "duration": 0,
+      "text": "just tell you a couple problem solving techniques that you can use if you were"
+    },
+    {
+      "start": 203.27,
+      "duration": 0,
+      "text": "techniques that you can use if you were"
+    },
+    {
+      "start": 203.28,
+      "duration": 0,
+      "text": "techniques that you can use if you were stuck on this. First of all, this is a"
+    },
+    {
+      "start": 205.11,
+      "duration": 0,
+      "text": "stuck on this. First of all, this is a"
+    },
+    {
+      "start": 205.12,
+      "duration": 0,
+      "text": "stuck on this. First of all, this is a tree problem clearly. And usually the"
+    },
+    {
+      "start": 207.50900000000001,
+      "duration": 0,
+      "text": "tree problem clearly. And usually the"
+    },
+    {
+      "start": 207.519,
+      "duration": 0,
+      "text": "tree problem clearly. And usually the solution to tree problems is always"
+    },
+    {
+      "start": 209.19,
+      "duration": 0,
+      "text": "solution to tree problems is always"
+    },
+    {
+      "start": 209.2,
+      "duration": 0,
+      "text": "solution to tree problems is always going to be some tree traversal whether"
+    },
+    {
+      "start": 210.949,
+      "duration": 0,
+      "text": "going to be some tree traversal whether"
+    },
+    {
+      "start": 210.959,
+      "duration": 0,
+      "text": "going to be some tree traversal whether it's you know a DFS or a BFS. And of"
+    },
+    {
+      "start": 213.99,
+      "duration": 0,
+      "text": "it's you know a DFS or a BFS. And of"
+    },
+    {
+      "start": 214.0,
+      "duration": 0,
+      "text": "it's you know a DFS or a BFS. And of course these methods can be uh"
+    },
+    {
+      "start": 216.55,
+      "duration": 0,
+      "text": "course these methods can be uh"
+    },
+    {
+      "start": 216.56,
+      "duration": 0,
+      "text": "course these methods can be uh implemented. DFS can be implemented"
+    },
+    {
+      "start": 218.39,
+      "duration": 0,
+      "text": "implemented. DFS can be implemented"
+    },
+    {
+      "start": 218.4,
+      "duration": 0,
+      "text": "implemented. DFS can be implemented recursively and it can also be"
+    },
+    {
+      "start": 220.07,
+      "duration": 0,
+      "text": "recursively and it can also be"
+    },
+    {
+      "start": 220.07999999999998,
+      "duration": 0,
+      "text": "recursively and it can also be implemented iteratively. So that's"
+    },
+    {
+      "start": 222.149,
+      "duration": 0,
+      "text": "implemented iteratively. So that's"
+    },
+    {
+      "start": 222.159,
+      "duration": 0,
+      "text": "implemented iteratively. So that's really your options here. You have to"
+    },
+    {
+      "start": 223.91,
+      "duration": 0,
+      "text": "really your options here. You have to"
+    },
+    {
+      "start": 223.92000000000002,
+      "duration": 0,
+      "text": "really your options here. You have to try to see which kind of solution will"
+    },
+    {
+      "start": 226.22899999999998,
+      "duration": 0,
+      "text": "try to see which kind of solution will"
+    },
+    {
+      "start": 226.239,
+      "duration": 0,
+      "text": "try to see which kind of solution will be somewhat effective on this problem."
+    },
+    {
+      "start": 228.63,
+      "duration": 0,
+      "text": "be somewhat effective on this problem."
+    },
+    {
+      "start": 228.64,
+      "duration": 0,
+      "text": "be somewhat effective on this problem. And if none of these are effective, then"
+    },
+    {
+      "start": 231.43,
+      "duration": 0,
+      "text": "And if none of these are effective, then"
+    },
+    {
+      "start": 231.44,
+      "duration": 0,
+      "text": "And if none of these are effective, then there might be some kind of special"
+    },
+    {
+      "start": 233.43,
+      "duration": 0,
+      "text": "there might be some kind of special"
+    },
+    {
+      "start": 233.44,
+      "duration": 0,
+      "text": "there might be some kind of special algorithm that might, you know, be"
+    },
+    {
+      "start": 235.50900000000001,
+      "duration": 0,
+      "text": "algorithm that might, you know, be"
+    },
+    {
+      "start": 235.519,
+      "duration": 0,
+      "text": "algorithm that might, you know, be needed to solve this problem. Probably"
+    },
+    {
+      "start": 237.27,
+      "duration": 0,
+      "text": "needed to solve this problem. Probably"
+    },
+    {
+      "start": 237.28,
+      "duration": 0,
+      "text": "needed to solve this problem. Probably an algorithm you wouldn't be able to"
+    },
+    {
+      "start": 238.71,
+      "duration": 0,
+      "text": "an algorithm you wouldn't be able to"
+    },
+    {
+      "start": 238.72,
+      "duration": 0,
+      "text": "an algorithm you wouldn't be able to figure out by yourself to be honest. And"
+    },
+    {
+      "start": 240.789,
+      "duration": 0,
+      "text": "figure out by yourself to be honest. And"
+    },
+    {
+      "start": 240.799,
+      "duration": 0,
+      "text": "figure out by yourself to be honest. And in that case, you would need a hint from"
+    },
+    {
+      "start": 242.229,
+      "duration": 0,
+      "text": "in that case, you would need a hint from"
+    },
+    {
+      "start": 242.239,
+      "duration": 0,
+      "text": "in that case, you would need a hint from your interviewer. But the good thing is"
+    },
+    {
+      "start": 243.589,
+      "duration": 0,
+      "text": "your interviewer. But the good thing is"
+    },
+    {
+      "start": 243.599,
+      "duration": 0,
+      "text": "your interviewer. But the good thing is we don't need a special algorithm. We"
+    },
+    {
+      "start": 245.35,
+      "duration": 0,
+      "text": "we don't need a special algorithm. We"
+    },
+    {
+      "start": 245.36,
+      "duration": 0,
+      "text": "we don't need a special algorithm. We can do this with a regular in order"
+    },
+    {
+      "start": 247.91,
+      "duration": 0,
+      "text": "can do this with a regular in order"
+    },
+    {
+      "start": 247.92,
+      "duration": 0,
+      "text": "can do this with a regular in order traversal. But first let's try the"
+    },
+    {
+      "start": 250.149,
+      "duration": 0,
+      "text": "traversal. But first let's try the"
+    },
+    {
+      "start": 250.159,
+      "duration": 0,
+      "text": "traversal. But first let's try the recursive traversal and then understand"
+    },
+    {
+      "start": 252.63,
+      "duration": 0,
+      "text": "recursive traversal and then understand"
+    },
+    {
+      "start": 252.64,
+      "duration": 0,
+      "text": "recursive traversal and then understand why that's not going to work. And then"
+    },
+    {
+      "start": 254.149,
+      "duration": 0,
+      "text": "why that's not going to work. And then"
+    },
+    {
+      "start": 254.159,
+      "duration": 0,
+      "text": "why that's not going to work. And then I'll show you why the iterative"
+    },
+    {
+      "start": 255.67,
+      "duration": 0,
+      "text": "I'll show you why the iterative"
+    },
+    {
+      "start": 255.68,
+      "duration": 0,
+      "text": "I'll show you why the iterative traversal is going to work. So let's say"
+    },
+    {
+      "start": 257.83,
+      "duration": 0,
+      "text": "traversal is going to work. So let's say"
+    },
+    {
+      "start": 257.84,
+      "duration": 0,
+      "text": "traversal is going to work. So let's say we're doing it recursively. We start at"
+    },
+    {
+      "start": 259.509,
+      "duration": 0,
+      "text": "we're doing it recursively. We start at"
+    },
+    {
+      "start": 259.519,
+      "duration": 0,
+      "text": "we're doing it recursively. We start at the root. We try to go left as much as"
+    },
+    {
+      "start": 261.83,
+      "duration": 0,
+      "text": "the root. We try to go left as much as"
+    },
+    {
+      "start": 261.84,
+      "duration": 0,
+      "text": "the root. We try to go left as much as we can because we're trying to do this"
+    },
+    {
+      "start": 263.11,
+      "duration": 0,
+      "text": "we can because we're trying to do this"
+    },
+    {
+      "start": 263.12,
+      "duration": 0,
+      "text": "we can because we're trying to do this in order. So you know we visit here,"
+    },
+    {
+      "start": 265.35,
+      "duration": 0,
+      "text": "in order. So you know we visit here,"
+    },
+    {
+      "start": 265.36,
+      "duration": 0,
+      "text": "in order. So you know we visit here, then we visit here, and then we keep"
+    },
+    {
+      "start": 267.189,
+      "duration": 0,
+      "text": "then we visit here, and then we keep"
+    },
+    {
+      "start": 267.199,
+      "duration": 0,
+      "text": "then we visit here, and then we keep going left until we reach here, which is"
+    },
+    {
+      "start": 269.11,
+      "duration": 0,
+      "text": "going left until we reach here, which is"
+    },
+    {
+      "start": 269.12,
+      "duration": 0,
+      "text": "going left until we reach here, which is null. So then we're going to pop back up"
+    },
+    {
+      "start": 271.67,
+      "duration": 0,
+      "text": "null. So then we're going to pop back up"
+    },
+    {
+      "start": 271.68,
+      "duration": 0,
+      "text": "null. So then we're going to pop back up here and then say okay this is the"
+    },
+    {
+      "start": 273.51,
+      "duration": 0,
+      "text": "here and then say okay this is the"
+    },
+    {
+      "start": 273.52,
+      "duration": 0,
+      "text": "here and then say okay this is the return value. So for the next this is"
+    },
+    {
+      "start": 276.23,
+      "duration": 0,
+      "text": "return value. So for the next this is"
+    },
+    {
+      "start": 276.24,
+      "duration": 0,
+      "text": "return value. So for the next this is what we would return. But how can we do"
+    },
+    {
+      "start": 278.39,
+      "duration": 0,
+      "text": "what we would return. But how can we do"
+    },
+    {
+      "start": 278.4,
+      "duration": 0,
+      "text": "what we would return. But how can we do that if you know we're two functions"
+    },
+    {
+      "start": 280.71,
+      "duration": 0,
+      "text": "that if you know we're two functions"
+    },
+    {
+      "start": 280.72,
+      "duration": 0,
+      "text": "that if you know we're two functions deep? Because we did this recursively."
+    },
+    {
+      "start": 282.87,
+      "duration": 0,
+      "text": "deep? Because we did this recursively."
+    },
+    {
+      "start": 282.88,
+      "duration": 0,
+      "text": "deep? Because we did this recursively. We can't just return from the next"
+    },
+    {
+      "start": 285.43,
+      "duration": 0,
+      "text": "We can't just return from the next"
+    },
+    {
+      "start": 285.44,
+      "duration": 0,
+      "text": "We can't just return from the next function. We'd have to pop back to the"
+    },
+    {
+      "start": 287.749,
+      "duration": 0,
+      "text": "function. We'd have to pop back to the"
+    },
+    {
+      "start": 287.759,
+      "duration": 0,
+      "text": "function. We'd have to pop back to the root which is okay because let's say we"
+    },
+    {
+      "start": 290.55,
+      "duration": 0,
+      "text": "root which is okay because let's say we"
+    },
+    {
+      "start": 290.56,
+      "duration": 0,
+      "text": "root which is okay because let's say we just decide to record these in some kind"
+    },
+    {
+      "start": 292.87,
+      "duration": 0,
+      "text": "just decide to record these in some kind"
+    },
+    {
+      "start": 292.88,
+      "duration": 0,
+      "text": "just decide to record these in some kind of list or some kind of array data"
+    },
+    {
+      "start": 295.11,
+      "duration": 0,
+      "text": "of list or some kind of array data"
+    },
+    {
+      "start": 295.12,
+      "duration": 0,
+      "text": "of list or some kind of array data structure. that would work. But at that"
+    },
+    {
+      "start": 297.909,
+      "duration": 0,
+      "text": "structure. that would work. But at that"
+    },
+    {
+      "start": 297.919,
+      "duration": 0,
+      "text": "structure. that would work. But at that point, you're kind of doing extra work."
+    },
+    {
+      "start": 300.15,
+      "duration": 0,
+      "text": "point, you're kind of doing extra work."
+    },
+    {
+      "start": 300.16,
+      "duration": 0,
+      "text": "point, you're kind of doing extra work. While this is probably feasible, what"
+    },
+    {
+      "start": 302.79,
+      "duration": 0,
+      "text": "While this is probably feasible, what"
+    },
+    {
+      "start": 302.8,
+      "duration": 0,
+      "text": "While this is probably feasible, what we're noticing is we already have these"
+    },
+    {
+      "start": 305.59,
+      "duration": 0,
+      "text": "we're noticing is we already have these"
+    },
+    {
+      "start": 305.6,
+      "duration": 0,
+      "text": "we're noticing is we already have these in memory because we're doing this with"
+    },
+    {
+      "start": 307.59,
+      "duration": 0,
+      "text": "in memory because we're doing this with"
+    },
+    {
+      "start": 307.6,
+      "duration": 0,
+      "text": "in memory because we're doing this with recursion and then we're just adding it"
+    },
+    {
+      "start": 309.27,
+      "duration": 0,
+      "text": "recursion and then we're just adding it"
+    },
+    {
+      "start": 309.28,
+      "duration": 0,
+      "text": "recursion and then we're just adding it to a list. We can maybe just skip the"
+    },
+    {
+      "start": 311.59,
+      "duration": 0,
+      "text": "to a list. We can maybe just skip the"
+    },
+    {
+      "start": 311.6,
+      "duration": 0,
+      "text": "to a list. We can maybe just skip the recursion anyway and just initially add"
+    },
+    {
+      "start": 314.15,
+      "duration": 0,
+      "text": "recursion anyway and just initially add"
+    },
+    {
+      "start": 314.16,
+      "duration": 0,
+      "text": "recursion anyway and just initially add these values to a list. So instead of"
+    },
+    {
+      "start": 316.469,
+      "duration": 0,
+      "text": "these values to a list. So instead of"
+    },
+    {
+      "start": 316.479,
+      "duration": 0,
+      "text": "these values to a list. So instead of even doing this recursively, let's do it"
+    },
+    {
+      "start": 318.39,
+      "duration": 0,
+      "text": "even doing this recursively, let's do it"
+    },
+    {
+      "start": 318.4,
+      "duration": 0,
+      "text": "even doing this recursively, let's do it iteratively and then just start adding"
+    },
+    {
+      "start": 320.31,
+      "duration": 0,
+      "text": "iteratively and then just start adding"
+    },
+    {
+      "start": 320.32,
+      "duration": 0,
+      "text": "iteratively and then just start adding the values to a list or rather a stack"
+    },
+    {
+      "start": 323.99,
+      "duration": 0,
+      "text": "the values to a list or rather a stack"
+    },
+    {
+      "start": 324.0,
+      "duration": 0,
+      "text": "the values to a list or rather a stack which is used for iterative DFS. So this"
+    },
+    {
+      "start": 327.35,
+      "duration": 0,
+      "text": "which is used for iterative DFS. So this"
+    },
+    {
+      "start": 327.36,
+      "duration": 0,
+      "text": "which is used for iterative DFS. So this does satisfy the overall memory"
+    },
+    {
+      "start": 330.71,
+      "duration": 0,
+      "text": "does satisfy the overall memory"
+    },
+    {
+      "start": 330.72,
+      "duration": 0,
+      "text": "does satisfy the overall memory complexity of big O of H because any in"
+    },
+    {
+      "start": 333.909,
+      "duration": 0,
+      "text": "complexity of big O of H because any in"
+    },
+    {
+      "start": 333.919,
+      "duration": 0,
+      "text": "complexity of big O of H because any in order traversal whether it's uh"
+    },
+    {
+      "start": 335.909,
+      "duration": 0,
+      "text": "order traversal whether it's uh"
+    },
+    {
+      "start": 335.919,
+      "duration": 0,
+      "text": "order traversal whether it's uh recursive or iterative is going to have"
+    },
+    {
+      "start": 338.15,
+      "duration": 0,
+      "text": "recursive or iterative is going to have"
+    },
+    {
+      "start": 338.15999999999997,
+      "duration": 0,
+      "text": "recursive or iterative is going to have bigo of H memory. But the thing here is"
+    },
+    {
+      "start": 340.55,
+      "duration": 0,
+      "text": "bigo of H memory. But the thing here is"
+    },
+    {
+      "start": 340.56,
+      "duration": 0,
+      "text": "bigo of H memory. But the thing here is we're not adding every single value to"
+    },
+    {
+      "start": 344.31,
+      "duration": 0,
+      "text": "we're not adding every single value to"
+    },
+    {
+      "start": 344.32,
+      "duration": 0,
+      "text": "we're not adding every single value to the stack. We're only adding up to the"
+    },
+    {
+      "start": 346.79,
+      "duration": 0,
+      "text": "the stack. We're only adding up to the"
+    },
+    {
+      "start": 346.8,
+      "duration": 0,
+      "text": "the stack. We're only adding up to the height. And by the way, if you're not"
+    },
+    {
+      "start": 348.31,
+      "duration": 0,
+      "text": "height. And by the way, if you're not"
+    },
+    {
+      "start": 348.32,
+      "duration": 0,
+      "text": "height. And by the way, if you're not familiar with iterative DFS, I actually"
+    },
+    {
+      "start": 350.71,
+      "duration": 0,
+      "text": "familiar with iterative DFS, I actually"
+    },
+    {
+      "start": 350.72,
+      "duration": 0,
+      "text": "familiar with iterative DFS, I actually did a video on it a few days ago, so I"
+    },
+    {
+      "start": 352.55,
+      "duration": 0,
+      "text": "did a video on it a few days ago, so I"
+    },
+    {
+      "start": 352.56,
+      "duration": 0,
+      "text": "did a video on it a few days ago, so I recommend checking that out if you're"
+    },
+    {
+      "start": 353.749,
+      "duration": 0,
+      "text": "recommend checking that out if you're"
+    },
+    {
+      "start": 353.759,
+      "duration": 0,
+      "text": "recommend checking that out if you're not too familiar with it. But basically,"
+    },
+    {
+      "start": 356.15,
+      "duration": 0,
+      "text": "not too familiar with it. But basically,"
+    },
+    {
+      "start": 356.15999999999997,
+      "duration": 0,
+      "text": "not too familiar with it. But basically, this is how it's going to work. We're"
+    },
+    {
+      "start": 357.51,
+      "duration": 0,
+      "text": "this is how it's going to work. We're"
+    },
+    {
+      "start": 357.52,
+      "duration": 0,
+      "text": "this is how it's going to work. We're going to add these two values to our"
+    },
+    {
+      "start": 359.67,
+      "duration": 0,
+      "text": "going to add these two values to our"
+    },
+    {
+      "start": 359.68,
+      "duration": 0,
+      "text": "going to add these two values to our stack. Basically, we're adding as many"
+    },
+    {
+      "start": 361.51,
+      "duration": 0,
+      "text": "stack. Basically, we're adding as many"
+    },
+    {
+      "start": 361.52,
+      "duration": 0,
+      "text": "stack. Basically, we're adding as many values as we can. So, let's say our"
+    },
+    {
+      "start": 363.59,
+      "duration": 0,
+      "text": "values as we can. So, let's say our"
+    },
+    {
+      "start": 363.6,
+      "duration": 0,
+      "text": "values as we can. So, let's say our stack looks something like this. And"
+    },
+    {
+      "start": 365.43,
+      "duration": 0,
+      "text": "stack looks something like this. And"
+    },
+    {
+      "start": 365.44,
+      "duration": 0,
+      "text": "stack looks something like this. And then, if we called the next function, we"
+    },
+    {
+      "start": 367.83,
+      "duration": 0,
+      "text": "then, if we called the next function, we"
+    },
+    {
+      "start": 367.84,
+      "duration": 0,
+      "text": "then, if we called the next function, we would just go ahead and pop the value"
+    },
+    {
+      "start": 369.27,
+      "duration": 0,
+      "text": "would just go ahead and pop the value"
+    },
+    {
+      "start": 369.28,
+      "duration": 0,
+      "text": "would just go ahead and pop the value and then return the three. But what's"
+    },
+    {
+      "start": 371.029,
+      "duration": 0,
+      "text": "and then return the three. But what's"
+    },
+    {
+      "start": 371.039,
+      "duration": 0,
+      "text": "and then return the three. But what's going to happen after we pop that three"
+    },
+    {
+      "start": 373.189,
+      "duration": 0,
+      "text": "going to happen after we pop that three"
+    },
+    {
+      "start": 373.199,
+      "duration": 0,
+      "text": "going to happen after we pop that three value? Should we do anything different"
+    },
+    {
+      "start": 375.11,
+      "duration": 0,
+      "text": "value? Should we do anything different"
+    },
+    {
+      "start": 375.12,
+      "duration": 0,
+      "text": "value? Should we do anything different in that case? Because what if we"
+    },
+    {
+      "start": 377.27,
+      "duration": 0,
+      "text": "in that case? Because what if we"
+    },
+    {
+      "start": 377.28,
+      "duration": 0,
+      "text": "in that case? Because what if we actually had a right child of this"
+    },
+    {
+      "start": 379.67,
+      "duration": 0,
+      "text": "actually had a right child of this"
+    },
+    {
+      "start": 379.68,
+      "duration": 0,
+      "text": "actually had a right child of this three? We know for sure it doesn't have"
+    },
+    {
+      "start": 381.83,
+      "duration": 0,
+      "text": "three? We know for sure it doesn't have"
+    },
+    {
+      "start": 381.84,
+      "duration": 0,
+      "text": "three? We know for sure it doesn't have any left children because if we if they"
+    },
+    {
+      "start": 384.469,
+      "duration": 0,
+      "text": "any left children because if we if they"
+    },
+    {
+      "start": 384.479,
+      "duration": 0,
+      "text": "any left children because if we if they did, we would have either popped them"
+    },
+    {
+      "start": 386.15,
+      "duration": 0,
+      "text": "did, we would have either popped them"
+    },
+    {
+      "start": 386.16,
+      "duration": 0,
+      "text": "did, we would have either popped them already or they would be on the stack"
+    },
+    {
+      "start": 388.309,
+      "duration": 0,
+      "text": "already or they would be on the stack"
+    },
+    {
+      "start": 388.319,
+      "duration": 0,
+      "text": "already or they would be on the stack right now. So three doesn't have any"
+    },
+    {
+      "start": 390.309,
+      "duration": 0,
+      "text": "right now. So three doesn't have any"
+    },
+    {
+      "start": 390.319,
+      "duration": 0,
+      "text": "right now. So three doesn't have any left children, but it could have some"
+    },
+    {
+      "start": 391.83,
+      "duration": 0,
+      "text": "left children, but it could have some"
+    },
+    {
+      "start": 391.84,
+      "duration": 0,
+      "text": "left children, but it could have some right children. So what we're going to"
+    },
+    {
+      "start": 393.43,
+      "duration": 0,
+      "text": "right children. So what we're going to"
+    },
+    {
+      "start": 393.44,
+      "duration": 0,
+      "text": "right children. So what we're going to do after we pop that is check, does it"
+    },
+    {
+      "start": 395.749,
+      "duration": 0,
+      "text": "do after we pop that is check, does it"
+    },
+    {
+      "start": 395.759,
+      "duration": 0,
+      "text": "do after we pop that is check, does it have a right child? It doesn't in this"
+    },
+    {
+      "start": 397.83,
+      "duration": 0,
+      "text": "have a right child? It doesn't in this"
+    },
+    {
+      "start": 397.84000000000003,
+      "duration": 0,
+      "text": "have a right child? It doesn't in this case, but if it did have a right child,"
+    },
+    {
+      "start": 399.83,
+      "duration": 0,
+      "text": "case, but if it did have a right child,"
+    },
+    {
+      "start": 399.84000000000003,
+      "duration": 0,
+      "text": "case, but if it did have a right child, we would take that right child, add it"
+    },
+    {
+      "start": 402.30899999999997,
+      "duration": 0,
+      "text": "we would take that right child, add it"
+    },
+    {
+      "start": 402.319,
+      "duration": 0,
+      "text": "we would take that right child, add it to the stack, and then basically do what"
+    },
+    {
+      "start": 404.95,
+      "duration": 0,
+      "text": "to the stack, and then basically do what"
+    },
+    {
+      "start": 404.96,
+      "duration": 0,
+      "text": "to the stack, and then basically do what we did when we originally started at the"
+    },
+    {
+      "start": 407.029,
+      "duration": 0,
+      "text": "we did when we originally started at the"
+    },
+    {
+      "start": 407.039,
+      "duration": 0,
+      "text": "we did when we originally started at the seven. From that node, just go as far"
+    },
+    {
+      "start": 409.67,
+      "duration": 0,
+      "text": "seven. From that node, just go as far"
+    },
+    {
+      "start": 409.68,
+      "duration": 0,
+      "text": "seven. From that node, just go as far left as we can, adding each of the nodes"
+    },
+    {
+      "start": 412.79,
+      "duration": 0,
+      "text": "left as we can, adding each of the nodes"
+    },
+    {
+      "start": 412.8,
+      "duration": 0,
+      "text": "left as we can, adding each of the nodes to the stack. That's how in order"
+    },
+    {
+      "start": 414.95,
+      "duration": 0,
+      "text": "to the stack. That's how in order"
+    },
+    {
+      "start": 414.96,
+      "duration": 0,
+      "text": "to the stack. That's how in order iterative DFS works. In this case, we"
+    },
+    {
+      "start": 417.189,
+      "duration": 0,
+      "text": "iterative DFS works. In this case, we"
+    },
+    {
+      "start": 417.199,
+      "duration": 0,
+      "text": "iterative DFS works. In this case, we don't though. By the way, what if we"
+    },
+    {
+      "start": 419.189,
+      "duration": 0,
+      "text": "don't though. By the way, what if we"
+    },
+    {
+      "start": 419.199,
+      "duration": 0,
+      "text": "don't though. By the way, what if we called our has next right now? Would we"
+    },
+    {
+      "start": 421.189,
+      "duration": 0,
+      "text": "called our has next right now? Would we"
+    },
+    {
+      "start": 421.199,
+      "duration": 0,
+      "text": "called our has next right now? Would we return true or false? Well, since our"
+    },
+    {
+      "start": 423.35,
+      "duration": 0,
+      "text": "return true or false? Well, since our"
+    },
+    {
+      "start": 423.36,
+      "duration": 0,
+      "text": "return true or false? Well, since our stack is non-MP, we know for sure that"
+    },
+    {
+      "start": 425.67,
+      "duration": 0,
+      "text": "stack is non-MP, we know for sure that"
+    },
+    {
+      "start": 425.68,
+      "duration": 0,
+      "text": "stack is non-MP, we know for sure that we do have some nodes left. But is that"
+    },
+    {
+      "start": 428.469,
+      "duration": 0,
+      "text": "we do have some nodes left. But is that"
+    },
+    {
+      "start": 428.479,
+      "duration": 0,
+      "text": "we do have some nodes left. But is that the only criteria? We'll have to revisit"
+    },
+    {
+      "start": 431.27,
+      "duration": 0,
+      "text": "the only criteria? We'll have to revisit"
+    },
+    {
+      "start": 431.28,
+      "duration": 0,
+      "text": "the only criteria? We'll have to revisit to confirm that we can just check if our"
+    },
+    {
+      "start": 433.43,
+      "duration": 0,
+      "text": "to confirm that we can just check if our"
+    },
+    {
+      "start": 433.44,
+      "duration": 0,
+      "text": "to confirm that we can just check if our stack is non-MP to return true for the"
+    },
+    {
+      "start": 436.07,
+      "duration": 0,
+      "text": "stack is non-MP to return true for the"
+    },
+    {
+      "start": 436.08,
+      "duration": 0,
+      "text": "stack is non-MP to return true for the has next. We're not 100% sure about that"
+    },
+    {
+      "start": 438.23,
+      "duration": 0,
+      "text": "has next. We're not 100% sure about that"
+    },
+    {
+      "start": 438.24,
+      "duration": 0,
+      "text": "has next. We're not 100% sure about that yet. So, we'll have to revisit. So now,"
+    },
+    {
+      "start": 440.23,
+      "duration": 0,
+      "text": "yet. So, we'll have to revisit. So now,"
+    },
+    {
+      "start": 440.24,
+      "duration": 0,
+      "text": "yet. So, we'll have to revisit. So now, if we call next again, we're just going"
+    },
+    {
+      "start": 441.83,
+      "duration": 0,
+      "text": "if we call next again, we're just going"
+    },
+    {
+      "start": 441.84,
+      "duration": 0,
+      "text": "if we call next again, we're just going to pop seven. And similarly, from seven,"
+    },
+    {
+      "start": 444.79,
+      "duration": 0,
+      "text": "to pop seven. And similarly, from seven,"
+    },
+    {
+      "start": 444.8,
+      "duration": 0,
+      "text": "to pop seven. And similarly, from seven, now we're going to go to the right"
+    },
+    {
+      "start": 446.39,
+      "duration": 0,
+      "text": "now we're going to go to the right"
+    },
+    {
+      "start": 446.4,
+      "duration": 0,
+      "text": "now we're going to go to the right child. In this case, it does have a"
+    },
+    {
+      "start": 447.99,
+      "duration": 0,
+      "text": "child. In this case, it does have a"
+    },
+    {
+      "start": 448.0,
+      "duration": 0,
+      "text": "child. In this case, it does have a right child, 15. So, we add 15 to the"
+    },
+    {
+      "start": 451.43,
+      "duration": 0,
+      "text": "right child, 15. So, we add 15 to the"
+    },
+    {
+      "start": 451.44,
+      "duration": 0,
+      "text": "right child, 15. So, we add 15 to the stack. And then we go as far left as we"
+    },
+    {
+      "start": 454.07,
+      "duration": 0,
+      "text": "stack. And then we go as far left as we"
+    },
+    {
+      "start": 454.08,
+      "duration": 0,
+      "text": "stack. And then we go as far left as we can. So we go to the nine, add nine to"
+    },
+    {
+      "start": 456.469,
+      "duration": 0,
+      "text": "can. So we go to the nine, add nine to"
+    },
+    {
+      "start": 456.479,
+      "duration": 0,
+      "text": "can. So we go to the nine, add nine to the stack. We go to the left child of"
+    },
+    {
+      "start": 458.469,
+      "duration": 0,
+      "text": "the stack. We go to the left child of"
+    },
+    {
+      "start": 458.479,
+      "duration": 0,
+      "text": "the stack. We go to the left child of nine, but it doesn't have one. So then"
+    },
+    {
+      "start": 460.39,
+      "duration": 0,
+      "text": "nine, but it doesn't have one. So then"
+    },
+    {
+      "start": 460.4,
+      "duration": 0,
+      "text": "nine, but it doesn't have one. So then we know we can stop. So notice how we"
+    },
+    {
+      "start": 463.35,
+      "duration": 0,
+      "text": "we know we can stop. So notice how we"
+    },
+    {
+      "start": 463.36,
+      "duration": 0,
+      "text": "we know we can stop. So notice how we still have a 20 left. It hasn't yet been"
+    },
+    {
+      "start": 465.99,
+      "duration": 0,
+      "text": "still have a 20 left. It hasn't yet been"
+    },
+    {
+      "start": 466.0,
+      "duration": 0,
+      "text": "still have a 20 left. It hasn't yet been added to the stack, and it won't be"
+    },
+    {
+      "start": 467.909,
+      "duration": 0,
+      "text": "added to the stack, and it won't be"
+    },
+    {
+      "start": 467.919,
+      "duration": 0,
+      "text": "added to the stack, and it won't be added to the stack until we have popped"
+    },
+    {
+      "start": 470.71,
+      "duration": 0,
+      "text": "added to the stack until we have popped"
+    },
+    {
+      "start": 470.72,
+      "duration": 0,
+      "text": "added to the stack until we have popped these values. That is to ensure first of"
+    },
+    {
+      "start": 473.51,
+      "duration": 0,
+      "text": "these values. That is to ensure first of"
+    },
+    {
+      "start": 473.52,
+      "duration": 0,
+      "text": "these values. That is to ensure first of all, that's just how iterative DFS works"
+    },
+    {
+      "start": 475.51,
+      "duration": 0,
+      "text": "all, that's just how iterative DFS works"
+    },
+    {
+      "start": 475.52,
+      "duration": 0,
+      "text": "all, that's just how iterative DFS works in general. But that is also to ensure"
+    },
+    {
+      "start": 477.83,
+      "duration": 0,
+      "text": "in general. But that is also to ensure"
+    },
+    {
+      "start": 477.84000000000003,
+      "duration": 0,
+      "text": "in general. But that is also to ensure that we stay within the O of H height"
+    },
+    {
+      "start": 480.39,
+      "duration": 0,
+      "text": "that we stay within the O of H height"
+    },
+    {
+      "start": 480.4,
+      "duration": 0,
+      "text": "that we stay within the O of H height the memory limit. So now literally the"
+    },
+    {
+      "start": 482.71,
+      "duration": 0,
+      "text": "the memory limit. So now literally the"
+    },
+    {
+      "start": 482.72,
+      "duration": 0,
+      "text": "the memory limit. So now literally the only thing we can do is either call has"
+    },
+    {
+      "start": 484.23,
+      "duration": 0,
+      "text": "only thing we can do is either call has"
+    },
+    {
+      "start": 484.24,
+      "duration": 0,
+      "text": "only thing we can do is either call has next which is going to return true"
+    },
+    {
+      "start": 485.51,
+      "duration": 0,
+      "text": "next which is going to return true"
+    },
+    {
+      "start": 485.52,
+      "duration": 0,
+      "text": "next which is going to return true because we know for sure we have some"
+    },
+    {
+      "start": 487.27,
+      "duration": 0,
+      "text": "because we know for sure we have some"
+    },
+    {
+      "start": 487.28,
+      "duration": 0,
+      "text": "because we know for sure we have some values left on our stack. Uh and we can"
+    },
+    {
+      "start": 489.83,
+      "duration": 0,
+      "text": "values left on our stack. Uh and we can"
+    },
+    {
+      "start": 489.84,
+      "duration": 0,
+      "text": "values left on our stack. Uh and we can also call next a couple times. So we're"
+    },
+    {
+      "start": 491.83,
+      "duration": 0,
+      "text": "also call next a couple times. So we're"
+    },
+    {
+      "start": 491.84,
+      "duration": 0,
+      "text": "also call next a couple times. So we're going to pop this nine. It doesn't have"
+    },
+    {
+      "start": 493.51,
+      "duration": 0,
+      "text": "going to pop this nine. It doesn't have"
+    },
+    {
+      "start": 493.52,
+      "duration": 0,
+      "text": "going to pop this nine. It doesn't have any right children so we don't do"
+    },
+    {
+      "start": 495.43,
+      "duration": 0,
+      "text": "any right children so we don't do"
+    },
+    {
+      "start": 495.44,
+      "duration": 0,
+      "text": "any right children so we don't do anything with it. Uh we can also pop"
+    },
+    {
+      "start": 497.589,
+      "duration": 0,
+      "text": "anything with it. Uh we can also pop"
+    },
+    {
+      "start": 497.599,
+      "duration": 0,
+      "text": "anything with it. Uh we can also pop this 15. It does have a right child in"
+    },
+    {
+      "start": 500.55,
+      "duration": 0,
+      "text": "this 15. It does have a right child in"
+    },
+    {
+      "start": 500.56,
+      "duration": 0,
+      "text": "this 15. It does have a right child in this case. So now we're going to go"
+    },
+    {
+      "start": 502.309,
+      "duration": 0,
+      "text": "this case. So now we're going to go"
+    },
+    {
+      "start": 502.319,
+      "duration": 0,
+      "text": "this case. So now we're going to go ahead and add 20 to the stack. And then"
+    },
+    {
+      "start": 506.309,
+      "duration": 0,
+      "text": "ahead and add 20 to the stack. And then"
+    },
+    {
+      "start": 506.319,
+      "duration": 0,
+      "text": "ahead and add 20 to the stack. And then from 20, we're going to try to go as far"
+    },
+    {
+      "start": 508.15,
+      "duration": 0,
+      "text": "from 20, we're going to try to go as far"
+    },
+    {
+      "start": 508.16,
+      "duration": 0,
+      "text": "from 20, we're going to try to go as far left as we can, but it doesn't have any"
+    },
+    {
+      "start": 510.95,
+      "duration": 0,
+      "text": "left as we can, but it doesn't have any"
+    },
+    {
+      "start": 510.96,
+      "duration": 0,
+      "text": "left as we can, but it doesn't have any left children. So at this point, we've"
+    },
+    {
+      "start": 512.87,
+      "duration": 0,
+      "text": "left children. So at this point, we've"
+    },
+    {
+      "start": 512.88,
+      "duration": 0,
+      "text": "left children. So at this point, we've pretty much solved the problem, right?"
+    },
+    {
+      "start": 514.389,
+      "duration": 0,
+      "text": "pretty much solved the problem, right?"
+    },
+    {
+      "start": 514.399,
+      "duration": 0,
+      "text": "pretty much solved the problem, right? If we're going to call next again, we're"
+    },
+    {
+      "start": 515.75,
+      "duration": 0,
+      "text": "If we're going to call next again, we're"
+    },
+    {
+      "start": 515.76,
+      "duration": 0,
+      "text": "If we're going to call next again, we're just going to pop the 20. Then we'd"
+    },
+    {
+      "start": 517.909,
+      "duration": 0,
+      "text": "just going to pop the 20. Then we'd"
+    },
+    {
+      "start": 517.919,
+      "duration": 0,
+      "text": "just going to pop the 20. Then we'd look, does the 20 have any right"
+    },
+    {
+      "start": 519.19,
+      "duration": 0,
+      "text": "look, does the 20 have any right"
+    },
+    {
+      "start": 519.2,
+      "duration": 0,
+      "text": "look, does the 20 have any right children? No, it doesn't. So at that"
+    },
+    {
+      "start": 520.7090000000001,
+      "duration": 0,
+      "text": "children? No, it doesn't. So at that"
+    },
+    {
+      "start": 520.719,
+      "duration": 0,
+      "text": "children? No, it doesn't. So at that point, the stack would be empty. And"
+    },
+    {
+      "start": 522.23,
+      "duration": 0,
+      "text": "point, the stack would be empty. And"
+    },
+    {
+      "start": 522.24,
+      "duration": 0,
+      "text": "point, the stack would be empty. And we're pretty much done. So the question"
+    },
+    {
+      "start": 524.55,
+      "duration": 0,
+      "text": "we're pretty much done. So the question"
+    },
+    {
+      "start": 524.56,
+      "duration": 0,
+      "text": "we're pretty much done. So the question we had left was how are we going to"
+    },
+    {
+      "start": 526.55,
+      "duration": 0,
+      "text": "we had left was how are we going to"
+    },
+    {
+      "start": 526.56,
+      "duration": 0,
+      "text": "we had left was how are we going to implement this has next? Can we just"
+    },
+    {
+      "start": 528.55,
+      "duration": 0,
+      "text": "implement this has next? Can we just"
+    },
+    {
+      "start": 528.56,
+      "duration": 0,
+      "text": "implement this has next? Can we just check if the stack is non-MP to return"
+    },
+    {
+      "start": 530.71,
+      "duration": 0,
+      "text": "check if the stack is non-MP to return"
+    },
+    {
+      "start": 530.72,
+      "duration": 0,
+      "text": "check if the stack is non-MP to return true? Yes, we can. Because notice how"
+    },
+    {
+      "start": 533.829,
+      "duration": 0,
+      "text": "true? Yes, we can. Because notice how"
+    },
+    {
+      "start": 533.8389999999999,
+      "duration": 0,
+      "text": "true? Yes, we can. Because notice how before we return any of the values, we"
+    },
+    {
+      "start": 536.87,
+      "duration": 0,
+      "text": "before we return any of the values, we"
+    },
+    {
+      "start": 536.88,
+      "duration": 0,
+      "text": "before we return any of the values, we have to add them to the stack. Even if"
+    },
+    {
+      "start": 539.19,
+      "duration": 0,
+      "text": "have to add them to the stack. Even if"
+    },
+    {
+      "start": 539.2,
+      "duration": 0,
+      "text": "have to add them to the stack. Even if we just had a node with a single value,"
+    },
+    {
+      "start": 542.63,
+      "duration": 0,
+      "text": "we just had a node with a single value,"
+    },
+    {
+      "start": 542.64,
+      "duration": 0,
+      "text": "we just had a node with a single value, we'd have to add it to the stack before"
+    },
+    {
+      "start": 545.43,
+      "duration": 0,
+      "text": "we'd have to add it to the stack before"
+    },
+    {
+      "start": 545.44,
+      "duration": 0,
+      "text": "we'd have to add it to the stack before we uh returned it. You know, suppose we"
+    },
+    {
+      "start": 547.91,
+      "duration": 0,
+      "text": "we uh returned it. You know, suppose we"
+    },
+    {
+      "start": 547.92,
+      "duration": 0,
+      "text": "we uh returned it. You know, suppose we had a tree like this, we'd add all of"
+    },
+    {
+      "start": 550.15,
+      "duration": 0,
+      "text": "had a tree like this, we'd add all of"
+    },
+    {
+      "start": 550.16,
+      "duration": 0,
+      "text": "had a tree like this, we'd add all of these to the stack and then as we call"
+    },
+    {
+      "start": 552.79,
+      "duration": 0,
+      "text": "these to the stack and then as we call"
+    },
+    {
+      "start": 552.8,
+      "duration": 0,
+      "text": "these to the stack and then as we call the next, we'd pop them one by one until"
+    },
+    {
+      "start": 556.07,
+      "duration": 0,
+      "text": "the next, we'd pop them one by one until"
+    },
+    {
+      "start": 556.08,
+      "duration": 0,
+      "text": "the next, we'd pop them one by one until the stack is empty. And that's how you"
+    },
+    {
+      "start": 557.829,
+      "duration": 0,
+      "text": "the stack is empty. And that's how you"
+    },
+    {
+      "start": 557.8389999999999,
+      "duration": 0,
+      "text": "the stack is empty. And that's how you know that we're done. Now, what if uh"
+    },
+    {
+      "start": 560.23,
+      "duration": 0,
+      "text": "know that we're done. Now, what if uh"
+    },
+    {
+      "start": 560.24,
+      "duration": 0,
+      "text": "know that we're done. Now, what if uh the tree had some more nodes like this?"
+    },
+    {
+      "start": 563.269,
+      "duration": 0,
+      "text": "the tree had some more nodes like this?"
+    },
+    {
+      "start": 563.279,
+      "duration": 0,
+      "text": "the tree had some more nodes like this? Well, in that case, we do the same"
+    },
+    {
+      "start": 564.87,
+      "duration": 0,
+      "text": "Well, in that case, we do the same"
+    },
+    {
+      "start": 564.88,
+      "duration": 0,
+      "text": "Well, in that case, we do the same thing. Pop until we can't pop anymore."
+    },
+    {
+      "start": 567.11,
+      "duration": 0,
+      "text": "thing. Pop until we can't pop anymore."
+    },
+    {
+      "start": 567.12,
+      "duration": 0,
+      "text": "thing. Pop until we can't pop anymore. But as soon as we popped this one, our"
+    },
+    {
+      "start": 569.11,
+      "duration": 0,
+      "text": "But as soon as we popped this one, our"
+    },
+    {
+      "start": 569.12,
+      "duration": 0,
+      "text": "But as soon as we popped this one, our stack would become empty. But then as"
+    },
+    {
+      "start": 571.269,
+      "duration": 0,
+      "text": "stack would become empty. But then as"
+    },
+    {
+      "start": 571.279,
+      "duration": 0,
+      "text": "stack would become empty. But then as soon as that happened, we would end up"
+    },
+    {
+      "start": 573.19,
+      "duration": 0,
+      "text": "soon as that happened, we would end up"
+    },
+    {
+      "start": 573.2,
+      "duration": 0,
+      "text": "soon as that happened, we would end up adding these values. Well, not both of"
+    },
+    {
+      "start": 575.67,
+      "duration": 0,
+      "text": "adding these values. Well, not both of"
+    },
+    {
+      "start": 575.68,
+      "duration": 0,
+      "text": "adding these values. Well, not both of them. I think we just add this one to"
+    },
+    {
+      "start": 577.19,
+      "duration": 0,
+      "text": "them. I think we just add this one to"
+    },
+    {
+      "start": 577.2,
+      "duration": 0,
+      "text": "them. I think we just add this one to the stack. So, our stack would still be"
+    },
+    {
+      "start": 579.11,
+      "duration": 0,
+      "text": "the stack. So, our stack would still be"
+    },
+    {
+      "start": 579.12,
+      "duration": 0,
+      "text": "the stack. So, our stack would still be non-MP. And then we'd pop that and then"
+    },
+    {
+      "start": 581.19,
+      "duration": 0,
+      "text": "non-MP. And then we'd pop that and then"
+    },
+    {
+      "start": 581.2,
+      "duration": 0,
+      "text": "non-MP. And then we'd pop that and then add this one to the stack. So, as long"
+    },
+    {
+      "start": 583.509,
+      "duration": 0,
+      "text": "add this one to the stack. So, as long"
+    },
+    {
+      "start": 583.519,
+      "duration": 0,
+      "text": "add this one to the stack. So, as long as our stack is non-MP, we still have"
+    },
+    {
+      "start": 585.59,
+      "duration": 0,
+      "text": "as our stack is non-MP, we still have"
+    },
+    {
+      "start": 585.6,
+      "duration": 0,
+      "text": "as our stack is non-MP, we still have some nodes that we need to traverse."
+    },
+    {
+      "start": 587.59,
+      "duration": 0,
+      "text": "some nodes that we need to traverse."
+    },
+    {
+      "start": 587.6,
+      "duration": 0,
+      "text": "some nodes that we need to traverse. Okay. So now let's code it up. And so"
+    },
+    {
+      "start": 589.829,
+      "duration": 0,
+      "text": "Okay. So now let's code it up. And so"
+    },
+    {
+      "start": 589.8389999999999,
+      "duration": 0,
+      "text": "Okay. So now let's code it up. And so the way I'm going to call our"
+    },
+    {
+      "start": 591.59,
+      "duration": 0,
+      "text": "the way I'm going to call our"
+    },
+    {
+      "start": 591.6,
+      "duration": 0,
+      "text": "the way I'm going to call our initializer, our constructor is"
+    },
+    {
+      "start": 593.99,
+      "duration": 0,
+      "text": "initializer, our constructor is"
+    },
+    {
+      "start": 594.0,
+      "duration": 0,
+      "text": "initializer, our constructor is basically by initializing the stack. And"
+    },
+    {
+      "start": 596.87,
+      "duration": 0,
+      "text": "basically by initializing the stack. And"
+    },
+    {
+      "start": 596.88,
+      "duration": 0,
+      "text": "basically by initializing the stack. And since we're going to have to remember"
+    },
+    {
+      "start": 599.43,
+      "duration": 0,
+      "text": "since we're going to have to remember"
+    },
+    {
+      "start": 599.44,
+      "duration": 0,
+      "text": "since we're going to have to remember the state of the stack uh in between"
+    },
+    {
+      "start": 602.47,
+      "duration": 0,
+      "text": "the state of the stack uh in between"
+    },
+    {
+      "start": 602.48,
+      "duration": 0,
+      "text": "the state of the stack uh in between next calls, we should make the stack a"
+    },
+    {
+      "start": 605.19,
+      "duration": 0,
+      "text": "next calls, we should make the stack a"
+    },
+    {
+      "start": 605.2,
+      "duration": 0,
+      "text": "next calls, we should make the stack a class variable. It should be a part of"
+    },
+    {
+      "start": 608.55,
+      "duration": 0,
+      "text": "class variable. It should be a part of"
+    },
+    {
+      "start": 608.56,
+      "duration": 0,
+      "text": "class variable. It should be a part of the object. And we should also"
+    },
+    {
+      "start": 610.63,
+      "duration": 0,
+      "text": "the object. And we should also"
+    },
+    {
+      "start": 610.64,
+      "duration": 0,
+      "text": "the object. And we should also initialize the stack in the constructor"
+    },
+    {
+      "start": 612.949,
+      "duration": 0,
+      "text": "initialize the stack in the constructor"
+    },
+    {
+      "start": 612.959,
+      "duration": 0,
+      "text": "initialize the stack in the constructor because we could be given a non-mpy tree"
+    },
+    {
+      "start": 615.829,
+      "duration": 0,
+      "text": "because we could be given a non-mpy tree"
+    },
+    {
+      "start": 615.839,
+      "duration": 0,
+      "text": "because we could be given a non-mpy tree as a parameter in the constructor. And"
+    },
+    {
+      "start": 618.069,
+      "duration": 0,
+      "text": "as a parameter in the constructor. And"
+    },
+    {
+      "start": 618.079,
+      "duration": 0,
+      "text": "as a parameter in the constructor. And if we don't initialize our stack, then"
+    },
+    {
+      "start": 620.47,
+      "duration": 0,
+      "text": "if we don't initialize our stack, then"
+    },
+    {
+      "start": 620.48,
+      "duration": 0,
+      "text": "if we don't initialize our stack, then if we call has next, it's going to"
+    },
+    {
+      "start": 622.389,
+      "duration": 0,
+      "text": "if we call has next, it's going to"
+    },
+    {
+      "start": 622.399,
+      "duration": 0,
+      "text": "if we call has next, it's going to return false even though we do have some"
+    },
+    {
+      "start": 624.63,
+      "duration": 0,
+      "text": "return false even though we do have some"
+    },
+    {
+      "start": 624.64,
+      "duration": 0,
+      "text": "return false even though we do have some nodes left. So uh let's initialize our"
+    },
+    {
+      "start": 628.31,
+      "duration": 0,
+      "text": "nodes left. So uh let's initialize our"
+    },
+    {
+      "start": 628.32,
+      "duration": 0,
+      "text": "nodes left. So uh let's initialize our uh stack. And we're going to do it very"
+    },
+    {
+      "start": 630.389,
+      "duration": 0,
+      "text": "uh stack. And we're going to do it very"
+    },
+    {
+      "start": 630.399,
+      "duration": 0,
+      "text": "uh stack. And we're going to do it very easily. While the root is not null,"
+    },
+    {
+      "start": 633.59,
+      "duration": 0,
+      "text": "easily. While the root is not null,"
+    },
+    {
+      "start": 633.6,
+      "duration": 0,
+      "text": "easily. While the root is not null, we're going to add that node to the"
+    },
+    {
+      "start": 637.269,
+      "duration": 0,
+      "text": "we're going to add that node to the"
+    },
+    {
+      "start": 637.279,
+      "duration": 0,
+      "text": "we're going to add that node to the stack and then just update the pointer"
+    },
+    {
+      "start": 639.59,
+      "duration": 0,
+      "text": "stack and then just update the pointer"
+    },
+    {
+      "start": 639.6,
+      "duration": 0,
+      "text": "stack and then just update the pointer that root is pointing at and just set it"
+    },
+    {
+      "start": 641.509,
+      "duration": 0,
+      "text": "that root is pointing at and just set it"
+    },
+    {
+      "start": 641.519,
+      "duration": 0,
+      "text": "that root is pointing at and just set it to be root."
+    },
+    {
+      "start": 643.43,
+      "duration": 0,
+      "text": "to be root."
+    },
+    {
+      "start": 643.44,
+      "duration": 0,
+      "text": "to be root. Maybe to make this more clear, I could"
+    },
+    {
+      "start": 645.11,
+      "duration": 0,
+      "text": "Maybe to make this more clear, I could"
+    },
+    {
+      "start": 645.12,
+      "duration": 0,
+      "text": "Maybe to make this more clear, I could have used like a cur variable. I could"
+    },
+    {
+      "start": 647.11,
+      "duration": 0,
+      "text": "have used like a cur variable. I could"
+    },
+    {
+      "start": 647.12,
+      "duration": 0,
+      "text": "have used like a cur variable. I could have said cur is equal to root and then"
+    },
+    {
+      "start": 649.75,
+      "duration": 0,
+      "text": "have said cur is equal to root and then"
+    },
+    {
+      "start": 649.76,
+      "duration": 0,
+      "text": "have said cur is equal to root and then have updated that cur variable, but I"
+    },
+    {
+      "start": 651.829,
+      "duration": 0,
+      "text": "have updated that cur variable, but I"
+    },
+    {
+      "start": 651.8389999999999,
+      "duration": 0,
+      "text": "have updated that cur variable, but I guess it just saves one line of code."
+    },
+    {
+      "start": 653.75,
+      "duration": 0,
+      "text": "guess it just saves one line of code."
+    },
+    {
+      "start": 653.76,
+      "duration": 0,
+      "text": "guess it just saves one line of code. So, as long as it's not too confusing to"
+    },
+    {
+      "start": 655.35,
+      "duration": 0,
+      "text": "So, as long as it's not too confusing to"
+    },
+    {
+      "start": 655.36,
+      "duration": 0,
+      "text": "So, as long as it's not too confusing to you, I think this is fine to do. It's"
+    },
+    {
+      "start": 657.19,
+      "duration": 0,
+      "text": "you, I think this is fine to do. It's"
+    },
+    {
+      "start": 657.2,
+      "duration": 0,
+      "text": "you, I think this is fine to do. It's not like we're actually modifying the"
+    },
+    {
+      "start": 658.71,
+      "duration": 0,
+      "text": "not like we're actually modifying the"
+    },
+    {
+      "start": 658.72,
+      "duration": 0,
+      "text": "not like we're actually modifying the tree or anything. Now for the has next"
+    },
+    {
+      "start": 661.43,
+      "duration": 0,
+      "text": "tree or anything. Now for the has next"
+    },
+    {
+      "start": 661.44,
+      "duration": 0,
+      "text": "tree or anything. Now for the has next function which we know is pretty easy."
+    },
+    {
+      "start": 664.23,
+      "duration": 0,
+      "text": "function which we know is pretty easy."
+    },
+    {
+      "start": 664.24,
+      "duration": 0,
+      "text": "function which we know is pretty easy. As long as the stack is non-mpy then we"
+    },
+    {
+      "start": 668.069,
+      "duration": 0,
+      "text": "As long as the stack is non-mpy then we"
+    },
+    {
+      "start": 668.079,
+      "duration": 0,
+      "text": "As long as the stack is non-mpy then we can return true. If it's empty we can"
+    },
+    {
+      "start": 670.389,
+      "duration": 0,
+      "text": "can return true. If it's empty we can"
+    },
+    {
+      "start": 670.399,
+      "duration": 0,
+      "text": "can return true. If it's empty we can return false. Okay. Now for the next"
+    },
+    {
+      "start": 673.43,
+      "duration": 0,
+      "text": "return false. Okay. Now for the next"
+    },
+    {
+      "start": 673.44,
+      "duration": 0,
+      "text": "return false. Okay. Now for the next function what uh node are we going to"
+    },
+    {
+      "start": 675.91,
+      "duration": 0,
+      "text": "function what uh node are we going to"
+    },
+    {
+      "start": 675.92,
+      "duration": 0,
+      "text": "function what uh node are we going to return? Well basically whatever's on the"
+    },
+    {
+      "start": 677.67,
+      "duration": 0,
+      "text": "return? Well basically whatever's on the"
+    },
+    {
+      "start": 677.68,
+      "duration": 0,
+      "text": "return? Well basically whatever's on the top of the stack. And by the way they"
+    },
+    {
+      "start": 679.509,
+      "duration": 0,
+      "text": "top of the stack. And by the way they"
+    },
+    {
+      "start": 679.519,
+      "duration": 0,
+      "text": "top of the stack. And by the way they tell us that next is only but going to"
+    },
+    {
+      "start": 681.509,
+      "duration": 0,
+      "text": "tell us that next is only but going to"
+    },
+    {
+      "start": 681.519,
+      "duration": 0,
+      "text": "tell us that next is only but going to be called if it's valid. So basically if"
+    },
+    {
+      "start": 683.75,
+      "duration": 0,
+      "text": "be called if it's valid. So basically if"
+    },
+    {
+      "start": 683.76,
+      "duration": 0,
+      "text": "be called if it's valid. So basically if there still are nodes left then next is"
+    },
+    {
+      "start": 686.55,
+      "duration": 0,
+      "text": "there still are nodes left then next is"
+    },
+    {
+      "start": 686.56,
+      "duration": 0,
+      "text": "there still are nodes left then next is going to be called. So we know for sure"
+    },
+    {
+      "start": 687.91,
+      "duration": 0,
+      "text": "going to be called. So we know for sure"
+    },
+    {
+      "start": 687.92,
+      "duration": 0,
+      "text": "going to be called. So we know for sure that our stack is non-mpy. So we're"
+    },
+    {
+      "start": 690.31,
+      "duration": 0,
+      "text": "that our stack is non-mpy. So we're"
+    },
+    {
+      "start": 690.32,
+      "duration": 0,
+      "text": "that our stack is non-mpy. So we're going to go ahead and pop from the stack"
+    },
+    {
+      "start": 693.11,
+      "duration": 0,
+      "text": "going to go ahead and pop from the stack"
+    },
+    {
+      "start": 693.12,
+      "duration": 0,
+      "text": "going to go ahead and pop from the stack and we're going to get that node. And"
+    },
+    {
+      "start": 694.949,
+      "duration": 0,
+      "text": "and we're going to get that node. And"
+    },
+    {
+      "start": 694.9590000000001,
+      "duration": 0,
+      "text": "and we're going to get that node. And when we're returning, we're going to"
+    },
+    {
+      "start": 696.47,
+      "duration": 0,
+      "text": "when we're returning, we're going to"
+    },
+    {
+      "start": 696.48,
+      "duration": 0,
+      "text": "when we're returning, we're going to return the value of that node. But"
+    },
+    {
+      "start": 699.03,
+      "duration": 0,
+      "text": "return the value of that node. But"
+    },
+    {
+      "start": 699.04,
+      "duration": 0,
+      "text": "return the value of that node. But before we do that, we know that there's"
+    },
+    {
+      "start": 700.71,
+      "duration": 0,
+      "text": "before we do that, we know that there's"
+    },
+    {
+      "start": 700.72,
+      "duration": 0,
+      "text": "before we do that, we know that there's a little bit of work left for us to do."
+    },
+    {
+      "start": 702.87,
+      "duration": 0,
+      "text": "a little bit of work left for us to do."
+    },
+    {
+      "start": 702.88,
+      "duration": 0,
+      "text": "a little bit of work left for us to do. That node that we pop could have some it"
+    },
+    {
+      "start": 706.23,
+      "duration": 0,
+      "text": "That node that we pop could have some it"
+    },
+    {
+      "start": 706.24,
+      "duration": 0,
+      "text": "That node that we pop could have some it could have a right child. So let's get"
+    },
+    {
+      "start": 709.67,
+      "duration": 0,
+      "text": "could have a right child. So let's get"
+    },
+    {
+      "start": 709.68,
+      "duration": 0,
+      "text": "could have a right child. So let's get that right child. It could be null"
+    },
+    {
+      "start": 711.75,
+      "duration": 0,
+      "text": "that right child. It could be null"
+    },
+    {
+      "start": 711.76,
+      "duration": 0,
+      "text": "that right child. It could be null though. So, let's have a loop. While the"
+    },
+    {
+      "start": 715.03,
+      "duration": 0,
+      "text": "though. So, let's have a loop. While the"
+    },
+    {
+      "start": 715.04,
+      "duration": 0,
+      "text": "though. So, let's have a loop. While the current pointer is nonnull, we're going"
+    },
+    {
+      "start": 717.19,
+      "duration": 0,
+      "text": "current pointer is nonnull, we're going"
+    },
+    {
+      "start": 717.2,
+      "duration": 0,
+      "text": "current pointer is nonnull, we're going to go ahead and add that to our stack."
+    },
+    {
+      "start": 721.19,
+      "duration": 0,
+      "text": "to go ahead and add that to our stack."
+    },
+    {
+      "start": 721.2,
+      "duration": 0,
+      "text": "to go ahead and add that to our stack. And we're going to go ahead and update"
+    },
+    {
+      "start": 723.67,
+      "duration": 0,
+      "text": "And we're going to go ahead and update"
+    },
+    {
+      "start": 723.68,
+      "duration": 0,
+      "text": "And we're going to go ahead and update that current pointer to be cur.left."
+    },
+    {
+      "start": 726.629,
+      "duration": 0,
+      "text": "that current pointer to be cur.left."
+    },
+    {
+      "start": 726.639,
+      "duration": 0,
+      "text": "that current pointer to be cur.left. We're going to keep going left as far as"
+    },
+    {
+      "start": 728.629,
+      "duration": 0,
+      "text": "We're going to keep going left as far as"
+    },
+    {
+      "start": 728.639,
+      "duration": 0,
+      "text": "We're going to keep going left as far as we can, adding each node to the stack."
+    },
+    {
+      "start": 731.75,
+      "duration": 0,
+      "text": "we can, adding each node to the stack."
+    },
+    {
+      "start": 731.76,
+      "duration": 0,
+      "text": "we can, adding each node to the stack. Notice how that's pretty much exactly"
+    },
+    {
+      "start": 734.23,
+      "duration": 0,
+      "text": "Notice how that's pretty much exactly"
+    },
+    {
+      "start": 734.24,
+      "duration": 0,
+      "text": "Notice how that's pretty much exactly what we did in the constructor. So, if"
+    },
+    {
+      "start": 736.55,
+      "duration": 0,
+      "text": "what we did in the constructor. So, if"
+    },
+    {
+      "start": 736.56,
+      "duration": 0,
+      "text": "what we did in the constructor. So, if you really want to, you can create like"
+    },
+    {
+      "start": 738.389,
+      "duration": 0,
+      "text": "you really want to, you can create like"
+    },
+    {
+      "start": 738.399,
+      "duration": 0,
+      "text": "you really want to, you can create like a helper function for these three lines"
+    },
+    {
+      "start": 740.55,
+      "duration": 0,
+      "text": "a helper function for these three lines"
+    },
+    {
+      "start": 740.56,
+      "duration": 0,
+      "text": "a helper function for these three lines of code so you don't have to, you know,"
+    },
+    {
+      "start": 742.069,
+      "duration": 0,
+      "text": "of code so you don't have to, you know,"
+    },
+    {
+      "start": 742.079,
+      "duration": 0,
+      "text": "of code so you don't have to, you know, rewrite them. I'm not going to do that"
+    },
+    {
+      "start": 744.069,
+      "duration": 0,
+      "text": "rewrite them. I'm not going to do that"
+    },
+    {
+      "start": 744.079,
+      "duration": 0,
+      "text": "rewrite them. I'm not going to do that though because I'm pretty lazy. I don't"
+    },
+    {
+      "start": 745.99,
+      "duration": 0,
+      "text": "though because I'm pretty lazy. I don't"
+    },
+    {
+      "start": 746.0,
+      "duration": 0,
+      "text": "though because I'm pretty lazy. I don't think it's a huge deal if you repeat"
+    },
+    {
+      "start": 747.59,
+      "duration": 0,
+      "text": "think it's a huge deal if you repeat"
+    },
+    {
+      "start": 747.6,
+      "duration": 0,
+      "text": "think it's a huge deal if you repeat yourself and it's just three lines of"
+    },
+    {
+      "start": 749.11,
+      "duration": 0,
+      "text": "yourself and it's just three lines of"
+    },
+    {
+      "start": 749.12,
+      "duration": 0,
+      "text": "yourself and it's just three lines of code. So, I'm going to run this as is."
+    },
+    {
+      "start": 751.67,
+      "duration": 0,
+      "text": "code. So, I'm going to run this as is."
+    },
+    {
+      "start": 751.68,
+      "duration": 0,
+      "text": "code. So, I'm going to run this as is. Hopefully, we implemented it correctly."
+    },
+    {
+      "start": 753.59,
+      "duration": 0,
+      "text": "Hopefully, we implemented it correctly."
+    },
+    {
+      "start": 753.6,
+      "duration": 0,
+      "text": "Hopefully, we implemented it correctly. And as you can see on the left, yes, we"
+    },
+    {
+      "start": 755.43,
+      "duration": 0,
+      "text": "And as you can see on the left, yes, we"
+    },
+    {
+      "start": 755.44,
+      "duration": 0,
+      "text": "And as you can see on the left, yes, we did. It's very efficient. So, I really"
+    },
+    {
+      "start": 757.19,
+      "duration": 0,
+      "text": "did. It's very efficient. So, I really"
+    },
+    {
+      "start": 757.2,
+      "duration": 0,
+      "text": "did. It's very efficient. So, I really hope that this was helpful. If it was,"
+    },
+    {
+      "start": 759.19,
+      "duration": 0,
+      "text": "hope that this was helpful. If it was,"
+    },
+    {
+      "start": 759.2,
+      "duration": 0,
+      "text": "hope that this was helpful. If it was, please like and subscribe. It really"
+    },
+    {
+      "start": 760.629,
+      "duration": 0,
+      "text": "please like and subscribe. It really"
+    },
+    {
+      "start": 760.639,
+      "duration": 0,
+      "text": "please like and subscribe. It really supports the channel a lot. Consider"
+    },
+    {
+      "start": 762.069,
+      "duration": 0,
+      "text": "supports the channel a lot. Consider"
+    },
+    {
+      "start": 762.079,
+      "duration": 0,
+      "text": "supports the channel a lot. Consider checking out my Patreon where you can"
+    },
+    {
+      "start": 763.35,
+      "duration": 0,
+      "text": "checking out my Patreon where you can"
+    },
+    {
+      "start": 763.36,
+      "duration": 0,
+      "text": "checking out my Patreon where you can further support the channel. And"
+    },
+    {
+      "start": 764.47,
+      "duration": 0,
+      "text": "further support the channel. And"
+    },
+    {
+      "start": 764.48,
+      "duration": 0,
+      "text": "further support the channel. And hopefully I'll see you pretty soon."
+    }
+  ],
+  "collected_at": "2026-01-21T16:16:58.429450",
+  "transcript_source": "yt-dlp-auto"
+}

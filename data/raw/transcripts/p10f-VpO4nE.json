@@ -1,0 +1,3062 @@
+{
+  "video_id": "p10f-VpO4nE",
+  "title": "Remove Duplicates from Sorted List - Leetcode 83 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=p10f-VpO4nE",
+  "duration": 647.0,
+  "transcript": "Hey everyone, welcome back and let's Hey everyone, welcome back and let's write some more neat code today. So write some more neat code today. So write some more neat code today. So today, let's solve the problem remove today, let's solve the problem remove today, let's solve the problem remove duplicates from sorted list. So we did duplicates from sorted list. So we did duplicates from sorted list. So we did solve a very similar problem to this one solve a very similar problem to this one solve a very similar problem to this one where instead of removing the duplicates where instead of removing the duplicates where instead of removing the duplicates from a sorted list, we were doing it from a sorted list, we were doing it from a sorted list, we were doing it with a sorted array. And in this case with a sorted array. And in this case with a sorted array. And in this case when they say list, they actually mean a when they say list, they actually mean a when they say list, they actually mean a linked list. And this does uh slightly linked list. And this does uh slightly linked list. And this does uh slightly change the dynamics of this problem. our change the dynamics of this problem. our change the dynamics of this problem. our implementation will be different because implementation will be different because implementation will be different because in this case we do have a linked list. in this case we do have a linked list. in this case we do have a linked list. So of course removing values from a So of course removing values from a So of course removing values from a linked list is usually done with linked list is usually done with linked list is usually done with pointers, right? So if we wanted to pointers, right? So if we wanted to pointers, right? So if we wanted to remove this node, we would just have to remove this node, we would just have to remove this node, we would just have to take uh this link here, you know, cross take uh this link here, you know, cross take uh this link here, you know, cross it out and instead have it point over it out and instead have it point over it out and instead have it point over here. And that effectively removes this here. And that effectively removes this here. And that effectively removes this node from the list even though it node from the list even though it node from the list even though it technically does exist here. Uh but technically does exist here. Uh but technically does exist here. Uh but practically speaking uh I don't think in practically speaking uh I don't think in practically speaking uh I don't think in this problem they actually want us to this problem they actually want us to this problem they actually want us to delete the nodes but maybe that could be delete the nodes but maybe that could be delete the nodes but maybe that could be a requirement in a real interview. It a requirement in a real interview. It a requirement in a real interview. It would probably depend on what language would probably depend on what language would probably depend on what language you're using. We're not going to really you're using. We're not going to really you're using. We're not going to really pay attention to that. Yeah. So each pay attention to that. Yeah. So each pay attention to that. Yeah. So each value in this list there may or may not value in this list there may or may not value in this list there may or may not be duplicates for each value. In this be duplicates for each value. In this be duplicates for each value. In this case two does not have any duplicates. case two does not have any duplicates. case two does not have any duplicates. Only one node with the value two shows Only one node with the value two shows Only one node with the value two shows up. But there are two nodes with the up. But there are two nodes with the up. But there are two nodes with the value one. So, of course, one of them value one. So, of course, one of them value one. So, of course, one of them has to be removed. We could remove this has to be removed. We could remove this has to be removed. We could remove this one or this one. I guess it doesn't one or this one. I guess it doesn't one or this one. I guess it doesn't really matter, but when we do return the really matter, but when we do return the really matter, but when we do return the list with the the duplicates removed, we list with the the duplicates removed, we list with the the duplicates removed, we want to make sure that the list is still want to make sure that the list is still want to make sure that the list is still sorted. So, it probably makes sense to sorted. So, it probably makes sense to sorted. So, it probably makes sense to maintain the existing order of elements maintain the existing order of elements maintain the existing order of elements as we remove elements. Right? If we as we remove elements. Right? If we as we remove elements. Right? If we remove this one, the remaining elements remove this one, the remaining elements remove this one, the remaining elements should still stay in the same order. And should still stay in the same order. And should still stay in the same order. And then after we're done, we can just then after we're done, we can just then after we're done, we can just return the head of the linked list. So return the head of the linked list. So return the head of the linked list. So suppose we're given this example linked suppose we're given this example linked suppose we're given this example linked list. We want to remove the duplicates list. We want to remove the duplicates list. We want to remove the duplicates from it and then return the new list. Uh from it and then return the new list. Uh from it and then return the new list. Uh one thing I want to mention before we one thing I want to mention before we one thing I want to mention before we start is I usually have a dummy node in start is I usually have a dummy node in start is I usually have a dummy node in linked list problems. And if you also linked list problems. And if you also linked list problems. And if you also use dummy nodes in linked list problems, use dummy nodes in linked list problems, use dummy nodes in linked list problems, you might be wondering do we need a demi you might be wondering do we need a demi you might be wondering do we need a demi node in this problem or not? And the node in this problem or not? And the node in this problem or not? And the answer is no. And the main reason it's answer is no. And the main reason it's answer is no. And the main reason it's not really necessary is because the head not really necessary is because the head not really necessary is because the head of the linked list in this case is never of the linked list in this case is never of the linked list in this case is never going to change. Why exactly is that? going to change. Why exactly is that? going to change. Why exactly is that? Well, because the list is sorted, right? Well, because the list is sorted, right? Well, because the list is sorted, right? So, the duplicates are going to be right So, the duplicates are going to be right So, the duplicates are going to be right next to each other. So, in this case, we next to each other. So, in this case, we next to each other. So, in this case, we have a one at the beginning of the have a one at the beginning of the have a one at the beginning of the linked list. If there's more ones in the linked list. If there's more ones in the linked list. If there's more ones in the linked list, they'll come right after linked list, they'll come right after linked list, they'll come right after it, right? So, the best way that I'm it, right? So, the best way that I'm it, right? So, the best way that I'm going to handle this is never removing going to handle this is never removing going to handle this is never removing the head. If there are duplicates, I'm the head. If there are duplicates, I'm the head. If there are duplicates, I'm going to remove the duplicates that come going to remove the duplicates that come going to remove the duplicates that come after the original. Right? So, this one after the original. Right? So, this one after the original. Right? So, this one will never be deleted. We'll delete the will never be deleted. We'll delete the will never be deleted. We'll delete the extra ones that come after it. So this extra ones that come after it. So this extra ones that come after it. So this pretty much guarantees that the head of pretty much guarantees that the head of pretty much guarantees that the head of the link list is never going to be the link list is never going to be the link list is never going to be deleted. So a demi node is not really deleted. So a demi node is not really deleted. So a demi node is not really going to be super helpful in this case. going to be super helpful in this case. going to be super helpful in this case. If we were going to delete the head If we were going to delete the head If we were going to delete the head node, then a demi node would come in node, then a demi node would come in node, then a demi node would come in handy because in that case, you know, handy because in that case, you know, handy because in that case, you know, let's say we delete this node, then we'd let's say we delete this node, then we'd let's say we delete this node, then we'd have to take this pointer and then point have to take this pointer and then point have to take this pointer and then point it here. And the good thing about the it here. And the good thing about the it here. And the good thing about the demi node would be that the demi node is demi node would be that the demi node is demi node would be that the demi node is always going to be pointing at the head. always going to be pointing at the head. always going to be pointing at the head. If we have a new head, or if the head If we have a new head, or if the head If we have a new head, or if the head ended up staying the same, the demi node ended up staying the same, the demi node ended up staying the same, the demi node is always going to point at the head. is always going to point at the head. is always going to point at the head. But in this case, the head is always But in this case, the head is always But in this case, the head is always going to stay the same. So we don't even going to stay the same. So we don't even going to stay the same. So we don't even need that dummy node. But in terms of need that dummy node. But in terms of need that dummy node. But in terms of the actual algorithm, uh, of course, to the actual algorithm, uh, of course, to the actual algorithm, uh, of course, to iterate over this linked list, we're iterate over this linked list, we're iterate over this linked list, we're going to need some pointer, right? I'm going to need some pointer, right? I'm going to need some pointer, right? I'm just going to call it cur. It's going to just going to call it cur. It's going to just going to call it cur. It's going to point at whatever the current node point at whatever the current node point at whatever the current node happens to be. And of course, initially, happens to be. And of course, initially, happens to be. And of course, initially, it's going to be at the head of the it's going to be at the head of the it's going to be at the head of the linked list. And we know that the list linked list. And we know that the list linked list. And we know that the list is sorted. So of course, duplicates are is sorted. So of course, duplicates are is sorted. So of course, duplicates are going to be right next to each other. So going to be right next to each other. So going to be right next to each other. So the question now is this is the current the question now is this is the current the question now is this is the current node. Is the next node right after it, node. Is the next node right after it, node. Is the next node right after it, is it a duplicate? Right? Is this the is it a duplicate? Right? Is this the is it a duplicate? Right? Is this the same as the current node? And in this same as the current node? And in this same as the current node? And in this case, yes, it is. So what does that case, yes, it is. So what does that case, yes, it is. So what does that mean? Of course, we have to delete this mean? Of course, we have to delete this mean? Of course, we have to delete this node, right? We don't want duplicates. node, right? We don't want duplicates. node, right? We don't want duplicates. We have to remove this duplicate. How do We have to remove this duplicate. How do We have to remove this duplicate. How do we do that? Well, since this is our we do that? Well, since this is our we do that? Well, since this is our current, that means this is current, that means this is current, that means this is current.next, current.next, current.next, right? But we don't want current.next to right? But we don't want current.next to right? But we don't want current.next to you know exist in the linked list. So you know exist in the linked list. So you know exist in the linked list. So what do we have to do? We have to take what do we have to do? We have to take what do we have to do? We have to take this pointer uh you know change it to be this pointer uh you know change it to be this pointer uh you know change it to be the next node, right? And that'll the next node, right? And that'll the next node, right? And that'll effectively delete this node from the effectively delete this node from the effectively delete this node from the list. The operation we would do to you list. The operation we would do to you list. The operation we would do to you know reassign this pointer is basically know reassign this pointer is basically know reassign this pointer is basically say current.next say current.next say current.next current.next which initially was current.next which initially was current.next which initially was pointing at this node right is now going pointing at this node right is now going pointing at this node right is now going to be pointing at current.next.next. to be pointing at current.next.next. to be pointing at current.next.next. So the node that comes after it over So the node that comes after it over So the node that comes after it over here right so basically what we did is here right so basically what we did is here right so basically what we did is we took this node and have now have it we took this node and have now have it we took this node and have now have it point at the next.next node which point at the next.next node which point at the next.next node which basically deleted this node from the uh basically deleted this node from the uh basically deleted this node from the uh linked list. And I'm actually going to linked list. And I'm actually going to linked list. And I'm actually going to change the value of this node from two change the value of this node from two change the value of this node from two to a one just to illustrate this problem to a one just to illustrate this problem to a one just to illustrate this problem a little bit better. So now our current a little bit better. So now our current a little bit better. So now our current pointer is still here, but we changed pointer is still here, but we changed pointer is still here, but we changed the next node to now be here. So our the next node to now be here. So our the next node to now be here. So our current next is now at this node. So current next is now at this node. So current next is now at this node. So again, we want to check uh you know our again, we want to check uh you know our again, we want to check uh you know our current pointer stays here. It stays at current pointer stays here. It stays at current pointer stays here. It stays at the same node because there could still the same node because there could still the same node because there could still be more duplicates of the node one. So be more duplicates of the node one. So be more duplicates of the node one. So now we're going to check uh is this now we're going to check uh is this now we're going to check uh is this still the same as our current node. still the same as our current node. still the same as our current node. Again, it's still the same. So we're Again, it's still the same. So we're Again, it's still the same. So we're going to do the exact same operation. going to do the exact same operation. going to do the exact same operation. We're going to you know basically delete We're going to you know basically delete We're going to you know basically delete this pointer and you know delete this this pointer and you know delete this this pointer and you know delete this new pointer that we just set pretty much new pointer that we just set pretty much new pointer that we just set pretty much and now have this one node point at the and now have this one node point at the and now have this one node point at the next node uh that comes right after this next node uh that comes right after this next node uh that comes right after this one which is a three. Now our current one which is a three. Now our current one which is a three. Now our current next would be at this next node which is next would be at this next node which is next would be at this next node which is three. And what we would now uh you know three. And what we would now uh you know three. And what we would now uh you know determine is that this is not the same determine is that this is not the same determine is that this is not the same as our current node. Right? Current is as our current node. Right? Current is as our current node. Right? Current is one. Current.next is three. So it's not one. Current.next is three. So it's not one. Current.next is three. So it's not a duplicate. So we don't have to delete a duplicate. So we don't have to delete a duplicate. So we don't have to delete it. So what does that mean for us? It it. So what does that mean for us? It it. So what does that mean for us? It means basically now that I've cleaned means basically now that I've cleaned means basically now that I've cleaned this up a little bit that our current this up a little bit that our current this up a little bit that our current pointer can be shifted from here to pointer can be shifted from here to pointer can be shifted from here to current.next which is now pointing here. current.next which is now pointing here. current.next which is now pointing here. So yeah, basically current pointer is So yeah, basically current pointer is So yeah, basically current pointer is here now. And we'd you know finish up here now. And we'd you know finish up here now. And we'd you know finish up the algorithm by saying okay is this the algorithm by saying okay is this the algorithm by saying okay is this equal to current.next which is over equal to current.next which is over equal to current.next which is over here. Uh well yes they're the same. So here. Uh well yes they're the same. So here. Uh well yes they're the same. So now uh we're going to delete this now uh we're going to delete this now uh we're going to delete this pointer and set it to whatever comes pointer and set it to whatever comes pointer and set it to whatever comes after node three which of course here is after node three which of course here is after node three which of course here is null and we check is null the same as null and we check is null the same as null and we check is null the same as three. Of course it's not the same. So three. Of course it's not the same. So three. Of course it's not the same. So uh you know we can take our current uh you know we can take our current uh you know we can take our current pointer and shift it uh to the next pointer and shift it uh to the next pointer and shift it uh to the next pointer which now is at null. So current pointer which now is at null. So current pointer which now is at null. So current is at null. That of course means we're is at null. That of course means we're is at null. That of course means we're done with the algorithm and we have done with the algorithm and we have done with the algorithm and we have finished. We can return the head of the finished. We can return the head of the finished. We can return the head of the linked list. So the new linked list linked list. So the new linked list linked list. So the new linked list looks like this pretty much, right? One, looks like this pretty much, right? One, looks like this pretty much, right? One, three. Uh not not a second three. I three. Uh not not a second three. I three. Uh not not a second three. I don't know why I did that. Just one and don't know why I did that. Just one and don't know why I did that. Just one and three, right? That's the entire length three, right? That's the entire length three, right? That's the entire length list. So we return it and we're done. Uh list. So we return it and we're done. Uh list. So we return it and we're done. Uh as you can tell from the algorithm, we as you can tell from the algorithm, we as you can tell from the algorithm, we really only had to look at each node really only had to look at each node really only had to look at each node once, right? So we just had to iterate once, right? So we just had to iterate once, right? So we just had to iterate over the entire linked list. So the over the entire linked list. So the over the entire linked list. So the overall time complexity is big O of N. overall time complexity is big O of N. overall time complexity is big O of N. We don't really need any extra memory. We don't really need any extra memory. We don't really need any extra memory. So the memory complexity is bigo of one. So the memory complexity is bigo of one. So the memory complexity is bigo of one. Now, just to give you a preview, the way Now, just to give you a preview, the way Now, just to give you a preview, the way we're actually going to implement this we're actually going to implement this we're actually going to implement this algorithm is nested loops. So, we're algorithm is nested loops. So, we're algorithm is nested loops. So, we're going to have an outer loop. Let's call going to have an outer loop. Let's call going to have an outer loop. Let's call that loop one. And then we're going to that loop one. And then we're going to that loop one. And then we're going to have an inner loop. Let's call that loop have an inner loop. Let's call that loop have an inner loop. Let's call that loop two. Now, you might think, how is the two. Now, you might think, how is the two. Now, you might think, how is the time complexity O of N if we have uh time complexity O of N if we have uh time complexity O of N if we have uh nested loops? That's one of the most nested loops? That's one of the most nested loops? That's one of the most common questions I get. And just because common questions I get. And just because common questions I get. And just because we have nested loops does not mean the we have nested loops does not mean the we have nested loops does not mean the time complexity is N squ. Let me show time complexity is N squ. Let me show time complexity is N squ. Let me show you why. Because as you saw from the you why. Because as you saw from the you why. Because as you saw from the explanation, our loop one is the outer explanation, our loop one is the outer explanation, our loop one is the outer loop. That's going to be what determines loop. That's going to be what determines loop. That's going to be what determines where our current pointer is. So each where our current pointer is. So each where our current pointer is. So each time we shift the current pointer, the time we shift the current pointer, the time we shift the current pointer, the outer loop is what's going to determine outer loop is what's going to determine outer loop is what's going to determine that. You saw that our current pointer that. You saw that our current pointer that. You saw that our current pointer was initially at the first node and then was initially at the first node and then was initially at the first node and then next uh we shifted it to this node, next uh we shifted it to this node, next uh we shifted it to this node, right? We basically skipped some nodes right? We basically skipped some nodes right? We basically skipped some nodes in between. And the reason is because we in between. And the reason is because we in between. And the reason is because we had our current pointer here and then we had our current pointer here and then we had our current pointer here and then we shifted it here. uh because in between shifted it here. uh because in between shifted it here. uh because in between the nested loop, the inner loop is the the nested loop, the inner loop is the the nested loop, the inner loop is the one that basically deleted this node in one that basically deleted this node in one that basically deleted this node in between and then it deleted uh this node between and then it deleted uh this node between and then it deleted uh this node again, right? Our inner loop is again, right? Our inner loop is again, right? Our inner loop is basically what takes care of the basically what takes care of the basically what takes care of the duplicates and our outer loop is what duplicates and our outer loop is what duplicates and our outer loop is what takes care of the actual unique value takes care of the actual unique value takes care of the actual unique value nodes. And our inner loop also, you nodes. And our inner loop also, you nodes. And our inner loop also, you know, deleted this one, which is why our know, deleted this one, which is why our know, deleted this one, which is why our current pointer just skipped from here current pointer just skipped from here current pointer just skipped from here all the way to here. So that's kind of all the way to here. So that's kind of all the way to here. So that's kind of why uh hopefully the colors make it a why uh hopefully the colors make it a why uh hopefully the colors make it a little bit uh illustrative of just little bit uh illustrative of just little bit uh illustrative of just because we have two loops doesn't mean because we have two loops doesn't mean because we have two loops doesn't mean with the time complexity was n squ you with the time complexity was n squ you with the time complexity was n squ you know each node was basically visited know each node was basically visited know each node was basically visited once. So without further ado let's jump once. So without further ado let's jump once. So without further ado let's jump into the code. So now let's do the code into the code. So now let's do the code into the code. So now let's do the code and the best part is now that we have and the best part is now that we have and the best part is now that we have really spent a lot of time understanding really spent a lot of time understanding really spent a lot of time understanding this problem. The code is actually this problem. The code is actually this problem. The code is actually really easy. So uh like we said the really easy. So uh like we said the really easy. So uh like we said the current pointer is initially going to be current pointer is initially going to be current pointer is initially going to be set to the head and we're going to have set to the head and we're going to have set to the head and we're going to have an outer loop. This loop is going to an outer loop. This loop is going to an outer loop. This loop is going to determine where current happens to be. determine where current happens to be. determine where current happens to be. And of course, we're going to continue And of course, we're going to continue And of course, we're going to continue doing this outer loop until current doing this outer loop until current doing this outer loop until current happens to be null. So, while it's not happens to be null. So, while it's not happens to be null. So, while it's not null, we're going to continue. And null, we're going to continue. And null, we're going to continue. And remember, our inner loop is what handles remember, our inner loop is what handles remember, our inner loop is what handles actually deleting the nodes. So, how do actually deleting the nodes. So, how do actually deleting the nodes. So, how do we know if we have to delete the the we know if we have to delete the the we know if we have to delete the the next node or not? Well, first we're next node or not? Well, first we're next node or not? Well, first we're actually going to determine if a next actually going to determine if a next actually going to determine if a next node even exists. So, we know that node even exists. So, we know that node even exists. So, we know that current is not null because of our outer current is not null because of our outer current is not null because of our outer loop, but our inner loop needs to make loop, but our inner loop needs to make loop, but our inner loop needs to make sure that the next node does exist. So sure that the next node does exist. So sure that the next node does exist. So if the next node does exist and if the if the next node does exist and if the if the next node does exist and if the next node's value the value of the next next node's value the value of the next next node's value the value of the next node is not or is is actually equal to node is not or is is actually equal to node is not or is is actually equal to the previous node's value. If the next the previous node's value. If the next the previous node's value. If the next node and the the previous node have the node and the the previous node have the node and the the previous node have the same exact value that means we have to same exact value that means we have to same exact value that means we have to do a delete operation here. And remember do a delete operation here. And remember do a delete operation here. And remember how did we say we were going to do that how did we say we were going to do that how did we say we were going to do that delete operation? By saying current.next delete operation? By saying current.next delete operation? By saying current.next is equal to current.next.next. is equal to current.next.next. is equal to current.next.next. So that effectively deletes the node and So that effectively deletes the node and So that effectively deletes the node and that's all we're looking to do. Right? that's all we're looking to do. Right? that's all we're looking to do. Right? So now we're going to you know this is a So now we're going to you know this is a So now we're going to you know this is a loop so it's going to go it's going to loop so it's going to go it's going to loop so it's going to go it's going to ask the same condition again. Current ask the same condition again. Current ask the same condition again. Current right the current node stays the exact right the current node stays the exact right the current node stays the exact same but current. Next uh is going to be same but current. Next uh is going to be same but current. Next uh is going to be different now. So we're going to check different now. So we're going to check different now. So we're going to check okay is the next node still not null and okay is the next node still not null and okay is the next node still not null and does the next node have the same value does the next node have the same value does the next node have the same value as the current node. Right? So this loop as the current node. Right? So this loop as the current node. Right? So this loop is going to keep deleting nodes if it if is going to keep deleting nodes if it if is going to keep deleting nodes if it if they're the same value. But once that is they're the same value. But once that is they're the same value. But once that is done we know uh we've deleted the nodes done we know uh we've deleted the nodes done we know uh we've deleted the nodes that we need to. But we potentially have that we need to. But we potentially have that we need to. But we potentially have to update our current node for the next to update our current node for the next to update our current node for the next iteration of the outer loop. So we're iteration of the outer loop. So we're iteration of the outer loop. So we're going to say current is equal to going to say current is equal to going to say current is equal to current.next whatever current.next current.next whatever current.next current.next whatever current.next happens to be. Maybe we deleted like happens to be. Maybe we deleted like happens to be. Maybe we deleted like five nodes and current.next is going to five nodes and current.next is going to five nodes and current.next is going to be five nodes ahead now. And yeah it be five nodes ahead now. And yeah it be five nodes ahead now. And yeah it looks pretty short and concise uh looks pretty short and concise uh looks pretty short and concise uh because that's the entire code. So after because that's the entire code. So after because that's the entire code. So after we're done with that uh current will we're done with that uh current will we're done with that uh current will have reached the end of the list. So we have reached the end of the list. So we have reached the end of the list. So we can't just return current as the head of can't just return current as the head of can't just return current as the head of the list right? That's going to be null. the list right? That's going to be null. the list right? That's going to be null. what we have to return is the head what we have to return is the head what we have to return is the head because that's you know the same head because that's you know the same head because that's you know the same head that we were given in the input. So that we were given in the input. So that we were given in the input. So that's the whole code. Now let's run it that's the whole code. Now let's run it that's the whole code. Now let's run it to make sure that it works. And as you to make sure that it works. And as you to make sure that it works. And as you can see yes it does work and it is can see yes it does work and it is can see yes it does work and it is pretty efficient. So I really hope that pretty efficient. So I really hope that pretty efficient. So I really hope that this was helpful. If it was please like this was helpful. If it was please like this was helpful. If it was please like and subscribe. It supports the channel a and subscribe. It supports the channel a and subscribe. It supports the channel a lot. Consider checking out my Patreon lot. Consider checking out my Patreon lot. Consider checking out my Patreon where you can further support the where you can further support the where you can further support the channel if you would like and hopefully channel if you would like and hopefully channel if you would like and hopefully I'll see you pretty soon. Thanks for I'll see you pretty soon. Thanks for I'll see you pretty soon. Thanks for watching.",
+  "segments": [
+    {
+      "start": 1.91,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's"
+    },
+    {
+      "start": 1.92,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's write some more neat code today. So"
+    },
+    {
+      "start": 3.59,
+      "duration": 0,
+      "text": "write some more neat code today. So"
+    },
+    {
+      "start": 3.6,
+      "duration": 0,
+      "text": "write some more neat code today. So today, let's solve the problem remove"
+    },
+    {
+      "start": 5.59,
+      "duration": 0,
+      "text": "today, let's solve the problem remove"
+    },
+    {
+      "start": 5.6,
+      "duration": 0,
+      "text": "today, let's solve the problem remove duplicates from sorted list. So we did"
+    },
+    {
+      "start": 8.23,
+      "duration": 0,
+      "text": "duplicates from sorted list. So we did"
+    },
+    {
+      "start": 8.24,
+      "duration": 0,
+      "text": "duplicates from sorted list. So we did solve a very similar problem to this one"
+    },
+    {
+      "start": 10.709,
+      "duration": 0,
+      "text": "solve a very similar problem to this one"
+    },
+    {
+      "start": 10.719,
+      "duration": 0,
+      "text": "solve a very similar problem to this one where instead of removing the duplicates"
+    },
+    {
+      "start": 12.709,
+      "duration": 0,
+      "text": "where instead of removing the duplicates"
+    },
+    {
+      "start": 12.719,
+      "duration": 0,
+      "text": "where instead of removing the duplicates from a sorted list, we were doing it"
+    },
+    {
+      "start": 14.87,
+      "duration": 0,
+      "text": "from a sorted list, we were doing it"
+    },
+    {
+      "start": 14.88,
+      "duration": 0,
+      "text": "from a sorted list, we were doing it with a sorted array. And in this case"
+    },
+    {
+      "start": 17.83,
+      "duration": 0,
+      "text": "with a sorted array. And in this case"
+    },
+    {
+      "start": 17.84,
+      "duration": 0,
+      "text": "with a sorted array. And in this case when they say list, they actually mean a"
+    },
+    {
+      "start": 19.83,
+      "duration": 0,
+      "text": "when they say list, they actually mean a"
+    },
+    {
+      "start": 19.84,
+      "duration": 0,
+      "text": "when they say list, they actually mean a linked list. And this does uh slightly"
+    },
+    {
+      "start": 23.109,
+      "duration": 0,
+      "text": "linked list. And this does uh slightly"
+    },
+    {
+      "start": 23.119,
+      "duration": 0,
+      "text": "linked list. And this does uh slightly change the dynamics of this problem. our"
+    },
+    {
+      "start": 25.269,
+      "duration": 0,
+      "text": "change the dynamics of this problem. our"
+    },
+    {
+      "start": 25.279,
+      "duration": 0,
+      "text": "change the dynamics of this problem. our implementation will be different because"
+    },
+    {
+      "start": 27.509,
+      "duration": 0,
+      "text": "implementation will be different because"
+    },
+    {
+      "start": 27.519,
+      "duration": 0,
+      "text": "implementation will be different because in this case we do have a linked list."
+    },
+    {
+      "start": 29.83,
+      "duration": 0,
+      "text": "in this case we do have a linked list."
+    },
+    {
+      "start": 29.84,
+      "duration": 0,
+      "text": "in this case we do have a linked list. So of course removing values from a"
+    },
+    {
+      "start": 31.99,
+      "duration": 0,
+      "text": "So of course removing values from a"
+    },
+    {
+      "start": 32.0,
+      "duration": 0,
+      "text": "So of course removing values from a linked list is usually done with"
+    },
+    {
+      "start": 33.91,
+      "duration": 0,
+      "text": "linked list is usually done with"
+    },
+    {
+      "start": 33.92,
+      "duration": 0,
+      "text": "linked list is usually done with pointers, right? So if we wanted to"
+    },
+    {
+      "start": 35.19,
+      "duration": 0,
+      "text": "pointers, right? So if we wanted to"
+    },
+    {
+      "start": 35.2,
+      "duration": 0,
+      "text": "pointers, right? So if we wanted to remove this node, we would just have to"
+    },
+    {
+      "start": 37.27,
+      "duration": 0,
+      "text": "remove this node, we would just have to"
+    },
+    {
+      "start": 37.28,
+      "duration": 0,
+      "text": "remove this node, we would just have to take uh this link here, you know, cross"
+    },
+    {
+      "start": 39.91,
+      "duration": 0,
+      "text": "take uh this link here, you know, cross"
+    },
+    {
+      "start": 39.92,
+      "duration": 0,
+      "text": "take uh this link here, you know, cross it out and instead have it point over"
+    },
+    {
+      "start": 42.63,
+      "duration": 0,
+      "text": "it out and instead have it point over"
+    },
+    {
+      "start": 42.64,
+      "duration": 0,
+      "text": "it out and instead have it point over here. And that effectively removes this"
+    },
+    {
+      "start": 45.35,
+      "duration": 0,
+      "text": "here. And that effectively removes this"
+    },
+    {
+      "start": 45.36,
+      "duration": 0,
+      "text": "here. And that effectively removes this node from the list even though it"
+    },
+    {
+      "start": 47.27,
+      "duration": 0,
+      "text": "node from the list even though it"
+    },
+    {
+      "start": 47.28,
+      "duration": 0,
+      "text": "node from the list even though it technically does exist here. Uh but"
+    },
+    {
+      "start": 49.67,
+      "duration": 0,
+      "text": "technically does exist here. Uh but"
+    },
+    {
+      "start": 49.68,
+      "duration": 0,
+      "text": "technically does exist here. Uh but practically speaking uh I don't think in"
+    },
+    {
+      "start": 52.15,
+      "duration": 0,
+      "text": "practically speaking uh I don't think in"
+    },
+    {
+      "start": 52.16,
+      "duration": 0,
+      "text": "practically speaking uh I don't think in this problem they actually want us to"
+    },
+    {
+      "start": 53.43,
+      "duration": 0,
+      "text": "this problem they actually want us to"
+    },
+    {
+      "start": 53.44,
+      "duration": 0,
+      "text": "this problem they actually want us to delete the nodes but maybe that could be"
+    },
+    {
+      "start": 55.43,
+      "duration": 0,
+      "text": "delete the nodes but maybe that could be"
+    },
+    {
+      "start": 55.44,
+      "duration": 0,
+      "text": "delete the nodes but maybe that could be a requirement in a real interview. It"
+    },
+    {
+      "start": 58.47,
+      "duration": 0,
+      "text": "a requirement in a real interview. It"
+    },
+    {
+      "start": 58.48,
+      "duration": 0,
+      "text": "a requirement in a real interview. It would probably depend on what language"
+    },
+    {
+      "start": 59.91,
+      "duration": 0,
+      "text": "would probably depend on what language"
+    },
+    {
+      "start": 59.92,
+      "duration": 0,
+      "text": "would probably depend on what language you're using. We're not going to really"
+    },
+    {
+      "start": 61.83,
+      "duration": 0,
+      "text": "you're using. We're not going to really"
+    },
+    {
+      "start": 61.84,
+      "duration": 0,
+      "text": "you're using. We're not going to really pay attention to that. Yeah. So each"
+    },
+    {
+      "start": 64.39,
+      "duration": 0,
+      "text": "pay attention to that. Yeah. So each"
+    },
+    {
+      "start": 64.4,
+      "duration": 0,
+      "text": "pay attention to that. Yeah. So each value in this list there may or may not"
+    },
+    {
+      "start": 67.99,
+      "duration": 0,
+      "text": "value in this list there may or may not"
+    },
+    {
+      "start": 68.0,
+      "duration": 0,
+      "text": "value in this list there may or may not be duplicates for each value. In this"
+    },
+    {
+      "start": 69.75,
+      "duration": 0,
+      "text": "be duplicates for each value. In this"
+    },
+    {
+      "start": 69.76,
+      "duration": 0,
+      "text": "be duplicates for each value. In this case two does not have any duplicates."
+    },
+    {
+      "start": 71.75,
+      "duration": 0,
+      "text": "case two does not have any duplicates."
+    },
+    {
+      "start": 71.76,
+      "duration": 0,
+      "text": "case two does not have any duplicates. Only one node with the value two shows"
+    },
+    {
+      "start": 73.75,
+      "duration": 0,
+      "text": "Only one node with the value two shows"
+    },
+    {
+      "start": 73.76,
+      "duration": 0,
+      "text": "Only one node with the value two shows up. But there are two nodes with the"
+    },
+    {
+      "start": 76.07,
+      "duration": 0,
+      "text": "up. But there are two nodes with the"
+    },
+    {
+      "start": 76.08,
+      "duration": 0,
+      "text": "up. But there are two nodes with the value one. So, of course, one of them"
+    },
+    {
+      "start": 78.07,
+      "duration": 0,
+      "text": "value one. So, of course, one of them"
+    },
+    {
+      "start": 78.08,
+      "duration": 0,
+      "text": "value one. So, of course, one of them has to be removed. We could remove this"
+    },
+    {
+      "start": 79.91,
+      "duration": 0,
+      "text": "has to be removed. We could remove this"
+    },
+    {
+      "start": 79.92,
+      "duration": 0,
+      "text": "has to be removed. We could remove this one or this one. I guess it doesn't"
+    },
+    {
+      "start": 82.31,
+      "duration": 0,
+      "text": "one or this one. I guess it doesn't"
+    },
+    {
+      "start": 82.32,
+      "duration": 0,
+      "text": "one or this one. I guess it doesn't really matter, but when we do return the"
+    },
+    {
+      "start": 84.63,
+      "duration": 0,
+      "text": "really matter, but when we do return the"
+    },
+    {
+      "start": 84.64,
+      "duration": 0,
+      "text": "really matter, but when we do return the list with the the duplicates removed, we"
+    },
+    {
+      "start": 87.429,
+      "duration": 0,
+      "text": "list with the the duplicates removed, we"
+    },
+    {
+      "start": 87.439,
+      "duration": 0,
+      "text": "list with the the duplicates removed, we want to make sure that the list is still"
+    },
+    {
+      "start": 89.59,
+      "duration": 0,
+      "text": "want to make sure that the list is still"
+    },
+    {
+      "start": 89.6,
+      "duration": 0,
+      "text": "want to make sure that the list is still sorted. So, it probably makes sense to"
+    },
+    {
+      "start": 92.22999999999999,
+      "duration": 0,
+      "text": "sorted. So, it probably makes sense to"
+    },
+    {
+      "start": 92.24000000000001,
+      "duration": 0,
+      "text": "sorted. So, it probably makes sense to maintain the existing order of elements"
+    },
+    {
+      "start": 95.749,
+      "duration": 0,
+      "text": "maintain the existing order of elements"
+    },
+    {
+      "start": 95.759,
+      "duration": 0,
+      "text": "maintain the existing order of elements as we remove elements. Right? If we"
+    },
+    {
+      "start": 97.83,
+      "duration": 0,
+      "text": "as we remove elements. Right? If we"
+    },
+    {
+      "start": 97.84,
+      "duration": 0,
+      "text": "as we remove elements. Right? If we remove this one, the remaining elements"
+    },
+    {
+      "start": 99.59,
+      "duration": 0,
+      "text": "remove this one, the remaining elements"
+    },
+    {
+      "start": 99.6,
+      "duration": 0,
+      "text": "remove this one, the remaining elements should still stay in the same order. And"
+    },
+    {
+      "start": 102.469,
+      "duration": 0,
+      "text": "should still stay in the same order. And"
+    },
+    {
+      "start": 102.479,
+      "duration": 0,
+      "text": "should still stay in the same order. And then after we're done, we can just"
+    },
+    {
+      "start": 103.83,
+      "duration": 0,
+      "text": "then after we're done, we can just"
+    },
+    {
+      "start": 103.84,
+      "duration": 0,
+      "text": "then after we're done, we can just return the head of the linked list. So"
+    },
+    {
+      "start": 106.87,
+      "duration": 0,
+      "text": "return the head of the linked list. So"
+    },
+    {
+      "start": 106.88,
+      "duration": 0,
+      "text": "return the head of the linked list. So suppose we're given this example linked"
+    },
+    {
+      "start": 109.59,
+      "duration": 0,
+      "text": "suppose we're given this example linked"
+    },
+    {
+      "start": 109.6,
+      "duration": 0,
+      "text": "suppose we're given this example linked list. We want to remove the duplicates"
+    },
+    {
+      "start": 111.27000000000001,
+      "duration": 0,
+      "text": "list. We want to remove the duplicates"
+    },
+    {
+      "start": 111.28,
+      "duration": 0,
+      "text": "list. We want to remove the duplicates from it and then return the new list. Uh"
+    },
+    {
+      "start": 113.27000000000001,
+      "duration": 0,
+      "text": "from it and then return the new list. Uh"
+    },
+    {
+      "start": 113.28,
+      "duration": 0,
+      "text": "from it and then return the new list. Uh one thing I want to mention before we"
+    },
+    {
+      "start": 114.71000000000001,
+      "duration": 0,
+      "text": "one thing I want to mention before we"
+    },
+    {
+      "start": 114.72,
+      "duration": 0,
+      "text": "one thing I want to mention before we start is I usually have a dummy node in"
+    },
+    {
+      "start": 117.03,
+      "duration": 0,
+      "text": "start is I usually have a dummy node in"
+    },
+    {
+      "start": 117.03999999999999,
+      "duration": 0,
+      "text": "start is I usually have a dummy node in linked list problems. And if you also"
+    },
+    {
+      "start": 119.35,
+      "duration": 0,
+      "text": "linked list problems. And if you also"
+    },
+    {
+      "start": 119.36,
+      "duration": 0,
+      "text": "linked list problems. And if you also use dummy nodes in linked list problems,"
+    },
+    {
+      "start": 121.27,
+      "duration": 0,
+      "text": "use dummy nodes in linked list problems,"
+    },
+    {
+      "start": 121.28,
+      "duration": 0,
+      "text": "use dummy nodes in linked list problems, you might be wondering do we need a demi"
+    },
+    {
+      "start": 122.87,
+      "duration": 0,
+      "text": "you might be wondering do we need a demi"
+    },
+    {
+      "start": 122.88,
+      "duration": 0,
+      "text": "you might be wondering do we need a demi node in this problem or not? And the"
+    },
+    {
+      "start": 125.109,
+      "duration": 0,
+      "text": "node in this problem or not? And the"
+    },
+    {
+      "start": 125.119,
+      "duration": 0,
+      "text": "node in this problem or not? And the answer is no. And the main reason it's"
+    },
+    {
+      "start": 128.309,
+      "duration": 0,
+      "text": "answer is no. And the main reason it's"
+    },
+    {
+      "start": 128.319,
+      "duration": 0,
+      "text": "answer is no. And the main reason it's not really necessary is because the head"
+    },
+    {
+      "start": 130.55,
+      "duration": 0,
+      "text": "not really necessary is because the head"
+    },
+    {
+      "start": 130.56,
+      "duration": 0,
+      "text": "not really necessary is because the head of the linked list in this case is never"
+    },
+    {
+      "start": 133.51,
+      "duration": 0,
+      "text": "of the linked list in this case is never"
+    },
+    {
+      "start": 133.52,
+      "duration": 0,
+      "text": "of the linked list in this case is never going to change. Why exactly is that?"
+    },
+    {
+      "start": 135.91,
+      "duration": 0,
+      "text": "going to change. Why exactly is that?"
+    },
+    {
+      "start": 135.92,
+      "duration": 0,
+      "text": "going to change. Why exactly is that? Well, because the list is sorted, right?"
+    },
+    {
+      "start": 137.75,
+      "duration": 0,
+      "text": "Well, because the list is sorted, right?"
+    },
+    {
+      "start": 137.76,
+      "duration": 0,
+      "text": "Well, because the list is sorted, right? So, the duplicates are going to be right"
+    },
+    {
+      "start": 139.03,
+      "duration": 0,
+      "text": "So, the duplicates are going to be right"
+    },
+    {
+      "start": 139.04,
+      "duration": 0,
+      "text": "So, the duplicates are going to be right next to each other. So, in this case, we"
+    },
+    {
+      "start": 140.869,
+      "duration": 0,
+      "text": "next to each other. So, in this case, we"
+    },
+    {
+      "start": 140.879,
+      "duration": 0,
+      "text": "next to each other. So, in this case, we have a one at the beginning of the"
+    },
+    {
+      "start": 142.309,
+      "duration": 0,
+      "text": "have a one at the beginning of the"
+    },
+    {
+      "start": 142.319,
+      "duration": 0,
+      "text": "have a one at the beginning of the linked list. If there's more ones in the"
+    },
+    {
+      "start": 144.63,
+      "duration": 0,
+      "text": "linked list. If there's more ones in the"
+    },
+    {
+      "start": 144.64,
+      "duration": 0,
+      "text": "linked list. If there's more ones in the linked list, they'll come right after"
+    },
+    {
+      "start": 146.55,
+      "duration": 0,
+      "text": "linked list, they'll come right after"
+    },
+    {
+      "start": 146.56,
+      "duration": 0,
+      "text": "linked list, they'll come right after it, right? So, the best way that I'm"
+    },
+    {
+      "start": 148.63,
+      "duration": 0,
+      "text": "it, right? So, the best way that I'm"
+    },
+    {
+      "start": 148.64,
+      "duration": 0,
+      "text": "it, right? So, the best way that I'm going to handle this is never removing"
+    },
+    {
+      "start": 150.79,
+      "duration": 0,
+      "text": "going to handle this is never removing"
+    },
+    {
+      "start": 150.8,
+      "duration": 0,
+      "text": "going to handle this is never removing the head. If there are duplicates, I'm"
+    },
+    {
+      "start": 153.50900000000001,
+      "duration": 0,
+      "text": "the head. If there are duplicates, I'm"
+    },
+    {
+      "start": 153.519,
+      "duration": 0,
+      "text": "the head. If there are duplicates, I'm going to remove the duplicates that come"
+    },
+    {
+      "start": 155.11,
+      "duration": 0,
+      "text": "going to remove the duplicates that come"
+    },
+    {
+      "start": 155.12,
+      "duration": 0,
+      "text": "going to remove the duplicates that come after the original. Right? So, this one"
+    },
+    {
+      "start": 157.35,
+      "duration": 0,
+      "text": "after the original. Right? So, this one"
+    },
+    {
+      "start": 157.36,
+      "duration": 0,
+      "text": "after the original. Right? So, this one will never be deleted. We'll delete the"
+    },
+    {
+      "start": 159.589,
+      "duration": 0,
+      "text": "will never be deleted. We'll delete the"
+    },
+    {
+      "start": 159.599,
+      "duration": 0,
+      "text": "will never be deleted. We'll delete the extra ones that come after it. So this"
+    },
+    {
+      "start": 161.91,
+      "duration": 0,
+      "text": "extra ones that come after it. So this"
+    },
+    {
+      "start": 161.92000000000002,
+      "duration": 0,
+      "text": "extra ones that come after it. So this pretty much guarantees that the head of"
+    },
+    {
+      "start": 163.67000000000002,
+      "duration": 0,
+      "text": "pretty much guarantees that the head of"
+    },
+    {
+      "start": 163.68,
+      "duration": 0,
+      "text": "pretty much guarantees that the head of the link list is never going to be"
+    },
+    {
+      "start": 165.50900000000001,
+      "duration": 0,
+      "text": "the link list is never going to be"
+    },
+    {
+      "start": 165.519,
+      "duration": 0,
+      "text": "the link list is never going to be deleted. So a demi node is not really"
+    },
+    {
+      "start": 168.22899999999998,
+      "duration": 0,
+      "text": "deleted. So a demi node is not really"
+    },
+    {
+      "start": 168.239,
+      "duration": 0,
+      "text": "deleted. So a demi node is not really going to be super helpful in this case."
+    },
+    {
+      "start": 170.309,
+      "duration": 0,
+      "text": "going to be super helpful in this case."
+    },
+    {
+      "start": 170.31900000000002,
+      "duration": 0,
+      "text": "going to be super helpful in this case. If we were going to delete the head"
+    },
+    {
+      "start": 172.07,
+      "duration": 0,
+      "text": "If we were going to delete the head"
+    },
+    {
+      "start": 172.07999999999998,
+      "duration": 0,
+      "text": "If we were going to delete the head node, then a demi node would come in"
+    },
+    {
+      "start": 174.07,
+      "duration": 0,
+      "text": "node, then a demi node would come in"
+    },
+    {
+      "start": 174.07999999999998,
+      "duration": 0,
+      "text": "node, then a demi node would come in handy because in that case, you know,"
+    },
+    {
+      "start": 175.589,
+      "duration": 0,
+      "text": "handy because in that case, you know,"
+    },
+    {
+      "start": 175.599,
+      "duration": 0,
+      "text": "handy because in that case, you know, let's say we delete this node, then we'd"
+    },
+    {
+      "start": 177.03,
+      "duration": 0,
+      "text": "let's say we delete this node, then we'd"
+    },
+    {
+      "start": 177.04,
+      "duration": 0,
+      "text": "let's say we delete this node, then we'd have to take this pointer and then point"
+    },
+    {
+      "start": 178.39,
+      "duration": 0,
+      "text": "have to take this pointer and then point"
+    },
+    {
+      "start": 178.4,
+      "duration": 0,
+      "text": "have to take this pointer and then point it here. And the good thing about the"
+    },
+    {
+      "start": 179.82999999999998,
+      "duration": 0,
+      "text": "it here. And the good thing about the"
+    },
+    {
+      "start": 179.84,
+      "duration": 0,
+      "text": "it here. And the good thing about the demi node would be that the demi node is"
+    },
+    {
+      "start": 182.07,
+      "duration": 0,
+      "text": "demi node would be that the demi node is"
+    },
+    {
+      "start": 182.08,
+      "duration": 0,
+      "text": "demi node would be that the demi node is always going to be pointing at the head."
+    },
+    {
+      "start": 183.509,
+      "duration": 0,
+      "text": "always going to be pointing at the head."
+    },
+    {
+      "start": 183.519,
+      "duration": 0,
+      "text": "always going to be pointing at the head. If we have a new head, or if the head"
+    },
+    {
+      "start": 185.83,
+      "duration": 0,
+      "text": "If we have a new head, or if the head"
+    },
+    {
+      "start": 185.84,
+      "duration": 0,
+      "text": "If we have a new head, or if the head ended up staying the same, the demi node"
+    },
+    {
+      "start": 187.50900000000001,
+      "duration": 0,
+      "text": "ended up staying the same, the demi node"
+    },
+    {
+      "start": 187.519,
+      "duration": 0,
+      "text": "ended up staying the same, the demi node is always going to point at the head."
+    },
+    {
+      "start": 189.50900000000001,
+      "duration": 0,
+      "text": "is always going to point at the head."
+    },
+    {
+      "start": 189.519,
+      "duration": 0,
+      "text": "is always going to point at the head. But in this case, the head is always"
+    },
+    {
+      "start": 191.03,
+      "duration": 0,
+      "text": "But in this case, the head is always"
+    },
+    {
+      "start": 191.04,
+      "duration": 0,
+      "text": "But in this case, the head is always going to stay the same. So we don't even"
+    },
+    {
+      "start": 192.79,
+      "duration": 0,
+      "text": "going to stay the same. So we don't even"
+    },
+    {
+      "start": 192.8,
+      "duration": 0,
+      "text": "going to stay the same. So we don't even need that dummy node. But in terms of"
+    },
+    {
+      "start": 194.869,
+      "duration": 0,
+      "text": "need that dummy node. But in terms of"
+    },
+    {
+      "start": 194.879,
+      "duration": 0,
+      "text": "need that dummy node. But in terms of the actual algorithm, uh, of course, to"
+    },
+    {
+      "start": 197.50900000000001,
+      "duration": 0,
+      "text": "the actual algorithm, uh, of course, to"
+    },
+    {
+      "start": 197.519,
+      "duration": 0,
+      "text": "the actual algorithm, uh, of course, to iterate over this linked list, we're"
+    },
+    {
+      "start": 199.27,
+      "duration": 0,
+      "text": "iterate over this linked list, we're"
+    },
+    {
+      "start": 199.28,
+      "duration": 0,
+      "text": "iterate over this linked list, we're going to need some pointer, right? I'm"
+    },
+    {
+      "start": 200.55,
+      "duration": 0,
+      "text": "going to need some pointer, right? I'm"
+    },
+    {
+      "start": 200.56,
+      "duration": 0,
+      "text": "going to need some pointer, right? I'm just going to call it cur. It's going to"
+    },
+    {
+      "start": 201.91,
+      "duration": 0,
+      "text": "just going to call it cur. It's going to"
+    },
+    {
+      "start": 201.92000000000002,
+      "duration": 0,
+      "text": "just going to call it cur. It's going to point at whatever the current node"
+    },
+    {
+      "start": 203.35,
+      "duration": 0,
+      "text": "point at whatever the current node"
+    },
+    {
+      "start": 203.36,
+      "duration": 0,
+      "text": "point at whatever the current node happens to be. And of course, initially,"
+    },
+    {
+      "start": 205.11,
+      "duration": 0,
+      "text": "happens to be. And of course, initially,"
+    },
+    {
+      "start": 205.12,
+      "duration": 0,
+      "text": "happens to be. And of course, initially, it's going to be at the head of the"
+    },
+    {
+      "start": 206.39,
+      "duration": 0,
+      "text": "it's going to be at the head of the"
+    },
+    {
+      "start": 206.4,
+      "duration": 0,
+      "text": "it's going to be at the head of the linked list. And we know that the list"
+    },
+    {
+      "start": 208.55,
+      "duration": 0,
+      "text": "linked list. And we know that the list"
+    },
+    {
+      "start": 208.56,
+      "duration": 0,
+      "text": "linked list. And we know that the list is sorted. So of course, duplicates are"
+    },
+    {
+      "start": 210.07,
+      "duration": 0,
+      "text": "is sorted. So of course, duplicates are"
+    },
+    {
+      "start": 210.07999999999998,
+      "duration": 0,
+      "text": "is sorted. So of course, duplicates are going to be right next to each other. So"
+    },
+    {
+      "start": 211.35,
+      "duration": 0,
+      "text": "going to be right next to each other. So"
+    },
+    {
+      "start": 211.36,
+      "duration": 0,
+      "text": "going to be right next to each other. So the question now is this is the current"
+    },
+    {
+      "start": 213.50900000000001,
+      "duration": 0,
+      "text": "the question now is this is the current"
+    },
+    {
+      "start": 213.519,
+      "duration": 0,
+      "text": "the question now is this is the current node. Is the next node right after it,"
+    },
+    {
+      "start": 216.949,
+      "duration": 0,
+      "text": "node. Is the next node right after it,"
+    },
+    {
+      "start": 216.959,
+      "duration": 0,
+      "text": "node. Is the next node right after it, is it a duplicate? Right? Is this the"
+    },
+    {
+      "start": 219.11,
+      "duration": 0,
+      "text": "is it a duplicate? Right? Is this the"
+    },
+    {
+      "start": 219.12,
+      "duration": 0,
+      "text": "is it a duplicate? Right? Is this the same as the current node? And in this"
+    },
+    {
+      "start": 221.35,
+      "duration": 0,
+      "text": "same as the current node? And in this"
+    },
+    {
+      "start": 221.36,
+      "duration": 0,
+      "text": "same as the current node? And in this case, yes, it is. So what does that"
+    },
+    {
+      "start": 223.99,
+      "duration": 0,
+      "text": "case, yes, it is. So what does that"
+    },
+    {
+      "start": 224.0,
+      "duration": 0,
+      "text": "case, yes, it is. So what does that mean? Of course, we have to delete this"
+    },
+    {
+      "start": 225.50900000000001,
+      "duration": 0,
+      "text": "mean? Of course, we have to delete this"
+    },
+    {
+      "start": 225.519,
+      "duration": 0,
+      "text": "mean? Of course, we have to delete this node, right? We don't want duplicates."
+    },
+    {
+      "start": 227.03,
+      "duration": 0,
+      "text": "node, right? We don't want duplicates."
+    },
+    {
+      "start": 227.04,
+      "duration": 0,
+      "text": "node, right? We don't want duplicates. We have to remove this duplicate. How do"
+    },
+    {
+      "start": 228.869,
+      "duration": 0,
+      "text": "We have to remove this duplicate. How do"
+    },
+    {
+      "start": 228.879,
+      "duration": 0,
+      "text": "We have to remove this duplicate. How do we do that? Well, since this is our"
+    },
+    {
+      "start": 230.71,
+      "duration": 0,
+      "text": "we do that? Well, since this is our"
+    },
+    {
+      "start": 230.72,
+      "duration": 0,
+      "text": "we do that? Well, since this is our current, that means this is"
+    },
+    {
+      "start": 232.47,
+      "duration": 0,
+      "text": "current, that means this is"
+    },
+    {
+      "start": 232.48,
+      "duration": 0,
+      "text": "current, that means this is current.next,"
+    },
+    {
+      "start": 234.55,
+      "duration": 0,
+      "text": "current.next,"
+    },
+    {
+      "start": 234.56,
+      "duration": 0,
+      "text": "current.next, right? But we don't want current.next to"
+    },
+    {
+      "start": 237.11,
+      "duration": 0,
+      "text": "right? But we don't want current.next to"
+    },
+    {
+      "start": 237.12,
+      "duration": 0,
+      "text": "right? But we don't want current.next to you know exist in the linked list. So"
+    },
+    {
+      "start": 238.55,
+      "duration": 0,
+      "text": "you know exist in the linked list. So"
+    },
+    {
+      "start": 238.56,
+      "duration": 0,
+      "text": "you know exist in the linked list. So what do we have to do? We have to take"
+    },
+    {
+      "start": 239.67000000000002,
+      "duration": 0,
+      "text": "what do we have to do? We have to take"
+    },
+    {
+      "start": 239.68,
+      "duration": 0,
+      "text": "what do we have to do? We have to take this pointer uh you know change it to be"
+    },
+    {
+      "start": 242.869,
+      "duration": 0,
+      "text": "this pointer uh you know change it to be"
+    },
+    {
+      "start": 242.879,
+      "duration": 0,
+      "text": "this pointer uh you know change it to be the next node, right? And that'll"
+    },
+    {
+      "start": 244.949,
+      "duration": 0,
+      "text": "the next node, right? And that'll"
+    },
+    {
+      "start": 244.959,
+      "duration": 0,
+      "text": "the next node, right? And that'll effectively delete this node from the"
+    },
+    {
+      "start": 246.71,
+      "duration": 0,
+      "text": "effectively delete this node from the"
+    },
+    {
+      "start": 246.72,
+      "duration": 0,
+      "text": "effectively delete this node from the list. The operation we would do to you"
+    },
+    {
+      "start": 249.11,
+      "duration": 0,
+      "text": "list. The operation we would do to you"
+    },
+    {
+      "start": 249.12,
+      "duration": 0,
+      "text": "list. The operation we would do to you know reassign this pointer is basically"
+    },
+    {
+      "start": 250.789,
+      "duration": 0,
+      "text": "know reassign this pointer is basically"
+    },
+    {
+      "start": 250.799,
+      "duration": 0,
+      "text": "know reassign this pointer is basically say current.next"
+    },
+    {
+      "start": 253.19,
+      "duration": 0,
+      "text": "say current.next"
+    },
+    {
+      "start": 253.2,
+      "duration": 0,
+      "text": "say current.next current.next which initially was"
+    },
+    {
+      "start": 255.429,
+      "duration": 0,
+      "text": "current.next which initially was"
+    },
+    {
+      "start": 255.439,
+      "duration": 0,
+      "text": "current.next which initially was pointing at this node right is now going"
+    },
+    {
+      "start": 258.15,
+      "duration": 0,
+      "text": "pointing at this node right is now going"
+    },
+    {
+      "start": 258.16,
+      "duration": 0,
+      "text": "pointing at this node right is now going to be pointing at current.next.next."
+    },
+    {
+      "start": 260.55,
+      "duration": 0,
+      "text": "to be pointing at current.next.next."
+    },
+    {
+      "start": 260.56,
+      "duration": 0,
+      "text": "to be pointing at current.next.next. So the node that comes after it over"
+    },
+    {
+      "start": 262.95,
+      "duration": 0,
+      "text": "So the node that comes after it over"
+    },
+    {
+      "start": 262.96,
+      "duration": 0,
+      "text": "So the node that comes after it over here right so basically what we did is"
+    },
+    {
+      "start": 265.189,
+      "duration": 0,
+      "text": "here right so basically what we did is"
+    },
+    {
+      "start": 265.199,
+      "duration": 0,
+      "text": "here right so basically what we did is we took this node and have now have it"
+    },
+    {
+      "start": 267.83,
+      "duration": 0,
+      "text": "we took this node and have now have it"
+    },
+    {
+      "start": 267.84,
+      "duration": 0,
+      "text": "we took this node and have now have it point at the next.next node which"
+    },
+    {
+      "start": 270.629,
+      "duration": 0,
+      "text": "point at the next.next node which"
+    },
+    {
+      "start": 270.639,
+      "duration": 0,
+      "text": "point at the next.next node which basically deleted this node from the uh"
+    },
+    {
+      "start": 274.55,
+      "duration": 0,
+      "text": "basically deleted this node from the uh"
+    },
+    {
+      "start": 274.56,
+      "duration": 0,
+      "text": "basically deleted this node from the uh linked list. And I'm actually going to"
+    },
+    {
+      "start": 276.39,
+      "duration": 0,
+      "text": "linked list. And I'm actually going to"
+    },
+    {
+      "start": 276.4,
+      "duration": 0,
+      "text": "linked list. And I'm actually going to change the value of this node from two"
+    },
+    {
+      "start": 278.15,
+      "duration": 0,
+      "text": "change the value of this node from two"
+    },
+    {
+      "start": 278.15999999999997,
+      "duration": 0,
+      "text": "change the value of this node from two to a one just to illustrate this problem"
+    },
+    {
+      "start": 281.11,
+      "duration": 0,
+      "text": "to a one just to illustrate this problem"
+    },
+    {
+      "start": 281.12,
+      "duration": 0,
+      "text": "to a one just to illustrate this problem a little bit better. So now our current"
+    },
+    {
+      "start": 283.59000000000003,
+      "duration": 0,
+      "text": "a little bit better. So now our current"
+    },
+    {
+      "start": 283.6,
+      "duration": 0,
+      "text": "a little bit better. So now our current pointer is still here, but we changed"
+    },
+    {
+      "start": 286.23,
+      "duration": 0,
+      "text": "pointer is still here, but we changed"
+    },
+    {
+      "start": 286.24,
+      "duration": 0,
+      "text": "pointer is still here, but we changed the next node to now be here. So our"
+    },
+    {
+      "start": 288.15,
+      "duration": 0,
+      "text": "the next node to now be here. So our"
+    },
+    {
+      "start": 288.15999999999997,
+      "duration": 0,
+      "text": "the next node to now be here. So our current next is now at this node. So"
+    },
+    {
+      "start": 292.23,
+      "duration": 0,
+      "text": "current next is now at this node. So"
+    },
+    {
+      "start": 292.24,
+      "duration": 0,
+      "text": "current next is now at this node. So again, we want to check uh you know our"
+    },
+    {
+      "start": 295.03,
+      "duration": 0,
+      "text": "again, we want to check uh you know our"
+    },
+    {
+      "start": 295.04,
+      "duration": 0,
+      "text": "again, we want to check uh you know our current pointer stays here. It stays at"
+    },
+    {
+      "start": 296.71,
+      "duration": 0,
+      "text": "current pointer stays here. It stays at"
+    },
+    {
+      "start": 296.72,
+      "duration": 0,
+      "text": "current pointer stays here. It stays at the same node because there could still"
+    },
+    {
+      "start": 298.79,
+      "duration": 0,
+      "text": "the same node because there could still"
+    },
+    {
+      "start": 298.8,
+      "duration": 0,
+      "text": "the same node because there could still be more duplicates of the node one. So"
+    },
+    {
+      "start": 302.15,
+      "duration": 0,
+      "text": "be more duplicates of the node one. So"
+    },
+    {
+      "start": 302.16,
+      "duration": 0,
+      "text": "be more duplicates of the node one. So now we're going to check uh is this"
+    },
+    {
+      "start": 303.99,
+      "duration": 0,
+      "text": "now we're going to check uh is this"
+    },
+    {
+      "start": 304.0,
+      "duration": 0,
+      "text": "now we're going to check uh is this still the same as our current node."
+    },
+    {
+      "start": 305.749,
+      "duration": 0,
+      "text": "still the same as our current node."
+    },
+    {
+      "start": 305.759,
+      "duration": 0,
+      "text": "still the same as our current node. Again, it's still the same. So we're"
+    },
+    {
+      "start": 307.59,
+      "duration": 0,
+      "text": "Again, it's still the same. So we're"
+    },
+    {
+      "start": 307.6,
+      "duration": 0,
+      "text": "Again, it's still the same. So we're going to do the exact same operation."
+    },
+    {
+      "start": 309.67,
+      "duration": 0,
+      "text": "going to do the exact same operation."
+    },
+    {
+      "start": 309.68,
+      "duration": 0,
+      "text": "going to do the exact same operation. We're going to you know basically delete"
+    },
+    {
+      "start": 312.15,
+      "duration": 0,
+      "text": "We're going to you know basically delete"
+    },
+    {
+      "start": 312.16,
+      "duration": 0,
+      "text": "We're going to you know basically delete this pointer and you know delete this"
+    },
+    {
+      "start": 314.469,
+      "duration": 0,
+      "text": "this pointer and you know delete this"
+    },
+    {
+      "start": 314.479,
+      "duration": 0,
+      "text": "this pointer and you know delete this new pointer that we just set pretty much"
+    },
+    {
+      "start": 316.469,
+      "duration": 0,
+      "text": "new pointer that we just set pretty much"
+    },
+    {
+      "start": 316.479,
+      "duration": 0,
+      "text": "new pointer that we just set pretty much and now have this one node point at the"
+    },
+    {
+      "start": 319.189,
+      "duration": 0,
+      "text": "and now have this one node point at the"
+    },
+    {
+      "start": 319.199,
+      "duration": 0,
+      "text": "and now have this one node point at the next node uh that comes right after this"
+    },
+    {
+      "start": 321.51,
+      "duration": 0,
+      "text": "next node uh that comes right after this"
+    },
+    {
+      "start": 321.52,
+      "duration": 0,
+      "text": "next node uh that comes right after this one which is a three. Now our current"
+    },
+    {
+      "start": 324.39,
+      "duration": 0,
+      "text": "one which is a three. Now our current"
+    },
+    {
+      "start": 324.4,
+      "duration": 0,
+      "text": "one which is a three. Now our current next would be at this next node which is"
+    },
+    {
+      "start": 326.55,
+      "duration": 0,
+      "text": "next would be at this next node which is"
+    },
+    {
+      "start": 326.56,
+      "duration": 0,
+      "text": "next would be at this next node which is three. And what we would now uh you know"
+    },
+    {
+      "start": 329.11,
+      "duration": 0,
+      "text": "three. And what we would now uh you know"
+    },
+    {
+      "start": 329.12,
+      "duration": 0,
+      "text": "three. And what we would now uh you know determine is that this is not the same"
+    },
+    {
+      "start": 330.79,
+      "duration": 0,
+      "text": "determine is that this is not the same"
+    },
+    {
+      "start": 330.8,
+      "duration": 0,
+      "text": "determine is that this is not the same as our current node. Right? Current is"
+    },
+    {
+      "start": 332.629,
+      "duration": 0,
+      "text": "as our current node. Right? Current is"
+    },
+    {
+      "start": 332.639,
+      "duration": 0,
+      "text": "as our current node. Right? Current is one. Current.next is three. So it's not"
+    },
+    {
+      "start": 334.79,
+      "duration": 0,
+      "text": "one. Current.next is three. So it's not"
+    },
+    {
+      "start": 334.8,
+      "duration": 0,
+      "text": "one. Current.next is three. So it's not a duplicate. So we don't have to delete"
+    },
+    {
+      "start": 336.71,
+      "duration": 0,
+      "text": "a duplicate. So we don't have to delete"
+    },
+    {
+      "start": 336.72,
+      "duration": 0,
+      "text": "a duplicate. So we don't have to delete it. So what does that mean for us? It"
+    },
+    {
+      "start": 338.79,
+      "duration": 0,
+      "text": "it. So what does that mean for us? It"
+    },
+    {
+      "start": 338.8,
+      "duration": 0,
+      "text": "it. So what does that mean for us? It means basically now that I've cleaned"
+    },
+    {
+      "start": 340.629,
+      "duration": 0,
+      "text": "means basically now that I've cleaned"
+    },
+    {
+      "start": 340.639,
+      "duration": 0,
+      "text": "means basically now that I've cleaned this up a little bit that our current"
+    },
+    {
+      "start": 341.909,
+      "duration": 0,
+      "text": "this up a little bit that our current"
+    },
+    {
+      "start": 341.919,
+      "duration": 0,
+      "text": "this up a little bit that our current pointer can be shifted from here to"
+    },
+    {
+      "start": 343.83,
+      "duration": 0,
+      "text": "pointer can be shifted from here to"
+    },
+    {
+      "start": 343.84000000000003,
+      "duration": 0,
+      "text": "pointer can be shifted from here to current.next which is now pointing here."
+    },
+    {
+      "start": 345.99,
+      "duration": 0,
+      "text": "current.next which is now pointing here."
+    },
+    {
+      "start": 346.0,
+      "duration": 0,
+      "text": "current.next which is now pointing here. So yeah, basically current pointer is"
+    },
+    {
+      "start": 348.469,
+      "duration": 0,
+      "text": "So yeah, basically current pointer is"
+    },
+    {
+      "start": 348.479,
+      "duration": 0,
+      "text": "So yeah, basically current pointer is here now. And we'd you know finish up"
+    },
+    {
+      "start": 350.39,
+      "duration": 0,
+      "text": "here now. And we'd you know finish up"
+    },
+    {
+      "start": 350.4,
+      "duration": 0,
+      "text": "here now. And we'd you know finish up the algorithm by saying okay is this"
+    },
+    {
+      "start": 351.99,
+      "duration": 0,
+      "text": "the algorithm by saying okay is this"
+    },
+    {
+      "start": 352.0,
+      "duration": 0,
+      "text": "the algorithm by saying okay is this equal to current.next which is over"
+    },
+    {
+      "start": 353.749,
+      "duration": 0,
+      "text": "equal to current.next which is over"
+    },
+    {
+      "start": 353.759,
+      "duration": 0,
+      "text": "equal to current.next which is over here. Uh well yes they're the same. So"
+    },
+    {
+      "start": 356.55,
+      "duration": 0,
+      "text": "here. Uh well yes they're the same. So"
+    },
+    {
+      "start": 356.56,
+      "duration": 0,
+      "text": "here. Uh well yes they're the same. So now uh we're going to delete this"
+    },
+    {
+      "start": 358.469,
+      "duration": 0,
+      "text": "now uh we're going to delete this"
+    },
+    {
+      "start": 358.479,
+      "duration": 0,
+      "text": "now uh we're going to delete this pointer and set it to whatever comes"
+    },
+    {
+      "start": 360.79,
+      "duration": 0,
+      "text": "pointer and set it to whatever comes"
+    },
+    {
+      "start": 360.8,
+      "duration": 0,
+      "text": "pointer and set it to whatever comes after node three which of course here is"
+    },
+    {
+      "start": 364.469,
+      "duration": 0,
+      "text": "after node three which of course here is"
+    },
+    {
+      "start": 364.479,
+      "duration": 0,
+      "text": "after node three which of course here is null and we check is null the same as"
+    },
+    {
+      "start": 367.35,
+      "duration": 0,
+      "text": "null and we check is null the same as"
+    },
+    {
+      "start": 367.36,
+      "duration": 0,
+      "text": "null and we check is null the same as three. Of course it's not the same. So"
+    },
+    {
+      "start": 369.909,
+      "duration": 0,
+      "text": "three. Of course it's not the same. So"
+    },
+    {
+      "start": 369.919,
+      "duration": 0,
+      "text": "three. Of course it's not the same. So uh you know we can take our current"
+    },
+    {
+      "start": 371.189,
+      "duration": 0,
+      "text": "uh you know we can take our current"
+    },
+    {
+      "start": 371.199,
+      "duration": 0,
+      "text": "uh you know we can take our current pointer and shift it uh to the next"
+    },
+    {
+      "start": 373.11,
+      "duration": 0,
+      "text": "pointer and shift it uh to the next"
+    },
+    {
+      "start": 373.12,
+      "duration": 0,
+      "text": "pointer and shift it uh to the next pointer which now is at null. So current"
+    },
+    {
+      "start": 375.99,
+      "duration": 0,
+      "text": "pointer which now is at null. So current"
+    },
+    {
+      "start": 376.0,
+      "duration": 0,
+      "text": "pointer which now is at null. So current is at null. That of course means we're"
+    },
+    {
+      "start": 377.59,
+      "duration": 0,
+      "text": "is at null. That of course means we're"
+    },
+    {
+      "start": 377.6,
+      "duration": 0,
+      "text": "is at null. That of course means we're done with the algorithm and we have"
+    },
+    {
+      "start": 379.43,
+      "duration": 0,
+      "text": "done with the algorithm and we have"
+    },
+    {
+      "start": 379.44,
+      "duration": 0,
+      "text": "done with the algorithm and we have finished. We can return the head of the"
+    },
+    {
+      "start": 380.95,
+      "duration": 0,
+      "text": "finished. We can return the head of the"
+    },
+    {
+      "start": 380.96,
+      "duration": 0,
+      "text": "finished. We can return the head of the linked list. So the new linked list"
+    },
+    {
+      "start": 383.11,
+      "duration": 0,
+      "text": "linked list. So the new linked list"
+    },
+    {
+      "start": 383.12,
+      "duration": 0,
+      "text": "linked list. So the new linked list looks like this pretty much, right? One,"
+    },
+    {
+      "start": 386.309,
+      "duration": 0,
+      "text": "looks like this pretty much, right? One,"
+    },
+    {
+      "start": 386.319,
+      "duration": 0,
+      "text": "looks like this pretty much, right? One, three. Uh not not a second three. I"
+    },
+    {
+      "start": 388.87,
+      "duration": 0,
+      "text": "three. Uh not not a second three. I"
+    },
+    {
+      "start": 388.88,
+      "duration": 0,
+      "text": "three. Uh not not a second three. I don't know why I did that. Just one and"
+    },
+    {
+      "start": 390.23,
+      "duration": 0,
+      "text": "don't know why I did that. Just one and"
+    },
+    {
+      "start": 390.24,
+      "duration": 0,
+      "text": "don't know why I did that. Just one and three, right? That's the entire length"
+    },
+    {
+      "start": 391.749,
+      "duration": 0,
+      "text": "three, right? That's the entire length"
+    },
+    {
+      "start": 391.759,
+      "duration": 0,
+      "text": "three, right? That's the entire length list. So we return it and we're done. Uh"
+    },
+    {
+      "start": 393.749,
+      "duration": 0,
+      "text": "list. So we return it and we're done. Uh"
+    },
+    {
+      "start": 393.759,
+      "duration": 0,
+      "text": "list. So we return it and we're done. Uh as you can tell from the algorithm, we"
+    },
+    {
+      "start": 395.27,
+      "duration": 0,
+      "text": "as you can tell from the algorithm, we"
+    },
+    {
+      "start": 395.28,
+      "duration": 0,
+      "text": "as you can tell from the algorithm, we really only had to look at each node"
+    },
+    {
+      "start": 397.189,
+      "duration": 0,
+      "text": "really only had to look at each node"
+    },
+    {
+      "start": 397.199,
+      "duration": 0,
+      "text": "really only had to look at each node once, right? So we just had to iterate"
+    },
+    {
+      "start": 398.79,
+      "duration": 0,
+      "text": "once, right? So we just had to iterate"
+    },
+    {
+      "start": 398.8,
+      "duration": 0,
+      "text": "once, right? So we just had to iterate over the entire linked list. So the"
+    },
+    {
+      "start": 401.51,
+      "duration": 0,
+      "text": "over the entire linked list. So the"
+    },
+    {
+      "start": 401.52,
+      "duration": 0,
+      "text": "over the entire linked list. So the overall time complexity is big O of N."
+    },
+    {
+      "start": 403.51,
+      "duration": 0,
+      "text": "overall time complexity is big O of N."
+    },
+    {
+      "start": 403.52,
+      "duration": 0,
+      "text": "overall time complexity is big O of N. We don't really need any extra memory."
+    },
+    {
+      "start": 405.83,
+      "duration": 0,
+      "text": "We don't really need any extra memory."
+    },
+    {
+      "start": 405.84000000000003,
+      "duration": 0,
+      "text": "We don't really need any extra memory. So the memory complexity is bigo of one."
+    },
+    {
+      "start": 408.07,
+      "duration": 0,
+      "text": "So the memory complexity is bigo of one."
+    },
+    {
+      "start": 408.08,
+      "duration": 0,
+      "text": "So the memory complexity is bigo of one. Now, just to give you a preview, the way"
+    },
+    {
+      "start": 410.23,
+      "duration": 0,
+      "text": "Now, just to give you a preview, the way"
+    },
+    {
+      "start": 410.24,
+      "duration": 0,
+      "text": "Now, just to give you a preview, the way we're actually going to implement this"
+    },
+    {
+      "start": 411.749,
+      "duration": 0,
+      "text": "we're actually going to implement this"
+    },
+    {
+      "start": 411.759,
+      "duration": 0,
+      "text": "we're actually going to implement this algorithm is nested loops. So, we're"
+    },
+    {
+      "start": 414.71,
+      "duration": 0,
+      "text": "algorithm is nested loops. So, we're"
+    },
+    {
+      "start": 414.72,
+      "duration": 0,
+      "text": "algorithm is nested loops. So, we're going to have an outer loop. Let's call"
+    },
+    {
+      "start": 416.15,
+      "duration": 0,
+      "text": "going to have an outer loop. Let's call"
+    },
+    {
+      "start": 416.15999999999997,
+      "duration": 0,
+      "text": "going to have an outer loop. Let's call that loop one. And then we're going to"
+    },
+    {
+      "start": 418.15,
+      "duration": 0,
+      "text": "that loop one. And then we're going to"
+    },
+    {
+      "start": 418.15999999999997,
+      "duration": 0,
+      "text": "that loop one. And then we're going to have an inner loop. Let's call that loop"
+    },
+    {
+      "start": 421.51,
+      "duration": 0,
+      "text": "have an inner loop. Let's call that loop"
+    },
+    {
+      "start": 421.52,
+      "duration": 0,
+      "text": "have an inner loop. Let's call that loop two. Now, you might think, how is the"
+    },
+    {
+      "start": 423.589,
+      "duration": 0,
+      "text": "two. Now, you might think, how is the"
+    },
+    {
+      "start": 423.599,
+      "duration": 0,
+      "text": "two. Now, you might think, how is the time complexity O of N if we have uh"
+    },
+    {
+      "start": 426.309,
+      "duration": 0,
+      "text": "time complexity O of N if we have uh"
+    },
+    {
+      "start": 426.319,
+      "duration": 0,
+      "text": "time complexity O of N if we have uh nested loops? That's one of the most"
+    },
+    {
+      "start": 427.99,
+      "duration": 0,
+      "text": "nested loops? That's one of the most"
+    },
+    {
+      "start": 428.0,
+      "duration": 0,
+      "text": "nested loops? That's one of the most common questions I get. And just because"
+    },
+    {
+      "start": 429.67,
+      "duration": 0,
+      "text": "common questions I get. And just because"
+    },
+    {
+      "start": 429.68,
+      "duration": 0,
+      "text": "common questions I get. And just because we have nested loops does not mean the"
+    },
+    {
+      "start": 431.67,
+      "duration": 0,
+      "text": "we have nested loops does not mean the"
+    },
+    {
+      "start": 431.68,
+      "duration": 0,
+      "text": "we have nested loops does not mean the time complexity is N squ. Let me show"
+    },
+    {
+      "start": 433.83,
+      "duration": 0,
+      "text": "time complexity is N squ. Let me show"
+    },
+    {
+      "start": 433.84,
+      "duration": 0,
+      "text": "time complexity is N squ. Let me show you why. Because as you saw from the"
+    },
+    {
+      "start": 436.07,
+      "duration": 0,
+      "text": "you why. Because as you saw from the"
+    },
+    {
+      "start": 436.08,
+      "duration": 0,
+      "text": "you why. Because as you saw from the explanation, our loop one is the outer"
+    },
+    {
+      "start": 438.39,
+      "duration": 0,
+      "text": "explanation, our loop one is the outer"
+    },
+    {
+      "start": 438.4,
+      "duration": 0,
+      "text": "explanation, our loop one is the outer loop. That's going to be what determines"
+    },
+    {
+      "start": 440.23,
+      "duration": 0,
+      "text": "loop. That's going to be what determines"
+    },
+    {
+      "start": 440.24,
+      "duration": 0,
+      "text": "loop. That's going to be what determines where our current pointer is. So each"
+    },
+    {
+      "start": 442.469,
+      "duration": 0,
+      "text": "where our current pointer is. So each"
+    },
+    {
+      "start": 442.479,
+      "duration": 0,
+      "text": "where our current pointer is. So each time we shift the current pointer, the"
+    },
+    {
+      "start": 444.79,
+      "duration": 0,
+      "text": "time we shift the current pointer, the"
+    },
+    {
+      "start": 444.8,
+      "duration": 0,
+      "text": "time we shift the current pointer, the outer loop is what's going to determine"
+    },
+    {
+      "start": 446.15,
+      "duration": 0,
+      "text": "outer loop is what's going to determine"
+    },
+    {
+      "start": 446.16,
+      "duration": 0,
+      "text": "outer loop is what's going to determine that. You saw that our current pointer"
+    },
+    {
+      "start": 448.15,
+      "duration": 0,
+      "text": "that. You saw that our current pointer"
+    },
+    {
+      "start": 448.16,
+      "duration": 0,
+      "text": "that. You saw that our current pointer was initially at the first node and then"
+    },
+    {
+      "start": 450.23,
+      "duration": 0,
+      "text": "was initially at the first node and then"
+    },
+    {
+      "start": 450.24,
+      "duration": 0,
+      "text": "was initially at the first node and then next uh we shifted it to this node,"
+    },
+    {
+      "start": 452.87,
+      "duration": 0,
+      "text": "next uh we shifted it to this node,"
+    },
+    {
+      "start": 452.88,
+      "duration": 0,
+      "text": "next uh we shifted it to this node, right? We basically skipped some nodes"
+    },
+    {
+      "start": 454.55,
+      "duration": 0,
+      "text": "right? We basically skipped some nodes"
+    },
+    {
+      "start": 454.56,
+      "duration": 0,
+      "text": "right? We basically skipped some nodes in between. And the reason is because we"
+    },
+    {
+      "start": 456.629,
+      "duration": 0,
+      "text": "in between. And the reason is because we"
+    },
+    {
+      "start": 456.639,
+      "duration": 0,
+      "text": "in between. And the reason is because we had our current pointer here and then we"
+    },
+    {
+      "start": 458.15,
+      "duration": 0,
+      "text": "had our current pointer here and then we"
+    },
+    {
+      "start": 458.15999999999997,
+      "duration": 0,
+      "text": "had our current pointer here and then we shifted it here. uh because in between"
+    },
+    {
+      "start": 460.23,
+      "duration": 0,
+      "text": "shifted it here. uh because in between"
+    },
+    {
+      "start": 460.24,
+      "duration": 0,
+      "text": "shifted it here. uh because in between the nested loop, the inner loop is the"
+    },
+    {
+      "start": 462.23,
+      "duration": 0,
+      "text": "the nested loop, the inner loop is the"
+    },
+    {
+      "start": 462.24,
+      "duration": 0,
+      "text": "the nested loop, the inner loop is the one that basically deleted this node in"
+    },
+    {
+      "start": 464.87,
+      "duration": 0,
+      "text": "one that basically deleted this node in"
+    },
+    {
+      "start": 464.88,
+      "duration": 0,
+      "text": "one that basically deleted this node in between and then it deleted uh this node"
+    },
+    {
+      "start": 467.67,
+      "duration": 0,
+      "text": "between and then it deleted uh this node"
+    },
+    {
+      "start": 467.68,
+      "duration": 0,
+      "text": "between and then it deleted uh this node again, right? Our inner loop is"
+    },
+    {
+      "start": 469.189,
+      "duration": 0,
+      "text": "again, right? Our inner loop is"
+    },
+    {
+      "start": 469.199,
+      "duration": 0,
+      "text": "again, right? Our inner loop is basically what takes care of the"
+    },
+    {
+      "start": 470.39,
+      "duration": 0,
+      "text": "basically what takes care of the"
+    },
+    {
+      "start": 470.4,
+      "duration": 0,
+      "text": "basically what takes care of the duplicates and our outer loop is what"
+    },
+    {
+      "start": 472.79,
+      "duration": 0,
+      "text": "duplicates and our outer loop is what"
+    },
+    {
+      "start": 472.8,
+      "duration": 0,
+      "text": "duplicates and our outer loop is what takes care of the actual unique value"
+    },
+    {
+      "start": 475.43,
+      "duration": 0,
+      "text": "takes care of the actual unique value"
+    },
+    {
+      "start": 475.44,
+      "duration": 0,
+      "text": "takes care of the actual unique value nodes. And our inner loop also, you"
+    },
+    {
+      "start": 477.909,
+      "duration": 0,
+      "text": "nodes. And our inner loop also, you"
+    },
+    {
+      "start": 477.919,
+      "duration": 0,
+      "text": "nodes. And our inner loop also, you know, deleted this one, which is why our"
+    },
+    {
+      "start": 479.99,
+      "duration": 0,
+      "text": "know, deleted this one, which is why our"
+    },
+    {
+      "start": 480.0,
+      "duration": 0,
+      "text": "know, deleted this one, which is why our current pointer just skipped from here"
+    },
+    {
+      "start": 481.67,
+      "duration": 0,
+      "text": "current pointer just skipped from here"
+    },
+    {
+      "start": 481.68,
+      "duration": 0,
+      "text": "current pointer just skipped from here all the way to here. So that's kind of"
+    },
+    {
+      "start": 483.11,
+      "duration": 0,
+      "text": "all the way to here. So that's kind of"
+    },
+    {
+      "start": 483.12,
+      "duration": 0,
+      "text": "all the way to here. So that's kind of why uh hopefully the colors make it a"
+    },
+    {
+      "start": 486.23,
+      "duration": 0,
+      "text": "why uh hopefully the colors make it a"
+    },
+    {
+      "start": 486.24,
+      "duration": 0,
+      "text": "why uh hopefully the colors make it a little bit uh illustrative of just"
+    },
+    {
+      "start": 488.309,
+      "duration": 0,
+      "text": "little bit uh illustrative of just"
+    },
+    {
+      "start": 488.319,
+      "duration": 0,
+      "text": "little bit uh illustrative of just because we have two loops doesn't mean"
+    },
+    {
+      "start": 490.15,
+      "duration": 0,
+      "text": "because we have two loops doesn't mean"
+    },
+    {
+      "start": 490.16,
+      "duration": 0,
+      "text": "because we have two loops doesn't mean with the time complexity was n squ you"
+    },
+    {
+      "start": 492.15,
+      "duration": 0,
+      "text": "with the time complexity was n squ you"
+    },
+    {
+      "start": 492.16,
+      "duration": 0,
+      "text": "with the time complexity was n squ you know each node was basically visited"
+    },
+    {
+      "start": 493.909,
+      "duration": 0,
+      "text": "know each node was basically visited"
+    },
+    {
+      "start": 493.919,
+      "duration": 0,
+      "text": "know each node was basically visited once. So without further ado let's jump"
+    },
+    {
+      "start": 496.15,
+      "duration": 0,
+      "text": "once. So without further ado let's jump"
+    },
+    {
+      "start": 496.16,
+      "duration": 0,
+      "text": "once. So without further ado let's jump into the code. So now let's do the code"
+    },
+    {
+      "start": 497.99,
+      "duration": 0,
+      "text": "into the code. So now let's do the code"
+    },
+    {
+      "start": 498.0,
+      "duration": 0,
+      "text": "into the code. So now let's do the code and the best part is now that we have"
+    },
+    {
+      "start": 499.83,
+      "duration": 0,
+      "text": "and the best part is now that we have"
+    },
+    {
+      "start": 499.84,
+      "duration": 0,
+      "text": "and the best part is now that we have really spent a lot of time understanding"
+    },
+    {
+      "start": 501.67,
+      "duration": 0,
+      "text": "really spent a lot of time understanding"
+    },
+    {
+      "start": 501.68,
+      "duration": 0,
+      "text": "really spent a lot of time understanding this problem. The code is actually"
+    },
+    {
+      "start": 503.189,
+      "duration": 0,
+      "text": "this problem. The code is actually"
+    },
+    {
+      "start": 503.199,
+      "duration": 0,
+      "text": "this problem. The code is actually really easy. So uh like we said the"
+    },
+    {
+      "start": 505.909,
+      "duration": 0,
+      "text": "really easy. So uh like we said the"
+    },
+    {
+      "start": 505.919,
+      "duration": 0,
+      "text": "really easy. So uh like we said the current pointer is initially going to be"
+    },
+    {
+      "start": 507.27,
+      "duration": 0,
+      "text": "current pointer is initially going to be"
+    },
+    {
+      "start": 507.28,
+      "duration": 0,
+      "text": "current pointer is initially going to be set to the head and we're going to have"
+    },
+    {
+      "start": 508.869,
+      "duration": 0,
+      "text": "set to the head and we're going to have"
+    },
+    {
+      "start": 508.879,
+      "duration": 0,
+      "text": "set to the head and we're going to have an outer loop. This loop is going to"
+    },
+    {
+      "start": 510.79,
+      "duration": 0,
+      "text": "an outer loop. This loop is going to"
+    },
+    {
+      "start": 510.8,
+      "duration": 0,
+      "text": "an outer loop. This loop is going to determine where current happens to be."
+    },
+    {
+      "start": 512.7090000000001,
+      "duration": 0,
+      "text": "determine where current happens to be."
+    },
+    {
+      "start": 512.719,
+      "duration": 0,
+      "text": "determine where current happens to be. And of course, we're going to continue"
+    },
+    {
+      "start": 514.31,
+      "duration": 0,
+      "text": "And of course, we're going to continue"
+    },
+    {
+      "start": 514.32,
+      "duration": 0,
+      "text": "And of course, we're going to continue doing this outer loop until current"
+    },
+    {
+      "start": 516.149,
+      "duration": 0,
+      "text": "doing this outer loop until current"
+    },
+    {
+      "start": 516.159,
+      "duration": 0,
+      "text": "doing this outer loop until current happens to be null. So, while it's not"
+    },
+    {
+      "start": 517.909,
+      "duration": 0,
+      "text": "happens to be null. So, while it's not"
+    },
+    {
+      "start": 517.919,
+      "duration": 0,
+      "text": "happens to be null. So, while it's not null, we're going to continue. And"
+    },
+    {
+      "start": 519.509,
+      "duration": 0,
+      "text": "null, we're going to continue. And"
+    },
+    {
+      "start": 519.519,
+      "duration": 0,
+      "text": "null, we're going to continue. And remember, our inner loop is what handles"
+    },
+    {
+      "start": 521.67,
+      "duration": 0,
+      "text": "remember, our inner loop is what handles"
+    },
+    {
+      "start": 521.68,
+      "duration": 0,
+      "text": "remember, our inner loop is what handles actually deleting the nodes. So, how do"
+    },
+    {
+      "start": 523.909,
+      "duration": 0,
+      "text": "actually deleting the nodes. So, how do"
+    },
+    {
+      "start": 523.919,
+      "duration": 0,
+      "text": "actually deleting the nodes. So, how do we know if we have to delete the the"
+    },
+    {
+      "start": 526.79,
+      "duration": 0,
+      "text": "we know if we have to delete the the"
+    },
+    {
+      "start": 526.8,
+      "duration": 0,
+      "text": "we know if we have to delete the the next node or not? Well, first we're"
+    },
+    {
+      "start": 529.03,
+      "duration": 0,
+      "text": "next node or not? Well, first we're"
+    },
+    {
+      "start": 529.04,
+      "duration": 0,
+      "text": "next node or not? Well, first we're actually going to determine if a next"
+    },
+    {
+      "start": 530.55,
+      "duration": 0,
+      "text": "actually going to determine if a next"
+    },
+    {
+      "start": 530.56,
+      "duration": 0,
+      "text": "actually going to determine if a next node even exists. So, we know that"
+    },
+    {
+      "start": 532.71,
+      "duration": 0,
+      "text": "node even exists. So, we know that"
+    },
+    {
+      "start": 532.72,
+      "duration": 0,
+      "text": "node even exists. So, we know that current is not null because of our outer"
+    },
+    {
+      "start": 534.79,
+      "duration": 0,
+      "text": "current is not null because of our outer"
+    },
+    {
+      "start": 534.8,
+      "duration": 0,
+      "text": "current is not null because of our outer loop, but our inner loop needs to make"
+    },
+    {
+      "start": 536.47,
+      "duration": 0,
+      "text": "loop, but our inner loop needs to make"
+    },
+    {
+      "start": 536.48,
+      "duration": 0,
+      "text": "loop, but our inner loop needs to make sure that the next node does exist. So"
+    },
+    {
+      "start": 538.71,
+      "duration": 0,
+      "text": "sure that the next node does exist. So"
+    },
+    {
+      "start": 538.72,
+      "duration": 0,
+      "text": "sure that the next node does exist. So if the next node does exist and if the"
+    },
+    {
+      "start": 541.91,
+      "duration": 0,
+      "text": "if the next node does exist and if the"
+    },
+    {
+      "start": 541.92,
+      "duration": 0,
+      "text": "if the next node does exist and if the next node's value the value of the next"
+    },
+    {
+      "start": 544.71,
+      "duration": 0,
+      "text": "next node's value the value of the next"
+    },
+    {
+      "start": 544.72,
+      "duration": 0,
+      "text": "next node's value the value of the next node is not or is is actually equal to"
+    },
+    {
+      "start": 548.31,
+      "duration": 0,
+      "text": "node is not or is is actually equal to"
+    },
+    {
+      "start": 548.32,
+      "duration": 0,
+      "text": "node is not or is is actually equal to the previous node's value. If the next"
+    },
+    {
+      "start": 550.07,
+      "duration": 0,
+      "text": "the previous node's value. If the next"
+    },
+    {
+      "start": 550.08,
+      "duration": 0,
+      "text": "the previous node's value. If the next node and the the previous node have the"
+    },
+    {
+      "start": 551.829,
+      "duration": 0,
+      "text": "node and the the previous node have the"
+    },
+    {
+      "start": 551.839,
+      "duration": 0,
+      "text": "node and the the previous node have the same exact value that means we have to"
+    },
+    {
+      "start": 553.91,
+      "duration": 0,
+      "text": "same exact value that means we have to"
+    },
+    {
+      "start": 553.92,
+      "duration": 0,
+      "text": "same exact value that means we have to do a delete operation here. And remember"
+    },
+    {
+      "start": 557.19,
+      "duration": 0,
+      "text": "do a delete operation here. And remember"
+    },
+    {
+      "start": 557.2,
+      "duration": 0,
+      "text": "do a delete operation here. And remember how did we say we were going to do that"
+    },
+    {
+      "start": 558.63,
+      "duration": 0,
+      "text": "how did we say we were going to do that"
+    },
+    {
+      "start": 558.64,
+      "duration": 0,
+      "text": "how did we say we were going to do that delete operation? By saying current.next"
+    },
+    {
+      "start": 561.03,
+      "duration": 0,
+      "text": "delete operation? By saying current.next"
+    },
+    {
+      "start": 561.04,
+      "duration": 0,
+      "text": "delete operation? By saying current.next is equal to current.next.next."
+    },
+    {
+      "start": 564.31,
+      "duration": 0,
+      "text": "is equal to current.next.next."
+    },
+    {
+      "start": 564.32,
+      "duration": 0,
+      "text": "is equal to current.next.next. So that effectively deletes the node and"
+    },
+    {
+      "start": 566.79,
+      "duration": 0,
+      "text": "So that effectively deletes the node and"
+    },
+    {
+      "start": 566.8,
+      "duration": 0,
+      "text": "So that effectively deletes the node and that's all we're looking to do. Right?"
+    },
+    {
+      "start": 568.23,
+      "duration": 0,
+      "text": "that's all we're looking to do. Right?"
+    },
+    {
+      "start": 568.24,
+      "duration": 0,
+      "text": "that's all we're looking to do. Right? So now we're going to you know this is a"
+    },
+    {
+      "start": 570.23,
+      "duration": 0,
+      "text": "So now we're going to you know this is a"
+    },
+    {
+      "start": 570.24,
+      "duration": 0,
+      "text": "So now we're going to you know this is a loop so it's going to go it's going to"
+    },
+    {
+      "start": 571.67,
+      "duration": 0,
+      "text": "loop so it's going to go it's going to"
+    },
+    {
+      "start": 571.68,
+      "duration": 0,
+      "text": "loop so it's going to go it's going to ask the same condition again. Current"
+    },
+    {
+      "start": 573.91,
+      "duration": 0,
+      "text": "ask the same condition again. Current"
+    },
+    {
+      "start": 573.92,
+      "duration": 0,
+      "text": "ask the same condition again. Current right the current node stays the exact"
+    },
+    {
+      "start": 575.67,
+      "duration": 0,
+      "text": "right the current node stays the exact"
+    },
+    {
+      "start": 575.68,
+      "duration": 0,
+      "text": "right the current node stays the exact same but current. Next uh is going to be"
+    },
+    {
+      "start": 578.23,
+      "duration": 0,
+      "text": "same but current. Next uh is going to be"
+    },
+    {
+      "start": 578.24,
+      "duration": 0,
+      "text": "same but current. Next uh is going to be different now. So we're going to check"
+    },
+    {
+      "start": 579.509,
+      "duration": 0,
+      "text": "different now. So we're going to check"
+    },
+    {
+      "start": 579.519,
+      "duration": 0,
+      "text": "different now. So we're going to check okay is the next node still not null and"
+    },
+    {
+      "start": 582.55,
+      "duration": 0,
+      "text": "okay is the next node still not null and"
+    },
+    {
+      "start": 582.56,
+      "duration": 0,
+      "text": "okay is the next node still not null and does the next node have the same value"
+    },
+    {
+      "start": 583.91,
+      "duration": 0,
+      "text": "does the next node have the same value"
+    },
+    {
+      "start": 583.92,
+      "duration": 0,
+      "text": "does the next node have the same value as the current node. Right? So this loop"
+    },
+    {
+      "start": 585.35,
+      "duration": 0,
+      "text": "as the current node. Right? So this loop"
+    },
+    {
+      "start": 585.36,
+      "duration": 0,
+      "text": "as the current node. Right? So this loop is going to keep deleting nodes if it if"
+    },
+    {
+      "start": 587.91,
+      "duration": 0,
+      "text": "is going to keep deleting nodes if it if"
+    },
+    {
+      "start": 587.92,
+      "duration": 0,
+      "text": "is going to keep deleting nodes if it if they're the same value. But once that is"
+    },
+    {
+      "start": 590.07,
+      "duration": 0,
+      "text": "they're the same value. But once that is"
+    },
+    {
+      "start": 590.08,
+      "duration": 0,
+      "text": "they're the same value. But once that is done we know uh we've deleted the nodes"
+    },
+    {
+      "start": 592.87,
+      "duration": 0,
+      "text": "done we know uh we've deleted the nodes"
+    },
+    {
+      "start": 592.88,
+      "duration": 0,
+      "text": "done we know uh we've deleted the nodes that we need to. But we potentially have"
+    },
+    {
+      "start": 594.55,
+      "duration": 0,
+      "text": "that we need to. But we potentially have"
+    },
+    {
+      "start": 594.56,
+      "duration": 0,
+      "text": "that we need to. But we potentially have to update our current node for the next"
+    },
+    {
+      "start": 596.47,
+      "duration": 0,
+      "text": "to update our current node for the next"
+    },
+    {
+      "start": 596.48,
+      "duration": 0,
+      "text": "to update our current node for the next iteration of the outer loop. So we're"
+    },
+    {
+      "start": 598.23,
+      "duration": 0,
+      "text": "iteration of the outer loop. So we're"
+    },
+    {
+      "start": 598.24,
+      "duration": 0,
+      "text": "iteration of the outer loop. So we're going to say current is equal to"
+    },
+    {
+      "start": 600.07,
+      "duration": 0,
+      "text": "going to say current is equal to"
+    },
+    {
+      "start": 600.08,
+      "duration": 0,
+      "text": "going to say current is equal to current.next whatever current.next"
+    },
+    {
+      "start": 602.79,
+      "duration": 0,
+      "text": "current.next whatever current.next"
+    },
+    {
+      "start": 602.8,
+      "duration": 0,
+      "text": "current.next whatever current.next happens to be. Maybe we deleted like"
+    },
+    {
+      "start": 604.55,
+      "duration": 0,
+      "text": "happens to be. Maybe we deleted like"
+    },
+    {
+      "start": 604.56,
+      "duration": 0,
+      "text": "happens to be. Maybe we deleted like five nodes and current.next is going to"
+    },
+    {
+      "start": 606.87,
+      "duration": 0,
+      "text": "five nodes and current.next is going to"
+    },
+    {
+      "start": 606.88,
+      "duration": 0,
+      "text": "five nodes and current.next is going to be five nodes ahead now. And yeah it"
+    },
+    {
+      "start": 609.67,
+      "duration": 0,
+      "text": "be five nodes ahead now. And yeah it"
+    },
+    {
+      "start": 609.68,
+      "duration": 0,
+      "text": "be five nodes ahead now. And yeah it looks pretty short and concise uh"
+    },
+    {
+      "start": 611.59,
+      "duration": 0,
+      "text": "looks pretty short and concise uh"
+    },
+    {
+      "start": 611.6,
+      "duration": 0,
+      "text": "looks pretty short and concise uh because that's the entire code. So after"
+    },
+    {
+      "start": 613.59,
+      "duration": 0,
+      "text": "because that's the entire code. So after"
+    },
+    {
+      "start": 613.6,
+      "duration": 0,
+      "text": "because that's the entire code. So after we're done with that uh current will"
+    },
+    {
+      "start": 615.43,
+      "duration": 0,
+      "text": "we're done with that uh current will"
+    },
+    {
+      "start": 615.44,
+      "duration": 0,
+      "text": "we're done with that uh current will have reached the end of the list. So we"
+    },
+    {
+      "start": 617.19,
+      "duration": 0,
+      "text": "have reached the end of the list. So we"
+    },
+    {
+      "start": 617.2,
+      "duration": 0,
+      "text": "have reached the end of the list. So we can't just return current as the head of"
+    },
+    {
+      "start": 619.03,
+      "duration": 0,
+      "text": "can't just return current as the head of"
+    },
+    {
+      "start": 619.04,
+      "duration": 0,
+      "text": "can't just return current as the head of the list right? That's going to be null."
+    },
+    {
+      "start": 620.63,
+      "duration": 0,
+      "text": "the list right? That's going to be null."
+    },
+    {
+      "start": 620.64,
+      "duration": 0,
+      "text": "the list right? That's going to be null. what we have to return is the head"
+    },
+    {
+      "start": 622.63,
+      "duration": 0,
+      "text": "what we have to return is the head"
+    },
+    {
+      "start": 622.64,
+      "duration": 0,
+      "text": "what we have to return is the head because that's you know the same head"
+    },
+    {
+      "start": 624.71,
+      "duration": 0,
+      "text": "because that's you know the same head"
+    },
+    {
+      "start": 624.72,
+      "duration": 0,
+      "text": "because that's you know the same head that we were given in the input. So"
+    },
+    {
+      "start": 627.19,
+      "duration": 0,
+      "text": "that we were given in the input. So"
+    },
+    {
+      "start": 627.2,
+      "duration": 0,
+      "text": "that we were given in the input. So that's the whole code. Now let's run it"
+    },
+    {
+      "start": 628.71,
+      "duration": 0,
+      "text": "that's the whole code. Now let's run it"
+    },
+    {
+      "start": 628.72,
+      "duration": 0,
+      "text": "that's the whole code. Now let's run it to make sure that it works. And as you"
+    },
+    {
+      "start": 630.71,
+      "duration": 0,
+      "text": "to make sure that it works. And as you"
+    },
+    {
+      "start": 630.72,
+      "duration": 0,
+      "text": "to make sure that it works. And as you can see yes it does work and it is"
+    },
+    {
+      "start": 632.79,
+      "duration": 0,
+      "text": "can see yes it does work and it is"
+    },
+    {
+      "start": 632.8,
+      "duration": 0,
+      "text": "can see yes it does work and it is pretty efficient. So I really hope that"
+    },
+    {
+      "start": 634.47,
+      "duration": 0,
+      "text": "pretty efficient. So I really hope that"
+    },
+    {
+      "start": 634.48,
+      "duration": 0,
+      "text": "pretty efficient. So I really hope that this was helpful. If it was please like"
+    },
+    {
+      "start": 636.71,
+      "duration": 0,
+      "text": "this was helpful. If it was please like"
+    },
+    {
+      "start": 636.72,
+      "duration": 0,
+      "text": "this was helpful. If it was please like and subscribe. It supports the channel a"
+    },
+    {
+      "start": 638.87,
+      "duration": 0,
+      "text": "and subscribe. It supports the channel a"
+    },
+    {
+      "start": 638.88,
+      "duration": 0,
+      "text": "and subscribe. It supports the channel a lot. Consider checking out my Patreon"
+    },
+    {
+      "start": 640.79,
+      "duration": 0,
+      "text": "lot. Consider checking out my Patreon"
+    },
+    {
+      "start": 640.8,
+      "duration": 0,
+      "text": "lot. Consider checking out my Patreon where you can further support the"
+    },
+    {
+      "start": 642.069,
+      "duration": 0,
+      "text": "where you can further support the"
+    },
+    {
+      "start": 642.079,
+      "duration": 0,
+      "text": "where you can further support the channel if you would like and hopefully"
+    },
+    {
+      "start": 643.829,
+      "duration": 0,
+      "text": "channel if you would like and hopefully"
+    },
+    {
+      "start": 643.8389999999999,
+      "duration": 0,
+      "text": "channel if you would like and hopefully I'll see you pretty soon. Thanks for"
+    },
+    {
+      "start": 645.67,
+      "duration": 0,
+      "text": "I'll see you pretty soon. Thanks for"
+    },
+    {
+      "start": 645.68,
+      "duration": 0,
+      "text": "I'll see you pretty soon. Thanks for watching."
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:11.158983",
+  "transcript_source": "yt-dlp-auto"
+}

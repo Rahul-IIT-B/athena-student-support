@@ -1,0 +1,2552 @@
+{
+  "video_id": "s4DPM8ct1pI",
+  "title": "Binary Search - Leetcode 704 - Python",
+  "uploader": "NeetCode",
+  "url": "https://www.youtube.com/watch?v=s4DPM8ct1pI",
+  "duration": 580.0,
+  "transcript": "Hey everyone, welcome back and let's Hey everyone, welcome back and let's write some more neat code today. So write some more neat code today. So write some more neat code today. So today, let's solve the problem binary today, let's solve the problem binary today, let's solve the problem binary search. We're given an array of search. We're given an array of search. We're given an array of integers, nums, which are going to be integers, nums, which are going to be integers, nums, which are going to be sorted in ascending order. And we're sorted in ascending order. And we're sorted in ascending order. And we're also given a target integer that we're also given a target integer that we're also given a target integer that we're going to look for. If the target exists going to look for. If the target exists going to look for. If the target exists in the array, then we can return the in the array, then we can return the in the array, then we can return the index of it. If it does not exist, then index of it. If it does not exist, then index of it. If it does not exist, then we return one. The goal is to create an we return one. The goal is to create an we return one. The goal is to create an efficient algorithm that can run in log efficient algorithm that can run in log efficient algorithm that can run in log time. So what algorithm are we going to time. So what algorithm are we going to time. So what algorithm are we going to use? Well, the problem pretty much tells use? Well, the problem pretty much tells use? Well, the problem pretty much tells you binary search. So, while this is you binary search. So, while this is you binary search. So, while this is self-explanatory and a pretty basic self-explanatory and a pretty basic self-explanatory and a pretty basic algorithm, I still think it's really algorithm, I still think it's really algorithm, I still think it's really important because a lot of problems kind important because a lot of problems kind important because a lot of problems kind of extend the idea of binary search and of extend the idea of binary search and of extend the idea of binary search and then make it even harder. And this is then make it even harder. And this is then make it even harder. And this is actually a pretty common interview actually a pretty common interview actually a pretty common interview question to be asked some variation of question to be asked some variation of question to be asked some variation of binary search. So this is a very good binary search. So this is a very good binary search. So this is a very good problem to practice and your goal should problem to practice and your goal should problem to practice and your goal should be able to implement binary search very be able to implement binary search very be able to implement binary search very quickly basically as if you were doing quickly basically as if you were doing quickly basically as if you were doing it in your sleep. So I'll try to explain it in your sleep. So I'll try to explain it in your sleep. So I'll try to explain this quickly but also in a this quickly but also in a this quickly but also in a beginnerfriendly way. So the input array beginnerfriendly way. So the input array beginnerfriendly way. So the input array is sorted. The target value could exist is sorted. The target value could exist is sorted. The target value could exist anywhere in this array or it might not anywhere in this array or it might not anywhere in this array or it might not exist at all. When we start we are exist at all. When we start we are exist at all. When we start we are considering the entire input array. How considering the entire input array. How considering the entire input array. How are we going to do that? Well we're are we going to do that? Well we're are we going to do that? Well we're going to have two pointers. One pointer going to have two pointers. One pointer going to have two pointers. One pointer is going to be at the leftmost index is going to be at the leftmost index is going to be at the leftmost index which is initially index zero. Another which is initially index zero. Another which is initially index zero. Another pointer is going to be at the rightmost pointer is going to be at the rightmost pointer is going to be at the rightmost index. These pointers mean that we are index. These pointers mean that we are index. These pointers mean that we are considering the entire range. Now if we considering the entire range. Now if we considering the entire range. Now if we could only look at one of these values, could only look at one of these values, could only look at one of these values, which one should we look at? Should we which one should we look at? Should we which one should we look at? Should we look at the leftmost? If we do that and look at the leftmost? If we do that and look at the leftmost? If we do that and we see that it's not equal to the we see that it's not equal to the we see that it's not equal to the target, then we've only eliminated one target, then we've only eliminated one target, then we've only eliminated one possibility and we still have to search possibility and we still have to search possibility and we still have to search all of these. If we look at the all of these. If we look at the all of these. If we look at the rightmost, similarly, it's not the rightmost, similarly, it's not the rightmost, similarly, it's not the target. So, we've only eliminated one target. So, we've only eliminated one target. So, we've only eliminated one possibility. We still have to look at possibility. We still have to look at possibility. We still have to look at the rest of them. But if we look at the the rest of them. But if we look at the the rest of them. But if we look at the midway point, and technically either of midway point, and technically either of midway point, and technically either of these could be the midway point. The way these could be the midway point. The way these could be the midway point. The way we calculate it though is going to be we calculate it though is going to be we calculate it though is going to be literally taking the left and right literally taking the left and right literally taking the left and right indexes and dividing them by two, which indexes and dividing them by two, which indexes and dividing them by two, which I think will lead us to this position. I think will lead us to this position. I think will lead us to this position. But approximately the halfway point. Why But approximately the halfway point. Why But approximately the halfway point. Why should we look here? Well, we can should we look here? Well, we can should we look here? Well, we can compare it to the target. It's not equal compare it to the target. It's not equal compare it to the target. It's not equal to the target. So what does that tell to the target. So what does that tell to the target. So what does that tell us? Have we only eliminated one us? Have we only eliminated one us? Have we only eliminated one possibility? No. Because remember the possibility? No. Because remember the possibility? No. Because remember the input array is sorted. So if this is not input array is sorted. So if this is not input array is sorted. So if this is not equal to the target, we should also ask equal to the target, we should also ask equal to the target, we should also ask is it smaller than the target or is it is it smaller than the target or is it is it smaller than the target or is it larger than the target? In this case, larger than the target? In this case, larger than the target? In this case, it's smaller than the target. So if this it's smaller than the target. So if this it's smaller than the target. So if this is smaller than the target, then is smaller than the target, then is smaller than the target, then everything to the left of it is also everything to the left of it is also everything to the left of it is also going to be smaller than the target. So going to be smaller than the target. So going to be smaller than the target. So this was our midway point. We'll call it this was our midway point. We'll call it this was our midway point. We'll call it M. and we found that it's smaller than M. and we found that it's smaller than M. and we found that it's smaller than the target. So we can eliminate these the target. So we can eliminate these the target. So we can eliminate these three values from consideration three values from consideration three values from consideration everything over here. How are we going everything over here. How are we going everything over here. How are we going to you know represent that in code? to you know represent that in code? to you know represent that in code? Well, we're going to take this left Well, we're going to take this left Well, we're going to take this left pointer and then shift it to be m + one. pointer and then shift it to be m + one. pointer and then shift it to be m + one. So now our left pointer is going to be So now our left pointer is going to be So now our left pointer is going to be over here. This represents possible over here. This represents possible over here. This represents possible range of solutions is going to lie range of solutions is going to lie range of solutions is going to lie within you know these two pointers. So within you know these two pointers. So within you know these two pointers. So at this point we're just going to repeat at this point we're just going to repeat at this point we're just going to repeat the algorithm. repeat what I pretty much the algorithm. repeat what I pretty much the algorithm. repeat what I pretty much just did. Now, if we take these two, add just did. Now, if we take these two, add just did. Now, if we take these two, add them together, divide by two, the middle them together, divide by two, the middle them together, divide by two, the middle is going to be over here. So, then we're is going to be over here. So, then we're is going to be over here. So, then we're going to check is this equal to the going to check is this equal to the going to check is this equal to the target that we're looking for. In this target that we're looking for. In this target that we're looking for. In this case, yes, it is. So, now we can return case, yes, it is. So, now we can return case, yes, it is. So, now we can return the index because that's what we were the index because that's what we were the index because that's what we were trying to do. We can return m whatever trying to do. We can return m whatever trying to do. We can return m whatever it happened to be. I think it's four in it happened to be. I think it's four in it happened to be. I think it's four in this case. So, that is pretty much the this case. So, that is pretty much the this case. So, that is pretty much the idea of binary search. Okay. So, now the idea of binary search. Okay. So, now the idea of binary search. Okay. So, now the time complexity, if you know binary time complexity, if you know binary time complexity, if you know binary search, you already know that it runs in search, you already know that it runs in search, you already know that it runs in login time. But let's quickly understand login time. But let's quickly understand login time. But let's quickly understand why. So we're not considering this why. So we're not considering this why. So we're not considering this example anymore. But suppose we had 16 example anymore. But suppose we had 16 example anymore. But suppose we had 16 values in the input array. Every time we values in the input array. Every time we values in the input array. Every time we go to the midway point, we either find go to the midway point, we either find go to the midway point, we either find the target, but if we don't find the the target, but if we don't find the the target, but if we don't find the target, we know we're at least going to target, we know we're at least going to target, we know we're at least going to eliminate half of the possibilities. So eliminate half of the possibilities. So eliminate half of the possibilities. So we would eliminate this down to eight. we would eliminate this down to eight. we would eliminate this down to eight. Now we're only looking at eight values. Now we're only looking at eight values. Now we're only looking at eight values. We still don't find the result. We keep We still don't find the result. We keep We still don't find the result. We keep dividing it by two. Make it two dividing it by two. Make it two dividing it by two. Make it two remaining. And then finally, there would remaining. And then finally, there would remaining. And then finally, there would only be one value remaining. And either only be one value remaining. And either only be one value remaining. And either that's going to be the target or it's that's going to be the target or it's that's going to be the target or it's not going to be the target. And then not going to be the target. And then not going to be the target. And then we're pretty much done with the we're pretty much done with the we're pretty much done with the algorithm anyway. So the question is, if algorithm anyway. So the question is, if algorithm anyway. So the question is, if we have a while loop, the while loop is we have a while loop, the while loop is we have a while loop, the while loop is going to run as many times as we can going to run as many times as we can going to run as many times as we can divide the length of the input array by divide the length of the input array by divide the length of the input array by two. How many times can we divide it by two. How many times can we divide it by two. How many times can we divide it by two? Well, if you remember from your two? Well, if you remember from your two? Well, if you remember from your math class, that is a math equation math class, that is a math equation math class, that is a math equation called log base 2 of n. This evaluates called log base 2 of n. This evaluates called log base 2 of n. This evaluates to how many times can we divide n by 2. to how many times can we divide n by 2. to how many times can we divide n by 2. And you know, suppose it evaluates to be And you know, suppose it evaluates to be And you know, suppose it evaluates to be x. That's equivalent to saying that 2 to x. That's equivalent to saying that 2 to x. That's equivalent to saying that 2 to the^ of x is going to be equal to n. the^ of x is going to be equal to n. the^ of x is going to be equal to n. Okay, but this is too much math. Maybe Okay, but this is too much math. Maybe Okay, but this is too much math. Maybe you don't even care. But that's pretty you don't even care. But that's pretty you don't even care. But that's pretty much the idea. That's why our loop is much the idea. That's why our loop is much the idea. That's why our loop is going to run x times, which is going to going to run x times, which is going to going to run x times, which is going to be equal to log n. So it's not a big O be equal to log n. So it's not a big O be equal to log n. So it's not a big O of N algorithm. It's a log base 2N of N algorithm. It's a log base 2N of N algorithm. It's a log base 2N algorithm which is much much more algorithm which is much much more algorithm which is much much more efficient. Okay. So now let's code it efficient. Okay. So now let's code it efficient. Okay. So now let's code it up. And like I did in the drawing up. And like I did in the drawing up. And like I did in the drawing initially, we're considering the entire initially, we're considering the entire initially, we're considering the entire input array as our search area. So our input array as our search area. So our input array as our search area. So our left pointer is going to be at zero. Our left pointer is going to be at zero. Our left pointer is going to be at zero. Our right pointer is going to be at the last right pointer is going to be at the last right pointer is going to be at the last index, which is just the length of the index, which is just the length of the index, which is just the length of the array minus one. Now we want to continue array minus one. Now we want to continue array minus one. Now we want to continue going until there's no more going until there's no more going until there's no more possibilities left or we have maybe possibilities left or we have maybe possibilities left or we have maybe found the result. So the way to do that found the result. So the way to do that found the result. So the way to do that is to basically say that while our left is to basically say that while our left is to basically say that while our left pointer is less than or equal to our pointer is less than or equal to our pointer is less than or equal to our right pointer because I didn't show it right pointer because I didn't show it right pointer because I didn't show it in the drawing picture but suppose we in the drawing picture but suppose we in the drawing picture but suppose we just had a very small input array just just had a very small input array just just had a very small input array just to illustrate the example. Our left and to illustrate the example. Our left and to illustrate the example. Our left and right pointers would both point here. right pointers would both point here. right pointers would both point here. Our midpointer would also point here. Our midpointer would also point here. Our midpointer would also point here. But suppose our target is actually equal But suppose our target is actually equal But suppose our target is actually equal to two. Okay, we'd say, okay, this is to two. Okay, we'd say, okay, this is to two. Okay, we'd say, okay, this is too small for our target. So, we're too small for our target. So, we're too small for our target. So, we're going to set our left pointer to be going to set our left pointer to be going to set our left pointer to be equal to mid + one. So, that means our equal to mid + one. So, that means our equal to mid + one. So, that means our left pointer would be one and our right left pointer would be one and our right left pointer would be one and our right pointer would be zero. That basically pointer would be zero. That basically pointer would be zero. That basically means our left pointer has crossed our means our left pointer has crossed our means our left pointer has crossed our right pointer. And that's how you know right pointer. And that's how you know right pointer. And that's how you know that we have no more values left to that we have no more values left to that we have no more values left to search. We did not find the result. So, search. We did not find the result. So, search. We did not find the result. So, that's why we're doing less than or that's why we're doing less than or that's why we're doing less than or equal. If they're both equal though, if equal. If they're both equal though, if equal. If they're both equal though, if they're both pointing at this value, they're both pointing at this value, they're both pointing at this value, that means we haven't looked at this that means we haven't looked at this that means we haven't looked at this value yet. So that's the idea. So each value yet. So that's the idea. So each value yet. So that's the idea. So each iteration of the loop, we're just going iteration of the loop, we're just going iteration of the loop, we're just going to find the midway point, which we can to find the midway point, which we can to find the midway point, which we can get by taking L + R and dividing by two. get by taking L + R and dividing by two. get by taking L + R and dividing by two. If the value that this index is at is If the value that this index is at is If the value that this index is at is greater than the target, then we want to greater than the target, then we want to greater than the target, then we want to look at all values to the left of it. So look at all values to the left of it. So look at all values to the left of it. So we're going to take our right pointer we're going to take our right pointer we're going to take our right pointer and set it to m minus one. We want to and set it to m minus one. We want to and set it to m minus one. We want to look at all values to the left. We're look at all values to the left. We're look at all values to the left. We're basically shrinking our criteria. And in basically shrinking our criteria. And in basically shrinking our criteria. And in the other case, else if that num is the other case, else if that num is the other case, else if that num is smaller than our target, then we're smaller than our target, then we're smaller than our target, then we're going to do the opposite. We're going to going to do the opposite. We're going to going to do the opposite. We're going to set left equal to mid + one. Just like set left equal to mid + one. Just like set left equal to mid + one. Just like in the drawing explanation. The last in the drawing explanation. The last in the drawing explanation. The last case is if neither of those are true, case is if neither of those are true, case is if neither of those are true, that must mean that we found the target. that must mean that we found the target. that must mean that we found the target. If it's not greater and not smaller, If it's not greater and not smaller, If it's not greater and not smaller, that means it must be equal. That means that means it must be equal. That means that means it must be equal. That means we can return m, which is the result. we can return m, which is the result. we can return m, which is the result. But if we went through every iteration But if we went through every iteration But if we went through every iteration of the loop and we didn't find the of the loop and we didn't find the of the loop and we didn't find the result, then outside of it, we are told result, then outside of it, we are told result, then outside of it, we are told that we should return negative one to that we should return negative one to that we should return negative one to indicate we did not find a result. So indicate we did not find a result. So indicate we did not find a result. So that's the solution. Let's run it to that's the solution. Let's run it to that's the solution. Let's run it to make sure that it works. And as you can make sure that it works. And as you can make sure that it works. And as you can see on the left, yes, it does. And it's see on the left, yes, it does. And it's see on the left, yes, it does. And it's very efficient. There's one more thing very efficient. There's one more thing very efficient. There's one more thing though that I want to mention to you, though that I want to mention to you, though that I want to mention to you, which probably won't come up in your which probably won't come up in your which probably won't come up in your interview. To be honest, it's never come interview. To be honest, it's never come interview. To be honest, it's never come up in mine. But there's actually one up in mine. But there's actually one up in mine. But there's actually one little bug here. I mean technically the little bug here. I mean technically the little bug here. I mean technically the bug doesn't exist in Python because bug doesn't exist in Python because bug doesn't exist in Python because Python integers are unbounded. They can Python integers are unbounded. They can Python integers are unbounded. They can pretty much be infinitely large but in pretty much be infinitely large but in pretty much be infinitely large but in most languages like Java and C++ you most languages like Java and C++ you most languages like Java and C++ you might encounter an overflow because might encounter an overflow because might encounter an overflow because suppose we had a very large input array suppose we had a very large input array suppose we had a very large input array and then these two integers were very and then these two integers were very and then these two integers were very close to the 32bit integer max which is close to the 32bit integer max which is close to the 32bit integer max which is something like 2 to the power of 31. something like 2 to the power of 31. something like 2 to the power of 31. Suppose they were both close to that Suppose they were both close to that Suppose they were both close to that then adding them together would possibly then adding them together would possibly then adding them together would possibly overflow and then we would get the wrong overflow and then we would get the wrong overflow and then we would get the wrong result in this uh value. So possibly result in this uh value. So possibly result in this uh value. So possibly your interviewer might ask you something your interviewer might ask you something your interviewer might ask you something about that and how would you go about about that and how would you go about about that and how would you go about fixing that? Well, there's actually a fixing that? Well, there's actually a fixing that? Well, there's actually a way to do that. We can still calculate way to do that. We can still calculate way to do that. We can still calculate the midway point between left and right the midway point between left and right the midway point between left and right without adding them together because we without adding them together because we without adding them together because we can take the distance between them. We can take the distance between them. We can take the distance between them. We can get the distance between them by can get the distance between them by can get the distance between them by taking right minus left and then taking right minus left and then taking right minus left and then dividing that by two. Right? That will dividing that by two. Right? That will dividing that by two. Right? That will give us half of the distance between give us half of the distance between give us half of the distance between them. And we can take that and add it to them. And we can take that and add it to them. And we can take that and add it to the left index because if this is the left index because if this is the left index because if this is halfway of the distance between them and halfway of the distance between them and halfway of the distance between them and then this is the left index. By adding then this is the left index. By adding then this is the left index. By adding these together, we are getting the these together, we are getting the these together, we are getting the midway point. This is just a way to do midway point. This is just a way to do midway point. This is just a way to do the exact same calculation, but this way the exact same calculation, but this way the exact same calculation, but this way it will never overflow because right is it will never overflow because right is it will never overflow because right is always going to be greater than or equal always going to be greater than or equal always going to be greater than or equal to left. And in this case, we're not to left. And in this case, we're not to left. And in this case, we're not adding them together. We're subtracting adding them together. We're subtracting adding them together. We're subtracting them. So this will always be positive or them. So this will always be positive or them. So this will always be positive or it will be zero. So I'll run it. And it it will be zero. So I'll run it. And it it will be zero. So I'll run it. And it does work pretty much exactly the same does work pretty much exactly the same does work pretty much exactly the same as you can see on the left. But this is as you can see on the left. But this is as you can see on the left. But this is just something I think a lot of people just something I think a lot of people just something I think a lot of people don't talk about. And actually I pretty don't talk about. And actually I pretty don't talk about. And actually I pretty much never implement it this way. People much never implement it this way. People much never implement it this way. People have actually mentioned that in my have actually mentioned that in my have actually mentioned that in my comments before, which is kind of why comments before, which is kind of why comments before, which is kind of why I'm talking about it today. But I really I'm talking about it today. But I really I'm talking about it today. But I really hope that this was helpful. If it was, hope that this was helpful. If it was, hope that this was helpful. If it was, please like and subscribe. It really please like and subscribe. It really please like and subscribe. It really supports the channel a lot. Consider supports the channel a lot. Consider supports the channel a lot. Consider checking out my Patreon where you can checking out my Patreon where you can checking out my Patreon where you can further support the channel. And further support the channel. And further support the channel. And hopefully I'll see you pretty soon. hopefully I'll see you pretty soon. hopefully I'll see you pretty soon. Thanks for watching.",
+  "segments": [
+    {
+      "start": 1.75,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's"
+    },
+    {
+      "start": 1.76,
+      "duration": 0,
+      "text": "Hey everyone, welcome back and let's write some more neat code today. So"
+    },
+    {
+      "start": 3.27,
+      "duration": 0,
+      "text": "write some more neat code today. So"
+    },
+    {
+      "start": 3.28,
+      "duration": 0,
+      "text": "write some more neat code today. So today, let's solve the problem binary"
+    },
+    {
+      "start": 5.19,
+      "duration": 0,
+      "text": "today, let's solve the problem binary"
+    },
+    {
+      "start": 5.2,
+      "duration": 0,
+      "text": "today, let's solve the problem binary search. We're given an array of"
+    },
+    {
+      "start": 6.869,
+      "duration": 0,
+      "text": "search. We're given an array of"
+    },
+    {
+      "start": 6.879,
+      "duration": 0,
+      "text": "search. We're given an array of integers, nums, which are going to be"
+    },
+    {
+      "start": 8.87,
+      "duration": 0,
+      "text": "integers, nums, which are going to be"
+    },
+    {
+      "start": 8.88,
+      "duration": 0,
+      "text": "integers, nums, which are going to be sorted in ascending order. And we're"
+    },
+    {
+      "start": 11.27,
+      "duration": 0,
+      "text": "sorted in ascending order. And we're"
+    },
+    {
+      "start": 11.28,
+      "duration": 0,
+      "text": "sorted in ascending order. And we're also given a target integer that we're"
+    },
+    {
+      "start": 13.509,
+      "duration": 0,
+      "text": "also given a target integer that we're"
+    },
+    {
+      "start": 13.519,
+      "duration": 0,
+      "text": "also given a target integer that we're going to look for. If the target exists"
+    },
+    {
+      "start": 16.07,
+      "duration": 0,
+      "text": "going to look for. If the target exists"
+    },
+    {
+      "start": 16.08,
+      "duration": 0,
+      "text": "going to look for. If the target exists in the array, then we can return the"
+    },
+    {
+      "start": 17.99,
+      "duration": 0,
+      "text": "in the array, then we can return the"
+    },
+    {
+      "start": 18.0,
+      "duration": 0,
+      "text": "in the array, then we can return the index of it. If it does not exist, then"
+    },
+    {
+      "start": 20.31,
+      "duration": 0,
+      "text": "index of it. If it does not exist, then"
+    },
+    {
+      "start": 20.32,
+      "duration": 0,
+      "text": "index of it. If it does not exist, then we return one. The goal is to create an"
+    },
+    {
+      "start": 22.79,
+      "duration": 0,
+      "text": "we return one. The goal is to create an"
+    },
+    {
+      "start": 22.8,
+      "duration": 0,
+      "text": "we return one. The goal is to create an efficient algorithm that can run in log"
+    },
+    {
+      "start": 25.59,
+      "duration": 0,
+      "text": "efficient algorithm that can run in log"
+    },
+    {
+      "start": 25.6,
+      "duration": 0,
+      "text": "efficient algorithm that can run in log time. So what algorithm are we going to"
+    },
+    {
+      "start": 27.429,
+      "duration": 0,
+      "text": "time. So what algorithm are we going to"
+    },
+    {
+      "start": 27.439,
+      "duration": 0,
+      "text": "time. So what algorithm are we going to use? Well, the problem pretty much tells"
+    },
+    {
+      "start": 29.669,
+      "duration": 0,
+      "text": "use? Well, the problem pretty much tells"
+    },
+    {
+      "start": 29.679,
+      "duration": 0,
+      "text": "use? Well, the problem pretty much tells you binary search. So, while this is"
+    },
+    {
+      "start": 32.069,
+      "duration": 0,
+      "text": "you binary search. So, while this is"
+    },
+    {
+      "start": 32.079,
+      "duration": 0,
+      "text": "you binary search. So, while this is self-explanatory and a pretty basic"
+    },
+    {
+      "start": 34.63,
+      "duration": 0,
+      "text": "self-explanatory and a pretty basic"
+    },
+    {
+      "start": 34.64,
+      "duration": 0,
+      "text": "self-explanatory and a pretty basic algorithm, I still think it's really"
+    },
+    {
+      "start": 37.03,
+      "duration": 0,
+      "text": "algorithm, I still think it's really"
+    },
+    {
+      "start": 37.04,
+      "duration": 0,
+      "text": "algorithm, I still think it's really important because a lot of problems kind"
+    },
+    {
+      "start": 39.67,
+      "duration": 0,
+      "text": "important because a lot of problems kind"
+    },
+    {
+      "start": 39.68,
+      "duration": 0,
+      "text": "important because a lot of problems kind of extend the idea of binary search and"
+    },
+    {
+      "start": 42.15,
+      "duration": 0,
+      "text": "of extend the idea of binary search and"
+    },
+    {
+      "start": 42.16,
+      "duration": 0,
+      "text": "of extend the idea of binary search and then make it even harder. And this is"
+    },
+    {
+      "start": 43.91,
+      "duration": 0,
+      "text": "then make it even harder. And this is"
+    },
+    {
+      "start": 43.92,
+      "duration": 0,
+      "text": "then make it even harder. And this is actually a pretty common interview"
+    },
+    {
+      "start": 45.75,
+      "duration": 0,
+      "text": "actually a pretty common interview"
+    },
+    {
+      "start": 45.76,
+      "duration": 0,
+      "text": "actually a pretty common interview question to be asked some variation of"
+    },
+    {
+      "start": 48.31,
+      "duration": 0,
+      "text": "question to be asked some variation of"
+    },
+    {
+      "start": 48.32,
+      "duration": 0,
+      "text": "question to be asked some variation of binary search. So this is a very good"
+    },
+    {
+      "start": 50.47,
+      "duration": 0,
+      "text": "binary search. So this is a very good"
+    },
+    {
+      "start": 50.48,
+      "duration": 0,
+      "text": "binary search. So this is a very good problem to practice and your goal should"
+    },
+    {
+      "start": 52.229,
+      "duration": 0,
+      "text": "problem to practice and your goal should"
+    },
+    {
+      "start": 52.239,
+      "duration": 0,
+      "text": "problem to practice and your goal should be able to implement binary search very"
+    },
+    {
+      "start": 54.709,
+      "duration": 0,
+      "text": "be able to implement binary search very"
+    },
+    {
+      "start": 54.719,
+      "duration": 0,
+      "text": "be able to implement binary search very quickly basically as if you were doing"
+    },
+    {
+      "start": 56.549,
+      "duration": 0,
+      "text": "quickly basically as if you were doing"
+    },
+    {
+      "start": 56.559,
+      "duration": 0,
+      "text": "quickly basically as if you were doing it in your sleep. So I'll try to explain"
+    },
+    {
+      "start": 58.79,
+      "duration": 0,
+      "text": "it in your sleep. So I'll try to explain"
+    },
+    {
+      "start": 58.8,
+      "duration": 0,
+      "text": "it in your sleep. So I'll try to explain this quickly but also in a"
+    },
+    {
+      "start": 60.63,
+      "duration": 0,
+      "text": "this quickly but also in a"
+    },
+    {
+      "start": 60.64,
+      "duration": 0,
+      "text": "this quickly but also in a beginnerfriendly way. So the input array"
+    },
+    {
+      "start": 63.189,
+      "duration": 0,
+      "text": "beginnerfriendly way. So the input array"
+    },
+    {
+      "start": 63.199,
+      "duration": 0,
+      "text": "beginnerfriendly way. So the input array is sorted. The target value could exist"
+    },
+    {
+      "start": 66.31,
+      "duration": 0,
+      "text": "is sorted. The target value could exist"
+    },
+    {
+      "start": 66.32,
+      "duration": 0,
+      "text": "is sorted. The target value could exist anywhere in this array or it might not"
+    },
+    {
+      "start": 69.109,
+      "duration": 0,
+      "text": "anywhere in this array or it might not"
+    },
+    {
+      "start": 69.119,
+      "duration": 0,
+      "text": "anywhere in this array or it might not exist at all. When we start we are"
+    },
+    {
+      "start": 71.59,
+      "duration": 0,
+      "text": "exist at all. When we start we are"
+    },
+    {
+      "start": 71.6,
+      "duration": 0,
+      "text": "exist at all. When we start we are considering the entire input array. How"
+    },
+    {
+      "start": 74.23,
+      "duration": 0,
+      "text": "considering the entire input array. How"
+    },
+    {
+      "start": 74.24,
+      "duration": 0,
+      "text": "considering the entire input array. How are we going to do that? Well we're"
+    },
+    {
+      "start": 75.51,
+      "duration": 0,
+      "text": "are we going to do that? Well we're"
+    },
+    {
+      "start": 75.52,
+      "duration": 0,
+      "text": "are we going to do that? Well we're going to have two pointers. One pointer"
+    },
+    {
+      "start": 77.749,
+      "duration": 0,
+      "text": "going to have two pointers. One pointer"
+    },
+    {
+      "start": 77.759,
+      "duration": 0,
+      "text": "going to have two pointers. One pointer is going to be at the leftmost index"
+    },
+    {
+      "start": 80.63,
+      "duration": 0,
+      "text": "is going to be at the leftmost index"
+    },
+    {
+      "start": 80.64,
+      "duration": 0,
+      "text": "is going to be at the leftmost index which is initially index zero. Another"
+    },
+    {
+      "start": 82.87,
+      "duration": 0,
+      "text": "which is initially index zero. Another"
+    },
+    {
+      "start": 82.88,
+      "duration": 0,
+      "text": "which is initially index zero. Another pointer is going to be at the rightmost"
+    },
+    {
+      "start": 84.469,
+      "duration": 0,
+      "text": "pointer is going to be at the rightmost"
+    },
+    {
+      "start": 84.479,
+      "duration": 0,
+      "text": "pointer is going to be at the rightmost index. These pointers mean that we are"
+    },
+    {
+      "start": 87.27,
+      "duration": 0,
+      "text": "index. These pointers mean that we are"
+    },
+    {
+      "start": 87.28,
+      "duration": 0,
+      "text": "index. These pointers mean that we are considering the entire range. Now if we"
+    },
+    {
+      "start": 90.149,
+      "duration": 0,
+      "text": "considering the entire range. Now if we"
+    },
+    {
+      "start": 90.15899999999999,
+      "duration": 0,
+      "text": "considering the entire range. Now if we could only look at one of these values,"
+    },
+    {
+      "start": 93.35,
+      "duration": 0,
+      "text": "could only look at one of these values,"
+    },
+    {
+      "start": 93.36,
+      "duration": 0,
+      "text": "could only look at one of these values, which one should we look at? Should we"
+    },
+    {
+      "start": 95.27000000000001,
+      "duration": 0,
+      "text": "which one should we look at? Should we"
+    },
+    {
+      "start": 95.28,
+      "duration": 0,
+      "text": "which one should we look at? Should we look at the leftmost? If we do that and"
+    },
+    {
+      "start": 98.149,
+      "duration": 0,
+      "text": "look at the leftmost? If we do that and"
+    },
+    {
+      "start": 98.15899999999999,
+      "duration": 0,
+      "text": "look at the leftmost? If we do that and we see that it's not equal to the"
+    },
+    {
+      "start": 99.91,
+      "duration": 0,
+      "text": "we see that it's not equal to the"
+    },
+    {
+      "start": 99.92,
+      "duration": 0,
+      "text": "we see that it's not equal to the target, then we've only eliminated one"
+    },
+    {
+      "start": 102.31,
+      "duration": 0,
+      "text": "target, then we've only eliminated one"
+    },
+    {
+      "start": 102.32,
+      "duration": 0,
+      "text": "target, then we've only eliminated one possibility and we still have to search"
+    },
+    {
+      "start": 104.22999999999999,
+      "duration": 0,
+      "text": "possibility and we still have to search"
+    },
+    {
+      "start": 104.24000000000001,
+      "duration": 0,
+      "text": "possibility and we still have to search all of these. If we look at the"
+    },
+    {
+      "start": 106.22999999999999,
+      "duration": 0,
+      "text": "all of these. If we look at the"
+    },
+    {
+      "start": 106.24000000000001,
+      "duration": 0,
+      "text": "all of these. If we look at the rightmost, similarly, it's not the"
+    },
+    {
+      "start": 108.55,
+      "duration": 0,
+      "text": "rightmost, similarly, it's not the"
+    },
+    {
+      "start": 108.56,
+      "duration": 0,
+      "text": "rightmost, similarly, it's not the target. So, we've only eliminated one"
+    },
+    {
+      "start": 110.31,
+      "duration": 0,
+      "text": "target. So, we've only eliminated one"
+    },
+    {
+      "start": 110.32,
+      "duration": 0,
+      "text": "target. So, we've only eliminated one possibility. We still have to look at"
+    },
+    {
+      "start": 111.67,
+      "duration": 0,
+      "text": "possibility. We still have to look at"
+    },
+    {
+      "start": 111.68,
+      "duration": 0,
+      "text": "possibility. We still have to look at the rest of them. But if we look at the"
+    },
+    {
+      "start": 113.83,
+      "duration": 0,
+      "text": "the rest of them. But if we look at the"
+    },
+    {
+      "start": 113.84,
+      "duration": 0,
+      "text": "the rest of them. But if we look at the midway point, and technically either of"
+    },
+    {
+      "start": 115.749,
+      "duration": 0,
+      "text": "midway point, and technically either of"
+    },
+    {
+      "start": 115.759,
+      "duration": 0,
+      "text": "midway point, and technically either of these could be the midway point. The way"
+    },
+    {
+      "start": 117.749,
+      "duration": 0,
+      "text": "these could be the midway point. The way"
+    },
+    {
+      "start": 117.759,
+      "duration": 0,
+      "text": "these could be the midway point. The way we calculate it though is going to be"
+    },
+    {
+      "start": 119.67,
+      "duration": 0,
+      "text": "we calculate it though is going to be"
+    },
+    {
+      "start": 119.68,
+      "duration": 0,
+      "text": "we calculate it though is going to be literally taking the left and right"
+    },
+    {
+      "start": 121.67,
+      "duration": 0,
+      "text": "literally taking the left and right"
+    },
+    {
+      "start": 121.68,
+      "duration": 0,
+      "text": "literally taking the left and right indexes and dividing them by two, which"
+    },
+    {
+      "start": 124.149,
+      "duration": 0,
+      "text": "indexes and dividing them by two, which"
+    },
+    {
+      "start": 124.159,
+      "duration": 0,
+      "text": "indexes and dividing them by two, which I think will lead us to this position."
+    },
+    {
+      "start": 126.63,
+      "duration": 0,
+      "text": "I think will lead us to this position."
+    },
+    {
+      "start": 126.64,
+      "duration": 0,
+      "text": "I think will lead us to this position. But approximately the halfway point. Why"
+    },
+    {
+      "start": 129.35,
+      "duration": 0,
+      "text": "But approximately the halfway point. Why"
+    },
+    {
+      "start": 129.36,
+      "duration": 0,
+      "text": "But approximately the halfway point. Why should we look here? Well, we can"
+    },
+    {
+      "start": 131.27,
+      "duration": 0,
+      "text": "should we look here? Well, we can"
+    },
+    {
+      "start": 131.28,
+      "duration": 0,
+      "text": "should we look here? Well, we can compare it to the target. It's not equal"
+    },
+    {
+      "start": 133.75,
+      "duration": 0,
+      "text": "compare it to the target. It's not equal"
+    },
+    {
+      "start": 133.76,
+      "duration": 0,
+      "text": "compare it to the target. It's not equal to the target. So what does that tell"
+    },
+    {
+      "start": 135.589,
+      "duration": 0,
+      "text": "to the target. So what does that tell"
+    },
+    {
+      "start": 135.599,
+      "duration": 0,
+      "text": "to the target. So what does that tell us? Have we only eliminated one"
+    },
+    {
+      "start": 137.67000000000002,
+      "duration": 0,
+      "text": "us? Have we only eliminated one"
+    },
+    {
+      "start": 137.68,
+      "duration": 0,
+      "text": "us? Have we only eliminated one possibility? No. Because remember the"
+    },
+    {
+      "start": 140.63,
+      "duration": 0,
+      "text": "possibility? No. Because remember the"
+    },
+    {
+      "start": 140.64,
+      "duration": 0,
+      "text": "possibility? No. Because remember the input array is sorted. So if this is not"
+    },
+    {
+      "start": 144.309,
+      "duration": 0,
+      "text": "input array is sorted. So if this is not"
+    },
+    {
+      "start": 144.319,
+      "duration": 0,
+      "text": "input array is sorted. So if this is not equal to the target, we should also ask"
+    },
+    {
+      "start": 146.949,
+      "duration": 0,
+      "text": "equal to the target, we should also ask"
+    },
+    {
+      "start": 146.959,
+      "duration": 0,
+      "text": "equal to the target, we should also ask is it smaller than the target or is it"
+    },
+    {
+      "start": 149.35,
+      "duration": 0,
+      "text": "is it smaller than the target or is it"
+    },
+    {
+      "start": 149.36,
+      "duration": 0,
+      "text": "is it smaller than the target or is it larger than the target? In this case,"
+    },
+    {
+      "start": 151.27,
+      "duration": 0,
+      "text": "larger than the target? In this case,"
+    },
+    {
+      "start": 151.28,
+      "duration": 0,
+      "text": "larger than the target? In this case, it's smaller than the target. So if this"
+    },
+    {
+      "start": 153.75,
+      "duration": 0,
+      "text": "it's smaller than the target. So if this"
+    },
+    {
+      "start": 153.76,
+      "duration": 0,
+      "text": "it's smaller than the target. So if this is smaller than the target, then"
+    },
+    {
+      "start": 155.82999999999998,
+      "duration": 0,
+      "text": "is smaller than the target, then"
+    },
+    {
+      "start": 155.84,
+      "duration": 0,
+      "text": "is smaller than the target, then everything to the left of it is also"
+    },
+    {
+      "start": 158.63,
+      "duration": 0,
+      "text": "everything to the left of it is also"
+    },
+    {
+      "start": 158.64,
+      "duration": 0,
+      "text": "everything to the left of it is also going to be smaller than the target. So"
+    },
+    {
+      "start": 160.949,
+      "duration": 0,
+      "text": "going to be smaller than the target. So"
+    },
+    {
+      "start": 160.959,
+      "duration": 0,
+      "text": "going to be smaller than the target. So this was our midway point. We'll call it"
+    },
+    {
+      "start": 163.03,
+      "duration": 0,
+      "text": "this was our midway point. We'll call it"
+    },
+    {
+      "start": 163.04,
+      "duration": 0,
+      "text": "this was our midway point. We'll call it M. and we found that it's smaller than"
+    },
+    {
+      "start": 165.75,
+      "duration": 0,
+      "text": "M. and we found that it's smaller than"
+    },
+    {
+      "start": 165.76,
+      "duration": 0,
+      "text": "M. and we found that it's smaller than the target. So we can eliminate these"
+    },
+    {
+      "start": 168.39,
+      "duration": 0,
+      "text": "the target. So we can eliminate these"
+    },
+    {
+      "start": 168.4,
+      "duration": 0,
+      "text": "the target. So we can eliminate these three values from consideration"
+    },
+    {
+      "start": 170.71,
+      "duration": 0,
+      "text": "three values from consideration"
+    },
+    {
+      "start": 170.72,
+      "duration": 0,
+      "text": "three values from consideration everything over here. How are we going"
+    },
+    {
+      "start": 172.55,
+      "duration": 0,
+      "text": "everything over here. How are we going"
+    },
+    {
+      "start": 172.56,
+      "duration": 0,
+      "text": "everything over here. How are we going to you know represent that in code?"
+    },
+    {
+      "start": 174.47,
+      "duration": 0,
+      "text": "to you know represent that in code?"
+    },
+    {
+      "start": 174.48,
+      "duration": 0,
+      "text": "to you know represent that in code? Well, we're going to take this left"
+    },
+    {
+      "start": 175.82999999999998,
+      "duration": 0,
+      "text": "Well, we're going to take this left"
+    },
+    {
+      "start": 175.84,
+      "duration": 0,
+      "text": "Well, we're going to take this left pointer and then shift it to be m + one."
+    },
+    {
+      "start": 179.82999999999998,
+      "duration": 0,
+      "text": "pointer and then shift it to be m + one."
+    },
+    {
+      "start": 179.84,
+      "duration": 0,
+      "text": "pointer and then shift it to be m + one. So now our left pointer is going to be"
+    },
+    {
+      "start": 181.83,
+      "duration": 0,
+      "text": "So now our left pointer is going to be"
+    },
+    {
+      "start": 181.84,
+      "duration": 0,
+      "text": "So now our left pointer is going to be over here. This represents possible"
+    },
+    {
+      "start": 184.309,
+      "duration": 0,
+      "text": "over here. This represents possible"
+    },
+    {
+      "start": 184.319,
+      "duration": 0,
+      "text": "over here. This represents possible range of solutions is going to lie"
+    },
+    {
+      "start": 186.309,
+      "duration": 0,
+      "text": "range of solutions is going to lie"
+    },
+    {
+      "start": 186.319,
+      "duration": 0,
+      "text": "range of solutions is going to lie within you know these two pointers. So"
+    },
+    {
+      "start": 188.949,
+      "duration": 0,
+      "text": "within you know these two pointers. So"
+    },
+    {
+      "start": 188.959,
+      "duration": 0,
+      "text": "within you know these two pointers. So at this point we're just going to repeat"
+    },
+    {
+      "start": 190.949,
+      "duration": 0,
+      "text": "at this point we're just going to repeat"
+    },
+    {
+      "start": 190.959,
+      "duration": 0,
+      "text": "at this point we're just going to repeat the algorithm. repeat what I pretty much"
+    },
+    {
+      "start": 193.11,
+      "duration": 0,
+      "text": "the algorithm. repeat what I pretty much"
+    },
+    {
+      "start": 193.12,
+      "duration": 0,
+      "text": "the algorithm. repeat what I pretty much just did. Now, if we take these two, add"
+    },
+    {
+      "start": 195.75,
+      "duration": 0,
+      "text": "just did. Now, if we take these two, add"
+    },
+    {
+      "start": 195.76,
+      "duration": 0,
+      "text": "just did. Now, if we take these two, add them together, divide by two, the middle"
+    },
+    {
+      "start": 197.75,
+      "duration": 0,
+      "text": "them together, divide by two, the middle"
+    },
+    {
+      "start": 197.76,
+      "duration": 0,
+      "text": "them together, divide by two, the middle is going to be over here. So, then we're"
+    },
+    {
+      "start": 199.91,
+      "duration": 0,
+      "text": "is going to be over here. So, then we're"
+    },
+    {
+      "start": 199.92000000000002,
+      "duration": 0,
+      "text": "is going to be over here. So, then we're going to check is this equal to the"
+    },
+    {
+      "start": 201.43,
+      "duration": 0,
+      "text": "going to check is this equal to the"
+    },
+    {
+      "start": 201.44,
+      "duration": 0,
+      "text": "going to check is this equal to the target that we're looking for. In this"
+    },
+    {
+      "start": 203.03,
+      "duration": 0,
+      "text": "target that we're looking for. In this"
+    },
+    {
+      "start": 203.04,
+      "duration": 0,
+      "text": "target that we're looking for. In this case, yes, it is. So, now we can return"
+    },
+    {
+      "start": 205.82999999999998,
+      "duration": 0,
+      "text": "case, yes, it is. So, now we can return"
+    },
+    {
+      "start": 205.84,
+      "duration": 0,
+      "text": "case, yes, it is. So, now we can return the index because that's what we were"
+    },
+    {
+      "start": 207.75,
+      "duration": 0,
+      "text": "the index because that's what we were"
+    },
+    {
+      "start": 207.76,
+      "duration": 0,
+      "text": "the index because that's what we were trying to do. We can return m whatever"
+    },
+    {
+      "start": 209.75,
+      "duration": 0,
+      "text": "trying to do. We can return m whatever"
+    },
+    {
+      "start": 209.76,
+      "duration": 0,
+      "text": "trying to do. We can return m whatever it happened to be. I think it's four in"
+    },
+    {
+      "start": 211.35,
+      "duration": 0,
+      "text": "it happened to be. I think it's four in"
+    },
+    {
+      "start": 211.36,
+      "duration": 0,
+      "text": "it happened to be. I think it's four in this case. So, that is pretty much the"
+    },
+    {
+      "start": 213.75,
+      "duration": 0,
+      "text": "this case. So, that is pretty much the"
+    },
+    {
+      "start": 213.76,
+      "duration": 0,
+      "text": "this case. So, that is pretty much the idea of binary search. Okay. So, now the"
+    },
+    {
+      "start": 216.869,
+      "duration": 0,
+      "text": "idea of binary search. Okay. So, now the"
+    },
+    {
+      "start": 216.879,
+      "duration": 0,
+      "text": "idea of binary search. Okay. So, now the time complexity, if you know binary"
+    },
+    {
+      "start": 218.869,
+      "duration": 0,
+      "text": "time complexity, if you know binary"
+    },
+    {
+      "start": 218.879,
+      "duration": 0,
+      "text": "time complexity, if you know binary search, you already know that it runs in"
+    },
+    {
+      "start": 220.63,
+      "duration": 0,
+      "text": "search, you already know that it runs in"
+    },
+    {
+      "start": 220.64,
+      "duration": 0,
+      "text": "search, you already know that it runs in login time. But let's quickly understand"
+    },
+    {
+      "start": 222.869,
+      "duration": 0,
+      "text": "login time. But let's quickly understand"
+    },
+    {
+      "start": 222.879,
+      "duration": 0,
+      "text": "login time. But let's quickly understand why. So we're not considering this"
+    },
+    {
+      "start": 224.71,
+      "duration": 0,
+      "text": "why. So we're not considering this"
+    },
+    {
+      "start": 224.72,
+      "duration": 0,
+      "text": "why. So we're not considering this example anymore. But suppose we had 16"
+    },
+    {
+      "start": 227.19,
+      "duration": 0,
+      "text": "example anymore. But suppose we had 16"
+    },
+    {
+      "start": 227.2,
+      "duration": 0,
+      "text": "example anymore. But suppose we had 16 values in the input array. Every time we"
+    },
+    {
+      "start": 229.99,
+      "duration": 0,
+      "text": "values in the input array. Every time we"
+    },
+    {
+      "start": 230.0,
+      "duration": 0,
+      "text": "values in the input array. Every time we go to the midway point, we either find"
+    },
+    {
+      "start": 233.19,
+      "duration": 0,
+      "text": "go to the midway point, we either find"
+    },
+    {
+      "start": 233.2,
+      "duration": 0,
+      "text": "go to the midway point, we either find the target, but if we don't find the"
+    },
+    {
+      "start": 235.50900000000001,
+      "duration": 0,
+      "text": "the target, but if we don't find the"
+    },
+    {
+      "start": 235.519,
+      "duration": 0,
+      "text": "the target, but if we don't find the target, we know we're at least going to"
+    },
+    {
+      "start": 237.19,
+      "duration": 0,
+      "text": "target, we know we're at least going to"
+    },
+    {
+      "start": 237.2,
+      "duration": 0,
+      "text": "target, we know we're at least going to eliminate half of the possibilities. So"
+    },
+    {
+      "start": 240.309,
+      "duration": 0,
+      "text": "eliminate half of the possibilities. So"
+    },
+    {
+      "start": 240.319,
+      "duration": 0,
+      "text": "eliminate half of the possibilities. So we would eliminate this down to eight."
+    },
+    {
+      "start": 242.229,
+      "duration": 0,
+      "text": "we would eliminate this down to eight."
+    },
+    {
+      "start": 242.239,
+      "duration": 0,
+      "text": "we would eliminate this down to eight. Now we're only looking at eight values."
+    },
+    {
+      "start": 244.149,
+      "duration": 0,
+      "text": "Now we're only looking at eight values."
+    },
+    {
+      "start": 244.159,
+      "duration": 0,
+      "text": "Now we're only looking at eight values. We still don't find the result. We keep"
+    },
+    {
+      "start": 246.309,
+      "duration": 0,
+      "text": "We still don't find the result. We keep"
+    },
+    {
+      "start": 246.319,
+      "duration": 0,
+      "text": "We still don't find the result. We keep dividing it by two. Make it two"
+    },
+    {
+      "start": 248.71,
+      "duration": 0,
+      "text": "dividing it by two. Make it two"
+    },
+    {
+      "start": 248.72,
+      "duration": 0,
+      "text": "dividing it by two. Make it two remaining. And then finally, there would"
+    },
+    {
+      "start": 251.19,
+      "duration": 0,
+      "text": "remaining. And then finally, there would"
+    },
+    {
+      "start": 251.2,
+      "duration": 0,
+      "text": "remaining. And then finally, there would only be one value remaining. And either"
+    },
+    {
+      "start": 254.869,
+      "duration": 0,
+      "text": "only be one value remaining. And either"
+    },
+    {
+      "start": 254.879,
+      "duration": 0,
+      "text": "only be one value remaining. And either that's going to be the target or it's"
+    },
+    {
+      "start": 256.71,
+      "duration": 0,
+      "text": "that's going to be the target or it's"
+    },
+    {
+      "start": 256.72,
+      "duration": 0,
+      "text": "that's going to be the target or it's not going to be the target. And then"
+    },
+    {
+      "start": 258.39,
+      "duration": 0,
+      "text": "not going to be the target. And then"
+    },
+    {
+      "start": 258.4,
+      "duration": 0,
+      "text": "not going to be the target. And then we're pretty much done with the"
+    },
+    {
+      "start": 259.749,
+      "duration": 0,
+      "text": "we're pretty much done with the"
+    },
+    {
+      "start": 259.759,
+      "duration": 0,
+      "text": "we're pretty much done with the algorithm anyway. So the question is, if"
+    },
+    {
+      "start": 262.469,
+      "duration": 0,
+      "text": "algorithm anyway. So the question is, if"
+    },
+    {
+      "start": 262.479,
+      "duration": 0,
+      "text": "algorithm anyway. So the question is, if we have a while loop, the while loop is"
+    },
+    {
+      "start": 265.03,
+      "duration": 0,
+      "text": "we have a while loop, the while loop is"
+    },
+    {
+      "start": 265.04,
+      "duration": 0,
+      "text": "we have a while loop, the while loop is going to run as many times as we can"
+    },
+    {
+      "start": 267.51,
+      "duration": 0,
+      "text": "going to run as many times as we can"
+    },
+    {
+      "start": 267.52,
+      "duration": 0,
+      "text": "going to run as many times as we can divide the length of the input array by"
+    },
+    {
+      "start": 271.189,
+      "duration": 0,
+      "text": "divide the length of the input array by"
+    },
+    {
+      "start": 271.199,
+      "duration": 0,
+      "text": "divide the length of the input array by two. How many times can we divide it by"
+    },
+    {
+      "start": 273.59000000000003,
+      "duration": 0,
+      "text": "two. How many times can we divide it by"
+    },
+    {
+      "start": 273.6,
+      "duration": 0,
+      "text": "two. How many times can we divide it by two? Well, if you remember from your"
+    },
+    {
+      "start": 275.35,
+      "duration": 0,
+      "text": "two? Well, if you remember from your"
+    },
+    {
+      "start": 275.36,
+      "duration": 0,
+      "text": "two? Well, if you remember from your math class, that is a math equation"
+    },
+    {
+      "start": 278.07,
+      "duration": 0,
+      "text": "math class, that is a math equation"
+    },
+    {
+      "start": 278.08,
+      "duration": 0,
+      "text": "math class, that is a math equation called log base 2 of n. This evaluates"
+    },
+    {
+      "start": 282.95,
+      "duration": 0,
+      "text": "called log base 2 of n. This evaluates"
+    },
+    {
+      "start": 282.96,
+      "duration": 0,
+      "text": "called log base 2 of n. This evaluates to how many times can we divide n by 2."
+    },
+    {
+      "start": 287.11,
+      "duration": 0,
+      "text": "to how many times can we divide n by 2."
+    },
+    {
+      "start": 287.12,
+      "duration": 0,
+      "text": "to how many times can we divide n by 2. And you know, suppose it evaluates to be"
+    },
+    {
+      "start": 289.03,
+      "duration": 0,
+      "text": "And you know, suppose it evaluates to be"
+    },
+    {
+      "start": 289.04,
+      "duration": 0,
+      "text": "And you know, suppose it evaluates to be x. That's equivalent to saying that 2 to"
+    },
+    {
+      "start": 291.43,
+      "duration": 0,
+      "text": "x. That's equivalent to saying that 2 to"
+    },
+    {
+      "start": 291.44,
+      "duration": 0,
+      "text": "x. That's equivalent to saying that 2 to the^ of x is going to be equal to n."
+    },
+    {
+      "start": 293.35,
+      "duration": 0,
+      "text": "the^ of x is going to be equal to n."
+    },
+    {
+      "start": 293.36,
+      "duration": 0,
+      "text": "the^ of x is going to be equal to n. Okay, but this is too much math. Maybe"
+    },
+    {
+      "start": 294.87,
+      "duration": 0,
+      "text": "Okay, but this is too much math. Maybe"
+    },
+    {
+      "start": 294.88,
+      "duration": 0,
+      "text": "Okay, but this is too much math. Maybe you don't even care. But that's pretty"
+    },
+    {
+      "start": 296.629,
+      "duration": 0,
+      "text": "you don't even care. But that's pretty"
+    },
+    {
+      "start": 296.639,
+      "duration": 0,
+      "text": "you don't even care. But that's pretty much the idea. That's why our loop is"
+    },
+    {
+      "start": 298.95,
+      "duration": 0,
+      "text": "much the idea. That's why our loop is"
+    },
+    {
+      "start": 298.96,
+      "duration": 0,
+      "text": "much the idea. That's why our loop is going to run x times, which is going to"
+    },
+    {
+      "start": 301.11,
+      "duration": 0,
+      "text": "going to run x times, which is going to"
+    },
+    {
+      "start": 301.12,
+      "duration": 0,
+      "text": "going to run x times, which is going to be equal to log n. So it's not a big O"
+    },
+    {
+      "start": 303.67,
+      "duration": 0,
+      "text": "be equal to log n. So it's not a big O"
+    },
+    {
+      "start": 303.68,
+      "duration": 0,
+      "text": "be equal to log n. So it's not a big O of N algorithm. It's a log base 2N"
+    },
+    {
+      "start": 307.35,
+      "duration": 0,
+      "text": "of N algorithm. It's a log base 2N"
+    },
+    {
+      "start": 307.36,
+      "duration": 0,
+      "text": "of N algorithm. It's a log base 2N algorithm which is much much more"
+    },
+    {
+      "start": 309.83,
+      "duration": 0,
+      "text": "algorithm which is much much more"
+    },
+    {
+      "start": 309.84,
+      "duration": 0,
+      "text": "algorithm which is much much more efficient. Okay. So now let's code it"
+    },
+    {
+      "start": 312.15,
+      "duration": 0,
+      "text": "efficient. Okay. So now let's code it"
+    },
+    {
+      "start": 312.16,
+      "duration": 0,
+      "text": "efficient. Okay. So now let's code it up. And like I did in the drawing"
+    },
+    {
+      "start": 314.39,
+      "duration": 0,
+      "text": "up. And like I did in the drawing"
+    },
+    {
+      "start": 314.4,
+      "duration": 0,
+      "text": "up. And like I did in the drawing initially, we're considering the entire"
+    },
+    {
+      "start": 316.87,
+      "duration": 0,
+      "text": "initially, we're considering the entire"
+    },
+    {
+      "start": 316.88,
+      "duration": 0,
+      "text": "initially, we're considering the entire input array as our search area. So our"
+    },
+    {
+      "start": 320.07,
+      "duration": 0,
+      "text": "input array as our search area. So our"
+    },
+    {
+      "start": 320.08,
+      "duration": 0,
+      "text": "input array as our search area. So our left pointer is going to be at zero. Our"
+    },
+    {
+      "start": 321.749,
+      "duration": 0,
+      "text": "left pointer is going to be at zero. Our"
+    },
+    {
+      "start": 321.759,
+      "duration": 0,
+      "text": "left pointer is going to be at zero. Our right pointer is going to be at the last"
+    },
+    {
+      "start": 323.35,
+      "duration": 0,
+      "text": "right pointer is going to be at the last"
+    },
+    {
+      "start": 323.36,
+      "duration": 0,
+      "text": "right pointer is going to be at the last index, which is just the length of the"
+    },
+    {
+      "start": 325.189,
+      "duration": 0,
+      "text": "index, which is just the length of the"
+    },
+    {
+      "start": 325.199,
+      "duration": 0,
+      "text": "index, which is just the length of the array minus one. Now we want to continue"
+    },
+    {
+      "start": 327.83,
+      "duration": 0,
+      "text": "array minus one. Now we want to continue"
+    },
+    {
+      "start": 327.84,
+      "duration": 0,
+      "text": "array minus one. Now we want to continue going until there's no more"
+    },
+    {
+      "start": 329.909,
+      "duration": 0,
+      "text": "going until there's no more"
+    },
+    {
+      "start": 329.919,
+      "duration": 0,
+      "text": "going until there's no more possibilities left or we have maybe"
+    },
+    {
+      "start": 332.07,
+      "duration": 0,
+      "text": "possibilities left or we have maybe"
+    },
+    {
+      "start": 332.08,
+      "duration": 0,
+      "text": "possibilities left or we have maybe found the result. So the way to do that"
+    },
+    {
+      "start": 334.15,
+      "duration": 0,
+      "text": "found the result. So the way to do that"
+    },
+    {
+      "start": 334.15999999999997,
+      "duration": 0,
+      "text": "found the result. So the way to do that is to basically say that while our left"
+    },
+    {
+      "start": 336.15,
+      "duration": 0,
+      "text": "is to basically say that while our left"
+    },
+    {
+      "start": 336.15999999999997,
+      "duration": 0,
+      "text": "is to basically say that while our left pointer is less than or equal to our"
+    },
+    {
+      "start": 339.189,
+      "duration": 0,
+      "text": "pointer is less than or equal to our"
+    },
+    {
+      "start": 339.199,
+      "duration": 0,
+      "text": "pointer is less than or equal to our right pointer because I didn't show it"
+    },
+    {
+      "start": 340.95,
+      "duration": 0,
+      "text": "right pointer because I didn't show it"
+    },
+    {
+      "start": 340.96,
+      "duration": 0,
+      "text": "right pointer because I didn't show it in the drawing picture but suppose we"
+    },
+    {
+      "start": 342.629,
+      "duration": 0,
+      "text": "in the drawing picture but suppose we"
+    },
+    {
+      "start": 342.639,
+      "duration": 0,
+      "text": "in the drawing picture but suppose we just had a very small input array just"
+    },
+    {
+      "start": 344.79,
+      "duration": 0,
+      "text": "just had a very small input array just"
+    },
+    {
+      "start": 344.8,
+      "duration": 0,
+      "text": "just had a very small input array just to illustrate the example. Our left and"
+    },
+    {
+      "start": 346.629,
+      "duration": 0,
+      "text": "to illustrate the example. Our left and"
+    },
+    {
+      "start": 346.639,
+      "duration": 0,
+      "text": "to illustrate the example. Our left and right pointers would both point here."
+    },
+    {
+      "start": 348.71,
+      "duration": 0,
+      "text": "right pointers would both point here."
+    },
+    {
+      "start": 348.72,
+      "duration": 0,
+      "text": "right pointers would both point here. Our midpointer would also point here."
+    },
+    {
+      "start": 351.749,
+      "duration": 0,
+      "text": "Our midpointer would also point here."
+    },
+    {
+      "start": 351.759,
+      "duration": 0,
+      "text": "Our midpointer would also point here. But suppose our target is actually equal"
+    },
+    {
+      "start": 354.95,
+      "duration": 0,
+      "text": "But suppose our target is actually equal"
+    },
+    {
+      "start": 354.96,
+      "duration": 0,
+      "text": "But suppose our target is actually equal to two. Okay, we'd say, okay, this is"
+    },
+    {
+      "start": 357.27,
+      "duration": 0,
+      "text": "to two. Okay, we'd say, okay, this is"
+    },
+    {
+      "start": 357.28,
+      "duration": 0,
+      "text": "to two. Okay, we'd say, okay, this is too small for our target. So, we're"
+    },
+    {
+      "start": 359.189,
+      "duration": 0,
+      "text": "too small for our target. So, we're"
+    },
+    {
+      "start": 359.199,
+      "duration": 0,
+      "text": "too small for our target. So, we're going to set our left pointer to be"
+    },
+    {
+      "start": 361.59,
+      "duration": 0,
+      "text": "going to set our left pointer to be"
+    },
+    {
+      "start": 361.6,
+      "duration": 0,
+      "text": "going to set our left pointer to be equal to mid + one. So, that means our"
+    },
+    {
+      "start": 364.87,
+      "duration": 0,
+      "text": "equal to mid + one. So, that means our"
+    },
+    {
+      "start": 364.88,
+      "duration": 0,
+      "text": "equal to mid + one. So, that means our left pointer would be one and our right"
+    },
+    {
+      "start": 367.11,
+      "duration": 0,
+      "text": "left pointer would be one and our right"
+    },
+    {
+      "start": 367.12,
+      "duration": 0,
+      "text": "left pointer would be one and our right pointer would be zero. That basically"
+    },
+    {
+      "start": 369.27,
+      "duration": 0,
+      "text": "pointer would be zero. That basically"
+    },
+    {
+      "start": 369.28,
+      "duration": 0,
+      "text": "pointer would be zero. That basically means our left pointer has crossed our"
+    },
+    {
+      "start": 371.59,
+      "duration": 0,
+      "text": "means our left pointer has crossed our"
+    },
+    {
+      "start": 371.6,
+      "duration": 0,
+      "text": "means our left pointer has crossed our right pointer. And that's how you know"
+    },
+    {
+      "start": 373.35,
+      "duration": 0,
+      "text": "right pointer. And that's how you know"
+    },
+    {
+      "start": 373.36,
+      "duration": 0,
+      "text": "right pointer. And that's how you know that we have no more values left to"
+    },
+    {
+      "start": 375.749,
+      "duration": 0,
+      "text": "that we have no more values left to"
+    },
+    {
+      "start": 375.759,
+      "duration": 0,
+      "text": "that we have no more values left to search. We did not find the result. So,"
+    },
+    {
+      "start": 377.99,
+      "duration": 0,
+      "text": "search. We did not find the result. So,"
+    },
+    {
+      "start": 378.0,
+      "duration": 0,
+      "text": "search. We did not find the result. So, that's why we're doing less than or"
+    },
+    {
+      "start": 379.83,
+      "duration": 0,
+      "text": "that's why we're doing less than or"
+    },
+    {
+      "start": 379.84,
+      "duration": 0,
+      "text": "that's why we're doing less than or equal. If they're both equal though, if"
+    },
+    {
+      "start": 381.749,
+      "duration": 0,
+      "text": "equal. If they're both equal though, if"
+    },
+    {
+      "start": 381.759,
+      "duration": 0,
+      "text": "equal. If they're both equal though, if they're both pointing at this value,"
+    },
+    {
+      "start": 383.51,
+      "duration": 0,
+      "text": "they're both pointing at this value,"
+    },
+    {
+      "start": 383.52,
+      "duration": 0,
+      "text": "they're both pointing at this value, that means we haven't looked at this"
+    },
+    {
+      "start": 385.27,
+      "duration": 0,
+      "text": "that means we haven't looked at this"
+    },
+    {
+      "start": 385.28,
+      "duration": 0,
+      "text": "that means we haven't looked at this value yet. So that's the idea. So each"
+    },
+    {
+      "start": 387.909,
+      "duration": 0,
+      "text": "value yet. So that's the idea. So each"
+    },
+    {
+      "start": 387.919,
+      "duration": 0,
+      "text": "value yet. So that's the idea. So each iteration of the loop, we're just going"
+    },
+    {
+      "start": 389.189,
+      "duration": 0,
+      "text": "iteration of the loop, we're just going"
+    },
+    {
+      "start": 389.199,
+      "duration": 0,
+      "text": "iteration of the loop, we're just going to find the midway point, which we can"
+    },
+    {
+      "start": 391.189,
+      "duration": 0,
+      "text": "to find the midway point, which we can"
+    },
+    {
+      "start": 391.199,
+      "duration": 0,
+      "text": "to find the midway point, which we can get by taking L + R and dividing by two."
+    },
+    {
+      "start": 395.67,
+      "duration": 0,
+      "text": "get by taking L + R and dividing by two."
+    },
+    {
+      "start": 395.68,
+      "duration": 0,
+      "text": "get by taking L + R and dividing by two. If the value that this index is at is"
+    },
+    {
+      "start": 399.029,
+      "duration": 0,
+      "text": "If the value that this index is at is"
+    },
+    {
+      "start": 399.039,
+      "duration": 0,
+      "text": "If the value that this index is at is greater than the target, then we want to"
+    },
+    {
+      "start": 401.749,
+      "duration": 0,
+      "text": "greater than the target, then we want to"
+    },
+    {
+      "start": 401.759,
+      "duration": 0,
+      "text": "greater than the target, then we want to look at all values to the left of it. So"
+    },
+    {
+      "start": 403.909,
+      "duration": 0,
+      "text": "look at all values to the left of it. So"
+    },
+    {
+      "start": 403.919,
+      "duration": 0,
+      "text": "look at all values to the left of it. So we're going to take our right pointer"
+    },
+    {
+      "start": 405.27,
+      "duration": 0,
+      "text": "we're going to take our right pointer"
+    },
+    {
+      "start": 405.28,
+      "duration": 0,
+      "text": "we're going to take our right pointer and set it to m minus one. We want to"
+    },
+    {
+      "start": 407.67,
+      "duration": 0,
+      "text": "and set it to m minus one. We want to"
+    },
+    {
+      "start": 407.68,
+      "duration": 0,
+      "text": "and set it to m minus one. We want to look at all values to the left. We're"
+    },
+    {
+      "start": 409.83,
+      "duration": 0,
+      "text": "look at all values to the left. We're"
+    },
+    {
+      "start": 409.84000000000003,
+      "duration": 0,
+      "text": "look at all values to the left. We're basically shrinking our criteria. And in"
+    },
+    {
+      "start": 412.469,
+      "duration": 0,
+      "text": "basically shrinking our criteria. And in"
+    },
+    {
+      "start": 412.479,
+      "duration": 0,
+      "text": "basically shrinking our criteria. And in the other case, else if that num is"
+    },
+    {
+      "start": 415.27,
+      "duration": 0,
+      "text": "the other case, else if that num is"
+    },
+    {
+      "start": 415.28,
+      "duration": 0,
+      "text": "the other case, else if that num is smaller than our target, then we're"
+    },
+    {
+      "start": 417.029,
+      "duration": 0,
+      "text": "smaller than our target, then we're"
+    },
+    {
+      "start": 417.039,
+      "duration": 0,
+      "text": "smaller than our target, then we're going to do the opposite. We're going to"
+    },
+    {
+      "start": 418.23,
+      "duration": 0,
+      "text": "going to do the opposite. We're going to"
+    },
+    {
+      "start": 418.24,
+      "duration": 0,
+      "text": "going to do the opposite. We're going to set left equal to mid + one. Just like"
+    },
+    {
+      "start": 420.87,
+      "duration": 0,
+      "text": "set left equal to mid + one. Just like"
+    },
+    {
+      "start": 420.88,
+      "duration": 0,
+      "text": "set left equal to mid + one. Just like in the drawing explanation. The last"
+    },
+    {
+      "start": 423.029,
+      "duration": 0,
+      "text": "in the drawing explanation. The last"
+    },
+    {
+      "start": 423.039,
+      "duration": 0,
+      "text": "in the drawing explanation. The last case is if neither of those are true,"
+    },
+    {
+      "start": 425.11,
+      "duration": 0,
+      "text": "case is if neither of those are true,"
+    },
+    {
+      "start": 425.12,
+      "duration": 0,
+      "text": "case is if neither of those are true, that must mean that we found the target."
+    },
+    {
+      "start": 427.749,
+      "duration": 0,
+      "text": "that must mean that we found the target."
+    },
+    {
+      "start": 427.759,
+      "duration": 0,
+      "text": "that must mean that we found the target. If it's not greater and not smaller,"
+    },
+    {
+      "start": 429.909,
+      "duration": 0,
+      "text": "If it's not greater and not smaller,"
+    },
+    {
+      "start": 429.919,
+      "duration": 0,
+      "text": "If it's not greater and not smaller, that means it must be equal. That means"
+    },
+    {
+      "start": 431.83,
+      "duration": 0,
+      "text": "that means it must be equal. That means"
+    },
+    {
+      "start": 431.84,
+      "duration": 0,
+      "text": "that means it must be equal. That means we can return m, which is the result."
+    },
+    {
+      "start": 434.23,
+      "duration": 0,
+      "text": "we can return m, which is the result."
+    },
+    {
+      "start": 434.24,
+      "duration": 0,
+      "text": "we can return m, which is the result. But if we went through every iteration"
+    },
+    {
+      "start": 436.309,
+      "duration": 0,
+      "text": "But if we went through every iteration"
+    },
+    {
+      "start": 436.319,
+      "duration": 0,
+      "text": "But if we went through every iteration of the loop and we didn't find the"
+    },
+    {
+      "start": 437.909,
+      "duration": 0,
+      "text": "of the loop and we didn't find the"
+    },
+    {
+      "start": 437.919,
+      "duration": 0,
+      "text": "of the loop and we didn't find the result, then outside of it, we are told"
+    },
+    {
+      "start": 440.55,
+      "duration": 0,
+      "text": "result, then outside of it, we are told"
+    },
+    {
+      "start": 440.56,
+      "duration": 0,
+      "text": "result, then outside of it, we are told that we should return negative one to"
+    },
+    {
+      "start": 442.71,
+      "duration": 0,
+      "text": "that we should return negative one to"
+    },
+    {
+      "start": 442.72,
+      "duration": 0,
+      "text": "that we should return negative one to indicate we did not find a result. So"
+    },
+    {
+      "start": 445.029,
+      "duration": 0,
+      "text": "indicate we did not find a result. So"
+    },
+    {
+      "start": 445.039,
+      "duration": 0,
+      "text": "indicate we did not find a result. So that's the solution. Let's run it to"
+    },
+    {
+      "start": 446.629,
+      "duration": 0,
+      "text": "that's the solution. Let's run it to"
+    },
+    {
+      "start": 446.639,
+      "duration": 0,
+      "text": "that's the solution. Let's run it to make sure that it works. And as you can"
+    },
+    {
+      "start": 448.23,
+      "duration": 0,
+      "text": "make sure that it works. And as you can"
+    },
+    {
+      "start": 448.24,
+      "duration": 0,
+      "text": "make sure that it works. And as you can see on the left, yes, it does. And it's"
+    },
+    {
+      "start": 450.07,
+      "duration": 0,
+      "text": "see on the left, yes, it does. And it's"
+    },
+    {
+      "start": 450.08,
+      "duration": 0,
+      "text": "see on the left, yes, it does. And it's very efficient. There's one more thing"
+    },
+    {
+      "start": 451.749,
+      "duration": 0,
+      "text": "very efficient. There's one more thing"
+    },
+    {
+      "start": 451.759,
+      "duration": 0,
+      "text": "very efficient. There's one more thing though that I want to mention to you,"
+    },
+    {
+      "start": 453.35,
+      "duration": 0,
+      "text": "though that I want to mention to you,"
+    },
+    {
+      "start": 453.36,
+      "duration": 0,
+      "text": "though that I want to mention to you, which probably won't come up in your"
+    },
+    {
+      "start": 455.189,
+      "duration": 0,
+      "text": "which probably won't come up in your"
+    },
+    {
+      "start": 455.199,
+      "duration": 0,
+      "text": "which probably won't come up in your interview. To be honest, it's never come"
+    },
+    {
+      "start": 457.029,
+      "duration": 0,
+      "text": "interview. To be honest, it's never come"
+    },
+    {
+      "start": 457.039,
+      "duration": 0,
+      "text": "interview. To be honest, it's never come up in mine. But there's actually one"
+    },
+    {
+      "start": 459.029,
+      "duration": 0,
+      "text": "up in mine. But there's actually one"
+    },
+    {
+      "start": 459.039,
+      "duration": 0,
+      "text": "up in mine. But there's actually one little bug here. I mean technically the"
+    },
+    {
+      "start": 461.35,
+      "duration": 0,
+      "text": "little bug here. I mean technically the"
+    },
+    {
+      "start": 461.36,
+      "duration": 0,
+      "text": "little bug here. I mean technically the bug doesn't exist in Python because"
+    },
+    {
+      "start": 463.589,
+      "duration": 0,
+      "text": "bug doesn't exist in Python because"
+    },
+    {
+      "start": 463.599,
+      "duration": 0,
+      "text": "bug doesn't exist in Python because Python integers are unbounded. They can"
+    },
+    {
+      "start": 466.55,
+      "duration": 0,
+      "text": "Python integers are unbounded. They can"
+    },
+    {
+      "start": 466.56,
+      "duration": 0,
+      "text": "Python integers are unbounded. They can pretty much be infinitely large but in"
+    },
+    {
+      "start": 468.87,
+      "duration": 0,
+      "text": "pretty much be infinitely large but in"
+    },
+    {
+      "start": 468.88,
+      "duration": 0,
+      "text": "pretty much be infinitely large but in most languages like Java and C++ you"
+    },
+    {
+      "start": 471.749,
+      "duration": 0,
+      "text": "most languages like Java and C++ you"
+    },
+    {
+      "start": 471.759,
+      "duration": 0,
+      "text": "most languages like Java and C++ you might encounter an overflow because"
+    },
+    {
+      "start": 474.629,
+      "duration": 0,
+      "text": "might encounter an overflow because"
+    },
+    {
+      "start": 474.639,
+      "duration": 0,
+      "text": "might encounter an overflow because suppose we had a very large input array"
+    },
+    {
+      "start": 477.51,
+      "duration": 0,
+      "text": "suppose we had a very large input array"
+    },
+    {
+      "start": 477.52,
+      "duration": 0,
+      "text": "suppose we had a very large input array and then these two integers were very"
+    },
+    {
+      "start": 480.79,
+      "duration": 0,
+      "text": "and then these two integers were very"
+    },
+    {
+      "start": 480.8,
+      "duration": 0,
+      "text": "and then these two integers were very close to the 32bit integer max which is"
+    },
+    {
+      "start": 484.23,
+      "duration": 0,
+      "text": "close to the 32bit integer max which is"
+    },
+    {
+      "start": 484.24,
+      "duration": 0,
+      "text": "close to the 32bit integer max which is something like 2 to the power of 31."
+    },
+    {
+      "start": 487.43,
+      "duration": 0,
+      "text": "something like 2 to the power of 31."
+    },
+    {
+      "start": 487.44,
+      "duration": 0,
+      "text": "something like 2 to the power of 31. Suppose they were both close to that"
+    },
+    {
+      "start": 488.869,
+      "duration": 0,
+      "text": "Suppose they were both close to that"
+    },
+    {
+      "start": 488.879,
+      "duration": 0,
+      "text": "Suppose they were both close to that then adding them together would possibly"
+    },
+    {
+      "start": 491.83,
+      "duration": 0,
+      "text": "then adding them together would possibly"
+    },
+    {
+      "start": 491.84,
+      "duration": 0,
+      "text": "then adding them together would possibly overflow and then we would get the wrong"
+    },
+    {
+      "start": 494.55,
+      "duration": 0,
+      "text": "overflow and then we would get the wrong"
+    },
+    {
+      "start": 494.56,
+      "duration": 0,
+      "text": "overflow and then we would get the wrong result in this uh value. So possibly"
+    },
+    {
+      "start": 498.07,
+      "duration": 0,
+      "text": "result in this uh value. So possibly"
+    },
+    {
+      "start": 498.08,
+      "duration": 0,
+      "text": "result in this uh value. So possibly your interviewer might ask you something"
+    },
+    {
+      "start": 499.589,
+      "duration": 0,
+      "text": "your interviewer might ask you something"
+    },
+    {
+      "start": 499.599,
+      "duration": 0,
+      "text": "your interviewer might ask you something about that and how would you go about"
+    },
+    {
+      "start": 501.43,
+      "duration": 0,
+      "text": "about that and how would you go about"
+    },
+    {
+      "start": 501.44,
+      "duration": 0,
+      "text": "about that and how would you go about fixing that? Well, there's actually a"
+    },
+    {
+      "start": 503.51,
+      "duration": 0,
+      "text": "fixing that? Well, there's actually a"
+    },
+    {
+      "start": 503.52,
+      "duration": 0,
+      "text": "fixing that? Well, there's actually a way to do that. We can still calculate"
+    },
+    {
+      "start": 505.589,
+      "duration": 0,
+      "text": "way to do that. We can still calculate"
+    },
+    {
+      "start": 505.599,
+      "duration": 0,
+      "text": "way to do that. We can still calculate the midway point between left and right"
+    },
+    {
+      "start": 507.99,
+      "duration": 0,
+      "text": "the midway point between left and right"
+    },
+    {
+      "start": 508.0,
+      "duration": 0,
+      "text": "the midway point between left and right without adding them together because we"
+    },
+    {
+      "start": 510.629,
+      "duration": 0,
+      "text": "without adding them together because we"
+    },
+    {
+      "start": 510.639,
+      "duration": 0,
+      "text": "without adding them together because we can take the distance between them. We"
+    },
+    {
+      "start": 513.5889999999999,
+      "duration": 0,
+      "text": "can take the distance between them. We"
+    },
+    {
+      "start": 513.599,
+      "duration": 0,
+      "text": "can take the distance between them. We can get the distance between them by"
+    },
+    {
+      "start": 515.509,
+      "duration": 0,
+      "text": "can get the distance between them by"
+    },
+    {
+      "start": 515.519,
+      "duration": 0,
+      "text": "can get the distance between them by taking right minus left and then"
+    },
+    {
+      "start": 518.949,
+      "duration": 0,
+      "text": "taking right minus left and then"
+    },
+    {
+      "start": 518.9590000000001,
+      "duration": 0,
+      "text": "taking right minus left and then dividing that by two. Right? That will"
+    },
+    {
+      "start": 521.829,
+      "duration": 0,
+      "text": "dividing that by two. Right? That will"
+    },
+    {
+      "start": 521.8389999999999,
+      "duration": 0,
+      "text": "dividing that by two. Right? That will give us half of the distance between"
+    },
+    {
+      "start": 524.07,
+      "duration": 0,
+      "text": "give us half of the distance between"
+    },
+    {
+      "start": 524.08,
+      "duration": 0,
+      "text": "give us half of the distance between them. And we can take that and add it to"
+    },
+    {
+      "start": 527.59,
+      "duration": 0,
+      "text": "them. And we can take that and add it to"
+    },
+    {
+      "start": 527.6,
+      "duration": 0,
+      "text": "them. And we can take that and add it to the left index because if this is"
+    },
+    {
+      "start": 530.55,
+      "duration": 0,
+      "text": "the left index because if this is"
+    },
+    {
+      "start": 530.56,
+      "duration": 0,
+      "text": "the left index because if this is halfway of the distance between them and"
+    },
+    {
+      "start": 532.79,
+      "duration": 0,
+      "text": "halfway of the distance between them and"
+    },
+    {
+      "start": 532.8,
+      "duration": 0,
+      "text": "halfway of the distance between them and then this is the left index. By adding"
+    },
+    {
+      "start": 535.03,
+      "duration": 0,
+      "text": "then this is the left index. By adding"
+    },
+    {
+      "start": 535.04,
+      "duration": 0,
+      "text": "then this is the left index. By adding these together, we are getting the"
+    },
+    {
+      "start": 536.949,
+      "duration": 0,
+      "text": "these together, we are getting the"
+    },
+    {
+      "start": 536.9590000000001,
+      "duration": 0,
+      "text": "these together, we are getting the midway point. This is just a way to do"
+    },
+    {
+      "start": 539.11,
+      "duration": 0,
+      "text": "midway point. This is just a way to do"
+    },
+    {
+      "start": 539.12,
+      "duration": 0,
+      "text": "midway point. This is just a way to do the exact same calculation, but this way"
+    },
+    {
+      "start": 542.389,
+      "duration": 0,
+      "text": "the exact same calculation, but this way"
+    },
+    {
+      "start": 542.399,
+      "duration": 0,
+      "text": "the exact same calculation, but this way it will never overflow because right is"
+    },
+    {
+      "start": 545.43,
+      "duration": 0,
+      "text": "it will never overflow because right is"
+    },
+    {
+      "start": 545.44,
+      "duration": 0,
+      "text": "it will never overflow because right is always going to be greater than or equal"
+    },
+    {
+      "start": 547.11,
+      "duration": 0,
+      "text": "always going to be greater than or equal"
+    },
+    {
+      "start": 547.12,
+      "duration": 0,
+      "text": "always going to be greater than or equal to left. And in this case, we're not"
+    },
+    {
+      "start": 549.59,
+      "duration": 0,
+      "text": "to left. And in this case, we're not"
+    },
+    {
+      "start": 549.6,
+      "duration": 0,
+      "text": "to left. And in this case, we're not adding them together. We're subtracting"
+    },
+    {
+      "start": 551.269,
+      "duration": 0,
+      "text": "adding them together. We're subtracting"
+    },
+    {
+      "start": 551.279,
+      "duration": 0,
+      "text": "adding them together. We're subtracting them. So this will always be positive or"
+    },
+    {
+      "start": 553.35,
+      "duration": 0,
+      "text": "them. So this will always be positive or"
+    },
+    {
+      "start": 553.36,
+      "duration": 0,
+      "text": "them. So this will always be positive or it will be zero. So I'll run it. And it"
+    },
+    {
+      "start": 555.91,
+      "duration": 0,
+      "text": "it will be zero. So I'll run it. And it"
+    },
+    {
+      "start": 555.92,
+      "duration": 0,
+      "text": "it will be zero. So I'll run it. And it does work pretty much exactly the same"
+    },
+    {
+      "start": 558.07,
+      "duration": 0,
+      "text": "does work pretty much exactly the same"
+    },
+    {
+      "start": 558.08,
+      "duration": 0,
+      "text": "does work pretty much exactly the same as you can see on the left. But this is"
+    },
+    {
+      "start": 559.91,
+      "duration": 0,
+      "text": "as you can see on the left. But this is"
+    },
+    {
+      "start": 559.92,
+      "duration": 0,
+      "text": "as you can see on the left. But this is just something I think a lot of people"
+    },
+    {
+      "start": 561.35,
+      "duration": 0,
+      "text": "just something I think a lot of people"
+    },
+    {
+      "start": 561.36,
+      "duration": 0,
+      "text": "just something I think a lot of people don't talk about. And actually I pretty"
+    },
+    {
+      "start": 562.79,
+      "duration": 0,
+      "text": "don't talk about. And actually I pretty"
+    },
+    {
+      "start": 562.8,
+      "duration": 0,
+      "text": "don't talk about. And actually I pretty much never implement it this way. People"
+    },
+    {
+      "start": 564.71,
+      "duration": 0,
+      "text": "much never implement it this way. People"
+    },
+    {
+      "start": 564.72,
+      "duration": 0,
+      "text": "much never implement it this way. People have actually mentioned that in my"
+    },
+    {
+      "start": 566.15,
+      "duration": 0,
+      "text": "have actually mentioned that in my"
+    },
+    {
+      "start": 566.16,
+      "duration": 0,
+      "text": "have actually mentioned that in my comments before, which is kind of why"
+    },
+    {
+      "start": 567.35,
+      "duration": 0,
+      "text": "comments before, which is kind of why"
+    },
+    {
+      "start": 567.36,
+      "duration": 0,
+      "text": "comments before, which is kind of why I'm talking about it today. But I really"
+    },
+    {
+      "start": 569.03,
+      "duration": 0,
+      "text": "I'm talking about it today. But I really"
+    },
+    {
+      "start": 569.04,
+      "duration": 0,
+      "text": "I'm talking about it today. But I really hope that this was helpful. If it was,"
+    },
+    {
+      "start": 570.87,
+      "duration": 0,
+      "text": "hope that this was helpful. If it was,"
+    },
+    {
+      "start": 570.88,
+      "duration": 0,
+      "text": "hope that this was helpful. If it was, please like and subscribe. It really"
+    },
+    {
+      "start": 572.389,
+      "duration": 0,
+      "text": "please like and subscribe. It really"
+    },
+    {
+      "start": 572.399,
+      "duration": 0,
+      "text": "please like and subscribe. It really supports the channel a lot. Consider"
+    },
+    {
+      "start": 573.91,
+      "duration": 0,
+      "text": "supports the channel a lot. Consider"
+    },
+    {
+      "start": 573.92,
+      "duration": 0,
+      "text": "supports the channel a lot. Consider checking out my Patreon where you can"
+    },
+    {
+      "start": 575.269,
+      "duration": 0,
+      "text": "checking out my Patreon where you can"
+    },
+    {
+      "start": 575.279,
+      "duration": 0,
+      "text": "checking out my Patreon where you can further support the channel. And"
+    },
+    {
+      "start": 576.71,
+      "duration": 0,
+      "text": "further support the channel. And"
+    },
+    {
+      "start": 576.72,
+      "duration": 0,
+      "text": "further support the channel. And hopefully I'll see you pretty soon."
+    },
+    {
+      "start": 578.23,
+      "duration": 0,
+      "text": "hopefully I'll see you pretty soon."
+    },
+    {
+      "start": 578.24,
+      "duration": 0,
+      "text": "hopefully I'll see you pretty soon. Thanks for watching."
+    }
+  ],
+  "collected_at": "2026-01-21T16:17:16.186378",
+  "transcript_source": "yt-dlp-auto"
+}

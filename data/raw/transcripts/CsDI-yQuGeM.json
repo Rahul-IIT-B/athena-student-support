@@ -1,0 +1,2782 @@
+{
+  "video_id": "CsDI-yQuGeM",
+  "title": "Jump Game II - Leetcode 45 - Recursive Backtracking (Python)",
+  "uploader": "Greg Hogg",
+  "url": "https://www.youtube.com/watch?v=CsDI-yQuGeM",
+  "duration": 577.0,
+  "transcript": "hey guys Greg here let's solve Jump game hey guys Greg here let's solve Jump game 2 leod number 45 so we're given a zero 2 leod number 45 so we're given a zero 2 leod number 45 so we're given a zero indexed array of integers called nums indexed array of integers called nums indexed array of integers called nums and it has n elements and we are and it has n elements and we are and it has n elements and we are initially positioned at nums at zero so initially positioned at nums at zero so initially positioned at nums at zero so the first value of the array now each the first value of the array now each the first value of the array now each element nums at I represents the maximum element nums at I represents the maximum element nums at I represents the maximum length of a forward jump from index I length of a forward jump from index I length of a forward jump from index I now in other words that means if you are now in other words that means if you are now in other words that means if you are at nums at I you can jump to any nums at at nums at I you can jump to any nums at at nums at I you can jump to any nums at I + J where J is between zero and nums I + J where J is between zero and nums I + J where J is between zero and nums at I and I + J is less than n so all at I and I + J is less than n so all at I and I + J is less than n so all this is saying is if you are at index I this is saying is if you are at index I this is saying is if you are at index I you can take a jump of 0 1 2 or up until you can take a jump of 0 1 2 or up until you can take a jump of 0 1 2 or up until nums at I you can take any of those nums at I you can take any of those nums at I you can take any of those jumps as long as it is actually inbounds jumps as long as it is actually inbounds jumps as long as it is actually inbounds of the array okay so that's all the same of the array okay so that's all the same of the array okay so that's all the same as Jump game one so far the difference as Jump game one so far the difference as Jump game one so far the difference is that you need to return the minimum is that you need to return the minimum is that you need to return the minimum number of jumps to reach nums at n minus number of jumps to reach nums at n minus number of jumps to reach nums at n minus one and the test cases are generated one and the test cases are generated one and the test cases are generated such that you can reach nums at n minus1 such that you can reach nums at n minus1 such that you can reach nums at n minus1 it's guaranteed you can get there okay it's guaranteed you can get there okay it's guaranteed you can get there okay so let's look at an example here 2 311 4 so let's look at an example here 2 311 4 so let's look at an example here 2 311 4 so if we started right here then you so if we started right here then you so if we started right here then you could jump either one to here or two to could jump either one to here or two to could jump either one to here or two to here let's say that we jumped two to here let's say that we jumped two to here let's say that we jumped two to here so it would be here then another here so it would be here then another here so it would be here then another one then another one so that' be a total one then another one so that' be a total one then another one so that' be a total of three jumps to get to the end however of three jumps to get to the end however of three jumps to get to the end however if you started here took a jump of one if you started here took a jump of one if you started here took a jump of one to get here took a jump of three to get to get here took a jump of three to get to get here took a jump of three to get here that means that you can actually here that means that you can actually here that means that you can actually get to the end in just two jumps and so get to the end in just two jumps and so get to the end in just two jumps and so that's what you'd want to return is the that's what you'd want to return is the that's what you'd want to return is the minimum number of jumps required to get minimum number of jumps required to get minimum number of jumps required to get to the end now let's first talk about to the end now let's first talk about to the end now let's first talk about the Brute Force solution for this which the Brute Force solution for this which the Brute Force solution for this which is going to naturally be recur cursive is going to naturally be recur cursive is going to naturally be recur cursive backtracking well we're looking for the backtracking well we're looking for the backtracking well we're looking for the smallest number of jumps possible so smallest number of jumps possible so smallest number of jumps possible so let's have that as just like a global let's have that as just like a global let's have that as just like a global variable here we'll just initialize that variable here we'll just initialize that variable here we'll just initialize that to be Infinity basically saying that we to be Infinity basically saying that we to be Infinity basically saying that we haven't gotten there yet and we'll keep haven't gotten there yet and we'll keep haven't gotten there yet and we'll keep track of the current number of jumps track of the current number of jumps track of the current number of jumps we've taken so jumps is just going to be we've taken so jumps is just going to be we've taken so jumps is just going to be zero so far and of course we'd have an zero so far and of course we'd have an zero so far and of course we'd have an index I starting at the beginning so we index I starting at the beginning so we index I starting at the beginning so we are here what is the minimum number of are here what is the minimum number of are here what is the minimum number of jumps we can take to get over here and jumps we can take to get over here and jumps we can take to get over here and we're guaranteed that we can get there we're guaranteed that we can get there we're guaranteed that we can get there okay so from here we have two options we okay so from here we have two options we okay so from here we have two options we could either jump one to here or we could either jump one to here or we could either jump one to here or we could jump one to here we have to pick could jump one to here we have to pick could jump one to here we have to pick one path for now in general you'd one path for now in general you'd one path for now in general you'd probably want bigger jumps so for now probably want bigger jumps so for now probably want bigger jumps so for now let's try going down the bigger jump so let's try going down the bigger jump so let's try going down the bigger jump so we can get over here in one jump so we can get over here in one jump so we can get over here in one jump so that's going to increment one to our that's going to increment one to our that's going to increment one to our jumps and we can see from here we're jumps and we can see from here we're jumps and we can see from here we're actually all out of paths and so there's actually all out of paths and so there's actually all out of paths and so there's nowhere to proceed from here we'd have nowhere to proceed from here we'd have nowhere to proceed from here we'd have to backtrack and so we'd have to be at to backtrack and so we'd have to be at to backtrack and so we'd have to be at this level we could try our smaller jump this level we could try our smaller jump this level we could try our smaller jump of just one okay that would still be one of just one okay that would still be one of just one okay that would still be one jump from here we have three different jump from here we have three different jump from here we have three different options we could go either here or here options we could go either here or here options we could go either here or here or here again let's try bigger jumps if or here again let's try bigger jumps if or here again let's try bigger jumps if you do that we would have jumps goes up you do that we would have jumps goes up you do that we would have jumps goes up to two and we can see that we get to the to two and we can see that we get to the to two and we can see that we get to the end and so here we'd adjust so far we end and so here we'd adjust so far we end and so here we'd adjust so far we see that the smallest number of ways we see that the smallest number of ways we see that the smallest number of ways we can get there is just going to be two can get there is just going to be two can get there is just going to be two and you could try some other paths like and you could try some other paths like and you could try some other paths like maybe we tried this one here you could maybe we tried this one here you could maybe we tried this one here you could get there to the end but that would be a get there to the end but that would be a get there to the end but that would be a total of three jumps and so since that total of three jumps and so since that total of three jumps and so since that is not smaller than our current smallest is not smaller than our current smallest is not smaller than our current smallest then we're going to keep this as it is then we're going to keep this as it is then we're going to keep this as it is since we want the minimum and ultimately since we want the minimum and ultimately since we want the minimum and ultimately you would exhaust all of your paths and you would exhaust all of your paths and you would exhaust all of your paths and you could return the smallest number of you could return the smallest number of you could return the smallest number of jumps it took to get there okay so let's jumps it took to get there okay so let's jumps it took to get there okay so let's code up this Brute Force solution and code up this Brute Force solution and code up this Brute Force solution and then we'll look at the more optimized then we'll look at the more optimized then we'll look at the more optimized one after okay so we could get n is one after okay so we could get n is one after okay so we could get n is equal to the length of numbers and then equal to the length of numbers and then equal to the length of numbers and then we'll get smallest this has got to be a we'll get smallest this has got to be a we'll get smallest this has got to be a global variable that's going to be put global variable that's going to be put global variable that's going to be put into a recursive function when we do into a recursive function when we do into a recursive function when we do that we actually need it to be a list of that we actually need it to be a list of that we actually need it to be a list of a value so we'll set it to be the float a value so we'll set it to be the float a value so we'll set it to be the float of infinity or the list of that and then of infinity or the list of that and then of infinity or the list of that and then we'll just Define a recursive we'll just Define a recursive we'll just Define a recursive backtracking function so call it backtracking function so call it backtracking function so call it backtrack it's going to take a current backtrack it's going to take a current backtrack it's going to take a current index I which is where we are and the index I which is where we are and the index I which is where we are and the number of jumps it took to get there we number of jumps it took to get there we number of jumps it took to get there we could actually initialize both of these could actually initialize both of these could actually initialize both of these just to be zeros saying that we would just to be zeros saying that we would just to be zeros saying that we would start at the first index and we get start at the first index and we get start at the first index and we get there for free so it's zero jumps okay there for free so it's zero jumps okay there for free so it's zero jumps okay now our base case for this would be if I now our base case for this would be if I now our base case for this would be if I is equal to nus1 that means we got to is equal to nus1 that means we got to is equal to nus1 that means we got to the end of the array and you would set the end of the array and you would set the end of the array and you would set smallest at zero because it's a list smallest at zero because it's a list smallest at zero because it's a list equal to the minimum of itself smallest equal to the minimum of itself smallest equal to the minimum of itself smallest at zero and the number of jumps it took at zero and the number of jumps it took at zero and the number of jumps it took to get there and that's your base case to get there and that's your base case to get there and that's your base case so you would just want to return after so you would just want to return after so you would just want to return after that now otherwise if you're not at the that now otherwise if you're not at the that now otherwise if you're not at the end we need to try and get there so the end we need to try and get there so the end we need to try and get there so the maximum jump we could take is going to maximum jump we could take is going to maximum jump we could take is going to be nums at High you could take any jump be nums at High you could take any jump be nums at High you could take any jump of 1 2 3 up until that Max jump now we of 1 2 3 up until that Max jump now we of 1 2 3 up until that Max jump now we want to stay in bounds of the array so want to stay in bounds of the array so want to stay in bounds of the array so we'll set max reachable index equal to we'll set max reachable index equal to we'll set max reachable index equal to the minimum of I plus the max jump and N the minimum of I plus the max jump and N the minimum of I plus the max jump and N minus one okay then for each new index minus one okay then for each new index minus one okay then for each new index in the range of well starting at our Max in the range of well starting at our Max in the range of well starting at our Max reachable index and we'll write I and reachable index and we'll write I and reachable index and we'll write I and minus1 because inclusively this is minus1 because inclusively this is minus1 because inclusively this is actually going to be I + 1 so we're actually going to be I + 1 so we're actually going to be I + 1 so we're starting at the max index we can reach starting at the max index we can reach starting at the max index we can reach going down until just taking one step going down until just taking one step going down until just taking one step away from you which would be I + 1 okay away from you which would be I + 1 okay away from you which would be I + 1 okay so this is just all of the indices that so this is just all of the indices that so this is just all of the indices that we can get to we'll call backtrack we can get to we'll call backtrack we can get to we'll call backtrack saying we can get to the new index with saying we can get to the new index with saying we can get to the new index with the number of jumps plus one this is the number of jumps plus one this is the number of jumps plus one this is going to recursively go through every going to recursively go through every going to recursively go through every possible scenario and ultimately it will possible scenario and ultimately it will possible scenario and ultimately it will set smallest to be the smallest number set smallest to be the smallest number set smallest to be the smallest number of ways to get to the end okay so we can of ways to get to the end okay so we can of ways to get to the end okay so we can call just backtrack here we have our call just backtrack here we have our call just backtrack here we have our initialization of 0 and zero so that'll initialization of 0 and zero so that'll initialization of 0 and zero so that'll start us at the beginning and you can start us at the beginning and you can start us at the beginning and you can just return our smallest value if you just return our smallest value if you just return our smallest value if you are to run that well that's going to are to run that well that's going to are to run that well that's going to work but as you can kind of see how I work but as you can kind of see how I work but as you can kind of see how I left up from before it has a Time Lo left up from before it has a Time Lo left up from before it has a Time Lo exceeded if you are going to submit it exceeded if you are going to submit it exceeded if you are going to submit it now there's several several ways you now there's several several ways you now there's several several ways you could optimize this code you can even could optimize this code you can even could optimize this code you can even use dynamic programming but anything you use dynamic programming but anything you use dynamic programming but anything you do it's actually still not going to be do it's actually still not going to be do it's actually still not going to be as optimal as the greedy solution which as optimal as the greedy solution which as optimal as the greedy solution which I'll show you next now honestly this one I'll show you next now honestly this one I'll show you next now honestly this one is a little tricky so pay really close is a little tricky so pay really close is a little tricky so pay really close attention here so basically what we're attention here so basically what we're attention here so basically what we're going to do is divide this into going to do is divide this into going to do is divide this into different regions so this is the region different regions so this is the region different regions so this is the region of just zero jumps this would be the of just zero jumps this would be the of just zero jumps this would be the region of spots we can get to with just region of spots we can get to with just region of spots we can get to with just one jump this will be the region of two one jump this will be the region of two one jump this will be the region of two two jumps because we could get from two two jumps because we could get from two two jumps because we could get from two to three that's one jump and then from to three that's one jump and then from to three that's one jump and then from the three you could get either here or the three you could get either here or the three you could get either here or here so it would be two jumps to get to here so it would be two jumps to get to here so it would be two jumps to get to those and then by extension these would those and then by extension these would those and then by extension these would be the region you can get to from three be the region you can get to from three be the region you can get to from three jumps because we could get to this from jumps because we could get to this from jumps because we could get to this from Two and then you could get to either of Two and then you could get to either of Two and then you could get to either of these so at a high level we're going to these so at a high level we're going to these so at a high level we're going to split these into regions but we're not split these into regions but we're not split these into regions but we're not actually going to save that data now actually going to save that data now actually going to save that data now what you would need is three variables I what you would need is three variables I what you would need is three variables I that's pretty standard and then we would that's pretty standard and then we would that's pretty standard and then we would get two called end and far now far is get two called end and far now far is get two called end and far now far is going to tell us the furthest point we going to tell us the furthest point we going to tell us the furthest point we can jump to and since we could jump to can jump to and since we could jump to can jump to and since we could jump to either here or here far is going to tell either here or here far is going to tell either here or here far is going to tell us the farthest we can get to which is us the farthest we can get to which is us the farthest we can get to which is over here now a question we're going to over here now a question we're going to over here now a question we're going to keep asking is did I hit the end when keep asking is did I hit the end when keep asking is did I hit the end when that's true it means that as we go to a that's true it means that as we go to a that's true it means that as we go to a new region we are going to need one more new region we are going to need one more new region we are going to need one more jump because this was the region of jump because this was the region of jump because this was the region of zeros and then it means we're going to zeros and then it means we're going to zeros and then it means we're going to the new region which would where we need the new region which would where we need the new region which would where we need at least one jump so at the beginning we at least one jump so at the beginning we at least one jump so at the beginning we would have initialized a variable called would have initialized a variable called would have initialized a variable called smallest which is going to be our answer smallest which is going to be our answer smallest which is going to be our answer it would have initialized to be zero but it would have initialized to be zero but it would have initialized to be zero but now we're going to increment at one now we're going to increment at one now we're going to increment at one because I hit the end we're marking a because I hit the end we're marking a because I hit the end we're marking a new region and now end is going to get new region and now end is going to get new region and now end is going to get updated to the end of our region because updated to the end of our region because updated to the end of our region because again if this was the region of zeros again if this was the region of zeros again if this was the region of zeros well you could get to either here or well you could get to either here or well you could get to either here or here and so it's going to mark that the here and so it's going to mark that the here and so it's going to mark that the end of the one regions is over here and end of the one regions is over here and end of the one regions is over here and so we get that by setting end to be far so we get that by setting end to be far so we get that by setting end to be far okay now we're going to increment I and okay now we're going to increment I and okay now we're going to increment I and we can see that we can jump three from we can see that we can jump three from we can see that we can jump three from here okay so we could get either here or here okay so we could get either here or here okay so we could get either here or here or here well again the furthest we here or here well again the furthest we here or here well again the furthest we could get to is going to be way over could get to is going to be way over could get to is going to be way over here and I is not equal to the end and here and I is not equal to the end and here and I is not equal to the end and so we're not going to adjust that when so we're not going to adjust that when so we're not going to adjust that when we increment I here we would see that we we increment I here we would see that we we increment I here we would see that we can't get anywhere from here this one is can't get anywhere from here this one is can't get anywhere from here this one is not useful so we're not going to update not useful so we're not going to update not useful so we're not going to update far but I is equal to the end because far but I is equal to the end because far but I is equal to the end because that means we got to the end of the one that means we got to the end of the one that means we got to the end of the one regions here so anything we go to over regions here so anything we go to over regions here so anything we go to over here is going to need one more jump it's here is going to need one more jump it's here is going to need one more jump it's a new region and so we would increment a new region and so we would increment a new region and so we would increment smallest now to be two and when we do smallest now to be two and when we do smallest now to be two and when we do that we would set end to be far because that we would set end to be far because that we would set end to be far because far is the furthest we could get in that far is the furthest we could get in that far is the furthest we could get in that region it's going to be the end of that region it's going to be the end of that region it's going to be the end of that region these are the ones we could get region these are the ones we could get region these are the ones we could get to from two jumps okay you would to from two jumps okay you would to from two jumps okay you would increment I we can see that we actually increment I we can see that we actually increment I we can see that we actually can't get any further here and so all can't get any further here and so all can't get any further here and so all we're going to do is increment I again we're going to do is increment I again we're going to do is increment I again now we can see we can get two away from now we can see we can get two away from now we can see we can get two away from here so we could get all the way over here so we could get all the way over here so we could get all the way over here that means that far could get all here that means that far could get all here that means that far could get all the way over here and we did hit our end the way over here and we did hit our end the way over here and we did hit our end so this is the end of the two jump so this is the end of the two jump so this is the end of the two jump region and now we're approaching the region and now we're approaching the region and now we're approaching the three jump region so we're going to three jump region so we're going to three jump region so we're going to increment one to this we're going to set increment one to this we're going to set increment one to this we're going to set end to be the end of the next region and end to be the end of the next region and end to be the end of the next region and again we're going to increment I again again we're going to increment I again again we're going to increment I again we could see that we could get over here we could see that we could get over here we could see that we could get over here not that interesting when we get over not that interesting when we get over not that interesting when we get over here we'll see that we get to the end of here we'll see that we get to the end of here we'll see that we get to the end of the array and smallest is equal to three the array and smallest is equal to three the array and smallest is equal to three okay so this would have a Time okay so this would have a Time okay so this would have a Time complexity of just Big O of n because complexity of just Big O of n because complexity of just Big O of n because we're really just moving through the we're really just moving through the we're really just moving through the array with a couple variables and the array with a couple variables and the array with a couple variables and the space complexity is going to be space complexity is going to be space complexity is going to be completely constant okay so let's code completely constant okay so let's code completely constant okay so let's code this up okay so we'd get smallest our this up okay so we'd get smallest our this up okay so we'd get smallest our return answer is equal to zero we'd get return answer is equal to zero we'd get return answer is equal to zero we'd get n is equal to the length of numbers and n is equal to the length of numbers and n is equal to the length of numbers and we would get end and far those are both we would get end and far those are both we would get end and far those are both going to equal zeros then we'll do a for going to equal zeros then we'll do a for going to equal zeros then we'll do a for Loop for I so for I in the range of Loop for I so for I in the range of Loop for I so for I in the range of actually you would write nus one here actually you would write nus one here actually you would write nus one here and not n and I'll explain why in this and not n and I'll explain why in this and not n and I'll explain why in this Loop the first thing we do is set far to Loop the first thing we do is set far to Loop the first thing we do is set far to be the furthest we can currently get to be the furthest we can currently get to be the furthest we can currently get to which is going to be the maximum of which is going to be the maximum of which is going to be the maximum of itself and I plus nums at I Okay then if itself and I plus nums at I Okay then if itself and I plus nums at I Okay then if I is equal to the end so if we got to I is equal to the end so if we got to I is equal to the end so if we got to the end of that region well then we're the end of that region well then we're the end of that region well then we're going to need one more jump moving going to need one more jump moving going to need one more jump moving forward and we would set end equal to forward and we would set end equal to forward and we would set end equal to far to be the end of that next region far to be the end of that next region far to be the end of that next region okay and at the end of this you could okay and at the end of this you could okay and at the end of this you could just return our answer which is going to just return our answer which is going to just return our answer which is going to be smallest okay so let me just prove to be smallest okay so let me just prove to be smallest okay so let me just prove to you that this really does work it seems you that this really does work it seems you that this really does work it seems kind of incred incredible honestly now kind of incred incredible honestly now kind of incred incredible honestly now the reason this goes to n minus1 which the reason this goes to n minus1 which the reason this goes to n minus1 which inclusive is actually nus 2 when we inclusive is actually nus 2 when we inclusive is actually nus 2 when we increment smallest we're saying we need increment smallest we're saying we need increment smallest we're saying we need one more to get to the next region and one more to get to the next region and one more to get to the next region and so you wouldn't want to do this of n so so you wouldn't want to do this of n so so you wouldn't want to do this of n so that means n minus one inclusive if you that means n minus one inclusive if you that means n minus one inclusive if you do that that actually is going to be off do that that actually is going to be off do that that actually is going to be off by one sometimes so it might take a by one sometimes so it might take a by one sometimes so it might take a little bit to think about but basically little bit to think about but basically little bit to think about but basically because we're talking about the next because we're talking about the next because we're talking about the next region you wouldn't want to include the region you wouldn't want to include the region you wouldn't want to include the last index here okay so this does have a last index here okay so this does have a last index here okay so this does have a Time complexity of Big O of N and a Time complexity of Big O of N and a Time complexity of Big O of N and a space complex it of constant okay so I space complex it of constant okay so I space complex it of constant okay so I hope this was helpful guys check out hope this was helpful guys check out hope this was helpful guys check out algom app.io in the description if you algom app.io in the description if you algom app.io in the description if you haven't already and have a great day haven't already and have a great day haven't already and have a great day bye-bye",
+  "segments": [
+    {
+      "start": 1.99,
+      "duration": 0,
+      "text": "hey guys Greg here let's solve Jump game"
+    },
+    {
+      "start": 2.0,
+      "duration": 0,
+      "text": "hey guys Greg here let's solve Jump game 2 leod number 45 so we're given a zero"
+    },
+    {
+      "start": 4.789,
+      "duration": 0,
+      "text": "2 leod number 45 so we're given a zero"
+    },
+    {
+      "start": 4.799,
+      "duration": 0,
+      "text": "2 leod number 45 so we're given a zero indexed array of integers called nums"
+    },
+    {
+      "start": 7.309,
+      "duration": 0,
+      "text": "indexed array of integers called nums"
+    },
+    {
+      "start": 7.319,
+      "duration": 0,
+      "text": "indexed array of integers called nums and it has n elements and we are"
+    },
+    {
+      "start": 9.31,
+      "duration": 0,
+      "text": "and it has n elements and we are"
+    },
+    {
+      "start": 9.32,
+      "duration": 0,
+      "text": "and it has n elements and we are initially positioned at nums at zero so"
+    },
+    {
+      "start": 11.629,
+      "duration": 0,
+      "text": "initially positioned at nums at zero so"
+    },
+    {
+      "start": 11.639,
+      "duration": 0,
+      "text": "initially positioned at nums at zero so the first value of the array now each"
+    },
+    {
+      "start": 13.47,
+      "duration": 0,
+      "text": "the first value of the array now each"
+    },
+    {
+      "start": 13.48,
+      "duration": 0,
+      "text": "the first value of the array now each element nums at I represents the maximum"
+    },
+    {
+      "start": 16.189,
+      "duration": 0,
+      "text": "element nums at I represents the maximum"
+    },
+    {
+      "start": 16.199,
+      "duration": 0,
+      "text": "element nums at I represents the maximum length of a forward jump from index I"
+    },
+    {
+      "start": 19.269,
+      "duration": 0,
+      "text": "length of a forward jump from index I"
+    },
+    {
+      "start": 19.279,
+      "duration": 0,
+      "text": "length of a forward jump from index I now in other words that means if you are"
+    },
+    {
+      "start": 21.269,
+      "duration": 0,
+      "text": "now in other words that means if you are"
+    },
+    {
+      "start": 21.279,
+      "duration": 0,
+      "text": "now in other words that means if you are at nums at I you can jump to any nums at"
+    },
+    {
+      "start": 24.429,
+      "duration": 0,
+      "text": "at nums at I you can jump to any nums at"
+    },
+    {
+      "start": 24.439,
+      "duration": 0,
+      "text": "at nums at I you can jump to any nums at I + J where J is between zero and nums"
+    },
+    {
+      "start": 28.189,
+      "duration": 0,
+      "text": "I + J where J is between zero and nums"
+    },
+    {
+      "start": 28.199,
+      "duration": 0,
+      "text": "I + J where J is between zero and nums at I and I + J is less than n so all"
+    },
+    {
+      "start": 30.95,
+      "duration": 0,
+      "text": "at I and I + J is less than n so all"
+    },
+    {
+      "start": 30.96,
+      "duration": 0,
+      "text": "at I and I + J is less than n so all this is saying is if you are at index I"
+    },
+    {
+      "start": 33.389,
+      "duration": 0,
+      "text": "this is saying is if you are at index I"
+    },
+    {
+      "start": 33.399,
+      "duration": 0,
+      "text": "this is saying is if you are at index I you can take a jump of 0 1 2 or up until"
+    },
+    {
+      "start": 37.229,
+      "duration": 0,
+      "text": "you can take a jump of 0 1 2 or up until"
+    },
+    {
+      "start": 37.239,
+      "duration": 0,
+      "text": "you can take a jump of 0 1 2 or up until nums at I you can take any of those"
+    },
+    {
+      "start": 39.59,
+      "duration": 0,
+      "text": "nums at I you can take any of those"
+    },
+    {
+      "start": 39.6,
+      "duration": 0,
+      "text": "nums at I you can take any of those jumps as long as it is actually inbounds"
+    },
+    {
+      "start": 42.069,
+      "duration": 0,
+      "text": "jumps as long as it is actually inbounds"
+    },
+    {
+      "start": 42.079,
+      "duration": 0,
+      "text": "jumps as long as it is actually inbounds of the array okay so that's all the same"
+    },
+    {
+      "start": 44.029,
+      "duration": 0,
+      "text": "of the array okay so that's all the same"
+    },
+    {
+      "start": 44.039,
+      "duration": 0,
+      "text": "of the array okay so that's all the same as Jump game one so far the difference"
+    },
+    {
+      "start": 46.27,
+      "duration": 0,
+      "text": "as Jump game one so far the difference"
+    },
+    {
+      "start": 46.28,
+      "duration": 0,
+      "text": "as Jump game one so far the difference is that you need to return the minimum"
+    },
+    {
+      "start": 48.11,
+      "duration": 0,
+      "text": "is that you need to return the minimum"
+    },
+    {
+      "start": 48.12,
+      "duration": 0,
+      "text": "is that you need to return the minimum number of jumps to reach nums at n minus"
+    },
+    {
+      "start": 50.91,
+      "duration": 0,
+      "text": "number of jumps to reach nums at n minus"
+    },
+    {
+      "start": 50.92,
+      "duration": 0,
+      "text": "number of jumps to reach nums at n minus one and the test cases are generated"
+    },
+    {
+      "start": 53.029,
+      "duration": 0,
+      "text": "one and the test cases are generated"
+    },
+    {
+      "start": 53.039,
+      "duration": 0,
+      "text": "one and the test cases are generated such that you can reach nums at n minus1"
+    },
+    {
+      "start": 55.67,
+      "duration": 0,
+      "text": "such that you can reach nums at n minus1"
+    },
+    {
+      "start": 55.68,
+      "duration": 0,
+      "text": "such that you can reach nums at n minus1 it's guaranteed you can get there okay"
+    },
+    {
+      "start": 57.43,
+      "duration": 0,
+      "text": "it's guaranteed you can get there okay"
+    },
+    {
+      "start": 57.44,
+      "duration": 0,
+      "text": "it's guaranteed you can get there okay so let's look at an example here 2 311 4"
+    },
+    {
+      "start": 60.59,
+      "duration": 0,
+      "text": "so let's look at an example here 2 311 4"
+    },
+    {
+      "start": 60.6,
+      "duration": 0,
+      "text": "so let's look at an example here 2 311 4 so if we started right here then you"
+    },
+    {
+      "start": 62.229,
+      "duration": 0,
+      "text": "so if we started right here then you"
+    },
+    {
+      "start": 62.239,
+      "duration": 0,
+      "text": "so if we started right here then you could jump either one to here or two to"
+    },
+    {
+      "start": 64.869,
+      "duration": 0,
+      "text": "could jump either one to here or two to"
+    },
+    {
+      "start": 64.879,
+      "duration": 0,
+      "text": "could jump either one to here or two to here let's say that we jumped two to"
+    },
+    {
+      "start": 66.59,
+      "duration": 0,
+      "text": "here let's say that we jumped two to"
+    },
+    {
+      "start": 66.6,
+      "duration": 0,
+      "text": "here let's say that we jumped two to here so it would be here then another"
+    },
+    {
+      "start": 68.51,
+      "duration": 0,
+      "text": "here so it would be here then another"
+    },
+    {
+      "start": 68.52,
+      "duration": 0,
+      "text": "here so it would be here then another one then another one so that' be a total"
+    },
+    {
+      "start": 70.83,
+      "duration": 0,
+      "text": "one then another one so that' be a total"
+    },
+    {
+      "start": 70.84,
+      "duration": 0,
+      "text": "one then another one so that' be a total of three jumps to get to the end however"
+    },
+    {
+      "start": 73.19,
+      "duration": 0,
+      "text": "of three jumps to get to the end however"
+    },
+    {
+      "start": 73.2,
+      "duration": 0,
+      "text": "of three jumps to get to the end however if you started here took a jump of one"
+    },
+    {
+      "start": 75.109,
+      "duration": 0,
+      "text": "if you started here took a jump of one"
+    },
+    {
+      "start": 75.119,
+      "duration": 0,
+      "text": "if you started here took a jump of one to get here took a jump of three to get"
+    },
+    {
+      "start": 77.51,
+      "duration": 0,
+      "text": "to get here took a jump of three to get"
+    },
+    {
+      "start": 77.52,
+      "duration": 0,
+      "text": "to get here took a jump of three to get here that means that you can actually"
+    },
+    {
+      "start": 78.87,
+      "duration": 0,
+      "text": "here that means that you can actually"
+    },
+    {
+      "start": 78.88,
+      "duration": 0,
+      "text": "here that means that you can actually get to the end in just two jumps and so"
+    },
+    {
+      "start": 81.069,
+      "duration": 0,
+      "text": "get to the end in just two jumps and so"
+    },
+    {
+      "start": 81.07900000000001,
+      "duration": 0,
+      "text": "get to the end in just two jumps and so that's what you'd want to return is the"
+    },
+    {
+      "start": 82.71000000000001,
+      "duration": 0,
+      "text": "that's what you'd want to return is the"
+    },
+    {
+      "start": 82.72,
+      "duration": 0,
+      "text": "that's what you'd want to return is the minimum number of jumps required to get"
+    },
+    {
+      "start": 84.63,
+      "duration": 0,
+      "text": "minimum number of jumps required to get"
+    },
+    {
+      "start": 84.64,
+      "duration": 0,
+      "text": "minimum number of jumps required to get to the end now let's first talk about"
+    },
+    {
+      "start": 86.35,
+      "duration": 0,
+      "text": "to the end now let's first talk about"
+    },
+    {
+      "start": 86.36,
+      "duration": 0,
+      "text": "to the end now let's first talk about the Brute Force solution for this which"
+    },
+    {
+      "start": 88.31,
+      "duration": 0,
+      "text": "the Brute Force solution for this which"
+    },
+    {
+      "start": 88.32,
+      "duration": 0,
+      "text": "the Brute Force solution for this which is going to naturally be recur cursive"
+    },
+    {
+      "start": 90.31,
+      "duration": 0,
+      "text": "is going to naturally be recur cursive"
+    },
+    {
+      "start": 90.32,
+      "duration": 0,
+      "text": "is going to naturally be recur cursive backtracking well we're looking for the"
+    },
+    {
+      "start": 91.95,
+      "duration": 0,
+      "text": "backtracking well we're looking for the"
+    },
+    {
+      "start": 91.96000000000001,
+      "duration": 0,
+      "text": "backtracking well we're looking for the smallest number of jumps possible so"
+    },
+    {
+      "start": 93.83,
+      "duration": 0,
+      "text": "smallest number of jumps possible so"
+    },
+    {
+      "start": 93.84,
+      "duration": 0,
+      "text": "smallest number of jumps possible so let's have that as just like a global"
+    },
+    {
+      "start": 95.63,
+      "duration": 0,
+      "text": "let's have that as just like a global"
+    },
+    {
+      "start": 95.64,
+      "duration": 0,
+      "text": "let's have that as just like a global variable here we'll just initialize that"
+    },
+    {
+      "start": 97.35,
+      "duration": 0,
+      "text": "variable here we'll just initialize that"
+    },
+    {
+      "start": 97.36,
+      "duration": 0,
+      "text": "variable here we'll just initialize that to be Infinity basically saying that we"
+    },
+    {
+      "start": 99.38900000000001,
+      "duration": 0,
+      "text": "to be Infinity basically saying that we"
+    },
+    {
+      "start": 99.399,
+      "duration": 0,
+      "text": "to be Infinity basically saying that we haven't gotten there yet and we'll keep"
+    },
+    {
+      "start": 100.95,
+      "duration": 0,
+      "text": "haven't gotten there yet and we'll keep"
+    },
+    {
+      "start": 100.96000000000001,
+      "duration": 0,
+      "text": "haven't gotten there yet and we'll keep track of the current number of jumps"
+    },
+    {
+      "start": 102.469,
+      "duration": 0,
+      "text": "track of the current number of jumps"
+    },
+    {
+      "start": 102.479,
+      "duration": 0,
+      "text": "track of the current number of jumps we've taken so jumps is just going to be"
+    },
+    {
+      "start": 104.59,
+      "duration": 0,
+      "text": "we've taken so jumps is just going to be"
+    },
+    {
+      "start": 104.6,
+      "duration": 0,
+      "text": "we've taken so jumps is just going to be zero so far and of course we'd have an"
+    },
+    {
+      "start": 106.50999999999999,
+      "duration": 0,
+      "text": "zero so far and of course we'd have an"
+    },
+    {
+      "start": 106.52000000000001,
+      "duration": 0,
+      "text": "zero so far and of course we'd have an index I starting at the beginning so we"
+    },
+    {
+      "start": 108.709,
+      "duration": 0,
+      "text": "index I starting at the beginning so we"
+    },
+    {
+      "start": 108.719,
+      "duration": 0,
+      "text": "index I starting at the beginning so we are here what is the minimum number of"
+    },
+    {
+      "start": 110.429,
+      "duration": 0,
+      "text": "are here what is the minimum number of"
+    },
+    {
+      "start": 110.439,
+      "duration": 0,
+      "text": "are here what is the minimum number of jumps we can take to get over here and"
+    },
+    {
+      "start": 112.59,
+      "duration": 0,
+      "text": "jumps we can take to get over here and"
+    },
+    {
+      "start": 112.6,
+      "duration": 0,
+      "text": "jumps we can take to get over here and we're guaranteed that we can get there"
+    },
+    {
+      "start": 114.469,
+      "duration": 0,
+      "text": "we're guaranteed that we can get there"
+    },
+    {
+      "start": 114.479,
+      "duration": 0,
+      "text": "we're guaranteed that we can get there okay so from here we have two options we"
+    },
+    {
+      "start": 116.50999999999999,
+      "duration": 0,
+      "text": "okay so from here we have two options we"
+    },
+    {
+      "start": 116.52000000000001,
+      "duration": 0,
+      "text": "okay so from here we have two options we could either jump one to here or we"
+    },
+    {
+      "start": 118.31,
+      "duration": 0,
+      "text": "could either jump one to here or we"
+    },
+    {
+      "start": 118.32,
+      "duration": 0,
+      "text": "could either jump one to here or we could jump one to here we have to pick"
+    },
+    {
+      "start": 120.23,
+      "duration": 0,
+      "text": "could jump one to here we have to pick"
+    },
+    {
+      "start": 120.24,
+      "duration": 0,
+      "text": "could jump one to here we have to pick one path for now in general you'd"
+    },
+    {
+      "start": 122.069,
+      "duration": 0,
+      "text": "one path for now in general you'd"
+    },
+    {
+      "start": 122.079,
+      "duration": 0,
+      "text": "one path for now in general you'd probably want bigger jumps so for now"
+    },
+    {
+      "start": 124.19,
+      "duration": 0,
+      "text": "probably want bigger jumps so for now"
+    },
+    {
+      "start": 124.2,
+      "duration": 0,
+      "text": "probably want bigger jumps so for now let's try going down the bigger jump so"
+    },
+    {
+      "start": 126.31,
+      "duration": 0,
+      "text": "let's try going down the bigger jump so"
+    },
+    {
+      "start": 126.32,
+      "duration": 0,
+      "text": "let's try going down the bigger jump so we can get over here in one jump so"
+    },
+    {
+      "start": 128.35,
+      "duration": 0,
+      "text": "we can get over here in one jump so"
+    },
+    {
+      "start": 128.36,
+      "duration": 0,
+      "text": "we can get over here in one jump so that's going to increment one to our"
+    },
+    {
+      "start": 129.71,
+      "duration": 0,
+      "text": "that's going to increment one to our"
+    },
+    {
+      "start": 129.72,
+      "duration": 0,
+      "text": "that's going to increment one to our jumps and we can see from here we're"
+    },
+    {
+      "start": 131.71,
+      "duration": 0,
+      "text": "jumps and we can see from here we're"
+    },
+    {
+      "start": 131.72,
+      "duration": 0,
+      "text": "jumps and we can see from here we're actually all out of paths and so there's"
+    },
+    {
+      "start": 133.67,
+      "duration": 0,
+      "text": "actually all out of paths and so there's"
+    },
+    {
+      "start": 133.68,
+      "duration": 0,
+      "text": "actually all out of paths and so there's nowhere to proceed from here we'd have"
+    },
+    {
+      "start": 135.55,
+      "duration": 0,
+      "text": "nowhere to proceed from here we'd have"
+    },
+    {
+      "start": 135.56,
+      "duration": 0,
+      "text": "nowhere to proceed from here we'd have to backtrack and so we'd have to be at"
+    },
+    {
+      "start": 137.67000000000002,
+      "duration": 0,
+      "text": "to backtrack and so we'd have to be at"
+    },
+    {
+      "start": 137.68,
+      "duration": 0,
+      "text": "to backtrack and so we'd have to be at this level we could try our smaller jump"
+    },
+    {
+      "start": 139.82999999999998,
+      "duration": 0,
+      "text": "this level we could try our smaller jump"
+    },
+    {
+      "start": 139.84,
+      "duration": 0,
+      "text": "this level we could try our smaller jump of just one okay that would still be one"
+    },
+    {
+      "start": 142.07,
+      "duration": 0,
+      "text": "of just one okay that would still be one"
+    },
+    {
+      "start": 142.07999999999998,
+      "duration": 0,
+      "text": "of just one okay that would still be one jump from here we have three different"
+    },
+    {
+      "start": 144.07,
+      "duration": 0,
+      "text": "jump from here we have three different"
+    },
+    {
+      "start": 144.07999999999998,
+      "duration": 0,
+      "text": "jump from here we have three different options we could go either here or here"
+    },
+    {
+      "start": 146.79,
+      "duration": 0,
+      "text": "options we could go either here or here"
+    },
+    {
+      "start": 146.8,
+      "duration": 0,
+      "text": "options we could go either here or here or here again let's try bigger jumps if"
+    },
+    {
+      "start": 149.55,
+      "duration": 0,
+      "text": "or here again let's try bigger jumps if"
+    },
+    {
+      "start": 149.56,
+      "duration": 0,
+      "text": "or here again let's try bigger jumps if you do that we would have jumps goes up"
+    },
+    {
+      "start": 151.79,
+      "duration": 0,
+      "text": "you do that we would have jumps goes up"
+    },
+    {
+      "start": 151.8,
+      "duration": 0,
+      "text": "you do that we would have jumps goes up to two and we can see that we get to the"
+    },
+    {
+      "start": 153.71,
+      "duration": 0,
+      "text": "to two and we can see that we get to the"
+    },
+    {
+      "start": 153.72,
+      "duration": 0,
+      "text": "to two and we can see that we get to the end and so here we'd adjust so far we"
+    },
+    {
+      "start": 156.19,
+      "duration": 0,
+      "text": "end and so here we'd adjust so far we"
+    },
+    {
+      "start": 156.2,
+      "duration": 0,
+      "text": "end and so here we'd adjust so far we see that the smallest number of ways we"
+    },
+    {
+      "start": 158.07,
+      "duration": 0,
+      "text": "see that the smallest number of ways we"
+    },
+    {
+      "start": 158.07999999999998,
+      "duration": 0,
+      "text": "see that the smallest number of ways we can get there is just going to be two"
+    },
+    {
+      "start": 160.22899999999998,
+      "duration": 0,
+      "text": "can get there is just going to be two"
+    },
+    {
+      "start": 160.239,
+      "duration": 0,
+      "text": "can get there is just going to be two and you could try some other paths like"
+    },
+    {
+      "start": 161.79,
+      "duration": 0,
+      "text": "and you could try some other paths like"
+    },
+    {
+      "start": 161.8,
+      "duration": 0,
+      "text": "and you could try some other paths like maybe we tried this one here you could"
+    },
+    {
+      "start": 163.99,
+      "duration": 0,
+      "text": "maybe we tried this one here you could"
+    },
+    {
+      "start": 164.0,
+      "duration": 0,
+      "text": "maybe we tried this one here you could get there to the end but that would be a"
+    },
+    {
+      "start": 166.149,
+      "duration": 0,
+      "text": "get there to the end but that would be a"
+    },
+    {
+      "start": 166.159,
+      "duration": 0,
+      "text": "get there to the end but that would be a total of three jumps and so since that"
+    },
+    {
+      "start": 168.27,
+      "duration": 0,
+      "text": "total of three jumps and so since that"
+    },
+    {
+      "start": 168.28,
+      "duration": 0,
+      "text": "total of three jumps and so since that is not smaller than our current smallest"
+    },
+    {
+      "start": 170.50900000000001,
+      "duration": 0,
+      "text": "is not smaller than our current smallest"
+    },
+    {
+      "start": 170.519,
+      "duration": 0,
+      "text": "is not smaller than our current smallest then we're going to keep this as it is"
+    },
+    {
+      "start": 172.19,
+      "duration": 0,
+      "text": "then we're going to keep this as it is"
+    },
+    {
+      "start": 172.2,
+      "duration": 0,
+      "text": "then we're going to keep this as it is since we want the minimum and ultimately"
+    },
+    {
+      "start": 173.949,
+      "duration": 0,
+      "text": "since we want the minimum and ultimately"
+    },
+    {
+      "start": 173.959,
+      "duration": 0,
+      "text": "since we want the minimum and ultimately you would exhaust all of your paths and"
+    },
+    {
+      "start": 175.79,
+      "duration": 0,
+      "text": "you would exhaust all of your paths and"
+    },
+    {
+      "start": 175.8,
+      "duration": 0,
+      "text": "you would exhaust all of your paths and you could return the smallest number of"
+    },
+    {
+      "start": 177.589,
+      "duration": 0,
+      "text": "you could return the smallest number of"
+    },
+    {
+      "start": 177.599,
+      "duration": 0,
+      "text": "you could return the smallest number of jumps it took to get there okay so let's"
+    },
+    {
+      "start": 179.39,
+      "duration": 0,
+      "text": "jumps it took to get there okay so let's"
+    },
+    {
+      "start": 179.4,
+      "duration": 0,
+      "text": "jumps it took to get there okay so let's code up this Brute Force solution and"
+    },
+    {
+      "start": 181.19,
+      "duration": 0,
+      "text": "code up this Brute Force solution and"
+    },
+    {
+      "start": 181.2,
+      "duration": 0,
+      "text": "code up this Brute Force solution and then we'll look at the more optimized"
+    },
+    {
+      "start": 182.67,
+      "duration": 0,
+      "text": "then we'll look at the more optimized"
+    },
+    {
+      "start": 182.68,
+      "duration": 0,
+      "text": "then we'll look at the more optimized one after okay so we could get n is"
+    },
+    {
+      "start": 184.75,
+      "duration": 0,
+      "text": "one after okay so we could get n is"
+    },
+    {
+      "start": 184.76,
+      "duration": 0,
+      "text": "one after okay so we could get n is equal to the length of numbers and then"
+    },
+    {
+      "start": 186.71,
+      "duration": 0,
+      "text": "equal to the length of numbers and then"
+    },
+    {
+      "start": 186.72,
+      "duration": 0,
+      "text": "equal to the length of numbers and then we'll get smallest this has got to be a"
+    },
+    {
+      "start": 188.589,
+      "duration": 0,
+      "text": "we'll get smallest this has got to be a"
+    },
+    {
+      "start": 188.599,
+      "duration": 0,
+      "text": "we'll get smallest this has got to be a global variable that's going to be put"
+    },
+    {
+      "start": 190.47,
+      "duration": 0,
+      "text": "global variable that's going to be put"
+    },
+    {
+      "start": 190.48,
+      "duration": 0,
+      "text": "global variable that's going to be put into a recursive function when we do"
+    },
+    {
+      "start": 192.43,
+      "duration": 0,
+      "text": "into a recursive function when we do"
+    },
+    {
+      "start": 192.44,
+      "duration": 0,
+      "text": "into a recursive function when we do that we actually need it to be a list of"
+    },
+    {
+      "start": 194.22899999999998,
+      "duration": 0,
+      "text": "that we actually need it to be a list of"
+    },
+    {
+      "start": 194.239,
+      "duration": 0,
+      "text": "that we actually need it to be a list of a value so we'll set it to be the float"
+    },
+    {
+      "start": 196.19,
+      "duration": 0,
+      "text": "a value so we'll set it to be the float"
+    },
+    {
+      "start": 196.2,
+      "duration": 0,
+      "text": "a value so we'll set it to be the float of infinity or the list of that and then"
+    },
+    {
+      "start": 198.47,
+      "duration": 0,
+      "text": "of infinity or the list of that and then"
+    },
+    {
+      "start": 198.48,
+      "duration": 0,
+      "text": "of infinity or the list of that and then we'll just Define a recursive"
+    },
+    {
+      "start": 199.71,
+      "duration": 0,
+      "text": "we'll just Define a recursive"
+    },
+    {
+      "start": 199.72,
+      "duration": 0,
+      "text": "we'll just Define a recursive backtracking function so call it"
+    },
+    {
+      "start": 201.39,
+      "duration": 0,
+      "text": "backtracking function so call it"
+    },
+    {
+      "start": 201.4,
+      "duration": 0,
+      "text": "backtracking function so call it backtrack it's going to take a current"
+    },
+    {
+      "start": 203.11,
+      "duration": 0,
+      "text": "backtrack it's going to take a current"
+    },
+    {
+      "start": 203.12,
+      "duration": 0,
+      "text": "backtrack it's going to take a current index I which is where we are and the"
+    },
+    {
+      "start": 205.47,
+      "duration": 0,
+      "text": "index I which is where we are and the"
+    },
+    {
+      "start": 205.48,
+      "duration": 0,
+      "text": "index I which is where we are and the number of jumps it took to get there we"
+    },
+    {
+      "start": 207.39,
+      "duration": 0,
+      "text": "number of jumps it took to get there we"
+    },
+    {
+      "start": 207.4,
+      "duration": 0,
+      "text": "number of jumps it took to get there we could actually initialize both of these"
+    },
+    {
+      "start": 209.11,
+      "duration": 0,
+      "text": "could actually initialize both of these"
+    },
+    {
+      "start": 209.12,
+      "duration": 0,
+      "text": "could actually initialize both of these just to be zeros saying that we would"
+    },
+    {
+      "start": 211.27,
+      "duration": 0,
+      "text": "just to be zeros saying that we would"
+    },
+    {
+      "start": 211.28,
+      "duration": 0,
+      "text": "just to be zeros saying that we would start at the first index and we get"
+    },
+    {
+      "start": 213.309,
+      "duration": 0,
+      "text": "start at the first index and we get"
+    },
+    {
+      "start": 213.31900000000002,
+      "duration": 0,
+      "text": "start at the first index and we get there for free so it's zero jumps okay"
+    },
+    {
+      "start": 215.55,
+      "duration": 0,
+      "text": "there for free so it's zero jumps okay"
+    },
+    {
+      "start": 215.56,
+      "duration": 0,
+      "text": "there for free so it's zero jumps okay now our base case for this would be if I"
+    },
+    {
+      "start": 217.99,
+      "duration": 0,
+      "text": "now our base case for this would be if I"
+    },
+    {
+      "start": 218.0,
+      "duration": 0,
+      "text": "now our base case for this would be if I is equal to nus1 that means we got to"
+    },
+    {
+      "start": 220.71,
+      "duration": 0,
+      "text": "is equal to nus1 that means we got to"
+    },
+    {
+      "start": 220.72,
+      "duration": 0,
+      "text": "is equal to nus1 that means we got to the end of the array and you would set"
+    },
+    {
+      "start": 222.47,
+      "duration": 0,
+      "text": "the end of the array and you would set"
+    },
+    {
+      "start": 222.48,
+      "duration": 0,
+      "text": "the end of the array and you would set smallest at zero because it's a list"
+    },
+    {
+      "start": 224.869,
+      "duration": 0,
+      "text": "smallest at zero because it's a list"
+    },
+    {
+      "start": 224.879,
+      "duration": 0,
+      "text": "smallest at zero because it's a list equal to the minimum of itself smallest"
+    },
+    {
+      "start": 227.50900000000001,
+      "duration": 0,
+      "text": "equal to the minimum of itself smallest"
+    },
+    {
+      "start": 227.519,
+      "duration": 0,
+      "text": "equal to the minimum of itself smallest at zero and the number of jumps it took"
+    },
+    {
+      "start": 229.47,
+      "duration": 0,
+      "text": "at zero and the number of jumps it took"
+    },
+    {
+      "start": 229.48,
+      "duration": 0,
+      "text": "at zero and the number of jumps it took to get there and that's your base case"
+    },
+    {
+      "start": 230.99,
+      "duration": 0,
+      "text": "to get there and that's your base case"
+    },
+    {
+      "start": 231.0,
+      "duration": 0,
+      "text": "to get there and that's your base case so you would just want to return after"
+    },
+    {
+      "start": 232.75,
+      "duration": 0,
+      "text": "so you would just want to return after"
+    },
+    {
+      "start": 232.76,
+      "duration": 0,
+      "text": "so you would just want to return after that now otherwise if you're not at the"
+    },
+    {
+      "start": 234.789,
+      "duration": 0,
+      "text": "that now otherwise if you're not at the"
+    },
+    {
+      "start": 234.799,
+      "duration": 0,
+      "text": "that now otherwise if you're not at the end we need to try and get there so the"
+    },
+    {
+      "start": 236.869,
+      "duration": 0,
+      "text": "end we need to try and get there so the"
+    },
+    {
+      "start": 236.879,
+      "duration": 0,
+      "text": "end we need to try and get there so the maximum jump we could take is going to"
+    },
+    {
+      "start": 238.82999999999998,
+      "duration": 0,
+      "text": "maximum jump we could take is going to"
+    },
+    {
+      "start": 238.84,
+      "duration": 0,
+      "text": "maximum jump we could take is going to be nums at High you could take any jump"
+    },
+    {
+      "start": 241.19,
+      "duration": 0,
+      "text": "be nums at High you could take any jump"
+    },
+    {
+      "start": 241.2,
+      "duration": 0,
+      "text": "be nums at High you could take any jump of 1 2 3 up until that Max jump now we"
+    },
+    {
+      "start": 244.589,
+      "duration": 0,
+      "text": "of 1 2 3 up until that Max jump now we"
+    },
+    {
+      "start": 244.599,
+      "duration": 0,
+      "text": "of 1 2 3 up until that Max jump now we want to stay in bounds of the array so"
+    },
+    {
+      "start": 246.589,
+      "duration": 0,
+      "text": "want to stay in bounds of the array so"
+    },
+    {
+      "start": 246.599,
+      "duration": 0,
+      "text": "want to stay in bounds of the array so we'll set max reachable index equal to"
+    },
+    {
+      "start": 249.429,
+      "duration": 0,
+      "text": "we'll set max reachable index equal to"
+    },
+    {
+      "start": 249.439,
+      "duration": 0,
+      "text": "we'll set max reachable index equal to the minimum of I plus the max jump and N"
+    },
+    {
+      "start": 252.67,
+      "duration": 0,
+      "text": "the minimum of I plus the max jump and N"
+    },
+    {
+      "start": 252.68,
+      "duration": 0,
+      "text": "the minimum of I plus the max jump and N minus one okay then for each new index"
+    },
+    {
+      "start": 255.35,
+      "duration": 0,
+      "text": "minus one okay then for each new index"
+    },
+    {
+      "start": 255.36,
+      "duration": 0,
+      "text": "minus one okay then for each new index in the range of well starting at our Max"
+    },
+    {
+      "start": 258.349,
+      "duration": 0,
+      "text": "in the range of well starting at our Max"
+    },
+    {
+      "start": 258.359,
+      "duration": 0,
+      "text": "in the range of well starting at our Max reachable index and we'll write I and"
+    },
+    {
+      "start": 260.87,
+      "duration": 0,
+      "text": "reachable index and we'll write I and"
+    },
+    {
+      "start": 260.88,
+      "duration": 0,
+      "text": "reachable index and we'll write I and minus1 because inclusively this is"
+    },
+    {
+      "start": 263.27,
+      "duration": 0,
+      "text": "minus1 because inclusively this is"
+    },
+    {
+      "start": 263.28,
+      "duration": 0,
+      "text": "minus1 because inclusively this is actually going to be I + 1 so we're"
+    },
+    {
+      "start": 265.15,
+      "duration": 0,
+      "text": "actually going to be I + 1 so we're"
+    },
+    {
+      "start": 265.16,
+      "duration": 0,
+      "text": "actually going to be I + 1 so we're starting at the max index we can reach"
+    },
+    {
+      "start": 267.31,
+      "duration": 0,
+      "text": "starting at the max index we can reach"
+    },
+    {
+      "start": 267.32,
+      "duration": 0,
+      "text": "starting at the max index we can reach going down until just taking one step"
+    },
+    {
+      "start": 269.43,
+      "duration": 0,
+      "text": "going down until just taking one step"
+    },
+    {
+      "start": 269.44,
+      "duration": 0,
+      "text": "going down until just taking one step away from you which would be I + 1 okay"
+    },
+    {
+      "start": 272.07,
+      "duration": 0,
+      "text": "away from you which would be I + 1 okay"
+    },
+    {
+      "start": 272.08,
+      "duration": 0,
+      "text": "away from you which would be I + 1 okay so this is just all of the indices that"
+    },
+    {
+      "start": 273.909,
+      "duration": 0,
+      "text": "so this is just all of the indices that"
+    },
+    {
+      "start": 273.919,
+      "duration": 0,
+      "text": "so this is just all of the indices that we can get to we'll call backtrack"
+    },
+    {
+      "start": 275.99,
+      "duration": 0,
+      "text": "we can get to we'll call backtrack"
+    },
+    {
+      "start": 276.0,
+      "duration": 0,
+      "text": "we can get to we'll call backtrack saying we can get to the new index with"
+    },
+    {
+      "start": 277.95,
+      "duration": 0,
+      "text": "saying we can get to the new index with"
+    },
+    {
+      "start": 277.96,
+      "duration": 0,
+      "text": "saying we can get to the new index with the number of jumps plus one this is"
+    },
+    {
+      "start": 280.15,
+      "duration": 0,
+      "text": "the number of jumps plus one this is"
+    },
+    {
+      "start": 280.15999999999997,
+      "duration": 0,
+      "text": "the number of jumps plus one this is going to recursively go through every"
+    },
+    {
+      "start": 282.189,
+      "duration": 0,
+      "text": "going to recursively go through every"
+    },
+    {
+      "start": 282.199,
+      "duration": 0,
+      "text": "going to recursively go through every possible scenario and ultimately it will"
+    },
+    {
+      "start": 284.31,
+      "duration": 0,
+      "text": "possible scenario and ultimately it will"
+    },
+    {
+      "start": 284.32,
+      "duration": 0,
+      "text": "possible scenario and ultimately it will set smallest to be the smallest number"
+    },
+    {
+      "start": 286.27,
+      "duration": 0,
+      "text": "set smallest to be the smallest number"
+    },
+    {
+      "start": 286.28,
+      "duration": 0,
+      "text": "set smallest to be the smallest number of ways to get to the end okay so we can"
+    },
+    {
+      "start": 288.31,
+      "duration": 0,
+      "text": "of ways to get to the end okay so we can"
+    },
+    {
+      "start": 288.32,
+      "duration": 0,
+      "text": "of ways to get to the end okay so we can call just backtrack here we have our"
+    },
+    {
+      "start": 290.23,
+      "duration": 0,
+      "text": "call just backtrack here we have our"
+    },
+    {
+      "start": 290.24,
+      "duration": 0,
+      "text": "call just backtrack here we have our initialization of 0 and zero so that'll"
+    },
+    {
+      "start": 292.749,
+      "duration": 0,
+      "text": "initialization of 0 and zero so that'll"
+    },
+    {
+      "start": 292.759,
+      "duration": 0,
+      "text": "initialization of 0 and zero so that'll start us at the beginning and you can"
+    },
+    {
+      "start": 294.39,
+      "duration": 0,
+      "text": "start us at the beginning and you can"
+    },
+    {
+      "start": 294.4,
+      "duration": 0,
+      "text": "start us at the beginning and you can just return our smallest value if you"
+    },
+    {
+      "start": 296.629,
+      "duration": 0,
+      "text": "just return our smallest value if you"
+    },
+    {
+      "start": 296.639,
+      "duration": 0,
+      "text": "just return our smallest value if you are to run that well that's going to"
+    },
+    {
+      "start": 298.31,
+      "duration": 0,
+      "text": "are to run that well that's going to"
+    },
+    {
+      "start": 298.32,
+      "duration": 0,
+      "text": "are to run that well that's going to work but as you can kind of see how I"
+    },
+    {
+      "start": 300.189,
+      "duration": 0,
+      "text": "work but as you can kind of see how I"
+    },
+    {
+      "start": 300.199,
+      "duration": 0,
+      "text": "work but as you can kind of see how I left up from before it has a Time Lo"
+    },
+    {
+      "start": 302.469,
+      "duration": 0,
+      "text": "left up from before it has a Time Lo"
+    },
+    {
+      "start": 302.479,
+      "duration": 0,
+      "text": "left up from before it has a Time Lo exceeded if you are going to submit it"
+    },
+    {
+      "start": 304.189,
+      "duration": 0,
+      "text": "exceeded if you are going to submit it"
+    },
+    {
+      "start": 304.199,
+      "duration": 0,
+      "text": "exceeded if you are going to submit it now there's several several ways you"
+    },
+    {
+      "start": 305.55,
+      "duration": 0,
+      "text": "now there's several several ways you"
+    },
+    {
+      "start": 305.56,
+      "duration": 0,
+      "text": "now there's several several ways you could optimize this code you can even"
+    },
+    {
+      "start": 307.35,
+      "duration": 0,
+      "text": "could optimize this code you can even"
+    },
+    {
+      "start": 307.36,
+      "duration": 0,
+      "text": "could optimize this code you can even use dynamic programming but anything you"
+    },
+    {
+      "start": 309.59,
+      "duration": 0,
+      "text": "use dynamic programming but anything you"
+    },
+    {
+      "start": 309.6,
+      "duration": 0,
+      "text": "use dynamic programming but anything you do it's actually still not going to be"
+    },
+    {
+      "start": 311.469,
+      "duration": 0,
+      "text": "do it's actually still not going to be"
+    },
+    {
+      "start": 311.479,
+      "duration": 0,
+      "text": "do it's actually still not going to be as optimal as the greedy solution which"
+    },
+    {
+      "start": 313.629,
+      "duration": 0,
+      "text": "as optimal as the greedy solution which"
+    },
+    {
+      "start": 313.639,
+      "duration": 0,
+      "text": "as optimal as the greedy solution which I'll show you next now honestly this one"
+    },
+    {
+      "start": 315.55,
+      "duration": 0,
+      "text": "I'll show you next now honestly this one"
+    },
+    {
+      "start": 315.56,
+      "duration": 0,
+      "text": "I'll show you next now honestly this one is a little tricky so pay really close"
+    },
+    {
+      "start": 317.71,
+      "duration": 0,
+      "text": "is a little tricky so pay really close"
+    },
+    {
+      "start": 317.72,
+      "duration": 0,
+      "text": "is a little tricky so pay really close attention here so basically what we're"
+    },
+    {
+      "start": 319.309,
+      "duration": 0,
+      "text": "attention here so basically what we're"
+    },
+    {
+      "start": 319.319,
+      "duration": 0,
+      "text": "attention here so basically what we're going to do is divide this into"
+    },
+    {
+      "start": 321.07,
+      "duration": 0,
+      "text": "going to do is divide this into"
+    },
+    {
+      "start": 321.08,
+      "duration": 0,
+      "text": "going to do is divide this into different regions so this is the region"
+    },
+    {
+      "start": 323.23,
+      "duration": 0,
+      "text": "different regions so this is the region"
+    },
+    {
+      "start": 323.24,
+      "duration": 0,
+      "text": "different regions so this is the region of just zero jumps this would be the"
+    },
+    {
+      "start": 325.309,
+      "duration": 0,
+      "text": "of just zero jumps this would be the"
+    },
+    {
+      "start": 325.319,
+      "duration": 0,
+      "text": "of just zero jumps this would be the region of spots we can get to with just"
+    },
+    {
+      "start": 327.51,
+      "duration": 0,
+      "text": "region of spots we can get to with just"
+    },
+    {
+      "start": 327.52,
+      "duration": 0,
+      "text": "region of spots we can get to with just one jump this will be the region of two"
+    },
+    {
+      "start": 329.71,
+      "duration": 0,
+      "text": "one jump this will be the region of two"
+    },
+    {
+      "start": 329.72,
+      "duration": 0,
+      "text": "one jump this will be the region of two two jumps because we could get from two"
+    },
+    {
+      "start": 331.83,
+      "duration": 0,
+      "text": "two jumps because we could get from two"
+    },
+    {
+      "start": 331.84,
+      "duration": 0,
+      "text": "two jumps because we could get from two to three that's one jump and then from"
+    },
+    {
+      "start": 333.95,
+      "duration": 0,
+      "text": "to three that's one jump and then from"
+    },
+    {
+      "start": 333.96,
+      "duration": 0,
+      "text": "to three that's one jump and then from the three you could get either here or"
+    },
+    {
+      "start": 336.07,
+      "duration": 0,
+      "text": "the three you could get either here or"
+    },
+    {
+      "start": 336.08,
+      "duration": 0,
+      "text": "the three you could get either here or here so it would be two jumps to get to"
+    },
+    {
+      "start": 338.029,
+      "duration": 0,
+      "text": "here so it would be two jumps to get to"
+    },
+    {
+      "start": 338.039,
+      "duration": 0,
+      "text": "here so it would be two jumps to get to those and then by extension these would"
+    },
+    {
+      "start": 339.79,
+      "duration": 0,
+      "text": "those and then by extension these would"
+    },
+    {
+      "start": 339.8,
+      "duration": 0,
+      "text": "those and then by extension these would be the region you can get to from three"
+    },
+    {
+      "start": 341.39,
+      "duration": 0,
+      "text": "be the region you can get to from three"
+    },
+    {
+      "start": 341.4,
+      "duration": 0,
+      "text": "be the region you can get to from three jumps because we could get to this from"
+    },
+    {
+      "start": 343.23,
+      "duration": 0,
+      "text": "jumps because we could get to this from"
+    },
+    {
+      "start": 343.24,
+      "duration": 0,
+      "text": "jumps because we could get to this from Two and then you could get to either of"
+    },
+    {
+      "start": 345.189,
+      "duration": 0,
+      "text": "Two and then you could get to either of"
+    },
+    {
+      "start": 345.199,
+      "duration": 0,
+      "text": "Two and then you could get to either of these so at a high level we're going to"
+    },
+    {
+      "start": 347.189,
+      "duration": 0,
+      "text": "these so at a high level we're going to"
+    },
+    {
+      "start": 347.199,
+      "duration": 0,
+      "text": "these so at a high level we're going to split these into regions but we're not"
+    },
+    {
+      "start": 348.909,
+      "duration": 0,
+      "text": "split these into regions but we're not"
+    },
+    {
+      "start": 348.919,
+      "duration": 0,
+      "text": "split these into regions but we're not actually going to save that data now"
+    },
+    {
+      "start": 350.67,
+      "duration": 0,
+      "text": "actually going to save that data now"
+    },
+    {
+      "start": 350.68,
+      "duration": 0,
+      "text": "actually going to save that data now what you would need is three variables I"
+    },
+    {
+      "start": 352.99,
+      "duration": 0,
+      "text": "what you would need is three variables I"
+    },
+    {
+      "start": 353.0,
+      "duration": 0,
+      "text": "what you would need is three variables I that's pretty standard and then we would"
+    },
+    {
+      "start": 354.67,
+      "duration": 0,
+      "text": "that's pretty standard and then we would"
+    },
+    {
+      "start": 354.68,
+      "duration": 0,
+      "text": "that's pretty standard and then we would get two called end and far now far is"
+    },
+    {
+      "start": 357.629,
+      "duration": 0,
+      "text": "get two called end and far now far is"
+    },
+    {
+      "start": 357.639,
+      "duration": 0,
+      "text": "get two called end and far now far is going to tell us the furthest point we"
+    },
+    {
+      "start": 359.15,
+      "duration": 0,
+      "text": "going to tell us the furthest point we"
+    },
+    {
+      "start": 359.15999999999997,
+      "duration": 0,
+      "text": "going to tell us the furthest point we can jump to and since we could jump to"
+    },
+    {
+      "start": 361.23,
+      "duration": 0,
+      "text": "can jump to and since we could jump to"
+    },
+    {
+      "start": 361.24,
+      "duration": 0,
+      "text": "can jump to and since we could jump to either here or here far is going to tell"
+    },
+    {
+      "start": 363.23,
+      "duration": 0,
+      "text": "either here or here far is going to tell"
+    },
+    {
+      "start": 363.24,
+      "duration": 0,
+      "text": "either here or here far is going to tell us the farthest we can get to which is"
+    },
+    {
+      "start": 365.27,
+      "duration": 0,
+      "text": "us the farthest we can get to which is"
+    },
+    {
+      "start": 365.28,
+      "duration": 0,
+      "text": "us the farthest we can get to which is over here now a question we're going to"
+    },
+    {
+      "start": 366.87,
+      "duration": 0,
+      "text": "over here now a question we're going to"
+    },
+    {
+      "start": 366.88,
+      "duration": 0,
+      "text": "over here now a question we're going to keep asking is did I hit the end when"
+    },
+    {
+      "start": 369.55,
+      "duration": 0,
+      "text": "keep asking is did I hit the end when"
+    },
+    {
+      "start": 369.56,
+      "duration": 0,
+      "text": "keep asking is did I hit the end when that's true it means that as we go to a"
+    },
+    {
+      "start": 371.67,
+      "duration": 0,
+      "text": "that's true it means that as we go to a"
+    },
+    {
+      "start": 371.68,
+      "duration": 0,
+      "text": "that's true it means that as we go to a new region we are going to need one more"
+    },
+    {
+      "start": 373.589,
+      "duration": 0,
+      "text": "new region we are going to need one more"
+    },
+    {
+      "start": 373.599,
+      "duration": 0,
+      "text": "new region we are going to need one more jump because this was the region of"
+    },
+    {
+      "start": 375.629,
+      "duration": 0,
+      "text": "jump because this was the region of"
+    },
+    {
+      "start": 375.639,
+      "duration": 0,
+      "text": "jump because this was the region of zeros and then it means we're going to"
+    },
+    {
+      "start": 377.43,
+      "duration": 0,
+      "text": "zeros and then it means we're going to"
+    },
+    {
+      "start": 377.44,
+      "duration": 0,
+      "text": "zeros and then it means we're going to the new region which would where we need"
+    },
+    {
+      "start": 379.23,
+      "duration": 0,
+      "text": "the new region which would where we need"
+    },
+    {
+      "start": 379.24,
+      "duration": 0,
+      "text": "the new region which would where we need at least one jump so at the beginning we"
+    },
+    {
+      "start": 381.23,
+      "duration": 0,
+      "text": "at least one jump so at the beginning we"
+    },
+    {
+      "start": 381.24,
+      "duration": 0,
+      "text": "at least one jump so at the beginning we would have initialized a variable called"
+    },
+    {
+      "start": 383.15,
+      "duration": 0,
+      "text": "would have initialized a variable called"
+    },
+    {
+      "start": 383.16,
+      "duration": 0,
+      "text": "would have initialized a variable called smallest which is going to be our answer"
+    },
+    {
+      "start": 385.029,
+      "duration": 0,
+      "text": "smallest which is going to be our answer"
+    },
+    {
+      "start": 385.039,
+      "duration": 0,
+      "text": "smallest which is going to be our answer it would have initialized to be zero but"
+    },
+    {
+      "start": 386.909,
+      "duration": 0,
+      "text": "it would have initialized to be zero but"
+    },
+    {
+      "start": 386.919,
+      "duration": 0,
+      "text": "it would have initialized to be zero but now we're going to increment at one"
+    },
+    {
+      "start": 388.67,
+      "duration": 0,
+      "text": "now we're going to increment at one"
+    },
+    {
+      "start": 388.68,
+      "duration": 0,
+      "text": "now we're going to increment at one because I hit the end we're marking a"
+    },
+    {
+      "start": 390.909,
+      "duration": 0,
+      "text": "because I hit the end we're marking a"
+    },
+    {
+      "start": 390.919,
+      "duration": 0,
+      "text": "because I hit the end we're marking a new region and now end is going to get"
+    },
+    {
+      "start": 392.909,
+      "duration": 0,
+      "text": "new region and now end is going to get"
+    },
+    {
+      "start": 392.919,
+      "duration": 0,
+      "text": "new region and now end is going to get updated to the end of our region because"
+    },
+    {
+      "start": 395.15,
+      "duration": 0,
+      "text": "updated to the end of our region because"
+    },
+    {
+      "start": 395.15999999999997,
+      "duration": 0,
+      "text": "updated to the end of our region because again if this was the region of zeros"
+    },
+    {
+      "start": 397.27,
+      "duration": 0,
+      "text": "again if this was the region of zeros"
+    },
+    {
+      "start": 397.28,
+      "duration": 0,
+      "text": "again if this was the region of zeros well you could get to either here or"
+    },
+    {
+      "start": 399.029,
+      "duration": 0,
+      "text": "well you could get to either here or"
+    },
+    {
+      "start": 399.039,
+      "duration": 0,
+      "text": "well you could get to either here or here and so it's going to mark that the"
+    },
+    {
+      "start": 400.83,
+      "duration": 0,
+      "text": "here and so it's going to mark that the"
+    },
+    {
+      "start": 400.84000000000003,
+      "duration": 0,
+      "text": "here and so it's going to mark that the end of the one regions is over here and"
+    },
+    {
+      "start": 403.55,
+      "duration": 0,
+      "text": "end of the one regions is over here and"
+    },
+    {
+      "start": 403.56,
+      "duration": 0,
+      "text": "end of the one regions is over here and so we get that by setting end to be far"
+    },
+    {
+      "start": 405.87,
+      "duration": 0,
+      "text": "so we get that by setting end to be far"
+    },
+    {
+      "start": 405.88,
+      "duration": 0,
+      "text": "so we get that by setting end to be far okay now we're going to increment I and"
+    },
+    {
+      "start": 407.67,
+      "duration": 0,
+      "text": "okay now we're going to increment I and"
+    },
+    {
+      "start": 407.68,
+      "duration": 0,
+      "text": "okay now we're going to increment I and we can see that we can jump three from"
+    },
+    {
+      "start": 409.43,
+      "duration": 0,
+      "text": "we can see that we can jump three from"
+    },
+    {
+      "start": 409.44,
+      "duration": 0,
+      "text": "we can see that we can jump three from here okay so we could get either here or"
+    },
+    {
+      "start": 411.87,
+      "duration": 0,
+      "text": "here okay so we could get either here or"
+    },
+    {
+      "start": 411.88,
+      "duration": 0,
+      "text": "here okay so we could get either here or here or here well again the furthest we"
+    },
+    {
+      "start": 413.99,
+      "duration": 0,
+      "text": "here or here well again the furthest we"
+    },
+    {
+      "start": 414.0,
+      "duration": 0,
+      "text": "here or here well again the furthest we could get to is going to be way over"
+    },
+    {
+      "start": 416.189,
+      "duration": 0,
+      "text": "could get to is going to be way over"
+    },
+    {
+      "start": 416.199,
+      "duration": 0,
+      "text": "could get to is going to be way over here and I is not equal to the end and"
+    },
+    {
+      "start": 418.35,
+      "duration": 0,
+      "text": "here and I is not equal to the end and"
+    },
+    {
+      "start": 418.36,
+      "duration": 0,
+      "text": "here and I is not equal to the end and so we're not going to adjust that when"
+    },
+    {
+      "start": 420.11,
+      "duration": 0,
+      "text": "so we're not going to adjust that when"
+    },
+    {
+      "start": 420.12,
+      "duration": 0,
+      "text": "so we're not going to adjust that when we increment I here we would see that we"
+    },
+    {
+      "start": 422.35,
+      "duration": 0,
+      "text": "we increment I here we would see that we"
+    },
+    {
+      "start": 422.36,
+      "duration": 0,
+      "text": "we increment I here we would see that we can't get anywhere from here this one is"
+    },
+    {
+      "start": 424.43,
+      "duration": 0,
+      "text": "can't get anywhere from here this one is"
+    },
+    {
+      "start": 424.44,
+      "duration": 0,
+      "text": "can't get anywhere from here this one is not useful so we're not going to update"
+    },
+    {
+      "start": 426.43,
+      "duration": 0,
+      "text": "not useful so we're not going to update"
+    },
+    {
+      "start": 426.44,
+      "duration": 0,
+      "text": "not useful so we're not going to update far but I is equal to the end because"
+    },
+    {
+      "start": 428.67,
+      "duration": 0,
+      "text": "far but I is equal to the end because"
+    },
+    {
+      "start": 428.68,
+      "duration": 0,
+      "text": "far but I is equal to the end because that means we got to the end of the one"
+    },
+    {
+      "start": 430.629,
+      "duration": 0,
+      "text": "that means we got to the end of the one"
+    },
+    {
+      "start": 430.639,
+      "duration": 0,
+      "text": "that means we got to the end of the one regions here so anything we go to over"
+    },
+    {
+      "start": 432.95,
+      "duration": 0,
+      "text": "regions here so anything we go to over"
+    },
+    {
+      "start": 432.96,
+      "duration": 0,
+      "text": "regions here so anything we go to over here is going to need one more jump it's"
+    },
+    {
+      "start": 435.23,
+      "duration": 0,
+      "text": "here is going to need one more jump it's"
+    },
+    {
+      "start": 435.24,
+      "duration": 0,
+      "text": "here is going to need one more jump it's a new region and so we would increment"
+    },
+    {
+      "start": 437.189,
+      "duration": 0,
+      "text": "a new region and so we would increment"
+    },
+    {
+      "start": 437.199,
+      "duration": 0,
+      "text": "a new region and so we would increment smallest now to be two and when we do"
+    },
+    {
+      "start": 439.27,
+      "duration": 0,
+      "text": "smallest now to be two and when we do"
+    },
+    {
+      "start": 439.28,
+      "duration": 0,
+      "text": "smallest now to be two and when we do that we would set end to be far because"
+    },
+    {
+      "start": 441.83,
+      "duration": 0,
+      "text": "that we would set end to be far because"
+    },
+    {
+      "start": 441.84,
+      "duration": 0,
+      "text": "that we would set end to be far because far is the furthest we could get in that"
+    },
+    {
+      "start": 444.15,
+      "duration": 0,
+      "text": "far is the furthest we could get in that"
+    },
+    {
+      "start": 444.16,
+      "duration": 0,
+      "text": "far is the furthest we could get in that region it's going to be the end of that"
+    },
+    {
+      "start": 445.869,
+      "duration": 0,
+      "text": "region it's going to be the end of that"
+    },
+    {
+      "start": 445.879,
+      "duration": 0,
+      "text": "region it's going to be the end of that region these are the ones we could get"
+    },
+    {
+      "start": 447.469,
+      "duration": 0,
+      "text": "region these are the ones we could get"
+    },
+    {
+      "start": 447.479,
+      "duration": 0,
+      "text": "region these are the ones we could get to from two jumps okay you would"
+    },
+    {
+      "start": 449.07,
+      "duration": 0,
+      "text": "to from two jumps okay you would"
+    },
+    {
+      "start": 449.08,
+      "duration": 0,
+      "text": "to from two jumps okay you would increment I we can see that we actually"
+    },
+    {
+      "start": 451.15,
+      "duration": 0,
+      "text": "increment I we can see that we actually"
+    },
+    {
+      "start": 451.16,
+      "duration": 0,
+      "text": "increment I we can see that we actually can't get any further here and so all"
+    },
+    {
+      "start": 453.27,
+      "duration": 0,
+      "text": "can't get any further here and so all"
+    },
+    {
+      "start": 453.28,
+      "duration": 0,
+      "text": "can't get any further here and so all we're going to do is increment I again"
+    },
+    {
+      "start": 455.79,
+      "duration": 0,
+      "text": "we're going to do is increment I again"
+    },
+    {
+      "start": 455.8,
+      "duration": 0,
+      "text": "we're going to do is increment I again now we can see we can get two away from"
+    },
+    {
+      "start": 457.39,
+      "duration": 0,
+      "text": "now we can see we can get two away from"
+    },
+    {
+      "start": 457.4,
+      "duration": 0,
+      "text": "now we can see we can get two away from here so we could get all the way over"
+    },
+    {
+      "start": 459.629,
+      "duration": 0,
+      "text": "here so we could get all the way over"
+    },
+    {
+      "start": 459.639,
+      "duration": 0,
+      "text": "here so we could get all the way over here that means that far could get all"
+    },
+    {
+      "start": 461.67,
+      "duration": 0,
+      "text": "here that means that far could get all"
+    },
+    {
+      "start": 461.68,
+      "duration": 0,
+      "text": "here that means that far could get all the way over here and we did hit our end"
+    },
+    {
+      "start": 464.23,
+      "duration": 0,
+      "text": "the way over here and we did hit our end"
+    },
+    {
+      "start": 464.24,
+      "duration": 0,
+      "text": "the way over here and we did hit our end so this is the end of the two jump"
+    },
+    {
+      "start": 466.149,
+      "duration": 0,
+      "text": "so this is the end of the two jump"
+    },
+    {
+      "start": 466.159,
+      "duration": 0,
+      "text": "so this is the end of the two jump region and now we're approaching the"
+    },
+    {
+      "start": 467.869,
+      "duration": 0,
+      "text": "region and now we're approaching the"
+    },
+    {
+      "start": 467.879,
+      "duration": 0,
+      "text": "region and now we're approaching the three jump region so we're going to"
+    },
+    {
+      "start": 469.749,
+      "duration": 0,
+      "text": "three jump region so we're going to"
+    },
+    {
+      "start": 469.759,
+      "duration": 0,
+      "text": "three jump region so we're going to increment one to this we're going to set"
+    },
+    {
+      "start": 471.869,
+      "duration": 0,
+      "text": "increment one to this we're going to set"
+    },
+    {
+      "start": 471.879,
+      "duration": 0,
+      "text": "increment one to this we're going to set end to be the end of the next region and"
+    },
+    {
+      "start": 474.35,
+      "duration": 0,
+      "text": "end to be the end of the next region and"
+    },
+    {
+      "start": 474.36,
+      "duration": 0,
+      "text": "end to be the end of the next region and again we're going to increment I again"
+    },
+    {
+      "start": 476.35,
+      "duration": 0,
+      "text": "again we're going to increment I again"
+    },
+    {
+      "start": 476.36,
+      "duration": 0,
+      "text": "again we're going to increment I again we could see that we could get over here"
+    },
+    {
+      "start": 477.99,
+      "duration": 0,
+      "text": "we could see that we could get over here"
+    },
+    {
+      "start": 478.0,
+      "duration": 0,
+      "text": "we could see that we could get over here not that interesting when we get over"
+    },
+    {
+      "start": 479.95,
+      "duration": 0,
+      "text": "not that interesting when we get over"
+    },
+    {
+      "start": 479.96,
+      "duration": 0,
+      "text": "not that interesting when we get over here we'll see that we get to the end of"
+    },
+    {
+      "start": 481.629,
+      "duration": 0,
+      "text": "here we'll see that we get to the end of"
+    },
+    {
+      "start": 481.639,
+      "duration": 0,
+      "text": "here we'll see that we get to the end of the array and smallest is equal to three"
+    },
+    {
+      "start": 484.23,
+      "duration": 0,
+      "text": "the array and smallest is equal to three"
+    },
+    {
+      "start": 484.24,
+      "duration": 0,
+      "text": "the array and smallest is equal to three okay so this would have a Time"
+    },
+    {
+      "start": 485.35,
+      "duration": 0,
+      "text": "okay so this would have a Time"
+    },
+    {
+      "start": 485.36,
+      "duration": 0,
+      "text": "okay so this would have a Time complexity of just Big O of n because"
+    },
+    {
+      "start": 487.55,
+      "duration": 0,
+      "text": "complexity of just Big O of n because"
+    },
+    {
+      "start": 487.56,
+      "duration": 0,
+      "text": "complexity of just Big O of n because we're really just moving through the"
+    },
+    {
+      "start": 488.909,
+      "duration": 0,
+      "text": "we're really just moving through the"
+    },
+    {
+      "start": 488.919,
+      "duration": 0,
+      "text": "we're really just moving through the array with a couple variables and the"
+    },
+    {
+      "start": 490.869,
+      "duration": 0,
+      "text": "array with a couple variables and the"
+    },
+    {
+      "start": 490.879,
+      "duration": 0,
+      "text": "array with a couple variables and the space complexity is going to be"
+    },
+    {
+      "start": 492.469,
+      "duration": 0,
+      "text": "space complexity is going to be"
+    },
+    {
+      "start": 492.479,
+      "duration": 0,
+      "text": "space complexity is going to be completely constant okay so let's code"
+    },
+    {
+      "start": 494.55,
+      "duration": 0,
+      "text": "completely constant okay so let's code"
+    },
+    {
+      "start": 494.56,
+      "duration": 0,
+      "text": "completely constant okay so let's code this up okay so we'd get smallest our"
+    },
+    {
+      "start": 496.79,
+      "duration": 0,
+      "text": "this up okay so we'd get smallest our"
+    },
+    {
+      "start": 496.8,
+      "duration": 0,
+      "text": "this up okay so we'd get smallest our return answer is equal to zero we'd get"
+    },
+    {
+      "start": 498.909,
+      "duration": 0,
+      "text": "return answer is equal to zero we'd get"
+    },
+    {
+      "start": 498.919,
+      "duration": 0,
+      "text": "return answer is equal to zero we'd get n is equal to the length of numbers and"
+    },
+    {
+      "start": 501.07,
+      "duration": 0,
+      "text": "n is equal to the length of numbers and"
+    },
+    {
+      "start": 501.08,
+      "duration": 0,
+      "text": "n is equal to the length of numbers and we would get end and far those are both"
+    },
+    {
+      "start": 503.149,
+      "duration": 0,
+      "text": "we would get end and far those are both"
+    },
+    {
+      "start": 503.159,
+      "duration": 0,
+      "text": "we would get end and far those are both going to equal zeros then we'll do a for"
+    },
+    {
+      "start": 505.43,
+      "duration": 0,
+      "text": "going to equal zeros then we'll do a for"
+    },
+    {
+      "start": 505.44,
+      "duration": 0,
+      "text": "going to equal zeros then we'll do a for Loop for I so for I in the range of"
+    },
+    {
+      "start": 508.11,
+      "duration": 0,
+      "text": "Loop for I so for I in the range of"
+    },
+    {
+      "start": 508.12,
+      "duration": 0,
+      "text": "Loop for I so for I in the range of actually you would write nus one here"
+    },
+    {
+      "start": 510.27,
+      "duration": 0,
+      "text": "actually you would write nus one here"
+    },
+    {
+      "start": 510.28,
+      "duration": 0,
+      "text": "actually you would write nus one here and not n and I'll explain why in this"
+    },
+    {
+      "start": 512.55,
+      "duration": 0,
+      "text": "and not n and I'll explain why in this"
+    },
+    {
+      "start": 512.56,
+      "duration": 0,
+      "text": "and not n and I'll explain why in this Loop the first thing we do is set far to"
+    },
+    {
+      "start": 514.79,
+      "duration": 0,
+      "text": "Loop the first thing we do is set far to"
+    },
+    {
+      "start": 514.8,
+      "duration": 0,
+      "text": "Loop the first thing we do is set far to be the furthest we can currently get to"
+    },
+    {
+      "start": 516.79,
+      "duration": 0,
+      "text": "be the furthest we can currently get to"
+    },
+    {
+      "start": 516.8,
+      "duration": 0,
+      "text": "be the furthest we can currently get to which is going to be the maximum of"
+    },
+    {
+      "start": 518.829,
+      "duration": 0,
+      "text": "which is going to be the maximum of"
+    },
+    {
+      "start": 518.8389999999999,
+      "duration": 0,
+      "text": "which is going to be the maximum of itself and I plus nums at I Okay then if"
+    },
+    {
+      "start": 522.23,
+      "duration": 0,
+      "text": "itself and I plus nums at I Okay then if"
+    },
+    {
+      "start": 522.24,
+      "duration": 0,
+      "text": "itself and I plus nums at I Okay then if I is equal to the end so if we got to"
+    },
+    {
+      "start": 524.389,
+      "duration": 0,
+      "text": "I is equal to the end so if we got to"
+    },
+    {
+      "start": 524.399,
+      "duration": 0,
+      "text": "I is equal to the end so if we got to the end of that region well then we're"
+    },
+    {
+      "start": 525.91,
+      "duration": 0,
+      "text": "the end of that region well then we're"
+    },
+    {
+      "start": 525.92,
+      "duration": 0,
+      "text": "the end of that region well then we're going to need one more jump moving"
+    },
+    {
+      "start": 527.389,
+      "duration": 0,
+      "text": "going to need one more jump moving"
+    },
+    {
+      "start": 527.399,
+      "duration": 0,
+      "text": "going to need one more jump moving forward and we would set end equal to"
+    },
+    {
+      "start": 529.59,
+      "duration": 0,
+      "text": "forward and we would set end equal to"
+    },
+    {
+      "start": 529.6,
+      "duration": 0,
+      "text": "forward and we would set end equal to far to be the end of that next region"
+    },
+    {
+      "start": 531.91,
+      "duration": 0,
+      "text": "far to be the end of that next region"
+    },
+    {
+      "start": 531.92,
+      "duration": 0,
+      "text": "far to be the end of that next region okay and at the end of this you could"
+    },
+    {
+      "start": 533.19,
+      "duration": 0,
+      "text": "okay and at the end of this you could"
+    },
+    {
+      "start": 533.2,
+      "duration": 0,
+      "text": "okay and at the end of this you could just return our answer which is going to"
+    },
+    {
+      "start": 534.829,
+      "duration": 0,
+      "text": "just return our answer which is going to"
+    },
+    {
+      "start": 534.8389999999999,
+      "duration": 0,
+      "text": "just return our answer which is going to be smallest okay so let me just prove to"
+    },
+    {
+      "start": 536.829,
+      "duration": 0,
+      "text": "be smallest okay so let me just prove to"
+    },
+    {
+      "start": 536.8389999999999,
+      "duration": 0,
+      "text": "be smallest okay so let me just prove to you that this really does work it seems"
+    },
+    {
+      "start": 538.79,
+      "duration": 0,
+      "text": "you that this really does work it seems"
+    },
+    {
+      "start": 538.8,
+      "duration": 0,
+      "text": "you that this really does work it seems kind of incred incredible honestly now"
+    },
+    {
+      "start": 540.63,
+      "duration": 0,
+      "text": "kind of incred incredible honestly now"
+    },
+    {
+      "start": 540.64,
+      "duration": 0,
+      "text": "kind of incred incredible honestly now the reason this goes to n minus1 which"
+    },
+    {
+      "start": 542.91,
+      "duration": 0,
+      "text": "the reason this goes to n minus1 which"
+    },
+    {
+      "start": 542.92,
+      "duration": 0,
+      "text": "the reason this goes to n minus1 which inclusive is actually nus 2 when we"
+    },
+    {
+      "start": 545.47,
+      "duration": 0,
+      "text": "inclusive is actually nus 2 when we"
+    },
+    {
+      "start": 545.48,
+      "duration": 0,
+      "text": "inclusive is actually nus 2 when we increment smallest we're saying we need"
+    },
+    {
+      "start": 547.23,
+      "duration": 0,
+      "text": "increment smallest we're saying we need"
+    },
+    {
+      "start": 547.24,
+      "duration": 0,
+      "text": "increment smallest we're saying we need one more to get to the next region and"
+    },
+    {
+      "start": 549.35,
+      "duration": 0,
+      "text": "one more to get to the next region and"
+    },
+    {
+      "start": 549.36,
+      "duration": 0,
+      "text": "one more to get to the next region and so you wouldn't want to do this of n so"
+    },
+    {
+      "start": 551.79,
+      "duration": 0,
+      "text": "so you wouldn't want to do this of n so"
+    },
+    {
+      "start": 551.8,
+      "duration": 0,
+      "text": "so you wouldn't want to do this of n so that means n minus one inclusive if you"
+    },
+    {
+      "start": 554.11,
+      "duration": 0,
+      "text": "that means n minus one inclusive if you"
+    },
+    {
+      "start": 554.12,
+      "duration": 0,
+      "text": "that means n minus one inclusive if you do that that actually is going to be off"
+    },
+    {
+      "start": 555.91,
+      "duration": 0,
+      "text": "do that that actually is going to be off"
+    },
+    {
+      "start": 555.92,
+      "duration": 0,
+      "text": "do that that actually is going to be off by one sometimes so it might take a"
+    },
+    {
+      "start": 557.829,
+      "duration": 0,
+      "text": "by one sometimes so it might take a"
+    },
+    {
+      "start": 557.8389999999999,
+      "duration": 0,
+      "text": "by one sometimes so it might take a little bit to think about but basically"
+    },
+    {
+      "start": 559.71,
+      "duration": 0,
+      "text": "little bit to think about but basically"
+    },
+    {
+      "start": 559.72,
+      "duration": 0,
+      "text": "little bit to think about but basically because we're talking about the next"
+    },
+    {
+      "start": 561.71,
+      "duration": 0,
+      "text": "because we're talking about the next"
+    },
+    {
+      "start": 561.72,
+      "duration": 0,
+      "text": "because we're talking about the next region you wouldn't want to include the"
+    },
+    {
+      "start": 563.79,
+      "duration": 0,
+      "text": "region you wouldn't want to include the"
+    },
+    {
+      "start": 563.8,
+      "duration": 0,
+      "text": "region you wouldn't want to include the last index here okay so this does have a"
+    },
+    {
+      "start": 566.19,
+      "duration": 0,
+      "text": "last index here okay so this does have a"
+    },
+    {
+      "start": 566.2,
+      "duration": 0,
+      "text": "last index here okay so this does have a Time complexity of Big O of N and a"
+    },
+    {
+      "start": 568.75,
+      "duration": 0,
+      "text": "Time complexity of Big O of N and a"
+    },
+    {
+      "start": 568.76,
+      "duration": 0,
+      "text": "Time complexity of Big O of N and a space complex it of constant okay so I"
+    },
+    {
+      "start": 571.15,
+      "duration": 0,
+      "text": "space complex it of constant okay so I"
+    },
+    {
+      "start": 571.16,
+      "duration": 0,
+      "text": "space complex it of constant okay so I hope this was helpful guys check out"
+    },
+    {
+      "start": 572.509,
+      "duration": 0,
+      "text": "hope this was helpful guys check out"
+    },
+    {
+      "start": 572.519,
+      "duration": 0,
+      "text": "hope this was helpful guys check out algom app.io in the description if you"
+    },
+    {
+      "start": 574.47,
+      "duration": 0,
+      "text": "algom app.io in the description if you"
+    },
+    {
+      "start": 574.48,
+      "duration": 0,
+      "text": "algom app.io in the description if you haven't already and have a great day"
+    },
+    {
+      "start": 576.11,
+      "duration": 0,
+      "text": "haven't already and have a great day"
+    },
+    {
+      "start": 576.12,
+      "duration": 0,
+      "text": "haven't already and have a great day bye-bye"
+    }
+  ],
+  "collected_at": "2026-01-21T16:18:03.857890",
+  "transcript_source": "yt-dlp-auto"
+}
